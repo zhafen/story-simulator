@@ -3,9 +3,9 @@
 Strike values: docs/research (b1_b2, b3, aggregated_table). Walking, jogging: textbook biomechanics values (general knowledge, NOT from the research
 reports; unverified). Jog: ~2.8 m/s (2.5-3.3), cadence 160-180 steps/min. Definitions per movement:
   mass   = moving (effective) mass: measured effective limb mass for strikes, body mass otherwise
-  length = fist/foot travel (strikes), step length (walk/sprint), CMJ jump height (jump)
-  time   = start->contact (strikes), one step (walk/sprint), propulsive push-off (jump)
-  energy = strike KE; body KE at walking/sprint speed; m*g*h for jump
+  length = fist/foot travel (strikes), step length (walk/jog)
+  time   = start->contact (strikes), one step (walk/jog)
+  energy = strike KE; body KE at walking/jogging speed
   force  = peak impact force (strikes); peak vertical ground reaction force (others)
 Each entry: (median, low, high).
 """

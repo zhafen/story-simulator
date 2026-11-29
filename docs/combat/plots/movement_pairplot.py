@@ -29,6 +29,14 @@ DATA = {
 DIMS = [("mass", "kg"), ("length", "m"), ("time", "s"), ("energy", "J"), ("force", "N")]
 COL = dict(punch="#2b6cb0", kick="#c05621", walk="#2f855a", sprint="#805ad5", jump="#b7791f")
 MK = dict(punch="o", kick="s", walk="^", sprint="D", jump="v")
+# Hollow markers: constant force from rest over the whole length L in time T
+# (no separate stroke length), using observed median M, L, T:
+#   a = 2L/T^2, F = 2ML/T^2, v_end = 2L/T, E = 2ML^2/T^2
+PRED = {}
+for mv, d in DATA.items():
+    M, L, T = d["mass"][0], d["length"][0], d["time"][0]
+    PRED[mv] = dict(mass=M, length=L, time=T, energy=2 * M * L**2 / T**2, force=2 * M * L / T**2)
+    print(mv, {k: round(v, 1) for k, v in PRED[mv].items()})
 k = len(DIMS)
 fig, axs = plt.subplots(k, k, figsize=(11, 11), dpi=130)
 for i, (yd, yu) in enumerate(DIMS):
@@ -42,6 +50,8 @@ for i, (yd, yu) in enumerate(DIMS):
             (xm, xl, xh), (ym, yl, yh) = d[xd], d[yd]
             ax.errorbar(xm, ym, xerr=[[xm - xl], [xh - xm]], yerr=[[ym - yl], [yh - ym]],
                         fmt=MK[mv], color=COL[mv], ms=5, capsize=2, lw=1, label=mv)
+            pm = PRED[mv]
+            ax.plot(pm[xd], pm[yd], MK[mv], ms=9, mfc="none", mec=COL[mv], mew=1.2)
         ax.set_xscale("log"); ax.set_yscale("log"); ax.tick_params(labelsize=7)
         for a in (ax.xaxis, ax.yaxis):
             a.set_major_locator(LogLocator(subs=(1, 2, 5))); a.set_major_formatter(FMT); a.set_minor_formatter(NullFormatter())
@@ -49,5 +59,5 @@ for i, (yd, yu) in enumerate(DIMS):
         if j == 0: ax.set_ylabel(f"{yd} ({yu})", fontsize=8)
 h, l = axs[1, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper right", bbox_to_anchor=(.92, .9), fontsize=10, frameon=False)
-fig.suptitle("Observed scales by movement type (median, ~IQR)", fontsize=12)
+fig.suptitle("Observed scales by movement type (filled: median, ~IQR)\nhollow: constant force from rest over L in T, from observed M, L, T", fontsize=11)
 fig.tight_layout(); fig.savefig("docs/combat/plots/movement_pairplot.png")

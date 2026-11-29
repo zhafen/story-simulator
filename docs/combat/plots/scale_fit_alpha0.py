@@ -12,7 +12,8 @@ import sys, math, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 sys.path.insert(0, "docs/combat/plots")
-from movement_pairplot import DATA, COL, MK  # noqa: E402
+from movement_pairplot import DATA, COL, MK, FMT  # noqa: E402
+from matplotlib.ticker import NullFormatter, LogLocator
 ALPHA = 0.0; N = ALPHA + 2
 LIN = ("mass", "length", "time")
 
@@ -53,6 +54,8 @@ for i, (yd, yu) in enumerate(DIMS):
             ax.plot(FIT[mv][xd], FIT[mv][yd], MK[mv], ms=9, mfc="none", mec=COL[mv], mew=1.2)
             ax.plot([xm, FIT[mv][xd]], [ym, FIT[mv][yd]], color=COL[mv], lw=.6, ls=":")
         ax.set_xscale("log"); ax.set_yscale("log"); ax.tick_params(labelsize=7)
+        for a in (ax.xaxis, ax.yaxis):
+            a.set_major_locator(LogLocator(subs=(1, 2, 5))); a.set_major_formatter(FMT); a.set_minor_formatter(NullFormatter())
         if i == k - 1: ax.set_xlabel(f"{xd} ({xu})", fontsize=8)
         if j == 0: ax.set_ylabel(f"{yd} ({yu})", fontsize=8)
 h, l = axs[1, 0].get_legend_handles_labels()

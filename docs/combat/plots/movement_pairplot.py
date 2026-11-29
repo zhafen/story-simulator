@@ -26,7 +26,7 @@ DATA = {
     "jump":   dict(mass=(75, 65, 90), length=(0.40, 0.30, 0.55), time=(0.30, 0.20, 0.40),
                    energy=(294, 221, 405), force=(1650, 1470, 1840)),
 }
-DIMS = [("mass", "kg"), ("length", "m"), ("time", "s"), ("energy", "J"), ("force", "N")]
+DIMS = [("mass", "kg"), ("length", "m"), ("time", "s"), ("energy", "J")]
 COL = dict(punch="#2b6cb0", kick="#c05621", walk="#2f855a", sprint="#805ad5", jump="#b7791f")
 MK = dict(punch="o", kick="s", walk="^", sprint="D", jump="v")
 # Hollow markers: constant force from rest over the whole length L in time T
@@ -38,7 +38,7 @@ for mv, d in DATA.items():
     PRED[mv] = dict(mass=M, length=L, time=T, energy=2 * M * L**2 / T**2, force=2 * M * L / T**2)
     print(mv, {k: round(v, 1) for k, v in PRED[mv].items()})
 k = len(DIMS)
-fig, axs = plt.subplots(k, k, figsize=(11, 11), dpi=130)
+fig, axs = plt.subplots(k, k, figsize=(9, 9), dpi=130)
 for i, (yd, yu) in enumerate(DIMS):
     for j, (xd, xu) in enumerate(DIMS):
         ax = axs[i, j]
@@ -58,6 +58,6 @@ for i, (yd, yu) in enumerate(DIMS):
         if i == k - 1: ax.set_xlabel(f"{xd} ({xu})", fontsize=8)
         if j == 0: ax.set_ylabel(f"{yd} ({yu})", fontsize=8)
 h, l = axs[1, 0].get_legend_handles_labels()
-fig.legend(h, l, loc="upper right", bbox_to_anchor=(.92, .9), fontsize=10, frameon=False)
+fig.legend(h, l, loc="upper right", bbox_to_anchor=(.95, .9), fontsize=10, frameon=False)
 fig.suptitle("Observed scales by movement type (filled: median, ~IQR)\nhollow: constant force from rest over L in T, from observed M, L, T", fontsize=11)
 fig.tight_layout(); fig.savefig("docs/combat/plots/movement_pairplot.png")

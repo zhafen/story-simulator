@@ -12,6 +12,8 @@ Each entry: (median, low, high).
 """
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, NullFormatter, LogLocator
+FMT = FuncFormatter(lambda v, _: f"{v:g}")
 DATA = {
     "punch":  dict(mass=(2.9, 1.3, 4.1), length=(0.6, 0.5, 0.7), time=(0.36, 0.22, 0.41),
                    energy=(160, 96, 228), force=(3640, 2910, 4380)),
@@ -41,6 +43,8 @@ for i, (yd, yu) in enumerate(DIMS):
             ax.errorbar(xm, ym, xerr=[[xm - xl], [xh - xm]], yerr=[[ym - yl], [yh - ym]],
                         fmt=MK[mv], color=COL[mv], ms=5, capsize=2, lw=1, label=mv)
         ax.set_xscale("log"); ax.set_yscale("log"); ax.tick_params(labelsize=7)
+        for a in (ax.xaxis, ax.yaxis):
+            a.set_major_locator(LogLocator(subs=(1, 2, 5))); a.set_major_formatter(FMT); a.set_minor_formatter(NullFormatter())
         if i == k - 1: ax.set_xlabel(f"{xd} ({xu})", fontsize=8)
         if j == 0: ax.set_ylabel(f"{yd} ({yu})", fontsize=8)
 h, l = axs[1, 0].get_legend_handles_labels()

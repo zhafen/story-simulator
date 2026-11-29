@@ -1,8 +1,7 @@
 """Pair plot of observed scales (median, ~IQR/16-84 range) per movement type.
 
-Strike values: docs/research (b1_b2, b3, aggregated_table). Walking, sprinting,
-jumping: textbook biomechanics values (general knowledge, NOT from the research
-reports; unverified). Definitions per movement:
+Strike values: docs/research (b1_b2, b3, aggregated_table). Walking, jogging: textbook biomechanics values (general knowledge, NOT from the research
+reports; unverified). Jog: ~2.8 m/s (2.5-3.3), cadence 160-180 steps/min. Definitions per movement:
   mass   = moving (effective) mass: measured effective limb mass for strikes, body mass otherwise
   length = fist/foot travel (strikes), step length (walk/sprint), CMJ jump height (jump)
   time   = start->contact (strikes), one step (walk/sprint), propulsive push-off (jump)
@@ -21,14 +20,12 @@ DATA = {
                    energy=(140, 35, 339), force=(1400, 1145, 7210)),
     "walk":   dict(mass=(75, 65, 90), length=(0.7, 0.6, 0.8), time=(0.55, 0.5, 0.6),
                    energy=(74, 54, 96), force=(850, 800, 900)),
-    "sprint": dict(mass=(75, 65, 90), length=(2.0, 1.6, 2.4), time=(0.22, 0.20, 0.25),
-                   energy=(3040, 1840, 4540), force=(2200, 1840, 2940)),
-    "jump":   dict(mass=(75, 65, 90), length=(0.40, 0.30, 0.55), time=(0.30, 0.20, 0.40),
-                   energy=(294, 221, 405), force=(1650, 1470, 1840)),
+    "jog":    dict(mass=(75, 65, 90), length=(1.0, 0.9, 1.2), time=(0.35, 0.32, 0.38),
+                   energy=(294, 234, 408), force=(1700, 1500, 1900)),
 }
 DIMS = [("mass", "kg"), ("length", "m"), ("time", "s"), ("energy", "J")]
-COL = dict(punch="#2b6cb0", kick="#c05621", walk="#2f855a", sprint="#805ad5", jump="#b7791f")
-MK = dict(punch="o", kick="s", walk="^", sprint="D", jump="v")
+COL = dict(punch="#2b6cb0", kick="#c05621", walk="#2f855a", jog="#805ad5")
+MK = dict(punch="o", kick="s", walk="^", jog="D")
 # Hollow markers: constant force from rest over the whole length L in time T
 # (no separate stroke length), using observed median M, L, T:
 #   a = 2L/T^2, F = 2ML/T^2, v_end = 2L/T, E = 2ML^2/T^2

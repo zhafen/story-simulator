@@ -71,3 +71,14 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   a one-turn lag.
 - Entities whose polls coincide decide simultaneously, without seeing each
   other's choices for that instant.
+
+## Working assumptions (v2, fresh 1-vs-3 encounter)
+- Reaction times: TDTFB t_r = 0.1 s, player t_r = 0.05 s (all poll together at t = 0).
+- Stores start full (player 3000 J, TDTFB 300 J); refill at P as before.
+- Steps: constant force over a step of L = 0.8 m. A step spends a chosen energy
+  E_s from the store; starting at speed v0 along the step direction, it ends at
+  v1 = √(v0² + 2E_s/m) and lasts T = 2L/(v0 + v1). From rest, 200 J → 0.74 s,
+  1000 J → 0.33 s.
+- Strikes: constant force from rest over limb travel D (punch 0.7 m, kick 1.0 m),
+  limb mass 4 kg: contact speed v = √(2E/4), time T = 2D/v (200 J: punch 0.14 s,
+  kick 0.20 s). Damage/knockback as in v1 (e = 0.2).

@@ -10,7 +10,9 @@ and one current action:
       T = 2D/v (v = sqrt(2E/4), D = 0.7 punch / 1.0 kick) if the target's centre is then
       within reach + 0.225 m body radius (punch 1.025 m, kick 1.225 m). Energy is paid
       at release. Damage = ½·μ·v_rel²·(1−e²), μ = 4M/(4+M), e = 0.2; v_rel = limb speed
-      + closing speed of the bodies. Target knocked back by (1+e)·4·v_rel/(4+M).
+      + closing speed of the bodies. Impulse J = (1+e)·μ·v_rel along the line of
+      centres: target knocked back by J/M, attacker recoils by J/m_attacker
+      (momentum conserved; attacker still takes no damage).
 Body–body contact (centres < 0.45 m, approaching): 1-D collision along the line of
 centres with e = 0.2; the dissipated energy is split equally as damage to both.
 """
@@ -53,8 +55,10 @@ def advance(S, t_end, log):
                     dmg = .5 * mu * vrel ** 2 * (1 - E_REST ** 2)
                     kb = (1 + E_REST) * LIMB_M * vrel / (LIMB_M + tg["m"])
                     tg["absorbed"] += dmg; tg["vel"] = [tg["vel"][0] + kb * n[0], tg["vel"][1] + kb * n[1]]
+                    rc = kb * tg["m"] / e["m"]  # equal and opposite impulse J = (1+e)·μ·v_rel on the attacker
+                    e["vel"] = [e["vel"][0] - rc * n[0], e["vel"][1] - rc * n[1]]
                     log.append(f"t={S['t']:.3f}: {name} {st['kind']} HITS {st['target']} ({st['E']:.0f} J, v_rel {vrel:.1f} m/s): "
-                               f"damage {dmg:.0f} J, knockback {kb:.2f} m/s; {st['target']} absorbed {tg['absorbed']:.0f}/{tg['H']:.0f} J")
+                               f"damage {dmg:.0f} J, knockback {kb:.2f} m/s, attacker recoil {rc:.2f} m/s; {st['target']} absorbed {tg['absorbed']:.0f}/{tg['H']:.0f} J")
                 else:
                     log.append(f"t={S['t']:.3f}: {name} {st['kind']} MISSES {st['target']} (distance {dist:.2f} m)")
                 e["strike"] = None

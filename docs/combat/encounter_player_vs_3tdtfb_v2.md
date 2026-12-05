@@ -73,9 +73,9 @@ t=0.400: TDTFB-2 action ['step', [0.05, -1], 300]
 t=0.400: TDTFB-3 action ['step', [0.2, 1.0], 300]
 t=0.400: player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 1.58 m)
 t=0.450: player PUNCHES TDTFB-1 with 2860 J (lands in 37 ms; distance 1.21 m)
-t=0.488: player punch HITS TDTFB-1 (2860 J, v_rel 45.6 m/s): damage 3814 J, knockback 2.46 m/s; TDTFB-1 absorbed 3814/1500 J
+t=0.488: player punch HITS TDTFB-1 (2860 J, v_rel 45.6 m/s): damage 3814 J, knockback 2.46 m/s, attacker recoil 2.46 m/s; TDTFB-1 absorbed 3814/1500 J
 t = 0.500 s
-  player   pos (+1.82, +0.00)  vel (+6.62, +0.00) |v| 6.62  KE 1861 J  store 300/3000  absorbed 0/15000  action ['idle']
+  player   pos (+1.79, +0.00)  vel (+4.16, +0.00) |v| 4.16  KE 735 J  store 300/3000  absorbed 0/15000  action ['idle']
   TDTFB-1  pos (+2.66, +0.00)  vel (+1.28, +0.00) |v| 1.28  KE 70 J  store 53/300  absorbed 3814/1500  action ['idle']  strike pending
   TDTFB-2  pos (+2.11, +1.62)  vel (-0.57, -1.43) |v| 1.54  KE 101 J  store 300/300  absorbed 0/1500  action ['step', [0.05, -1], 300]
   TDTFB-3  pos (+2.16, -1.57)  vel (-0.25, +1.69) |v| 1.71  KE 124 J  store 300/300  absorbed 0/1500  action ['step', [0.2, 1.0], 300]
@@ -84,8 +84,10 @@ t = 0.500 s
 
 ### Outcome so far (t = 0.50 s)
 - t = 0.45 s: player punches TDTFB-1 with 2860 J; lands at 0.488 s for 3814 J of
-  damage → TDTFB-1 defeated (3814 / 1500 J).
+  damage → TDTFB-1 defeated (3814 / 1500 J). Resolved as a two-body collision
+  with e = 0.2: impulse J = (1+e)·μ·v_rel ≈ 209 N·s knocks TDTFB-1 back by +2.46 m/s
+  and recoils the player by −2.46 m/s (6.6 → 4.2 m/s); the player takes no damage.
 - TDTFB-1 released a 300 J punch at 0.40 s that is still in flight (lands ~0.515 s);
-  the player is still closing at ~5 m/s on TDTFB-1's body (contact expected ~0.57 s).
+  the player is still closing at ~2.9 m/s on TDTFB-1's body.
 - Open rule question: does a strike already in flight still land if its thrower is
   defeated first?

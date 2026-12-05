@@ -34,7 +34,10 @@ for E, c in ENERGIES.items():
             d = strikes[s]
             ax.plot(d[xd], d[yd], mk, ms=10, mfc="none", mec=c, mew=1.2, label=f"{s}, {E} J")
 for ax, (xd, yd) in zip(axs, PAIRS):
-    if xd == "mass": ax.set_xscale("log")
+    if xd == "mass":
+        ax.set_xscale("log"); ax.set_xlim(3, 120)
+        ax.set_xticks([4, 10, 20, 50, 85]); ax.set_xticklabels(["4", "10", "20", "50", "85"])
+        ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.set_xlabel(f"{xd} ({UNIT[xd]})"); ax.set_ylabel(f"{yd} ({UNIT[yd]})")
     if yd == "time": ax.set_ylim(bottom=0)
     for sp in ("top", "right"): ax.spines[sp].set_visible(False)

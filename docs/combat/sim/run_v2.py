@@ -15,8 +15,10 @@ def player_policy(S, log):
     dx, dy = tg["pos"][0] - p["pos"][0], tg["pos"][1] - p["pos"][1]
     dist = math.hypot(dx, dy); n = unit((dx, dy))
     closing = (p["vel"][0] - tg["vel"][0]) * n[0] + (p["vel"][1] - tg["vel"][1]) * n[1]
-    E = p["store"]; v = math.sqrt(2 * E / LIMB_M); T = 2 * REACH["punch"][0] / v
-    if dist - closing * T <= REACH["punch"][1] + 0.225:
+    E = p["store"]; mr = p["m"] - LIMB_M
+    u = math.sqrt(2 * E / (LIMB_M * mr / p["m"])); T = 2 * REACH["punch"][0] / u
+    closing_after = closing - LIMB_M / p["m"] * u  # own body recoils when the fist is thrown
+    if dist - closing_after * T <= REACH["punch"][1] + 0.225 - 0.05:  # 5 cm safety margin
         act(S, "player", ("strike", "TDTFB-1", E, "punch"))
         log.append(f"t={S['t']:.3f}: player PUNCHES TDTFB-1 with {E:.0f} J (lands in {T*1000:.0f} ms; distance {dist:.2f} m)")
     else:

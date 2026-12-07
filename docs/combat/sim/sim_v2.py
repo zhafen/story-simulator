@@ -9,10 +9,13 @@ and one current action:
   ("strike", target, E, kind): limb (4 kg) released at the decision time; lands after
       T = 2D/v (v = sqrt(2E/4), D = 0.7 punch / 1.0 kick) if the target's centre is then
       within reach + 0.225 m body radius (punch 1.025 m, kick 1.225 m). Energy is paid
-      at release. Damage = ½·μ·v_rel²·(1−e²), μ = 4M/(4+M), e = 0.2; v_rel = limb speed
-      + closing speed of the bodies. Impulse J = (1+e)·μ·v_rel along the line of
-      centres: target knocked back by J/M, attacker recoils by J/m_attacker
-      (momentum conserved; attacker still takes no damage).
+      at release: E becomes relative KE between fist (4 kg) and the rest of the body,
+      so the body recoils as the fist is thrown. At landing the fist (ground velocity
+      fixed since release) collides with the target, e = 0.2: damage = energy lost
+      = ½·μ·v_rel²·(1−e²), μ = 4M/(4+M); the fist then merges back into the attacker
+      (energy lost there is absorbed by the attacker's arm, no damage). Momentum is
+      conserved throughout.
+Steps: pushing against current motion (braking/turning) costs energy too (|F·v|).
 Body–body contact (centres < 0.45 m, approaching): 1-D collision along the line of
 centres with e = 0.2; the dissipated energy is split equally as damage to both.
 """
@@ -35,7 +38,7 @@ def advance(S, t_end, log):
                 F = a[2] / STEP_L; d = unit(a[1])
                 vd = e["vel"][0] * d[0] + e["vel"][1] * d[1]
                 ax_, ay_ = F / e["m"] * d[0], F / e["m"] * d[1]
-                w = max(0.0, F * (vd + .5 * F / e["m"] * dt) * dt)
+                w = abs(F * (vd + .5 * F / e["m"] * dt) * dt)  # pushing against motion (braking/turning) also costs
                 w = min(w, e["store"], a[2] - e["work"])
                 e["store"] -= w; e["work"] += w
                 e["vel"] = [e["vel"][0] + ax_ * dt, e["vel"][1] + ay_ * dt]
@@ -51,15 +54,24 @@ def advance(S, t_end, log):
                 dist = math.hypot(dx, dy); n = unit((dx, dy))
                 closing = (e["vel"][0] - tg["vel"][0]) * n[0] + (e["vel"][1] - tg["vel"][1]) * n[1]
                 if dist <= reach + R_BODY:
-                    vrel = st["v"] + max(0.0, closing); mu = LIMB_M * tg["m"] / (LIMB_M + tg["m"])
-                    dmg = .5 * mu * vrel ** 2 * (1 - E_REST ** 2)
-                    kb = (1 + E_REST) * LIMB_M * vrel / (LIMB_M + tg["m"])
-                    tg["absorbed"] += dmg; tg["vel"] = [tg["vel"][0] + kb * n[0], tg["vel"][1] + kb * n[1]]
-                    rc = kb * tg["m"] / e["m"]  # equal and opposite impulse J = (1+e)·μ·v_rel on the attacker
-                    e["vel"] = [e["vel"][0] - rc * n[0], e["vel"][1] - rc * n[1]]
+                    vf = st["vf"]  # fist ground velocity (fixed since release)
+                    vrel = (vf[0] - tg["vel"][0]) * n[0] + (vf[1] - tg["vel"][1]) * n[1]
+                    mu = LIMB_M * tg["m"] / (LIMB_M + tg["m"])
+                    dmg = .5 * mu * vrel ** 2 * (1 - E_REST ** 2) if vrel > 0 else 0.0
+                    J = (1 + E_REST) * mu * max(vrel, 0.0)
+                    tg["absorbed"] += dmg; tg["vel"] = [tg["vel"][0] + J / tg["m"] * n[0], tg["vel"][1] + J / tg["m"] * n[1]]
+                    vf2 = [vf[0] - J / LIMB_M * n[0], vf[1] - J / LIMB_M * n[1]]
+                    mr = e["m"] - LIMB_M  # arm stops the fist relative to the body (absorbed by attacker, no damage)
+                    vm = [(mr * e["vel"][k] + LIMB_M * vf2[k]) / e["m"] for k in (0, 1)]
+                    arm = .5 * (mr * (e["vel"][0]**2 + e["vel"][1]**2) + LIMB_M * (vf2[0]**2 + vf2[1]**2)) - .5 * e["m"] * (vm[0]**2 + vm[1]**2)
+                    e["vel"] = vm
                     log.append(f"t={S['t']:.3f}: {name} {st['kind']} HITS {st['target']} ({st['E']:.0f} J, v_rel {vrel:.1f} m/s): "
-                               f"damage {dmg:.0f} J, knockback {kb:.2f} m/s, attacker recoil {rc:.2f} m/s; {st['target']} absorbed {tg['absorbed']:.0f}/{tg['H']:.0f} J")
+                               f"damage {dmg:.0f} J (= collision energy loss, e=0.2), impulse {J:.0f} N·s, target Δv +{J/tg['m']:.2f} m/s, "
+                               f"{arm:.0f} J absorbed by attacker's arm; {name} now {math.hypot(*vm):.2f} m/s; "
+                               f"{st['target']} absorbed {tg['absorbed']:.0f}/{tg['H']:.0f} J")
                 else:
+                    mr = e["m"] - LIMB_M; vf = st["vf"]
+                    e["vel"] = [(mr * e["vel"][k] + LIMB_M * vf[k]) / e["m"] for k in (0, 1)]  # fist returns, momentum back to body
                     log.append(f"t={S['t']:.3f}: {name} {st['kind']} MISSES {st['target']} (distance {dist:.2f} m)")
                 e["strike"] = None
         # body contacts
@@ -85,8 +97,14 @@ def act(S, name, action):
     if action[0] == "strike":
         _, target, E_, kind = action
         E_ = min(E_, e["store"]); e["store"] -= E_
-        v = math.sqrt(2 * E_ / LIMB_M); D = REACH[kind][0]
-        e["strike"] = dict(target=target, E=E_, kind=kind, v=v, land=S["t"] + 2 * D / v)
+        tg = S["ents"][target]
+        d = unit((tg["pos"][0] - e["pos"][0], tg["pos"][1] - e["pos"][1]))
+        mr = e["m"] - LIMB_M; mu_fb = LIMB_M * mr / e["m"]
+        u = math.sqrt(2 * E_ / mu_fb)  # fist speed relative to the body
+        vf = [e["vel"][k] + mr / e["m"] * u * d[k] for k in (0, 1)]
+        e["vel"] = [e["vel"][k] - LIMB_M / e["m"] * u * d[k] for k in (0, 1)]  # body recoils as the fist is thrown
+        D = REACH[kind][0]
+        e["strike"] = dict(target=target, E=E_, kind=kind, v=u, vf=vf, land=S["t"] + 2 * D / u)
         e["action"] = ["idle"]
     else:
         e["action"] = list(action); e["work"] = 0.0

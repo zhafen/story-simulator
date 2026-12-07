@@ -1,0 +1,189 @@
+<title>Combat Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analysis tool for a hand-simulated fight
+   IDEA a coach's replay board: the overhead pitch with chalked paths, scrubbed like game tape
+   PICTURE the top-down arena, trails up to the playhead, bodies, velocity arrows, punch release marks
+   COLOUR white sheet, ink #13242e, player blue, dummies brick, release magenta
+   TYPE Overpass 800 + Overpass
+   LAYOUT laptop: arena left (~2/3), state panel right, timeline under arena; phone: title, arena, timeline, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--pl:light-dark(#1f5fbf,#6ea6ff);--du:light-dark(#c4501b,#ff8a55);--rel:light-dark(#d6127e,#ff4fae);--ko:light-dark(#9aa4a9,#5b6a71)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:min(62vh,560px);min-height:320px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Overpass,sans-serif;paint-order:stroke;stroke:var(--sheet);stroke-width:4px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+button.rel{color:var(--rel);border-color:var(--rel)}
+.clock{font:800 28px Overpass,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+.track{position:relative;margin-top:14px;padding-top:22px}
+.ticks{position:absolute;left:0;right:0;top:0;height:20px}
+.ticks i{position:absolute;bottom:0;width:1px;background:var(--line)}
+.ticks i.d{height:12px;background:var(--mute)}.ticks i.p{height:6px}
+.ticks b{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--rel);cursor:pointer;border:0}
+.ticks b.hit{background:var(--ink)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pl)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:13px;margin-top:4px}
+.ent{border-top:1px solid var(--line);padding:12px 0}
+.ent h3{margin:0 0 4px;font-size:17px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.ent h3 span{font-weight:400;color:var(--mute);font-size:14px;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 8px;font-size:13px;color:var(--mute)}
+.kv div b{display:block;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr) 6.5em;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.meter .m{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter .m i{display:block;height:100%}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log{list-style:none;margin:0;padding:0;font-size:14px;max-height:360px;overflow-y:auto;border-bottom:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:6px 4px;border-top:1px solid var(--line);cursor:pointer}
+.log li:hover{background:var(--sheet)}.log li.past{color:var(--ink)}.log li.fut{color:var(--mute)}
+.log li em{font-style:normal;font-variant-numeric:tabular-nums}
+.log li.release{color:var(--rel)}
+h2{font-size:20px;font-weight:800;margin:28px 0 6px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+
+<div class="band">
+  <h1>Player vs three TDTFBs</h1>
+  <p class="sub" id="sub">Replay of the simulated encounter. Drag the playhead to rewind; trails show each path up to that instant, and magenta marks show where and when each punch was released.</p>
+  <div class="grid">
+    <div>
+      <div class="fig" id="fig"><svg id="arena" role="img" aria-label="Top-down arena"></svg></div>
+      <div class="track">
+        <div class="ticks" id="ticks"></div>
+        <input type="range" id="t" min="0" max="100" step="1" value="0" aria-label="Time">
+      </div>
+      <div class="legend"><span>tall tick: TDTFB poll (0.1 s)</span><span>short tick: player poll (0.05 s)</span><span style="color:var(--rel)">● punch released</span><span>● punch landed or missed</span></div>
+      <div class="bar">
+        <button id="play">Play</button>
+        <button id="prev" aria-label="Previous poll">◀ poll</button>
+        <button id="next" aria-label="Next poll">poll ▶</button>
+        <button id="jrel" class="rel">Jump to punch release</button>
+        <label style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ghost" checked> show full path</label>
+        <div class="clock" id="clock">0.000 s</div>
+      </div>
+    </div>
+    <div>
+      <div id="ents"></div>
+      <h2>Events</h2>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+
+<script>
+{
+const D = {"params":{"player":{"m":85.0,"P":6000,"cap":3000,"H":15000,"tr":0.05},"TDTFB-1":{"m":85.0,"P":600,"cap":300,"H":1500,"tr":0.1},"TDTFB-2":{"m":85.0,"P":600,"cap":300,"H":1500,"tr":0.1},"TDTFB-3":{"m":85.0,"P":600,"cap":300,"H":1500,"tr":0.1}},"frames":[{"t":0.0,"e":{"player":[0,0,0.0,0.0,3000,0.0],"TDTFB-1":[3.0,0,0.0,0.0,300,0.0],"TDTFB-2":[2.3,1.93,0.0,0.0,300,0.0],"TDTFB-3":[2.3,-1.93,0.0,0.0,300,0.0]}},{"t":0.005,"e":{"player":[0.0002,0.0,0.074,0.0,3000,0.0],"TDTFB-1":[3.0,0.0,-0.015,0.0,300,0.0],"TDTFB-2":[2.3,1.93,-0.011,-0.009,300,0.0],"TDTFB-3":[2.3,-1.93,-0.011,0.009,300,0.0]}},{"t":0.01,"e":{"player":[0.0008,0.0,0.147,0.0,3000,0.0],"TDTFB-1":[2.9998,0.0,-0.029,0.0,300,0.0],"TDTFB-2":[2.2999,1.9299,-0.023,-0.019,300,0.0],"TDTFB-3":[2.2999,-1.9299,-0.023,0.019,300,0.0]}},{"t":0.015,"e":{"player":[0.0018,0.0,0.221,0.0,3000,0.0],"TDTFB-1":[2.9996,0.0,-0.044,0.0,300,0.0],"TDTFB-2":[2.2997,1.9298,-0.034,-0.028,300,0.0],"TDTFB-3":[2.2997,-1.9298,-0.034,0.028,300,0.0]}},{"t":0.02,"e":{"player":[0.0031,0.0,0.294,0.0,3000,0.0],"TDTFB-1":[2.9994,0.0,-0.059,0.0,300,0.0],"TDTFB-2":[2.2995,1.9296,-0.045,-0.038,300,0.0],"TDTFB-3":[2.2995,-1.9296,-0.045,0.038,300,0.0]}},{"t":0.025,"e":{"player":[0.0048,0.0,0.368,0.0,3000,0.0],"TDTFB-1":[2.999,0.0,-0.074,0.0,300,0.0],"TDTFB-2":[2.2993,1.9294,-0.056,-0.047,300,0.0],"TDTFB-3":[2.2993,-1.9294,-0.056,0.047,300,0.0]}},{"t":0.03,"e":{"player":[0.0068,0.0,0.441,0.0,3000,0.0],"TDTFB-1":[2.9986,0.0,-0.088,0.0,300,0.0],"TDTFB-2":[2.299,1.9291,-0.068,-0.057,300,0.0],"TDTFB-3":[2.299,-1.9291,-0.068,0.057,300,0.0]}},{"t":0.035,"e":{"player":[0.0093,0.0,0.515,0.0,3000,0.0],"TDTFB-1":[2.9981,0.0,-0.103,0.0,300,0.0],"TDTFB-2":[2.2986,1.9288,-0.079,-0.066,300,0.0],"TDTFB-3":[2.2986,-1.9288,-0.079,0.066,300,0.0]}},{"t":0.04,"e":{"player":[0.0121,0.0,0.588,0.0,3000,0.0],"TDTFB-1":[2.9976,0.0,-0.118,0.0,300,0.0],"TDTFB-2":[2.2982,1.9285,-0.09,-0.076,300,0.0],"TDTFB-3":[2.2982,-1.9284,-0.09,0.076,300,0.0]}},{"t":0.045,"e":{"player":[0.0152,0.0,0.662,0.0,3000,0.0],"TDTFB-1":[2.997,0.0,-0.132,0.0,300,0.0],"TDTFB-2":[2.2977,1.928,-0.101,-0.085,300,0.0],"TDTFB-3":[2.2977,-1.928,-0.101,0.085,300,0.0]}},{"t":0.05,"e":{"player":[0.0187,0.0,0.735,0.0,3000,0.0],"TDTFB-1":[2.9963,0.0,-0.147,0.0,300,0.0],"TDTFB-2":[2.2971,1.9276,-0.113,-0.094,300,0.0],"TDTFB-3":[2.2971,-1.9276,-0.113,0.095,300,0.0]}},{"t":0.055,"e":{"player":[0.0226,0.0,0.809,0.0,3000,0.0],"TDTFB-1":[2.9955,0.0,-0.162,0.0,300,0.0],"TDTFB-2":[2.2965,1.9271,-0.124,-0.104,300,0.0],"TDTFB-3":[2.2965,-1.9271,-0.124,0.104,300,0.0]}},{"t":0.06,"e":{"player":[0.0269,0.0,0.882,0.0,3000,0.0],"TDTFB-1":[2.9946,0.0,-0.176,0.0,300,0.0],"TDTFB-2":[2.2959,1.9265,-0.135,-0.113,300,0.0],"TDTFB-3":[2.2959,-1.9265,-0.135,0.113,300,0.0]}},{"t":0.065,"e":{"player":[0.0315,0.0,0.956,0.0,3000,0.0],"TDTFB-1":[2.9937,0.0,-0.191,0.0,300,0.0],"TDTFB-2":[2.2952,1.9259,-0.147,-0.123,300,0.0],"TDTFB-3":[2.2952,-1.9259,-0.146,0.123,300,0.0]}},{"t":0.07,"e":{"player":[0.0365,0.0,1.029,0.0,3000,0.0],"TDTFB-1":[2.9927,0.0,-0.206,0.0,300,0.0],"TDTFB-2":[2.2944,1.9253,-0.158,-0.132,300,0.0],"TDTFB-3":[2.2944,-1.9253,-0.158,0.132,300,0.0]}},{"t":0.075,"e":{"player":[0.0419,0.0,1.103,0.0,3000,0.0],"TDTFB-1":[2.9916,0.0,-0.221,0.0,300,0.0],"TDTFB-2":[2.2936,1.9246,-0.169,-0.142,300,0.0],"TDTFB-3":[2.2936,-1.9246,-0.169,0.142,300,0.0]}},{"t":0.08,"e":{"player":[0.0476,0.0,1.176,0.0,3000,0.0],"TDTFB-1":[2.9905,0.0,-0.235,0.0,300,0.0],"TDTFB-2":[2.2927,1.9239,-0.18,-0.151,300,0.0],"TDTFB-3":[2.2927,-1.9239,-0.18,0.151,300,0.0]}},{"t":0.085,"e":{"player":[0.0537,0.0,1.25,0.0,3000,0.0],"TDTFB-1":[2.9893,0.0,-0.25,0.0,300,0.0],"TDTFB-2":[2.2918,1.9231,-0.192,-0.161,300,0.0],"TDTFB-3":[2.2918,-1.9231,-0.191,0.161,300,0.0]}},{"t":0.09,"e":{"player":[0.0602,0.0,1.324,0.0,3000,0.0],"TDTFB-1":[2.988,0.0,-0.265,0.0,300,0.0],"TDTFB-2":[2.2908,1.9223,-0.203,-0.17,300,0.0],"TDTFB-3":[2.2908,-1.9223,-0.203,0.17,300,0.0]}},{"t":0.095,"e":{"player":[0.0671,0.0,1.397,0.0,3000,0.0],"TDTFB-1":[2.9866,0.0,-0.279,0.0,300,0.0],"TDTFB-2":[2.2897,1.9214,-0.214,-0.18,300,0.0],"TDTFB-3":[2.2897,-1.9214,-0.214,0.18,300,0.0]}},{"t":0.1,"e":{"player":[0.0743,0.0,1.471,0.0,3000,0.0],"TDTFB-1":[2.9851,0.0,-0.294,0.0,300,0.0],"TDTFB-2":[2.2886,1.9205,-0.225,-0.189,300,0.0],"TDTFB-3":[2.2886,-1.9205,-0.225,0.189,300,0.0]}},{"t":0.105,"e":{"player":[0.0818,0.0,1.544,0.0,3000,0.0],"TDTFB-1":[2.9836,0.0,-0.309,0.0,300,0.0],"TDTFB-2":[2.2875,1.9195,-0.232,-0.202,300,0.0],"TDTFB-3":[2.2875,-1.9195,-0.233,0.206,300,0.0]}},{"t":0.11,"e":{"player":[0.0898,0.0,1.618,0.0,3000,0.0],"TDTFB-1":[2.982,0.0,-0.324,0.0,300,0.0],"TDTFB-2":[2.2863,1.9184,-0.238,-0.216,300,0.0],"TDTFB-3":[2.2863,-1.9184,-0.241,0.222,300,0.0]}},{"t":0.115,"e":{"player":[0.0981,0.0,1.691,0.0,3000,0.0],"TDTFB-1":[2.9804,0.0,-0.338,0.0,300,0.0],"TDTFB-2":[2.2851,1.9173,-0.244,-0.229,300,0.0],"TDTFB-3":[2.2851,-1.9172,-0.248,0.239,300,0.0]}},{"t":0.12,"e":{"player":[0.1068,0.0,1.765,0.0,3000,0.0],"TDTFB-1":[2.9786,0.0,-0.353,0.0,300,0.0],"TDTFB-2":[2.2839,1.9161,-0.25,-0.242,300,0.0],"TDTFB-3":[2.2838,-1.916,-0.256,0.256,300,0.0]}},{"t":0.125,"e":{"player":[0.1158,0.0,1.838,0.0,3000,0.0],"TDTFB-1":[2.9768,0.0,-0.368,0.0,300,0.0],"TDTFB-2":[2.2826,1.9149,-0.256,-0.256,300,0.0],"TDTFB-3":[2.2825,-1.9146,-0.264,0.273,300,0.0]}},{"t":0.13,"e":{"player":[0.1252,0.0,1.912,0.0,3000,0.0],"TDTFB-1":[2.975,0.0,-0.382,0.0,300,0.0],"TDTFB-2":[2.2813,1.9135,-0.262,-0.269,300,0.0],"TDTFB-3":[2.2811,-1.9132,-0.271,0.289,300,0.0]}},{"t":0.135,"e":{"player":[0.135,0.0,1.985,0.0,3000,0.0],"TDTFB-1":[2.973,0.0,-0.397,0.0,300,0.0],"TDTFB-2":[2.28,1.9122,-0.269,-0.282,300,0.0],"TDTFB-3":[2.2798,-1.9117,-0.279,0.306,300,0.0]}},{"t":0.14,"e":{"player":[0.1451,0.0,2.059,0.0,3000,0.0],"TDTFB-1":[2.971,0.0,-0.412,0.0,300,0.0],"TDTFB-2":[2.2786,1.9107,-0.275,-0.296,300,0.0],"TDTFB-3":[2.2783,-1.9101,-0.287,0.323,300,0.0]}},{"t":0.145,"e":{"player":[0.1557,0.0,2.132,0.0,3000,0.0],"TDTFB-1":[2.9689,0.0,-0.426,0.0,300,0.0],"TDTFB-2":[2.2772,1.9092,-0.281,-0.309,300,0.0],"TDTFB-3":[2.2769,-1.9085,-0.295,0.339,300,0.0]}},{"t":0.15,"e":{"player":[0.1665,0.0,2.206,0.0,3000,0.0],"TDTFB-1":[2.9667,0.0,-0.441,0.0,300,0.0],"TDTFB-2":[2.2758,1.9076,-0.287,-0.322,300,0.0],"TDTFB-3":[2.2754,-1.9067,-0.302,0.356,300,0.0]}},{"t":0.155,"e":{"player":[0.1778,0.0,2.279,0.0,3000,0.0],"TDTFB-1":[2.9644,0.0,-0.456,0.0,300,0.0],"TDTFB-2":[2.2743,1.906,-0.293,-0.336,300,0.0],"TDTFB-3":[2.2739,-1.9049,-0.31,0.373,300,0.0]}},{"t":0.16,"e":{"player":[0.1894,0.0,2.353,0.0,3000,0.0],"TDTFB-1":[2.9621,0.0,-0.471,0.0,300,0.0],"TDTFB-2":[2.2728,1.9042,-0.299,-0.349,300,0.0],"TDTFB-3":[2.2723,-1.903,-0.318,0.389,300,0.0]}},{"t":0.165,"e":{"player":[0.2014,0.0,2.426,0.0,3000,0.0],"TDTFB-1":[2.9597,0.0,-0.485,0.0,300,0.0],"TDTFB-2":[2.2713,1.9024,-0.306,-0.363,300,0.0],"TDTFB-3":[2.2707,-1.901,-0.325,0.406,300,0.0]}},{"t":0.17,"e":{"player":[0.2137,0.0,2.5,0.0,3000,0.0],"TDTFB-1":[2.9573,0.0,-0.5,0.0,300,0.0],"TDTFB-2":[2.2698,1.9006,-0.312,-0.376,300,0.0],"TDTFB-3":[2.269,-1.8989,-0.333,0.423,300,0.0]}},{"t":0.175,"e":{"player":[0.2265,0.0,2.574,0.0,3000,0.0],"TDTFB-1":[2.9547,0.0,-0.515,0.0,300,0.0],"TDTFB-2":[2.2682,1.8987,-0.318,-0.389,300,0.0],"TDTFB-3":[2.2673,-1.8968,-0.341,0.439,300,0.0]}},{"t":0.18,"e":{"player":[0.2396,0.0,2.647,0.0,3000,0.0],"TDTFB-1":[2.9521,0.0,-0.529,0.0,300,0.0],"TDTFB-2":[2.2666,1.8967,-0.324,-0.403,300,0.0],"TDTFB-3":[2.2656,-1.8945,-0.349,0.456,300,0.0]}},{"t":0.185,"e":{"player":[0.253,0.0,2.721,0.0,3000,0.0],"TDTFB-1":[2.9494,0.0,-0.544,0.0,300,0.0],"TDTFB-2":[2.265,1.8946,-0.33,-0.416,300,0.0],"TDTFB-3":[2.2638,-1.8922,-0.356,0.473,300,0.0]}},{"t":0.19,"e":{"player":[0.2668,0.0,2.794,0.0,3000,0.0],"TDTFB-1":[2.9466,0.0,-0.559,0.0,300,0.0],"TDTFB-2":[2.2633,1.8925,-0.336,-0.429,300,0.0],"TDTFB-3":[2.262,-1.8898,-0.364,0.49,300,0.0]}},{"t":0.195,"e":{"player":[0.281,0.0,2.868,0.0,3000,0.0],"TDTFB-1":[2.9438,0.0,-0.574,0.0,300,0.0],"TDTFB-2":[2.2616,1.8903,-0.342,-0.443,300,0.0],"TDTFB-3":[2.2602,-1.8873,-0.372,0.506,300,0.0]}},{"t":0.2,"e":{"player":[0.2956,0.0,2.941,0.0,3000,0.0],"TDTFB-1":[2.9409,0.0,-0.588,0.0,300,0.0],"TDTFB-2":[2.2599,1.8881,-0.349,-0.456,300,0.0],"TDTFB-3":[2.2583,-1.8847,-0.379,0.523,300,0.0]}},{"t":0.205,"e":{"player":[0.3105,0.0,3.015,0.0,3000,0.0],"TDTFB-1":[2.9379,0.0,-0.603,0.0,300,0.0],"TDTFB-2":[2.2581,1.8858,-0.355,-0.469,300,0.0],"TDTFB-3":[2.2564,-1.882,-0.377,0.537,300,0.0]}},{"t":0.21,"e":{"player":[0.3258,0.0,3.088,0.0,3000,0.0],"TDTFB-1":[2.9348,0.0,-0.618,0.0,300,0.0],"TDTFB-2":[2.2563,1.8834,-0.361,-0.483,300,0.0],"TDTFB-3":[2.2545,-1.8793,-0.375,0.552,300,0.0]}},{"t":0.215,"e":{"player":[0.3415,0.0,3.162,0.0,3000,0.0],"TDTFB-1":[2.9317,0.0,-0.632,0.0,300,0.0],"TDTFB-2":[2.2545,1.8809,-0.367,-0.496,300,0.0],"TDTFB-3":[2.2527,-1.8765,-0.373,0.567,300,0.0]}},{"t":0.22,"e":{"player":[0.3575,0.0,3.235,0.0,3000,0.0],"TDTFB-1":[2.9285,0.0,-0.647,0.0,300,0.0],"TDTFB-2":[2.2526,1.8784,-0.373,-0.509,300,0.0],"TDTFB-3":[2.2508,-1.8736,-0.371,0.581,300,0.0]}},{"t":0.225,"e":{"player":[0.3739,0.0,3.309,0.0,3000,0.0],"TDTFB-1":[2.9252,0.0,-0.662,0.0,300,0.0],"TDTFB-2":[2.2507,1.8758,-0.379,-0.523,300,0.0],"TDTFB-3":[2.249,-1.8707,-0.368,0.596,300,0.0]}},{"t":0.23,"e":{"player":[0.3907,0.0,3.382,0.0,3000,0.0],"TDTFB-1":[2.9219,0.0,-0.676,0.0,300,0.0],"TDTFB-2":[2.2488,1.8732,-0.386,-0.536,300,0.0],"TDTFB-3":[2.2471,-1.8676,-0.366,0.61,300,0.0]}},{"t":0.235,"e":{"player":[0.4078,0.0,3.456,0.0,3000,0.0],"TDTFB-1":[2.9184,0.0,-0.691,0.0,300,0.0],"TDTFB-2":[2.2469,1.8704,-0.392,-0.549,300,0.0],"TDTFB-3":[2.2453,-1.8645,-0.364,0.625,300,0.0]}},{"t":0.24,"e":{"player":[0.4253,0.0,3.529,0.0,3000,0.0],"TDTFB-1":[2.9149,0.0,-0.706,0.0,300,0.0],"TDTFB-2":[2.2449,1.8676,-0.398,-0.563,300,0.0],"TDTFB-3":[2.2435,-1.8614,-0.362,0.639,300,0.0]}},{"t":0.245,"e":{"player":[0.4432,0.0,3.603,0.0,3000,0.0],"TDTFB-1":[2.9114,0.0,-0.721,0.0,300,0.0],"TDTFB-2":[2.2429,1.8648,-0.404,-0.576,300,0.0],"TDTFB-3":[2.2417,-1.8581,-0.36,0.654,300,0.0]}},{"t":0.25,"e":{"player":[0.4614,0.0,3.676,0.0,3000,0.0],"TDTFB-1":[2.9077,0.0,-0.735,0.0,300,0.0],"TDTFB-2":[2.2409,1.8619,-0.41,-0.59,300,0.0],"TDTFB-3":[2.2399,-1.8548,-0.358,0.668,300,0.0]}},{"t":0.255,"e":{"player":[0.48,0.0,3.75,0.0,3000,0.0],"TDTFB-1":[2.904,0.0,-0.75,0.0,300,0.0],"TDTFB-2":[2.2388,1.8589,-0.416,-0.603,300,0.0],"TDTFB-3":[2.2381,-1.8514,-0.355,0.683,300,0.0]}},{"t":0.26,"e":{"player":[0.499,0.0,3.824,0.0,3000,0.0],"TDTFB-1":[2.9002,0.0,-0.765,0.0,300,0.0],"TDTFB-2":[2.2367,1.8558,-0.423,-0.616,300,0.0],"TDTFB-3":[2.2364,-1.848,-0.353,0.697,300,0.0]}},{"t":0.265,"e":{"player":[0.5183,0.0,3.897,0.0,3000,0.0],"TDTFB-1":[2.8963,0.0,-0.779,0.0,300,0.0],"TDTFB-2":[2.2345,1.8527,-0.429,-0.63,300,0.0],"TDTFB-3":[2.2346,-1.8445,-0.351,0.712,300,0.0]}},{"t":0.27,"e":{"player":[0.538,0.0,3.971,0.0,3000,0.0],"TDTFB-1":[2.8924,0.0,-0.794,0.0,300,0.0],"TDTFB-2":[2.2324,1.8495,-0.435,-0.643,300,0.0],"TDTFB-3":[2.2328,-1.8409,-0.349,0.727,300,0.0]}},{"t":0.275,"e":{"player":[0.5581,0.0,4.044,0.0,3000,0.0],"TDTFB-1":[2.8884,0.0,-0.809,0.0,300,0.0],"TDTFB-2":[2.2302,1.8463,-0.441,-0.656,300,0.0],"TDTFB-3":[2.2311,-1.8372,-0.347,0.741,300,0.0]}},{"t":0.28,"e":{"player":[0.5785,0.0,4.118,0.0,3000,0.0],"TDTFB-1":[2.8843,0.0,-0.824,0.0,300,0.0],"TDTFB-2":[2.228,1.8429,-0.447,-0.67,300,0.0],"TDTFB-3":[2.2294,-1.8334,-0.344,0.756,300,0.0]}},{"t":0.285,"e":{"player":[0.5993,0.0,4.191,0.0,3000,0.0],"TDTFB-1":[2.8801,0.0,-0.838,0.0,300,0.0],"TDTFB-2":[2.2257,1.8396,-0.453,-0.683,300,0.0],"TDTFB-3":[2.2277,-1.8296,-0.342,0.77,300,0.0]}},{"t":0.29,"e":{"player":[0.6205,0.0,4.265,0.0,3000,0.0],"TDTFB-1":[2.8759,0.0,-0.853,0.0,300,0.0],"TDTFB-2":[2.2234,1.8361,-0.46,-0.696,300,0.0],"TDTFB-3":[2.226,-1.8257,-0.34,0.785,300,0.0]}},{"t":0.295,"e":{"player":[0.6421,0.0,4.338,0.0,3000,0.0],"TDTFB-1":[2.8716,0.0,-0.868,0.0,300,0.0],"TDTFB-2":[2.2211,1.8326,-0.466,-0.71,300,0.0],"TDTFB-3":[2.2243,-1.8217,-0.338,0.799,300,0.0]}},{"t":0.3,"e":{"player":[0.664,0.0,4.412,0.0,3000,0.0],"TDTFB-1":[2.8672,0.0,-0.882,0.0,300,0.0],"TDTFB-2":[2.2188,1.829,-0.472,-0.723,300,0.0],"TDTFB-3":[2.2226,-1.8177,-0.336,0.814,300,0.0]}},{"t":0.305,"e":{"player":[0.6862,0.0,4.485,0.0,3000,0.0],"TDTFB-1":[2.8628,0.0,-0.897,0.0,300,0.0],"TDTFB-2":[2.2164,1.8253,-0.478,-0.736,300,0.0],"TDTFB-3":[2.2209,-1.8136,-0.336,0.836,300,0.0]}},{"t":0.31,"e":{"player":[0.7089,0.0,4.559,0.0,3000,0.0],"TDTFB-1":[2.8582,0.0,-0.912,0.0,300,0.0],"TDTFB-2":[2.214,1.8216,-0.484,-0.75,300,0.0],"TDTFB-3":[2.2192,-1.8093,-0.336,0.858,300,0.0]}},{"t":0.315,"e":{"player":[0.7319,0.0,4.632,0.0,3000,0.0],"TDTFB-1":[2.8536,0.0,-0.926,0.0,300,0.0],"TDTFB-2":[2.2115,1.8178,-0.49,-0.763,300,0.0],"TDTFB-3":[2.2176,-1.805,-0.336,0.88,300,0.0]}},{"t":0.32,"e":{"player":[0.7553,0.0,4.706,0.0,3000,0.0],"TDTFB-1":[2.8489,0.0,-0.941,0.0,300,0.0],"TDTFB-2":[2.2091,1.814,-0.497,-0.776,300,0.0],"TDTFB-3":[2.2159,-1.8005,-0.336,0.902,300,0.0]}},{"t":0.325,"e":{"player":[0.779,0.0,4.779,0.0,3000,0.0],"TDTFB-1":[2.8442,0.0,-0.956,0.0,300,0.0],"TDTFB-2":[2.2066,1.81,-0.503,-0.79,300,0.0],"TDTFB-3":[2.2142,-1.7959,-0.336,0.924,300,0.0]}},{"t":0.33,"e":{"player":[0.8032,0.0,4.853,0.0,2999.9,0.0],"TDTFB-1":[2.8394,0.0,-0.971,0.0,300,0.0],"TDTFB-2":[2.204,1.8061,-0.509,-0.803,300,0.0],"TDTFB-3":[2.2125,-1.7912,-0.336,0.946,300,0.0]}},{"t":0.335,"e":{"player":[0.8276,0.0,4.926,0.0,2999.3,0.0],"TDTFB-1":[2.8345,0.0,-0.985,0.0,300,0.0],"TDTFB-2":[2.2015,1.802,-0.515,-0.817,300,0.0],"TDTFB-3":[2.2108,-1.7864,-0.336,0.968,300,0.0]}},{"t":0.34,"e":{"player":[0.8525,0.0,5.0,0.0,2998.3,0.0],"TDTFB-1":[2.8295,0.0,-1.0,0.0,300,0.0],"TDTFB-2":[2.1989,1.7979,-0.521,-0.83,300,0.0],"TDTFB-3":[2.2092,-1.7815,-0.336,0.99,300,0.0]}},{"t":0.345,"e":{"player":[0.8777,0.0,5.074,0.0,2996.8,0.0],"TDTFB-1":[2.8245,0.0,-1.015,0.0,300,0.0],"TDTFB-2":[2.1963,1.7937,-0.527,-0.843,300,0.0],"TDTFB-3":[2.2075,-1.7765,-0.336,1.012,300,0.0]}},{"t":0.35,"e":{"player":[0.9033,0.0,5.147,0.0,2994.9,0.0],"TDTFB-1":[2.8193,0.0,-1.029,0.0,300,0.0],"TDTFB-2":[2.1936,1.7894,-0.534,-0.857,300,0.0],"TDTFB-3":[2.2058,-1.7714,-0.336,1.034,300,0.0]}},{"t":0.355,"e":{"player":[0.9293,0.0,5.221,0.0,2992.5,0.0],"TDTFB-1":[2.8141,0.0,-1.044,0.0,300,0.0],"TDTFB-2":[2.1909,1.7851,-0.54,-0.87,300,0.0],"TDTFB-3":[2.2041,-1.7662,-0.336,1.056,300,0.0]}},{"t":0.36,"e":{"player":[0.9556,0.0,5.294,0.0,2989.6,0.0],"TDTFB-1":[2.8089,0.0,-1.059,0.0,300,0.0],"TDTFB-2":[2.1882,1.7807,-0.546,-0.883,300,0.0],"TDTFB-3":[2.2024,-1.7608,-0.336,1.078,300,0.0]}},{"t":0.365,"e":{"player":[0.9823,0.0,5.368,0.0,2986.3,0.0],"TDTFB-1":[2.8035,0.0,-1.074,0.0,300,0.0],"TDTFB-2":[2.1854,1.7763,-0.552,-0.897,300,0.0],"TDTFB-3":[2.2008,-1.7553,-0.336,1.101,300,0.0]}},{"t":0.37,"e":{"player":[1.0093,0.0,5.441,0.0,2982.5,0.0],"TDTFB-1":[2.7981,0.0,-1.088,0.0,300,0.0],"TDTFB-2":[2.1827,1.7717,-0.558,-0.91,300,0.0],"TDTFB-3":[2.1991,-1.7498,-0.336,1.123,300,0.0]}},{"t":0.375,"e":{"player":[1.0368,0.0,5.515,0.0,2978.3,0.0],"TDTFB-1":[2.7926,0.0,-1.103,0.0,300,0.0],"TDTFB-2":[2.1799,1.7672,-0.564,-0.923,300,0.0],"TDTFB-3":[2.1974,-1.7441,-0.336,1.145,300,0.0]}},{"t":0.38,"e":{"player":[1.0646,0.0,5.588,0.0,2973.6,0.0],"TDTFB-1":[2.7871,0.0,-1.118,0.0,300,0.0],"TDTFB-2":[2.177,1.7625,-0.57,-0.937,300,0.0],"TDTFB-3":[2.1957,-1.7383,-0.336,1.167,300,0.0]}},{"t":0.385,"e":{"player":[1.0927,0.0,5.662,0.0,2968.4,0.0],"TDTFB-1":[2.7815,0.0,-1.132,0.0,300,0.0],"TDTFB-2":[2.1741,1.7578,-0.577,-0.95,300,0.0],"TDTFB-3":[2.1941,-1.7324,-0.336,1.189,300,0.0]}},{"t":0.39,"e":{"player":[1.1212,0.0,5.735,0.0,2962.8,0.0],"TDTFB-1":[2.7758,0.0,-1.147,0.0,300,0.0],"TDTFB-2":[2.1712,1.753,-0.583,-0.963,300,0.0],"TDTFB-3":[2.1924,-1.7264,-0.336,1.211,300,0.0]}},{"t":0.395,"e":{"player":[1.1501,0.0,5.809,0.0,2956.7,0.0],"TDTFB-1":[2.77,0.0,-1.162,0.0,300,0.0],"TDTFB-2":[2.1683,1.7481,-0.589,-0.977,300,0.0],"TDTFB-3":[2.1907,-1.7203,-0.336,1.233,300,0.0]}},{"t":0.4,"e":{"player":[1.1794,0.0,5.882,0.0,2950.2,0.0],"TDTFB-1":[2.7641,0.0,-1.176,0.0,300,0.0],"TDTFB-2":[2.1654,1.7432,-0.595,-0.99,300,0.0],"TDTFB-3":[2.189,-1.714,-0.336,1.255,300,0.0]}},{"t":0.405,"e":{"player":[1.209,0.0,5.956,0.0,2943.2,0.0],"TDTFB-1":[2.7612,0.0,-0.586,0.0,3.0,0.0],"TDTFB-2":[2.1624,1.7382,-0.594,-1.012,300,0.0],"TDTFB-3":[2.1873,-1.7077,-0.331,1.277,300,0.0]}},{"t":0.41,"e":{"player":[1.239,0.0,6.029,0.0,2935.8,0.0],"TDTFB-1":[2.7583,0.0,-0.586,0.0,6.0,0.0],"TDTFB-2":[2.1594,1.7331,-0.593,-1.034,300,0.0],"TDTFB-3":[2.1857,-1.7013,-0.327,1.298,300,0.0]}},{"t":0.415,"e":{"player":[1.2694,0.0,6.103,0.0,2927.9,0.0],"TDTFB-1":[2.7553,0.0,-0.586,0.0,9.0,0.0],"TDTFB-2":[2.1565,1.7278,-0.592,-1.056,300,0.0],"TDTFB-3":[2.1841,-1.6947,-0.323,1.32,300,0.0]}},{"t":0.42,"e":{"player":[1.3001,0.0,6.176,0.0,2919.5,0.0],"TDTFB-1":[2.7524,0.0,-0.586,0.0,12.0,0.0],"TDTFB-2":[2.1535,1.7225,-0.591,-1.078,300,0.0],"TDTFB-3":[2.1825,-1.688,-0.318,1.341,300,0.0]}},{"t":0.425,"e":{"player":[1.3312,0.0,6.25,0.0,2910.6,0.0],"TDTFB-1":[2.7495,0.0,-0.586,0.0,15.0,0.0],"TDTFB-2":[2.1505,1.717,-0.59,-1.1,300,0.0],"TDTFB-3":[2.1809,-1.6813,-0.314,1.363,300,0.0]}},{"t":0.43,"e":{"player":[1.3627,0.0,6.324,0.0,2901.4,0.0],"TDTFB-1":[2.7465,0.0,-0.586,0.0,18.0,0.0],"TDTFB-2":[2.1476,1.7114,-0.589,-1.122,300,0.0],"TDTFB-3":[2.1793,-1.6744,-0.31,1.385,300,0.0]}},{"t":0.435,"e":{"player":[1.3946,0.0,6.397,0.0,2891.6,0.0],"TDTFB-1":[2.7436,0.0,-0.586,0.0,21.0,0.0],"TDTFB-2":[2.1447,1.7058,-0.587,-1.144,300,0.0],"TDTFB-3":[2.1778,-1.6674,-0.305,1.406,300,0.0]}},{"t":0.44,"e":{"player":[1.4268,0.0,6.471,0.0,2881.4,0.0],"TDTFB-1":[2.7407,0.0,-0.586,0.0,24.0,0.0],"TDTFB-2":[2.1417,1.7,-0.586,-1.166,300,0.0],"TDTFB-3":[2.1763,-1.6603,-0.301,1.428,300,0.0]}},{"t":0.445,"e":{"player":[1.4593,0.0,6.544,0.0,2870.7,0.0],"TDTFB-1":[2.7377,0.0,-0.586,0.0,27.0,0.0],"TDTFB-2":[2.1388,1.6941,-0.585,-1.188,300,0.0],"TDTFB-3":[2.1748,-1.6531,-0.297,1.45,300,0.0]}},{"t":0.45,"e":{"player":[1.4923,0.0,6.618,0.0,2859.6,0.0],"TDTFB-1":[2.7348,0.0,-0.586,0.0,30.0,0.0],"TDTFB-2":[2.1359,1.6881,-0.584,-1.21,300,0.0],"TDTFB-3":[2.1733,-1.6458,-0.292,1.471,300,0.0]}},{"t":0.455,"e":{"player":[1.5256,0.0,6.691,0.0,2848.0,0.0],"TDTFB-1":[2.7319,0.0,-0.586,0.0,33.0,0.0],"TDTFB-2":[2.133,1.682,-0.583,-1.232,300,0.0],"TDTFB-3":[2.1719,-1.6384,-0.288,1.493,300,0.0]}},{"t":0.46,"e":{"player":[1.5593,0.0,6.765,0.0,2835.9,0.0],"TDTFB-1":[2.729,0.0,-0.586,0.0,36.0,0.0],"TDTFB-2":[2.13,1.6757,-0.582,-1.254,300,0.0],"TDTFB-3":[2.1705,-1.6308,-0.284,1.515,300,0.0]}},{"t":0.465,"e":{"player":[1.5933,0.0,6.838,0.0,2823.4,0.0],"TDTFB-1":[2.726,0.0,-0.586,0.0,39.0,0.0],"TDTFB-2":[2.1271,1.6694,-0.581,-1.277,300,0.0],"TDTFB-3":[2.1691,-1.6232,-0.279,1.536,300,0.0]}},{"t":0.47,"e":{"player":[1.6277,0.0,6.912,0.0,2810.5,0.0],"TDTFB-1":[2.7231,0.0,-0.586,0.0,42.0,0.0],"TDTFB-2":[2.1242,1.6629,-0.58,-1.299,300,0.0],"TDTFB-3":[2.1677,-1.6155,-0.275,1.558,300,0.0]}},{"t":0.475,"e":{"player":[1.6625,0.0,6.985,0.0,2797.0,0.0],"TDTFB-1":[2.7202,0.0,-0.586,0.0,45.0,0.0],"TDTFB-2":[2.1213,1.6564,-0.579,-1.321,300,0.0],"TDTFB-3":[2.1663,-1.6076,-0.271,1.579,300,0.0]}},{"t":0.48,"e":{"player":[1.6976,0.0,7.059,0.0,2783.2,0.0],"TDTFB-1":[2.7172,0.0,-0.586,0.0,48.0,0.0],"TDTFB-2":[2.1185,1.6497,-0.578,-1.343,300,0.0],"TDTFB-3":[2.165,-1.5996,-0.266,1.601,300,0.0]}},{"t":0.485,"e":{"player":[1.7332,0.0,7.132,0.0,2768.8,0.0],"TDTFB-1":[2.7143,0.0,-0.586,0.0,51.0,0.0],"TDTFB-2":[2.1156,1.6429,-0.576,-1.365,300,0.0],"TDTFB-3":[2.1636,-1.5916,-0.262,1.623,300,0.0]}},{"t":0.49,"e":{"player":[1.769,0.0,7.206,0.0,2754.0,0.0],"TDTFB-1":[2.7114,0.0,-0.586,0.0,54.0,0.0],"TDTFB-2":[2.1127,1.636,-0.575,-1.387,300,0.0],"TDTFB-3":[2.1623,-1.5834,-0.258,1.644,300,0.0]}},{"t":0.495,"e":{"player":[1.8053,0.0,7.279,0.0,2738.7,0.0],"TDTFB-1":[2.7084,0.0,-0.586,0.0,57.0,0.0],"TDTFB-2":[2.1098,1.629,-0.574,-1.409,300,0.0],"TDTFB-3":[2.1611,-1.5751,-0.254,1.666,300,0.0]}},{"t":0.5,"e":{"player":[1.8419,0.0,7.353,0.0,2723.0,0.0],"TDTFB-1":[2.7055,0.0,-0.586,0.0,60.0,0.0],"TDTFB-2":[2.1069,1.6219,-0.573,-1.431,300,0.0],"TDTFB-3":[2.1598,-1.5667,-0.249,1.688,300.0,0.0]}}],"events":[{"t":0.0,"type":"decision","who":"TDTFB-1","text":"TDTFB-1: step [[-1, 0], 200]"},{"t":0.0,"type":"decision","who":"TDTFB-2","text":"TDTFB-2: step [[-0.767, -0.643], 200]"},{"t":0.0,"type":"decision","who":"TDTFB-3","text":"TDTFB-3: step [[-0.766, 0.643], 200]"},{"t":0.0,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 3.00 m)"},{"t":0.05,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.98 m)"},{"t":0.1,"type":"decision","who":"TDTFB-2","text":"TDTFB-2: step [[-0.42, -0.91], 200]"},{"t":0.1,"type":"decision","who":"TDTFB-3","text":"TDTFB-3: step [[-0.42, 0.91], 250]"},{"t":0.1,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.91 m)"},{"t":0.15,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.80 m)"},{"t":0.2,"type":"decision","who":"TDTFB-3","text":"TDTFB-3: step [[0.15, 1.0], 200]"},{"t":0.2,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.65 m)"},{"t":0.25,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.45 m)"},{"t":0.3,"type":"decision","who":"TDTFB-3","text":"TDTFB-3: step [[0.0, 1.0], 300]"},{"t":0.3,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 2.20 m)"},{"t":0.35,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 1.92 m)"},{"t":0.4,"type":"release","who":"TDTFB-1","target":"player","kind":"punch","E":300,"land":0.5116,"pos":[2.7641,0.0],"vf":[-13.132,0.0]},{"t":0.4,"type":"decision","who":"TDTFB-1","text":"TDTFB-1: strike ['player', 300, 'punch']"},{"t":0.4,"type":"decision","who":"TDTFB-2","text":"TDTFB-2: step [[0.05, -1], 300]"},{"t":0.4,"type":"decision","who":"TDTFB-3","text":"TDTFB-3: step [[0.2, 1.0], 300]"},{"t":0.4,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 1.58 m)"},{"t":0.45,"type":"decision","who":"player","text":"player steps toward TDTFB-1 (1000 J, dir +1.00,+0.00; distance 1.24 m)"}],"note":"Paused at t = 0.50 s: player's decision pending."}
+;
+const F = D.frames, N = F.length - 1, names = Object.keys(D.params);
+const col = n => n === "player" ? "var(--pl)" : "var(--du)";
+const short = n => n === "player" ? "Player" : n.replace("TDTFB-", "T");
+const rel = D.events.filter(e => e.type === "release");
+const ends = D.events.filter(e => e.type === "hit" || e.type === "miss");
+const slider = document.getElementById("t"); slider.max = N;
+const arena = document.getElementById("arena"), fig = document.getElementById("fig");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const idx = t => Math.max(0, Math.min(N, Math.round(t / 0.005)));
+let i = 0, playing = null;
+
+// bounds from all frames
+let xs = [], ys = [];
+F.forEach(f => names.forEach(n => { xs.push(f.e[n][0]); ys.push(f.e[n][1]); }));
+const B = {x0: Math.min(...xs) - .7, x1: Math.max(...xs) + .7, y0: Math.min(...ys) - .7, y1: Math.max(...ys) + .7};
+
+function fistPos(r, t) {  // fist relative to its thrower: constant force from rest, x = D (dt/T)^2
+  const thrower = F[idx(t)].e[r.who], T = r.land - r.t, D = r.kind === "punch" ? .7 : 1.0;
+  const dt = Math.min(Math.max(t - r.t, 0), T), d = Math.hypot(r.vf[0], r.vf[1]) || 1;
+  const s = .225 + D * (dt / T) ** 2;
+  return [thrower[0], thrower[1], thrower[0] + r.vf[0] / d * s, thrower[1] + r.vf[1] / d * s];
+}
+
+function draw() {
+  const W = arena.clientWidth, H = arena.clientHeight, pad = 28;
+  const sc = Math.min((W - 2 * pad) / (B.x1 - B.x0), (H - 2 * pad) / (B.y1 - B.y0));
+  const ox = (W - sc * (B.x1 - B.x0)) / 2, oy = (H - sc * (B.y1 - B.y0)) / 2;
+  const X = x => ox + (x - B.x0) * sc, Y = y => H - oy - (y - B.y0) * sc;
+  const f = F[i], t = f.t; let g = "";
+  for (let gx = Math.ceil(B.x0); gx <= B.x1; gx++) g += `<line x1="${X(gx)}" x2="${X(gx)}" y1="${Y(B.y0)}" y2="${Y(B.y1)}" stroke="var(--line)"/><text x="${X(gx)}" y="${H - 6}" text-anchor="middle" fill="var(--mute)">${gx} m</text>`;
+  for (let gy = Math.ceil(B.y0); gy <= B.y1; gy++) g += `<line x1="${X(B.x0)}" x2="${X(B.x1)}" y1="${Y(gy)}" y2="${Y(gy)}" stroke="var(--line)"/>`;
+  const ghost = document.getElementById("ghost").checked;
+  names.forEach(n => {
+    const path = k0 => F.slice(...k0).map(fr => `${X(fr.e[n][0]).toFixed(1)},${Y(fr.e[n][1]).toFixed(1)}`).join(" ");
+    if (ghost) g += `<polyline points="${path([0, N + 1])}" fill="none" stroke="${col(n)}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".45"/>`;
+    g += `<polyline points="${path([0, i + 1])}" fill="none" stroke="${col(n)}" stroke-width="2.5"/>`;
+    for (let k = 0; k <= i; k += n === "player" ? 10 : 20) g += `<circle cx="${X(F[k].e[n][0])}" cy="${Y(F[k].e[n][1])}" r="2.5" fill="${col(n)}"/>`;
+  });
+  rel.forEach(r => {
+    if (r.t > t + 1e-9) return;
+    const [x, y] = [X(r.pos[0]), Y(r.pos[1])];
+    g += `<path d="M${x},${y - 9}L${x + 9},${y}L${x},${y + 9}L${x - 9},${y}Z" fill="var(--rel)"/>`;
+    g += `<text x="${x}" y="${y - .225 * sc - 22}" text-anchor="middle" fill="var(--rel)">${short(r.who)} ${r.kind} ${r.E} J · ${r.t.toFixed(2)} s</text>`;
+    if (t < r.land) { const [a, b, c, d] = fistPos(r, t); g += `<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="var(--rel)" stroke-width="4" stroke-linecap="round"/><circle cx="${X(c)}" cy="${Y(d)}" r="6" fill="var(--rel)"/>`; }
+  });
+  names.forEach(n => {
+    const [x, y, vx, vy, , ab] = f.e[n], ko = ab > D.params[n].H, c = ko ? "var(--ko)" : col(n);
+    g += `<circle cx="${X(x)}" cy="${Y(y)}" r="${.225 * sc}" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
+    if (Math.hypot(vx, vy) > .02) g += `<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x + vx * .1)}" y2="${Y(y + vy * .1)}" stroke="${c}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+    g += `<text x="${X(x)}" y="${Y(y) + .225 * sc + 16}" text-anchor="middle" fill="${c}" font-weight="600">${short(n)}${ko ? " (out)" : ""}</text>`;
+  });
+  arena.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>` + g;
+}
+
+function panel() {
+  const f = F[i];
+  document.getElementById("ents").innerHTML = names.map(n => {
+    const p = D.params[n], [, , vx, vy, st, ab] = f.e[n], sp = Math.hypot(vx, vy), ke = .5 * p.m * sp * sp;
+    return `<div class="ent"><h3 style="color:${col(n)}">${esc(n)}<span>${sp.toFixed(2)} m/s · KE ${ke.toFixed(0)} J</span></h3>
+      <div class="kv"><div>mass<b>${p.m} kg</b></div><div>power<b>${p.P} W</b></div><div>cap<b>${p.cap} J</b></div><div>H<b>${p.H} J</b></div><div>t_r<b>${p.tr} s</b></div></div>
+      <div class="meter"><span>store</span><span class="m"><i style="width:${100 * st / p.cap}%;background:${col(n)}"></i></span><span>${st.toFixed(0)} / ${p.cap}</span></div>
+      <div class="meter"><span>damage</span><span class="m"><i style="width:${Math.min(100, 100 * ab / p.H)}%;background:var(--rel)"></i></span><span>${ab.toFixed(0)} / ${p.H}</span></div></div>`;
+  }).join("");
+  [...document.querySelectorAll("#log li")].forEach(li => li.className = (+li.dataset.t <= f.t + 1e-9 ? "past" : "fut") + (li.dataset.k === "release" ? " release" : ""));
+}
+
+function set(k) { i = Math.max(0, Math.min(N, k)); slider.value = i; document.getElementById("clock").textContent = F[i].t.toFixed(3) + " s"; draw(); panel(); }
+
+// timeline ticks and events
+const tk = document.getElementById("ticks"), tmax = F[N].t;
+let th = "";
+for (let k = 0; k <= Math.round(tmax / .05); k++) { const t = k * .05; th += `<i class="${k % 2 ? "p" : "d"}" style="left:${100 * t / tmax}%"></i>`; }
+rel.forEach(r => th += `<b title="${esc(r.who)} ${esc(r.kind)} released" style="left:${100 * r.t / tmax}%" data-t="${r.t}"></b>`);
+ends.forEach(e => th += `<b class="hit" title="${esc(e.text)}" style="left:${100 * e.t / tmax}%" data-t="${e.t}"></b>`);
+tk.innerHTML = th;
+tk.addEventListener("click", ev => { if (ev.target.dataset.t) set(idx(+ev.target.dataset.t)); });
+
+const L = D.events.filter(e => e.type !== "note");
+document.getElementById("log").innerHTML = L.map(e => {
+  const txt = e.type === "release" ? `${e.who} releases a ${e.E} J ${e.kind} at ${e.target} (lands ${e.land.toFixed(3)} s)` : e.text;
+  return `<li data-t="${e.t}" data-k="${e.type}"><em>${e.t.toFixed(3)}</em><span>${esc(txt)}</span></li>`;
+}).join("");
+document.getElementById("log").addEventListener("click", ev => { const li = ev.target.closest("li"); if (li) set(idx(+li.dataset.t)); });
+
+slider.addEventListener("input", () => set(+slider.value));
+document.getElementById("ghost").addEventListener("change", draw);
+document.getElementById("prev").onclick = () => set(Math.ceil(i / 10) * 10 - 10);
+document.getElementById("next").onclick = () => set(Math.floor(i / 10) * 10 + 10);
+const jr = document.getElementById("jrel");
+if (rel.length) { let r = 0; jr.onclick = () => { set(idx(rel[r].t)); r = (r + 1) % rel.length; }; } else jr.hidden = true;
+const btn = document.getElementById("play");
+btn.onclick = () => {
+  if (playing) { clearInterval(playing); playing = null; btn.textContent = "Play"; return; }
+  if (i >= N) set(0);
+  btn.textContent = "Pause";
+  playing = setInterval(() => { if (i >= N) { clearInterval(playing); playing = null; btn.textContent = "Play"; return; } set(i + 1); }, 50);
+};
+document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" && e.target.type !== "range") return; if (e.key === "ArrowRight") set(i + 1); if (e.key === "ArrowLeft") set(i - 1); });
+document.getElementById("note").textContent = D.note + " Played back at 1/10 speed (5 ms of fight per 50 ms). Dashed lines: full recorded paths; dots every 50 ms (player) / 100 ms (TDTFBs).";
+const ro = new ResizeObserver(draw); ro.observe(fig);
+set(N);
+}
+</script>

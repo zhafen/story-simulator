@@ -45,4 +45,5 @@ def main():
     with open(LF, "a") as f: f.write("\n".join(log) + "\n" + summary(S) + "\n\n")
     print("\n".join(log)); print(summary(S))
 
-main()
+if __name__ == "__main__":
+    main()

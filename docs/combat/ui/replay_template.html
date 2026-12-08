@@ -3,10 +3,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: an analysis tool for a hand-simulated fight
+/* VOICE work: a generic analysis tool for any recorded encounter
    IDEA a coach's replay board: the overhead pitch with chalked paths, scrubbed like game tape
-   PICTURE the top-down arena, trails up to the playhead, bodies, velocity arrows, punch release marks
-   COLOUR white sheet, ink #13242e, player blue, dummies brick, release magenta
+   PICTURE the top-down arena: trails to the playhead, bodies, velocity arrows, strike release marks, focus entity's 3-step reach
+   COLOUR white sheet, ink #13242e, focus blue, others brick, release magenta
    TYPE Overpass 800 + Overpass
    LAYOUT laptop: arena left (~2/3), state panel right, timeline under arena; phone: title, arena, timeline, panel */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--pl:light-dark(#1f5fbf,#6ea6ff);--du:light-dark(#c4501b,#ff8a55);--rel:light-dark(#d6127e,#ff4fae);--ko:light-dark(#9aa4a9,#5b6a71)}
@@ -18,19 +18,20 @@ h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacin
 .sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.fig{position:relative;height:min(62vh,560px);min-height:320px;background:var(--sheet);border:1px solid var(--line);border-radius:6px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig{position:relative;height:min(62vh,560px);min-height:320px;background:var(--sheet);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:13px Overpass,sans-serif;paint-order:stroke;stroke:var(--sheet);stroke-width:4px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
 button:hover{border-color:var(--ink)}button:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
 button.rel{color:var(--rel);border-color:var(--rel)}
+label.ck{font-size:14px;display:flex;gap:6px;align-items:center;min-height:44px}
 .clock{font:800 28px Overpass,sans-serif;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
 .track{position:relative;margin-top:14px;padding-top:22px}
 .ticks{position:absolute;left:0;right:0;top:0;height:20px}
-.ticks i{position:absolute;bottom:0;width:1px;background:var(--line)}
-.ticks i.d{height:12px;background:var(--mute)}.ticks i.p{height:6px}
-.ticks b{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--rel);cursor:pointer;border:0}
+.ticks i{position:absolute;bottom:0;width:1px;background:var(--line);height:6px}
+.ticks i.d{height:12px;background:var(--mute)}
+.ticks b{position:absolute;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--rel);cursor:pointer}
 .ticks b.hit{background:var(--ink)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pl)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:13px;margin-top:4px}
@@ -44,7 +45,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pl)}
 .meter span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .log{list-style:none;margin:0;padding:0;font-size:14px;max-height:360px;overflow-y:auto;border-bottom:1px solid var(--line)}
 .log li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:6px 4px;border-top:1px solid var(--line);cursor:pointer}
-.log li:hover{background:var(--sheet)}.log li.past{color:var(--ink)}.log li.fut{color:var(--mute)}
+.log li:hover{background:var(--sheet)}.log li.fut{color:var(--mute)}
 .log li em{font-style:normal;font-variant-numeric:tabular-nums}
 .log li.release{color:var(--rel)}
 h2{font-size:20px;font-weight:800;margin:28px 0 6px}
@@ -52,22 +53,23 @@ h2{font-size:20px;font-weight:800;margin:28px 0 6px}
 </style>
 
 <div class="band">
-  <h1>Player vs three TDTFBs</h1>
-  <p class="sub" id="sub">Replay of the simulated encounter. Drag the playhead to rewind; trails show each path up to that instant, and magenta marks show where and when each punch was released.</p>
+  <h1>Combat replay</h1>
+  <p class="sub">Drag the playhead to rewind. Trails show each path up to that instant, magenta diamonds mark where and when each strike was released, and the shaded area is everywhere the focus entity could reach within three steps from that instant.</p>
   <div class="grid">
     <div>
-      <div class="fig" id="fig"><svg id="arena" role="img" aria-label="Top-down arena"></svg></div>
+      <div class="fig" id="fig"><canvas id="reach"></canvas><svg id="arena" role="img" aria-label="Top-down arena"></svg></div>
       <div class="track">
         <div class="ticks" id="ticks"></div>
         <input type="range" id="t" min="0" max="100" step="1" value="0" aria-label="Time">
       </div>
-      <div class="legend"><span>tall tick: TDTFB poll (0.1 s)</span><span>short tick: player poll (0.05 s)</span><span style="color:var(--rel)">● punch released</span><span>● punch landed or missed</span></div>
+      <div class="legend" id="legend"></div>
       <div class="bar">
         <button id="play">Play</button>
         <button id="prev" aria-label="Previous poll">◀ poll</button>
         <button id="next" aria-label="Next poll">poll ▶</button>
-        <button id="jrel" class="rel">Jump to punch release</button>
-        <label style="font-size:14px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="ghost" checked> show full path</label>
+        <button id="jrel" class="rel">Next strike release</button>
+        <label class="ck"><input type="checkbox" id="ghost" checked> full paths</label>
+        <label class="ck"><input type="checkbox" id="rch" checked> 3-step reach</label>
         <div class="clock" id="clock">0.000 s</div>
       </div>
     </div>
@@ -83,56 +85,99 @@ h2{font-size:20px;font-weight:800;margin:28px 0 6px}
 <script>
 {
 const D = /*DATA*/;
-const F = D.frames, N = F.length - 1, names = Object.keys(D.params);
-const col = n => n === "player" ? "var(--pl)" : "var(--du)";
-const short = n => n === "player" ? "Player" : n.replace("TDTFB-", "T");
+const F = D.frames, N = F.length - 1, names = Object.keys(D.params), focus = D.focus || names[0];
+const P = D.params, DT = D.dt || .005;
+const col = n => n === focus ? "var(--pl)" : "var(--du)";
+const label = n => P[n].label || n;
 const rel = D.events.filter(e => e.type === "release");
 const ends = D.events.filter(e => e.type === "hit" || e.type === "miss");
 const slider = document.getElementById("t"); slider.max = N;
-const arena = document.getElementById("arena"), fig = document.getElementById("fig");
+const arena = document.getElementById("arena"), fig = document.getElementById("fig"), cv = document.getElementById("reach");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const idx = t => Math.max(0, Math.min(N, Math.round(t / 0.005)));
+const idx = t => Math.max(0, Math.min(N, Math.round(t / DT)));
+const trs = [...new Set(names.map(n => P[n].tr))].sort((a, b) => a - b);
+const tick = trs[0], big = trs[trs.length - 1];
 let i = 0, playing = null;
 
-// bounds from all frames
 let xs = [], ys = [];
 F.forEach(f => names.forEach(n => { xs.push(f.e[n][0]); ys.push(f.e[n][1]); }));
-const B = {x0: Math.min(...xs) - .7, x1: Math.max(...xs) + .7, y0: Math.min(...ys) - .7, y1: Math.max(...ys) + .7};
+const B = {x0: Math.min(...xs) - 1, x1: Math.max(...xs) + 1, y0: Math.min(...ys) - 1, y1: Math.max(...ys) + 1};
 
-function fistPos(r, t) {  // fist relative to its thrower: constant force from rest, x = D (dt/T)^2
-  const thrower = F[idx(t)].e[r.who], T = r.land - r.t, D = r.kind === "punch" ? .7 : 1.0;
-  const dt = Math.min(Math.max(t - r.t, 0), T), d = Math.hypot(r.vf[0], r.vf[1]) || 1;
-  const s = .225 + D * (dt / T) ** 2;
-  return [thrower[0], thrower[1], thrower[0] + r.vf[0] / d * s, thrower[1] + r.vf[1] / d * s];
+// Reach: every point the focus entity's centre passes through over up to 3 consecutive
+// steps in any fixed direction and any step energy up to step_E (same step physics as the sim:
+// constant force F = E_s / step_L, work |F·v| drawn from a store that refills at P).
+const reachCache = new Map();
+function reach(k) {  // returns trajectories (arrays of [x, y]) for 180 directions x 4 step energies
+  if (reachCache.has(k)) return reachCache.get(k);
+  const p = P[focus], [x0, y0, vx0, vy0, st0] = F[k].e[focus], dt = .004, paths = [];
+  for (let a = 0; a < 360; a += 2) {
+    const dx = Math.cos(a * Math.PI / 180), dy = Math.sin(a * Math.PI / 180);
+    for (const fr of [.25, .5, .75, 1]) {
+      const Es = fr * p.step_E, Fo = Es / p.step_L, acc = Fo / p.m, pts = [[x0, y0]];
+      let x = x0, y = y0, vx = vx0, vy = vy0, st = st0, t = 0, n = 0;
+      for (let s = 0; s < 3 && t < 2; s++) {
+        let w = 0;
+        while (w < Es - 1e-6 && t < 2) {
+          if (st > 0) {
+            const vd = vx * dx + vy * dy;
+            const dw = Math.min(Math.abs(Fo * (vd + .5 * acc * dt) * dt), st, Es - w);
+            st -= dw; w += dw; vx += acc * dx * dt; vy += acc * dy * dt;
+          }
+          x += vx * dt; y += vy * dt; st = Math.min(p.cap, st + p.P * dt); t += dt;
+          if (++n % 4 === 0) pts.push([x, y]);
+        }
+      }
+      pts.push([x, y]); paths.push(pts);
+    }
+  }
+  reachCache.set(k, paths); return paths;
 }
-
+const off = document.createElement("canvas");
+const probe = document.createElement("span"); probe.style.color = "var(--pl)"; probe.hidden = true; fig.appendChild(probe);
 function draw() {
   const W = arena.clientWidth, H = arena.clientHeight, pad = 28;
   const sc = Math.min((W - 2 * pad) / (B.x1 - B.x0), (H - 2 * pad) / (B.y1 - B.y0));
   const ox = (W - sc * (B.x1 - B.x0)) / 2, oy = (H - sc * (B.y1 - B.y0)) / 2;
   const X = x => ox + (x - B.x0) * sc, Y = y => H - oy - (y - B.y0) * sc;
   const f = F[i], t = f.t; let g = "";
+  // reach layer (canvas)
+  const dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr;
+  const cx = cv.getContext("2d"); cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+  if (document.getElementById("rch").checked) {
+    cx.fillStyle = getComputedStyle(probe).color || "#1f5fbf";
+    off.width = cv.width; off.height = cv.height;
+    const oc = off.getContext("2d"); oc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    oc.strokeStyle = cx.fillStyle; oc.lineWidth = Math.max(2, .14 * sc); oc.lineJoin = oc.lineCap = "round";
+    reach(i).forEach(pts => { oc.beginPath(); pts.forEach(([a, b], j) => j ? oc.lineTo(X(a), Y(b)) : oc.moveTo(X(a), Y(b))); oc.stroke(); });
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = .16; cx.drawImage(off, 0, 0); cx.globalAlpha = 1; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
   for (let gx = Math.ceil(B.x0); gx <= B.x1; gx++) g += `<line x1="${X(gx)}" x2="${X(gx)}" y1="${Y(B.y0)}" y2="${Y(B.y1)}" stroke="var(--line)"/><text x="${X(gx)}" y="${H - 6}" text-anchor="middle" fill="var(--mute)">${gx} m</text>`;
   for (let gy = Math.ceil(B.y0); gy <= B.y1; gy++) g += `<line x1="${X(B.x0)}" x2="${X(B.x1)}" y1="${Y(gy)}" y2="${Y(gy)}" stroke="var(--line)"/>`;
   const ghost = document.getElementById("ghost").checked;
   names.forEach(n => {
-    const path = k0 => F.slice(...k0).map(fr => `${X(fr.e[n][0]).toFixed(1)},${Y(fr.e[n][1]).toFixed(1)}`).join(" ");
-    if (ghost) g += `<polyline points="${path([0, N + 1])}" fill="none" stroke="${col(n)}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".45"/>`;
-    g += `<polyline points="${path([0, i + 1])}" fill="none" stroke="${col(n)}" stroke-width="2.5"/>`;
-    for (let k = 0; k <= i; k += n === "player" ? 10 : 20) g += `<circle cx="${X(F[k].e[n][0])}" cy="${Y(F[k].e[n][1])}" r="2.5" fill="${col(n)}"/>`;
+    const path = (a, b) => F.slice(a, b).map(fr => `${X(fr.e[n][0]).toFixed(1)},${Y(fr.e[n][1]).toFixed(1)}`).join(" ");
+    if (ghost) g += `<polyline points="${path(0, N + 1)}" fill="none" stroke="${col(n)}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".45"/>`;
+    g += `<polyline points="${path(0, i + 1)}" fill="none" stroke="${col(n)}" stroke-width="2.5"/>`;
+    const every = Math.max(1, Math.round(P[n].tr / DT));
+    for (let k = 0; k <= i; k += every) g += `<circle cx="${X(F[k].e[n][0])}" cy="${Y(F[k].e[n][1])}" r="2.5" fill="${col(n)}"/>`;
   });
   rel.forEach(r => {
     if (r.t > t + 1e-9) return;
-    const [x, y] = [X(r.pos[0]), Y(r.pos[1])];
+    const x = X(r.pos[0]), y = Y(r.pos[1]), R = (P[r.who].radius || .225) * sc;
     g += `<path d="M${x},${y - 9}L${x + 9},${y}L${x},${y + 9}L${x - 9},${y}Z" fill="var(--rel)"/>`;
-    g += `<text x="${x}" y="${y - .225 * sc - 22}" text-anchor="middle" fill="var(--rel)">${short(r.who)} ${r.kind} ${r.E} J · ${r.t.toFixed(2)} s</text>`;
-    if (t < r.land) { const [a, b, c, d] = fistPos(r, t); g += `<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="var(--rel)" stroke-width="4" stroke-linecap="round"/><circle cx="${X(c)}" cy="${Y(d)}" r="6" fill="var(--rel)"/>`; }
+    g += `<text x="${x}" y="${y - R - 22}" text-anchor="middle" fill="var(--rel)">${esc(label(r.who))} ${esc(r.kind)} ${r.E} J · ${r.t.toFixed(2)} s</text>`;
+    if (t < r.land) {
+      const th = F[i].e[r.who], T = r.land - r.t, Dk = (D.strikes && D.strikes[r.kind] ? D.strikes[r.kind].D : .7);
+      const dt = Math.min(Math.max(t - r.t, 0), T), d = Math.hypot(r.vf[0], r.vf[1]) || 1, s = (P[r.who].radius || .225) + Dk * (dt / T) ** 2;
+      const fx = th[0] + r.vf[0] / d * s, fy = th[1] + r.vf[1] / d * s;
+      g += `<line x1="${X(th[0])}" y1="${Y(th[1])}" x2="${X(fx)}" y2="${Y(fy)}" stroke="var(--rel)" stroke-width="4" stroke-linecap="round"/><circle cx="${X(fx)}" cy="${Y(fy)}" r="6" fill="var(--rel)"/>`;
+    }
   });
   names.forEach(n => {
-    const [x, y, vx, vy, , ab] = f.e[n], ko = ab > D.params[n].H, c = ko ? "var(--ko)" : col(n);
-    g += `<circle cx="${X(x)}" cy="${Y(y)}" r="${.225 * sc}" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
+    const [x, y, vx, vy, , ab] = f.e[n], ko = ab > P[n].H, c = ko ? "var(--ko)" : col(n), R = (P[n].radius || .225) * sc;
+    g += `<circle cx="${X(x)}" cy="${Y(y)}" r="${R}" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`;
     if (Math.hypot(vx, vy) > .02) g += `<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x + vx * .1)}" y2="${Y(y + vy * .1)}" stroke="${c}" stroke-width="2.5" marker-end="url(#ah)"/>`;
-    g += `<text x="${X(x)}" y="${Y(y) + .225 * sc + 16}" text-anchor="middle" fill="${c}" font-weight="600">${short(n)}${ko ? " (out)" : ""}</text>`;
+    g += `<text x="${X(x)}" y="${Y(y) + R + 16}" text-anchor="middle" fill="${c}" font-weight="600">${esc(label(n))}${ko ? " (out)" : ""}</text>`;
   });
   arena.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>` + g;
 }
@@ -140,39 +185,42 @@ function draw() {
 function panel() {
   const f = F[i];
   document.getElementById("ents").innerHTML = names.map(n => {
-    const p = D.params[n], [, , vx, vy, st, ab] = f.e[n], sp = Math.hypot(vx, vy), ke = .5 * p.m * sp * sp;
-    return `<div class="ent"><h3 style="color:${col(n)}">${esc(n)}<span>${sp.toFixed(2)} m/s · KE ${ke.toFixed(0)} J</span></h3>
+    const p = P[n], [, , vx, vy, st, ab] = f.e[n], sp = Math.hypot(vx, vy), ke = .5 * p.m * sp * sp;
+    return `<div class="ent"><h3 style="color:${col(n)}">${esc(label(n))}<span>${sp.toFixed(2)} m/s · KE ${ke.toFixed(0)} J</span></h3>
       <div class="kv"><div>mass<b>${p.m} kg</b></div><div>power<b>${p.P} W</b></div><div>cap<b>${p.cap} J</b></div><div>H<b>${p.H} J</b></div><div>t_r<b>${p.tr} s</b></div></div>
       <div class="meter"><span>store</span><span class="m"><i style="width:${100 * st / p.cap}%;background:${col(n)}"></i></span><span>${st.toFixed(0)} / ${p.cap}</span></div>
       <div class="meter"><span>damage</span><span class="m"><i style="width:${Math.min(100, 100 * ab / p.H)}%;background:var(--rel)"></i></span><span>${ab.toFixed(0)} / ${p.H}</span></div></div>`;
   }).join("");
-  [...document.querySelectorAll("#log li")].forEach(li => li.className = (+li.dataset.t <= f.t + 1e-9 ? "past" : "fut") + (li.dataset.k === "release" ? " release" : ""));
+  document.querySelectorAll("#log li").forEach(li => li.className = (+li.dataset.t <= f.t + 1e-9 ? "" : "fut") + (li.dataset.k === "release" ? " release" : ""));
 }
 
 function set(k) { i = Math.max(0, Math.min(N, k)); slider.value = i; document.getElementById("clock").textContent = F[i].t.toFixed(3) + " s"; draw(); panel(); }
 
-// timeline ticks and events
-const tk = document.getElementById("ticks"), tmax = F[N].t;
+const tk = document.getElementById("ticks"), tmax = F[N].t || 1;
 let th = "";
-for (let k = 0; k <= Math.round(tmax / .05); k++) { const t = k * .05; th += `<i class="${k % 2 ? "p" : "d"}" style="left:${100 * t / tmax}%"></i>`; }
-rel.forEach(r => th += `<b title="${esc(r.who)} ${esc(r.kind)} released" style="left:${100 * r.t / tmax}%" data-t="${r.t}"></b>`);
+for (let k = 0; k * tick <= tmax + 1e-9; k++) { const t = k * tick, isBig = Math.abs(t / big - Math.round(t / big)) < 1e-6; th += `<i class="${isBig ? "d" : ""}" style="left:${100 * t / tmax}%"></i>`; }
+rel.forEach(r => th += `<b title="${esc(label(r.who))} ${esc(r.kind)} released" style="left:${100 * r.t / tmax}%" data-t="${r.t}"></b>`);
 ends.forEach(e => th += `<b class="hit" title="${esc(e.text)}" style="left:${100 * e.t / tmax}%" data-t="${e.t}"></b>`);
 tk.innerHTML = th;
 tk.addEventListener("click", ev => { if (ev.target.dataset.t) set(idx(+ev.target.dataset.t)); });
+document.getElementById("legend").innerHTML =
+  `<span>tall tick: every ${big} s</span>${trs.length > 1 ? `<span>short tick: every ${tick} s</span>` : ""}<span style="color:var(--rel)">● strike released</span><span>● strike landed or missed</span><span style="color:var(--pl)">shaded: ${esc(label(focus))} reach within 3 steps</span>`;
 
 const L = D.events.filter(e => e.type !== "note");
 document.getElementById("log").innerHTML = L.map(e => {
-  const txt = e.type === "release" ? `${e.who} releases a ${e.E} J ${e.kind} at ${e.target} (lands ${e.land.toFixed(3)} s)` : e.text;
-  return `<li data-t="${e.t}" data-k="${e.type}"><em>${e.t.toFixed(3)}</em><span>${esc(txt)}</span></li>`;
+  const txt = e.type === "release" ? `${label(e.who)} releases a ${e.E} J ${e.kind} at ${label(e.target)} (lands ${e.land.toFixed(3)} s)` : e.text;
+  return `<li data-t="${e.t}" data-k="${esc(e.type)}"><em>${e.t.toFixed(3)}</em><span>${esc(txt)}</span></li>`;
 }).join("");
 document.getElementById("log").addEventListener("click", ev => { const li = ev.target.closest("li"); if (li) set(idx(+li.dataset.t)); });
 
+const per = Math.max(1, Math.round(tick / DT));
 slider.addEventListener("input", () => set(+slider.value));
 document.getElementById("ghost").addEventListener("change", draw);
-document.getElementById("prev").onclick = () => set(Math.ceil(i / 10) * 10 - 10);
-document.getElementById("next").onclick = () => set(Math.floor(i / 10) * 10 + 10);
+document.getElementById("rch").addEventListener("change", draw);
+document.getElementById("prev").onclick = () => set(Math.ceil(i / per) * per - per);
+document.getElementById("next").onclick = () => set(Math.floor(i / per) * per + per);
 const jr = document.getElementById("jrel");
-if (rel.length) { let r = 0; jr.onclick = () => { set(idx(rel[r].t)); r = (r + 1) % rel.length; }; } else jr.hidden = true;
+if (rel.length) jr.onclick = () => { const nx = rel.find(r => idx(r.t) > i) || rel[0]; set(idx(nx.t)); }; else jr.hidden = true;
 const btn = document.getElementById("play");
 btn.onclick = () => {
   if (playing) { clearInterval(playing); playing = null; btn.textContent = "Play"; return; }
@@ -181,7 +229,7 @@ btn.onclick = () => {
   playing = setInterval(() => { if (i >= N) { clearInterval(playing); playing = null; btn.textContent = "Play"; return; } set(i + 1); }, 50);
 };
 document.addEventListener("keydown", e => { if (e.target.tagName === "INPUT" && e.target.type !== "range") return; if (e.key === "ArrowRight") set(i + 1); if (e.key === "ArrowLeft") set(i - 1); });
-document.getElementById("note").textContent = D.note + " Played back at 1/10 speed (5 ms of fight per 50 ms). Dashed lines: full recorded paths; dots every 50 ms (player) / 100 ms (TDTFBs).";
+document.getElementById("note").textContent = (D.note ? D.note + " " : "") + `Play runs at 1/10 speed. Dashed lines are full recorded paths; dots mark each entity's polls. Reach assumes up to 3 consecutive steps in one direction with up to ${P[focus].step_E} J each, ignoring collisions.`;
 const ro = new ResizeObserver(draw); ro.observe(fig);
 set(N);
 }

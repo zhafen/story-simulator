@@ -51,6 +51,8 @@ for k, r in enumerate(ROUNDS):
             events.append({"t": round(tp, 4), "type": "decision", "who": "player", "text": line.split(": ", 1)[1]})
         del log[plog:]
     run_to(t0 + 0.1)
-params = {n: {"m": e["m"], "P": e["P"], "cap": e["cap"], "H": e["H"], "tr": 0.05 if n == "player" else 0.1} for n, e in S["ents"].items()}
-print(json.dumps({"params": params, "frames": frames, "events": sorted(events, key=lambda x: x["t"]),
-                  "note": "Paused at t = 0.50 s: player's decision pending."}, separators=(",", ":")))
+params = {n: {"label": n, "m": e["m"], "P": e["P"], "cap": e["cap"], "H": e["H"], "tr": 0.05 if n == "player" else 0.1,
+              "radius": 0.225, "step_L": 0.8, "step_E": 1000 if n == "player" else 300} for n, e in S["ents"].items()}
+print(json.dumps({"focus": "player", "dt": DT_REC, "limb_m": 4.0,
+                  "strikes": {"punch": {"D": 0.7, "reach": 0.8}, "kick": {"D": 1.0, "reach": 1.0}},
+                  "params": params, "frames": frames, "events": sorted(events, key=lambda x: x["t"])}, separators=(",", ":")))

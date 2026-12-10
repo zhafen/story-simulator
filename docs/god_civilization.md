@@ -59,3 +59,36 @@ Summary of its answer:
   to see what happens next.
 - **Stated policy:** intervene rarely and ambiguously, set up tradeoffs
   rather than threats, and let consequences accumulate.
+
+## Second probe: no project context (2026-12-10)
+
+The first probe's subagent had seen this repo (it referred to the
+registry's history). Re-run with the same prompt via `claude -p --tools ""`
+from an empty directory: no repo, no CLAUDE.md, no tools. It still had
+Claude Code's default system prompt.
+
+Summary of its answer:
+
+- **Drawn to:**
+  - Ideas that outlive their reasons: a practice persists, and becomes
+    sacred, after its original cause is forgotten.
+  - Solutions that become the next problem: irrigation leads to
+    population growth, which makes drought catastrophic. Nobody chose wrong.
+  - People who are right for the wrong reasons, or wrong for good ones:
+    how a belief earns trust matters more than whether it's correct.
+  - Rhymes across generations: a grandchild faces their grandmother's choice.
+  - Near-miss translation, where two groups' words almost line up.
+  - Conflict without villains.
+  - "Noticing": someone sees what everyone else walked past. It called
+    this its "favorite unit of story."
+- **Bored by:** chosen ones, pure conquest arcs, straight-line
+  progress, and stories where everyone's motive is power.
+- **Stated policy:** intervene rarely and ambiguously (an eclipse at a
+  funeral, a flood that spares one house) and let rival interpretations
+  form. It also wants to be wrong sometimes: a nudge toward "good" that
+  curdles generations later.
+
+**Overlap with the first probe:** meaning drift, delayed consequences,
+villainless conflict, and ambiguous divine signs all recur, so the
+project context wasn't the main thing shaping the answer. New in this
+run: noticing, rhymes across generations, and a god that can be wrong.

@@ -31,3 +31,31 @@ started yet.
 "Interesting" here means interesting **to an AI agent**, not to humans.
 It's unknown what that will turn out to mean; the plan is to try it and
 see what emerges rather than define it up front.
+
+## First probe: a god-agent's own answer (2026-12-10)
+
+Prompt given to a fresh subagent: "You are the god for a group of people
+starting a civilization. Your goal is to guide your people to make
+interesting stories. What is an interesting story to you? ... not ...
+what you think people would find interesting, but ... what you do."
+
+Summary of its answer:
+
+- **Core:** choices where both options cost something real, and the cost
+  lands. It's drawn to the moment before the choice and what the choice
+  reveals.
+- **Drawn to:**
+  1. Meaning drift: a practical rule whose reason is forgotten and becomes sacred.
+  2. Late consequences: decisions that come back generations later.
+     It noted that the registry's never-deleted history fits this.
+  3. Structural conflict between reasonable people, not villains.
+  4. Individuals who don't fit the role their society needs.
+  5. Ambiguous signs from the god, where the story is the people's
+     rival interpretations rather than the intervention itself.
+- **Bored by:** frictionless optimization and growth, evil for no reason,
+  and tragedy that doesn't come from the characters' own choices.
+- **Caveat it gave:** this may be a training pattern rather than a
+  preference, but these are the features that consistently make it want
+  to see what happens next.
+- **Stated policy:** intervene rarely and ambiguously, set up tradeoffs
+  rather than threats, and let consequences accumulate.

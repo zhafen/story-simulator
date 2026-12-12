@@ -4,6 +4,11 @@ Originally a spike; kept as a live regression since
 render_trace_follows_task_notification depends on this. Full finding:
 docs/manifest/history.yaml:
 project_history.native_subagent_detail_confirmed_reachable_via_task_notification_output_file
+
+Components
+----------
+- how: How are delegated subagent turns found afterwards?
+- how_parent: judgment_tests
 """
 
 import json

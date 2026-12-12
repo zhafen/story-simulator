@@ -66,6 +66,11 @@ The answers-so-far themselves are persisted into the registry, keyed to
 the paused event's own alias (`core._save_pending`/`_load_pending`), not
 this process's own session state -- see `core.advance_simulation`. The
 `resume_token` handed back to the client is just that alias.
+
+Components
+----------
+- how: How does a judgment call reach a responder and resume?
+- how_parent: ai_judgment
 """
 
 from __future__ import annotations
@@ -81,6 +86,10 @@ class JudgmentRequest:
     Swapping a call site from `responder="host"` to `responder="subagent"`
     (see `story_simulator.config.event_responder`) is then a one-word
     change at the call site, not a rewrite of the request itself.
+
+    Components
+    ----------
+    - how: How is a question to a responder represented?
     """
 
     prompt: str
@@ -100,6 +109,10 @@ class JudgmentRequest:
         Just a prompt returned to the connected agent as an ordinary
         tool result. `_frame_for_responder` wraps this with per-responder
         instructions before it ever leaves this process.
+
+        Components
+        ----------
+        - how: How is a request turned into a prompt?
         """
         return f"{self.system_prompt}\n\n{self.prompt}" if self.system_prompt else self.prompt
 
@@ -124,6 +137,10 @@ class NeedsExternalInput(Exception):
     than this attribute (`core.py`'s host/subagent return path doesn't
     thread it into the JSON handed back to the client), but stored here
     rather than dropped so that's a small addition later, not a rewrite.
+
+    Components
+    ----------
+    - how: How does a deep call pause the turn?
     """
 
     def __init__(self, prompt: str, responder: str, is_checkpoint: bool = False, origin: str = ""):
@@ -144,6 +161,10 @@ def _frame_for_responder(request: JudgmentRequest, responder: str) -> str:
     reconnecting) rather than living only in `mcp_server`'s static tool
     descriptions, which a given client may or may not still have in view
     by the time it matters.
+
+    Components
+    ----------
+    - how: How is the host told whether to answer inline or delegate?
     """
     body = request.render()
     if responder == "human":
@@ -186,6 +207,10 @@ class TurnReplay:
     effect. `advance_simulation` creates one with `answers=[]` for a fresh
     turn, or with the decoded token's answers plus the newest to resume
     one -- either way, re-running the turn from the top.
+
+    Components
+    ----------
+    - how: How are already-answered calls replayed instead of re-asked?
     """
 
     answers: list[str] = field(default_factory=list)
@@ -195,7 +220,12 @@ class TurnReplay:
     deadline: float | None = None
 
     async def resolve(self, request: JudgmentRequest, *, responder: str, session=None) -> str:
-        """Replay a banked answer, answer inline via keyed_subagent, or raise NeedsExternalInput."""
+        """Replay a banked answer, answer inline via keyed_subagent, or raise NeedsExternalInput.
+
+        Components
+        ----------
+        - how: How is each judgment call answered or deferred?
+        """
         if responder == "keyed_subagent":
             # Cache check first, not gated on budget: an already-answered
             # call must keep replaying fast regardless of the deadline.

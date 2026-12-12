@@ -4,6 +4,11 @@ gameplay data in manifest/builtins.yaml. Loads the same way iacs's
 scripts/generate_requirement_tree_report.py does, so a typo or broken
 `dependence of:`/`solution of:` link in the manifest fails a fast test
 instead of only surfacing as a silently-empty report section.
+
+Components
+----------
+- how: How is the architecture manifest checked?
+- how_parent: project_tooling_tests
 """
 
 import pytest

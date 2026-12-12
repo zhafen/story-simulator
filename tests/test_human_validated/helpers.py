@@ -3,6 +3,11 @@
 `create_session` is the one entry point every live test should call.
 Three drivers pick which client/model actually connects; see
 create_session's own docstring for the resolution order and defaults.
+
+Components
+----------
+- how: What helpers do scenarios share?
+- how_parent: human_validated_tests
 """
 
 import os

@@ -12,6 +12,11 @@ optional layer on top of it -- so this module carries the bulk of
 Context-free base. Splitting pieces back out (e.g. if a second host
 protocol besides MCP ever needs this logic) is still open to do later,
 as needed.
+
+Components
+----------
+- how: Where does the event loop live?
+- how_parent: event_driven_simulation
 """
 
 from __future__ import annotations
@@ -77,6 +82,10 @@ def pop_event(registrar: Registrar) -> str | None:
     A plain read, not a destructive dequeue -- `story_simulator.resolve`'s
     replay-from-the-top mechanism depends on calling this again and again
     being safe.
+
+    Components
+    ----------
+    - how: How is the next thing to happen chosen?
     """
     if "event" not in registrar.registry.component_types:
         return None
@@ -101,6 +110,10 @@ def is_event_valid(registrar: Registrar, alias: str) -> bool:
     state fresh rather than pre-computing events into a queue, so the
     staleness problem this check exists for doesn't arise yet. Seam for a
     future lookahead/precomputed-event design to extend.
+
+    Components
+    ----------
+    - how: How are stale events skipped?
     """
     return registrar.get_entity_id(alias) is not None
 
@@ -114,6 +127,10 @@ def advance_clock(registrar: Registrar, alias: str) -> float:
     it as world time's new current value (see `WORLD_CLOCK_ALIAS`/
     `_next_time_stamp`); the popped event's own timing is still the only
     source that value ever comes from.
+
+    Components
+    ----------
+    - how: How does world time move?
     """
     entity_id = registrar.get_entity_id(alias)
     if entity_id is None:
@@ -149,6 +166,10 @@ def _next_time_stamp(registrar: Registrar) -> float:
     least as late as every previously resolved one) rather than on write
     order. Falls back to 0.0 if nothing has been popped yet (e.g. a stray
     `update_registry` call before `advance_simulation` is ever run).
+
+    Components
+    ----------
+    - how: How do writes get the right world time?
     """
     df = registrar.safe_view("world_clock.value").to_pandas()
     if df.empty:
@@ -167,12 +188,22 @@ registrar_sessions = RegistrarSessions(
 
 
 def _yaml_files(directory: Path) -> list[Path]:
-    """All *.yaml/*.yml files under `directory`, recursed into, sorted for determinism."""
+    """All *.yaml/*.yml files under `directory`, recursed into, sorted for determinism.
+
+    Components
+    ----------
+    - how: How are a save's YAML sources found?
+    """
     return sorted(f for pattern in ("*.yaml", "*.yml") for f in directory.rglob(pattern))
 
 
 def _seed_save_dir(save_dir: Path, scenario_dir: Path) -> None:
-    """Copy a starting scenario's save data into a brand-new, still-empty save_dir."""
+    """Copy a starting scenario's save data into a brand-new, still-empty save_dir.
+
+    Components
+    ----------
+    - how: How does a new save get its starting data?
+    """
     if save_dir.resolve() == scenario_dir.resolve():
         return
     if any(save_dir.iterdir()):
@@ -185,12 +216,22 @@ def _seed_save_dir(save_dir: Path, scenario_dir: Path) -> None:
 
 
 def _is_local_dsn(dsn: str) -> bool:
-    """True if `dsn` points at this machine, where auto-starting a server is safe."""
+    """True if `dsn` points at this machine, where auto-starting a server is safe.
+
+    Components
+    ----------
+    - how: How is it decided whether auto-starting Postgres is safe?
+    """
     return urllib.parse.urlparse(dsn).hostname in ("localhost", "127.0.0.1", "::1", None)
 
 
 def _can_connect(dsn: str) -> str | None:
-    """Try connecting to `dsn`; return None on success or the error text on failure."""
+    """Try connecting to `dsn`; return None on success or the error text on failure.
+
+    Components
+    ----------
+    - how: How is reachability checked?
+    """
     try:
         with psycopg.connect(dsn, connect_timeout=3):
             return None
@@ -206,6 +247,10 @@ def _start_local_postgres() -> None:
     manages a remote server. Tries whichever service-control command this
     install actually has; silently no-ops if neither is found; either way,
     the caller's own follow-up connection attempt is what determines success.
+
+    Components
+    ----------
+    - how: How is a stopped local database brought up?
     """
     for cmd in (["service", "postgresql", "start"], ["pg_ctlcluster", "16", "main", "start"]):
         if shutil.which(cmd[0]) is None:
@@ -227,6 +272,10 @@ def _ensure_default_dev_password() -> None:
     server. Runs the ALTER as the `postgres` OS/DB user over the Unix
     socket (peer-authenticated, so no password needed for this step itself),
     the same way a human operator would from the shell.
+
+    Components
+    ----------
+    - how: How does a fresh local install accept the default DSN?
     """
     alter_sql = "ALTER USER postgres WITH PASSWORD 'postgres';"
     for cmd in (
@@ -252,6 +301,10 @@ def _ensure_postgres_running() -> None:
     mean a deliberately different local password -- is left to surface via
     `_ensure_postgres_schema`'s own connection attempt rather than papered
     over here.
+
+    Components
+    ----------
+    - how: How is a reachable database guaranteed?
     """
     __iacs__ = {"solution of": "story_simulator_mission.dev_db_bootstrap"}
     dsn = resolve_database_dsn()
@@ -286,6 +339,10 @@ def _ensure_postgres_schema(save_dir: Path) -> None:
     ever connects with that schema name: an unknown schema in a
     connection's search_path fails silently rather than erroring (see
     `config.registry_url`).
+
+    Components
+    ----------
+    - how: How does a brand-new save get its namespace?
     """
     schema = registry_schema_name(save_dir)
     with psycopg.connect(resolve_database_dsn(), autocommit=True) as con:
@@ -360,6 +417,10 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
     docstring for what "subagent" buys -- `config.event_responder()`
     decides, defaulting to "host" so nothing changes unless a deployment
     opts in via STORY_SIM_RESPONDER.
+
+    Components
+    ----------
+    - how: How is an event's outcome decided?
     """
     request = JudgmentRequest(
         prompt=(
@@ -395,6 +456,10 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     Always asked, even when nothing ends up being scheduled -- "nothing
     follows from this" is this step's own answer to reach, not a case the
     loop skips based on `alias`'s outcome alone (see `process_event`).
+
+    Components
+    ----------
+    - how: How do consequences get scheduled?
     """
     request = JudgmentRequest(
         prompt=(
@@ -424,6 +489,10 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     afterward -- unlike the next_due_in mechanism this replaces, which
     needed a code-driven predict/push reschedule step because a plain
     float answer had nothing else able to act on it.
+
+    Components
+    ----------
+    - how: How is one event handled end to end?
     """
     end_time = advance_clock(registrar, alias)
     registrar.update(
@@ -482,6 +551,10 @@ async def _run_event_loop(
     never "human" -- see `resolve_event`) says who it's asking.
     `is_checkpoint` passes through `NeedsExternalInput.is_checkpoint`
     (False when the queue emptied) -- see that attribute's docstring.
+
+    Components
+    ----------
+    - how: How does the loop keep going?
     """
     if resume_alias is not None:
         assert replay is not None
@@ -537,6 +610,10 @@ def _save_pending(registrar: Registrar, alias: str, answers: list[str], is_check
 
     `is_checkpoint` (False by default) marks a keyed_subagent budget
     check-in pause -- see `NeedsExternalInput.is_checkpoint`.
+
+    Components
+    ----------
+    - how: How is pause state stored without process memory?
     """
     entity = {alias: [{"pending_resolution": {"answers": json.dumps(answers), "is_checkpoint": is_checkpoint}}]}
     registrar.update(
@@ -553,6 +630,10 @@ def _load_pending(registrar: Registrar, resume_token: str) -> tuple[str, list[st
     tampered/invented resume_token, one from a different world/session, or
     simply a typo) instead of failing deep inside a decode step with
     nothing actionable to react to.
+
+    Components
+    ----------
+    - how: How is pause state recovered?
     """
     raw_answers = registrar.safe_view_current("pending_resolution.answers", resume_token).to_scalar()
     if raw_answers is None:
@@ -567,7 +648,12 @@ def _load_pending(registrar: Registrar, resume_token: str) -> tuple[str, list[st
 def _resolve_args(
     registrar: Registrar, resume_token: str | None, answer: str | None
 ) -> tuple[str | None, TurnReplay | None]:
-    """Shared resume_token/answer validation + decode for `advance_simulation`."""
+    """Shared resume_token/answer validation + decode for `advance_simulation`.
+
+    Components
+    ----------
+    - how: How are bad resume calls rejected?
+    """
     if resume_token is None:
         if answer is not None:
             raise ValueError("answer given without resume_token -- nothing to answer yet.")
@@ -590,7 +676,12 @@ def _wrap_loop_result(
     responder: str | None,
     is_checkpoint: bool = False,
 ) -> dict:
-    """Shared result shape for `advance_simulation`."""
+    """Shared result shape for `advance_simulation`.
+
+    Components
+    ----------
+    - how: How does the host get a consistent result shape?
+    """
     if alias is None:
         return {"status": "done", "narration": prompt}
     return {
@@ -631,6 +722,10 @@ def start_world(
             `registrar_sessions.get_trace_path`; omitted or None means
             keyed_subagent gets no trace_path at all (unchanged, prior
             behavior).
+
+    Components
+    ----------
+    - how: How is a save opened or created?
     """
     save_dir_path = Path(save_dir)
     scenario_path = Path(scenario_dir) if scenario_dir else DEFAULT_WORLD_DIR
@@ -709,6 +804,10 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
             resolution was, or what (if anything) it schedules next,
             recorded via update_registry before you answer. Omit `answer`
             itself along with `resume_token` on a fresh call.
+
+    Components
+    ----------
+    - how: How is a pause/resume round trip driven?
     """
     registrar = registrar_sessions.get_registrar(session)
     resume_alias, replay = _resolve_args(registrar, resume_token, answer)

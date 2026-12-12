@@ -2,6 +2,11 @@
 
 See docs/manifest/story-simulator.yaml's human_validated_test_framework
 subtree for why each fixture exists.
+
+Components
+----------
+- how: What fixtures do scenarios share?
+- how_parent: human_validated_tests
 """
 
 from __future__ import annotations

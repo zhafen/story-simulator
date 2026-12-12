@@ -35,6 +35,11 @@ Usage:
     python3 scripts/get_usage.py              # human-readable summary
     python3 scripts/get_usage.py --json        # machine-readable JSON
     python3 scripts/get_usage.py --raw         # also dump the raw captured screen
+
+Components
+----------
+- how: How is usage cost measured?
+- how_parent: development_tooling
 """
 from __future__ import annotations
 

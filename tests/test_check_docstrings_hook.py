@@ -3,6 +3,11 @@
 
 Runs the real script as a subprocess against a throwaway git repo, same
 pattern as test_check_pr_size_hook.py.
+
+Components
+----------
+- how: How is the docstring hook checked?
+- how_parent: project_tooling_tests
 """
 
 import subprocess

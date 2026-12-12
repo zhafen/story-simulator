@@ -58,6 +58,11 @@ module's docstring.
 
 Structurally mirrors `iacs/iacs/mcp_server.py`: plain `@server.tool()`
 functions, `server.run(transport="stdio")`.
+
+Components
+----------
+- how: How does the AI host call in?
+- how_parent: ai_game_master_interface
 """
 
 from __future__ import annotations
@@ -142,7 +147,10 @@ def start_world(
             going untraced. Optional -- omit for the prior, untraced
             behavior.
     """
-    __iacs__ = {"solution of": "story_simulator_mission.tool_catalog.start_world"}
+    __iacs__ = {
+        "solution of": "story_simulator_mission.tool_catalog.start_world",
+        "how": "How does a player open or resume a world?",
+    }
     return core.start_world(ctx.request_context.session, save_dir, scenario_dir, client_trace_path)
 
 
@@ -184,7 +192,10 @@ async def advance_simulation(ctx: Context, resume_token: str | None = None, answ
             recorded via update_registry before you answer. Omit `answer`
             itself along with `resume_token` on a fresh call.
     """
-    __iacs__ = {"solution of": "story_simulator_mission.tool_catalog.advance_simulation"}
+    __iacs__ = {
+        "solution of": "story_simulator_mission.tool_catalog.advance_simulation",
+        "how": "How does the host move the story forward in time?",
+    }
     return await core.advance_simulation(ctx.request_context.session, resume_token, answer)
 
 
@@ -210,7 +221,12 @@ core.registrar_sessions.mount(server, exclude={"open_registry"})
 
 
 def main() -> None:
-    """Run the server over stdio (the story-simulator-mcp entry point)."""
+    """Run the server over stdio (the story-simulator-mcp entry point).
+
+    Components
+    ----------
+    - how: How does the server get started?
+    """
     server.run(transport="stdio")
 
 

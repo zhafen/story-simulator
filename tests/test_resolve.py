@@ -6,6 +6,11 @@ these are mechanical dispatch/replay-bookkeeping checks, not a test of
 DeepSeek (or any model)'s actual judgment quality. The
 tool-calling loop itself (`emc2p.agents.tool_calling_loop.run_tool_calling_loop`)
 has its own tests in the emc2p repo.
+
+Components
+----------
+- how: How are replay and dispatch checked?
+- how_parent: judgment_tests
 """
 
 import asyncio

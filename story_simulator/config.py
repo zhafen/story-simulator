@@ -2,6 +2,13 @@
 
 Every other story_simulator module imports from here rather than
 hardcoding these paths/constants itself.
+
+Components
+----------
+- how: How does each save find its database?
+- how_parent:
+      value: world_state
+      note: Also holds the responder settings ai_judgment uses.
 """
 
 import hashlib
@@ -28,7 +35,12 @@ DEFAULT_DATABASE_DSN = "postgresql://postgres:postgres@localhost:5432/postgres"
 
 
 def resolve_database_dsn() -> str:
-    """Read the registry database's connection string, minus any save's own schema."""
+    """Read the registry database's connection string, minus any save's own schema.
+
+    Components
+    ----------
+    - how: How is the database connection string chosen?
+    """
     return os.environ.get("STORY_SIM_DATABASE_DSN") or DEFAULT_DATABASE_DSN
 
 
@@ -43,6 +55,10 @@ def registry_schema_name(save_dir: Path) -> str:
     identifier can't safely hold arbitrary path characters (dashes, dots,
     case), so hashing sidesteps sanitizing while still mapping the same
     save_dir to the same schema on every reopen.
+
+    Components
+    ----------
+    - how: How do saves avoid colliding in one database?
     """
     digest = hashlib.sha256(str(Path(save_dir).resolve()).encode()).hexdigest()
     return f"save_{digest[:24]}"
@@ -59,6 +75,10 @@ def registry_url(save_dir: Path) -> str:
     Postgres specifically: a live MCP session needs its connection to stay
     open for the whole session while other processes read/write
     concurrently.
+
+    Components
+    ----------
+    - how: How does the registrar connect to a save's schema?
     """
     __iacs__ = {"solution of": "story_simulator_mission.concurrent_readable_registry"}
     dsn = resolve_database_dsn()
@@ -77,6 +97,10 @@ def resolve_anthropic_api_key() -> str | None:
 
     Only covers Anthropic-flavored `model:` strings; other providers rely
     on LiteLLM's own env-var discovery instead (e.g. OPENAI_API_KEY).
+
+    Components
+    ----------
+    - how: How is story-simulator's own Anthropic key found?
     """
     return os.environ.get("STORY_SIM_ANTHROPIC_API_KEY") or None
 
@@ -128,6 +152,10 @@ def event_responder() -> str:
     that hasn't opted in. An unrecognized value raises rather than
     silently falling back to "host", so a typo'd env var fails loud
     instead of quietly never delegating.
+
+    Components
+    ----------
+    - how: How is the responder chosen?
     """
     value = os.environ.get("STORY_SIM_RESPONDER", "host")
     if value not in _EVENT_RESPONDERS:
@@ -144,6 +172,10 @@ def keyed_subagent_model() -> str:
     corresponding API key is resolved by LiteLLM itself from whichever
     env var that provider's LiteLLM integration expects (e.g.
     DEEPSEEK_API_KEY), not from anything in this module.
+
+    Components
+    ----------
+    - how: How is the keyed subagent's model chosen?
     """
     return os.environ.get("STORY_SIM_SUBAGENT_MODEL", DEFAULT_KEYED_SUBAGENT_MODEL)
 
@@ -155,6 +187,10 @@ def keyed_subagent_time_budget_seconds() -> float:
     Checked within one `advance_simulation` call, instead of continuing
     unattended -- see `story_simulator.resolve.TurnReplay.resolve`. Read
     from STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS.
+
+    Components
+    ----------
+    - how: How is unattended running bounded?
     """
     return float(
         os.environ.get(

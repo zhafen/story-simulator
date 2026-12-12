@@ -1,4 +1,10 @@
-"""Tests for the MCP server's tools against real opened worlds."""
+"""Tests for the MCP server's tools against real opened worlds.
+
+Components
+----------
+- how: How are the tools checked against real worlds?
+- how_parent: tool_surface_tests
+"""
 
 import pytest
 

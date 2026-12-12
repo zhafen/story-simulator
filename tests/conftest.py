@@ -1,4 +1,10 @@
-"""Shared fixtures/helpers for story-simulator's own top-level test suite."""
+"""Shared fixtures/helpers for story-simulator's own top-level test suite.
+
+Components
+----------
+- how: What do the top-level tests share?
+- how_parent: test_infrastructure
+"""
 
 from unittest.mock import MagicMock
 

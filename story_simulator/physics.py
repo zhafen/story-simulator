@@ -6,6 +6,11 @@ description in manifest/builtins.yaml). One that also has `mass` is a solid
 body; one without is a region (a parking spot, a street, ...). Two solid
 bodies collide when their boxes overlap; a body is inside a region when its
 box lies entirely within the region's.
+
+Components
+----------
+- how: How are collisions and fit checked?
+- how_parent: physical_mechanics
 """
 
 from __future__ import annotations

@@ -66,7 +66,12 @@ _PROMO_RE = re.compile(r"(\+\d+%\s*weekly limits promo[^\r\n]*?clau\.de\S*)", re
 
 
 class UsageExtractionError(RuntimeError):
-    """Raised when the interactive session didn't reach a parseable /usage screen."""
+    """Raised when the interactive session didn't reach a parseable /usage screen.
+
+    Components
+    ----------
+    - how: How is a failed usage read reported?
+    """
 
 
 def _read_available(fd: int, timeout: float = 1.0, idle_cutoff: float = 1.5) -> bytes:
@@ -247,6 +252,10 @@ def get_usage(
 
     Raises UsageExtractionError if the interactive session never reached a
     parseable /usage screen (e.g. an unexpected prompt appeared).
+
+    Components
+    ----------
+    - how: How is usage read from an interactive session?
     """
     if shutil.which("claude") is None:
         raise UsageExtractionError("claude CLI not on PATH")
@@ -259,7 +268,12 @@ def get_usage(
 
 
 def main() -> int:
-    """CLI entry point: print the session/week usage percentages."""
+    """CLI entry point: print the session/week usage percentages.
+
+    Components
+    ----------
+    - how: How is usage printed from the command line?
+    """
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cwd", type=Path, default=REPO_ROOT, help="Directory to launch claude in (default: repo root)")
     parser.add_argument("--json", action="store_true", help="Print machine-readable JSON instead of a summary")

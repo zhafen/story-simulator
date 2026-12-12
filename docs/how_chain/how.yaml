@@ -28,8 +28,16 @@ file_info:
           entities, so each gets a small stand-in entity here with a
           ((source_file)) component naming its path.
 
+          The world schema's component definitions are adopted here
+          through ((same_as)), so manifest/builtins.yaml (merged into every
+          world) stays free of how-graph data. Links into emc2p's own graph
+          live in docs/how_chain_joins/, loaded only together with emc2p's
+          docs/how_graph (a same_as whose target isn't loaded is an error).
+          scripts/build_how_graph.sh builds the joined graph of all three
+          projects.
+
           Load with:
-          Registrar.from_manifest(["docs/how_chain", "story_simulator", "tests", "scripts"])
+          Registrar.from_manifest(["docs/how_chain", "manifest/builtins.yaml", "story_simulator", "tests", "scripts"])
     - file_info
 
 tests:
@@ -48,23 +56,6 @@ tests:
               type: str
               nullable: true
 
-source_file:
-    - description: >
-          Repo-relative path (or ``path::name`` for one top-level YAML
-          definition) of a non-Python file a stand-in entity represents.
-    - field:
-          value:
-              description: >
-                  The path. ``emc2p:`` prefixes a path inside the emc2p
-                  package (a pinned dependency, not this repo).
-              type: str
-          kind:
-              description: >
-                  What the path points at (e.g. function), when the
-                  viewer can't tell from the path alone.
-              type: str
-              nullable: true
-
 # ---------------------------------------------------------------------------
 # Root, then the function/quality split
 # ---------------------------------------------------------------------------
@@ -76,7 +67,7 @@ how_chain_mission:
 
 function:
     - description: What story-simulator does at runtime.
-    - how: What does story-simulator do to deliver this?
+    - how: How does story-simulator deliver this?
     - how_parent: how_chain_mission
 
 quality:
@@ -141,7 +132,7 @@ development_tooling:
 world_schema:
     - description: The world schema, merged into every world registry.
     - source_file: manifest/builtins.yaml
-    - how: What facts can a world hold?
+    - how: How is it defined what facts a world can hold?
     - how_parent: world_state
 
 starting_scenarios:
@@ -152,7 +143,7 @@ starting_scenarios:
 living_world:
     - description: A real playthrough's committed save; continue it, don't use it as a template.
     - source_file: data/living_world
-    - how: Where is the long-running playthrough?
+    - how: How is the long-running playthrough kept?
     - how_parent: starting_scenarios
 
 # ---------------------------------------------------------------------------
@@ -161,7 +152,7 @@ living_world:
 
 test_infrastructure:
     - description: Shared fixtures and package markers for the suite.
-    - how: What do the tests share?
+    - how: How do the tests share fixtures and helpers?
     - how_parent: verification
 
 tool_surface_tests:
@@ -208,58 +199,96 @@ project_tooling_tests:
 # Stand-ins for non-Python files (leaves)
 # ---------------------------------------------------------------------------
 
-schema_object:
-    - description: Marks an entity as an object.
-    - source_file: manifest/builtins.yaml::object
+# The world schema's component definitions (manifest/builtins.yaml),
+# adopted through same_as; how_parent mirrors the file's own nesting.
+
+ss_def_object:
+    - same_as: object
     - how: How is an entity's type recorded?
     - how_parent: world_schema
-
-schema_physics_components:
-    - description: Position, velocity, dimensions and mass -- everything physical.
-    - source_file: manifest/builtins.yaml::physics_components
+ss_def_physics_components:
+    - same_as: physics_components
     - how: How are physical properties recorded?
     - how_parent: world_schema
-
-schema_event_components:
-    - description: Event timing, state, involvement and outcome -- the whole schedule.
-    - source_file: manifest/builtins.yaml::event_components
+ss_def_position:
+    - same_as: physics_components.position
+    - how: How is where an entity is recorded, over time?
+    - how_parent: physics_components
+ss_def_velocity:
+    - same_as: physics_components.velocity
+    - how: How is how fast an entity moves recorded?
+    - how_parent: physics_components
+ss_def_dimensions:
+    - same_as: physics_components.dimensions
+    - how: How is an entity's size recorded?
+    - how_parent: physics_components
+ss_def_mass:
+    - same_as: physics_components.mass
+    - how: How are solid bodies told from regions?
+    - how_parent: physics_components
+ss_def_event_components:
+    - same_as: event_components
     - how: How are scheduled happenings represented?
     - how_parent: world_schema
+ss_def_event:
+    - same_as: event_components.event
+    - how: How is a happening scheduled?
+    - how_parent: event_components
+ss_def_event_state:
+    - same_as: event_components.event_state
+    - how: How does an event move through its lifecycle?
+    - how_parent: event_components
+ss_def_involved_entity:
+    - same_as: event_components.involved_entity
+    - how: How does an event name who or what it concerns?
+    - how_parent: event_components
+ss_def_outcome:
+    - same_as: event_components.outcome
+    - how: How is what actually happened recorded?
+    - how_parent: event_components
+ss_def_world_clock:
+    - same_as: event_components.world_clock
+    - how: How is the world's current time kept?
+    - how_parent: event_components
+ss_def_pending_resolution:
+    - same_as: event_components.pending_resolution
+    - how: How is a turn paused mid-resolution resumed?
+    - how_parent: event_components
 
 default_scenario:
     - description: A plain starting world (a player, a door, an empty expanse).
     - source_file: data/default/scenario.yaml
-    - how: What does a world start from by default?
+    - how: How does a world start by default?
     - how_parent: starting_scenarios
 
 living_world_scenario:
     - description: The living world's original turn-zero seed.
     - source_file: data/living_world/scenario.yaml
-    - how: What did it start from?
+    - how: How did it start?
     - how_parent: living_world
 
 living_world_current:
     - description: Current state, collapsed to the current row per entity.
     - source_file: data/living_world/world/world.yaml
-    - how: What is its current state?
+    - how: How is its current state kept?
     - how_parent: living_world
 
 living_world_history:
     - description: Every row ever recorded, uncollapsed.
     - source_file: data/living_world/world_history/world.yaml
-    - how: What is its full history?
+    - how: How is its full history kept?
     - how_parent: living_world
 
 parking_collision_scenario_yaml:
     - description: The parking scenario's starting world, in physical components only.
     - source_file: tests/test_human_validated/test_scenarios/parking_collision/scenario.yaml
-    - how: What world does it start from?
+    - how: How is its starting world set up?
     - how_parent: parking_collision_scenario
 
 race_scenario_yaml:
     - description: The race scenario's starting world.
     - source_file: tests/test_human_validated/test_scenarios/race/scenario.yaml
-    - how: What world does it start from?
+    - how: How is its starting world set up?
     - how_parent: race_scenario
 
 registry_tools_mount:
@@ -323,5 +352,5 @@ architecture_manifest:
 root_main_py:
     - description: Placeholder; the real entry point is story-simulator-mcp.
     - source_file: main.py
-    - how: What is main.py?
+    - how: How is the root main.py accounted for?
     - how_parent: development_tooling

@@ -6,7 +6,7 @@ create_session's own docstring for the resolution order and defaults.
 
 Components
 ----------
-- how: What helpers do scenarios share?
+- how: How do scenarios share helpers?
 - how_parent: human_validated_tests
 """
 
@@ -117,6 +117,10 @@ def create_session(
     `STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS` for this session only
     (default: the 30s production value, sized for a real Claude Code CLI
     session's own tool-call ceiling -- this harness's `mcp_client` driver has none).
+
+    Components
+    ----------
+    - how: How is a live-test session created?
     """
     if driver is None:
         driver = os.environ.get(LIVE_TEST_DRIVER_ENV_VAR, DEFAULT_LIVE_TEST_DRIVER)
@@ -160,6 +164,10 @@ def start_world_instruction(session: AgentSession, save_dir: Path, scenario_dir:
     `client_trace_path` docstring) -- otherwise nothing tells the
     connected model to supply it, and keyed_subagent's own steps never
     show up in the recorded trace at all.
+
+    Components
+    ----------
+    - how: How does every live test open its world?
     """
     return (
         f"Use start_world with save_dir={save_dir}, scenario_dir={scenario_dir}, and "

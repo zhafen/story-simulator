@@ -6,7 +6,8 @@ that contains it, and its ``how`` question (if any) lives in its own
 docstring's Components section. Variables are the exception -- they
 can't carry docstrings, so emc2p can't load them -- so each module- or
 class-level variable gets a generated stand-in entity, described by the
-comment directly above it, with a ``how_parent`` naming its container.
+comment directly above it; its ``source_file`` (``path.py::Name``) places
+it under its container the same way, so it needs no stored ``how_parent``.
 A ``how`` question added to a stand-in by hand is kept on regeneration.
 Also writes docs/how_chain/test_links.yaml (see TEST_HEADER).
 
@@ -39,8 +40,8 @@ HEADER = {
                 "regeneration). One stand-in entity per module- or class-level variable "
                 "(named with __ for dots), since variables can't carry docstrings: "
                 "described by the comment directly above it in source, or by its "
-                "assignment if none, with a how_parent naming the module or class "
-                "that holds it."
+                "assignment if none. Its source_file (path.py::Name) places it under "
+                "the module or class that holds it, so it needs no how_parent."
             )
         },
         "file_info",
@@ -49,7 +50,12 @@ HEADER = {
 
 
 def module_key(path: Path) -> str:
-    """Dotted entity key emc2p's load_python gives `path` (``__init__`` kept)."""
+    """Dotted entity key emc2p's load_python gives `path` (``__init__`` kept).
+
+    Components
+    ----------
+    - how: How is a file's entity key found?
+    """
     return ".".join(path.relative_to(REPO).with_suffix("").parts)
 
 
@@ -73,6 +79,10 @@ def objects() -> tuple[list[tuple[str, str, str, bool]], dict[str, dict]]:
     stand-in entity instead (returned keyed by value_key). Skipped:
     ``__iacs__`` (loader metadata, not an object), function-local
     variables, and ``if __name__ == "__main__"`` guards.
+
+    Components
+    ----------
+    - how: How are variables found for stand-ins?
     """
     edges, variables = [], {}
     for d in CODE_DIRS:
@@ -109,7 +119,12 @@ def objects() -> tuple[list[tuple[str, str, str, bool]], dict[str, dict]]:
 
 
 def short_refs(keys: set[str]) -> dict[str, str]:
-    """Shortest dotted suffix (2+ parts) of each key that no other key shares."""
+    """Shortest dotted suffix (2+ parts) of each key that no other key shares.
+
+    Components
+    ----------
+    - how: How are short, unique references chosen?
+    """
     refs = {}
     for k in keys:
         parts = k.split(".")
@@ -318,17 +333,13 @@ def main() -> None:
     if undocumented:
         raise SystemExit(f"these contain objects but have no docstring, so emc2p can't load them: {undocumented}")
 
-    container = {val: src for src, val, _name, is_var in edges if is_var}
     doc = dict(HEADER)
-    expected = {}
     for k in sorted(variables, key=lambda k: refs[k]):
         comps = [{"description": variables[k]["description"]},
                  {"source_file": variables[k]["source_file"]}]
         if existing.get(refs[k]):
             comps.append({"how": existing[refs[k]]})
-        comps.append({"how_parent": refs[container[k]]})
         doc[refs[k]] = comps
-        expected[refs[k]] = container[k]
     OUT.write_text(yaml.safe_dump(doc, sort_keys=False, width=100, allow_unicode=True))
 
     hand_ids = registrar.registry.get("entity_id").to_pandas()
@@ -341,16 +352,14 @@ def main() -> None:
     tdoc["test_index"] = [{"description": "Every test link (see test)."}, {"test": tlinks}]
     TEST_OUT.write_text(yaml.safe_dump(tdoc, sort_keys=False, width=100, allow_unicode=True))
 
-    # Verify: every how_parent resolves (stand-ins to their own container),
-    # and every test link names real nodes.
-    full = Registrar.from_manifest([str(OUT.parent)] + [str(REPO / d) for d in CODE_DIRS]).registry
+    # Verify: every how_parent resolves, and every test link names real nodes.
+    full = Registrar.from_manifest([str(OUT.parent), str(REPO / "manifest" / "builtins.yaml")] + [str(REPO / d) for d in CODE_DIRS]).registry
     ids = full.get("entity_id").to_pandas()
     key_of = dict(zip(ids["value"], ids["path"].astype(str).str.split(":", n=1).str[1]))
     bad = []
     for row in full.get("how_parent").to_pandas().to_dict("records"):
-        owner = key_of.get(row["entity_id"])
-        if row["value_eid"] not in key_of or (owner in expected and key_of[row["value_eid"]] != expected[owner]):
-            bad.append((owner, row["value"]))
+        if row["value_eid"] not in key_of:
+            bad.append((key_of.get(row["entity_id"]), row["value"]))
     for row in full.get("test").to_pandas().to_dict("records"):
         if row["source_eid"] not in key_of or row["value_eid"] not in key_of:
             bad.append(("test", row["source"], row["value"]))

@@ -5,7 +5,7 @@ subtree for why each fixture exists.
 
 Components
 ----------
-- how: What fixtures do scenarios share?
+- how: How do scenarios share fixtures?
 - how_parent: human_validated_tests
 """
 

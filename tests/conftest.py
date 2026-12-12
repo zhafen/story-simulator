@@ -2,7 +2,7 @@
 
 Components
 ----------
-- how: What do the top-level tests share?
+- how: How do the top-level tests share fixtures?
 - how_parent: test_infrastructure
 """
 

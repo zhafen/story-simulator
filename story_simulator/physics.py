@@ -25,34 +25,59 @@ _FIELDS = ["position.x", "position.y", "position.z", "dimensions.x", "dimensions
 
 @dataclass(frozen=True)
 class Body:
-    """An entity's axis-aligned box; z extends upward from position. Non-solid bodies are regions."""
+    """An entity's axis-aligned box; z extends upward from position. Non-solid bodies are regions.
+
+    Components
+    ----------
+    - how: How is an entity's space represented?
+    """
     alias: str
     position: tuple[float, float, float]
     dimensions: tuple[float, float, float]
     solid: bool
 
     def bounds(self) -> list[tuple[float, float]]:
-        """(low, high) extent along x, y, z."""
+        """(low, high) extent along x, y, z.
+
+        Components
+        ----------
+        - how: How far does a body extend?
+        """
         (x, y, z), (dx, dy, dz) = self.position, self.dimensions
         return [(x - dx / 2, x + dx / 2), (y - dy / 2, y + dy / 2), (z, z + dz)]
 
 
 def collides(a: Body, b: Body) -> bool:
-    """True if two solid bodies overlap (touching doesn't count)."""
+    """True if two solid bodies overlap (touching doesn't count).
+
+    Components
+    ----------
+    - how: How is an overlap between solid bodies detected?
+    """
     if not (a.solid and b.solid):
         return False
     return all(alo < bhi and blo < ahi for (alo, ahi), (blo, bhi) in zip(a.bounds(), b.bounds()))
 
 
 def inside(body: Body, region: Body) -> bool:
-    """True if `body`'s whole box lies within `region`'s."""
+    """True if `body`'s whole box lies within `region`'s.
+
+    Components
+    ----------
+    - how: How is containment in a region detected?
+    """
     if region.solid:
         return False
     return all(rlo <= lo and hi <= rhi for (lo, hi), (rlo, rhi) in zip(body.bounds(), region.bounds()))
 
 
 def load_bodies(registrar: Registrar) -> dict[str, Body]:
-    """Every entity with a current position and dimensions, keyed by alias."""
+    """Every entity with a current position and dimensions, keyed by alias.
+
+    Components
+    ----------
+    - how: How are bodies read from the world?
+    """
     df = registrar.safe_view_current(_FIELDS).to_pandas()
     df = df.dropna(subset=[f for f in _FIELDS if f != "position.z"])
     massive = set(registrar.safe_view_current("mass.value").to_pandas().get("entity_id.alias", []))
@@ -77,6 +102,10 @@ def check_collisions(
     Any of x/y/z given overrides that coordinate of the current position --
     e.g. pass a parking spot's position to ask "would this car fit there?"
     before writing it. `alias` itself is never reported against itself.
+
+    Components
+    ----------
+    - how: How is one entity's collisions and containment found?
     """
     bodies = load_bodies(registrar)
     if alias not in bodies:

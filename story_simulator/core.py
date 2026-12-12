@@ -15,7 +15,7 @@ as needed.
 
 Components
 ----------
-- how: Where does the event loop live?
+- how: How is the event loop run?
 - how_parent: event_driven_simulation
 """
 
@@ -818,5 +818,10 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
 
 
 def check_collisions(session, alias: str, x: float | None = None, y: float | None = None, z: float | None = None) -> dict:
-    """`physics.check_collisions` against this session's open world."""
+    """`physics.check_collisions` against this session's open world.
+
+    Components
+    ----------
+    - how: How are collisions checked in this session's world?
+    """
     return physics.check_collisions(registrar_sessions.get_registrar(session), alias, x, y, z)

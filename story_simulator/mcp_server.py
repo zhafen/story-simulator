@@ -212,6 +212,9 @@ def check_collisions(
     update_registry. Returns {"alias", "position", "collides_with",
     "inside"}.
     """
+    __iacs__ = {
+        "how": "How does the host check whether a move fits?",
+    }
     return core.check_collisions(ctx.request_context.session, alias, x, y, z)
 
 

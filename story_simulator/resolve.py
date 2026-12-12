@@ -210,7 +210,7 @@ class TurnReplay:
 
     Components
     ----------
-    - how: How are already-answered calls replayed instead of re-asked?
+    - how: How are judgment calls that already got a reply replayed instead of re-asked?
     """
 
     answers: list[str] = field(default_factory=list)

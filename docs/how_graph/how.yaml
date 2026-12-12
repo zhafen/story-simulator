@@ -108,7 +108,7 @@ story_sim_ai_judgment:
 
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment.
-    - how: How are physical outcomes decided?
+    - how: How is it decided whether things bump into or fit inside each other?
     - how_parent: story_sim_function
 
 # ---------------------------------------------------------------------------
@@ -187,7 +187,7 @@ story_sim_parking_collision_scenario:
 
 story_sim_race_scenario:
     - description: The parking scenario's timings as a three-car race; only finishing order matters.
-    - how: How is the race scenario checked?
+    - how: How is finishing order checked when three cars compete?
     - how_parent: story_sim_human_validated_tests
 
 story_sim_project_tooling_tests:
@@ -352,5 +352,5 @@ story_sim_architecture_manifest:
 story_sim_root_main_py:
     - description: Placeholder; the real entry point is story-simulator-mcp.
     - source_file: main.py
-    - how: How is the root main.py accounted for?
+    - how: How can someone run the project without knowing its entry-point name?
     - how_parent: story_sim_development_tooling

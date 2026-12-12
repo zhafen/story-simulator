@@ -6,7 +6,7 @@ pattern as test_check_pr_size_hook.py.
 
 Components
 ----------
-- how: How is the docstring hook checked?
+- how: How is docstring-edit flagging checked?
 - how_parent: story_sim_project_tooling_tests
 """
 

@@ -6,7 +6,7 @@ create_session's own docstring for the resolution order and defaults.
 
 Components
 ----------
-- how: How do scenarios share helpers?
+- how: How do scenarios share setup code?
 - how_parent: story_sim_human_validated_tests
 """
 
@@ -120,7 +120,7 @@ def create_session(
 
     Components
     ----------
-    - how: How is a live-test session created?
+    - how: How does a live test get a driver for the AI?
     """
     if driver is None:
         driver = os.environ.get(LIVE_TEST_DRIVER_ENV_VAR, DEFAULT_LIVE_TEST_DRIVER)

@@ -9,7 +9,7 @@ box lies entirely within the region's.
 
 Components
 ----------
-- how: How are collisions and fit checked?
+- how: How are overlaps and fit decided geometrically?
 - how_parent: story_sim_physical_mechanics
 """
 

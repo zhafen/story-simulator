@@ -7,7 +7,7 @@ same pattern tests/test_session_checkin_hook.py already uses for
 
 Components
 ----------
-- how: How is the PR-size hook checked?
+- how: How is the large-diff warning checked?
 - how_parent: story_sim_project_tooling_tests
 """
 

@@ -141,7 +141,7 @@ core__registrar_sessions:
 - description: Session state (which Registrar/save_dir a session is talking to) plus view_registry/view_entity/update_registry/consolidate_review
     themselves.
 - source_file: story_simulator/core.py::registrar_sessions
-- how: How does each session keep its registrar and re-export saves?
+- how: How does each connected client keep its own open world and re-export saves?
 generate_how_detail__CODE_DIRS:
 - description: '`CODE_DIRS = ["story_simulator", "tests", "scripts"]`'
 - source_file: scripts/generate_how_detail.py::CODE_DIRS

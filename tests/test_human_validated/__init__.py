@@ -2,6 +2,6 @@
 
 Components
 ----------
-- how: How are the human-validated tests packaged?
+- how: How is the person-vetted suite packaged?
 - how_parent: story_sim_test_infrastructure
 """

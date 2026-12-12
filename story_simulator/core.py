@@ -15,7 +15,7 @@ as needed.
 
 Components
 ----------
-- how: How is the event loop run?
+- how: How does the story move forward, one happening at a time?
 - how_parent: story_sim_event_driven_simulation
 """
 
@@ -822,6 +822,6 @@ def check_collisions(session, alias: str, x: float | None = None, y: float | Non
 
     Components
     ----------
-    - how: How are collisions checked in this session's world?
+    - how: How are overlaps found in this session's world?
     """
     return physics.check_collisions(registrar_sessions.get_registrar(session), alias, x, y, z)

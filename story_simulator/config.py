@@ -175,7 +175,7 @@ def keyed_subagent_model() -> str:
 
     Components
     ----------
-    - how: How is the keyed subagent's model chosen?
+    - how: How is the in-process responder's LLM chosen?
     """
     return os.environ.get("STORY_SIM_SUBAGENT_MODEL", DEFAULT_KEYED_SUBAGENT_MODEL)
 

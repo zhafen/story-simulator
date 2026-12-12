@@ -30,7 +30,7 @@ its own to make a two-round-trip preview/confirm flow meaningful.
 Components
 ----------
 - how: How can AI answer without a host round trip?
-- how_parent: ai_judgment
+- how_parent: story_sim_ai_judgment
 """
 
 from __future__ import annotations

@@ -10,7 +10,7 @@ has its own tests in the emc2p repo.
 Components
 ----------
 - how: How are replay and dispatch checked?
-- how_parent: judgment_tests
+- how_parent: story_sim_judgment_tests
 """
 
 import asyncio

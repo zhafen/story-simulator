@@ -10,7 +10,7 @@ box lies entirely within the region's.
 Components
 ----------
 - how: How are collisions and fit checked?
-- how_parent: physical_mechanics
+- how_parent: story_sim_physical_mechanics
 """
 
 from __future__ import annotations

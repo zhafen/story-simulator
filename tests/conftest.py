@@ -3,7 +3,7 @@
 Components
 ----------
 - how: How do the top-level tests share fixtures?
-- how_parent: test_infrastructure
+- how_parent: story_sim_test_infrastructure
 """
 
 from unittest.mock import MagicMock

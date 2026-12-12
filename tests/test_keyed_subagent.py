@@ -7,7 +7,7 @@ callers of call_keyed_subagent, which mock it at that boundary instead).
 Components
 ----------
 - how: How is the in-process keyed subagent checked?
-- how_parent: judgment_tests
+- how_parent: story_sim_judgment_tests
 """
 
 import asyncio

@@ -8,7 +8,7 @@ project_history.native_subagent_detail_confirmed_reachable_via_task_notification
 Components
 ----------
 - how: How are delegated subagent turns found afterwards?
-- how_parent: judgment_tests
+- how_parent: story_sim_judgment_tests
 """
 
 import json

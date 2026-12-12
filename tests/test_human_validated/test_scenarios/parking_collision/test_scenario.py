@@ -7,7 +7,7 @@ car's parked spot is checked via story_simulator.physics.check_collisions
 Components
 ----------
 - how: How is it run and checked?
-- how_parent: parking_collision_scenario
+- how_parent: story_sim_parking_collision_scenario
 """
 
 import asyncio

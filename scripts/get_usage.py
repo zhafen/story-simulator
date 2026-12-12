@@ -39,7 +39,7 @@ Usage:
 Components
 ----------
 - how: How is usage cost measured?
-- how_parent: development_tooling
+- how_parent: story_sim_development_tooling
 """
 from __future__ import annotations
 

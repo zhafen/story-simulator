@@ -4,7 +4,7 @@ that works with no optional module (character, npc, physics, terrain, spatial) a
 Components
 ----------
 - how: How are kernel pieces checked?
-- how_parent: simulation_tests
+- how_parent: story_sim_simulation_tests
 """
 
 import math

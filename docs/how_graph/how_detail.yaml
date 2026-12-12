@@ -150,7 +150,7 @@ generate_how_detail__HEADER:
     -- regenerate rather than " "hand-edit, except to add or rew`'
 - source_file: scripts/generate_how_detail.py::HEADER
 generate_how_detail__OUT:
-- description: '`OUT = REPO / "docs" / "how_chain" / "how_detail.yaml"`'
+- description: '`OUT = REPO / "docs" / "how_graph" / "how_detail.yaml"`'
 - source_file: scripts/generate_how_detail.py::OUT
 generate_how_detail__REGISTRY_TOOLS:
 - description: emc2p tools reached through core.registrar_sessions, mapped to their stand-ins in how.yaml.
@@ -163,7 +163,7 @@ generate_how_detail__TEST_HEADER:
     -- regenerate rather than hand-edit. " "Links every test`'
 - source_file: scripts/generate_how_detail.py::TEST_HEADER
 generate_how_detail__TEST_OUT:
-- description: '`TEST_OUT = REPO / "docs" / "how_chain" / "test_links.yaml"`'
+- description: '`TEST_OUT = REPO / "docs" / "how_graph" / "test_links.yaml"`'
 - source_file: scripts/generate_how_detail.py::TEST_OUT
 generate_how_detail__TEST_OVERRIDES:
 - description: Test modules whose tests don't call story-simulator code directly (they run a hook script,

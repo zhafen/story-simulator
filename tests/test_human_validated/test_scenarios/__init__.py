@@ -3,5 +3,5 @@
 Components
 ----------
 - how: How are the scenarios packaged?
-- how_parent: human_validated_tests
+- how_parent: story_sim_human_validated_tests
 """

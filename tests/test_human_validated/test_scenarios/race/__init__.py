@@ -3,5 +3,5 @@
 Components
 ----------
 - how: How is it packaged?
-- how_parent: race_scenario
+- how_parent: story_sim_race_scenario
 """

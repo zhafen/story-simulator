@@ -8,7 +8,7 @@ same pattern tests/test_session_checkin_hook.py already uses for
 Components
 ----------
 - how: How is the PR-size hook checked?
-- how_parent: project_tooling_tests
+- how_parent: story_sim_project_tooling_tests
 """
 
 import subprocess

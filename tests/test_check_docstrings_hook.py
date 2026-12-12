@@ -7,7 +7,7 @@ pattern as test_check_pr_size_hook.py.
 Components
 ----------
 - how: How is the docstring hook checked?
-- how_parent: project_tooling_tests
+- how_parent: story_sim_project_tooling_tests
 """
 
 import subprocess

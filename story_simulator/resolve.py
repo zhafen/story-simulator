@@ -70,7 +70,7 @@ this process's own session state -- see `core.advance_simulation`. The
 Components
 ----------
 - how: How does a judgment call reach a responder and resume?
-- how_parent: ai_judgment
+- how_parent: story_sim_ai_judgment
 """
 
 from __future__ import annotations

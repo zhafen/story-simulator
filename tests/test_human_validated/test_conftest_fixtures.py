@@ -5,7 +5,7 @@ No real session or database involved -- only fixture resolution/dispatch logic.
 Components
 ----------
 - how: How are those fixtures checked?
-- how_parent: human_validated_tests
+- how_parent: story_sim_human_validated_tests
 """
 
 from unittest.mock import MagicMock

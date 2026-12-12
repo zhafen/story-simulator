@@ -11,7 +11,7 @@ other live test.
 Components
 ----------
 - how: How is it run and checked?
-- how_parent: race_scenario
+- how_parent: story_sim_race_scenario
 """
 
 from pathlib import Path

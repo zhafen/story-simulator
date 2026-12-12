@@ -3,7 +3,7 @@
 Components
 ----------
 - how: How are the tools checked against real worlds?
-- how_parent: tool_surface_tests
+- how_parent: story_sim_tool_surface_tests
 """
 
 import pytest
@@ -64,7 +64,7 @@ class TestMcpToolRegistration:
         Components
         ----------
         - tests:
-              value: registry_tools_mount
+              value: story_sim_registry_tools_mount
         """
         tools = {t.name: t for t in server._tool_manager.list_tools()}
         assert tools["view_registry"].description == _registrar_sessions.view_registry.__doc__

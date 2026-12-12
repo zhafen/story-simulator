@@ -8,7 +8,7 @@ instead of only surfacing as a silently-empty report section.
 Components
 ----------
 - how: How is the architecture manifest checked?
-- how_parent: project_tooling_tests
+- how_parent: story_sim_project_tooling_tests
 """
 
 import pytest

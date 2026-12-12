@@ -7,7 +7,7 @@ Components
 ----------
 - how: How does each save find its database?
 - how_parent:
-      value: world_state
+      value: story_sim_world_state
       note: Also holds the responder settings ai_judgment uses.
 """
 

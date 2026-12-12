@@ -18,7 +18,7 @@ anything on the responder's behalf (see core.py's own docstrings).
 Components
 ----------
 - how: How is the full resolve/plan loop checked?
-- how_parent: simulation_tests
+- how_parent: story_sim_simulation_tests
 """
 
 import asyncio

@@ -3,5 +3,5 @@
 Components
 ----------
 - how: How are the human-validated tests packaged?
-- how_parent: test_infrastructure
+- how_parent: story_sim_test_infrastructure
 """

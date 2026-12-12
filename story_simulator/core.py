@@ -16,7 +16,7 @@ as needed.
 Components
 ----------
 - how: How is the event loop run?
-- how_parent: event_driven_simulation
+- how_parent: story_sim_event_driven_simulation
 """
 
 from __future__ import annotations

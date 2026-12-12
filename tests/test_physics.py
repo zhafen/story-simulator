@@ -3,7 +3,7 @@
 Components
 ----------
 - how: How are collides and inside checked?
-- how_parent: physics_tests
+- how_parent: story_sim_physics_tests
 """
 
 from story_simulator.physics import Body, collides, inside

@@ -62,7 +62,7 @@ functions, `server.run(transport="stdio")`.
 Components
 ----------
 - how: How does the AI host call in?
-- how_parent: ai_game_master_interface
+- how_parent: story_sim_ai_game_master_interface
 """
 
 from __future__ import annotations

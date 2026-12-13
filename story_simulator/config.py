@@ -5,7 +5,7 @@ hardcoding these paths/constants itself.
 
 Components
 ----------
-- how: How does each save find its database?
+- how: How does each save find a database?
 - how_parent:
       value: story_sim_world_state
       note: Also holds the responder settings ai_judgment uses.

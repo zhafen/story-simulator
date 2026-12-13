@@ -67,12 +67,12 @@ story_sim_mission:
 
 story_sim_function:
     - description: What story-simulator does at runtime.
-    - how: How does story-simulator deliver this?
+    - how: How does story-simulator deliver on the mission?
     - how_parent: story_sim_mission
 
 story_sim_quality:
     - description: How the project checks and maintains itself.
-    - how: How do we make sure it does that well?
+    - how: How is story-simulator kept reliable, correct and fun to play?
     - how_parent: story_sim_mission
 
 # ---------------------------------------------------------------------------
@@ -108,7 +108,7 @@ story_sim_ai_judgment:
 
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment.
-    - how: How is it decided whether things bump into or fit inside each other?
+    - how: How is a collision or a fit between things decided?
     - how_parent: story_sim_function
 
 # ---------------------------------------------------------------------------
@@ -117,7 +117,7 @@ story_sim_physical_mechanics:
 
 story_sim_verification:
     - description: Fast logic tests, slow database-backed tests, live-model tests, and human-validated scenarios.
-    - how: How do we know it works?
+    - how: How is story-simulator shown to work?
     - how_parent: story_sim_quality
 
 story_sim_development_tooling:
@@ -132,7 +132,7 @@ story_sim_development_tooling:
 story_sim_world_schema:
     - description: The world schema, merged into every world registry.
     - source_file: manifest/builtins.yaml
-    - how: How is it defined what facts a world can hold?
+    - how: How are the kinds of facts a world can hold defined?
     - how_parent: story_sim_world_state
 
 story_sim_starting_scenarios:
@@ -236,11 +236,11 @@ story_sim_def_event:
     - how_parent: event_components
 story_sim_def_event_state:
     - same_as: event_components.event_state
-    - how: How does an event move through its lifecycle?
+    - how: How does an event move through a lifecycle?
     - how_parent: event_components
 story_sim_def_involved_entity:
     - same_as: event_components.involved_entity
-    - how: How does an event name who or what it concerns?
+    - how: How does an event name who or what the event concerns?
     - how_parent: event_components
 story_sim_def_outcome:
     - same_as: event_components.outcome
@@ -264,31 +264,31 @@ story_sim_default_scenario:
 story_sim_living_world_scenario:
     - description: The living world's original turn-zero seed.
     - source_file: data/living_world/scenario.yaml
-    - how: How did it start?
+    - how: How did the living world start?
     - how_parent: story_sim_living_world
 
 story_sim_living_world_current:
     - description: Current state, collapsed to the current row per entity.
     - source_file: data/living_world/world/world.yaml
-    - how: How is its current state kept?
+    - how: How is the playthrough's present state kept?
     - how_parent: story_sim_living_world
 
 story_sim_living_world_history:
     - description: Every row ever recorded, uncollapsed.
     - source_file: data/living_world/world_history/world.yaml
-    - how: How is its full history kept?
+    - how: How is the playthrough's full past kept?
     - how_parent: story_sim_living_world
 
 story_sim_parking_collision_scenario_yaml:
     - description: The parking scenario's starting world, in physical components only.
     - source_file: tests/test_human_validated/test_scenarios/parking_collision/scenario.yaml
-    - how: How is its starting world set up?
+    - how: How is the parking scenario's starting world set up?
     - how_parent: story_sim_parking_collision_scenario
 
 story_sim_race_scenario_yaml:
     - description: The race scenario's starting world.
     - source_file: tests/test_human_validated/test_scenarios/race/scenario.yaml
-    - how: How is its starting world set up?
+    - how: How is the race's starting world set up?
     - how_parent: story_sim_race_scenario
 
 story_sim_registry_tools_mount:
@@ -296,7 +296,7 @@ story_sim_registry_tools_mount:
     - source_file:
           value: story_simulator/mcp_server.py::core.registrar_sessions.mount
           kind: call
-    - how: How do the tools reach this server?
+    - how: How do the registry tools reach the story-simulator server?
     - how_parent: story_sim_game_data_access
 
 story_sim_tool_view_registry:
@@ -304,7 +304,7 @@ story_sim_tool_view_registry:
     - source_file:
           value: emc2p:emc2p/mcp_server.py::RegistrarSessions.view_registry
           kind: function
-    - how: How does it see every row of one component type?
+    - how: How does the narrator see every row of one component type?
     - how_parent: story_sim_game_data_access
 
 story_sim_tool_view_entity:
@@ -312,7 +312,7 @@ story_sim_tool_view_entity:
     - source_file:
           value: emc2p:emc2p/mcp_server.py::RegistrarSessions.view_entity
           kind: function
-    - how: How does it see everything about one entity?
+    - how: How does the narrator see everything about one entity?
     - how_parent: story_sim_game_data_access
 
 story_sim_tool_update_registry:
@@ -320,7 +320,7 @@ story_sim_tool_update_registry:
     - source_file:
           value: emc2p:emc2p/mcp_server.py::RegistrarSessions.update_registry
           kind: function
-    - how: How does it record what happened?
+    - how: How does the narrator record what happened?
     - how_parent: story_sim_game_data_access
 
 story_sim_tool_consolidate_review:
@@ -328,7 +328,7 @@ story_sim_tool_consolidate_review:
     - source_file:
           value: emc2p:emc2p/mcp_server.py::RegistrarSessions.consolidate_review
           kind: function
-    - how: How does it keep component types from sprawling?
+    - how: How does the narrator keep component types from sprawling?
     - how_parent: story_sim_game_data_access
 
 story_sim_check_docstrings_hook:
@@ -352,5 +352,5 @@ story_sim_architecture_manifest:
 story_sim_root_main_py:
     - description: Placeholder; the real entry point is story-simulator-mcp.
     - source_file: main.py
-    - how: How can someone run the project without knowing its entry-point name?
+    - how: How can someone run the project without knowing the entry-point name?
     - how_parent: story_sim_development_tooling

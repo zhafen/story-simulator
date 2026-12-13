@@ -202,7 +202,7 @@ def _seed_save_dir(save_dir: Path, scenario_dir: Path) -> None:
 
     Components
     ----------
-    - how: How does a new save get its starting data?
+    - how: How does a new save get starting data?
     """
     if save_dir.resolve() == scenario_dir.resolve():
         return
@@ -220,7 +220,7 @@ def _is_local_dsn(dsn: str) -> bool:
 
     Components
     ----------
-    - how: How is it decided whether auto-starting Postgres is safe?
+    - how: How is auto-starting Postgres judged safe or not?
     """
     return urllib.parse.urlparse(dsn).hostname in ("localhost", "127.0.0.1", "::1", None)
 
@@ -342,7 +342,7 @@ def _ensure_postgres_schema(save_dir: Path) -> None:
 
     Components
     ----------
-    - how: How does a brand-new save get its namespace?
+    - how: How does a brand-new save get a namespace?
     """
     schema = registry_schema_name(save_dir)
     with psycopg.connect(resolve_database_dsn(), autocommit=True) as con:
@@ -822,6 +822,6 @@ def check_collisions(session, alias: str, x: float | None = None, y: float | Non
 
     Components
     ----------
-    - how: How are overlaps found in this session's world?
+    - how: How are overlaps found in the session's world?
     """
     return physics.check_collisions(registrar_sessions.get_registrar(session), alias, x, y, z)

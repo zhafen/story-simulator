@@ -10,7 +10,7 @@ other live test.
 
 Components
 ----------
-- how: How is it run and checked?
+- how: How is the three-car scenario run and checked?
 - how_parent: story_sim_race_scenario
 """
 

@@ -2,10 +2,10 @@
 # Build the joined how graph of emc2p, iacs and story-simulator as one HTML
 # viewer. Expects the three repos as sibling checkouts; uses emc2p's own env.
 # Usage: scripts/build_how_graph.sh [OUT.html]   (default: how_graph.html in cwd)
-#        scripts/build_how_graph.sh --audit     (check the how rules instead; exits 1 on a violation)
+#        scripts/build_how_graph.sh --audit     (check the how rules and that every tracked line has a place; exits 1 on a gap)
 set -euo pipefail
 if [[ ${1:-} == --audit ]]; then
-  cmd=(emc2p/apps/entity_graph/audit_how.py)
+  cmd=(emc2p/apps/entity_graph/audit_how.py --repo emc2p --repo iacs --repo story-simulator)
 else
   cmd=(emc2p/apps/entity_graph/build_how_tree.py "$(realpath -m "${1:-how_graph.html}")")
 fi

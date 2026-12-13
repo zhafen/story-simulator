@@ -15,7 +15,7 @@ Usage: uv run python scripts/generate_how_detail.py
 
 Components
 ----------
-- how: How does this graph stay in sync with the code?
+- how: How does the how graph stay in sync with the code?
 - how_parent: story_sim_development_tooling
 """
 

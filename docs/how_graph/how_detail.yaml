@@ -141,7 +141,7 @@ core__registrar_sessions:
 - description: Session state (which Registrar/save_dir a session is talking to) plus view_registry/view_entity/update_registry/consolidate_review
     themselves.
 - source_file: story_simulator/core.py::registrar_sessions
-- how: How does each connected client keep its own open world and re-export saves?
+- how: How does each connected client keep a separate open world and re-export saves?
 generate_how_detail__CODE_DIRS:
 - description: '`CODE_DIRS = ["story_simulator", "tests", "scripts"]`'
 - source_file: scripts/generate_how_detail.py::CODE_DIRS
@@ -265,7 +265,7 @@ mcp_server__server:
 - description: '`server = FastMCP( "story-simulator", instructions=( "You are the game master for a story-simulator
     world: a text simulation whose " "state lives in a `'
 - source_file: story_simulator/mcp_server.py::server
-- how: How does the host learn its role and the rules for recording changes?
+- how: How does the host learn the narrator's role and the rules for recording changes?
 parking_collision__test_scenario__SCENARIO_DIR:
 - description: '`SCENARIO_DIR = Path(__file__).parent`'
 - source_file: tests/test_human_validated/test_scenarios/parking_collision/test_scenario.py::SCENARIO_DIR

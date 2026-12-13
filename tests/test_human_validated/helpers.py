@@ -167,7 +167,7 @@ def start_world_instruction(session: AgentSession, save_dir: Path, scenario_dir:
 
     Components
     ----------
-    - how: How does every live test open its world?
+    - how: How does every live test open a world?
     """
     return (
         f"Use start_world with save_dir={save_dir}, scenario_dir={scenario_dir}, and "

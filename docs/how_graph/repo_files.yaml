@@ -1,0 +1,96 @@
+# Stand-ins for the repo's non-Python files, so every tracked line has a
+# place in the how graph (checked by scripts/build_how_graph.sh --audit).
+
+story_sim_readme:
+    - description: The project's front page, changelog and contribution guide.
+    - source_file: README.md
+    - source_file: CHANGELOG.md
+    - source_file: CONTRIBUTING.md
+    - how: How does a newcomer learn what story-simulator is, what changed and how to help?
+    - how_parent: story_sim_mission
+
+story_sim_license:
+    - description: The project's license.
+    - source_file: LICENSE
+    - how: How may others use and share story-simulator?
+    - how_parent: story_sim_mission
+
+story_sim_agent_instructions:
+    - description: Working rules for AI coding assistants and narrators.
+    - source_file: CLAUDE.md
+    - how: How do AI assistants learn the story-simulator working rules?
+    - how_parent: story_sim_development_tooling
+
+story_sim_agent_setup:
+    - description: Claude Code settings and session-start hook.
+    - source_file: .claude
+    - how: How do AI coding sessions in story-simulator get permissions and a ready environment?
+    - how_parent: story_sim_development_tooling
+
+story_sim_mcp_config:
+    - description: The MCP server entry used by AI sessions opened in the repo, and the sample environment file.
+    - source_file: .mcp.json
+    - source_file: .env.example
+    - how: How does an AI session opened in the repo reach the game-master tools, with the right settings?
+    - how_parent: story_sim_ai_game_master_interface
+
+story_sim_ci:
+    - description: GitHub workflows, issue templates and the PR template.
+    - source_file: .github
+    - how: How is every push tested and every issue or PR filed with the needed details?
+    - how_parent: story_sim_development_tooling
+
+story_sim_pre_commit_hook:
+    - description: The git pre-commit hook.
+    - source_file: .githooks
+    - how: How are the checks run automatically before each commit?
+    - how_parent: story_sim_development_tooling
+
+story_sim_package_config:
+    - description: Package metadata, dependencies, tool settings and the pinned interpreter.
+    - source_file: pyproject.toml
+    - source_file: .python-version
+    - how: How is story-simulator installed and the dependencies declared?
+    - how_parent: story_sim_development_tooling
+
+story_sim_dependency_lock:
+    - description: Exact resolved dependency versions.
+    - source_file: uv.lock
+    - how: How are installs made reproducible?
+    - how_parent: story_sim_development_tooling
+
+story_sim_editor_and_ignore_settings:
+    - description: Editor settings and files git leaves untracked.
+    - source_file: .vscode
+    - source_file: .gitignore
+    - how: How are local editor setup and generated files kept consistent and out of commits?
+    - how_parent: story_sim_development_tooling
+
+story_sim_architecture_docs:
+    - description: Prose architecture notes.
+    - source_file: docs/architecture.md
+    - source_file: docs/architecture
+    - how: How does a contributor understand the moving parts in prose?
+    - how_parent: story_sim_development_tooling
+
+story_sim_project_records:
+    - description: Project history, research notes and the database reset log.
+    - source_file: docs/manifest/history.yaml
+    - source_file: docs/manifest/research.yaml
+    - source_file: RESET_LOG.md
+    - how: How are past decisions, findings and resets remembered?
+    - how_parent: story_sim_development_tooling
+
+story_sim_graph_tooling:
+    - description: The joined how-graph build and audit script, and the graph's own data.
+    - source_file: scripts/build_how_graph.sh
+    - source_file: docs/how_graph
+    - source_file: docs/how_graph_joins
+    - how: How are the three projects' needs drawn and checked as one tree?
+    - how_parent: story_sim_development_tooling
+
+story_sim_shelved:
+    - description: Shelved character, NPC, terrain and spatial-perception code with tests.
+    - source_file: shelved
+    - how: How is paused feature work kept ready to revive?
+    - how_parent: story_sim_development_tooling

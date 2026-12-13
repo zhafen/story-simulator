@@ -94,3 +94,49 @@ story_sim_shelved:
     - source_file: shelved
     - how: How is paused feature work kept ready to revive?
     - how_parent: story_sim_development_tooling
+
+# ---------------------------------------------------------------------------
+# Combat system design work (research, draft rules, prototype simulator,
+# plots and a replay viewer); design-time material, not runtime code.
+# ---------------------------------------------------------------------------
+
+story_sim_combat_design:
+    - description: Research, draft rules and prototypes for an energy-based combat system, worked out before any runtime code.
+    - how: How are fights planned from physical first principles before implementation?
+    - how_parent: story_sim_development_tooling
+
+story_sim_combat_reference_data:
+    - description: Literature reviews of strike energies, reaction times, power output, injury thresholds, wall and tissue resistance, collisions, restitution, strike trajectories and gait.
+    - source_file: docs/research
+    - how: How are combat parameters grounded in measured human and material values?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_rules_drafts:
+    - description: Draft combat rules, design notes, kinematics derivations and hand-played encounter logs.
+    - source_file: docs/combat/rules.md
+    - source_file: docs/combat/design_notes.md
+    - source_file: docs/combat/power_law_force_kinematics.md
+    - source_file: docs/combat/encounter_player_vs_tdtfb.md
+    - source_file: docs/combat/encounter_player_vs_3tdtfb.md
+    - source_file: docs/combat/encounter_player_vs_3tdtfb_v2.md
+    - how: How are tentative fight mechanics and playtest decisions written down?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_prototype_sim:
+    - description: A small 2-D simulator of steps, strikes and collisions, with the drivers, prompts and recorded state used to play encounters.
+    - source_file: docs/combat/sim
+    - how: How are draft combat rules tried out numerically?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_plots:
+    - description: Plot scripts and rendered figures comparing movement and strike models with measured values, plus top-down encounter frames.
+    - source_file: docs/combat/plots
+    - source_file: docs/combat/frames
+    - how: How are movement and strike models compared visually against measurements?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_replay_ui:
+    - description: A single-page replay viewer for recorded encounters, built from a template plus recorded simulation data.
+    - source_file: docs/combat/ui
+    - how: How is a recorded encounter replayed and inspected over time?
+    - how_parent: story_sim_combat_design

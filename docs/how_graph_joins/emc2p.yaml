@@ -1,0 +1,30 @@
+file_info:
+    - description: >
+          Links from story-simulator's how graph into emc2p's how graph.
+          Every world is an emc2p registry, so emc2p's whole graph answers
+          world_state's need, and emc2p's real RegistrarSessions methods
+          implement the tool stand-ins under game_data_access. Load only
+          together with emc2p's docs/how_graph (a same_as whose target
+          isn't loaded is an error).
+    - file_info
+
+story_sim_join_emc2p_mission:
+    - same_as: emc2p_mission
+    - how_parent: story_sim_world_state
+
+story_sim_join_view_registry:
+    - same_as: RegistrarSessions.view_registry
+    - how_parent: story_sim_tool_view_registry
+story_sim_join_view_entity:
+    - same_as: RegistrarSessions.view_entity
+    - how_parent: story_sim_tool_view_entity
+story_sim_join_update_registry:
+    - same_as: RegistrarSessions.update_registry
+    - how_parent: story_sim_tool_update_registry
+story_sim_join_consolidate_review:
+    - same_as: RegistrarSessions.consolidate_review
+    - how_parent: story_sim_tool_consolidate_review
+
+story_sim_join_live_testing_kit:
+    - same_as: emc2p_live_testing_kit
+    - how_parent: story_sim_human_validated_tests

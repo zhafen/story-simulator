@@ -7,6 +7,11 @@ keyed_subagent's writes actually reach disk -- its update_registry calls
 go through a different, nested-subagent path than a host responder's
 direct tool calls, so persistence isn't a given the way it is for every
 other live test.
+
+Components
+----------
+- how: How is the three-car scenario run and checked?
+- how_parent: story_sim_race_scenario
 """
 
 from pathlib import Path

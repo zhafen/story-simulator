@@ -3,6 +3,11 @@
 `create_session` is the one entry point every live test should call.
 Three drivers pick which client/model actually connects; see
 create_session's own docstring for the resolution order and defaults.
+
+Components
+----------
+- how: How do scenarios share setup code?
+- how_parent: story_sim_human_validated_tests
 """
 
 import os
@@ -112,6 +117,10 @@ def create_session(
     `STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS` for this session only
     (default: the 30s production value, sized for a real Claude Code CLI
     session's own tool-call ceiling -- this harness's `mcp_client` driver has none).
+
+    Components
+    ----------
+    - how: How does a live test get a driver for the AI?
     """
     if driver is None:
         driver = os.environ.get(LIVE_TEST_DRIVER_ENV_VAR, DEFAULT_LIVE_TEST_DRIVER)
@@ -155,6 +164,10 @@ def start_world_instruction(session: AgentSession, save_dir: Path, scenario_dir:
     `client_trace_path` docstring) -- otherwise nothing tells the
     connected model to supply it, and keyed_subagent's own steps never
     show up in the recorded trace at all.
+
+    Components
+    ----------
+    - how: How does every live test open a world?
     """
     return (
         f"Use start_world with save_dir={save_dir}, scenario_dir={scenario_dir}, and "

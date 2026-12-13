@@ -1,5 +1,10 @@
 """Tests for story_simulator.core -- the event-driven simulation kernel
 that works with no optional module (character, npc, physics, terrain, spatial) active.
+
+Components
+----------
+- how: How are kernel pieces checked?
+- how_parent: story_sim_simulation_tests
 """
 
 import math

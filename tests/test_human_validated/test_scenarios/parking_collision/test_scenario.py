@@ -3,6 +3,11 @@
 The world is described only by position/velocity/mass/dimensions -- a
 car's parked spot is checked via story_simulator.physics.check_collisions
 (inside the spot, clear of every other car).
+
+Components
+----------
+- how: How is the parking-lot scenario run and checked?
+- how_parent: story_sim_parking_collision_scenario
 """
 
 import asyncio

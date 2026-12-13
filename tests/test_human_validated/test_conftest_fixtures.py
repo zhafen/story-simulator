@@ -1,6 +1,11 @@
 """Fast (non-live) tests for conftest.py's own responder/turn_stepper fixtures.
 
 No real session or database involved -- only fixture resolution/dispatch logic.
+
+Components
+----------
+- how: How are the shared scenario fixtures checked?
+- how_parent: story_sim_human_validated_tests
 """
 
 from unittest.mock import MagicMock

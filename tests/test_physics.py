@@ -1,4 +1,10 @@
-"""Pure-geometry tests for story_simulator.physics (no registry)."""
+"""Pure-geometry tests for story_simulator.physics (no registry).
+
+Components
+----------
+- how: How are collides and inside checked?
+- how_parent: story_sim_physics_tests
+"""
 
 from story_simulator.physics import Body, collides, inside
 

@@ -1,4 +1,10 @@
-"""Tests for the MCP server's tools against real opened worlds."""
+"""Tests for the MCP server's tools against real opened worlds.
+
+Components
+----------
+- how: How are the tools checked against real worlds?
+- how_parent: story_sim_tool_surface_tests
+"""
 
 import pytest
 
@@ -58,7 +64,7 @@ class TestMcpToolRegistration:
         Components
         ----------
         - tests:
-              value: registry_tools_mount
+              value: story_sim_registry_tools_mount
         """
         tools = {t.name: t for t in server._tool_manager.list_tools()}
         assert tools["view_registry"].description == _registrar_sessions.view_registry.__doc__
@@ -104,7 +110,7 @@ class TestStartWorld:
         start_world(str(tmp_path / "save"), ctx, scenario_dir=str(LIVING_WORLD_DIR))
         registrar = _registrar_sessions.get_registrar(ctx.request_context.session)
         positions = registrar.view("position").to_pandas()
-        assert "journaling_desk.journal" in positions["entity_id.alias"].values
+        assert "journaling_desk.journal" in positions["entity_id.display_alias"].values
 
     def test_stores_registrar_and_save_dir_for_session(self, tmp_path):
         """Stores registrar and save dir for session.

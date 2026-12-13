@@ -26,6 +26,11 @@ update_registry's preview/confirm_token flow -- are deliberately not
 exposed here: keyed_subagent only ever answers one judgment call, it has
 no business driving the simulation loop itself, and it has no reviewer of
 its own to make a two-round-trip preview/confirm flow meaningful.
+
+Components
+----------
+- how: How can AI answer without a host round trip?
+- how_parent: story_sim_ai_judgment
 """
 
 from __future__ import annotations
@@ -74,7 +79,12 @@ WRITE_TRACE_LOG_PATH = REPO_ROOT / ".write_call_trace.jsonl"
 
 
 def _log_write_call(record: dict[str, Any]) -> None:
-    """Append one record to the write-call trace; never raises."""
+    """Append one record to the write-call trace; never raises.
+
+    Components
+    ----------
+    - how: How are misfired writes debugged?
+    """
     try:
         with WRITE_TRACE_LOG_PATH.open("a") as f:
             f.write(json.dumps(record, default=str) + "\n")
@@ -100,6 +110,10 @@ async def call_keyed_subagent(prompt: str, session: Any, origin: str = "") -> st
     `prompt` itself: distinguishing the two matters for understanding
     what actually happened, but a responder has no need to see it to
     answer the prompt.
+
+    Components
+    ----------
+    - how: How does the keyed subagent answer and persist a decision?
     """
 
     def _dispatch(name: str, arguments: dict[str, Any]) -> str:

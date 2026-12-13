@@ -14,6 +14,11 @@ update_registry, the same direct tool-calling pattern a real responder
 uses -- these tests do that by hand, simulating what a real host would do
 in response to each prompt, since resolve_event/plan_events don't apply
 anything on the responder's behalf (see core.py's own docstrings).
+
+Components
+----------
+- how: How is the full resolve/plan loop checked?
+- how_parent: story_sim_simulation_tests
 """
 
 import asyncio

@@ -3,6 +3,11 @@ plumbing -- no live model call: run_tool_calling_loop itself is
 monkeypatched, since these are mechanical argument-threading checks, not
 a test of any model's actual judgment (see tests/test_resolve.py for
 callers of call_keyed_subagent, which mock it at that boundary instead).
+
+Components
+----------
+- how: How is the in-process keyed subagent checked?
+- how_parent: story_sim_judgment_tests
 """
 
 import asyncio

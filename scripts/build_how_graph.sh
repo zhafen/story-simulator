@@ -4,8 +4,10 @@
 # Usage: scripts/build_how_graph.sh [OUT]                (OUT.html: viewer; OUT.json: the tree. Default how_graph.html)
 #        scripts/build_how_graph.sh --audit              (check the how rules and that every tracked line has a place; exits 1 on a gap)
 #        scripts/build_how_graph.sh --at WHEN OUT.json   (the graph as it was at WHEN on each repo's origin/main)
+#        scripts/build_how_graph.sh --changes [OUT]      (the default change view: each repo's origin/main overlaid on the checkouts now)
 #        scripts/build_how_graph.sh --since WHEN [OUT]   (what changed since WHEN: the graph then overlaid on the checkouts now)
-# WHEN is anything `git rev-list --before` takes, e.g. "2026-12-12 23:20" or "3 days ago".
+# WHEN is "main" (each repo's origin/main) or anything `git rev-list --before`
+# takes, e.g. "2026-12-12 23:20" or "3 days ago".
 set -euo pipefail
 base=$(cd "$(dirname "$0")/../.." && pwd)
 for r in emc2p iacs story-simulator; do
@@ -33,7 +35,11 @@ build_at() {
   for r in emc2p iacs story-simulator; do
     git -C "$base/$r" fetch -q origin main
     local c
-    c=$(git -C "$base/$r" rev-list -1 --before="$when" origin/main)
+    if [[ $when == main ]]; then
+      c=$(git -C "$base/$r" rev-parse origin/main)
+    else
+      c=$(git -C "$base/$r" rev-list -1 --before="$when" origin/main)
+    fi
     [[ -n $c ]] || { echo "$r has no commit before $when" >&2; exit 1; }
     git -C "$base/$r" worktree add -q --detach "$tmp/$r" "$c"
   done
@@ -48,12 +54,13 @@ case ${1:-} in
     build "$base" "$apps/audit_how.py" --repo emc2p --repo iacs --repo story-simulator ;;
   --at)
     build_at "$2" "$(realpath -m "$3")" ;;
-  --since)
-    out=$(realpath -m "${3:-how_graph_changes.html}")
+  --since|--changes)
+    if [[ $1 == --changes ]]; then when=main; out=${2:-}; else when=$2; out=${3:-}; fi
+    out=$(realpath -m "${out:-how_graph_changes.html}")
     tmp=$(mktemp -d)
-    build_at "$2" "$tmp/old.json"
+    build_at "$when" "$tmp/old.json"
     build "$base" "$apps/build_how_tree.py" "$tmp/new.json"
-    uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$out" "$tmp/old.json" "$tmp/new.json" "How graph changes since $2"
+    uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$out" "$tmp/old.json" "$tmp/new.json" "How graph changes since $when"
     rm -rf "$tmp" ;;
   *)
     build "$base" "$apps/build_how_tree.py" "$(realpath -m "${1:-how_graph.html}")" ;;

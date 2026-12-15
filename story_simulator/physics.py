@@ -30,6 +30,7 @@ class Body:
     Components
     ----------
     - how: How is an entity's space represented?
+    - how_parent: story_sim_physics_bodies
     """
     alias: str
     position: tuple[float, float, float]
@@ -77,6 +78,7 @@ def load_bodies(registrar: Registrar) -> dict[str, Body]:
     Components
     ----------
     - how: How are bodies read from the world?
+    - how_parent: story_sim_physics_bodies
     """
     df = registrar.safe_view_current(_FIELDS).to_pandas()
     df = df.dropna(subset=[f for f in _FIELDS if f != "position.z"])

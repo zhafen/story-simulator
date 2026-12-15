@@ -354,3 +354,15 @@ story_sim_root_main_py:
     - source_file: main.py
     - how: How can someone run the project without knowing the entry-point name?
     - how_parent: story_sim_development_tooling
+
+# ---------------------------------------------------------------------------
+# Sub-needs inside modules: groups a file's own functions, classes and
+# variables (each re-parented here through its docstring's Components
+# section, or a stand-in's how_parent in how_detail.yaml) so no node has
+# more than five children.
+# ---------------------------------------------------------------------------
+
+story_sim_physics_bodies:
+    - description: Turning recorded position, dimensions and mass rows into boxes.
+    - how: How are boxes built from recorded position and size?
+    - how_parent: story_simulator.physics

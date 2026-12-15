@@ -17,12 +17,22 @@ _registrar_sessions = core.registrar_sessions
 
 
 def view_registry(component_type: str, ctx) -> str:
-    """Test shim calling the mounted view_registry tool for this ctx's session."""
+    """Test shim calling the mounted view_registry tool for this ctx's session.
+
+    Components
+    ----------
+    - how_parent: story_sim_mcp_test_helpers
+    """
     return _registrar_sessions.view_registry(ctx.request_context.session, component_type)
 
 
 def view_entity(entity_id: str, ctx) -> str:
-    """Test shim calling the mounted view_entity tool for this ctx's session."""
+    """Test shim calling the mounted view_entity tool for this ctx's session.
+
+    Components
+    ----------
+    - how_parent: story_sim_mcp_test_helpers
+    """
     return _registrar_sessions.view_entity(ctx.request_context.session, entity_id)
 
 
@@ -80,7 +90,12 @@ class TestStartWorld:
     pytestmark = pytest.mark.slow
 
     def test_returns_confirmation_string(self, tmp_path):
-        """Returns confirmation string."""
+        """Returns confirmation string.
+
+        Components
+        ----------
+        - how_parent: story_sim_start_world_session_tests
+        """
         ctx = _make_ctx()
         result = start_world(str(tmp_path / "save"), ctx)
         assert "World opened" in result
@@ -92,6 +107,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_seeding_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -105,6 +121,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_seeding_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx, scenario_dir=str(LIVING_WORLD_DIR))
@@ -119,6 +136,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_session_tests
         """
         ctx = _make_ctx()
         save_dir = tmp_path / "save"
@@ -135,6 +153,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_session_tests
         """
         ctx = _make_ctx()
         save_dir = tmp_path / "save"
@@ -150,6 +169,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_session_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -162,6 +182,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_seeding_tests
         """
         save_dir = tmp_path / "save"
         ctx = _make_ctx()
@@ -189,6 +210,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_loading_tests
         """
         save_dir = tmp_path / "save"
         save_dir.mkdir()
@@ -217,6 +239,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_loading_tests
         """
         save_dir = tmp_path / "save"
         save_dir.mkdir()
@@ -238,6 +261,7 @@ class TestStartWorld:
         ----------
         - tests:
               value: core.start_world
+        - how_parent: story_sim_start_world_loading_tests
         """
         save_dir = tmp_path / "save"
         save_dir.mkdir()
@@ -260,7 +284,12 @@ class TestRegistryTools:
     pytestmark = pytest.mark.slow
 
     def test_get_registrar_errors_before_start_world(self):
-        """Get registrar errors before start world."""
+        """Get registrar errors before start world.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_view_tests
+        """
         ctx = _make_ctx()
         with pytest.raises(ValueError, match="start_world"):
             _registrar_sessions.get_registrar(ctx.request_context.session)
@@ -270,6 +299,10 @@ class TestRegistryTools:
 
         So the error it raises must point at start_world, the tool this
         server actually has, not emc2p's own open_registry (not mounted here).
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_view_tests
         """
         ctx = _make_ctx()
         with pytest.raises(ValueError, match="start_world") as exc_info:
@@ -277,7 +310,12 @@ class TestRegistryTools:
         assert "open_registry" not in str(exc_info.value)
 
     def test_view_registry_returns_markdown_table_of_positions(self, tmp_path):
-        """View registry returns markdown table of positions."""
+        """View registry returns markdown table of positions.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_view_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         result = view_registry("position", ctx)
@@ -285,7 +323,12 @@ class TestRegistryTools:
 
     def test_view_registry_delegates_to_registrar_view(self, tmp_path):
         """Not a reimplementation -- the same Registrar.view call
-        iacs's own view_component tool wraps too."""
+        iacs's own view_component tool wraps too.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_view_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         registrar = _registrar_sessions.get_registrar(ctx.request_context.session)
@@ -294,7 +337,12 @@ class TestRegistryTools:
         )
 
     def test_update_registry_merges_new_entity(self, tmp_path):
-        """Update registry merges new entity."""
+        """Update registry merges new entity.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_write_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         registrar = _registrar_sessions.get_registrar(ctx.request_context.session)
@@ -311,6 +359,10 @@ class TestRegistryTools:
         write could appear to succeed while leaving the registry
         untouched, so update_registry raises instead of reporting
         success for it.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_shape_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -321,7 +373,12 @@ class TestRegistryTools:
 
     def test_update_registry_rejects_invented_component_type(self, tmp_path):
         """The recurring live-test bug this mechanically backstops: a weak
-        model invents a plausible name (parked_at) instead of the real, declared one (position)."""
+        model invents a plausible name (parked_at) instead of the real, declared one (position).
+
+        Components
+        ----------
+        - how_parent: story_sim_write_type_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         with pytest.raises(ValueError, match="parked_at"):
@@ -330,7 +387,12 @@ class TestRegistryTools:
         assert "parked_at" not in registrar.registry.component_types
 
     def test_update_registry_suggests_close_match_for_typo(self, tmp_path):
-        """Update registry suggests close match for typo."""
+        """Update registry suggests close match for typo.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_type_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         with pytest.raises(ValueError, match="positon.*position"):
@@ -343,6 +405,10 @@ class TestRegistryTools:
         component_types alone only reflects data-bearing types -- checking
         only that would wrongly reject a declared-but-unused type (see
         iacs's own known_component_types).
+
+        Components
+        ----------
+        - how_parent: story_sim_write_type_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -351,7 +417,12 @@ class TestRegistryTools:
 
     def test_update_registry_allows_unknown_type_defined_in_the_same_write(self, tmp_path):
         """Overriding the check is allowed, but only by actually defining the
-        new component type inline -- the same shape builtins.yaml's own definitions use."""
+        new component type inline -- the same shape builtins.yaml's own definitions use.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_type_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         result = update_registry(
@@ -376,6 +447,10 @@ class TestRegistryTools:
         A nested entity (each sub-key its own child entity, e.g.
         tests/data/scenarios/move/scenario.yaml's journaling_desk) is
         a dict too, and must still be accepted.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_shape_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -402,6 +477,10 @@ class TestRegistryTools:
         test_update_registry_accepts_legitimate_nested_entities'
         genuine nesting, distinguished only by `position` being a
         real, already-declared component type.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_shape_tests
         """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
@@ -412,7 +491,12 @@ class TestRegistryTools:
 
     def test_update_registry_accepts_correct_list_form_for_known_component(self, tmp_path):
         """Sanity check alongside the rejection above: the correct list
-        form for the same component (`position` as a list item) must not be caught by the new check."""
+        form for the same component (`position` as a list item) must not be caught by the new check.
+
+        Components
+        ----------
+        - how_parent: story_sim_write_shape_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         result = update_registry(
@@ -427,7 +511,12 @@ class TestRegistryTools:
         assert "Merged" in result
 
     def test_update_registry_writes_collapsed_and_full_history_yaml(self, tmp_path):
-        """Update registry writes collapsed and full history yaml."""
+        """Update registry writes collapsed and full history yaml.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_write_tests
+        """
         ctx = _make_ctx()
         save_dir = tmp_path / "save"
         start_world(str(save_dir), ctx)
@@ -443,14 +532,24 @@ class TestRegistryTools:
         assert "first" in history_text
 
     def test_view_entity_returns_known_component_data(self, tmp_path):
-        """View entity returns known component data."""
+        """View entity returns known component data.
+
+        Components
+        ----------
+        - how_parent: story_sim_entity_view_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         result = view_entity("player", ctx)
         assert "object" in result
 
     def test_view_entity_reports_unknown_entity(self, tmp_path):
-        """View entity reports unknown entity."""
+        """View entity reports unknown entity.
+
+        Components
+        ----------
+        - how_parent: story_sim_entity_view_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         result = view_entity("nonexistent_xyz", ctx)
@@ -458,7 +557,12 @@ class TestRegistryTools:
 
     def test_view_entity_delegates_to_iacs_registrar_view_entity(self, tmp_path):
         """Not a reimplementation -- the same Registrar.view_entity call
-        iacs's own view_entity tool wraps too."""
+        iacs's own view_entity tool wraps too.
+
+        Components
+        ----------
+        - how_parent: story_sim_entity_view_tests
+        """
         ctx = _make_ctx()
         start_world(str(tmp_path / "save"), ctx)
         registrar = _registrar_sessions.get_registrar(ctx.request_context.session)

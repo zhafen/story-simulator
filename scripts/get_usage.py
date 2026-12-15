@@ -39,7 +39,7 @@ Usage:
 Components
 ----------
 - how: How is usage cost measured?
-- how_parent: story_sim_development_tooling
+- how_parent: story_sim_ai_assistant_setup
 """
 from __future__ import annotations
 
@@ -75,7 +75,12 @@ class UsageExtractionError(RuntimeError):
 
 
 def _read_available(fd: int, timeout: float = 1.0, idle_cutoff: float = 1.5) -> bytes:
-    """Read from `fd` until output goes idle for `idle_cutoff` seconds."""
+    """Read from `fd` until output goes idle for `idle_cutoff` seconds.
+
+    Components
+    ----------
+    - how_parent: story_sim_usage_session
+    """
     buf = b""
     last_data = time.monotonic()
     while True:
@@ -97,7 +102,12 @@ def _read_available(fd: int, timeout: float = 1.0, idle_cutoff: float = 1.5) -> 
 
 
 def _plain(data: bytes) -> str:
-    """Terminal bytes with ANSI escapes stripped, as text."""
+    """Terminal bytes with ANSI escapes stripped, as text.
+
+    Components
+    ----------
+    - how_parent: story_sim_usage_reading
+    """
     return ANSI_RE.sub(b"", data).decode(errors="replace")
 
 
@@ -108,6 +118,10 @@ def _parse_usage_screen(text: str) -> dict:
     with carriage returns, not linefeeds), so this slices on the section
     headers ("Current session" / "Current week") rather than matching
     line-by-line.
+
+    Components
+    ----------
+    - how_parent: story_sim_usage_reading
     """
     if "Current session" not in text or "Current week" not in text:
         raise UsageExtractionError(
@@ -142,6 +156,10 @@ class _OnboardingPatch:
 
     That wizard would otherwise start a real browser OAuth flow. Restores
     the file exactly as it was found -- even if the caller raises.
+
+    Components
+    ----------
+    - how_parent: story_sim_usage_session
     """
 
     def __init__(self, config_path: Path):
@@ -165,7 +183,12 @@ class _OnboardingPatch:
 
 
 def _drive_session(cwd: Path, startup_timeout: float, usage_timeout: float) -> tuple[dict, list[tuple[str, bytes]]]:
-    """Launch `claude` on a PTY, get past its prompts, send /usage, and parse the screen."""
+    """Launch `claude` on a PTY, get past its prompts, send /usage, and parse the screen.
+
+    Components
+    ----------
+    - how_parent: story_sim_usage_session
+    """
     master_fd, slave_fd = pty.openpty()
     env = {**os.environ, "TERM": "xterm-256color"}
     proc = subprocess.Popen(

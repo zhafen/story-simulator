@@ -17,7 +17,7 @@ Usage: uv run python scripts/generate_how_detail.py
 Components
 ----------
 - how: How does the how graph stay in sync with the code?
-- how_parent: story_sim_development_tooling
+- how_parent: story_sim_graph_upkeep
 """
 
 from __future__ import annotations
@@ -56,12 +56,18 @@ def module_key(path: Path) -> str:
     Components
     ----------
     - how: How is a file's entity key found?
+    - how_parent: story_sim_detail_naming
     """
     return ".".join(path.relative_to(REPO).with_suffix("").parts)
 
 
 def _comment_above(lines: list[str], lineno: int) -> str:
-    """The contiguous ``#`` comment block directly above line `lineno`, joined."""
+    """The contiguous ``#`` comment block directly above line `lineno`, joined.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_standins
+    """
     out = []
     i = lineno - 2
     while i >= 0 and lines[i].strip().startswith("#"):
@@ -84,6 +90,7 @@ def objects() -> tuple[list[tuple[str, str, str, bool]], dict[str, dict]]:
     Components
     ----------
     - how: How are variables found for stand-ins?
+    - how_parent: story_sim_detail_standins
     """
     edges, variables = [], {}
     for d in CODE_DIRS:
@@ -125,6 +132,7 @@ def short_refs(keys: set[str]) -> dict[str, str]:
     Components
     ----------
     - how: How are short, unique references chosen?
+    - how_parent: story_sim_detail_naming
     """
     refs = {}
     for k in keys:
@@ -183,7 +191,12 @@ TEST_HEADER = {
 
 
 def _dotted(node) -> str | None:
-    """`a.b.c` for a Name/Attribute chain (through a call's func, e.g. `a.b().c`), else None."""
+    """`a.b.c` for a Name/Attribute chain (through a call's func, e.g. `a.b().c`), else None.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_call_binding
+    """
     parts = []
     while True:
         if isinstance(node, ast.Attribute):
@@ -198,7 +211,12 @@ def _dotted(node) -> str | None:
 
 
 def _bind(names: dict[str, str], dotted: str | None) -> str | None:
-    """Rewrite `dotted`'s head through `names` (local name -> story_simulator target)."""
+    """Rewrite `dotted`'s head through `names` (local name -> story_simulator target).
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_call_binding
+    """
     if not dotted:
         return None
     head, _, rest = dotted.partition(".")
@@ -211,7 +229,12 @@ def _bind(names: dict[str, str], dotted: str | None) -> str | None:
 
 
 def _module_names(tree: ast.Module) -> dict[str, str]:
-    """Imports of story_simulator (anywhere in the file) plus module-level aliases of them."""
+    """Imports of story_simulator (anywhere in the file) plus module-level aliases of them.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_call_binding
+    """
     names = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("story_simulator"):
@@ -229,7 +252,12 @@ def _module_names(tree: ast.Module) -> dict[str, str]:
 
 
 def _calls(fn, names: dict[str, str]) -> list[str]:
-    """Calls in `fn`, in source order, bound through `names` plus fn's own local assignments."""
+    """Calls in `fn`, in source order, bound through `names` plus fn's own local assignments.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_call_binding
+    """
     names = dict(names)
     for node in sorted(ast.walk(fn), key=lambda n: getattr(n, "lineno", 0)):
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
@@ -246,7 +274,12 @@ def _calls(fn, names: dict[str, str]) -> list[str]:
 
 
 def _snake(name: str) -> str:
-    """`TurnReplay` -> `turn_replay`; `_save_pending` -> `save_pending`."""
+    """`TurnReplay` -> `turn_replay`; `_save_pending` -> `save_pending`.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_test_links
+    """
     return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower().strip("_")
 
 
@@ -255,6 +288,10 @@ def test_links(refs: dict[str, str], hand_written: set[str]) -> list[dict]:
 
     Tests in `hand_written` (keys of tests whose docstring declares their
     own ``tests`` components) are skipped: their hand-written links win.
+
+    Components
+    ----------
+    - how_parent: story_sim_detail_test_links
     """
     targets = {k for k in refs if k.startswith(("story_simulator.", "scripts."))}
 

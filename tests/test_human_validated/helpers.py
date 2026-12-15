@@ -7,7 +7,7 @@ create_session's own docstring for the resolution order and defaults.
 Components
 ----------
 - how: How do scenarios share setup code?
-- how_parent: story_sim_human_validated_tests
+- how_parent: story_sim_scenario_support
 """
 
 import os

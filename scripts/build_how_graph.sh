@@ -60,7 +60,8 @@ case ${1:-} in
     tmp=$(mktemp -d)
     build_at "$when" "$tmp/old.json"
     build "$base" "$apps/build_how_tree.py" "$tmp/new.json"
-    uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$out" "$tmp/old.json" "$tmp/new.json" "How graph changes since $when"
+    uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$out" "$tmp/old.json" "$tmp/new.json" "How graph changes since $when" \
+      --repo "$base/emc2p" --repo "$base/iacs" --repo "$base/story-simulator"
     rm -rf "$tmp" ;;
   *)
     build "$base" "$apps/build_how_tree.py" "$(realpath -m "${1:-how_graph.html}")" ;;

@@ -54,8 +54,9 @@ closing speed.
 |---|---|---|---|---|
 | Two-body effective mass m_eff = (1/m_a + 1/m_b)⁻¹ | — | kg | Rigid-body collision response | https://euclideanspace.com/physics/dynamics/collision/index.htm |
 | Normal restitution + tangential impulse ratio as Brach's two planar-impact coefficients; energy loss split into normal (crush) and tangential parts | — | — | Planar impact mechanics (vehicle) | https://saemobilus.sae.org/content/2007-01-0737 |
-| Impulse-momentum energy-loss estimates vs. measured (RICSAC crash tests) | −33 % to 0 % (consistently low) | % | Brach 1987, crash tests | https://saemobilus.sae.org/papers/energy-loss-vehicle-collisions-871993 |
 | Planar impact equations rederived in centre-of-mass frame; energy-loss scale factors vs impulse ratio | — | — | Scurlock & Ipser 2014 | https://arxiv.org/pdf/1404.0250 |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 **Fraction of the striker's kinetic energy available for damage** when the target is
 initially at rest [derived from the formulas above]:
@@ -63,14 +64,7 @@ initially at rest [derived from the formulas above]:
     f_avail = ½μv²/(½m1v²) = m2/(m1+m2)
     f_damage = (1−e²)·m2/(m1+m2)
 
-| m2/m1 | f_avail | f_damage at e = 0.2 | Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2 |
-|---|---|---|---|
-| 0.5 | 0.33 | 0.32 | 0.32 |
-| 1 | 0.50 | 0.48 | 0.36 |
-| 2 | 0.67 | 0.64 | 0.32 |
-| 5 | 0.83 | 0.80 | 0.20 |
-| 20 | 0.95 | 0.91 | 0.065 |
-| ∞ (wall) | 1.00 | 0.96 | 0 |
+*(Table moved to `data/collision_energy_partition.yaml`.)*
 
 Consequence: a light, fast striker against a heavy target converts almost all of its
 kinetic energy into damage. The kinetic energy imparted to the target (knockback) peaks
@@ -99,12 +93,10 @@ presents a smaller mass at the contact point than its total mass.
 
 | Quantity | Value / range | Units | Method | Source URL |
 |---|---|---|---|---|
-| Rod-end effective mass | M/4 | kg | Rigid-body formula | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7367212 |
 | Racket effective mass < static mass | — | — | Patent model | (same search; racket patent 11173362) https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11173362 |
-| Effective punch mass, Olympic straight punch | 2.9 ± 2.0 | kg | Hybrid III and high-speed video, momentum/equilibrium | https://pubmed.ncbi.nlm.nih.gov/16183766/ |
-| Effective mass, definition F_peak/a_fist (different definition) | 31.2 ± 16.2 (cross); 30.4 ± 15.1 (jab) | kg | Kacprzak et al. 2025, Appl. Sci. 15:4008 | https://mdpi.com/2076-3417/15/7/4008 |
-| Effective fist mass derived from Smith & Hamill heavy-bag momentum | ~4.1 | kg | Bag momentum / fist velocity | https://ojs.ub.uni-konstanz.de/cpa/article/view/1470/1328 |
 | Effective mass range by technique | fist mass up to fist + forearm + upper arm + trunk | — | Review | https://www.sponet.de/sponet/Record/4034356?lng=en |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 The ~30 kg "effective mass" values (F/a) are not comparable to the ~3 kg momentum-based
 values. Lenetsky (sponet record above) notes that punching adds force during contact,
@@ -160,32 +152,21 @@ Resolve the closing velocity into a normal part v_n and a tangential part v_t.
 
 | Quantity | Value / range | Units | Method | Source URL |
 |---|---|---|---|---|
-| e, vehicle-to-vehicle bumper impacts, ΔV 2–5 mph | 0.2–0.4 (clustered) | — | Staged low-speed crashes (Howard 1993) | https://saemobilus.sae.org/papers/vehicle-restitution-response-low-velocity-collisions-931842 |
-| Closing-speed range studied for e(v) | 0.8–5.4 | m/s | 30 low-speed collisions (Cipriani 2002) | https://saemobilus.sae.org/content/2002-01-0540 |
 | e correlation for bumper impacts | correlation exists vs closing speed; barrier data too scattered for a fit | — | Antonetti 1998 | https://saemobilus.sae.org/content/980552 |
-| Empirical fit (patent, from Howard data) | e = 0.1 + 0.9·exp(−0.34·V_c[mph]); e→1 at 0, floor 0.1 | — | Regression (secondary source) | https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7197444 |
 | e vs speed, frontal barrier | generally decreases with speed; slight rise and then fall for some engine layouts | — | NHTSA crash tests (Monson & Germane 1999) | https://saemobilus.sae.org/papers/determination-mechanisms-motor-vehicle-structural-restitution-crash-test-data-1999-01-0097 |
-| e at high-severity full-frontal barrier | → ~0 | — | 47 NHTSA vehicles (Wood model) | https://saemobilus.sae.org/papers/structural-rebound-characteristics-car-population-frontal-impacts-2000-01-0461 |
 | e, >100 modern vehicle-to-barrier tests | analysed vs weight, wheelbase, bumper | — | Olberding 2023 | https://saemobilus.sae.org/papers/coefficient-restitution-collision-pulse-duration-low-speed-vehicle-barrier-impacts-2023-01-0624 |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 Evaluating the patent fit [derived]:
 
-| V_c (mph) | V_c (m/s) | e |
-|---|---|---|
-| 2 | 0.9 | 0.55 |
-| 5 | 2.2 | 0.26 |
-| 10 | 4.5 | 0.13 |
-| 30 | 13.4 | 0.10 (floor) |
+*(Table moved to `data/collision_energy_partition.yaml`.)*
 
 ### 2.3 How much closing kinetic energy becomes crush
 
 From §1.1, the crush fraction of the *relative* kinetic energy is (1−e²):
 
-| e | Crush fraction of ½μv_rel² |
-|---|---|
-| 0.4 (low speed) | 84 % |
-| 0.2 | 96 % |
-| 0.1 (≥ 30 mph) | 99 % |
+*(Table moved to `data/collision_energy_partition.yaml`.)*
 
 The fraction of the *total* kinetic energy that becomes crush also depends on the mass
 ratio and the frame of reference. Two examples:
@@ -214,25 +195,19 @@ ratio and the frame of reference. Two examples:
 
 | Quantity | Value / range | Units | Method | Source URL |
 |---|---|---|---|---|
-| Olympic straight punch: hand velocity / effective mass / force | 9.14 ± 2.06 / 2.9 ± 2.0 / 3427 ± 811 | m/s / kg / N | Hybrid III frangible face, video, equilibrium | https://pubmed.ncbi.nlm.nih.gov/16183766/ |
-| Same punches: head translational / rotational accel.; neck shear | 58 g; 6343 rad/s²; 994 N | — | same | https://pubmed.ncbi.nlm.nih.gov/16183766/ |
-| Fist KE at contact (mean values) | ½·2.9·9.14² ≈ 121 | J | [derived] | from above |
 | Walilko "energy transfer" | 17.2 (unit not visible in snippet; presumably J) | J? | Hybrid III | https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30 (via sibling report b3_strike_energies.md; full text blocked) |
 | Walilko punch power | 6574 ± 3453 | W | same | same (via b3_strike_energies.md) |
-| Atha 1985 pro heavyweight punch | 8.9 m/s; 4096 N peak in 14 ms; 53 g target head; "equated to 6320 N on a human head" | — | Ballistic-pendulum padded target, single subject | https://pubmed.ncbi.nlm.nih.gov/3936571/ |
 | Heavy-bag momentum | gloves > bare/karate; higher skill → more bag momentum at same fist speed (attributed to effective mass) | — | High-speed film (Smith & Hamill) | https://ojs.ub.uni-konstanz.de/cpa/article/view/1470/1328 |
 | Same protocol (P. Smith): skill did not raise bag momentum in karate | — | — | replication | https://ojs.ub.uni-konstanz.de/cpa/article/view/1519/1424 |
-| NFL concussive helmet impacts: impact speed / struck head ΔV | 9.3 ± 1.9 / 7.2 ± 1.8 | m/s | Video reconstruction + Hybrid III lab replay | https://link.springer.com/doi/10.1007/1-4020-3796-1_12 |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 **Energy-partition check on Walilko [derived; full text not read].** The fist kinetic energy
 is ≈121 J and the reported energy transfer is ≈17 J, so 14% of the fist kinetic energy
 ends up as target kinetic energy. Under the §1.1 model, target KE / striker KE =
 (1+e)²·m1·m2/(m1+m2)². With m1 = 2.9 kg:
 
-| e | Implied target effective mass m2 |
-|---|---|
-| 0 | ≈ 18 kg |
-| 0.2 | ≈ 23 kg |
+*(Table moved to `data/collision_energy_partition.yaml`.)*
 
 That is much more than the ~4.5 kg dummy head alone, which is consistent with the head
 being coupled through the neck to the torso during the contact. The rest of the energy,
@@ -284,11 +259,10 @@ bare strikes.
 
 | Contact | e | Method | Source URL |
 |---|---|---|---|
-| Football (ball) on head-like force plate | 0.7 ± 0.11 (cf. 0.8 Townend; 0.8 Schneider & Zernicke) | Pendulum heading, 3.6–4.1 m/s; ball restitution dominates | https://ojs.ub.uni-konstanz.de/cpa/article/view/3900/3617 |
-| Gel padding effect on ball COR | −21.7 % | Drop test | https://libmast.utm.my/Record/UMPir5533/Description |
-| Vehicle-pedestrian | ≈ 0 [derived from η ≤ 1] | Reconstruction | https://arxiv.org/pdf/0803.2402 |
 | Head-surface COR used to infer peak head velocity (Viano & Parenteau) | value not in snippet | Cadaver | https://arxiv.org/pdf/2608.15418 |
 | Fist on head/torso; foot on torso; body on wall | **No direct measurement found.** Inferred 0–0.3 from the Walilko partition above, plus soft-tissue damping studies (pendulum on deltoid: stiffness and damping depend strongly on striker mass) | — | https://digitalcommons.unl.edu/imsediss/8 ; https://journals.ku.edu.kw/jer/index.php/JER/article/view/181 |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 - Soft-tissue "wobbling mass" dissipates large amounts of energy. Examples: thigh up to
   <50 J horizontal per running impact; heel pad and shank damping
@@ -343,11 +317,10 @@ partition in §3.1]
 
 | Defender state | M | Rationale |
 |---|---|---|
-| Free-standing, head strike | ≈ 0.25·m_d (≈ 18 kg for 75 kg) | Head + neck + part of torso coupled during a ~15 ms contact; matches the ~14% Walilko energy transfer |
-| Free-standing, torso strike | ≈ 0.5·m_d | Torso is most of the mass and stiffly connected |
 | Free-standing, whole-body shove or tackle (long contact > 100 ms) | m_d | Full coupling |
-| Braced on ground | M_free × 2, plus the ground absorbs knockback up to a friction limit μ_f·m_d·g·t_contact; knockback beyond the limit slides or staggers | Feet couple the body to the Earth; partial |
 | Against a wall | ∞ (μ = m_a) | Wall supplies the reaction; no knockback |
+
+*(Other rows of this table are in `data/collision_energy_partition.yaml`.)*
 
 **Step 2 — collision**
 
@@ -368,13 +341,7 @@ partition in §3.1]
 
 **Recommended e**
 
-| Contact | e (default) | Range | Basis |
-|---|---|---|---|
-| Fist, foot or knee on human, bare | 0.2 | 0.0–0.4 | Walilko partition; soft-tissue damping; vehicle analogy at ~10 m/s |
-| Gloved or padded strike on human | 0.3 | 0.2–0.5 | Padding stores and returns more energy elastically (ball COR 0.7–0.8 is the high limit) |
-| Human body into wall, or fist into wall | 0.1 | 0.0–0.3 | Flesh dominates; high-speed vehicle-barrier e → 0 |
-| Vehicle on human | 0.0 | 0–0.1 | η ≤ 1 in pedestrian reconstruction |
-| Hard object (weapon, armour) on armour | 0.4 | 0.2–0.6 | Elastic until yield; drop to ~0.1 once deformation or fracture occurs |
+*(Table moved to `data/collision_energy_partition.yaml`.)*
 
 ### Worked example: 3.75 kg fist at 11.3 m/s hitting a free-standing 75 kg defender
 

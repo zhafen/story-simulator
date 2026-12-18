@@ -208,21 +208,4 @@ below; each one suggests a correction term for a game model.
 
 ## Appendix — Part B values found incidentally (see sibling files for full tables)
 
-| Quantity | Value | Units | Method | Source |
-|---|---|---|---|---|
-| Olympic straight punch: force / v / m_eff | 3427 / 9.14 ± 2.06 / 2.9 ± 2.0 | N / m/s / kg | Hybrid III + high-speed video | [Walilko 2005](https://pubmed.ncbi.nlm.nih.gov/16183766/) |
-| ⇒ straight punch KE (derived) | ~120 (≈40–200) | J | ½ m_eff v² | derived from above |
-| Olympic punch head response | 58 ± 13 g; 6343 ± 1789 rad/s² | — | Hybrid III | Walilko 2005 |
-| Olympic hook | 4405 ± 2318 N; Δv 11.0 ± 3.4 m/s; 71 ± 32 g; 9306 ± 4485 rad/s² | — | Hybrid III | [Viano 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC3944542) |
-| Pro heavyweight punch | 4096 N peak (method range 3600–4600), 8.9 m/s, 53 g on 7 kg target | — | Ballistic pendulum | [Atha 1985](https://pubmed.ncbi.nlm.nih.gov/3936571/) |
-| Kicks, all types | 123–9015 N; foot 5.2–18.3 m/s (roundhouse fastest, side kick strongest) | — | Systematic review, mixed methods | [Sports 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023) |
-| Roundhouse / back kick force | 8252 ± 720 / 8023 ± 836 | N | Force transducer (Chiu 2007, cited) | [JSSM 2009](https://www.jssm.org/jssm-08-CSSI3-13.xml>Fulltext) |
-| TKD turning kick (low-force setup) | 292 ± 54 N; toe 13.4 ± 1.6 m/s | — | Instrumented bag | [ITKD study](https://www.members.itkd.co.nz/reference/essays/12-study_of_turning_kick.pdf) |
-| Concussion risk 25/50/80% | 66 g+4600, 82 g+5900, 106 g+7900 | g, rad/s² | FE reconstruction (Zhang) | [PMC9652163](https://pmc.ncbi.nlm.nih.gov/articles/9652163) |
-| NFL concussed vs not | 98 ± 28 vs 60 ± 24 g; 6432 ± 1813 vs 4029 ± 1438 rad/s² | — | Lab reconstruction w/ Hybrid III | Pellman, via same |
-| Skull fracture (frontal, cadaver) | 6.4 → 11.9 kN (quasi-static → 7–8 m/s); energy 28–34 J | — | Cadaver drop/impact | [Yoganandan 1995 via KU Leuven](https://lirias.kuleuven.be/retrieve/557872) |
-| Femur axial limit | 10 kN (~35% AIS2+ KTH); static fracture avg 8.9 kN | N | Dummy criterion / cadaver | [NHTSA KTH](https://corpora.tika.apache.org/base/docs/govdocs1/072/072737.pdf), [Viano 1977](https://saemobilus.sae.org/papers/considerations-a-femur-injury-criterion-770925) |
-| Cortical bone Izod impact energy | 18.8 ± 7.4 | kJ/m² | Izod impact | [IAENG 2011](https://www.iaeng.org/publication/WCE2011/WCE2011_pp2298-2302.pdf) |
-| Knife through skin simulant | ~0.25 | J | Biaxial instrumented stab | [arXiv 0811.3955](https://arxiv.org/pdf/0811.3955) |
-| Stab-armour test energies (HOSDB KR1/2/3) | 24 / 33 / 43 | J | Drop tower, ≤7 mm penetration | [White Rose eprint](https://eprints.whiterose.ac.uk/id/eprint/92387/1/15.11.30%20-%20HOSDB%20vs%20Utility_FinalAuthorVersion.pdf), [OJP](https://www.ojp.gov/library/publications/taking-stab-out-stabbings) |
-| HIC15 limit | 700 (~5% AIS4+) | — | Dummy criterion | [IIHS](https://iihs-prod.iihs.org/media/dcc9d5d6-c301-4f92-a7b5-dad13ffc7766/6h8G8A/Ratings/Protocols/current/measures_frontal.pdf) |
+*(Table moved to `data/a_damage_modeling.yaml`.)*

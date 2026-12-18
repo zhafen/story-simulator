@@ -45,12 +45,7 @@ similar hand speed.
 
 ### 1.2 Why KE, force and momentum predict different things
 
-| Quantity | What it governs | Evidence / threshold |
-|---|---|---|
-| **Kinetic energy** (J) | Work available to deform, crush, cut, fracture; armour penetration | Skull-fracture threshold ~**11.0 J** (fixed head) / **13.6 J** (free head) for blunt impactors (Siegenthaler group, 2019) — https://www.springermedicine.com/skull-fracture/threshold-of-the-skull-injury-for-blunt-force-impacts-under-free/21019652 ; ulna fracture from an axe ~**15 J** — https://link.springer.com/10.1007/s00414-019-02022-3 ; plate armour 1.5 mm ≈ 110 J, 2 mm ≈ 175 J, mail ≈ 200 J (Williams, secondary) — https://acoup.blog/2019/06/21/collections-punching-through-some-armor-myths/ |
-| **Peak force / pressure** (N, N/m²) | Local fracture, laceration; depends heavily on contact area & padding | Skull fracture "5.1 kN" threshold used by Beránek et al. 2020 — https://www.mdpi.com/1660-4601/17/21/7782 |
-| **Momentum / impulse** (kg·m/s, N·s) | Gross body/head ΔV → knockback, rotational head acceleration → concussion | Viano: boxers hit at similar speed to NFL concussive impacts, but much lower punch mass → much lower head ΔV — https://link.springer.com/doi/10.1007/1-4020-3796-1_12 |
-| **Contact duration** (ms) | Converts impulse to force (F_avg ≈ Δp/Δt); short duration → high peak force but lower head ΔV / HIC | Boxing HIC < NFL concussion HIC "because of shorter duration acceleration" — https://bjsm.bmj.com/content/39/10/710.full |
+*(Table moved to `data/b3_strike_energies.yaml`.)*
 
 Illustration **[derived]**: a 9 mm bullet carries ~500 J but only ~2.7 kg·m/s; an elite punch carries
 ~120 J but ~26 kg·m/s. The bullet concentrates energy into a tiny area (penetration); the punch moves
@@ -86,12 +81,13 @@ methodologies" — https://mdpi.com/2075-4663/12/3/74 .
 | Straight punch, 1 world-ranked heavyweight pro | **8.9** | — | **4096** peak (into target), reached within **14 ms**; estimated **6320** to a human head | — | Instrumented padded ballistic-pendulum target | Atha et al. 1985 — https://pubmed.ncbi.nlm.nih.gov/3936571/ |
 | Lead hook, amateur boxers (6 punch types) | **11.95 ± 1.84** peak fist (highest) | — | — | Uppercuts: highest shoulder angular velocity | 3D motion capture | https://www.researchgate.net/publication/327906831_An_analysis_of_the_three-dimensional_kinetics_and_kinematics_of_maximal_effort_punches_among_amateur_boxers |
 | Rear-hand straight: elite / intermediate / novice boxers (7/8/8) | — | — | **4800 ± 227 / 3722 ± 133 / 2381 ± 116** | — | Boxing dynamometer (triaxial load cell + manikin) | Smith et al. 2000, J Sports Sci 18:445 — https://www.sponet.de/sponet/Record/4004380?lng=en |
-| Lead-hand straight (jab): elite / intermediate / novice | — | — | **2847 ± 225 / 2283 ± 126 / 1604 ± 97** | — | same | same |
 | Muay Thai men (n=15, 67.7 kg): jab / cross | — | — | mean **3094 ± 69 / 5009 ± 76** | — | Load cell in wall bag | Kim et al. 2018, tabulated at https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001 |
 | Trained boxers: cross vs jab | — | — | GRF **1709 vs 1177** (ground reaction, not impact) | Fist accel 94.3 vs 66.1 m/s² | Force plate + accelerometer | Mosler et al. 2024 — https://mdpi.com/2076-3417/14/7/2830 |
 | Kung fu palm strike, experts vs non-practitioners | **6.67 ± 1.42 vs 5.04 ± 0.57** | **2.62 ± 0.3 vs ~1.33** | — | — | Accelerometer + video | Neto et al. 2007 (secondary) — https://www.semanticscholar.org/paper/The-role-of-effective-mass-and-hand-speed-in-the-of-Neto-Magini/bc013a2dfb83f9bc6d7acb5f6bdd740767ee32d5 **[unverified]** |
 | Elite vs junior boxers (15/8), cross/hook/uppercut | elite faster for all three | — | elite higher for all three | — | 17-IMU suit (force estimated) | Dinu & Louis 2020 — https://www.frontiersin.org/articles/10.3389/fspor.2020.598861/full (tables not retrieved) |
 | MMA ground-and-pound (kneeling), men: straight punch / palm / elbow | — | — | ~**3550 / 4750 / 4490** mean peak | ~36 % of men's elbow & palm strikes exceed 5.1 kN; elbow = highest impulse, palm = highest peak | Force plate target on floor | Beránek et al. 2020/2022 — https://www.mdpi.com/1660-4601/17/21/7782 ; https://mdpi.com/2075-4663/10/12/205 ; values via https://agentmma.com/mma-lab/how-hard-mma-fighters-hit **[unverified]** |
+
+*(Other rows of this table are in `data/b3_strike_energies.yaml`.)*
 
 Untrained people: no measured peak-force figure was found. Lenetsky et al. 2018 measured untrained
 participants (https://www.sponet.de/sponet/Record/4050179?lng=en) but the abstract gives no values.
@@ -100,14 +96,7 @@ Novice boxers (1604–2381 N) are an upper bound; a calculator site claims ">750
 
 ### 2.2 Derived punch energies and momenta **[derived]**
 
-| Case | m_eff (kg) | v (m/s) | KE = ½mv² (J) | p = mv (kg·m/s) | Notes |
-|---|---|---|---|---|---|
-| Untrained / novice | 1.3 | 5.0 | **~16** | 6.5 | Neto novice inputs |
-| Trained martial artist palm | 2.6 | 6.7 | **~58** | 17 | Neto expert inputs |
-| Olympic straight (mean) | 2.9 | 9.14 | **~121** | 26.5 | Walilko means |
-| Olympic straight, heavy class (+1 SD m_eff) | 4.9 | 9.14 | ~205 | 45 | **[assumed]** upper tail |
-| Olympic hook | 2.9 **[assumed same]** | 11.0 | **~175** | 32 | Viano hook velocity |
-| Jab | ~1.5–2 **[assumed]** | ~8–10 | ~50–100 | 12–20 | force ~60 % of cross (Smith 2000) |
+*(Table moved to `data/b3_strike_energies.yaml`.)*
 
 Note Walilko's measured *energy transferred* to the head (~17 J) is ~15 % of the fist KE estimate:
 most of the KE is absorbed by glove/fist/arm deformation and the head's motion, not delivered as
@@ -128,9 +117,7 @@ punch had the *longest* impact duration, palm strike the shortest).
 | **All kicks (review of 88 studies)** | foot **5.2–18.3**; roundhouse fastest (**18.3**) | mean **122.6–9015**; side kick highest (**9015**) | — | mixed (heterogeneous) | Corcoran et al. 2024, Sports 12:74 — https://mdpi.com/2075-4663/12/3/74 |
 | Taekwondo roundhouse & back kick | — | **8252 ± 720** / **8023 ± 836** | — | (2007 study cited in JSSM 2009) | https://www.jssm.org/jssm-08-CSSI3-13.xml>Fulltext (via search snippet) |
 | Taekwondo turning kick | — | **~6400** | — | accelerometers in sandbag | same JSSM 2009 |
-| ITF Taekwon-Do turning kick | toe **13.4 ± 1.6** | **292 ± 54** | — | dissertation, target method unspecified | https://www.members.itkd.co.nz/reference/essays/12-study_of_turning_kick.pdf |
 | Elite TKD roundhouse (n=9) | — | front-leg vertical GRF ~1600 | — | **force plate** (GRF, not impact) | An Hsieh et al. 2012 — https://ojs.ub.uni-konstanz.de/cpa/article/view/5386 |
-| Roundhouse: karate / Muay Thai / TKD | — | **1211 / 1400 / 1547** | — | (per review table) | https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001 |
 | Muay Thai roundhouse (middle kick strongest) | ankle velocity r = .86 with peak force, r = .79 with impulse | **~14 000** peak **[unverified]** | — | triaxial accelerometer in bag + motion capture | Sidthilaw 1996/97 — https://openaccess.library.uitm.edu.my/Record/ndltd-ORGSU-oai-ir.library.oregonstate.edu-1957-34396 |
 | Karate front kick (mae geri), black belts: elite vs sub-elite | **9.5 ± 0.8 vs 8.5 ± 0.8** | — | KE **155.9 ± 54.1 vs 124.4 ± 34.1 J** | motion capture (segment KE) | 2024 study — https://www.preprints.org/manuscript/202306.1519/v1/download (search-surfaced; exact paper ID uncertain) |
 | Mae geri | up to **19.3** (other study) | **1082–1208** | — | karate review | same review snippet |
@@ -138,9 +125,9 @@ punch had the *longest* impact duration, palm strike the shortest).
 | TKD reverse punch / roundhouse / side / spinning back kick (1988 US Olympic team) | roundhouse fastest | roundhouse ~92.5 kgf ≈ **907 N** (one subject) | spinning back kick reported as most forceful **[weak source]** | target dynamometer | Pieter & Pieter 1995 — https://pacificinternationaltaekwondo.com.au/?p=7715 ; https://gradesfixer.com/free-essay-examples/the-effects-of-taekwondo-striking/ |
 | Muay Thai knee (n=15) | — | mean **9482 ± 153** (vs cross 5009) | — | load cell in wall bag | Kim et al. 2018 — https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001 |
 | Muay Thai knee after core training | — | **1240 ± 89** | — | unclear | Lee 2016 — https://www.backfitpro.com/medical-scientific-articles/2016-2017/[1]-Lee,B.-(2016)-The-effect-of-core-training-on-distal-limb-performance-during-ballistic-maneuvers-[J.Sport-Sci.].pdf |
-| MMA elbow (ground-and-pound) | — | ~**4490** mean peak (men); highest impulse of strikes | — | floor force plate | see §2.1 Beránek |
 | Headbutt | measured (volunteers, with/without soccer heading experience; heading skill did not change velocity) — values not retrieved | — | "typical headbutt probably won't kill"; lethal cases occur | head → soccer-ball surrogate | Int J Legal Med study via https://www.smithsonianmag.com/smart-news/how-dangerous-is-hitting-another-human-being-with-your-head-925279/ |
-| Head-to-head (football) | **1.5–3.0** | — | concussion risk up to 67 % | lab reconstruction | https://bjsm.bmj.com/content/39/suppl_1/i49.full |
+
+*(Other rows of this table are in `data/b3_strike_energies.yaml`.)*
 
 Derived kick energies **[derived]**:
 - Mae geri effective mass implied by its KE/velocity: 2·155.9 / 9.5² ≈ **3.5 kg** (elite).
@@ -159,19 +146,17 @@ Derived kick energies **[derived]**:
 | Implement | Mass (kg) | Velocity (m/s) | KE (J) | Momentum (kg·m/s) | Notes / method | Source |
 |---|---|---|---|---|---|---|
 | **Long sticks/pipes, men** (13 volunteers, 1170 strikes) | optimum ~1.3 kg (1 m object, CoM in far quarter) | — | **67.3–311.5** (means by object) | — | Horizontal strikes into heavy ballistic pendulum; energy peaks for 0.3–0.4 m objects | Sprenger et al. 2016, Int J Legal Med 130:835 — https://www.springermedicine.com/the-influence-of-striking-object-characteristics-on-the-impact-e/21018112 |
-| same, women | optimum 1.65–2.2 kg | — | **30–202.6** | — | Men +84 % on average, driven by velocity, not mass | same |
 | Combination wrench / Al pipe / golf club / spade, **men** (11 volunteers, 880 strikes) | — | — | **51.1 / 74.4 / 93.5 / 166.7** (means) | — | Pendulum; impact velocity × "fictive impact mass" | Siegenthaler et al. 2018, Int J Legal Med 132:211 — https://www.springermedicine.com/impact-energy-of-everyday-items-used-for-assault/21018962 |
-| same, **women** | — | — | **33.0 / 41.0 / 56.5 / 76.8** | — | — | same |
 | **Baseball bat (MLB swing)** | bat ~0.9 **[assumed, typical 32 oz]**; m_eff at sweet spot < actual mass | sweet-spot speed avg **~32** (71.5–72 mph); elite **37.4** (83.7 mph, Stanton) | **[derived]** m_eff 0.5–0.9 kg → **~260–460 J** (avg), up to ~630 J (elite, 0.9 kg) | 16–34 | Statcast bat tracking (sweet spot = 6 in from tip); bat–ball contact ~**0.5 ms** | https://www.mlb.com/news/mlb-bat-speed-leaders-for-2024 ; https://global.espn.com/mlb/story/_/id/40120458/mlb-statcast-bat-tracking-data-giancarlo-stanton-luis-arraez ; https://www.physics.sydney.edu.au/~cross/baseball.html ; collision time: https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/502-bat-blog-oct2020.html |
-| Bat used for assault (untrained, against a person) | — | — | likely in the Sprenger range (≈100–300 J) **[inference]** | — | Untrained horizontal strikes ≪ MLB bat speed | Sprenger 2016 above |
 | **Framing hammer** (28 oz) | 1.09 | ~10 | **~55** | ~11 | Manufacturer illustrative figure, not a measurement | US patent 8534643 — https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8534643 |
 | **Sledgehammer** (16 lb) | 7.3 (head mass; m_eff lower for a two-handed swing) | 5–10 **[assumed]** | **[derived]** **~90–365** | 36–73 | No peer-reviewed swing-velocity measurement found | (arithmetic only; https://www.physicsforums.com/threads/how-much-energy-do-i-use-when-swinging-a-sledge-hammer.562004 is anecdotal) |
 | **Sword / axe blow** | longsword ~1.2–1.5 **[assumed]**; m_eff at percussion point < total | tip ≤ ~**50** (practical ceiling); 1000–2000 °/s angular; cut arc < 50 ms | **60–130 J** (Williams estimate, sword or axe) | — | Secondary citation of A. Williams, *The Knight and the Blast Furnace* | https://acoup.blog/2019/06/21/collections-punching-through-some-armor-myths/ ; https://www.tf.uni-kiel.de/matwis/amat/iss/kap_c/backbone/rc_4_4.html ; https://science-and-fiction.org/swordfighting/cuts.html |
-| Axe vs forearm (parry) | — | — | ulna fracture ~**15 J** | — | Axe-blade sections on sheep radii / synthetic bone | https://link.springer.com/10.1007/s00414-019-02022-3 |
 | Machete / axe / cleaver on bone | — | — | high energy at impact, but flesh acts as shock absorber; secondary fractures reflect lower energy | — | Pig limbs (2009 J Forensic Sci) | https://ojp.gov/ncjrs/virtual-library/abstracts/microscopic-indicators-axe-and-hatchet-trauma-fleshed-and-defleshed |
 | **Thrown baseball** (MLB 4-seam fastball) | 0.145 **[assumed, regulation 5–5.25 oz]** | **42.2** (94.5 mph, 2025) – **42.4** (94.8 mph, 2026 avg) | **[derived] ~130** | ~6.1 | Statcast radar/optical; humerus internal rotation > 9000 °/s (Roach 2013, Nature 498:483) | https://www.clickorlando.com/sports/2026/09/29/the-fast-get-faster-mlb-pitchers-again-set-fastball-velocity-record-by-averaging-948-mph/ ; https://phys.org/news/2013-06-fastest-articulated-motion-human.pdf |
 | **Thrown rock** (hand-sized, 0.3–0.5 kg **[assumed]**) | 0.3–0.5 | 15–25 **[assumed]** | **[derived] ~35–155** | 4.5–12.5 | No measured release velocity retrieved. Cave of Hearths: 81 % of Acheulean spheroids can inflict "worthwhile damage" on an impala-sized animal at ≤ 25 m (expert-thrower simulation) | Wilson et al. 2016, Sci Rep — https://www.nature.com/articles/srep30614 |
 | **9 mm pistol bullet** (115 gr FMJ) | 0.00745 | **343–390** (1125–1280 fps) | **~450–570** (335–418 ft·lbf) | ~2.6–2.9 | Manufacturer chronograph data | https://www.luckygunner.com/9mm-115-grain-fmj-american-ballistics-50-rounds ; https://www.opticsplanet.com/sellier-bellot-pistol-revolver-ammo-9mm-luger-115-gr-fmj.html ; https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94 |
+
+*(Other rows of this table are in `data/b3_strike_energies.yaml`.)*
 
 ---
 
@@ -179,27 +164,7 @@ Derived kick energies **[derived]**:
 
 Order-of-magnitude baselines. "Src" = directly measured in a cited study; others derived/assumed above.
 
-| Strike | KE (J) | Momentum (kg·m/s) | Peak force (N) | Contact (ms) |
-|---|---|---|---|---|
-| Untrained punch | ~15–30 | ~6–10 | < 1600 (below novice boxers) | ~15–20 |
-| Novice boxer cross | ~40–70 | ~12–18 | 2381 (src) | ~15 |
-| Elite straight punch | ~120 (≈17 J delivered to head, src) | ~26 | 3400–4800 (src) | ~14 (src) |
-| Elite hook | ~175 | ~32 | 4300–4400 (src) | 13.6 (src) |
-| Elbow (MMA) | ~50–150 | — | ~4500 (src, unverified) | — |
-| Front kick (karate elite) | ~156 (src) | ~33 | ~1100–1200 (src) | — |
-| Roundhouse kick | ~250–800 (upper bound) | 40–90 | 1200–8250 (src, method-dependent) | — |
-| Side kick | — | — | up to 9015 (src) | — |
-| Muay Thai knee | ~40–180 | high | ~9500 into wall bag (src) | — |
-| Headbutt | ~10–50 | 8–24 | — | — |
-| Everyday item (wrench → spade), man | 51–167 (src) | — | — | — |
-| Stick/pipe, man | 67–312 (src) | — | — | — |
-| Sword/axe blow | 60–130 (secondary src) | — | — | — |
-| Framing hammer | ~55 | ~11 | — | — |
-| Sledgehammer | ~90–365 | 36–73 | — | — |
-| Baseball bat (MLB) | ~260–630 | 16–34 | — | ~0.5 (vs ball) |
-| Fastball | ~130 | ~6 | — | ~0.5 |
-| Thrown rock | ~35–155 | 4–13 | — | — |
-| 9 mm bullet | ~450–570 (src) | ~2.7 | — | — |
+*(Table moved to `data/b3_strike_energies.yaml`.)*
 
 Damage thresholds for comparison: skull fracture ~11–14 J (blunt) or ~5.1 kN force; ulna fracture
 ~15 J (axe); 1.5 mm plate ~110 J, 2 mm plate ~175 J, mail ~200 J (edged, secondary source).

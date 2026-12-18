@@ -263,9 +263,7 @@ plastic" curve.
 
 **Values [derived]:**
 
-| e | 0.9 | 0.7 | 0.5 | 0.4 | 0.3 | 0.1 |
-|---|---|---|---|---|---|---|
-| ζ | 0.034 | 0.11 | 0.22 | 0.28 | 0.36 | 0.59 |
+*(Table moved to `data/restitution_theory.yaml`.)*
 
 ### 4.2 Hunt–Crossley (nonlinear damping)
 
@@ -354,12 +352,10 @@ deformation and damage absorb. Each model in sections 2–4 is a recipe for W_di
 
 | Mechanism | W_diss / E_rel = 1 − e² | Scaling of *e* |
 |---|---|---|
-| Hertz elastic | 0 | e = 1 |
 | Kelvin–Voigt | constant | e constant |
-| Hunt–Crossley | ≈ (4/3) α v | 1 − e ∝ v ∝ E^{1/2} |
-| Kuwabara–Kono | ≈ 2 C₁ A κ^{2/5} v^{1/5} | 1 − e ∝ E^{1/10} |
-| Johnson plastic (v ≫ V_Y) | 1 − C²(V_Y/v)^{1/2} | e ∝ E^{−1/8} |
 | Perforation | E_fail / E_rel (Recht–Ipson, §6) | no rebound |
+
+*(Other rows of this table are in `data/restitution_theory.yaml`.)*
 
 Practical consequences:
 
@@ -603,15 +599,7 @@ H_loc should look more absorbing: e_i² ← e_i² · max(0, 1 − Dmg_i/H_loc,i)
 against the sibling report's measurements. H_loc values come from
 `b5_wall_resistance.md` and `b6_tissue_resistance.md`.
 
-| Material | e₀ | V_Y (m/s) | k (N/m, local contact) | H_loc (J, per hit) | Notes |
-|---|---|---|---|---|---|
-| Human torso / soft tissue | 0.4 | 3 | 1×10⁵ | defer to b6. Entity-level H = 1500 J | V_Y ~3 m/s matches the onset of thoracic viscous-criterion injury [std]. ζ_KV ≈ 0.28 |
-| Fist / knuckles (bare) | 0.4 | 3 | 1×10⁶ | ~50–150 (hand fracture, b6) | Bony and stiffer than the torso, so takes about 9% of a torso punch |
-| Head (skull over thin scalp) | 0.5 | 3 | 5×10⁶ | defer to b4/b6 | Stiff, so the striker's softer part dominates |
-| Drywall (12.7 mm gypsum) | 0.3 | 1 | 2×10⁵ (panel flex) | 30–70 hard nose; 122 blunt (C1629 L1, b5) | Crushes, so e falls fast. Perforation is common |
-| Wood (door, planks, stud wall) | 0.5 | 2 | 1×10⁶ | ~200 per blow for a door (F476); < 474 for a stud wall (b5) | Splinters near H_loc |
-| Brick (veneer) | 0.6 | 0.5 | 1×10⁷ | 1,700–2,600 (b5) | Effectively rigid to flesh |
-| Concrete / grouted CMU | 0.7 | 0.5 | 1×10⁸ | > 6,800 (b5) | Literal Johnson V_Y is about 1 mm/s; 0.5 is an effective value. Hard-on-hard only |
+*(Table moved to `data/restitution_theory.yaml`.)*
 
 - e₀ only matters when that material carries a meaningful share of c_i. For flesh on
   masonry, the flesh values govern.
@@ -629,13 +617,7 @@ against the sibling report's measurements. H_loc values come from
 
 **Split by compliance** (k_torso = 1e5 N/m, k_fist = 1e6 N/m):
 
-| | Torso | Fist |
-|---|---|---|
-| c_i | 0.909 | 0.091 |
-| E_i | 207.3 J | 20.7 J |
-| v_i = √(2E_i/μ) | 10.77 m/s | 3.41 m/s |
-| e_i = 0.4·(3/v_i)^{1/4} | 0.4·0.727 = 0.291 | 0.4·0.968 = 0.387 |
-| 1 − e_i² | 0.915 | 0.850 |
+*(Table moved to `data/restitution_theory.yaml`.)*
 
 **Combined restitution:** 1 − e² = 0.909·0.915 + 0.091·0.850 = 0.909, so
 **e ≈ 0.30**. (Taking V_Y = 3.35 m/s instead, i.e. E_Y = 20 J, gives e ≈ 0.31.)
@@ -662,11 +644,7 @@ single-hit torso H_loc, so the contact rebounds and there is no perforation. Abo
 
 **Sensitivity of the outcome to *e*:**
 
-| e | Torso v₂' (m/s) | Dissipated (J) |
-|---|---|---|
-| 0 | 0.54 | 228 |
-| 0.3 | 0.70 | 207 |
-| 0.5 | 0.81 | 171 |
+*(Table moved to `data/restitution_theory.yaml`.)*
 
 This confirms §5: *e* decides damage far more than knockback.
 

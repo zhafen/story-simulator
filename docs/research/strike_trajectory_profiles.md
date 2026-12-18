@@ -23,29 +23,21 @@ deceleration durations) with motor-control theory.
 |---|---|---|---|---|
 | Lead straight (jab), **peak** fist velocity, elite vs junior | 7.16 ± 0.48 vs 6.32 ± 0.42 | m/s | Vicon mocap + force plates, 16 boxers | https://pmc.ncbi.nlm.nih.gov/articles/PMC9798280/ (Liu et al. 2022, Front Physiol 13:1015154) |
 | Lead straight, **contact** velocity, elite vs junior | 5.56 ± 0.61 vs 4.87 ± 0.39 | m/s | same | same (group order inferred from snippet) |
-| Contact / peak speed ratio (derived) | ≈ 0.78 (elite), 0.77 (junior) | – | derived from the two rows above | same |
 | Authors' interpretation | "sequential acceleration-braking"; deceleration rate is a measured index | – | same | same |
 | Single maximal punch, contact speed (all types pooled) | 9.26 ± 2.09 | m/s | 3-D mocap, 10 competitors | https://sponet.de/sponet/Record/4021264?lng=en (Piorkowski, Lees & Barton 2011, Sports Biomech) |
-| Same, combination punches | 7.49 – 8.01 (± ~2.4) | m/s | same | same |
 | Hooks vs straights | hooks faster at contact; jab/cross delivery time significantly shorter | – | same | same |
-| Straight punch delivery time / fist speed (review summary) | 357 ± 178 ms; 5.9 – 8.22 m/s | ms; m/s | review of mocap studies | https://core.ac.uk/download/189160975.pdf |
-| Hook delivery time / fist speed (review summary) | 477 ± 203 ms; 8 – 11 m/s | ms; m/s | same | same |
 | Lead hook peak fist velocity | 11.95 ± 1.84 | m/s | mocap + force plates | https://ideas.repec.org/a/taf/rpanxx/v18y2018i5p835-854.html (Int J Perf Anal Sport 2018) |
-| Jab delivery time | "405 ± 0.15 ms" (units garbled in snippet) | ms | same | same |
 | Olympic boxers, straight punch hand velocity at impact | 9.14 ± 2.06 | m/s | high-speed video, Hybrid III dummy, 7 boxers | https://pubmed.ncbi.nlm.nih.gov/16183766/ (Walilko, Viano & Bir 2005) |
-| Effective punch mass | 2.9 ± 2.0 | kg | same | same |
 | Fist velocity just before impact / effective mass | 11.5 m/s; ≈ 4.1 kg | m/s; kg | bag momentum method | https://arxiv.org/pdf/2607.18276 (snippet quoting a boxing study) |
 | Karate gyaku-zuki: punch time, peak wrist velocity (two clusters) | 0.26 ± 0.04 s, 6.93 ± 1.12 m/s; 0.27 ± 0.04 s, 7.65 ± 0.86 m/s | s; m/s | 3-D video 150 Hz, 8–9 elite athletes, 39 trials | https://ojs.ub.uni-konstanz.de/cpa/article/view/3410 (Suwarganda et al., ISBS) |
-| Gyaku-zuki duration and fist speed | < 400 ms; ≈ 8 m/s | ms; m/s | ISBS 2008, 3 athletes | https://ojs.ub.uni-konstanz.de/cpa/article/view/1937 |
 | **Time of peak wrist velocity, % of movement time** (reverse punch, 4 styles) | 80 % (Shotokan, 8.58 m/s); 94 % (TKD, 9.97 m/s); 95 % (Kempo); one other 84 % (3.81 m/s) | % of MT | 100 Hz film, 1 black belt per style | https://ojs.ub.uni-konstanz.de/cpa/article/view/1805 (Stull & Barham 1988); attribution of individual values to styles is inconsistent between snippets |
-| Time of peak shoulder velocity, same study | 53 – 84 % (Kung-fu 3.23 m/s at 80 %) | % of MT | same | same |
-| Time of peak hip velocity (Kempo) | 1.11 m/s at 75 % | % of MT | same | same |
 | **Accel vs decel duration**: positive-acceleration phase > 50 % of punch | in 96.4 % of trials | % trials | accelerometer, 5 karateka | https://ojs.ub.uni-konstanz.de/cpa/article/view/1161 (Emmermacher, Witte & Hofmann 2005) |
 | Phase model of gyaku-zuki | 4 phases; phase III = fist deceleration to velocity minimum | – | ISBS 2008 | https://ojs.ub.uni-konstanz.de/cpa/article/view/1161/1049 (snippet) |
 | Elite vs sub-elite gyaku-tsuki | elite brake in less time | – | mocap | https://doaj.org/article/55b0ac82a4e14f2b8bfa10d454174754 (Biomechanics 2023) |
 | Proximal-to-distal sequencing in punches | legs → pelvis → trunk → arm, "peaking at the fist" | – | review | https://pmc.ncbi.nlm.nih.gov/articles/PMC7739747 |
 | Karate punch: activity inside ≈ 400 ms, proximal-to-distal activation | – | ms | kinematics + EMG | https://dspace.uevora.pt/rdpc/bitstream/10174/10609/1/Brito_Fernandes_2011_21_1023_JEKinesiology_Kinematic-and-electromyographic-analyses-of-a-karate-punch.pdf (Vences-Brito et al. 2011) |
-| Elite karate: sequential vs simultaneous joint-peak clusters | both patterns occur; sequential cluster is male-dominated (83 %) and faster | – | 3-D video | https://ojs.ub.uni-konstanz.de/cpa/article/view/3410 |
+
+*(Other rows of this table are in `data/strike_trajectory_profiles.yaml`.)*
 
 ### 1.2 Kicks
 
@@ -53,19 +45,12 @@ deceleration durations) with motor-control theory.
 |---|---|---|---|---|
 | Roundhouse: proximo-distal pattern; foot takes longest to reach peak and has highest peak | p < 0.01 | – | 8-camera mocap + 2 force plates, 10 TKD athletes | https://johk.pl/?p=3440 (Estevan et al. 2015, J Hum Kinet 47:41) |
 | ITF roundhouse, time to target: board vs air | 0.58 ± 0.01 vs 0.67 ± 0.01 | s | Smart-D, 6 athletes | https://pubmed.ncbi.nlm.nih.gov/26898602/ (Acta Bioeng Biomech 2015) |
-| Same, **maximal** foot velocity: board vs air | 10.61 ± 0.86 vs 14.61 ± 0.67 | m/s | same | same |
 | TKD maximal kick velocity | ≈ 16 | m/s | stereo photogrammetry | https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023 (citing Moreira et al. 2016) |
-| Combat-sport foot velocity range across 5 strikes; roundhouse highest | 5.2 – 18.3 | m/s | systematic review | https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023 |
-| Roundhouse execution time (TKD, including more than the strike phase) | 1.54 ± 0.52 | s | mocap, Gavagan & Sayers 2017 | https://pmc.ncbi.nlm.nih.gov/articles/PMC5571909 |
-| Foot velocity at impact vs relative impact force | r = 0.66 | – | same | same |
-| **Side kick peak foot velocity and its timing** | ≈ 5.65 m/s at ≈ **82 % of leg extension** | m/s; % | 3-D, ITF TKD (Wąsik) | https://johk.pl/?p=2136 |
-| Side kick, older literature value | 12.84 – 16.26 | m/s | Pieter & Pieter 1995, cited in same | same |
-| Side kick, experienced vs novice | foot peak linear velocity 28 % higher | – | mocap 2025 | https://www.frontiersin.org/articles/10.3389/fphys.2025.1708748 |
 | High front kick dynamics | thigh decelerates through motion-dependent moments from shank, not by active braking; shank accelerated by knee-extensor moment plus thigh-velocity interaction | – | high-speed film + inverse dynamics + EMG, 17 TKD | https://pubmed.ncbi.nlm.nih.gov/8981287/ (Sørensen et al. 1996) |
 | Shank max angular velocity at ≈ 60° knee flexion, thigh angular velocity ≈ 0 | – | deg | secondary summary of Sørensen | https://ojs.ub.uni-konstanz.de/cpa/article/view/2760 |
-| Mae-geri peak phase duration (air / target / opponent) | 0.016 / 0.023 / 0.028 | s | Kyokushin mocap | https://pubmed.ncbi.nlm.nih.gov/31470588/ |
-| Mae-geri whole kick | within ≈ 600 ms | ms | mocap + EMG | https://pmc.ncbi.nlm.nih.gov/articles/PMC6747486 |
 | Jumping axe kick | **no** prevalent proximal-to-distal sequence | – | mocap, 22 athletes | https://jssm.org/15-1-92.p_d_f |
+
+*(Other rows of this table are in `data/strike_trajectory_profiles.yaml`.)*
 
 ### 1.3 What the measurements say about shape
 
@@ -148,11 +133,10 @@ ratio n = v(T)·T/D fixes how back-loaded it is.
 
 | Shape | x(s) | v(T) | n | Punch (D = 0.6 m, T = 0.32 s) | Physical problems |
 |---|---|---|---|---|---|
-| Constant speed | D s | D/T | 1 | 1.9 m/s at contact | infinite acceleration at onset; nowhere near measured 7–12 m/s |
-| Constant power | D s^1.5 | 1.5 D/T | 1.5 | 2.8 m/s | infinite acceleration at s = 0 (a ∝ s^−½); front-loaded, contradicts peak at 80–95 % |
 | Exponential, τ = 0.063 s | D e^{(t−T)/τ} | D/τ | T/τ = 5.08 | 9.5 m/s; v(T/2) = 0.75 m/s; reaches 50 % of contact speed at 0.276 s | starts at x0 = 3.7 mm with v0 = 0.06 m/s, not from rest (cosmetic) |
-| Minimum jerk (full) | D(10s³ − 15s⁴ + 6s⁵) | 0 | – | 0 m/s at contact | wrong task: a reach that stops on the target |
 | **Power law, n ≈ 5** (recommended) | D s^n | n D/T | n | n = 5.07: 9.5 m/s; v(T/2) = 0.57 m/s; reaches 50 % of contact speed at 0.270 s | none for n ≥ 3: x, v and a are all 0 at onset |
+
+*(Other rows of this table are in `data/strike_trajectory_profiles.yaml`.)*
 
 **Punches.** The calibration targets need n ≈ 5, which agrees with the measured n of about
 3.3–5. Constant speed and constant power cannot reach 9.5 m/s in 0.32 s over 0.6 m; they top
@@ -195,13 +179,7 @@ This one-parameter family contains the other candidates:
 
 Changing one number moves a strike between "push" and "whip".
 
-| Strike | D (m) | T (s) | v_contact (m/s) | n | a at contact (m/s²) | x(T/2) | v(T/2) (m/s) | time to reach 50 % of v_contact |
-|---|---|---|---|---|---|---|---|---|
-| **Punch** (calibration target) | 0.6 | 0.32 | 9.5 | **5.07** (use 5) | 121 | 18 mm | 0.57 | 0.270 s |
-| Push kick / side kick | 1.0 | 0.3 | 5 | 1.5 (constant power; n < 2 gives an infinite onset acceleration) | 8 at contact | 0.354 m | 3.54 | 0.075 s |
-| **Roundhouse / front kick, against a target** (recommended kick) | 1.0 | 0.3 | 10 | **3.0** | 67 | 0.125 m | 2.50 | 0.212 s |
-| Roundhouse, harder (12 m/s) | 1.0 | 0.3 | 12 | 3.6 | 104 | 83 mm | 1.98 | 0.230 s |
-| Roundhouse, near air-kick peak (14 m/s) | 1.0 | 0.3 | 14 | 4.2 | 149 | 54 mm | 1.52 | 0.242 s |
+*(Table moved to `data/strike_trajectory_profiles.yaml`.)*
 
 The punch's 170 J at 9.5 m/s implies an effective mass of 3.77 kg. That sits between the
 measured 2.9 ± 2.0 kg ([Walilko 2005](https://pubmed.ncbi.nlm.nih.gov/16183766/)) and
@@ -223,11 +201,7 @@ x = 2 D * (10 (σ/2)**3 - 15 (σ/2)**4 + 6 (σ/2)**5)
 v_contact = 1.875 * D / (T - t0)   =>   T - t0 = 1.875 D / v_contact
 ```
 
-| Strike | active phase T − t0 | preparation t0 |
-|---|---|---|
-| Punch, 0.6 m, 9.5 m/s, T = 0.32 s | 0.118 s | 0.202 s |
-| Kick, 1.0 m, 10 m/s, T = 0.3 s | 0.188 s | 0.112 s |
-| Kick, 1.0 m, 12 m/s | 0.156 s | 0.144 s |
+*(Table moved to `data/strike_trajectory_profiles.yaml`.)*
 
 This form produces the late peak (100 % of the active phase), and acceleration is zero at
 contact, matching "peak at or just before contact". The cost is a second parameter and a

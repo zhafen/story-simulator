@@ -1,0 +1,1445 @@
+# EC reference data extracted from docs/research/b3_strike_energies.md; see that report for context.
+combat_ref_b3_strike_energies:
+  data:
+  - description: Reference values from docs/research/b3_strike_energies.md (B3 — Strike energies, forces
+      and momenta (unarmed strikes and implements)).
+  s1_2_why_ke_force_and_momentum_predict_different_things:
+    data:
+    - description: 1.2 Why KE, force and momentum predict different things (table at line 48 of b3_strike_energies.md).
+    kinetic_energy_j:
+    - description: Kinetic energy (J)
+    - reference_value:
+        quantity: Evidence / threshold
+        text: Skull-fracture threshold ~11.0 J (fixed head) / 13.6 J (free head) for blunt impactors (Siegenthaler
+          group, 2019) — https://www.springermedicine.com/skull-fracture/threshold-of-the-skull-injury-for-blunt-force-impacts-under-free/21019652
+          ; ulna fracture from an axe ~15 J — https://link.springer.com/10.1007/s00414-019-02022-3 ; plate
+          armour 1.5 mm ≈ 110 J, 2 mm ≈ 175 J, mail ≈ 200 J (Williams, secondary) — https://acoup.blog/2019/06/21/collections-punching-through-some-armor-myths/
+        notes: 'What it governs: Work available to deform, crush, cut, fracture; armour penetration'
+        verification: Williams, secondary
+    peak_force_pressure_n_n_m2:
+    - description: Peak force / pressure (N, N/m²)
+    - reference_value:
+        quantity: Evidence / threshold
+        text: Skull fracture "5.1 kN" threshold used by Beránek et al. 2020 — https://www.mdpi.com/1660-4601/17/21/7782
+        notes: 'What it governs: Local fracture, laceration; depends heavily on contact area & padding'
+    momentum_impulse_kg_m_s_n_s:
+    - description: Momentum / impulse (kg·m/s, N·s)
+    - reference_value:
+        quantity: Evidence / threshold
+        text: 'Viano: boxers hit at similar speed to NFL concussive impacts, but much lower punch mass
+          → much lower head ΔV — https://link.springer.com/doi/10.1007/1-4020-3796-1_12'
+        notes: 'What it governs: Gross body/head ΔV → knockback, rotational head acceleration → concussion'
+    contact_duration_ms:
+    - description: Contact duration (ms)
+    - reference_value:
+        quantity: Evidence / threshold
+        text: Boxing HIC < NFL concussion HIC "because of shorter duration acceleration" — https://bjsm.bmj.com/content/39/10/710.full
+        notes: 'What it governs: Converts impulse to force (F_avg ≈ Δp/Δt); short duration → high peak
+          force but lower head ΔV / HIC'
+  s2_1_primary_measurements:
+    data:
+    - description: 2.1 Primary measurements (table at line 81 of b3_strike_energies.md).
+    straight_punch_7_olympic_boxers_5_weight_classes_18_punches:
+    - description: Straight punch, 7 Olympic boxers, 5 weight classes (18 punches)
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 9.14 ± 2.06
+        value: 9.14
+        sd: 2.06
+        units: m/s
+        method: Hybrid III head + high-speed video
+    - reference_value:
+        quantity: m_eff (kg)
+        text: 2.9 ± 2.0
+        value: 2.9
+        sd: 2.0
+        units: kg
+        method: Hybrid III head + high-speed video
+    - reference_value:
+        quantity: Peak force (N)
+        text: 3427 ± 811
+        value: 3427.0
+        sd: 811.0
+        units: N
+        method: Hybrid III head + high-speed video
+    - reference_value:
+        quantity: Other
+        text: Energy transfer 17.2 (unit not visible in snippet; presumably J) ; power 6574 ± 3453 W;
+          head 58 ± 13 g, 6343 ± 1789 rad/s²; neck shear 994 ± 318 N
+        method: Hybrid III head + high-speed video
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    - citation:
+        url: https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30
+    hook_11_olympic_boxers_51_130_kg_78_blows_incl_hooks:
+    - description: Hook, 11 Olympic boxers 51–130 kg (78 blows incl. hooks, uppercuts, straights)
+    - reference_value:
+        quantity: Velocity (m/s) [ΔV of hand]
+        text: 11.0 ± 3.4 (ΔV of hand)
+        value: 11.0
+        sd: 3.4
+        units: m/s
+        method: Hybrid III
+    - reference_value:
+        quantity: Peak force (N) [highest of punch types]
+        text: 4405 ± 2318 (highest of punch types)
+        value: 4405.0
+        sd: 2318.0
+        units: N
+        method: Hybrid III
+    - citation:
+        title: Viano et al. 2005 (Neurosurgery, Part 10) via and
+        url: https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30
+    - citation:
+        url: https://link.springer.com/doi/10.1007/1-4020-3796-1_12
+    hook_pendulum_simulated_heavyweight_punches_151_impacts:
+    - description: Hook (pendulum-simulated heavyweight punches, 151 impacts)
+    - reference_value:
+        quantity: Peak force (N)
+        text: '4289'
+        value: 4289.0
+        units: N
+        method: Pendulum → Hybrid III
+    - reference_value:
+        quantity: Other
+        text: 'Duration 13.6 ms (shortest); head 72.0 g; HIC 103.2. Oblique hook: 31.1 rad/s, neck force
+          1652 N. Cross: highest neck moment 99.8 N·m'
+        method: Pendulum → Hybrid III
+    - citation:
+        title: Bartsch et al. 2009 abstract —
+        url: https://ibrc.osu.edu/wp-content/uploads/2014/01/Bartsch_Abstract_2009.pdf
+    straight_punch_1_world_ranked_heavyweight_pro:
+    - description: Straight punch, 1 world-ranked heavyweight pro
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: '8.9'
+        value: 8.9
+        units: m/s
+        method: Instrumented padded ballistic-pendulum target
+    - reference_value:
+        quantity: Peak force (N)
+        text: 4096 peak (into target), reached within 14 ms; estimated 6320 to a human head
+        units: N
+        method: Instrumented padded ballistic-pendulum target
+    - citation:
+        title: Atha et al. 1985 —
+        url: https://pubmed.ncbi.nlm.nih.gov/3936571/
+    lead_hook_amateur_boxers_6_punch_types:
+    - description: Lead hook, amateur boxers (6 punch types)
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 11.95 ± 1.84 peak fist (highest)
+        units: m/s
+        method: 3D motion capture
+    - citation:
+        url: https://www.researchgate.net/publication/327906831_An_analysis_of_the_three-dimensional_kinetics_and_kinematics_of_maximal_effort_punches_among_amateur_boxers
+    rear_hand_straight_elite_intermediate_novice_boxers_7_8_8:
+    - description: 'Rear-hand straight: elite / intermediate / novice boxers (7/8/8)'
+    - reference_value:
+        quantity: 'Peak force (N) [Rear-hand straight: elite]'
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 4800.0
+        sd: 227.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - reference_value:
+        quantity: Peak force (N) [intermediate]
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 3722.0
+        sd: 133.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - reference_value:
+        quantity: Peak force (N) [novice boxers]
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 2381.0
+        sd: 116.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - citation:
+        title: Smith et al. 2000, J Sports Sci 18:445 —
+        url: https://www.sponet.de/sponet/Record/4004380?lng=en
+    lead_hand_straight_jab_elite_intermediate_novice:
+    - description: 'Lead-hand straight (jab): elite / intermediate / novice'
+    - reference_value:
+        quantity: 'Peak force (N) [Lead-hand straight (jab): elite]'
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 2847.0
+        sd: 225.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - reference_value:
+        quantity: Peak force (N) [intermediate]
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 2283.0
+        sd: 126.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - reference_value:
+        quantity: Peak force (N) [novice]
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 1604.0
+        sd: 97.0
+        units: N
+        method: Boxing dynamometer (triaxial load cell + manikin)
+    - citation:
+        title: Smith et al. 2000, J Sports Sci 18:445 —
+        url: https://www.sponet.de/sponet/Record/4004380?lng=en
+    muay_thai_men_n_15_67_7_kg_jab_cross:
+    - description: 'Muay Thai men (n=15, 67.7 kg): jab / cross'
+    - reference_value:
+        quantity: Peak force (N) [mean]
+        text: mean 3094 ± 69 / 5009 ± 76
+        value: 3094.0
+        sd: 69.0
+        units: N
+        method: Load cell in wall bag
+    - reference_value:
+        quantity: Peak force (N) [cross]
+        text: mean 3094 ± 69 / 5009 ± 76
+        value: 5009.0
+        sd: 76.0
+        units: N
+        method: Load cell in wall bag
+    - citation:
+        title: Kim et al. 2018, tabulated at
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001
+    trained_boxers_cross_vs_jab:
+    - description: 'Trained boxers: cross vs jab'
+    - reference_value:
+        quantity: Peak force (N) [GRF]
+        text: GRF 1709 vs 1177 (ground reaction, not impact)
+        value: 1709.0
+        units: N
+        method: Force plate + accelerometer
+    - reference_value:
+        quantity: Peak force (N) [ground reaction, not impact]
+        text: GRF 1709 vs 1177 (ground reaction, not impact)
+        value: 1177.0
+        units: N
+        method: Force plate + accelerometer
+    - reference_value:
+        quantity: Other [Fist accel]
+        text: Fist accel 94.3 vs 66.1 m/s²
+        value: 94.3
+        method: Force plate + accelerometer
+    - reference_value:
+        quantity: Other [jab]
+        text: Fist accel 94.3 vs 66.1 m/s²
+        value: 66.1
+        units: m/s²
+        method: Force plate + accelerometer
+    - citation:
+        title: Mosler et al. 2024 —
+        url: https://mdpi.com/2076-3417/14/7/2830
+    kung_fu_palm_strike_experts_vs_non_practitioners:
+    - description: Kung fu palm strike, experts vs non-practitioners
+    - reference_value:
+        quantity: Velocity (m/s) [Kung fu palm strike, experts]
+        text: 6.67 ± 1.42 vs 5.04 ± 0.57
+        value: 6.67
+        sd: 1.42
+        units: m/s
+        method: Accelerometer + video
+        verification: secondary; unverified
+    - reference_value:
+        quantity: Velocity (m/s) [non-practitioners]
+        text: 6.67 ± 1.42 vs 5.04 ± 0.57
+        value: 5.04
+        sd: 0.57
+        units: m/s
+        method: Accelerometer + video
+        verification: secondary; unverified
+    - reference_value:
+        quantity: m_eff (kg) [Kung fu palm strike, experts]
+        text: 2.62 ± 0.3 vs ~1.33
+        value: 2.62
+        sd: 0.3
+        units: kg
+        method: Accelerometer + video
+        verification: secondary; unverified
+    - reference_value:
+        quantity: m_eff (kg) [non-practitioners]
+        text: 2.62 ± 0.3 vs ~1.33
+        value: 1.33
+        units: kg
+        method: Accelerometer + video
+        verification: secondary; unverified
+    - citation:
+        title: Neto et al. 2007 (secondary) — [unverified]
+        url: https://www.semanticscholar.org/paper/The-role-of-effective-mass-and-hand-speed-in-the-of-Neto-Magini/bc013a2dfb83f9bc6d7acb5f6bdd740767ee32d5
+    elite_vs_junior_boxers_15_8_cross_hook_uppercut:
+    - description: Elite vs junior boxers (15/8), cross/hook/uppercut
+    - citation:
+        title: Dinu & Louis 2020 — (tables not retrieved)
+        url: https://www.frontiersin.org/articles/10.3389/fspor.2020.598861/full
+    mma_ground_and_pound_kneeling_men_straight_punch_palm_elbow:
+    - description: 'MMA ground-and-pound (kneeling), men: straight punch / palm / elbow'
+    - reference_value:
+        quantity: Peak force (N)
+        text: ~3550 / 4750 / 4490 mean peak
+        units: N
+        method: Force plate target on floor
+        verification: unverified
+    - reference_value:
+        quantity: Other
+        text: ~36 % of men's elbow & palm strikes exceed 5.1 kN; elbow = highest impulse, palm = highest
+          peak
+        method: Force plate target on floor
+        verification: unverified
+    - citation:
+        title: Beránek et al. 2020/2022 — ; ; values via [unverified]
+        url: https://www.mdpi.com/1660-4601/17/21/7782
+    - citation:
+        url: https://mdpi.com/2075-4663/10/12/205
+    - citation:
+        url: https://agentmma.com/mma-lab/how-hard-mma-fighters-hit
+  s2_2_derived_punch_energies_and_momenta_derived:
+    data:
+    - description: 2.2 Derived punch energies and momenta [derived] (table at line 103 of b3_strike_energies.md).
+    untrained_novice:
+    - description: Untrained / novice
+    - reference_value:
+        quantity: m_eff (kg)
+        text: '1.3'
+        value: 1.3
+        units: kg
+        notes: 'Notes: Neto novice inputs'
+        verification: derived
+    - reference_value:
+        quantity: v (m/s)
+        text: '5.0'
+        value: 5.0
+        units: m/s
+        notes: 'Notes: Neto novice inputs'
+        verification: derived
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~16
+        value: 16.0
+        units: J
+        notes: 'Notes: Neto novice inputs'
+        verification: derived
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: '6.5'
+        value: 6.5
+        units: kg·m/s
+        notes: 'Notes: Neto novice inputs'
+        verification: derived
+    trained_martial_artist_palm:
+    - description: Trained martial artist palm
+    - reference_value:
+        quantity: m_eff (kg)
+        text: '2.6'
+        value: 2.6
+        units: kg
+        notes: 'Notes: Neto expert inputs'
+        verification: derived
+    - reference_value:
+        quantity: v (m/s)
+        text: '6.7'
+        value: 6.7
+        units: m/s
+        notes: 'Notes: Neto expert inputs'
+        verification: derived
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~58
+        value: 58.0
+        units: J
+        notes: 'Notes: Neto expert inputs'
+        verification: derived
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: '17'
+        value: 17.0
+        units: kg·m/s
+        notes: 'Notes: Neto expert inputs'
+        verification: derived
+    olympic_straight_mean:
+    - description: Olympic straight (mean)
+    - reference_value:
+        quantity: m_eff (kg)
+        text: '2.9'
+        value: 2.9
+        units: kg
+        notes: 'Notes: Walilko means'
+        verification: derived
+    - reference_value:
+        quantity: v (m/s)
+        text: '9.14'
+        value: 9.14
+        units: m/s
+        notes: 'Notes: Walilko means'
+        verification: derived
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~121
+        value: 121.0
+        units: J
+        notes: 'Notes: Walilko means'
+        verification: derived
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: '26.5'
+        value: 26.5
+        units: kg·m/s
+        notes: 'Notes: Walilko means'
+        verification: derived
+    olympic_straight_heavy_class_1_sd_m_eff:
+    - description: Olympic straight, heavy class (+1 SD m_eff)
+    - reference_value:
+        quantity: m_eff (kg)
+        text: '4.9'
+        value: 4.9
+        units: kg
+        notes: 'Notes: [assumed] upper tail'
+        verification: derived; assumed
+    - reference_value:
+        quantity: v (m/s)
+        text: '9.14'
+        value: 9.14
+        units: m/s
+        notes: 'Notes: [assumed] upper tail'
+        verification: derived; assumed
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~205
+        value: 205.0
+        units: J
+        notes: 'Notes: [assumed] upper tail'
+        verification: derived; assumed
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: '45'
+        value: 45.0
+        units: kg·m/s
+        notes: 'Notes: [assumed] upper tail'
+        verification: derived; assumed
+    olympic_hook:
+    - description: Olympic hook
+    - reference_value:
+        quantity: m_eff (kg)
+        text: 2.9 [assumed same]
+        value: 2.9
+        units: kg
+        notes: 'Notes: Viano hook velocity'
+        verification: derived; assumed same
+    - reference_value:
+        quantity: v (m/s)
+        text: '11.0'
+        value: 11.0
+        units: m/s
+        notes: 'Notes: Viano hook velocity'
+        verification: derived; assumed same
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~175
+        value: 175.0
+        units: J
+        notes: 'Notes: Viano hook velocity'
+        verification: derived; assumed same
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: '32'
+        value: 32.0
+        units: kg·m/s
+        notes: 'Notes: Viano hook velocity'
+        verification: derived; assumed same
+    jab:
+    - description: Jab
+    - reference_value:
+        quantity: m_eff (kg)
+        text: ~1.5–2 [assumed]
+        min: 1.5
+        max: 2.0
+        units: kg
+        notes: 'Notes: force ~60 % of cross (Smith 2000)'
+        verification: derived; assumed
+    - reference_value:
+        quantity: v (m/s)
+        text: ~8–10
+        min: 8.0
+        max: 10.0
+        units: m/s
+        notes: 'Notes: force ~60 % of cross (Smith 2000)'
+        verification: derived; assumed
+    - reference_value:
+        quantity: KE = ½mv² (J)
+        text: ~50–100
+        min: 50.0
+        max: 100.0
+        units: J
+        notes: 'Notes: force ~60 % of cross (Smith 2000)'
+        verification: derived; assumed
+    - reference_value:
+        quantity: p = mv (kg·m/s)
+        text: 12–20
+        min: 12.0
+        max: 20.0
+        units: kg·m/s
+        notes: 'Notes: force ~60 % of cross (Smith 2000)'
+        verification: derived; assumed
+  s3_kicks_knees_elbows_headbutt:
+    data:
+    - description: 3. Kicks, knees, elbows, headbutt (table at line 126 of b3_strike_energies.md).
+    all_kicks_review_of_88_studies:
+    - description: All kicks (review of 88 studies)
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: foot 5.2–18.3; roundhouse fastest (18.3)
+        units: m/s
+        method: mixed (heterogeneous)
+    - reference_value:
+        quantity: Force (N)
+        text: mean 122.6–9015; side kick highest (9015)
+        units: N
+        method: mixed (heterogeneous)
+    - citation:
+        title: Corcoran et al. 2024, Sports 12:74 —
+        url: https://mdpi.com/2075-4663/12/3/74
+    taekwondo_roundhouse_back_kick:
+    - description: Taekwondo roundhouse & back kick
+    - reference_value:
+        quantity: Force (N) [value 1 of 2]
+        text: 8252 ± 720 / 8023 ± 836
+        value: 8252.0
+        sd: 720.0
+        units: N
+        method: (2007 study cited in JSSM 2009)
+    - reference_value:
+        quantity: Force (N) [value 2 of 2]
+        text: 8252 ± 720 / 8023 ± 836
+        value: 8023.0
+        sd: 836.0
+        units: N
+        method: (2007 study cited in JSSM 2009)
+    - citation:
+        title: (via search snippet)
+        url: https://www.jssm.org/jssm-08-CSSI3-13.xml>Fulltext
+    taekwondo_turning_kick:
+    - description: Taekwondo turning kick
+    - reference_value:
+        quantity: Force (N)
+        text: ~6400
+        value: 6400.0
+        units: N
+        method: accelerometers in sandbag
+    - citation:
+        title: (via search snippet)
+        url: https://www.jssm.org/jssm-08-CSSI3-13.xml>Fulltext
+    itf_taekwon_do_turning_kick:
+    - description: ITF Taekwon-Do turning kick
+    - reference_value:
+        quantity: Velocity (m/s) [toe]
+        text: toe 13.4 ± 1.6
+        value: 13.4
+        sd: 1.6
+        units: m/s
+        method: dissertation, target method unspecified
+    - reference_value:
+        quantity: Force (N)
+        text: 292 ± 54
+        value: 292.0
+        sd: 54.0
+        units: N
+        method: dissertation, target method unspecified
+    - citation:
+        url: https://www.members.itkd.co.nz/reference/essays/12-study_of_turning_kick.pdf
+    elite_tkd_roundhouse_n_9:
+    - description: Elite TKD roundhouse (n=9)
+    - reference_value:
+        quantity: Force (N) [front-leg vertical GRF]
+        text: front-leg vertical GRF ~1600
+        value: 1600.0
+        units: N
+        method: force plate (GRF, not impact)
+    - citation:
+        title: An Hsieh et al. 2012 —
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/5386
+    roundhouse_karate_muay_thai_tkd:
+    - description: 'Roundhouse: karate / Muay Thai / TKD'
+    - reference_value:
+        quantity: 'Force (N) [Roundhouse: karate]'
+        text: 1211 / 1400 / 1547
+        value: 1211.0
+        units: N
+        method: (per review table)
+    - reference_value:
+        quantity: Force (N) [Muay Thai]
+        text: 1211 / 1400 / 1547
+        value: 1400.0
+        units: N
+        method: (per review table)
+    - reference_value:
+        quantity: Force (N) [TKD]
+        text: 1211 / 1400 / 1547
+        value: 1547.0
+        units: N
+        method: (per review table)
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001
+    muay_thai_roundhouse_middle_kick_strongest:
+    - description: Muay Thai roundhouse (middle kick strongest)
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: ankle velocity r = .86 with peak force, r = .79 with impulse
+        units: m/s
+        method: triaxial accelerometer in bag + motion capture
+        verification: unverified
+    - reference_value:
+        quantity: Force (N)
+        text: ~14 000 peak [unverified]
+        units: N
+        method: triaxial accelerometer in bag + motion capture
+        verification: unverified
+    - citation:
+        title: Sidthilaw 1996/97 —
+        url: https://openaccess.library.uitm.edu.my/Record/ndltd-ORGSU-oai-ir.library.oregonstate.edu-1957-34396
+    karate_front_kick_mae_geri_black_belts_elite_vs_sub_elite:
+    - description: 'Karate front kick (mae geri), black belts: elite vs sub-elite'
+    - reference_value:
+        quantity: Velocity (m/s) [elite]
+        text: 9.5 ± 0.8 vs 8.5 ± 0.8
+        value: 9.5
+        sd: 0.8
+        units: m/s
+        method: motion capture (segment KE)
+    - reference_value:
+        quantity: Velocity (m/s) [sub-elite]
+        text: 9.5 ± 0.8 vs 8.5 ± 0.8
+        value: 8.5
+        sd: 0.8
+        units: m/s
+        method: motion capture (segment KE)
+    - reference_value:
+        quantity: Energy / other [KE]
+        text: KE 155.9 ± 54.1 vs 124.4 ± 34.1 J
+        value: 155.9
+        sd: 54.1
+        method: motion capture (segment KE)
+    - reference_value:
+        quantity: Energy / other [sub-elite]
+        text: KE 155.9 ± 54.1 vs 124.4 ± 34.1 J
+        value: 124.4
+        sd: 34.1
+        units: J
+        method: motion capture (segment KE)
+    - citation:
+        title: 2024 study — (search-surfaced; exact paper ID uncertain)
+        url: https://www.preprints.org/manuscript/202306.1519/v1/download
+    mae_geri:
+    - description: Mae geri
+    - reference_value:
+        quantity: Velocity (m/s) [up to]
+        text: up to 19.3 (other study)
+        max: 19.3
+        units: m/s
+        method: karate review
+    - reference_value:
+        quantity: Force (N)
+        text: 1082–1208
+        min: 1082.0
+        max: 1208.0
+        units: N
+        method: karate review
+    - citation:
+        title: 2024 study — (search-surfaced; exact paper ID uncertain)
+        url: https://www.preprints.org/manuscript/202306.1519/v1/download
+    front_vs_roundhouse:
+    - description: Front vs roundhouse
+    - citation:
+        title: Vagner et al. 2023 —
+        url: https://research.stmarys.ac.uk/id/eprint/6037
+    tkd_reverse_punch_roundhouse_side_spinning_back_kick_1988:
+    - description: TKD reverse punch / roundhouse / side / spinning back kick (1988 US Olympic team)
+    - reference_value:
+        quantity: Force (N)
+        text: roundhouse ~92.5 kgf ≈ 907 N (one subject)
+        units: N
+        method: target dynamometer
+    - citation:
+        title: Pieter & Pieter 1995 —
+        url: https://pacificinternationaltaekwondo.com.au/?p=7715
+    - citation:
+        url: https://gradesfixer.com/free-essay-examples/the-effects-of-taekwondo-striking/
+    muay_thai_knee_n_15:
+    - description: Muay Thai knee (n=15)
+    - reference_value:
+        quantity: Force (N) [mean]
+        text: mean 9482 ± 153 (vs cross 5009)
+        value: 9482.0
+        sd: 153.0
+        units: N
+        method: load cell in wall bag
+    - citation:
+        title: Kim et al. 2018 —
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11769062/table/sports-13-00012-t001
+    muay_thai_knee_after_core_training:
+    - description: Muay Thai knee after core training
+    - reference_value:
+        quantity: Force (N)
+        text: 1240 ± 89
+        value: 1240.0
+        sd: 89.0
+        units: N
+        method: unclear
+    - citation:
+        title: Lee 2016 — ,B.-(2016)-The-effect-of-core-training-on-distal-limb-performance-during-ballistic-maneuvers-[J.Sport-Sci.].pdf
+        url: https://www.backfitpro.com/medical-scientific-articles/2016-2017/[1]-Lee
+    mma_elbow_ground_and_pound:
+    - description: MMA elbow (ground-and-pound)
+    - reference_value:
+        quantity: Force (N)
+        text: ~4490 mean peak (men); highest impulse of strikes
+        units: N
+        method: floor force plate
+    - citation:
+        title: see §2.1 Beránek
+    headbutt:
+    - description: Headbutt
+    - citation:
+        title: Int J Legal Med study via
+        url: https://www.smithsonianmag.com/smart-news/how-dangerous-is-hitting-another-human-being-with-your-head-925279/
+    head_to_head_football:
+    - description: Head-to-head (football)
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 1.5–3.0
+        min: 1.5
+        max: 3.0
+        units: m/s
+        method: lab reconstruction
+    - reference_value:
+        quantity: Energy / other [concussion risk up to]
+        text: concussion risk up to 67 %
+        value: 67.0
+        units: '%'
+        method: lab reconstruction
+    - citation:
+        url: https://bjsm.bmj.com/content/39/suppl_1/i49.full
+  s4_implements:
+    data:
+    - description: 4. Implements (table at line 159 of b3_strike_energies.md).
+    long_sticks_pipes_men_13_volunteers_1170_strikes:
+    - description: Long sticks/pipes, men (13 volunteers, 1170 strikes)
+    - reference_value:
+        quantity: Mass (kg) [optimum]
+        text: optimum ~1.3 kg (1 m object, CoM in far quarter)
+        value: 1.3
+        units: kg
+        method: Horizontal strikes into heavy ballistic pendulum; energy peaks for 0.3–0.4 m objects
+    - reference_value:
+        quantity: KE (J) [means by object]
+        text: 67.3–311.5 (means by object)
+        min: 67.3
+        max: 311.5
+        units: J
+        method: Horizontal strikes into heavy ballistic pendulum; energy peaks for 0.3–0.4 m objects
+    - citation:
+        title: Sprenger et al. 2016, Int J Legal Med 130:835 —
+        url: https://www.springermedicine.com/the-influence-of-striking-object-characteristics-on-the-impact-e/21018112
+    same_women:
+    - description: same, women
+    - reference_value:
+        quantity: Mass (kg) [optimum]
+        text: optimum 1.65–2.2 kg
+        min: 1.65
+        max: 2.2
+        units: kg
+        method: Men +84 % on average, driven by velocity, not mass
+    - reference_value:
+        quantity: KE (J)
+        text: 30–202.6
+        min: 30.0
+        max: 202.6
+        units: J
+        method: Men +84 % on average, driven by velocity, not mass
+    - citation:
+        title: Sprenger et al. 2016, Int J Legal Med 130:835 —
+        url: https://www.springermedicine.com/the-influence-of-striking-object-characteristics-on-the-impact-e/21018112
+    combination_wrench_al_pipe_golf_club_spade_men_11:
+    - description: Combination wrench / Al pipe / golf club / spade, men (11 volunteers, 880 strikes)
+    - reference_value:
+        quantity: KE (J) [Combination wrench]
+        text: 51.1 / 74.4 / 93.5 / 166.7 (means)
+        value: 51.1
+        units: J
+        method: Pendulum; impact velocity × "fictive impact mass"
+    - reference_value:
+        quantity: KE (J) [Al pipe]
+        text: 51.1 / 74.4 / 93.5 / 166.7 (means)
+        value: 74.4
+        units: J
+        method: Pendulum; impact velocity × "fictive impact mass"
+    - reference_value:
+        quantity: KE (J) [golf club]
+        text: 51.1 / 74.4 / 93.5 / 166.7 (means)
+        value: 93.5
+        units: J
+        method: Pendulum; impact velocity × "fictive impact mass"
+    - reference_value:
+        quantity: KE (J) [means]
+        text: 51.1 / 74.4 / 93.5 / 166.7 (means)
+        value: 166.7
+        units: J
+        method: Pendulum; impact velocity × "fictive impact mass"
+    - citation:
+        title: Siegenthaler et al. 2018, Int J Legal Med 132:211 —
+        url: https://www.springermedicine.com/impact-energy-of-everyday-items-used-for-assault/21018962
+    same_women_2:
+    - description: same, women
+    - reference_value:
+        quantity: KE (J) [value 1 of 4]
+        text: 33.0 / 41.0 / 56.5 / 76.8
+        value: 33.0
+        units: J
+        method: —
+    - reference_value:
+        quantity: KE (J) [value 2 of 4]
+        text: 33.0 / 41.0 / 56.5 / 76.8
+        value: 41.0
+        units: J
+        method: —
+    - reference_value:
+        quantity: KE (J) [value 3 of 4]
+        text: 33.0 / 41.0 / 56.5 / 76.8
+        value: 56.5
+        units: J
+        method: —
+    - reference_value:
+        quantity: KE (J) [value 4 of 4]
+        text: 33.0 / 41.0 / 56.5 / 76.8
+        value: 76.8
+        units: J
+        method: —
+    - citation:
+        title: Siegenthaler et al. 2018, Int J Legal Med 132:211 —
+        url: https://www.springermedicine.com/impact-energy-of-everyday-items-used-for-assault/21018962
+    baseball_bat_mlb_swing:
+    - description: Baseball bat (MLB swing)
+    - reference_value:
+        quantity: Mass (kg)
+        text: bat ~0.9 [assumed, typical 32 oz]; m_eff at sweet spot < actual mass
+        units: kg
+        method: Statcast bat tracking (sweet spot = 6 in from tip); bat–ball contact ~0.5 ms
+        verification: assumed, typical 32 oz; derived
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: sweet-spot speed avg ~32 (71.5–72 mph); elite 37.4 (83.7 mph, Stanton)
+        units: m/s
+        method: Statcast bat tracking (sweet spot = 6 in from tip); bat–ball contact ~0.5 ms
+        verification: assumed, typical 32 oz; derived
+    - reference_value:
+        quantity: KE (J)
+        text: '[derived] m_eff 0.5–0.9 kg → ~260–460 J (avg), up to ~630 J (elite, 0.9 kg)'
+        units: J
+        method: Statcast bat tracking (sweet spot = 6 in from tip); bat–ball contact ~0.5 ms
+        verification: assumed, typical 32 oz; derived
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 16–34
+        min: 16.0
+        max: 34.0
+        units: kg·m/s
+        method: Statcast bat tracking (sweet spot = 6 in from tip); bat–ball contact ~0.5 ms
+        verification: assumed, typical 32 oz; derived
+    - citation:
+        title: collision time
+        url: https://www.mlb.com/news/mlb-bat-speed-leaders-for-2024
+    - citation:
+        url: https://global.espn.com/mlb/story/_/id/40120458/mlb-statcast-bat-tracking-data-giancarlo-stanton-luis-arraez
+    - citation:
+        url: https://www.physics.sydney.edu.au/~cross/baseball.html
+    - citation:
+        url: https://lecdem.physics.umd.edu/tools-and-resources/lecdem-blog/502-bat-blog-oct2020.html
+    bat_used_for_assault_untrained_against_a_person:
+    - description: Bat used for assault (untrained, against a person)
+    - reference_value:
+        quantity: KE (J)
+        text: likely in the Sprenger range (≈100–300 J) [inference]
+        units: J
+        method: Untrained horizontal strikes ≪ MLB bat speed
+    - citation:
+        title: Sprenger 2016 above
+    framing_hammer_28_oz:
+    - description: Framing hammer (28 oz)
+    - reference_value:
+        quantity: Mass (kg)
+        text: '1.09'
+        value: 1.09
+        units: kg
+        method: Manufacturer illustrative figure, not a measurement
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: ~10
+        value: 10.0
+        units: m/s
+        method: Manufacturer illustrative figure, not a measurement
+    - reference_value:
+        quantity: KE (J)
+        text: ~55
+        value: 55.0
+        units: J
+        method: Manufacturer illustrative figure, not a measurement
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~11
+        value: 11.0
+        units: kg·m/s
+        method: Manufacturer illustrative figure, not a measurement
+    - citation:
+        title: US patent 8534643 —
+        url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8534643
+    sledgehammer_16_lb:
+    - description: Sledgehammer (16 lb)
+    - reference_value:
+        quantity: Mass (kg) [head mass; m_eff lower for a two-handed swing]
+        text: 7.3 (head mass; m_eff lower for a two-handed swing)
+        value: 7.3
+        units: kg
+        method: No peer-reviewed swing-velocity measurement found
+        verification: assumed; derived
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 5–10 [assumed]
+        min: 5.0
+        max: 10.0
+        units: m/s
+        method: No peer-reviewed swing-velocity measurement found
+        verification: assumed; derived
+    - reference_value:
+        quantity: KE (J)
+        text: '[derived] ~90–365'
+        min: 90.0
+        max: 365.0
+        units: J
+        method: No peer-reviewed swing-velocity measurement found
+        verification: assumed; derived
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 36–73
+        min: 36.0
+        max: 73.0
+        units: kg·m/s
+        method: No peer-reviewed swing-velocity measurement found
+        verification: assumed; derived
+    - citation:
+        title: (arithmetic only; is anecdotal)
+        url: https://www.physicsforums.com/threads/how-much-energy-do-i-use-when-swinging-a-sledge-hammer.562004
+    sword_axe_blow:
+    - description: Sword / axe blow
+    - reference_value:
+        quantity: Mass (kg)
+        text: longsword ~1.2–1.5 [assumed]; m_eff at percussion point < total
+        units: kg
+        method: Secondary citation of A. Williams, *The Knight and the Blast Furnace*
+        verification: assumed; Williams estimate, sword or axe
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: tip ≤ ~50 (practical ceiling); 1000–2000 °/s angular; cut arc < 50 ms
+        units: m/s
+        method: Secondary citation of A. Williams, *The Knight and the Blast Furnace*
+        verification: assumed; Williams estimate, sword or axe
+    - reference_value:
+        quantity: KE (J)
+        text: 60–130 J (Williams estimate, sword or axe)
+        min: 60.0
+        max: 130.0
+        units: J
+        method: Secondary citation of A. Williams, *The Knight and the Blast Furnace*
+        verification: assumed; Williams estimate, sword or axe
+    - citation:
+        url: https://acoup.blog/2019/06/21/collections-punching-through-some-armor-myths/
+    - citation:
+        url: https://www.tf.uni-kiel.de/matwis/amat/iss/kap_c/backbone/rc_4_4.html
+    - citation:
+        url: https://science-and-fiction.org/swordfighting/cuts.html
+    axe_vs_forearm_parry:
+    - description: Axe vs forearm (parry)
+    - reference_value:
+        quantity: KE (J) [ulna fracture]
+        text: ulna fracture ~15 J
+        value: 15.0
+        units: J
+        method: Axe-blade sections on sheep radii / synthetic bone
+    - citation:
+        url: https://link.springer.com/10.1007/s00414-019-02022-3
+    machete_axe_cleaver_on_bone:
+    - description: Machete / axe / cleaver on bone
+    - citation:
+        url: https://ojp.gov/ncjrs/virtual-library/abstracts/microscopic-indicators-axe-and-hatchet-trauma-fleshed-and-defleshed
+    thrown_baseball_mlb_4_seam_fastball:
+    - description: Thrown baseball (MLB 4-seam fastball)
+    - reference_value:
+        quantity: Mass (kg)
+        text: 0.145 [assumed, regulation 5–5.25 oz]
+        value: 0.145
+        units: kg
+        method: Statcast radar/optical; humerus internal rotation > 9000 °/s (Roach 2013, Nature 498:483)
+        verification: assumed, regulation 5–5.25 oz; derived
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 42.2 (94.5 mph, 2025) – 42.4 (94.8 mph, 2026 avg)
+        units: m/s
+        method: Statcast radar/optical; humerus internal rotation > 9000 °/s (Roach 2013, Nature 498:483)
+        verification: assumed, regulation 5–5.25 oz; derived
+    - reference_value:
+        quantity: KE (J)
+        text: '[derived] ~130'
+        value: 130.0
+        units: J
+        method: Statcast radar/optical; humerus internal rotation > 9000 °/s (Roach 2013, Nature 498:483)
+        verification: assumed, regulation 5–5.25 oz; derived
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~6.1
+        value: 6.1
+        units: kg·m/s
+        method: Statcast radar/optical; humerus internal rotation > 9000 °/s (Roach 2013, Nature 498:483)
+        verification: assumed, regulation 5–5.25 oz; derived
+    - citation:
+        url: https://www.clickorlando.com/sports/2026/09/29/the-fast-get-faster-mlb-pitchers-again-set-fastball-velocity-record-by-averaging-948-mph/
+    - citation:
+        url: https://phys.org/news/2013-06-fastest-articulated-motion-human.pdf
+    thrown_rock_hand_sized_0_3_0_5_kg_assumed:
+    - description: Thrown rock (hand-sized, 0.3–0.5 kg [assumed])
+    - reference_value:
+        quantity: Mass (kg)
+        text: 0.3–0.5
+        min: 0.3
+        max: 0.5
+        units: kg
+        method: 'No measured release velocity retrieved. Cave of Hearths: 81 % of Acheulean spheroids
+          can inflict "worthwhile damage" on an impala-sized animal at ≤ 25 m (expert-thrower simulation)'
+        verification: assumed; derived
+    - reference_value:
+        quantity: Velocity (m/s)
+        text: 15–25 [assumed]
+        min: 15.0
+        max: 25.0
+        units: m/s
+        method: 'No measured release velocity retrieved. Cave of Hearths: 81 % of Acheulean spheroids
+          can inflict "worthwhile damage" on an impala-sized animal at ≤ 25 m (expert-thrower simulation)'
+        verification: assumed; derived
+    - reference_value:
+        quantity: KE (J)
+        text: '[derived] ~35–155'
+        min: 35.0
+        max: 155.0
+        units: J
+        method: 'No measured release velocity retrieved. Cave of Hearths: 81 % of Acheulean spheroids
+          can inflict "worthwhile damage" on an impala-sized animal at ≤ 25 m (expert-thrower simulation)'
+        verification: assumed; derived
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 4.5–12.5
+        min: 4.5
+        max: 12.5
+        units: kg·m/s
+        method: 'No measured release velocity retrieved. Cave of Hearths: 81 % of Acheulean spheroids
+          can inflict "worthwhile damage" on an impala-sized animal at ≤ 25 m (expert-thrower simulation)'
+        verification: assumed; derived
+    - citation:
+        title: Wilson et al. 2016, Sci Rep —
+        url: https://www.nature.com/articles/srep30614
+    s9_mm_pistol_bullet_115_gr_fmj:
+    - description: 9 mm pistol bullet (115 gr FMJ)
+    - reference_value:
+        quantity: Mass (kg)
+        text: '0.00745'
+        value: 0.00745
+        units: kg
+        method: Manufacturer chronograph data
+    - reference_value:
+        quantity: Velocity (m/s) [1125–1280 fps]
+        text: 343–390 (1125–1280 fps)
+        min: 343.0
+        max: 390.0
+        units: m/s
+        method: Manufacturer chronograph data
+    - reference_value:
+        quantity: KE (J) [335–418 ft·lbf]
+        text: ~450–570 (335–418 ft·lbf)
+        min: 450.0
+        max: 570.0
+        units: J
+        method: Manufacturer chronograph data
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~2.6–2.9
+        min: 2.6
+        max: 2.9
+        units: kg·m/s
+        method: Manufacturer chronograph data
+    - citation:
+        url: https://www.luckygunner.com/9mm-115-grain-fmj-american-ballistics-50-rounds
+    - citation:
+        url: https://www.opticsplanet.com/sellier-bellot-pistol-revolver-ammo-9mm-luger-115-gr-fmj.html
+    - citation:
+        url: https://le.vistaoutdoor.com/ammunition/federal/handgun/details.aspx?id=94
+  s5_consolidated_scale_for_game_tuning:
+    data:
+    - description: 5. Consolidated scale (for game tuning) (table at line 182 of b3_strike_energies.md).
+    untrained_punch:
+    - description: Untrained punch
+    - reference_value:
+        quantity: KE (J)
+        text: ~15–30
+        min: 15.0
+        max: 30.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~6–10
+        min: 6.0
+        max: 10.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N)
+        text: < 1600 (below novice boxers)
+        units: N
+    - reference_value:
+        quantity: Contact (ms)
+        text: ~15–20
+        min: 15.0
+        max: 20.0
+        units: ms
+    novice_boxer_cross:
+    - description: Novice boxer cross
+    - reference_value:
+        quantity: KE (J)
+        text: ~40–70
+        min: 40.0
+        max: 70.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~12–18
+        min: 12.0
+        max: 18.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N) [src]
+        text: 2381 (src)
+        value: 2381.0
+        units: N
+    - reference_value:
+        quantity: Contact (ms)
+        text: ~15
+        value: 15.0
+        units: ms
+    elite_straight_punch:
+    - description: Elite straight punch
+    - reference_value:
+        quantity: KE (J) [≈17 J delivered to head, src]
+        text: ~120 (≈17 J delivered to head, src)
+        value: 120.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~26
+        value: 26.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N) [src]
+        text: 3400–4800 (src)
+        min: 3400.0
+        max: 4800.0
+        units: N
+    - reference_value:
+        quantity: Contact (ms) [src]
+        text: ~14 (src)
+        value: 14.0
+        units: ms
+    elite_hook:
+    - description: Elite hook
+    - reference_value:
+        quantity: KE (J)
+        text: ~175
+        value: 175.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~32
+        value: 32.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N) [src]
+        text: 4300–4400 (src)
+        min: 4300.0
+        max: 4400.0
+        units: N
+    - reference_value:
+        quantity: Contact (ms) [src]
+        text: 13.6 (src)
+        value: 13.6
+        units: ms
+    elbow_mma:
+    - description: Elbow (MMA)
+    - reference_value:
+        quantity: KE (J)
+        text: ~50–150
+        min: 50.0
+        max: 150.0
+        units: J
+        verification: src, unverified
+    - reference_value:
+        quantity: Peak force (N)
+        text: ~4500 (src, unverified)
+        value: 4500.0
+        units: N
+        verification: src, unverified
+    front_kick_karate_elite:
+    - description: Front kick (karate elite)
+    - reference_value:
+        quantity: KE (J) [src]
+        text: ~156 (src)
+        value: 156.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~33
+        value: 33.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N) [src]
+        text: ~1100–1200 (src)
+        min: 1100.0
+        max: 1200.0
+        units: N
+    roundhouse_kick:
+    - description: Roundhouse kick
+    - reference_value:
+        quantity: KE (J) [upper bound]
+        text: ~250–800 (upper bound)
+        min: 250.0
+        max: 800.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 40–90
+        min: 40.0
+        max: 90.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Peak force (N) [src, method-dependent]
+        text: 1200–8250 (src, method-dependent)
+        min: 1200.0
+        max: 8250.0
+        units: N
+    side_kick:
+    - description: Side kick
+    - reference_value:
+        quantity: Peak force (N) [up to]
+        text: up to 9015 (src)
+        max: 9015.0
+        units: N
+    muay_thai_knee:
+    - description: Muay Thai knee
+    - reference_value:
+        quantity: KE (J)
+        text: ~40–180
+        min: 40.0
+        max: 180.0
+        units: J
+    - reference_value:
+        quantity: Peak force (N)
+        text: ~9500 into wall bag (src)
+        units: N
+    headbutt:
+    - description: Headbutt
+    - reference_value:
+        quantity: KE (J)
+        text: ~10–50
+        min: 10.0
+        max: 50.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 8–24
+        min: 8.0
+        max: 24.0
+        units: kg·m/s
+    everyday_item_wrench_to_spade_man:
+    - description: Everyday item (wrench → spade), man
+    - reference_value:
+        quantity: KE (J) [src]
+        text: 51–167 (src)
+        min: 51.0
+        max: 167.0
+        units: J
+    stick_pipe_man:
+    - description: Stick/pipe, man
+    - reference_value:
+        quantity: KE (J) [src]
+        text: 67–312 (src)
+        min: 67.0
+        max: 312.0
+        units: J
+    sword_axe_blow:
+    - description: Sword/axe blow
+    - reference_value:
+        quantity: KE (J)
+        text: 60–130 (secondary src)
+        min: 60.0
+        max: 130.0
+        units: J
+        verification: secondary src
+    framing_hammer:
+    - description: Framing hammer
+    - reference_value:
+        quantity: KE (J)
+        text: ~55
+        value: 55.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~11
+        value: 11.0
+        units: kg·m/s
+    sledgehammer:
+    - description: Sledgehammer
+    - reference_value:
+        quantity: KE (J)
+        text: ~90–365
+        min: 90.0
+        max: 365.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 36–73
+        min: 36.0
+        max: 73.0
+        units: kg·m/s
+    baseball_bat_mlb:
+    - description: Baseball bat (MLB)
+    - reference_value:
+        quantity: KE (J)
+        text: ~260–630
+        min: 260.0
+        max: 630.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 16–34
+        min: 16.0
+        max: 34.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Contact (ms) [vs ball]
+        text: ~0.5 (vs ball)
+        value: 0.5
+        units: ms
+    fastball:
+    - description: Fastball
+    - reference_value:
+        quantity: KE (J)
+        text: ~130
+        value: 130.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~6
+        value: 6.0
+        units: kg·m/s
+    - reference_value:
+        quantity: Contact (ms)
+        text: ~0.5
+        value: 0.5
+        units: ms
+    thrown_rock:
+    - description: Thrown rock
+    - reference_value:
+        quantity: KE (J)
+        text: ~35–155
+        min: 35.0
+        max: 155.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: 4–13
+        min: 4.0
+        max: 13.0
+        units: kg·m/s
+    s9_mm_bullet:
+    - description: 9 mm bullet
+    - reference_value:
+        quantity: KE (J) [src]
+        text: ~450–570 (src)
+        min: 450.0
+        max: 570.0
+        units: J
+    - reference_value:
+        quantity: Momentum (kg·m/s)
+        text: ~2.7
+        value: 2.7
+        units: kg·m/s
+  prose_values:
+    data:
+    - description: Values given in the prose lists of b3_strike_energies.md rather than in its tables.
+    lenetsky_effective_mass_fraction:
+    - description: Lenetsky 2015 (Hum Mov Sci 40:89) effective mass as a share of hand+forearm mass, via
+        a forum summary (1).
+    - reference_value:
+        quantity: Effective mass, untrained
+        text: untrained m_eff ≈ 74–102 % of hand+forearm mass
+        min: 74.0
+        max: 102.0
+        units: '% of hand+forearm mass'
+        verification: unverified, low-quality source
+    - reference_value:
+        quantity: Effective mass, trained
+        text: trained ≈ 154–197 %
+        min: 154.0
+        max: 197.0
+        units: '% of hand+forearm mass'
+        verification: unverified, low-quality source
+    - citation:
+        title: forum-reported summary of Lenetsky 2015
+        url: https://vsbattles.com/threads/is-effective-mass-being-accounted-for-in-our-standards-for-real-life-punch.114763
+    derived_kick_energies:
+    - description: Derived kick, knee and headbutt energies (2.2).
+    - reference_value:
+        quantity: Mae geri effective mass implied by KE/velocity (elite)
+        text: 2·155.9 / 9.5² ≈ 3.5 kg
+        value: 3.5
+        units: kg
+        verification: derived
+    - reference_value:
+        quantity: Roundhouse KE
+        text: 250–800 J (13–18 m/s, m_eff 3–5 kg)
+        min: 250.0
+        max: 800.0
+        units: J
+        notes: upper bound; delivered KE likely nearer the lower end
+        verification: derived; m_eff assumed
+    - reference_value:
+        quantity: Roundhouse momentum
+        text: Momentum 40–90 kg·m/s
+        min: 40.0
+        max: 90.0
+        units: kg·m/s
+        verification: derived; m_eff assumed
+    - reference_value:
+        quantity: Knee KE
+        text: m_eff 5–10 kg at 4–6 m/s → 40–180 J
+        min: 40.0
+        max: 180.0
+        units: J
+        verification: derived; m_eff and speed assumed
+    - reference_value:
+        quantity: Headbutt KE
+        text: head+neck m_eff 4–6 kg at 2–4 m/s → ~10–50 J
+        min: 10.0
+        max: 50.0
+        units: J
+        verification: derived; m_eff and speed assumed
+    - reference_value:
+        quantity: Headbutt momentum
+        text: momentum 8–24 kg·m/s
+        min: 8.0
+        max: 24.0
+        units: kg·m/s
+        verification: derived; m_eff and speed assumed

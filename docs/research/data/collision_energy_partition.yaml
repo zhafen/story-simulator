@@ -1,0 +1,620 @@
+# EC reference data extracted from docs/research/collision_energy_partition.md; see that report for context.
+combat_ref_collision_energy_partition:
+  data:
+  - description: 'Reference values from docs/research/collision_energy_partition.md (Collision energy
+      partition: deformation/damage vs. post-impact kinetic energy).'
+  s1_1_two_body_central_normal_impact:
+    data:
+    - description: 1.1 Two-body central (normal) impact (table at line 53 of collision_energy_partition.md).
+    two_body_effective_mass_m_eff_1_m_a_1_m_b:
+    - description: Two-body effective mass m_eff = (1/m_a + 1/m_b)⁻¹
+    - citation:
+        url: https://euclideanspace.com/physics/dynamics/collision/index.htm
+    normal_restitution_tangential_impulse_ratio_as_brach_primes:
+    - description: Normal restitution + tangential impulse ratio as Brach's two planar-impact coefficients;
+        energy loss split into normal (crush) and tangential parts
+    - citation:
+        url: https://saemobilus.sae.org/content/2007-01-0737
+    impulse_momentum_energy_loss_estimates_vs_measured_ricsac:
+    - description: Impulse-momentum energy-loss estimates vs. measured (RICSAC crash tests)
+    - reference_value:
+        quantity: Impulse-momentum energy-loss estimates vs. measured (RICSAC crash tests)
+        text: −33 % to 0 % (consistently low)
+        units: '%'
+        method: Brach 1987, crash tests
+    - citation:
+        url: https://saemobilus.sae.org/papers/energy-loss-vehicle-collisions-871993
+    planar_impact_equations_rederived_in_centre_of_mass_frame:
+    - description: Planar impact equations rederived in centre-of-mass frame; energy-loss scale factors
+        vs impulse ratio
+    - citation:
+        url: https://arxiv.org/pdf/1404.0250
+    s0_5:
+    - description: '0.5'
+    - reference_value:
+        quantity: f_avail
+        text: '0.33'
+        value: 0.33
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.32'
+        value: 0.32
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0.32'
+        value: 0.32
+    s1:
+    - description: '1'
+    - reference_value:
+        quantity: f_avail
+        text: '0.50'
+        value: 0.5
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.48'
+        value: 0.48
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0.36'
+        value: 0.36
+    s2:
+    - description: '2'
+    - reference_value:
+        quantity: f_avail
+        text: '0.67'
+        value: 0.67
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.64'
+        value: 0.64
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0.32'
+        value: 0.32
+    s5:
+    - description: '5'
+    - reference_value:
+        quantity: f_avail
+        text: '0.83'
+        value: 0.83
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.80'
+        value: 0.8
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0.20'
+        value: 0.2
+    s20:
+    - description: '20'
+    - reference_value:
+        quantity: f_avail
+        text: '0.95'
+        value: 0.95
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.91'
+        value: 0.91
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0.065'
+        value: 0.065
+    wall:
+    - description: ∞ (wall)
+    - reference_value:
+        quantity: f_avail
+        text: '1.00'
+        value: 1.0
+    - reference_value:
+        quantity: f_damage at e = 0.2
+        text: '0.96'
+        value: 0.96
+    - reference_value:
+        quantity: Target KE / striker KE = (1+e)²·m1·m2/(m1+m2)² at e = 0.2
+        text: '0'
+        value: 0.0
+  s1_2_effective_apparent_mass_at_the_contact_point:
+    data:
+    - description: 1.2 Effective (apparent) mass at the contact point (table at line 100 of collision_energy_partition.md).
+    rod_end_effective_mass:
+    - description: Rod-end effective mass
+    - reference_value:
+        quantity: Rod-end effective mass
+        text: M/4
+        units: kg
+        method: Rigid-body formula
+    - citation:
+        url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7367212
+    racket_effective_mass_lt_static_mass:
+    - description: Racket effective mass < static mass
+    - citation:
+        title: (same search; racket patent 11173362)
+        url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11173362
+    effective_punch_mass_olympic_straight_punch:
+    - description: Effective punch mass, Olympic straight punch
+    - reference_value:
+        quantity: Effective punch mass, Olympic straight punch
+        text: 2.9 ± 2.0
+        value: 2.9
+        sd: 2.0
+        units: kg
+        method: Hybrid III and high-speed video, momentum/equilibrium
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    effective_mass_definition_f_peak_a_fist_different_definition:
+    - description: Effective mass, definition F_peak/a_fist (different definition)
+    - reference_value:
+        quantity: Effective mass, definition F_peak/a_fist (different definition) [cross]
+        text: 31.2 ± 16.2 (cross); 30.4 ± 15.1 (jab)
+        value: 31.2
+        sd: 16.2
+        units: kg
+        method: Kacprzak et al. 2025, Appl. Sci. 15:4008
+    - reference_value:
+        quantity: Effective mass, definition F_peak/a_fist (different definition) [jab]
+        text: 31.2 ± 16.2 (cross); 30.4 ± 15.1 (jab)
+        value: 30.4
+        sd: 15.1
+        units: kg
+        method: Kacprzak et al. 2025, Appl. Sci. 15:4008
+    - citation:
+        url: https://mdpi.com/2076-3417/15/7/4008
+    effective_fist_mass_derived_from_smith_hamill_heavy_bag:
+    - description: Effective fist mass derived from Smith & Hamill heavy-bag momentum
+    - reference_value:
+        quantity: Effective fist mass derived from Smith & Hamill heavy-bag momentum
+        text: ~4.1
+        value: 4.1
+        units: kg
+        method: Bag momentum / fist velocity
+    - citation:
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/1470/1328
+    effective_mass_range_by_technique:
+    - description: Effective mass range by technique
+    - citation:
+        url: https://www.sponet.de/sponet/Record/4034356?lng=en
+  s2_2_restitution_vs_closing_speed:
+    data:
+    - description: 2.2 Restitution vs. closing speed (table at line 161 of collision_energy_partition.md).
+    e_vehicle_to_vehicle_bumper_impacts_v_2_5_mph:
+    - description: e, vehicle-to-vehicle bumper impacts, ΔV 2–5 mph
+    - reference_value:
+        quantity: e, vehicle-to-vehicle bumper impacts, ΔV 2–5 mph [clustered]
+        text: 0.2–0.4 (clustered)
+        min: 0.2
+        max: 0.4
+        method: Staged low-speed crashes (Howard 1993)
+    - citation:
+        url: https://saemobilus.sae.org/papers/vehicle-restitution-response-low-velocity-collisions-931842
+    closing_speed_range_studied_for_e_v:
+    - description: Closing-speed range studied for e(v)
+    - reference_value:
+        quantity: Closing-speed range studied for e(v)
+        text: 0.8–5.4
+        min: 0.8
+        max: 5.4
+        units: m/s
+        method: 30 low-speed collisions (Cipriani 2002)
+    - citation:
+        url: https://saemobilus.sae.org/content/2002-01-0540
+    e_correlation_for_bumper_impacts:
+    - description: e correlation for bumper impacts
+    - citation:
+        url: https://saemobilus.sae.org/content/980552
+    empirical_fit_patent_from_howard_data:
+    - description: Empirical fit (patent, from Howard data)
+    - reference_value:
+        quantity: Empirical fit (patent, from Howard data)
+        text: e = 0.1 + 0.9·exp(−0.34·V_c[mph]); e→1 at 0, floor 0.1
+        method: Regression (secondary source)
+        verification: secondary source
+    - citation:
+        url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7197444
+    e_vs_speed_frontal_barrier:
+    - description: e vs speed, frontal barrier
+    - citation:
+        url: https://saemobilus.sae.org/papers/determination-mechanisms-motor-vehicle-structural-restitution-crash-test-data-1999-01-0097
+    e_at_high_severity_full_frontal_barrier:
+    - description: e at high-severity full-frontal barrier
+    - reference_value:
+        quantity: e at high-severity full-frontal barrier
+        text: → ~0
+        method: 47 NHTSA vehicles (Wood model)
+    - citation:
+        url: https://saemobilus.sae.org/papers/structural-rebound-characteristics-car-population-frontal-impacts-2000-01-0461
+    e_gt_100_modern_vehicle_to_barrier_tests:
+    - description: e, >100 modern vehicle-to-barrier tests
+    - citation:
+        url: https://saemobilus.sae.org/papers/coefficient-restitution-collision-pulse-duration-low-speed-vehicle-barrier-impacts-2023-01-0624
+    s2:
+    - description: '2'
+    - reference_value:
+        quantity: V_c (m/s)
+        text: '0.9'
+        value: 0.9
+        units: m/s
+        verification: derived
+    - reference_value:
+        quantity: e
+        text: '0.55'
+        value: 0.55
+        verification: derived
+    s5:
+    - description: '5'
+    - reference_value:
+        quantity: V_c (m/s)
+        text: '2.2'
+        value: 2.2
+        units: m/s
+        verification: derived
+    - reference_value:
+        quantity: e
+        text: '0.26'
+        value: 0.26
+        verification: derived
+    s10:
+    - description: '10'
+    - reference_value:
+        quantity: V_c (m/s)
+        text: '4.5'
+        value: 4.5
+        units: m/s
+        verification: derived
+    - reference_value:
+        quantity: e
+        text: '0.13'
+        value: 0.13
+        verification: derived
+    s30:
+    - description: '30'
+    - reference_value:
+        quantity: V_c (m/s)
+        text: '13.4'
+        value: 13.4
+        units: m/s
+        verification: derived
+    - reference_value:
+        quantity: e [floor]
+        text: 0.10 (floor)
+        value: 0.1
+        verification: derived
+  s2_3_how_much_closing_kinetic_energy_becomes_crush:
+    data:
+    - description: 2.3 How much closing kinetic energy becomes crush (table at line 184 of collision_energy_partition.md).
+    s0_4_low_speed:
+    - description: 0.4 (low speed)
+    - reference_value:
+        quantity: Crush fraction of ½μv_rel²
+        text: 84 %
+        value: 84.0
+        units: '%'
+    s0_2:
+    - description: '0.2'
+    - reference_value:
+        quantity: Crush fraction of ½μv_rel²
+        text: 96 %
+        value: 96.0
+        units: '%'
+    s0_1_ge_30_mph:
+    - description: 0.1 (≥ 30 mph)
+    - reference_value:
+        quantity: Crush fraction of ½μv_rel²
+        text: 99 %
+        value: 99.0
+        units: '%'
+  s3_1_strikes_on_instrumented_targets:
+    data:
+    - description: 3.1 Strikes on instrumented targets (table at line 215 of collision_energy_partition.md).
+    olympic_straight_punch_hand_velocity_effective_mass_force:
+    - description: 'Olympic straight punch: hand velocity / effective mass / force'
+    - reference_value:
+        quantity: 'Olympic straight punch: hand velocity / effective mass / force [Olympic straight punch:
+          hand velocity]'
+        text: 9.14 ± 2.06 / 2.9 ± 2.0 / 3427 ± 811
+        value: 9.14
+        sd: 2.06
+        units: m/s / kg / N
+        method: Hybrid III frangible face, video, equilibrium
+    - reference_value:
+        quantity: 'Olympic straight punch: hand velocity / effective mass / force [effective mass]'
+        text: 9.14 ± 2.06 / 2.9 ± 2.0 / 3427 ± 811
+        value: 2.9
+        sd: 2.0
+        units: m/s / kg / N
+        method: Hybrid III frangible face, video, equilibrium
+    - reference_value:
+        quantity: 'Olympic straight punch: hand velocity / effective mass / force [force]'
+        text: 9.14 ± 2.06 / 2.9 ± 2.0 / 3427 ± 811
+        value: 3427.0
+        sd: 811.0
+        units: m/s / kg / N
+        method: Hybrid III frangible face, video, equilibrium
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    same_punches_head_translational_rotational_accel_neck_shear:
+    - description: 'Same punches: head translational / rotational accel.; neck shear'
+    - reference_value:
+        quantity: 'Same punches: head translational / rotational accel.; neck shear [value 1 of 3]'
+        text: 58 g; 6343 rad/s²; 994 N
+        value: 58.0
+        units: g
+        method: Hybrid III frangible face, video, equilibrium
+    - reference_value:
+        quantity: 'Same punches: head translational / rotational accel.; neck shear [value 2 of 3]'
+        text: 58 g; 6343 rad/s²; 994 N
+        value: 6343.0
+        units: rad/s²
+        method: Hybrid III frangible face, video, equilibrium
+    - reference_value:
+        quantity: 'Same punches: head translational / rotational accel.; neck shear [value 3 of 3]'
+        text: 58 g; 6343 rad/s²; 994 N
+        value: 994.0
+        units: N
+        method: Hybrid III frangible face, video, equilibrium
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    fist_ke_at_contact_mean_values:
+    - description: Fist KE at contact (mean values)
+    - reference_value:
+        quantity: Fist KE at contact (mean values)
+        text: ½·2.9·9.14² ≈ 121
+        units: J
+        method: '[derived]'
+        verification: derived
+    - citation:
+        title: from above
+    walilko_energy_transfer:
+    - description: Walilko "energy transfer"
+    - reference_value:
+        quantity: Walilko "energy transfer" [unit not visible in snippet; presumably J]
+        text: 17.2 (unit not visible in snippet; presumably J)
+        value: 17.2
+        units: J?
+        method: Hybrid III
+    - citation:
+        title: (via sibling report b3_strike_energies.md; full text blocked)
+        url: https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30
+    walilko_punch_power:
+    - description: Walilko punch power
+    - reference_value:
+        quantity: Walilko punch power
+        text: 6574 ± 3453
+        value: 6574.0
+        sd: 3453.0
+        units: W
+        method: Hybrid III
+    - citation:
+        title: (via sibling report b3_strike_energies.md; full text blocked)
+        url: https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30
+    atha_1985_pro_heavyweight_punch:
+    - description: Atha 1985 pro heavyweight punch
+    - reference_value:
+        quantity: Atha 1985 pro heavyweight punch
+        text: 8.9 m/s; 4096 N peak in 14 ms; 53 g target head; "equated to 6320 N on a human head"
+        method: Ballistic-pendulum padded target, single subject
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/3936571/
+    heavy_bag_momentum:
+    - description: Heavy-bag momentum
+    - citation:
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/1470/1328
+    same_protocol_p_smith_skill_did_not_raise_bag_momentum_in:
+    - description: 'Same protocol (P. Smith): skill did not raise bag momentum in karate'
+    - citation:
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/1519/1424
+    nfl_concussive_helmet_impacts_impact_speed_struck_head_v:
+    - description: 'NFL concussive helmet impacts: impact speed / struck head ΔV'
+    - reference_value:
+        quantity: 'NFL concussive helmet impacts: impact speed / struck head ΔV [NFL concussive helmet
+          impacts: impact speed]'
+        text: 9.3 ± 1.9 / 7.2 ± 1.8
+        value: 9.3
+        sd: 1.9
+        units: m/s
+        method: Video reconstruction + Hybrid III lab replay
+    - reference_value:
+        quantity: 'NFL concussive helmet impacts: impact speed / struck head ΔV [struck head ΔV]'
+        text: 9.3 ± 1.9 / 7.2 ± 1.8
+        value: 7.2
+        sd: 1.8
+        units: m/s
+        method: Video reconstruction + Hybrid III lab replay
+    - citation:
+        url: https://link.springer.com/doi/10.1007/1-4020-3796-1_12
+    s0:
+    - description: '0'
+    - reference_value:
+        quantity: Implied target effective mass m2
+        text: ≈ 18 kg
+        value: 18.0
+        units: kg
+    s0_2:
+    - description: '0.2'
+    - reference_value:
+        quantity: Implied target effective mass m2
+        text: ≈ 23 kg
+        value: 23.0
+        units: kg
+  s3_3_restitution_values_on_human_or_surrogate_targets:
+    data:
+    - description: 3.3 Restitution values on human or surrogate targets (table at line 285 of collision_energy_partition.md).
+    football_ball_on_head_like_force_plate:
+    - description: Football (ball) on head-like force plate
+    - reference_value:
+        quantity: e [cf. 0.8 Townend; 0.8 Schneider & Zernicke]
+        text: 0.7 ± 0.11 (cf. 0.8 Townend; 0.8 Schneider & Zernicke)
+        value: 0.7
+        sd: 0.11
+        method: Pendulum heading, 3.6–4.1 m/s; ball restitution dominates
+    - citation:
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/3900/3617
+    gel_padding_effect_on_ball_cor:
+    - description: Gel padding effect on ball COR
+    - reference_value:
+        quantity: e
+        text: −21.7 %
+        value: -21.7
+        units: '%'
+        method: Drop test
+    - citation:
+        url: https://libmast.utm.my/Record/UMPir5533/Description
+    vehicle_pedestrian:
+    - description: Vehicle-pedestrian
+    - reference_value:
+        quantity: e
+        text: ≈ 0 [derived from η ≤ 1]
+        value: 0.0
+        method: Reconstruction
+        verification: derived from η ≤ 1
+    - citation:
+        url: https://arxiv.org/pdf/0803.2402
+    head_surface_cor_used_to_infer_peak_head_velocity_viano:
+    - description: Head-surface COR used to infer peak head velocity (Viano & Parenteau)
+    - citation:
+        url: https://arxiv.org/pdf/2608.15418
+    fist_on_head_torso_foot_on_torso_body_on_wall:
+    - description: Fist on head/torso; foot on torso; body on wall
+    - reference_value:
+        quantity: e
+        text: 'No direct measurement found. Inferred 0–0.3 from the Walilko partition above, plus soft-tissue
+          damping studies (pendulum on deltoid: stiffness and damping depend strongly on striker mass)'
+        method: —
+    - citation:
+        url: https://digitalcommons.unl.edu/imsediss/8
+    - citation:
+        url: https://journals.ku.edu.kw/jer/index.php/JER/article/view/181
+  suggested_game_rule:
+    data:
+    - description: Suggested game rule (table at line 344 of collision_energy_partition.md).
+    free_standing_head_strike:
+    - description: Free-standing, head strike
+    - reference_value:
+        quantity: M
+        text: ≈ 0.25·m_d (≈ 18 kg for 75 kg)
+        method: Head + neck + part of torso coupled during a ~15 ms contact; matches the ~14% Walilko
+          energy transfer
+    free_standing_torso_strike:
+    - description: Free-standing, torso strike
+    - reference_value:
+        quantity: M
+        text: ≈ 0.5·m_d
+        method: Torso is most of the mass and stiffly connected
+    braced_on_ground:
+    - description: Braced on ground
+    - reference_value:
+        quantity: M
+        text: M_free × 2, plus the ground absorbs knockback up to a friction limit μ_f·m_d·g·t_contact;
+          knockback beyond the limit slides or staggers
+        method: Feet couple the body to the Earth; partial
+    fist_foot_or_knee_on_human_bare:
+    - description: Fist, foot or knee on human, bare
+    - reference_value:
+        quantity: e (default)
+        text: '0.2'
+        value: 0.2
+        method: Walilko partition; soft-tissue damping; vehicle analogy at ~10 m/s
+    - reference_value:
+        quantity: Range
+        text: 0.0–0.4
+        min: 0.0
+        max: 0.4
+        method: Walilko partition; soft-tissue damping; vehicle analogy at ~10 m/s
+    gloved_or_padded_strike_on_human:
+    - description: Gloved or padded strike on human
+    - reference_value:
+        quantity: e (default)
+        text: '0.3'
+        value: 0.3
+        method: Padding stores and returns more energy elastically (ball COR 0.7–0.8 is the high limit)
+    - reference_value:
+        quantity: Range
+        text: 0.2–0.5
+        min: 0.2
+        max: 0.5
+        method: Padding stores and returns more energy elastically (ball COR 0.7–0.8 is the high limit)
+    human_body_into_wall_or_fist_into_wall:
+    - description: Human body into wall, or fist into wall
+    - reference_value:
+        quantity: e (default)
+        text: '0.1'
+        value: 0.1
+        method: Flesh dominates; high-speed vehicle-barrier e → 0
+    - reference_value:
+        quantity: Range
+        text: 0.0–0.3
+        min: 0.0
+        max: 0.3
+        method: Flesh dominates; high-speed vehicle-barrier e → 0
+    vehicle_on_human:
+    - description: Vehicle on human
+    - reference_value:
+        quantity: e (default)
+        text: '0.0'
+        value: 0.0
+        method: η ≤ 1 in pedestrian reconstruction
+    - reference_value:
+        quantity: Range
+        text: 0–0.1
+        min: 0.0
+        max: 0.1
+        method: η ≤ 1 in pedestrian reconstruction
+    hard_object_weapon_armour_on_armour:
+    - description: Hard object (weapon, armour) on armour
+    - reference_value:
+        quantity: e (default)
+        text: '0.4'
+        value: 0.4
+        method: Elastic until yield; drop to ~0.1 once deformation or fracture occurs
+    - reference_value:
+        quantity: Range
+        text: 0.2–0.6
+        min: 0.2
+        max: 0.6
+        method: Elastic until yield; drop to ~0.1 once deformation or fracture occurs
+  prose_values:
+    data:
+    - description: Values given in the prose lists of collision_energy_partition.md rather than in its
+        tables.
+    pedestrian_launch:
+    - description: Pedestrian launch speed vs vehicle impact speed (3.2).
+    - reference_value:
+        quantity: Forward-projection efficiency
+        text: ~100%
+        value: 100.0
+        units: '%'
+    - reference_value:
+        quantity: Wrap launch factor η
+        text: η ≈ 0.9
+        value: 0.9
+    - reference_value:
+        quantity: Vehicle speed above Searle minimum launch speed
+        text: ~20% higher
+        value: 20.0
+        units: '%'
+    - citation:
+        title: Toor, cited in J.S. Held pedestrian impact analysis
+        url: https://www.jsheld.com/uploads/Pedestrian-Impact-Analysis-of-Side-Swipe-and-Minor-Overlap-Conditions.pdf
+    - citation:
+        url: https://arxiv.org/pdf/0803.2402
+    - citation:
+        title: Searle, SAE 930659
+        url: https://saemobilus.sae.org/content/930659/
+    searle_throw_worked_example:
+    - description: Searle throw worked example, 16 m throw with η = 0.9 (3.2).
+    - reference_value:
+        quantity: Launch speed for a 16 m throw
+        text: Launch 11.85 m/s
+        value: 11.85
+        units: m/s
+    - reference_value:
+        quantity: Minimum launch speed
+        text: 11.45 m/s at 30.96°
+        value: 11.45
+        units: m/s
+    - reference_value:
+        quantity: Launch angle at minimum launch speed
+        text: 11.45 m/s at 30.96°
+        value: 30.96
+        units: deg
+    - citation:
+        url: https://arxiv.org/pdf/0803.2402

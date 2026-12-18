@@ -254,6 +254,18 @@ story_sim_def_pending_resolution:
     - same_as: event_components.pending_resolution
     - how: How is a turn paused mid-resolution resumed?
     - how_parent: story_sim_event_progress
+story_sim_def_reference_data_components:
+    - same_as: reference_data_components
+    - how: How are measured literature values stored as entity data?
+    - how_parent: story_sim_combat_reference_data
+story_sim_def_reference_value:
+    - same_as: reference_data_components.reference_value
+    - how: How is one measured value recorded with range, units and conditions?
+    - how_parent: reference_data_components
+story_sim_def_citation:
+    - same_as: reference_data_components.citation
+    - how: How is the source behind a measured value recorded?
+    - how_parent: reference_data_components
 
 story_sim_default_scenario:
     - description: A plain starting world (a player, a door, an empty expanse).

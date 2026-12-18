@@ -253,3 +253,76 @@ event_components:
                 nullable: true
                 time_dimension: true
                 units: seconds
+
+reference_data_components:
+    reference_value:
+        - description: >
+            One measured or literature value, as reported in a research
+            note (docs/research/data/ holds the combat reference values
+            from docs/research/*.md). text keeps the value exactly as the
+            report gives it; value/sd/min/max hold the numbers parsed from
+            it where the text is a plain number, mean ± SD, or range, and
+            stay null otherwise. An entity can carry several
+            reference_value rows, e.g. one per column of a table row.
+        - component_type
+        - field:
+            quantity:
+                description: What is measured, e.g. "Simple visual RT".
+                type: str
+            text:
+                description: The value exactly as written in the report.
+                type: str
+            value:
+                description: The central value (single value, mean or median).
+                type: float
+                nullable: true
+            sd:
+                description: Standard deviation, when given as value ± sd.
+                type: float
+                nullable: true
+            min:
+                description: Lower end of the reported range.
+                type: float
+                nullable: true
+            max:
+                description: Upper end of the reported range.
+                type: float
+                nullable: true
+            units:
+                description: Units of value/sd/min/max.
+                type: str
+                nullable: true
+            n:
+                description: Number of measurements or subjects, as reported.
+                type: str
+                nullable: true
+            population:
+                description: Who or what was measured.
+                type: str
+                nullable: true
+            method:
+                description: How the value was measured or derived.
+                type: str
+                nullable: true
+            notes:
+                description: Other context, e.g. thickness or included measurements.
+                type: str
+                nullable: true
+            verification:
+                description: The report's own verification flags, e.g.
+                    "derived", "verify", "gen. knowledge, unverified".
+                type: str
+                nullable: true
+    citation:
+        - description: A source a reference_value comes from, as cited in
+            the report. An entity can carry several citation rows.
+        - component_type
+        - field:
+            title:
+                description: The source's name as the report gives it.
+                type: str
+                nullable: true
+            url:
+                description: Link to the source.
+                type: str
+                nullable: true

@@ -107,8 +107,8 @@ story_sim_ai_judgment:
     - how_parent: story_sim_function
 
 story_sim_physical_mechanics:
-    - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment.
-    - how: How is a collision or a fit between things decided?
+    - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.
+    - how: How are collisions, fits and blows between bodies decided?
     - how_parent: story_sim_function
 
 # ---------------------------------------------------------------------------
@@ -359,7 +359,7 @@ story_sim_architecture_manifest:
     - description: The project's requirement/solution manifest.
     - source_file: docs/manifest/story-simulator.yaml
     - how: How are requirements and solutions tracked?
-    - how_parent: story_sim_design_records
+    - how_parent: story_sim_mission
 
 story_sim_root_main_py:
     - description: Placeholder; the real entry point is story-simulator-mcp.
@@ -703,12 +703,7 @@ story_sim_ai_assistant_setup:
     - how: How are AI coding sessions briefed, equipped and costed?
     - how_parent: story_sim_development_tooling
 
-story_sim_design_records:
-    - description: Architecture prose, decision history, the requirement manifest, combat design work and the how graph.
-    - how: How are plans, decisions and the reasons behind code written down?
-    - how_parent: story_sim_development_tooling
-
 story_sim_graph_upkeep:
     - description: Building, auditing and regenerating the how graph.
     - how: How is the need tree drawn, checked and kept matching the code?
-    - how_parent: story_sim_design_records
+    - how_parent: story_sim_development_tooling

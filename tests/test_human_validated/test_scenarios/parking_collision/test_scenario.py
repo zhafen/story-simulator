@@ -73,7 +73,12 @@ class TestDeterministicWalkthrough:
     ]
 
     def _resolve_prompt(self, alias: str, end_time: float) -> str:
-        """The resolve prompt the host is expected to see for `alias`."""
+        """The resolve prompt the host is expected to see for `alias`.
+
+        Components
+        ----------
+        - how_parent: story_sim_walkthrough_script
+        """
         return (
             f"{self._HOST_FRAMING}\n\n"
             f"{alias}'s end_time (world time {end_time:g}) has been reached. "
@@ -97,7 +102,12 @@ class TestDeterministicWalkthrough:
         )
 
     def _plan_prompt(self, alias: str) -> str:
-        """The plan prompt the host is expected to see for `alias`."""
+        """The plan prompt the host is expected to see for `alias`.
+
+        Components
+        ----------
+        - how_parent: story_sim_walkthrough_script
+        """
         return (
             f"{self._HOST_FRAMING}\n\n"
             f"Given how {alias} just resolved, does anything new need to "

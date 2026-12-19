@@ -1,0 +1,1257 @@
+# EC reference data extracted from docs/research/b6_tissue_resistance.md; see that report for context.
+combat_ref_b6_tissue_resistance:
+  data:
+  - description: Reference values from docs/research/b6_tissue_resistance.md (B6 — Tissue & bone resistance
+      to penetration and fracture).
+  s1_sharp_penetration_knives_glass_spikes:
+    data:
+    - description: 1. Sharp penetration (knives, glass, spikes) (table at line 21 of b6_tissue_resistance.md).
+    skin_simulant_biaxially_tensioned_4_knife_types_force_to:
+    - description: Skin simulant (biaxially tensioned), 4 knife types — Force to initiate penetration
+    - reference_value:
+        quantity: Skin simulant (biaxially tensioned), 4 knife types — Force to initiate penetration
+        text: 18-36
+        min: 18.0
+        max: 36.0
+        units: N
+        method: Instrumented knife, biaxial tension rig
+    - citation:
+        url: https://arxiv.org/pdf/0811.3955
+    skin_simulant_4_knife_types_energy_to_penetrate:
+    - description: Skin simulant, 4 knife types — Energy to penetrate
+    - reference_value:
+        quantity: Skin simulant, 4 knife types — Energy to penetrate [range 0.17-0.56]
+        text: ~0.25 (range 0.17-0.56)
+        value: 0.25
+        units: J
+        method: Instrumented knife, biaxial tension rig
+    - citation:
+        url: https://arxiv.org/pdf/0811.3955
+    skin_sharp_knife_minimum_puncture_force:
+    - description: Skin, sharp knife — Minimum puncture force
+    - reference_value:
+        quantity: Skin, sharp knife — Minimum puncture force
+        text: 10-20
+        min: 10.0
+        max: 20.0
+        units: N
+        method: Engineering review of stab mechanics
+    - citation:
+        url: https://www.engineersireland.ie/Engineers-Journal/Mechanical/the-mechanics-of-stabbing-assessing-stab-penetration-forces
+    skin_sharp_glass_shard_o_primecallaghan_et_al_energy_for:
+    - description: Skin, sharp glass shard (O'Callaghan et al.) — Energy for skin penetration
+    - reference_value:
+        quantity: Skin, sharp glass shard (O'Callaghan et al.) — Energy for skin penetration
+        text: '7.7'
+        value: 7.7
+        units: J
+        method: Drop/impact test, cited (secondary)
+        verification: secondary
+    - citation:
+        url: https://arxiv.org/pdf/0811.3955
+    skin_clothing_system_penetration_force:
+    - description: Skin + clothing system — Penetration force
+    - reference_value:
+        quantity: Skin + clothing system — Penetration force
+        text: '>40 (vs ~20 bare for same knife)'
+        units: N
+        method: Materials test machine into skin simulant (AAFS)
+    - citation:
+        url: https://www.aafs.org/sites/default/files/media/documents/AAFS-2013-C26.pdf
+    cotton_t_shirt_over_simulant_added_penetration_force:
+    - description: Cotton T-shirt over simulant — Added penetration force
+    - reference_value:
+        quantity: Cotton T-shirt over simulant — Added penetration force
+        text: ~8
+        value: 8.0
+        units: N
+        method: Nolan, Hainsworth & Rutty 2013 JFS, MTS into foam-silicone simulant
+    - citation:
+        url: https://www.ojp.gov/ncjrs/virtual-library/abstracts/forces-required-knife-penetrate-variety-clothing-types
+    t_shirt_jacket_additional_added_force:
+    - description: T-shirt + jacket — Additional added force
+    - reference_value:
+        quantity: T-shirt + jacket — Additional added force
+        text: ~21
+        value: 21.0
+        units: N
+        method: Nolan, Hainsworth & Rutty 2013 JFS, MTS into foam-silicone simulant
+    - citation:
+        url: https://www.ojp.gov/ncjrs/virtual-library/abstracts/forces-required-knife-penetrate-variety-clothing-types
+    porcine_rib_young_adult_pocket_knives_energy_for_complete:
+    - description: Porcine rib (young adult), pocket knives — Energy for complete rib perforation
+    - reference_value:
+        quantity: Porcine rib (young adult), pocket knives — Energy for complete rib perforation
+        text: 11-16
+        min: 11.0
+        max: 16.0
+        units: J
+        method: Drop-tower stab into porcine ribs
+    - citation:
+        url: https://www.springermedicine.com/stabbing-energy-and-force-required-for-pocket-knives-to-pierce-r/22003220
+    skin_vs_deeper_tissue_knight_1975_qualitative:
+    - description: Skin vs. deeper tissue (Knight 1975) — Qualitative
+    - citation:
+        url: https://link.springer.com/article/10.1007/s00414-017-1702-7
+    skin_tension_effect_gilchrist_keenan_2008_qualitative:
+    - description: Skin tension effect (Gilchrist & Keenan 2008) — Qualitative
+    - citation:
+        url: https://read.qxmd.com/read/18093771/measuring-knife-stab-penetration-into-skin-simulant-using-a-novel-biaxial-tension-device
+  attacker_side_stab_energy_for_context_what_a_human_can:
+    data:
+    - description: 'Attacker-side stab energy (for context: what a human can deliver) (table at line 36
+        of b6_tissue_resistance.md).'
+    straight_underarm_stab_mean:
+    - description: Straight / underarm stab, mean
+    - reference_value:
+        quantity: Straight / underarm stab, mean
+        text: 66.5-67.1
+        min: 66.5
+        max: 67.1
+        units: J
+        method: Motion capture, volunteers
+    - citation:
+        url: https://core.ac.uk/download/42144033.pdf
+    overarm_stab_mean:
+    - description: Overarm stab, mean
+    - reference_value:
+        quantity: Overarm stab, mean
+        text: '92.8'
+        value: 92.8
+        units: J
+        method: Motion capture, volunteers
+    - citation:
+        url: https://core.ac.uk/download/42144033.pdf
+    s95th_pct_axial_force_energy_20_volunteers_near_max_effort:
+    - description: 95th pct axial force / energy, 20 volunteers, near-max effort (thrust, sweep, overhand)
+    - reference_value:
+        quantity: 95th pct axial force / energy, 20 volunteers, near-max effort (thrust, sweep, overhand)
+          [95th pct axial force]
+        text: 1885 N / 69 J
+        value: 1885.0
+        units: N
+        method: Instrumented target
+    - reference_value:
+        quantity: 95th pct axial force / energy, 20 volunteers, near-max effort (thrust, sweep, overhand)
+          [energy, 20 volunteers, near-max effort]
+        text: 1885 N / 69 J
+        value: 69.0
+        units: J
+        method: Instrumented target
+    - citation:
+        url: https://dspace.lib.cranfield.ac.uk/bitstream/1826/8735/1/Stab%20paper%20Full%20text.pdf
+    delivered_energy_is_mainly_combined_ke_of_knife_attacker:
+    - description: Delivered energy is mainly combined KE of knife + attacker's arm
+    - citation:
+        url: https://dspace.lib.cranfield.ac.uk/items/a6d72e14-1102-4c2c-9351-ce21b7f2d3c0/full
+  stab_armour_standards_hosdb_2007_cast:
+    data:
+    - description: Stab-armour standards (HOSDB 2007 / CAST) (table at line 45 of b6_tissue_resistance.md).
+    kr1:
+    - description: KR1
+    - reference_value:
+        quantity: E1 energy / max penetration [value 1 of 2]
+        text: 24 J / 7 mm
+        value: 24.0
+        units: J
+    - reference_value:
+        quantity: E1 energy / max penetration [value 2 of 2]
+        text: 24 J / 7 mm
+        value: 7.0
+        units: mm
+    - reference_value:
+        quantity: E2 energy / max penetration [value 1 of 2]
+        text: 36 J / 20 mm
+        value: 36.0
+        units: J
+    - reference_value:
+        quantity: E2 energy / max penetration [value 2 of 2]
+        text: 36 J / 20 mm
+        value: 20.0
+        units: mm
+    - citation:
+        url: https://www.ppss-group.com/wp-content/uploads/2017/04/PPSS-Stab-Resistant-Vest-Covert-KR1.pdf
+    - citation:
+        url: https://www.bodyarmornews.com/wp-content/uploads/2013/10/HOSDB__2007_-_part_3.pdf
+    kr2:
+    - description: KR2
+    - reference_value:
+        quantity: E1 energy / max penetration [E1]
+        text: 33 J (E1)
+        value: 33.0
+        units: J
+        verification: E2 ~1.5x E1 per scheme; not verified here
+    - reference_value:
+        quantity: E2 energy / max penetration
+        text: (E2 ~1.5x E1 per scheme; not verified here)
+        verification: E2 ~1.5x E1 per scheme; not verified here
+    - citation:
+        url: https://eprints.whiterose.ac.uk/id/eprint/92387/1/15.11.30%20-%20HOSDB%20vs%20Utility_FinalAuthorVersion.pdf
+    kr3:
+    - description: KR3
+    - reference_value:
+        quantity: E1 energy / max penetration [E1]
+        text: 43 J (E1)
+        value: 43.0
+        units: J
+    - citation:
+        url: https://arxiv.org/pdf/0811.3955
+  s2_projectile_skin_perforation:
+    data:
+    - description: 2. Projectile skin perforation (table at line 65 of b6_tissue_resistance.md).
+    s177_air_gun_pellet_8_25_gr_0_53_g:
+    - description: .177 air-gun pellet, 8.25 gr (0.53 g)
+    - reference_value:
+        quantity: .177 air-gun pellet, 8.25 gr (0.53 g) [331 ft/s]
+        text: 101 (331 ft/s)
+        value: 101.0
+        units: m/s
+        method: Perforation of human lower-extremity skin (DiMaio & Copeland 1982, JFS 27(4))
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/7175470/
+    s22_pellet_16_5_gr_1_07_g:
+    - description: .22 pellet, 16.5 gr (1.07 g)
+    - reference_value:
+        quantity: .22 pellet, 16.5 gr (1.07 g) [245 ft/s]
+        text: 75 (245 ft/s)
+        value: 75.0
+        units: m/s
+        method: Perforation of human lower-extremity skin (DiMaio & Copeland 1982, JFS 27(4))
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/7175470/
+    s38_rn_lead_bullet_113_gr_7_3_g:
+    - description: .38 RN lead bullet, 113 gr (7.3 g)
+    - reference_value:
+        quantity: .38 RN lead bullet, 113 gr (7.3 g) [191 ft/s]
+        text: 58 (191 ft/s)
+        value: 58.0
+        units: m/s
+        method: Perforation of human lower-extremity skin (DiMaio & Copeland 1982, JFS 27(4))
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/7175470/
+    s177_pellet:
+    - description: .177 pellet
+    - reference_value:
+        quantity: .177 pellet
+        text: always perforated at >= 365 ft/s (111 m/s)
+        units: m/s
+        method: Secondary summary of DiMaio
+    - citation:
+        url: https://webpath.med.utah.edu/TUTORIAL/GUNS/GUNOTHR.html
+    less_lethal_impact_munitions_50_pct_skin_penetration_risk:
+    - description: Less-lethal impact munitions, 50% skin-penetration risk
+    - reference_value:
+        quantity: Less-lethal impact munitions, 50% skin-penetration risk [thigh]
+        text: thigh 12.62; anterior torso between ribs 22.3; lower back 28.6; scapula 33.3; posterior
+          torso on ribs 34.3
+        value: 12.62
+        units: J/cm^2
+        method: PMHS impacts, logistic risk curves (SAE Int. J. Transp. Safety)
+    - reference_value:
+        quantity: Less-lethal impact munitions, 50% skin-penetration risk [anterior torso between ribs]
+        text: thigh 12.62; anterior torso between ribs 22.3; lower back 28.6; scapula 33.3; posterior
+          torso on ribs 34.3
+        value: 22.3
+        units: J/cm^2
+        method: PMHS impacts, logistic risk curves (SAE Int. J. Transp. Safety)
+    - reference_value:
+        quantity: Less-lethal impact munitions, 50% skin-penetration risk [lower back]
+        text: thigh 12.62; anterior torso between ribs 22.3; lower back 28.6; scapula 33.3; posterior
+          torso on ribs 34.3
+        value: 28.6
+        units: J/cm^2
+        method: PMHS impacts, logistic risk curves (SAE Int. J. Transp. Safety)
+    - reference_value:
+        quantity: Less-lethal impact munitions, 50% skin-penetration risk [scapula]
+        text: thigh 12.62; anterior torso between ribs 22.3; lower back 28.6; scapula 33.3; posterior
+          torso on ribs 34.3
+        value: 33.3
+        units: J/cm^2
+        method: PMHS impacts, logistic risk curves (SAE Int. J. Transp. Safety)
+    - reference_value:
+        quantity: Less-lethal impact munitions, 50% skin-penetration risk [posterior torso on ribs]
+        text: thigh 12.62; anterior torso between ribs 22.3; lower back 28.6; scapula 33.3; posterior
+          torso on ribs 34.3
+        value: 34.3
+        units: J/cm^2
+        method: PMHS impacts, logistic risk curves (SAE Int. J. Transp. Safety)
+    - citation:
+        url: https://saemobilus.sae.org/articles/evaluation-skin-penetration-less-lethal-impact-munitions-and-associated-risk-predictors-09-11-02-0011
+    rubber_rounds_lowest_mean_energy_density_of_penetrating:
+    - description: Rubber rounds, lowest mean energy density of penetrating impacts (between ribs)
+    - reference_value:
+        quantity: Rubber rounds, lowest mean energy density of penetrating impacts (between ribs)
+        text: '33.14'
+        value: 33.14
+        units: J/cm^2
+        method: 2005 PMHS study (NIJ)
+    - citation:
+        url: https://www.ojp.gov/ncjrs/virtual-library/abstracts/skin-penetration-assessment-less-lethal-kinetic-energy-munitions
+    analytic_sphere_lead_age_50_80_skin:
+    - description: Analytic sphere (lead), age 50-80 skin
+    - reference_value:
+        quantity: Analytic sphere (lead), age 50-80 skin [threshold]
+        text: threshold ~4.6-5.2 (model-dependent; small-mass assumptions)
+        min: 4.6
+        max: 5.2
+        units: m/s
+        method: Strain-energy model from skin stress-strain curve (Def. Sci. J.)
+    - citation:
+        url: https://publications.drdo.gov.in/ojs/index.php/dsj/article/download/4082/2355
+  s3_blunt_soft_tissue_injury_bruising_and_laceration:
+    data:
+    - description: '3. Blunt soft-tissue injury: bruising and laceration (table at line 86 of b6_tissue_resistance.md).'
+    bruise_50_pct_threshold_human_limb_transmitted_impulse:
+    - description: Bruise (50% threshold), human limb — Transmitted impulse
+    - reference_value:
+        quantity: Bruise (50% threshold), human limb — Transmitted impulse
+        text: '5.9'
+        value: 5.9
+        units: N·s
+        method: Desmoulin & Anderson 2007, instrumented impacts on one volunteer — feasibility study,
+          later called inconclusive
+    - citation:
+        url: https://ibrc.osu.edu/wp-content/uploads/2014/01/Desmoulin_Abstract_2007.pdf
+    bruise_50_pct_threshold_human_limb_impact_energy_f_d:
+    - description: Bruise (50% threshold), human limb — Impact energy (F·d)
+    - reference_value:
+        quantity: Bruise (50% threshold), human limb — Impact energy (F·d)
+        text: '3.2'
+        value: 3.2
+        units: J
+        method: Desmoulin & Anderson 2007, instrumented impacts on one volunteer — feasibility study,
+          later called inconclusive
+    - citation:
+        url: https://ibrc.osu.edu/wp-content/uploads/2014/01/Desmoulin_Abstract_2007.pdf
+    porcine_minor_contusion_healed_by_day_12_impact_energy:
+    - description: Porcine minor contusion (healed by day 12) — Impact energy
+    - reference_value:
+        quantity: Porcine minor contusion (healed by day 12) — Impact energy
+        text: '50'
+        value: 50.0
+        units: J
+        method: Controlled blunt impacts on pigs
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11389484
+    scalp_laceration_porcine_head_frontoparietal_minimum_force:
+    - description: Scalp laceration (porcine head, frontoparietal) — Minimum force
+    - reference_value:
+        quantity: Scalp laceration (porcine head, frontoparietal) — Minimum force
+        text: ~4000
+        value: 4000.0
+        units: N
+        method: Drop tower, Sharkey et al. 2012 Int J Legal Med 126(6)
+    - citation:
+        url: https://discovery.dundee.ac.uk/en/publications/investigation-of-the-force-associated-with-the-formation-of-lacer/
+  s4_material_properties_tensile_strength_fracture_toughness:
+    data:
+    - description: '4. Material properties: tensile strength & fracture toughness (table at line 101 of
+        b6_tissue_resistance.md).'
+    human_skin_back_uts:
+    - description: Human skin (back) — UTS
+    - reference_value:
+        quantity: Human skin (back) — UTS
+        text: 21.6 ± 8.4
+        value: 21.6
+        sd: 8.4
+        units: MPa
+        method: Uniaxial tension, 0.012 s^-1, n=56 (Ní Annaidh 2012)
+    - citation:
+        url: https://arxiv.org/pdf/1302.3022
+    human_skin_back_failure_strain:
+    - description: Human skin (back) — Failure strain
+    - reference_value:
+        quantity: Human skin (back) — Failure strain
+        text: 54 ± 17
+        value: 54.0
+        sd: 17.0
+        units: '%'
+        method: Uniaxial tension, 0.012 s^-1, n=56 (Ní Annaidh 2012)
+    - citation:
+        url: https://arxiv.org/pdf/1302.3022
+    human_skin_dynamic_uts:
+    - description: Human skin, dynamic — UTS
+    - reference_value:
+        quantity: Human skin, dynamic — UTS
+        text: 27.2 ± 9.3
+        value: 27.2
+        sd: 9.3
+        units: MPa
+        method: Tension at 1-2 m/s, donors 77-85 y (IRCOBI 2012)
+    - citation:
+        url: https://researchrepository.ucd.ie/handle/10197/4772
+    human_skin_dynamic_failure_strain_strain_energy_density:
+    - description: Human skin, dynamic — Failure strain / strain-energy density
+    - reference_value:
+        quantity: Human skin, dynamic — Failure strain / strain-energy density [Human skin, dynamic —
+          Failure strain]
+        text: 25.5 ± 5.1 % / 4.9 ± 1.5
+        value: 25.5
+        sd: 5.1
+        units: '%'
+        method: Tension at 1-2 m/s, donors 77-85 y (IRCOBI 2012)
+    - reference_value:
+        quantity: Human skin, dynamic — Failure strain / strain-energy density [strain-energy density]
+        text: 25.5 ± 5.1 % / 4.9 ± 1.5
+        value: 4.9
+        sd: 1.5
+        units: '%, MJ/m^3'
+        method: Tension at 1-2 m/s, donors 77-85 y (IRCOBI 2012)
+    - citation:
+        url: https://researchrepository.ucd.ie/handle/10197/4772
+    skin_fracture_toughness_j_iiic_j_ic:
+    - description: Skin — Fracture toughness J_IIIc / J_Ic
+    - reference_value:
+        quantity: Skin — Fracture toughness J_IIIc / J_Ic [Skin — Fracture toughness J_IIIc]
+        text: ~20.4 / ~30.4
+        value: 20.4
+        units: kJ/m^2
+        method: Tearing tests (2020 study, cited)
+    - reference_value:
+        quantity: Skin — Fracture toughness J_IIIc / J_Ic [J_Ic]
+        text: ~20.4 / ~30.4
+        value: 30.4
+        units: kJ/m^2
+        method: Tearing tests (2020 study, cited)
+    - citation:
+        url: https://arxiv.org/pdf/2309.09161
+    pig_skin_j_c:
+    - description: Pig skin — J_c
+    - reference_value:
+        quantity: Pig skin — J_c
+        text: 17 ± 4
+        value: 17.0
+        sd: 4.0
+        units: kJ/m^2
+        method: Trouser tear (Comley & Fleck 2010)
+    - citation:
+        url: https://arxiv.org/pdf/2309.09161
+    skin_older_compilation_j_c:
+    - description: Skin (older compilation) — J_c
+    - reference_value:
+        quantity: Skin (older compilation) — J_c
+        text: 1-20
+        min: 1.0
+        max: 20.0
+        units: kJ/m^2
+        method: Ashby-era review range
+    - citation:
+        url: https://arxiv.org/pdf/2309.09161
+    skin_scissors_cutting_cutting_energy:
+    - description: Skin, scissors cutting — Cutting energy
+    - reference_value:
+        quantity: Skin, scissors cutting — Cutting energy
+        text: ~2
+        value: 2.0
+        units: kJ/m^2
+        method: Cutting test (cited)
+    - citation:
+        url: https://arxiv.org/pdf/2108.03014
+    porcine_skeletal_muscle_fracture_toughness:
+    - description: Porcine skeletal muscle — Fracture toughness
+    - reference_value:
+        quantity: Porcine skeletal muscle — Fracture toughness [exp.]
+        text: 0.84 ± 0.80 (exp.); 0.71 ± 0.76 (model)
+        value: 0.84
+        sd: 0.8
+        units: kJ/m^2
+        method: Fracture test + QLV model (J Mech Behav Biomed Mater 2022)
+    - reference_value:
+        quantity: Porcine skeletal muscle — Fracture toughness [model]
+        text: 0.84 ± 0.80 (exp.); 0.71 ± 0.76 (model)
+        value: 0.71
+        sd: 0.76
+        units: kJ/m^2
+        method: Fracture test + QLV model (J Mech Behav Biomed Mater 2022)
+    - citation:
+        url: https://kris.kl.ac.at/en/publications/fracture-toughness-determination-of-porcine-muscle-tissue-based-o/
+    soft_tissues_generally_note:
+    - description: Soft tissues generally — Note
+    - citation:
+        url: https://www.tara.tcd.ie/items/f93b58f1-1bbb-42a0-b787-51952ea30742
+    skeletal_muscle_goat_along_fibres_uts:
+    - description: Skeletal muscle (goat) along fibres — UTS
+    - reference_value:
+        quantity: Skeletal muscle (goat) along fibres — UTS
+        text: '0.44 (45°: 0.234)'
+        value: 0.44
+        units: MPa
+        method: Uniaxial tension, n=5
+    - citation:
+        url: https://bmcmusculoskeletdisord.biomedcentral.com/track/pdf/10.1186/s12891-016-0998-7
+    human_abdominal_fat_uts_biaxial:
+    - description: Human abdominal fat — UTS (biaxial)
+    - reference_value:
+        quantity: Human abdominal fat — UTS (biaxial)
+        text: 10-13
+        min: 10.0
+        max: 13.0
+        units: kPa
+        method: Biaxial to failure (Sommer et al.), max stretch 1.21
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9005403
+    fat_fracture_toughness:
+    - description: Fat — Fracture toughness
+    - citation:
+        title: —
+    articular_cartilage_bovine_canine_patella_fracture_toughness:
+    - description: Articular cartilage (bovine / canine patella) — Fracture toughness
+    - reference_value:
+        quantity: Articular cartilage (bovine / canine patella) — Fracture toughness [Articular cartilage
+          (bovine]
+        text: 1.03 / 1.07
+        value: 1.03
+        units: kJ/m^2
+        method: Modified single-edge notch
+    - reference_value:
+        quantity: Articular cartilage (bovine / canine patella) — Fracture toughness [canine patella)
+          — Fracture toughness]
+        text: 1.03 / 1.07
+        value: 1.07
+        units: kJ/m^2
+        method: Modified single-edge notch
+    - citation:
+        url: https://experts.umn.edu/en/publications/effect-of-specimen-thickness-on-fracture-toughness-of-bovine-pate/
+    articular_cartilage_canine_j_int_toughness_trouser_tear:
+    - description: Articular cartilage (canine) — J-int toughness; trouser tear
+    - reference_value:
+        quantity: Articular cartilage (canine) — J-int toughness; trouser tear [value 1 of 2]
+        text: 0.14-1.2; 0.24-0.8
+        min: 0.14
+        max: 1.2
+        units: kJ/m^2
+        method: Review table
+    - reference_value:
+        quantity: Articular cartilage (canine) — J-int toughness; trouser tear [value 2 of 2]
+        text: 0.14-1.2; 0.24-0.8
+        min: 0.24
+        max: 0.8
+        units: kJ/m^2
+        method: Review table
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3752504/table/T1
+    human_knee_cartilage_superficial_zone_tensile_strength_age:
+    - description: Human knee cartilage, superficial zone — Tensile strength (age 24-40 / 41-60 / 61-80)
+    - reference_value:
+        quantity: Human knee cartilage, superficial zone — Tensile strength (age 24-40 / 41-60 / 61-80)
+          [age 24-40]
+        text: ~35 / ~20 / ~15 (table labels ambiguous)
+        value: 35.0
+        units: MPa
+        method: Kempson 1982 (secondary table)
+        verification: secondary table
+    - reference_value:
+        quantity: Human knee cartilage, superficial zone — Tensile strength (age 24-40 / 41-60 / 61-80)
+          [41-60]
+        text: ~35 / ~20 / ~15 (table labels ambiguous)
+        value: 20.0
+        units: MPa
+        method: Kempson 1982 (secondary table)
+        verification: secondary table
+    - reference_value:
+        quantity: Human knee cartilage, superficial zone — Tensile strength (age 24-40 / 41-60 / 61-80)
+          [table labels ambiguous]
+        text: ~35 / ~20 / ~15 (table labels ambiguous)
+        value: 15.0
+        units: MPa
+        method: Kempson 1982 (secondary table)
+        verification: secondary table
+    - citation:
+        url: https://simtk.org/websvn/wsvn/openknee/doc/tissue_mechanical_testing/technical-report-cartilage.pdf
+    human_cortical_bone_transverse_j_at_500_m_crack_growth:
+    - description: Human cortical bone, transverse — J at 500 µm crack growth
+    - reference_value:
+        quantity: Human cortical bone, transverse — J at 500 µm crack growth [K ≈ 25 MPa√m]
+        text: ~31 (K ≈ 25 MPa√m); initiation 0.05-0.2
+        value: 31.0
+        units: kJ/m^2
+        method: Short-crack R-curve, in situ (Koester et al. 2008)
+    - reference_value:
+        quantity: Human cortical bone, transverse — J at 500 µm crack growth [initiation]
+        text: ~31 (K ≈ 25 MPa√m); initiation 0.05-0.2
+        min: 0.05
+        max: 0.2
+        units: kJ/m^2
+        method: Short-crack R-curve, in situ (Koester et al. 2008)
+    - citation:
+        url: https://escholarship.org/content/qt7fp4c420/qt7fp4c420.pdf
+    bovine_cortical_bone_j_c:
+    - description: Bovine cortical bone — J_c
+    - reference_value:
+        quantity: Bovine cortical bone — J_c
+        text: 3.2 (SENB) / 4.7 (CT); K_C 5.6-5.8 MPa√m
+        units: kJ/m^2
+        method: EPFM (Libonati & Vergani 2014)
+    - citation:
+        url: https://re.public.polimi.it/retrieve/handle/11311/964676/51487/Libonati%2c%20F.%2c%20Vergani%2c%20L.%2c%20Bone%20toughness%20and%20crack%20propagation....%2c%20Procedia%20Engineering%2074%2c%202014.pdf
+    bovine_cortical_bone_unnotched_bending_strength:
+    - description: Bovine cortical bone — Unnotched bending strength
+    - reference_value:
+        quantity: Bovine cortical bone — Unnotched bending strength
+        text: ~217
+        value: 217.0
+        units: MPa
+        method: EPFM (Libonati & Vergani 2014)
+    - citation:
+        url: https://re.public.polimi.it/retrieve/handle/11311/964676/51487/Libonati%2c%20F.%2c%20Vergani%2c%20L.%2c%20Bone%20toughness%20and%20crack%20propagation....%2c%20Procedia%20Engineering%2074%2c%202014.pdf
+    human_rib_cortical_bone_ultimate_tensile_stress_modulus:
+    - description: Human rib cortical bone — Ultimate tensile stress / modulus
+    - reference_value:
+        quantity: Human rib cortical bone — Ultimate tensile stress / modulus
+        text: 124.2 / 13.9 GPa
+        units: MPa
+        method: Dynamic tension coupons (Kemper 2005)
+    - citation:
+        url: https://saemobilus.sae.org/papers/material-properties-human-rib-cortical-bone-dynamic-tension-coupon-testing-2005-22-0010
+    human_cortical_bone_long_tensile_compressive_strength:
+    - description: Human cortical bone — Long. tensile / compressive strength
+    - reference_value:
+        quantity: Human cortical bone — Long. tensile / compressive strength [DoITPoMS figure is low vs.
+          most literature ~120-150]
+        text: 60-70 (DoITPoMS figure is low vs. most literature ~120-150) / 70-280
+        min: 60.0
+        max: 70.0
+        units: MPa
+        method: Teaching compilation
+    - reference_value:
+        quantity: Human cortical bone — Long. tensile / compressive strength [compressive strength]
+        text: 60-70 (DoITPoMS figure is low vs. most literature ~120-150) / 70-280
+        min: 70.0
+        max: 280.0
+        units: MPa
+        method: Teaching compilation
+    - citation:
+        url: https://www.doitpoms.ac.uk/tlplib/bones/bone_mechanical.php
+    cortical_bone_reilly_burstein_era_ultimate_stress_range_for:
+    - description: Cortical bone (Reilly & Burstein-era) — Ultimate stress range for one condition
+    - reference_value:
+        quantity: Cortical bone (Reilly & Burstein-era) — Ultimate stress range for one condition [strain
+          1.6-3.3%]
+        text: 219-283 (strain 1.6-3.3%)
+        min: 219.0
+        max: 283.0
+        units: MPa
+        method: Cited in Loughborough paper
+    - citation:
+        url: https://repository.lboro.ac.uk/articles/Variability_and_anisotropy_of_mechanical_behavior_of_cortical_bone_in_tension_and_compression/9569954/files/17203202.pdf
+  s5a_skull_face:
+    data:
+    - description: 5a. Skull & face (table at line 143 of b6_tissue_resistance.md).
+    skull_5_sites_vertex_parietal_temporal_frontal_occipital_n:
+    - description: Skull, 5 sites (vertex, parietal, temporal, frontal, occipital), n=12 PMHS heads —
+        Failure force QS / dynamic
+    - reference_value:
+        quantity: Skull, 5 sites (vertex, parietal, temporal, frontal, occipital), n=12 PMHS heads — Failure
+          force QS / dynamic [Skull, 5 sites (vertex, parietal, temporal, frontal, occipital), n=12 PMHS
+          heads — Failure force QS]
+        text: 6.4 ± 1.1 / 11.9 ± 0.9 (overall range 4.5-14.1)
+        value: 6.4
+        sd: 1.1
+        units: kN
+        method: Electrohydraulic; QS 2.5 mm/s; dynamic 7.1-8.0 m/s (Yoganandan 1995 J Neurotrauma 12:659)
+    - reference_value:
+        quantity: Skull, 5 sites (vertex, parietal, temporal, frontal, occipital), n=12 PMHS heads — Failure
+          force QS / dynamic [overall range 4.5-14.1]
+        text: 6.4 ± 1.1 / 11.9 ± 0.9 (overall range 4.5-14.1)
+        value: 11.9
+        sd: 0.9
+        units: kN
+        method: Electrohydraulic; QS 2.5 mm/s; dynamic 7.1-8.0 m/s (Yoganandan 1995 J Neurotrauma 12:659)
+    - citation:
+        url: https://pesquisa.bvsalud.org/bvsecuador/resource/es/mdl-8683617
+    same_energy_to_failure_qs_dynamic:
+    - description: Same — Energy to failure QS / dynamic
+    - reference_value:
+        quantity: Same — Energy to failure QS / dynamic [Same — Energy to failure QS]
+        text: 33.5 ± 8.5 / 28.0 ± 5.1 (range 14.1-68.5)
+        value: 33.5
+        sd: 8.5
+        units: J
+        method: Electrohydraulic; QS 2.5 mm/s; dynamic 7.1-8.0 m/s (Yoganandan 1995 J Neurotrauma 12:659)
+    - reference_value:
+        quantity: Same — Energy to failure QS / dynamic [range 14.1-68.5]
+        text: 33.5 ± 8.5 / 28.0 ± 5.1 (range 14.1-68.5)
+        value: 28.0
+        sd: 5.1
+        units: J
+        method: Electrohydraulic; QS 2.5 mm/s; dynamic 7.1-8.0 m/s (Yoganandan 1995 J Neurotrauma 12:659)
+    - citation:
+        url: https://pesquisa.bvsalud.org/bvsecuador/resource/es/mdl-8683617
+    same_deflection_stiffness_qs_vs_dyn:
+    - description: Same — Deflection / stiffness QS vs dyn
+    - reference_value:
+        quantity: Same — Deflection / stiffness QS vs dyn
+        text: 12.0 mm, 812 N/mm vs 5.8 mm, 4023 N/mm
+        units: mm, N/mm
+        method: Electrohydraulic; QS 2.5 mm/s; dynamic 7.1-8.0 m/s (Yoganandan 1995 J Neurotrauma 12:659)
+    - citation:
+        url: https://pesquisa.bvsalud.org/bvsecuador/resource/es/mdl-8683617
+    temporoparietal_5_cm_2_circular_plate_mean_fracture_force:
+    - description: Temporoparietal, 5 cm^2 circular plate — Mean fracture force; stiffness
+    - reference_value:
+        quantity: Temporoparietal, 5 cm^2 circular plate — Mean fracture force; stiffness [value 1 of
+          2]
+        text: ~5000; 1800 N/mm
+        value: 5000.0
+        units: N
+        method: Flat rigid impactor, 31 PMHS heads (Allsop et al. 1991, SAE 912907)
+    - reference_value:
+        quantity: Temporoparietal, 5 cm^2 circular plate — Mean fracture force; stiffness [value 2 of
+          2]
+        text: ~5000; 1800 N/mm
+        value: 1800.0
+        units: N/mm
+        method: Flat rigid impactor, 31 PMHS heads (Allsop et al. 1991, SAE 912907)
+    - citation:
+        url: https://saemobilus.sae.org/content/912907
+    temporoparietal_52_cm_2_rectangular_plate_mean_fracture:
+    - description: Temporoparietal, 52 cm^2 rectangular plate — Mean fracture force; stiffness
+    - reference_value:
+        quantity: Temporoparietal, 52 cm^2 rectangular plate — Mean fracture force; stiffness [value 1
+          of 2]
+        text: ~12,500; 4200 N/mm
+        value: 12500.0
+        units: N
+        method: Flat rigid impactor, 31 PMHS heads (Allsop et al. 1991, SAE 912907)
+    - reference_value:
+        quantity: Temporoparietal, 52 cm^2 rectangular plate — Mean fracture force; stiffness [value 2
+          of 2]
+        text: ~12,500; 4200 N/mm
+        value: 4200.0
+        units: N/mm
+        method: Flat rigid impactor, 31 PMHS heads (Allsop et al. 1991, SAE 912907)
+    - citation:
+        url: https://saemobilus.sae.org/content/912907
+    frontal_vs_temporoparietal_difference:
+    - description: Frontal vs temporoparietal — Difference
+    - reference_value:
+        quantity: Frontal vs temporoparietal — Difference
+        text: Frontal ~3 kN stronger; lateral more fracture-prone at <4.1 m/s
+        units: kN
+        method: Meta-regression of multiple studies
+    - citation:
+        url: https://journals.viamedica.pl/folia_morphologica/article/download/16148/12786
+    skull_all_studies_force_at_50_pct_fracture_risk:
+    - description: Skull (all studies) — Force at 50% fracture risk
+    - reference_value:
+        quantity: Skull (all studies) — Force at 50% fracture risk
+        text: 1885-12,500
+        min: 1885.0
+        max: 12500.0
+        units: N
+        method: 'Review: peak force alone insufficient criterion'
+    - citation:
+        url: https://journals.viamedica.pl/folia_morphologica/article/download/16148/12786
+    frontal_bone_tolerance_relative:
+    - description: Frontal bone — Tolerance relative
+    - reference_value:
+        quantity: Frontal bone — Tolerance relative
+        text: 3-4x mandible/zygoma
+        method: Cadaver comparison (secondary)
+        verification: secondary
+    - citation:
+        url: https://springerlink.bibliotecabuap.elogim.com/content/pdf/10.1007/s12663-011-0289-7.pdf
+    frontal_maxilla_zygomatic_arch_zygoma_body_nasal_tolerance:
+    - description: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+        compilation; source writes "Nm" but these are commonly force units)
+    - reference_value:
+        quantity: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+          compilation; source writes "Nm" but these are commonly force units) [Frontal]
+        text: 800-1600 / 150-300 / 200-400 / 200-650 / 25-75
+        min: 800.0
+        max: 1600.0
+        units: (see note)
+        method: PMHS impacts, various impactors (secondary slide summary)
+        verification: secondary slide summary
+    - reference_value:
+        quantity: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+          compilation; source writes "Nm" but these are commonly force units) [maxilla]
+        text: 800-1600 / 150-300 / 200-400 / 200-650 / 25-75
+        min: 150.0
+        max: 300.0
+        units: (see note)
+        method: PMHS impacts, various impactors (secondary slide summary)
+        verification: secondary slide summary
+    - reference_value:
+        quantity: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+          compilation; source writes "Nm" but these are commonly force units) [zygomatic arch]
+        text: 800-1600 / 150-300 / 200-400 / 200-650 / 25-75
+        min: 200.0
+        max: 400.0
+        units: (see note)
+        method: PMHS impacts, various impactors (secondary slide summary)
+        verification: secondary slide summary
+    - reference_value:
+        quantity: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+          compilation; source writes "Nm" but these are commonly force units) [zygoma body]
+        text: 800-1600 / 150-300 / 200-400 / 200-650 / 25-75
+        min: 200.0
+        max: 650.0
+        units: (see note)
+        method: PMHS impacts, various impactors (secondary slide summary)
+        verification: secondary slide summary
+    - reference_value:
+        quantity: Frontal / maxilla / zygomatic arch / zygoma body / nasal — Tolerance groupings (Nahum/Hodgson
+          compilation; source writes "Nm" but these are commonly force units) [nasal — Tolerance groupings]
+        text: 800-1600 / 150-300 / 200-400 / 200-650 / 25-75
+        min: 25.0
+        max: 75.0
+        units: (see note)
+        method: PMHS impacts, various impactors (secondary slide summary)
+        verification: secondary slide summary
+    - citation:
+        url: https://www.slideshare.net/slideshow/facial-bone-fractures-an-overview/118873606
+    nasal_bone_minimal_fracture:
+    - description: Nasal bone — Minimal fracture
+    - reference_value:
+        quantity: Nasal bone — Minimal fracture
+        text: 25-75 lbf ≈ 110-335 N
+        units: N
+        method: Hodgson-era cadaver impacts (secondary)
+        verification: secondary
+    - citation:
+        url: https://www.scinapse.io/papers/1975230890
+    nasal_bone_50_pct_fracture_risk_force:
+    - description: Nasal bone — 50% fracture risk force
+    - reference_value:
+        quantity: Nasal bone — 50% fracture risk force
+        text: ~450-850
+        min: 450.0
+        max: 850.0
+        units: N
+        method: Free-falling flat impactor, male PMHS; age significant
+    - citation:
+        url: https://swov.nl/nl/publicatie/facial-impact-tolerance-and-response
+    nasal_region_50_pct_fracture_risk_energy:
+    - description: Nasal region — 50% fracture risk energy
+    - reference_value:
+        quantity: Nasal region — 50% fracture risk energy [at ~2.53 m/s]
+        text: 53 (at ~2.53 m/s)
+        value: 53.0
+        units: J
+        method: Reanalysis of Welbourne PMHS data
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3217371
+    nasal_severe_pattern_threshold:
+    - description: Nasal — Severe-pattern threshold
+    - reference_value:
+        quantity: Nasal — Severe-pattern threshold
+        text: ~3
+        value: 3.0
+        units: kN
+        method: 11 unembalmed PMHS (SAE 861896)
+    - citation:
+        url: https://saemobilus.sae.org/content/861896
+    nasal_septum_mean_fracture_force:
+    - description: Nasal septum — Mean fracture force
+    - reference_value:
+        quantity: Nasal septum — Mean fracture force
+        text: ~100
+        value: 100.0
+        units: N
+        method: Cadaver septum
+    - citation:
+        url: https://www.ovid.com/journals/othns/pdf/00006372-201012000-00009~fracture-patterns-of-the-nasal-septum
+    zygoma_fracture_force_for_pulses_gt_4_ms:
+    - description: Zygoma — Fracture force for pulses >4 ms
+    - reference_value:
+        quantity: Zygoma — Fracture force for pulses >4 ms
+        text: ~200 lbf ≈ 890
+        units: N
+        method: Over 1 in^2 (6.45 cm^2) area; shorter pulses tolerate more (secondary); load over whole
+          bone raises tolerance 150-250%
+        verification: secondary
+    - citation:
+        url: https://www.scinapse.io/papers/1975230890
+    zygoma_body_range:
+    - description: Zygoma body — Range
+    - reference_value:
+        quantity: Zygoma body — Range
+        text: 200-450 lbf ≈ 890-2000
+        units: N
+        method: Review
+    - citation:
+        url: https://www.scinapse.io/papers/1975230890
+    zygoma_with_soft_tissue_energy_absorbed_before_fracture:
+    - description: Zygoma with soft tissue — Energy absorbed before fracture
+    - reference_value:
+        quantity: Zygoma with soft tissue — Energy absorbed before fracture
+        text: +40-80% vs bare bone
+        method: Preliminary result
+    - citation:
+        url: https://www.scinapse.io/papers/1975230890
+    mandible_lowest_tolerance_single_condyle_fracture:
+    - description: Mandible — Lowest tolerance (single condyle fracture)
+    - reference_value:
+        quantity: Mandible — Lowest tolerance (single condyle fracture)
+        text: 425 lbf ≈ 1900
+        units: N
+        method: Cadaver impacts (secondary)
+        verification: secondary
+    - citation:
+        url: https://www.scinapse.io/papers/1975230890
+    mandible_various_sites_peak_fracture_force:
+    - description: Mandible (various sites) — Peak fracture force
+    - reference_value:
+        quantity: Mandible (various sites) — Peak fracture force [value 1 of 2]
+        text: 1558-9670, mean 3733 ± 2056
+        min: 1558.0
+        max: 9670.0
+        units: N
+        method: Blunt impacts on cadaver mandibles; midline hits -> symphyseal + condylar fractures (AAFS
+          2019 A139)
+    - reference_value:
+        quantity: Mandible (various sites) — Peak fracture force [mean]
+        text: 1558-9670, mean 3733 ± 2056
+        value: 3733.0
+        sd: 2056.0
+        units: N
+        method: Blunt impacts on cadaver mandibles; midline hits -> symphyseal + condylar fractures (AAFS
+          2019 A139)
+    - citation:
+        url: https://www.aafs.org/sites/default/files/media/documents/AAFS-2019-A139.pdf
+    skull_base_via_mandible_tmj_mean_fracture_load:
+    - description: Skull base via mandible/TMJ — Mean fracture load
+    - reference_value:
+        quantity: Skull base via mandible/TMJ — Mean fracture load
+        text: 4300 ± 350
+        value: 4300.0
+        sd: 350.0
+        units: N
+        method: n=4 PMHS (J Neurotrauma 1995)
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/8683618/
+    skull_face_nahum_1968_note:
+    - description: Skull/face (Nahum 1968) — Note
+    - citation:
+        url: https://saemobilus.sae.org/content/680785
+    skull_fracture_50_pct_risk_cited_in_model_paper_energy:
+    - description: Skull fracture, 50% risk (cited in model paper) — Energy
+    - reference_value:
+        quantity: Skull fracture, 50% risk (cited in model paper) — Energy
+        text: 0.45-0.83
+        min: 0.45
+        max: 0.83
+        units: J?? (reported as mJ-to-J; likely specific-energy measure — treat as unreliable)
+        method: Cited in KU Leuven model
+    - citation:
+        url: https://lirias.kuleuven.be/retrieve/557872
+    spherical_skull_surrogate_energy_threshold_fixed_free:
+    - description: Spherical skull surrogate — Energy threshold fixed / free
+    - reference_value:
+        quantity: Spherical skull surrogate — Energy threshold fixed / free [Spherical skull surrogate
+          — Energy threshold fixed]
+        text: 11.0 / 13.6
+        value: 11.0
+        units: J
+        method: Simplified bone+brain sphere model (Siegenthaler 2019)
+    - reference_value:
+        quantity: Spherical skull surrogate — Energy threshold fixed / free [free]
+        text: 11.0 / 13.6
+        value: 13.6
+        units: J
+        method: Simplified bone+brain sphere model (Siegenthaler 2019)
+    - citation:
+        url: https://boris.unibe.ch/135210/1/Siegenthaler_2019_IntJLegalMed_Online.pdf
+  s5b_thorax_shoulder_limbs_hand:
+    data:
+    - description: 5b. Thorax, shoulder, limbs, hand (table at line 171 of b6_tissue_resistance.md).
+    rib_adult_peak_force_whole_rib_cormier_et_al_cited:
+    - description: Rib (adult) — Peak force, whole rib (Cormier et al., cited)
+    - reference_value:
+        quantity: Rib (adult) — Peak force, whole rib (Cormier et al., cited)
+        text: ~164
+        value: 164.0
+        units: N
+        method: Whole-rib bending
+    - citation:
+        url: https://isml.ecm.uwa.edu.au/ISML/Publication/pdfs/2016wangwittekCMBBEnumerical.pdf
+    rib_kemper_2007_48_dynamic_3pb_46_tension_tests_172_mm_s:
+    - description: 'Rib — Kemper 2007: 48 dynamic 3PB + 46 tension tests, 172 mm/s; modulus 18.9-21.0
+        GPa'
+    - citation:
+        url: https://saemobilus.sae.org/content/2007-22-0011
+    rib_population_trend:
+    - description: Rib — Population trend
+    - reference_value:
+        quantity: Rib — Population trend
+        text: Force & displacement at fracture higher in young adults; 5th-pct female < 50th/95th male
+        method: 261 ribs/171 PMHS, dynamic A-P bending (Agnew et al.)
+    - citation:
+        url: https://www-nrd.nhtsa.dot.gov/pdf/bio/proceedings/2016/Agnew%20et%20al-%20NHTSA%20wkshp%202016%20final.pdf
+    rib_porcine_perforation_by_knife_energy:
+    - description: Rib (porcine) perforation by knife — Energy
+    - reference_value:
+        quantity: Rib (porcine) perforation by knife — Energy
+        text: 11-16
+        min: 11.0
+        max: 16.0
+        units: J
+        method: see §1
+    - citation:
+        url: https://www.springermedicine.com/stabbing-energy-and-force-required-for-pocket-knives-to-pierce-r/22003220
+    clavicle_synthetic_sawbones_intact_3pb_failure:
+    - description: Clavicle (synthetic Sawbones intact) — 3PB failure
+    - reference_value:
+        quantity: Clavicle (synthetic Sawbones intact) — 3PB failure
+        text: ~440
+        value: 440.0
+        units: N
+        method: Compared with plated cadaver 476 N
+    - citation:
+        url: https://medicina.lsmuni.lt/wp-content/uploads/pdf/1502-07e.pdf
+    clavicle_cadaveric_mode_unclear_failure_load:
+    - description: Clavicle (cadaveric, mode unclear) — Failure load
+    - reference_value:
+        quantity: Clavicle (cadaveric, mode unclear) — Failure load
+        text: 3350 ± 1999
+        value: 3350.0
+        sd: 1999.0
+        units: N
+        method: 3D-print comparison; mode unverified
+    - citation:
+        url: https://core.ac.uk/download/212669447.pdf
+    femur_mid_shaft_peak_bending_moment_l_m_p_a:
+    - description: Femur mid-shaft — Peak bending moment L-M / P-A
+    - reference_value:
+        quantity: Femur mid-shaft — Peak bending moment L-M / P-A [Femur mid-shaft — Peak bending moment
+          L-M]
+        text: ~352 / ~348
+        value: 352.0
+        units: N·m
+        method: Dynamic 3PB drop, 9.8 kg at 5 m/s (122 J input), n=45 (Kennedy 2004, VT)
+    - reference_value:
+        quantity: Femur mid-shaft — Peak bending moment L-M / P-A [P-A]
+        text: ~352 / ~348
+        value: 348.0
+        units: N·m
+        method: Dynamic 3PB drop, 9.8 kg at 5 m/s (122 J input), n=45 (Kennedy 2004, VT)
+    - citation:
+        url: https://vtechworks.lib.vt.edu/bitstream/10919/32216/1/EA_Kennedy_Thesis.pdf
+    femur_50_pct_fracture_risk_moment_distal_third_mid_shaft:
+    - description: Femur — 50% fracture risk moment, distal third / mid-shaft
+    - reference_value:
+        quantity: Femur — 50% fracture risk moment, distal third / mid-shaft [Femur — 50% fracture risk
+          moment, distal third]
+        text: ~372 / ~447
+        value: 372.0
+        units: N·m
+        method: Dynamic latero-medial bending, risk functions (Kerrigan et al.)
+    - reference_value:
+        quantity: Femur — 50% fracture risk moment, distal third / mid-shaft [mid-shaft]
+        text: ~372 / ~447
+        value: 447.0
+        units: N·m
+        method: Dynamic latero-medial bending, risk functions (Kerrigan et al.)
+    - citation:
+        url: https://data.zhenzhi.com/details/1/911413090
+    femur_kerrigan_2003:
+    - description: Femur — Kerrigan 2003
+    - reference_value:
+        quantity: Femur — Kerrigan 2003
+        text: '412'
+        value: 412.0
+        units: N·m
+        method: Dynamic 3PB L-M, n=8 (summary table)
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3217417
+    femur_axial_via_knee_mean_fracture_force_impact_energy:
+    - description: Femur (axial, via knee) — Mean fracture force; impact energy
+    - reference_value:
+        quantity: Femur (axial, via knee) — Mean fracture force; impact energy [value 1 of 2]
+        text: 10.04 kN; 549 J
+        value: 10.04
+        units: kN
+        method: Longitudinal knee impacts, seated PMHS (SAE 751160)
+    - reference_value:
+        quantity: Femur (axial, via knee) — Mean fracture force; impact energy [value 2 of 2]
+        text: 10.04 kN; 549 J
+        value: 549.0
+        units: J
+        method: Longitudinal knee impacts, seated PMHS (SAE 751160)
+    - citation:
+        url: https://saemobilus.sae.org/content/751160
+    embalmed_vs_fresh_bone_embalmed_44_pct_weaker:
+    - description: Embalmed vs fresh bone — Embalmed ~44% weaker
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3217417
+    tibia_mid_shaft_fracture_bending_moment_f_m:
+    - description: Tibia mid-shaft — Fracture bending moment F / M
+    - reference_value:
+        quantity: Tibia mid-shaft — Fracture bending moment F / M [Tibia mid-shaft — Fracture bending
+          moment F]
+        text: ~280 / ~320
+        value: 280.0
+        units: N·m
+        method: Static & dynamic 3PB, unembalmed (Nyquist 1985, SAE 851728)
+    - reference_value:
+        quantity: Tibia mid-shaft — Fracture bending moment F / M [M]
+        text: ~280 / ~320
+        value: 320.0
+        units: N·m
+        method: Static & dynamic 3PB, unembalmed (Nyquist 1985, SAE 851728)
+    - citation:
+        url: https://saemobilus.sae.org/content/851728
+    tibia_failure_force_range:
+    - description: Tibia — Failure force range
+    - reference_value:
+        quantity: Tibia — Failure force range
+        text: 1.19-7.07
+        min: 1.19
+        max: 7.07
+        units: kN
+        method: Assorted PMHS leg impacts (ESV)
+    - citation:
+        url: https://www-nrd.nhtsa.dot.gov/pdf/esv/esv17/Proceed/00025.pdf
+    tibia_cadaveric_mean_fracture_force_10_pct_risk:
+    - description: Tibia (cadaveric) — Mean fracture force; 10% risk
+    - reference_value:
+        quantity: Tibia (cadaveric) — Mean fracture force; 10% risk [value 1 of 2]
+        text: 4889; 3386
+        value: 4889.0
+        units: N
+        method: 3PB, vs synthetic (Cameron 2020)
+    - reference_value:
+        quantity: Tibia (cadaveric) — Mean fracture force; 10% risk [value 2 of 2]
+        text: 4889; 3386
+        value: 3386.0
+        units: N
+        method: 3PB, vs synthetic (Cameron 2020)
+    - citation:
+        url: https://ir.lib.uwo.ca/boneandjointpub/1073
+    leg_dynamic_vs_qs_strength:
+    - description: Leg — Dynamic vs QS strength
+    - reference_value:
+        quantity: Leg — Dynamic vs QS strength
+        text: +69% dynamic
+        method: Schreiber, UVA thesis
+    - citation:
+        url: https://libraetd.lib.virginia.edu/public_view/tb09j6941
+    tibiofemoral_knee_fracture_load_single_repeated:
+    - description: Tibiofemoral (knee) — Fracture load single / repeated
+    - reference_value:
+        quantity: Tibiofemoral (knee) — Fracture load single / repeated [33% freq]
+        text: 5.8 ± 1.5 (33% freq) / 8.0 ± 1.8
+        value: 5.8
+        sd: 1.5
+        units: kN
+        method: Flexed knee impacts
+    - reference_value:
+        quantity: Tibiofemoral (knee) — Fracture load single / repeated [repeated]
+        text: 5.8 ± 1.5 (33% freq) / 8.0 ± 1.8
+        value: 8.0
+        sd: 1.8
+        units: kN
+        method: Flexed knee impacts
+    - citation:
+        url: https://deepblue.lib.umich.edu/bitstream/2027.42/33139/1/0000525.pdf
+    forearm_distal_radius_48_pmhs_gt_65_y_mean_impact_force:
+    - description: Forearm (distal radius), 48 PMHS >= 65 y — Mean impact force
+    - reference_value:
+        quantity: Forearm (distal radius), 48 PMHS >= 65 y — Mean impact force
+        text: '2.26'
+        value: 2.26
+        units: kN
+        method: Frykman 1967 (secondary)
+        verification: secondary
+    - citation:
+        url: https://arxiv.org/pdf/1807.03143
+    distal_radius_forward_fall_sim_peak_fracture_force:
+    - description: Distal radius, forward-fall sim — Peak fracture force
+    - reference_value:
+        quantity: Distal radius, forward-fall sim — Peak fracture force
+        text: 2.5 ± 1.3
+        value: 2.5
+        sd: 1.3
+        units: kN
+        method: Dynamic, n=8; off-axis 29% lower than axial
+    - citation:
+        url: https://rcastoragev2.blob.core.windows.net/2a72908a8005821ee311e9ae418e44c2/PMC6451781.pdf
+    radial_head_axial_failure:
+    - description: Radial head — Axial failure
+    - reference_value:
+        quantity: Radial head — Axial failure
+        text: 2.56 (1.30-7.32)
+        value: 2.56
+        min: 1.3
+        max: 7.32
+        units: kN
+        method: Axial compression
+    - citation:
+        url: https://www.springermedizin.de/proximal-radius-fracture-morphology-following-axial-force-impact/16625788
+    metacarpal_porcine_intact_control_3pb_max_load_stiffness:
+    - description: Metacarpal (porcine, intact control) — 3PB max load; stiffness
+    - reference_value:
+        quantity: Metacarpal (porcine, intact control) — 3PB max load; stiffness [value 1 of 2]
+        text: 482.8 ± 104.8; 122 N/mm
+        value: 482.8
+        sd: 104.8
+        units: N
+        method: 3PB (Sci World J 2011)
+    - reference_value:
+        quantity: Metacarpal (porcine, intact control) — 3PB max load; stiffness [value 2 of 2]
+        text: 482.8 ± 104.8; 122 N/mm
+        value: 122.0
+        units: N/mm
+        method: 3PB (Sci World J 2011)
+    - citation:
+        url: https://doaj.org/article/2656240821f14f24a239a3ff9013d041
+    metacarpal_neck_human_fixed_imn_vs_k_wire_ltf:
+    - description: Metacarpal neck, human, fixed — IMN vs K-wire LTF
+    - reference_value:
+        quantity: Metacarpal neck, human, fixed — IMN vs K-wire LTF [Metacarpal neck, human, fixed — IMN]
+        text: 546 vs 154
+        value: 546.0
+        units: N
+        method: 3PB, fixation constructs (not intact)
+    - reference_value:
+        quantity: Metacarpal neck, human, fixed — IMN vs K-wire LTF [K-wire LTF]
+        text: 546 vs 154
+        value: 154.0
+        units: N
+        method: 3PB, fixation constructs (not intact)
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9806540
+    s5th_metacarpal_boxer_primes_intact_human:
+    - description: 5th metacarpal ("boxer's") intact human — —
+    - reference_value:
+        quantity: 5th metacarpal ("boxer's") intact human — —
+        text: Not found (88-bone native-strength study exists, abstract gives only ratios)
+        method: 3PB
+    - citation:
+        url: https://orthobullets.com/evidence/35803782
+  prose_values:
+    data:
+    - description: Values given in the prose lists of b6_tissue_resistance.md rather than in its tables.
+    skull_rate_dependence:
+    - description: Skull dynamic vs quasi-static loading (6, modelling notes).
+    - reference_value:
+        quantity: Dynamic / quasi-static fracture force
+        text: dynamic force ~1.9x QS force
+        value: 1.9
+        units: ratio
+    - reference_value:
+        quantity: Dynamic / quasi-static stiffness
+        text: stiffness ~5x
+        value: 5.0
+        units: ratio
+    temporoparietal_fracture_pressure:
+    - description: Temporoparietal fracture pressure by impactor area (6, modelling notes).
+    - reference_value:
+        quantity: Fracture pressure, 5 cm^2 impactor
+        text: 5 kN at 5 cm^2 (pressure ~10 MPa)
+        value: 10.0
+        units: MPa
+    - reference_value:
+        quantity: Fracture pressure, 52 cm^2 impactor
+        text: 12.5 kN at 52 cm^2 (pressure ~2.4 MPa)
+        value: 2.4
+        units: MPa
+    cadaver_tolerance_variation:
+    - description: Cadaver coefficient of variation in tolerances (6, modelling notes).
+    - reference_value:
+        quantity: Cadaver coefficient of variation
+        text: cadaver CVs 20-60%
+        min: 20.0
+        max: 60.0
+        units: '%'

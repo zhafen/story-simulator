@@ -86,6 +86,7 @@ def pop_event(registrar: Registrar) -> str | None:
     Components
     ----------
     - how: How is the next thing to happen chosen?
+    - how_parent: story_sim_core_event_choice
     """
     if "event" not in registrar.registry.component_types:
         return None
@@ -114,6 +115,7 @@ def is_event_valid(registrar: Registrar, alias: str) -> bool:
     Components
     ----------
     - how: How are stale events skipped?
+    - how_parent: story_sim_core_event_choice
     """
     return registrar.get_entity_id(alias) is not None
 
@@ -131,6 +133,7 @@ def advance_clock(registrar: Registrar, alias: str) -> float:
     Components
     ----------
     - how: How does world time move?
+    - how_parent: story_sim_core_world_time
     """
     entity_id = registrar.get_entity_id(alias)
     if entity_id is None:
@@ -170,6 +173,7 @@ def _next_time_stamp(registrar: Registrar) -> float:
     Components
     ----------
     - how: How do writes get the right world time?
+    - how_parent: story_sim_core_world_time
     """
     df = registrar.safe_view("world_clock.value").to_pandas()
     if df.empty:
@@ -193,6 +197,7 @@ def _yaml_files(directory: Path) -> list[Path]:
     Components
     ----------
     - how: How are a save's YAML sources found?
+    - how_parent: story_sim_core_save_sources
     """
     return sorted(f for pattern in ("*.yaml", "*.yml") for f in directory.rglob(pattern))
 
@@ -203,6 +208,7 @@ def _seed_save_dir(save_dir: Path, scenario_dir: Path) -> None:
     Components
     ----------
     - how: How does a new save get starting data?
+    - how_parent: story_sim_core_saves
     """
     if save_dir.resolve() == scenario_dir.resolve():
         return
@@ -221,6 +227,7 @@ def _is_local_dsn(dsn: str) -> bool:
     Components
     ----------
     - how: How is auto-starting Postgres judged safe or not?
+    - how_parent: story_sim_core_local_postgres
     """
     return urllib.parse.urlparse(dsn).hostname in ("localhost", "127.0.0.1", "::1", None)
 
@@ -231,6 +238,7 @@ def _can_connect(dsn: str) -> str | None:
     Components
     ----------
     - how: How is reachability checked?
+    - how_parent: story_sim_core_database
     """
     try:
         with psycopg.connect(dsn, connect_timeout=3):
@@ -251,6 +259,7 @@ def _start_local_postgres() -> None:
     Components
     ----------
     - how: How is a stopped local database brought up?
+    - how_parent: story_sim_core_local_postgres
     """
     for cmd in (["service", "postgresql", "start"], ["pg_ctlcluster", "16", "main", "start"]):
         if shutil.which(cmd[0]) is None:
@@ -276,6 +285,7 @@ def _ensure_default_dev_password() -> None:
     Components
     ----------
     - how: How does a fresh local install accept the default DSN?
+    - how_parent: story_sim_core_local_postgres
     """
     alter_sql = "ALTER USER postgres WITH PASSWORD 'postgres';"
     for cmd in (
@@ -305,6 +315,7 @@ def _ensure_postgres_running() -> None:
     Components
     ----------
     - how: How is a reachable database guaranteed?
+    - how_parent: story_sim_core_database
     """
     __iacs__ = {"solution of": "story_simulator_mission.dev_db_bootstrap"}
     dsn = resolve_database_dsn()
@@ -343,6 +354,7 @@ def _ensure_postgres_schema(save_dir: Path) -> None:
     Components
     ----------
     - how: How does a brand-new save get a namespace?
+    - how_parent: story_sim_core_database
     """
     schema = registry_schema_name(save_dir)
     with psycopg.connect(resolve_database_dsn(), autocommit=True) as con:
@@ -421,6 +433,7 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
     Components
     ----------
     - how: How is an event's outcome decided?
+    - how_parent: story_sim_core_event_handling
     """
     request = JudgmentRequest(
         prompt=(
@@ -460,6 +473,7 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     Components
     ----------
     - how: How do consequences get scheduled?
+    - how_parent: story_sim_core_event_handling
     """
     request = JudgmentRequest(
         prompt=(
@@ -493,6 +507,7 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     Components
     ----------
     - how: How is one event handled end to end?
+    - how_parent: story_sim_core_event_handling
     """
     end_time = advance_clock(registrar, alias)
     registrar.update(
@@ -555,6 +570,7 @@ async def _run_event_loop(
     Components
     ----------
     - how: How does the loop keep going?
+    - how_parent: story_sim_core_simulation
     """
     if resume_alias is not None:
         assert replay is not None
@@ -614,6 +630,7 @@ def _save_pending(registrar: Registrar, alias: str, answers: list[str], is_check
     Components
     ----------
     - how: How is pause state stored without process memory?
+    - how_parent: story_sim_core_host_round_trip
     """
     entity = {alias: [{"pending_resolution": {"answers": json.dumps(answers), "is_checkpoint": is_checkpoint}}]}
     registrar.update(
@@ -634,6 +651,7 @@ def _load_pending(registrar: Registrar, resume_token: str) -> tuple[str, list[st
     Components
     ----------
     - how: How is pause state recovered?
+    - how_parent: story_sim_core_host_round_trip
     """
     raw_answers = registrar.safe_view_current("pending_resolution.answers", resume_token).to_scalar()
     if raw_answers is None:
@@ -653,6 +671,7 @@ def _resolve_args(
     Components
     ----------
     - how: How are bad resume calls rejected?
+    - how_parent: story_sim_core_host_round_trip
     """
     if resume_token is None:
         if answer is not None:
@@ -681,6 +700,7 @@ def _wrap_loop_result(
     Components
     ----------
     - how: How does the host get a consistent result shape?
+    - how_parent: story_sim_core_host_round_trip
     """
     if alias is None:
         return {"status": "done", "narration": prompt}
@@ -726,6 +746,7 @@ def start_world(
     Components
     ----------
     - how: How is a save opened or created?
+    - how_parent: story_sim_core_saves
     """
     save_dir_path = Path(save_dir)
     scenario_path = Path(scenario_dir) if scenario_dir else DEFAULT_WORLD_DIR
@@ -808,6 +829,7 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     Components
     ----------
     - how: How is a pause/resume round trip driven?
+    - how_parent: story_sim_core_host_round_trip
     """
     registrar = registrar_sessions.get_registrar(session)
     resume_alias, replay = _resolve_args(registrar, resume_token, answer)
@@ -823,5 +845,6 @@ def check_collisions(session, alias: str, x: float | None = None, y: float | Non
     Components
     ----------
     - how: How are overlaps found in the session's world?
+    - how_parent: story_sim_core_event_handling
     """
     return physics.check_collisions(registrar_sessions.get_registrar(session), alias, x, y, z)

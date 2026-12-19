@@ -28,6 +28,7 @@ def test_host_raises_needs_external_input():
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_host_tests
     """
     replay = TurnReplay(answers=[])
     with pytest.raises(NeedsExternalInput) as exc_info:
@@ -41,7 +42,12 @@ def test_host_needs_external_input_carries_the_requests_own_origin():
     """`origin` (which function -- e.g. resolve_event vs. plan_events --
     constructed this request) rides along on the raised exception, so a
     caller (or a future host-facing status field) can see which call
-    site is actually waiting on an answer."""
+    site is actually waiting on an answer.
+
+    Components
+    ----------
+    - how_parent: story_sim_resolve_host_tests
+    """
     replay = TurnReplay(answers=[])
     with pytest.raises(NeedsExternalInput) as exc_info:
         asyncio.run(
@@ -59,6 +65,7 @@ def test_keyed_subagent_answers_inline_without_raising(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_keyed_tests
     """
     async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
@@ -86,6 +93,7 @@ def test_keyed_subagent_receives_the_requests_own_origin(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_keyed_tests
     """
     captured = {}
 
@@ -120,6 +128,7 @@ def test_keyed_subagent_answer_is_cached_into_replay_answers(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_keyed_tests
     """
     async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
@@ -159,6 +168,7 @@ def test_keyed_subagent_checks_in_once_deadline_passes(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_keyed_tests
     """
     called = False
 
@@ -202,6 +212,7 @@ def test_checkpoint_pause_leaves_call_index_untouched_for_resume(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resume_answer_tests
     """
     calls = []
 
@@ -246,6 +257,7 @@ def test_keyed_subagent_within_budget_still_answers_inline(monkeypatch):
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_keyed_tests
     """
     async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
@@ -273,6 +285,10 @@ def _pending_registrar():
     from shorthand inference alone, which -- unlike the real declared
     `bool` field -- round-trips as the *string* "False"/"True", not a
     real boolean (Python's `bool("False")` is `True`).
+
+    Components
+    ----------
+    - how_parent: story_sim_pending_storage_tests
     """
     from emc2p.registrar import Registrar
     from story_simulator.config import MANIFEST_DIR
@@ -286,6 +302,10 @@ def _pending_registrar():
 def test_resolve_args_discards_checkpoint_answer_instead_of_banking_it():
     """`_resolve_args`'s half of the `is_checkpoint` fix: a checkpoint's
     "continue" reply must not enter `TurnReplay`'s answer bank.
+
+    Components
+    ----------
+    - how_parent: story_sim_resume_answer_tests
     """
     from story_simulator.core import _resolve_args, _save_pending
 
@@ -304,7 +324,12 @@ def test_resolve_args_discards_checkpoint_answer_instead_of_banking_it():
 @pytest.mark.slow
 def test_resolve_args_banks_an_ordinary_pauses_answer_normally():
     """The non-checkpoint case is unchanged: an ordinary host/subagent/human
-    pause's answer is real content and belongs in the bank."""
+    pause's answer is real content and belongs in the bank.
+
+    Components
+    ----------
+    - how_parent: story_sim_resume_answer_tests
+    """
     from story_simulator.core import _resolve_args, _save_pending
 
     registrar = _pending_registrar()
@@ -320,6 +345,10 @@ def test_save_pending_resume_token_is_just_the_alias():
     be a short, already-known-safe identifier, not an encoded blob the
     connected model has to relay back byte-for-byte -- see
     `_save_pending`'s own docstring.
+
+    Components
+    ----------
+    - how_parent: story_sim_pending_storage_tests
     """
     from story_simulator.core import _save_pending
 
@@ -330,7 +359,12 @@ def test_save_pending_resume_token_is_just_the_alias():
 
 @pytest.mark.slow
 def test_load_pending_round_trips_answers_and_checkpoint_flag():
-    """Load pending round trips answers and checkpoint flag."""
+    """Load pending round trips answers and checkpoint flag.
+
+    Components
+    ----------
+    - how_parent: story_sim_pending_storage_tests
+    """
     from story_simulator.core import _load_pending, _save_pending
 
     registrar = _pending_registrar()
@@ -345,7 +379,12 @@ def test_load_pending_round_trips_answers_and_checkpoint_flag():
 def test_load_pending_raises_clear_error_for_unknown_alias():
     """No `pending_resolution` row for this alias (a tampered/invented
     resume_token, or one from a different world) must raise a clear,
-    actionable error -- not a raw decode crash (see issue #75)."""
+    actionable error -- not a raw decode crash (see issue #75).
+
+    Components
+    ----------
+    - how_parent: story_sim_pending_storage_tests
+    """
     from story_simulator.core import _load_pending
 
     registrar = _pending_registrar()
@@ -360,6 +399,7 @@ def test_unknown_responder_raises_value_error():
     ----------
     - tests:
           value: TurnReplay.resolve
+    - how_parent: story_sim_resolve_host_tests
     """
     replay = TurnReplay(answers=[])
     with pytest.raises(ValueError):

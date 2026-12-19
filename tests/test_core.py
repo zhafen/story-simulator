@@ -33,14 +33,24 @@ def _registrar_from_yaml(yaml_text: str) -> Registrar:
 
 
 def test_pop_event_returns_none_with_no_event_component():
-    """Pop event returns none with no event component."""
+    """Pop event returns none with no event component.
+
+    Components
+    ----------
+    - how_parent: story_sim_due_event_tests
+    """
     registrar = _registrar_from_yaml("thing:\n    - description: Just a thing.\n")
     assert pop_event(registrar) is None
 
 
 def test_pop_event_finds_a_scheduled_event_with_no_event_state_row_yet():
     """event_state is optional for pop_event's own purposes -- an event with
-    start_time/duration set is a candidate regardless of its lifecycle state."""
+    start_time/duration set is a candidate regardless of its lifecycle state.
+
+    Components
+    ----------
+    - how_parent: story_sim_due_event_tests
+    """
     registrar = _registrar_from_yaml(
         "gizmo_event:\n"
         "    - event:\n"
@@ -52,7 +62,12 @@ def test_pop_event_finds_a_scheduled_event_with_no_event_state_row_yet():
 
 def test_pop_event_returns_soonest_end_time():
     """end_time is start_time + duration, not either alone -- the later-
-    starting, shorter event here actually has the earlier end_time."""
+    starting, shorter event here actually has the earlier end_time.
+
+    Components
+    ----------
+    - how_parent: story_sim_due_event_tests
+    """
     registrar = _registrar_from_yaml(
         "ball_event:\n"
         "    - event:\n"
@@ -69,6 +84,10 @@ def test_pop_event_returns_soonest_end_time():
 def test_pop_event_excludes_events_missing_start_time_or_duration():
     """An event not yet fully scheduled (either field still null) isn't a
     candidate, even if its event_state row already exists (e.g. "not started").
+
+    Components
+    ----------
+    - how_parent: story_sim_due_event_tests
     """
     registrar = _registrar_from_yaml(
         "scheduled_event:\n"
@@ -85,7 +104,12 @@ def test_pop_event_excludes_events_missing_start_time_or_duration():
 
 
 def test_pop_event_treats_complete_as_permanently_done():
-    """Pop event treats complete as permanently done."""
+    """Pop event treats complete as permanently done.
+
+    Components
+    ----------
+    - how_parent: story_sim_finished_event_tests
+    """
     registrar = _registrar_from_yaml(
         "finished_event:\n"
         "    - event:\n"
@@ -98,7 +122,12 @@ def test_pop_event_treats_complete_as_permanently_done():
 
 
 def test_pop_event_treats_interrupted_as_permanently_done_too():
-    """Pop event treats interrupted as permanently done too."""
+    """Pop event treats interrupted as permanently done too.
+
+    Components
+    ----------
+    - how_parent: story_sim_finished_event_tests
+    """
     registrar = _registrar_from_yaml(
         "cut_short_event:\n"
         "    - event:\n"
@@ -159,7 +188,12 @@ def test_update_registry_backfills_time_for_a_scenario_local_time_dimension_fiel
 
 
 def test_pop_event_skips_a_terminal_event_in_favor_of_a_pending_one():
-    """Pop event skips a terminal event in favor of a pending one."""
+    """Pop event skips a terminal event in favor of a pending one.
+
+    Components
+    ----------
+    - how_parent: story_sim_finished_event_tests
+    """
     registrar = _registrar_from_yaml(
         "finished_event:\n"
         "    - event:\n"

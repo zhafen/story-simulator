@@ -40,6 +40,7 @@ def resolve_database_dsn() -> str:
     Components
     ----------
     - how: How is the database connection string chosen?
+    - how_parent: story_sim_config_database
     """
     return os.environ.get("STORY_SIM_DATABASE_DSN") or DEFAULT_DATABASE_DSN
 
@@ -59,6 +60,7 @@ def registry_schema_name(save_dir: Path) -> str:
     Components
     ----------
     - how: How do saves avoid colliding in one database?
+    - how_parent: story_sim_config_database
     """
     digest = hashlib.sha256(str(Path(save_dir).resolve()).encode()).hexdigest()
     return f"save_{digest[:24]}"
@@ -79,6 +81,7 @@ def registry_url(save_dir: Path) -> str:
     Components
     ----------
     - how: How does the registrar connect to a save's schema?
+    - how_parent: story_sim_config_database
     """
     __iacs__ = {"solution of": "story_simulator_mission.concurrent_readable_registry"}
     dsn = resolve_database_dsn()
@@ -101,6 +104,7 @@ def resolve_anthropic_api_key() -> str | None:
     Components
     ----------
     - how: How is story-simulator's own Anthropic key found?
+    - how_parent: story_sim_config_judgment
     """
     return os.environ.get("STORY_SIM_ANTHROPIC_API_KEY") or None
 
@@ -156,6 +160,7 @@ def event_responder() -> str:
     Components
     ----------
     - how: How is the responder chosen?
+    - how_parent: story_sim_config_judgment
     """
     value = os.environ.get("STORY_SIM_RESPONDER", "host")
     if value not in _EVENT_RESPONDERS:
@@ -176,6 +181,7 @@ def keyed_subagent_model() -> str:
     Components
     ----------
     - how: How is the in-process responder's LLM chosen?
+    - how_parent: story_sim_config_keyed_subagent
     """
     return os.environ.get("STORY_SIM_SUBAGENT_MODEL", DEFAULT_KEYED_SUBAGENT_MODEL)
 
@@ -191,6 +197,7 @@ def keyed_subagent_time_budget_seconds() -> float:
     Components
     ----------
     - how: How is unattended running bounded?
+    - how_parent: story_sim_config_keyed_subagent
     """
     return float(
         os.environ.get(

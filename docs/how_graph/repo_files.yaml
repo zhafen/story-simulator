@@ -19,13 +19,13 @@ story_sim_agent_instructions:
     - description: Working rules for AI coding assistants and narrators.
     - source_file: CLAUDE.md
     - how: How do AI assistants learn the story-simulator working rules?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_ai_assistant_setup
 
 story_sim_agent_setup:
     - description: Claude Code settings and session-start hook.
     - source_file: .claude
     - how: How do AI coding sessions in story-simulator get permissions and a ready environment?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_ai_assistant_setup
 
 story_sim_mcp_config:
     - description: The MCP server entry used by AI sessions opened in the repo, and the sample environment file.
@@ -38,40 +38,40 @@ story_sim_ci:
     - description: GitHub workflows, issue templates and the PR template.
     - source_file: .github
     - how: How is every push tested and every issue or PR filed with the needed details?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_commit_checks
 
 story_sim_pre_commit_hook:
     - description: The git pre-commit hook.
     - source_file: .githooks
     - how: How are the checks run automatically before each commit?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_commit_checks
 
 story_sim_package_config:
     - description: Package metadata, dependencies, tool settings and the pinned interpreter.
     - source_file: pyproject.toml
     - source_file: .python-version
     - how: How is story-simulator installed and the dependencies declared?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_local_setup
 
 story_sim_dependency_lock:
     - description: Exact resolved dependency versions.
     - source_file: uv.lock
     - how: How are installs made reproducible?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_local_setup
 
 story_sim_editor_and_ignore_settings:
     - description: Editor settings and files git leaves untracked.
     - source_file: .vscode
     - source_file: .gitignore
     - how: How are local editor setup and generated files kept consistent and out of commits?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_local_setup
 
 story_sim_architecture_docs:
     - description: Prose architecture notes.
     - source_file: docs/architecture.md
     - source_file: docs/architecture
     - how: How does a contributor understand the moving parts in prose?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_world_state
 
 story_sim_project_records:
     - description: Project history, research notes and the database reset log.
@@ -79,7 +79,7 @@ story_sim_project_records:
     - source_file: docs/manifest/research.yaml
     - source_file: RESET_LOG.md
     - how: How are past decisions, findings and resets remembered?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_readme
 
 story_sim_graph_tooling:
     - description: The joined how-graph build and audit script, and the graph's own data.
@@ -87,10 +87,62 @@ story_sim_graph_tooling:
     - source_file: docs/how_graph
     - source_file: docs/how_graph_joins
     - how: How are the three projects' needs drawn and checked as one tree?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_graph_upkeep
 
 story_sim_shelved:
     - description: Shelved character, NPC, terrain and spatial-perception code with tests.
     - source_file: shelved
     - how: How is paused feature work kept ready to revive?
     - how_parent: story_sim_development_tooling
+
+# ---------------------------------------------------------------------------
+# Combat system design work (research, draft rules, prototype simulator,
+# plots and a replay viewer); design-time material, not runtime code.
+# ---------------------------------------------------------------------------
+
+story_sim_combat_design:
+    - description: Research, draft rules and prototypes for an energy-based combat system, worked out before any runtime code.
+    - how: How are fights planned from physical first principles before implementation?
+    - how_parent: story_sim_physical_mechanics
+
+story_sim_combat_reference_data:
+    - description: Measured and literature values from the docs/research reports (strike energies, reaction times, power output, injury thresholds, wall and tissue resistance, collisions, restitution, strike trajectories and gait), stored as EC data in docs/research/data, one file per report.
+    - source_file: docs/research/data
+    - how: How are combat parameters grounded in measured human and material values?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_research_reports:
+    - description: The narrative research reports behind the reference data, with methods, sources, caveats and verification flags.
+    - source_file: docs/research
+    - how: How were the measured values gathered, sourced and qualified?
+    - how_parent: story_sim_combat_reference_data
+
+story_sim_combat_rules_drafts:
+    - description: Draft combat rules, design notes, kinematics derivations and hand-played encounter logs.
+    - source_file: docs/combat/rules.md
+    - source_file: docs/combat/design_notes.md
+    - source_file: docs/combat/power_law_force_kinematics.md
+    - source_file: docs/combat/encounter_player_vs_tdtfb.md
+    - source_file: docs/combat/encounter_player_vs_3tdtfb.md
+    - source_file: docs/combat/encounter_player_vs_3tdtfb_v2.md
+    - how: How are tentative fight mechanics and playtest decisions written down?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_prototype_sim:
+    - description: A small 2-D simulator of steps, strikes and collisions, with the drivers, prompts and recorded state used to play encounters.
+    - source_file: docs/combat/sim
+    - how: How are draft combat rules tried out numerically?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_plots:
+    - description: Plot scripts and rendered figures comparing movement and strike models with measured values, plus top-down encounter frames.
+    - source_file: docs/combat/plots
+    - source_file: docs/combat/frames
+    - how: How are movement and strike models compared visually against measurements?
+    - how_parent: story_sim_combat_design
+
+story_sim_combat_replay_ui:
+    - description: A single-page replay viewer for recorded encounters, built from a template plus recorded simulation data.
+    - source_file: docs/combat/ui
+    - how: How is a recorded encounter replayed and inspected over time?
+    - how_parent: story_sim_combat_design

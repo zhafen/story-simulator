@@ -20,7 +20,12 @@ HOOK = Path(__file__).resolve().parents[1] / "scripts" / "check-pr-size.sh"
 
 
 def _run_hook(cwd):
-    """Run the hook in `cwd`, capturing output."""
+    """Run the hook in `cwd`, capturing output.
+
+    Components
+    ----------
+    - how_parent: story_sim_pr_size_hook_harness
+    """
     return subprocess.run(
         ["bash", str(HOOK)],
         cwd=cwd,
@@ -31,7 +36,12 @@ def _run_hook(cwd):
 
 
 def _git(*args, cwd):
-    """Run a git command in `cwd`, failing on error."""
+    """Run a git command in `cwd`, failing on error.
+
+    Components
+    ----------
+    - how_parent: story_sim_pr_size_hook_harness
+    """
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
 
 
@@ -39,7 +49,12 @@ def _git(*args, cwd):
 def git_repo(tmp_path):
     """A throwaway repo with an origin/main ref at its initial commit,
     so the hook has a base to diff against -- no real remote needed,
-    the hook only ever calls git rev-parse/merge-base on it."""
+    the hook only ever calls git rev-parse/merge-base on it.
+
+    Components
+    ----------
+    - how_parent: story_sim_pr_size_hook_harness
+    """
     repo = tmp_path / "repo"
     repo.mkdir()
     _git("init", "-q", "-b", "main", cwd=repo)

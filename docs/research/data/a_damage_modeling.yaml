@@ -1,0 +1,324 @@
+# EC reference data extracted from docs/research/a_damage_modeling.md; see that report for context.
+combat_ref_a_damage_modeling:
+  data:
+  - description: Reference values from docs/research/a_damage_modeling.md (Part A — How impact damage
+      is modeled in practice).
+  appendix_part_b_values_found_incidentally_see_sibling_files:
+    data:
+    - description: Appendix — Part B values found incidentally (see sibling files for full tables) (table
+        at line 211 of a_damage_modeling.md).
+    olympic_straight_punch_force_v_m_eff:
+    - description: 'Olympic straight punch: force / v / m_eff'
+    - reference_value:
+        quantity: 'Olympic straight punch: force / v / m_eff [Olympic straight punch: force]'
+        text: 3427 / 9.14 ± 2.06 / 2.9 ± 2.0
+        value: 3427.0
+        units: N / m/s / kg
+        method: Hybrid III + high-speed video
+    - reference_value:
+        quantity: 'Olympic straight punch: force / v / m_eff [v]'
+        text: 3427 / 9.14 ± 2.06 / 2.9 ± 2.0
+        value: 9.14
+        sd: 2.06
+        units: N / m/s / kg
+        method: Hybrid III + high-speed video
+    - reference_value:
+        quantity: 'Olympic straight punch: force / v / m_eff [m_eff]'
+        text: 3427 / 9.14 ± 2.06 / 2.9 ± 2.0
+        value: 2.9
+        sd: 2.0
+        units: N / m/s / kg
+        method: Hybrid III + high-speed video
+    - citation:
+        title: Walilko 2005
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    straight_punch_ke_derived:
+    - description: ⇒ straight punch KE (derived)
+    - reference_value:
+        quantity: ⇒ straight punch KE (derived)
+        text: ~120 (≈40–200)
+        value: 120.0
+        units: J
+        method: ½ m_eff v²
+        verification: derived
+    - citation:
+        title: derived from above
+    olympic_punch_head_response:
+    - description: Olympic punch head response
+    - reference_value:
+        quantity: Olympic punch head response [value 1 of 2]
+        text: 58 ± 13 g; 6343 ± 1789 rad/s²
+        value: 58.0
+        sd: 13.0
+        units: g
+        method: Hybrid III
+    - reference_value:
+        quantity: Olympic punch head response [value 2 of 2]
+        text: 58 ± 13 g; 6343 ± 1789 rad/s²
+        value: 6343.0
+        sd: 1789.0
+        units: rad/s²
+        method: Hybrid III
+    - citation:
+        title: Walilko 2005
+    olympic_hook:
+    - description: Olympic hook
+    - reference_value:
+        quantity: Olympic hook
+        text: 4405 ± 2318 N; Δv 11.0 ± 3.4 m/s; 71 ± 32 g; 9306 ± 4485 rad/s²
+        method: Hybrid III
+    - citation:
+        title: Viano 2005
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3944542
+    pro_heavyweight_punch:
+    - description: Pro heavyweight punch
+    - reference_value:
+        quantity: Pro heavyweight punch
+        text: 4096 N peak (method range 3600–4600), 8.9 m/s, 53 g on 7 kg target
+        method: Ballistic pendulum
+    - citation:
+        title: Atha 1985
+        url: https://pubmed.ncbi.nlm.nih.gov/3936571/
+    kicks_all_types:
+    - description: Kicks, all types
+    - reference_value:
+        quantity: Kicks, all types [value 1 of 2]
+        text: 123–9015 N; foot 5.2–18.3 m/s (roundhouse fastest, side kick strongest)
+        min: 123.0
+        max: 9015.0
+        units: N
+        method: Systematic review, mixed methods
+    - reference_value:
+        quantity: Kicks, all types [foot]
+        text: 123–9015 N; foot 5.2–18.3 m/s (roundhouse fastest, side kick strongest)
+        min: 5.2
+        max: 18.3
+        units: m/s
+        method: Systematic review, mixed methods
+    - citation:
+        title: Sports 2024
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023
+    roundhouse_back_kick_force:
+    - description: Roundhouse / back kick force
+    - reference_value:
+        quantity: Roundhouse / back kick force [Roundhouse]
+        text: 8252 ± 720 / 8023 ± 836
+        value: 8252.0
+        sd: 720.0
+        units: N
+        method: Force transducer (Chiu 2007, cited)
+    - reference_value:
+        quantity: Roundhouse / back kick force [back kick force]
+        text: 8252 ± 720 / 8023 ± 836
+        value: 8023.0
+        sd: 836.0
+        units: N
+        method: Force transducer (Chiu 2007, cited)
+    - citation:
+        title: JSSM 2009
+        url: https://www.jssm.org/jssm-08-CSSI3-13.xml>Fulltext
+    tkd_turning_kick_low_force_setup:
+    - description: TKD turning kick (low-force setup)
+    - reference_value:
+        quantity: TKD turning kick (low-force setup) [value 1 of 2]
+        text: 292 ± 54 N; toe 13.4 ± 1.6 m/s
+        value: 292.0
+        sd: 54.0
+        units: N
+        method: Instrumented bag
+    - reference_value:
+        quantity: TKD turning kick (low-force setup) [toe]
+        text: 292 ± 54 N; toe 13.4 ± 1.6 m/s
+        value: 13.4
+        sd: 1.6
+        units: m/s
+        method: Instrumented bag
+    - citation:
+        title: ITKD study
+        url: https://www.members.itkd.co.nz/reference/essays/12-study_of_turning_kick.pdf
+    concussion_risk_25_50_80_pct:
+    - description: Concussion risk 25/50/80%
+    - reference_value:
+        quantity: Concussion risk 25/50/80%
+        text: 66 g+4600, 82 g+5900, 106 g+7900
+        units: g, rad/s²
+        method: FE reconstruction (Zhang)
+    - citation:
+        title: PMC9652163
+        url: https://pmc.ncbi.nlm.nih.gov/articles/9652163
+    nfl_concussed_vs_not:
+    - description: NFL concussed vs not
+    - reference_value:
+        quantity: NFL concussed vs not
+        text: 98 ± 28 vs 60 ± 24 g; 6432 ± 1813 vs 4029 ± 1438 rad/s²
+        method: Lab reconstruction w/ Hybrid III
+    - citation:
+        title: Pellman, via same
+    skull_fracture_frontal_cadaver:
+    - description: Skull fracture (frontal, cadaver)
+    - reference_value:
+        quantity: Skull fracture (frontal, cadaver)
+        text: 6.4 → 11.9 kN (quasi-static → 7–8 m/s); energy 28–34 J
+        method: Cadaver drop/impact
+    - citation:
+        title: Yoganandan 1995 via KU Leuven
+        url: https://lirias.kuleuven.be/retrieve/557872
+    femur_axial_limit:
+    - description: Femur axial limit
+    - reference_value:
+        quantity: Femur axial limit [~35% AIS2+ KTH]
+        text: 10 kN (~35% AIS2+ KTH); static fracture avg 8.9 kN
+        value: 10.0
+        units: kN
+        method: Dummy criterion / cadaver
+    - reference_value:
+        quantity: Femur axial limit [static fracture avg]
+        text: 10 kN (~35% AIS2+ KTH); static fracture avg 8.9 kN
+        value: 8.9
+        units: kN
+        method: Dummy criterion / cadaver
+    - citation:
+        title: NHTSA KTH
+        url: https://corpora.tika.apache.org/base/docs/govdocs1/072/072737.pdf
+    - citation:
+        title: Viano 1977
+        url: https://saemobilus.sae.org/papers/considerations-a-femur-injury-criterion-770925
+    cortical_bone_izod_impact_energy:
+    - description: Cortical bone Izod impact energy
+    - reference_value:
+        quantity: Cortical bone Izod impact energy
+        text: 18.8 ± 7.4
+        value: 18.8
+        sd: 7.4
+        units: kJ/m²
+        method: Izod impact
+    - citation:
+        title: IAENG 2011
+        url: https://www.iaeng.org/publication/WCE2011/WCE2011_pp2298-2302.pdf
+    knife_through_skin_simulant:
+    - description: Knife through skin simulant
+    - reference_value:
+        quantity: Knife through skin simulant
+        text: ~0.25
+        value: 0.25
+        units: J
+        method: Biaxial instrumented stab
+    - citation:
+        title: arXiv 0811.3955
+        url: https://arxiv.org/pdf/0811.3955
+    stab_armour_test_energies_hosdb_kr1_2_3:
+    - description: Stab-armour test energies (HOSDB KR1/2/3)
+    - reference_value:
+        quantity: Stab-armour test energies (HOSDB KR1/2/3) [HOSDB KR1]
+        text: 24 / 33 / 43
+        value: 24.0
+        units: J
+        method: Drop tower, ≤7 mm penetration
+    - reference_value:
+        quantity: Stab-armour test energies (HOSDB KR1/2/3) [2]
+        text: 24 / 33 / 43
+        value: 33.0
+        units: J
+        method: Drop tower, ≤7 mm penetration
+    - reference_value:
+        quantity: Stab-armour test energies (HOSDB KR1/2/3) [3]
+        text: 24 / 33 / 43
+        value: 43.0
+        units: J
+        method: Drop tower, ≤7 mm penetration
+    - citation:
+        title: White Rose eprint
+        url: https://eprints.whiterose.ac.uk/id/eprint/92387/1/15.11.30%20-%20HOSDB%20vs%20Utility_FinalAuthorVersion.pdf
+    - citation:
+        title: OJP
+        url: https://www.ojp.gov/library/publications/taking-stab-out-stabbings
+    hic15_limit:
+    - description: HIC15 limit
+    - reference_value:
+        quantity: HIC15 limit [~5% AIS4+]
+        text: 700 (~5% AIS4+)
+        value: 700.0
+        method: Dummy criterion
+    - citation:
+        title: IIHS
+        url: https://iihs-prod.iihs.org/media/dcc9d5d6-c301-4f92-a7b5-dad13ffc7766/6h8G8A/Ratings/Protocols/current/measures_frontal.pdf
+  prose_values:
+    data:
+    - description: Values given in the prose lists of a_damage_modeling.md rather than in its tables.
+    atha_punch_peak_force_by_method:
+    - description: The same Frank Bruno blow measured three ways (A1, representative values).
+    - reference_value:
+        quantity: Peak force, corrected transducer
+        text: 4130 N (corrected transducer)
+        value: 4130.0
+        units: N
+    - reference_value:
+        quantity: Peak force, film
+        text: 3600 N (film)
+        value: 3600.0
+        units: N
+    - reference_value:
+        quantity: Peak force, accelerometer
+        text: 4600 N (accelerometer)
+        value: 4600.0
+        units: N
+    - citation:
+        title: Atha et al. 1985, BMJ
+        url: https://pubmed.ncbi.nlm.nih.gov/3936571/
+    - citation:
+        title: UBC FIB book
+        url: https://wiki.ubc.ca/Documentation:FIB_book/Boxing_Injury_Biomechanics
+    mma_concussive_vs_non_injurious_impacts:
+    - description: MMA bouts with instrumented mouthguards, verified on video (A1).
+    - reference_value:
+        quantity: Peak angular acceleration, concussive vs non-injurious
+        text: about 25% higher
+        value: 25.0
+        units: '% higher'
+    - reference_value:
+        quantity: Head impact power, concussive vs non-injurious
+        text: about 189% higher
+        value: 189.0
+        units: '% higher'
+    - reference_value:
+        quantity: Corpus-callosum mean strain in concussed fighters
+        text: mean strain of 0.27
+        value: 0.27
+        method: Finite-element model
+    - citation:
+        title: Tiernan et al. 2020, PMC10330963
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10330963
+    - citation:
+        title: Ansys summary
+        url: https://www.ansys.com/advantage-magazine/volume-xiv-issue-2-2020/simulating-mma-head-shots
+    iihs_hic_rating_cut_offs:
+    - description: IIHS HIC rating cut-offs (A2).
+    - reference_value:
+        quantity: IIHS HIC rating cut-offs
+        text: 560 / 700 / 840
+        min: 560.0
+        max: 840.0
+    - citation:
+        title: IIHS
+        url: https://iihs-prod.iihs.org/media/dcc9d5d6-c301-4f92-a7b5-dad13ffc7766/6h8G8A/Ratings/Protocols/current/measures_frontal.pdf
+    skull_fracture_50pct_force_thresholds:
+    - description: Reported 50%-risk skull fracture force thresholds (A2).
+    - reference_value:
+        quantity: 50%-risk skull fracture force
+        text: span 1.9–12.5 kN depending on site and impactor
+        min: 1.9
+        max: 12.5
+        units: kN
+    - citation:
+        title: KU Leuven paper
+        url: https://lirias.kuleuven.be/retrieve/557872
+    femur_tolerance_pulse_duration:
+    - description: Femur tolerance rises for pulses shorter than this (A2).
+    - reference_value:
+        quantity: Pulse duration below which femur tolerance rises
+        text: shorter than about 20 ms
+        value: 20.0
+        units: ms
+    - citation:
+        title: Viano 1977, SAE 770925
+        url: https://saemobilus.sae.org/papers/considerations-a-femur-injury-criterion-770925

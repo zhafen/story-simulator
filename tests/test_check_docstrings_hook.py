@@ -19,7 +19,12 @@ HOOK = Path(__file__).resolve().parents[1] / "scripts" / "check-docstrings.sh"
 
 
 def _run_hook(cwd):
-    """Run the hook in `cwd`, capturing output."""
+    """Run the hook in `cwd`, capturing output.
+
+    Components
+    ----------
+    - how_parent: story_sim_docstring_hook_harness
+    """
     return subprocess.run(
         ["bash", str(HOOK)],
         cwd=cwd,
@@ -30,13 +35,23 @@ def _run_hook(cwd):
 
 
 def _git(*args, cwd):
-    """Run a git command in `cwd`, failing on error."""
+    """Run a git command in `cwd`, failing on error.
+
+    Components
+    ----------
+    - how_parent: story_sim_docstring_hook_harness
+    """
     subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
 
 
 @pytest.fixture
 def git_repo(tmp_path):
-    """A throwaway git repo with one empty commit."""
+    """A throwaway git repo with one empty commit.
+
+    Components
+    ----------
+    - how_parent: story_sim_docstring_hook_harness
+    """
     repo = tmp_path / "repo"
     repo.mkdir()
     _git("init", "-q", "-b", "main", cwd=repo)

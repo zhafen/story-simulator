@@ -1,0 +1,358 @@
+# EC reference data extracted from docs/research/restitution_theory.md; see that report for context.
+combat_ref_restitution_theory:
+  data:
+  - description: 'Reference values from docs/research/restitution_theory.md (Coefficient of restitution:
+      how *e* follows from material and geometry).'
+  s4_1_linear_spring_dashpot_kelvin_voigt:
+    data:
+    - description: 4.1 Linear spring–dashpot (Kelvin–Voigt) (table at line 266 of restitution_theory.md).
+    zeta:
+    - description: ζ
+    - reference_value:
+        quantity: e = 0.9
+        text: '0.034'
+        value: 0.034
+        verification: derived
+    - reference_value:
+        quantity: e = 0.7
+        text: '0.11'
+        value: 0.11
+        verification: derived
+    - reference_value:
+        quantity: e = 0.5
+        text: '0.22'
+        value: 0.22
+        verification: derived
+    - reference_value:
+        quantity: e = 0.4
+        text: '0.28'
+        value: 0.28
+        verification: derived
+    - reference_value:
+        quantity: e = 0.3
+        text: '0.36'
+        value: 0.36
+        verification: derived
+    - reference_value:
+        quantity: e = 0.1
+        text: '0.59'
+        value: 0.59
+        verification: derived
+  s5_the_energy_balance_view_e_is_the_fraction_of_relative_ke:
+    data:
+    - description: '5. The energy-balance view: *e* is the fraction of relative KE returned (table at
+        line 355 of restitution_theory.md).'
+    hertz_elastic:
+    - description: Hertz elastic
+    - reference_value:
+        quantity: W_diss / E_rel = 1 − e²
+        text: '0'
+        value: 0.0
+    - reference_value:
+        quantity: Scaling of *e*
+        text: e = 1
+    hunt_crossley:
+    - description: Hunt–Crossley
+    - reference_value:
+        quantity: W_diss / E_rel = 1 − e²
+        text: ≈ (4/3) α v
+    - reference_value:
+        quantity: Scaling of *e*
+        text: 1 − e ∝ v ∝ E^{1/2}
+    kuwabara_kono:
+    - description: Kuwabara–Kono
+    - reference_value:
+        quantity: W_diss / E_rel = 1 − e²
+        text: ≈ 2 C₁ A κ^{2/5} v^{1/5}
+    - reference_value:
+        quantity: Scaling of *e*
+        text: 1 − e ∝ E^{1/10}
+    johnson_plastic_v_v_y:
+    - description: Johnson plastic (v ≫ V_Y)
+    - reference_value:
+        quantity: W_diss / E_rel = 1 − e²
+        text: 1 − C²(V_Y/v)^{1/2}
+    - reference_value:
+        quantity: Scaling of *e*
+        text: e ∝ E^{−1/8}
+    perforation:
+    - description: Perforation
+    - reference_value:
+        quantity: W_diss / E_rel = 1 − e²
+        text: E_fail / E_rel (Recht–Ipson, §6)
+  recommendation_b_series_mixing_a_local_failure_gate:
+    data:
+    - description: 'Recommendation: (b) + series mixing + a local failure gate (borrowing the threshold
+        from (c)) (table at line 606 of restitution_theory.md).'
+    human_torso_soft_tissue:
+    - description: Human torso / soft tissue
+    - reference_value:
+        quantity: e₀
+        text: '0.4'
+        value: 0.4
+        notes: 'Notes: V_Y ~3 m/s matches the onset of thoracic viscous-criterion injury [std]. ζ_KV ≈
+          0.28'
+        verification: std
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '3'
+        value: 3.0
+        units: m/s
+        notes: 'Notes: V_Y ~3 m/s matches the onset of thoracic viscous-criterion injury [std]. ζ_KV ≈
+          0.28'
+        verification: std
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 1×10⁵
+        value: 100000.0
+        units: N/m
+        notes: 'Notes: V_Y ~3 m/s matches the onset of thoracic viscous-criterion injury [std]. ζ_KV ≈
+          0.28'
+        verification: std
+    - reference_value:
+        quantity: H_loc (J, per hit)
+        text: defer to b6. Entity-level H = 1500 J
+        units: J
+        notes: 'Notes: V_Y ~3 m/s matches the onset of thoracic viscous-criterion injury [std]. ζ_KV ≈
+          0.28'
+        verification: std
+    fist_knuckles_bare:
+    - description: Fist / knuckles (bare)
+    - reference_value:
+        quantity: e₀
+        text: '0.4'
+        value: 0.4
+        notes: 'Notes: Bony and stiffer than the torso, so takes about 9% of a torso punch'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '3'
+        value: 3.0
+        units: m/s
+        notes: 'Notes: Bony and stiffer than the torso, so takes about 9% of a torso punch'
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 1×10⁶
+        value: 1000000.0
+        units: N/m
+        notes: 'Notes: Bony and stiffer than the torso, so takes about 9% of a torso punch'
+    - reference_value:
+        quantity: H_loc (J, per hit) [hand fracture, b6]
+        text: ~50–150 (hand fracture, b6)
+        min: 50.0
+        max: 150.0
+        units: J
+        notes: 'Notes: Bony and stiffer than the torso, so takes about 9% of a torso punch'
+    head_skull_over_thin_scalp:
+    - description: Head (skull over thin scalp)
+    - reference_value:
+        quantity: e₀
+        text: '0.5'
+        value: 0.5
+        notes: 'Notes: Stiff, so the striker''s softer part dominates'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '3'
+        value: 3.0
+        units: m/s
+        notes: 'Notes: Stiff, so the striker''s softer part dominates'
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 5×10⁶
+        value: 5000000.0
+        units: N/m
+        notes: 'Notes: Stiff, so the striker''s softer part dominates'
+    - reference_value:
+        quantity: H_loc (J, per hit)
+        text: defer to b4/b6
+        units: J
+        notes: 'Notes: Stiff, so the striker''s softer part dominates'
+    drywall_12_7_mm_gypsum:
+    - description: Drywall (12.7 mm gypsum)
+    - reference_value:
+        quantity: e₀
+        text: '0.3'
+        value: 0.3
+        notes: 'Notes: Crushes, so e falls fast. Perforation is common'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '1'
+        value: 1.0
+        units: m/s
+        notes: 'Notes: Crushes, so e falls fast. Perforation is common'
+    - reference_value:
+        quantity: k (N/m, local contact) [panel flex]
+        text: 2×10⁵ (panel flex)
+        value: 200000.0
+        units: N/m
+        notes: 'Notes: Crushes, so e falls fast. Perforation is common'
+    - reference_value:
+        quantity: H_loc (J, per hit)
+        text: 30–70 hard nose; 122 blunt (C1629 L1, b5)
+        units: J
+        notes: 'Notes: Crushes, so e falls fast. Perforation is common'
+    wood_door_planks_stud_wall:
+    - description: Wood (door, planks, stud wall)
+    - reference_value:
+        quantity: e₀
+        text: '0.5'
+        value: 0.5
+        notes: 'Notes: Splinters near H_loc'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '2'
+        value: 2.0
+        units: m/s
+        notes: 'Notes: Splinters near H_loc'
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 1×10⁶
+        value: 1000000.0
+        units: N/m
+        notes: 'Notes: Splinters near H_loc'
+    - reference_value:
+        quantity: H_loc (J, per hit)
+        text: ~200 per blow for a door (F476); < 474 for a stud wall (b5)
+        units: J
+        notes: 'Notes: Splinters near H_loc'
+    brick_veneer:
+    - description: Brick (veneer)
+    - reference_value:
+        quantity: e₀
+        text: '0.6'
+        value: 0.6
+        notes: 'Notes: Effectively rigid to flesh'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '0.5'
+        value: 0.5
+        units: m/s
+        notes: 'Notes: Effectively rigid to flesh'
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 1×10⁷
+        value: 10000000.0
+        units: N/m
+        notes: 'Notes: Effectively rigid to flesh'
+    - reference_value:
+        quantity: H_loc (J, per hit) [b5]
+        text: 1,700–2,600 (b5)
+        min: 1700.0
+        max: 2600.0
+        units: J
+        notes: 'Notes: Effectively rigid to flesh'
+    concrete_grouted_cmu:
+    - description: Concrete / grouted CMU
+    - reference_value:
+        quantity: e₀
+        text: '0.7'
+        value: 0.7
+        notes: 'Notes: Literal Johnson V_Y is about 1 mm/s; 0.5 is an effective value. Hard-on-hard only'
+    - reference_value:
+        quantity: V_Y (m/s)
+        text: '0.5'
+        value: 0.5
+        units: m/s
+        notes: 'Notes: Literal Johnson V_Y is about 1 mm/s; 0.5 is an effective value. Hard-on-hard only'
+    - reference_value:
+        quantity: k (N/m, local contact)
+        text: 1×10⁸
+        value: 100000000.0
+        units: N/m
+        notes: 'Notes: Literal Johnson V_Y is about 1 mm/s; 0.5 is an effective value. Hard-on-hard only'
+    - reference_value:
+        quantity: H_loc (J, per hit)
+        text: '> 6,800 (b5)'
+        units: J
+        notes: 'Notes: Literal Johnson V_Y is about 1 mm/s; 0.5 is an effective value. Hard-on-hard only'
+  worked_example_3_75_kg_arm_11_3_m_s_into_a_free_75_kg_torso:
+    data:
+    - description: 'Worked example: 3.75 kg arm, 11.3 m/s, into a free 75 kg torso [derived] (table at
+        line 632 of restitution_theory.md).'
+    c_i:
+    - description: c_i
+    - reference_value:
+        quantity: Torso
+        text: '0.909'
+        value: 0.909
+    - reference_value:
+        quantity: Fist
+        text: '0.091'
+        value: 0.091
+    e_i:
+    - description: E_i
+    - reference_value:
+        quantity: Torso
+        text: 207.3 J
+        value: 207.3
+        units: J
+    - reference_value:
+        quantity: Fist
+        text: 20.7 J
+        value: 20.7
+        units: J
+    v_i_2e_i_mu:
+    - description: v_i = √(2E_i/μ)
+    - reference_value:
+        quantity: Torso
+        text: 10.77 m/s
+        value: 10.77
+        units: m/s
+    - reference_value:
+        quantity: Fist
+        text: 3.41 m/s
+        value: 3.41
+        units: m/s
+    e_i_0_4_3_v_i_1_4:
+    - description: e_i = 0.4·(3/v_i)^{1/4}
+    - reference_value:
+        quantity: Torso
+        text: 0.4·0.727 = 0.291
+    - reference_value:
+        quantity: Fist
+        text: 0.4·0.968 = 0.387
+    s1_e_i2:
+    - description: 1 − e_i²
+    - reference_value:
+        quantity: Torso
+        text: '0.915'
+        value: 0.915
+    - reference_value:
+        quantity: Fist
+        text: '0.850'
+        value: 0.85
+    s0:
+    - description: '0'
+    - reference_value:
+        quantity: Torso v₂' (m/s)
+        text: '0.54'
+        value: 0.54
+        units: m/s
+    - reference_value:
+        quantity: Dissipated (J)
+        text: '228'
+        value: 228.0
+        units: J
+    s0_3:
+    - description: '0.3'
+    - reference_value:
+        quantity: Torso v₂' (m/s)
+        text: '0.70'
+        value: 0.7
+        units: m/s
+    - reference_value:
+        quantity: Dissipated (J)
+        text: '207'
+        value: 207.0
+        units: J
+    s0_5:
+    - description: '0.5'
+    - reference_value:
+        quantity: Torso v₂' (m/s)
+        text: '0.81'
+        value: 0.81
+        units: m/s
+    - reference_value:
+        quantity: Dissipated (J)
+        text: '171'
+        value: 171.0
+        units: J

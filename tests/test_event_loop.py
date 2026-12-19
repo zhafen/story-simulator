@@ -36,7 +36,12 @@ pytestmark = pytest.mark.slow
 
 def _world(tmp_path, name="save"):
     """Open a save seeded from nothing -- no player, no default scenario,
-    no characters at all."""
+    no characters at all.
+
+    Components
+    ----------
+    - how_parent: story_sim_loop_test_helpers
+    """
     ctx = _make_ctx()
     scenario_dir = tmp_path / "empty_scenario"
     scenario_dir.mkdir(exist_ok=True)
@@ -46,7 +51,12 @@ def _world(tmp_path, name="save"):
 
 def _schedule_event(ctx, alias: str, start_time: float, duration: float) -> None:
     """Create a new, already-planned event entity, the way a scenario or
-    a plan step would."""
+    a plan step would.
+
+    Components
+    ----------
+    - how_parent: story_sim_loop_test_helpers
+    """
     update_registry(
         f"{alias}:\n"
         f"    - event:\n"
@@ -60,7 +70,12 @@ def _schedule_event(ctx, alias: str, start_time: float, duration: float) -> None
 
 def _mark_resolved(ctx, alias: str, progress: str = "complete") -> None:
     """Simulate what a real host records on a resolve prompt: the event's
-    own outcome and its own lifecycle transition, both via update_registry."""
+    own outcome and its own lifecycle transition, both via update_registry.
+
+    Components
+    ----------
+    - how_parent: story_sim_loop_test_helpers
+    """
     update_registry(
         f"{alias}:\n"
         f"    - outcome:\n"
@@ -79,6 +94,7 @@ def test_nothing_scheduled_returns_done_immediately(tmp_path):
     ----------
     - tests:
           value: mcp_server.advance_simulation
+    - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
     result = asyncio.run(advance_simulation(ctx))
@@ -93,6 +109,7 @@ def test_responder_defaults_to_host(tmp_path):
     ----------
     - tests:
           value: config.event_responder
+    - how_parent: story_sim_loop_responder_tests
     """
     ctx = _world(tmp_path)
     _schedule_event(ctx, "gizmo_event", 0, 0)
@@ -115,6 +132,7 @@ def test_responder_can_be_configured_to_subagent(tmp_path, monkeypatch):
           value: config.event_responder
     - tests:
           value: resolve._frame_for_responder
+    - how_parent: story_sim_loop_responder_tests
     """
     monkeypatch.setenv("STORY_SIM_RESPONDER", "subagent")
     ctx = _world(tmp_path)
@@ -133,6 +151,7 @@ def test_invalid_responder_env_var_raises(tmp_path, monkeypatch):
     ----------
     - tests:
           value: config.event_responder
+    - how_parent: story_sim_loop_responder_tests
     """
     monkeypatch.setenv("STORY_SIM_RESPONDER", "orchestrator")
     ctx = _world(tmp_path)
@@ -149,6 +168,7 @@ def test_one_event_pauses_for_both_resolve_and_plan_before_finishing(tmp_path):
     ----------
     - tests:
           value: core.process_event
+    - how_parent: story_sim_loop_continuity_tests
     """
     ctx = _world(tmp_path)
     _schedule_event(ctx, "gizmo_event", 0, 0)
@@ -181,6 +201,7 @@ def test_plan_step_creates_a_new_event_that_gets_picked_up_next(tmp_path):
     ----------
     - tests:
           value: core._run_event_loop
+    - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
     _schedule_event(ctx, "ball_event", 0, 0)
@@ -223,6 +244,7 @@ def test_world_time_persists_across_a_reconnect(tmp_path):
     ----------
     - tests:
           value: core._next_time_stamp
+    - how_parent: story_sim_loop_continuity_tests
     """
     from story_simulator import core
     from story_simulator.core import _next_time_stamp
@@ -252,6 +274,10 @@ def _drive_loop_recording_order(ctx, result, on_plan) -> list[tuple[str, str]]:
     "resolve" answered by marking the event resolved, "plan" answered
     by calling on_plan(alias) for test-specific behavior (e.g.
     scheduling a follow-up) and always finishing with "nothing new".
+
+    Components
+    ----------
+    - how_parent: story_sim_loop_test_helpers
     """
     order: list[tuple[str, str]] = []
     while result["status"] == "input_required":
@@ -281,6 +307,7 @@ def test_multi_event_interleaves_by_end_time(tmp_path):
     ----------
     - tests:
           value: core.pop_event
+    - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
     _schedule_event(ctx, "chain_a_event", 0, 0)
@@ -307,6 +334,7 @@ def test_multi_event_handoff_to_a_new_event_slots_in_by_end_time(tmp_path):
     ----------
     - tests:
           value: core.pop_event
+    - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
     _schedule_event(ctx, "chain_a_ball_event", 0, 0)

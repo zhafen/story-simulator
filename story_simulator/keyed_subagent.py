@@ -84,6 +84,7 @@ def _log_write_call(record: dict[str, Any]) -> None:
     Components
     ----------
     - how: How are misfired writes debugged?
+    - how_parent: story_sim_keyed_subagent_logs
     """
     try:
         with WRITE_TRACE_LOG_PATH.open("a") as f:

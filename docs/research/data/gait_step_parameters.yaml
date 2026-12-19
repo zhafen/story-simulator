@@ -1,0 +1,1371 @@
+# EC reference data extracted from docs/research/gait_step_parameters.md; see that report for context.
+combat_ref_gait_step_parameters:
+  data:
+  - description: 'Reference values from docs/research/gait_step_parameters.md (Gait "step" parameters
+      across speeds: walk, run, sprint).'
+  s1a_speed:
+    data:
+    - description: 1a. Speed (table at line 26 of gait_step_parameters.md).
+    normal_comfortable_speed_range_of_stratum_means:
+    - description: Normal (comfortable) speed, range of stratum means
+    - reference_value:
+        quantity: Normal (comfortable) speed, range of stratum means
+        text: 1.434 (men 40–49) down to 0.943 (women 80–99)
+        units: m/s
+        population: 23,111 healthy adults, 41 studies
+        method: meta-analysis, 3–30 m walkways
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/21820535/
+    comfortable_speed_by_decade_men:
+    - description: Comfortable speed by decade, men
+    - reference_value:
+        quantity: Comfortable speed by decade, men
+        text: 20s 1.36; 30s 1.43; 40s 1.43; 50s 1.43; 60s 1.34; 70s 1.26; 80–99 0.97
+        units: m/s
+        population: same (Bohannon & Andrews 2011)
+        method: meta-analysis, 3–30 m walkways
+    - citation:
+        url: https://www.physicaltherapy.utoronto.ca/sites/default/files/assets/files/11walking-speed-age-and-sex-specific-normative-values-final.pdf
+    comfortable_speed_women_20_29:
+    - description: Comfortable speed, women 20–29
+    - reference_value:
+        quantity: Comfortable speed, women 20–29
+        text: '1.34'
+        value: 1.34
+        units: m/s
+        population: same (Bohannon & Andrews 2011)
+        method: meta-analysis, 3–30 m walkways
+    - citation:
+        url: https://www.physicaltherapy.utoronto.ca/sites/default/files/assets/files/11walking-speed-age-and-sex-specific-normative-values-final.pdf
+    outdoor_slow_pace:
+    - description: Outdoor slow pace
+    - reference_value:
+        quantity: Outdoor slow pace [95% CI 0.77–0.86]
+        text: 0.82 (95% CI 0.77–0.86)
+        value: 0.82
+        units: m/s
+        population: healthy adults; SR/MA (Murtagh et al. 2021)
+        method: outdoor meta-analysis
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    outdoor_usual_pace:
+    - description: Outdoor usual pace
+    - reference_value:
+        quantity: Outdoor usual pace
+        text: 1.31 (1.27–1.35)
+        value: 1.31
+        min: 1.27
+        max: 1.35
+        units: m/s
+        population: healthy adults; SR/MA (Murtagh et al. 2021)
+        method: outdoor meta-analysis
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    outdoor_medium_pace:
+    - description: Outdoor medium pace
+    - reference_value:
+        quantity: Outdoor medium pace
+        text: 1.47 (1.44–1.49)
+        value: 1.47
+        min: 1.44
+        max: 1.49
+        units: m/s
+        population: healthy adults; SR/MA (Murtagh et al. 2021)
+        method: outdoor meta-analysis
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    outdoor_fast_pace:
+    - description: Outdoor fast pace
+    - reference_value:
+        quantity: Outdoor fast pace
+        text: 1.72 (1.64–1.81)
+        value: 1.72
+        min: 1.64
+        max: 1.81
+        units: m/s
+        population: healthy adults; SR/MA (Murtagh et al. 2021)
+        method: outdoor meta-analysis
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    outdoor_maximal_pace:
+    - description: Outdoor maximal pace
+    - reference_value:
+        quantity: Outdoor maximal pace
+        text: 1.62 (1.45–1.79)
+        value: 1.62
+        min: 1.45
+        max: 1.79
+        units: m/s
+        population: same (fewer studies, so lower than "fast")
+        method: outdoor meta-analysis
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+  s1b_step_length_cadence_and_step_time:
+    data:
+    - description: 1b. Step length, cadence and step time (table at line 39 of gait_step_parameters.md).
+    cadence_usual_pace:
+    - description: Cadence, usual pace
+    - reference_value:
+        quantity: Cadence, usual pace
+        text: '116.65'
+        value: 116.65
+        units: steps/min
+        population: Murtagh SR/MA
+        method: outdoor
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    cadence_fast_pace:
+    - description: Cadence, fast pace
+    - reference_value:
+        quantity: Cadence, fast pace
+        text: '126.75'
+        value: 126.75
+        units: steps/min
+        population: Murtagh SR/MA
+        method: outdoor
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/33030707/
+    step_time_usual_pace:
+    - description: Step time, usual pace
+    - reference_value:
+        quantity: Step time, usual pace
+        text: '0.514'
+        value: 0.514
+        units: s
+        population: —
+        method: '[derived] 60/116.65'
+        verification: derived
+    - citation:
+        title: —
+    step_time_fast_pace:
+    - description: Step time, fast pace
+    - reference_value:
+        quantity: Step time, fast pace
+        text: '0.473'
+        value: 0.473
+        units: s
+        population: —
+        method: '[derived] 60/126.75'
+        verification: derived
+    - citation:
+        title: —
+    step_length_preferred_speed_1_3_m_s:
+    - description: Step length, preferred speed (1.3 m/s)
+    - reference_value:
+        quantity: Step length, preferred speed (1.3 m/s)
+        text: 0.68 ± 0.09
+        value: 0.68
+        sd: 0.09
+        units: m
+        population: GAITRite normative database (ISB 2009 abstract)
+        method: instrumented walkway
+    - citation:
+        url: https://media.isbweb.org/images/conf/2009/data/pdf/287.pdf
+    step_length_fast_speed:
+    - description: Step length, fast speed
+    - reference_value:
+        quantity: Step length, fast speed
+        text: 0.81 ± 0.12
+        value: 0.81
+        sd: 0.12
+        units: m
+        population: GAITRite normative database (ISB 2009 abstract)
+        method: instrumented walkway
+    - citation:
+        url: https://media.isbweb.org/images/conf/2009/data/pdf/287.pdf
+    step_length_self_selected_speed_typical_adult:
+    - description: Step length, self-selected speed ("typical adult")
+    - reference_value:
+        quantity: Step length, self-selected speed ("typical adult")
+        text: 0.68–0.85
+        min: 0.68
+        max: 0.85
+        units: m
+        population: review table, population not stated
+        method: review
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8217618/table/T3
+    cadence_fast_walking_typical_adult:
+    - description: Cadence, fast walking ("typical adult")
+    - reference_value:
+        quantity: Cadence, fast walking ("typical adult")
+        text: 113–118
+        min: 113.0
+        max: 118.0
+        units: steps/min
+        population: review table, population not stated
+        method: review
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8217618/table/T3
+    step_length_usual_pace:
+    - description: Step length, usual pace
+    - reference_value:
+        quantity: Step length, usual pace
+        text: '0.674'
+        value: 0.674
+        units: m
+        population: —
+        method: '[derived] 1.31 m/s ÷ (116.65/60)'
+        verification: derived
+    - citation:
+        title: —
+    step_length_fast_pace:
+    - description: Step length, fast pace
+    - reference_value:
+        quantity: Step length, fast pace
+        text: '0.814'
+        value: 0.814
+        units: m
+        population: —
+        method: '[derived] 1.72 ÷ (126.75/60)'
+        verification: derived
+    - citation:
+        title: —
+    step_length_height:
+    - description: Step length ÷ height
+    - reference_value:
+        quantity: Step length ÷ height
+        text: ≈0.41–0.45
+        min: 0.41
+        max: 0.45
+        population: rule of thumb
+        method: educational
+    - citation:
+        url: https://www.scientificamerican.com/article/bring-science-home-estimating-height-walk/
+    step_length_height_male_commuters:
+    - description: Step length ÷ height, male commuters
+    - reference_value:
+        quantity: Step length ÷ height, male commuters
+        text: ≈0.458
+        value: 0.458
+        population: commuter study
+        method: field
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9635924/table/T6
+    older_adults_cadence_women_vs_men:
+    - description: 'Older adults: cadence, women vs men'
+    - reference_value:
+        quantity: 'Older adults: cadence, women vs men [cadence, women]'
+        text: ≈113 vs 110
+        value: 113.0
+        units: steps/min
+        population: older adults, covariate-adjusted
+        method: lab
+    - reference_value:
+        quantity: 'Older adults: cadence, women vs men [men]'
+        text: ≈113 vs 110
+        value: 110.0
+        units: steps/min
+        population: older adults, covariate-adjusted
+        method: lab
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3124580
+    older_adults_stride_2_steps_women_vs_men:
+    - description: 'Older adults: stride (2 steps), women vs men'
+    - reference_value:
+        quantity: 'Older adults: stride (2 steps), women vs men [stride (2 steps), women]'
+        text: ≈1.19 vs 1.23
+        value: 1.19
+        units: m (stride)
+        population: older adults, covariate-adjusted
+        method: lab
+    - reference_value:
+        quantity: 'Older adults: stride (2 steps), women vs men [men]'
+        text: ≈1.19 vs 1.23
+        value: 1.23
+        units: m (stride)
+        population: older adults, covariate-adjusted
+        method: lab
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3124580
+    older_adult_normative_reference:
+    - description: Older-adult normative reference
+    - reference_value:
+        quantity: Older-adult normative reference
+        text: 189 adults, age 69.5 ± 7.6 y; table values not retrievable [gap]
+        population: GAITRite, 2-min walk
+        method: instrumented walkway
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/21531139/
+    cadence_ge_100_steps_min:
+    - description: Cadence ≥100 steps/min
+    - reference_value:
+        quantity: Cadence ≥100 steps/min
+        text: ≈3 METs (moderate); onset ≈2.7 mph (≈1.2 m/s)
+        population: CADENCE-Adults, 21–40 y
+        method: treadmill
+    - citation:
+        url: https://link.springer.com/article/10.1186/s12966-019-0769-6
+    cadence_ge_130_steps_min:
+    - description: Cadence ≥130 steps/min
+    - reference_value:
+        quantity: Cadence ≥130 steps/min
+        text: ≈6 METs (vigorous); each +10 steps/min above 100 ≈ +1 MET
+        population: CADENCE-Adults, 21–40 y
+        method: treadmill
+    - citation:
+        url: https://link.springer.com/article/10.1186/s12966-019-0769-6
+  s1c_froude_number:
+    data:
+    - description: 1c. Froude number (table at line 64 of gait_step_parameters.md).
+    typical_adult_leg_length_hip_height:
+    - description: Typical adult leg length (hip height)
+    - reference_value:
+        quantity: Typical adult leg length (hip height)
+        text: ≈0.9
+        value: 0.9
+        units: m
+        population: Alexander (1984)
+        method: —
+    - citation:
+        url: https://cs.cmu.edu/%7Ehgeyer/Teaching/R16-899B/Papers/Alexander84AmericanScientist.pdf
+    optimal_preferred_froude_number_v2_gl:
+    - description: Optimal / preferred Froude number v²/(gL)
+    - reference_value:
+        quantity: Optimal / preferred Froude number v²/(gL) [stilts ≈0.17]
+        text: ≈0.25 (stilts ≈0.17)
+        value: 0.25
+        population: cross-species and stilt study
+        method: —
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/21653821/
+    froude_number_at_1_31_m_s_l_0_9_m:
+    - description: Froude number at 1.31 m/s, L = 0.9 m
+    - reference_value:
+        quantity: Froude number at 1.31 m/s, L = 0.9 m
+        text: '0.19'
+        value: 0.19
+        population: —
+        method: '[derived]'
+        verification: derived
+    - citation:
+        title: —
+    froude_number_at_1_72_m_s_l_0_9_m:
+    - description: Froude number at 1.72 m/s, L = 0.9 m
+    - reference_value:
+        quantity: Froude number at 1.72 m/s, L = 0.9 m
+        text: '0.34'
+        value: 0.34
+        population: —
+        method: '[derived]'
+        verification: derived
+    - citation:
+        title: —
+  s1d_energetics:
+    data:
+    - description: 1d. Energetics (table at line 73 of gait_step_parameters.md).
+    pendular_energy_recovery_ke_pe_exchange_maximum:
+    - description: Pendular energy recovery (KE ↔ PE exchange), maximum
+    - reference_value:
+        quantity: Pendular energy recovery (KE ↔ PE exchange), maximum
+        text: ≈65%, at intermediate speeds (≈4 km/h)
+        units: '%'
+        population: Cavagna, Thys & Zamboni 1976
+        method: force platform
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1307665
+    external_work_per_metre_minimum:
+    - description: External work per metre, minimum
+    - reference_value:
+        quantity: External work per metre, minimum
+        text: 0.3 at ≈4.5 km/h (1.25 m/s)
+        units: J/kg/m
+        population: adults (Cavagna, Willems & Heglund)
+        method: force platform
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2270143
+    external_work_per_step_at_that_minimum:
+    - description: External work per step at that minimum
+    - reference_value:
+        quantity: External work per step at that minimum
+        text: ≈0.20 J/kg; ≈17 J for 84 kg
+        units: J
+        population: —
+        method: '[derived] 0.3 × 0.68 m'
+        verification: derived
+    - citation:
+        title: —
+    net_metabolic_cost_of_transport_minimum:
+    - description: Net metabolic cost of transport, minimum
+    - reference_value:
+        quantity: Net metabolic cost of transport, minimum
+        text: ≈2 at 1.1–1.4 m/s
+        units: J/kg/m
+        population: review
+        method: indirect calorimetry
+    - citation:
+        url: https://dial.uclouvain.be/pr/boreal/object/boreal%3A267878/datastream/PDF_01/view
+    gross_metabolic_cost_of_transport_minimum:
+    - description: Gross metabolic cost of transport, minimum
+    - reference_value:
+        quantity: Gross metabolic cost of transport, minimum
+        text: ≈3.3 at 1–1.5 m/s
+        units: J/kg/m
+        population: encyclopedic summary
+        method: —
+    - citation:
+        url: https://en.wikipedia.org/wiki/Cost_of_transport
+    step_to_step_transition_work:
+    - description: Step-to-step transition work
+    - reference_value:
+        quantity: Step-to-step transition work
+        text: ≈2/3 of net metabolic cost at moderate speed; collision work ∝ step length⁴
+        population: Kuo/Donelan model and data
+        method: —
+    - citation:
+        url: https://www.sfu.ca/locomotionlab/assets/soo-gait-posture-2011.pdf
+    within_step_ke_pe_fluctuation_j_or_com_vertical_excursion_cm:
+    - description: Within-step KE/PE fluctuation (J) or CoM vertical excursion (cm)
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2270143
+  s1e_ground_reaction_forces:
+    data:
+    - description: 1e. Ground reaction forces (table at line 85 of gait_step_parameters.md).
+    peak_vertical_grf_1_0_to_3_0_m_s:
+    - description: Peak vertical GRF, 1.0 → 3.0 m/s
+    - reference_value:
+        quantity: Peak vertical GRF, 1.0 → 3.0 m/s
+        text: ≈1.0 → 1.5
+        units: BW
+        population: 12 men (Nilsson & Thorstensson 1989)
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/2782094/
+    peak_anterior_posterior_grf:
+    - description: Peak anterior–posterior GRF
+    - reference_value:
+        quantity: Peak anterior–posterior GRF
+        text: about 1/10 of vertical; roughly doubles across the speed range
+        units: BW
+        population: 12 men (Nilsson & Thorstensson 1989)
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/2782094/
+    peak_vertical_grf_walking_at_1_5_m_s:
+    - description: Peak vertical GRF, walking at 1.5 m/s
+    - reference_value:
+        quantity: Peak vertical GRF, walking at 1.5 m/s
+        text: ≈1.2
+        value: 1.2
+        units: BW
+        population: 13 men, 10 women, recreational athletes (Keller 1996)
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/11415629/
+    weight_acceptance_peak_maximal_walking_speed:
+    - description: Weight-acceptance peak, maximal walking speed
+    - reference_value:
+        quantity: Weight-acceptance peak, maximal walking speed [range 1.10–1.50]
+        text: 1.28 ± 0.13 (range 1.10–1.50)
+        value: 1.28
+        sd: 0.13
+        units: BW
+        population: normal-weight adults
+        method: force plate
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2972539/table/tbl2
+    push_off_peak_maximal_walking_speed:
+    - description: Push-off peak, maximal walking speed
+    - reference_value:
+        quantity: Push-off peak, maximal walking speed
+        text: '1.08'
+        value: 1.08
+        units: BW
+        population: normal-weight adults
+        method: force plate
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2972539/table/tbl2
+    impulse_per_step:
+    - description: Impulse per step
+    - citation:
+        title: —
+  s2_walk_run_transition:
+    data:
+    - description: 2. Walk–run transition (table at line 98 of gait_step_parameters.md).
+    preferred_transition_speed_pts_general:
+    - description: Preferred transition speed (PTS), general
+    - reference_value:
+        quantity: Preferred transition speed (PTS), general [≈7.2 km/h]
+        text: ≈2.0 (≈7.2 km/h)
+        value: 2.0
+        units: m/s
+        population: review
+        method: —
+    - citation:
+        url: https://en.wikipedia.org/wiki/Transition_from_walking_to_running
+    pts_women_vs_men:
+    - description: PTS, women vs men
+    - reference_value:
+        quantity: PTS, women vs men [PTS, women]
+        text: 1.8 ± 0.2 vs 1.9 ± 0.1
+        value: 1.8
+        sd: 0.2
+        units: m/s
+        population: 37 adults (19 F)
+        method: treadmill
+    - reference_value:
+        quantity: PTS, women vs men [men]
+        text: 1.8 ± 0.2 vs 1.9 ± 0.1
+        value: 1.9
+        sd: 0.1
+        units: m/s
+        population: 37 adults (19 F)
+        method: treadmill
+    - citation:
+        url: https://salford-repository.worktribe.com/OutputFile/1503288
+    pts_range_in_the_literature_men:
+    - description: PTS range in the literature, men
+    - reference_value:
+        quantity: PTS range in the literature, men
+        text: 2.05–2.26
+        min: 2.05
+        max: 2.26
+        units: m/s
+        population: literature summary in the same paper
+        method: —
+    - citation:
+        url: https://salford-repository.worktribe.com/OutputFile/1503288
+    pts_range_in_the_literature_women:
+    - description: PTS range in the literature, women
+    - reference_value:
+        quantity: PTS range in the literature, women
+        text: 1.99–2.04
+        min: 1.99
+        max: 2.04
+        units: m/s
+        population: literature summary in the same paper
+        method: —
+    - citation:
+        url: https://salford-repository.worktribe.com/OutputFile/1503288
+    pts_recent_treadmill_study:
+    - description: PTS, recent treadmill study
+    - reference_value:
+        quantity: PTS, recent treadmill study [best fit]
+        text: best fit 1.9–2.0 (literature ≈2.1)
+        min: 1.9
+        max: 2.0
+        units: m/s
+        population: 28 adults, mean age 36.6 y
+        method: treadmill
+    - citation:
+        url: https://www.pubmed.gov/37336086/
+    froude_number_at_transition:
+    - description: Froude number at transition
+    - reference_value:
+        quantity: Froude number at transition [also holds roughly in reduced gravity; above 0.5 in lunar
+          gravity]
+        text: ≈0.5 (also holds roughly in reduced gravity; above 0.5 in lunar gravity)
+        value: 0.5
+        population: Alexander; Hreljac 1995; Kram et al. 1997
+        method: —
+    - citation:
+        url: https://cob.silverchair.com/jeb/article/200/4/821/7425/Effect-of-reduced-gravity-on-the-preferred-walk
+    speed_implied_by_fr_0_5_l_0_9_m:
+    - description: Speed implied by Fr = 0.5, L = 0.9 m
+    - reference_value:
+        quantity: Speed implied by Fr = 0.5, L = 0.9 m
+        text: '2.10'
+        value: 2.1
+        units: m/s
+        population: —
+        method: '[derived] √(0.5·g·L)'
+        verification: derived
+    - citation:
+        title: —
+    grf_change_across_the_transition:
+    - description: GRF change across the transition
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/2782094/
+  s3_jogging_and_running_submaximal:
+    data:
+    - description: 3. Jogging and running (submaximal) (table at line 113 of gait_step_parameters.md).
+    typical_test_speeds_recreational_runners:
+    - description: Typical test speeds, recreational runners
+    - reference_value:
+        quantity: Typical test speeds, recreational runners [value 1 of 3]
+        text: 9, 11, 13 km/h (2.50, 3.06, 3.61)
+        value: 9.0
+        units: m/s
+        population: 115 recreational runners (87 M, 28 F)
+        method: treadmill
+    - reference_value:
+        quantity: Typical test speeds, recreational runners [value 2 of 3]
+        text: 9, 11, 13 km/h (2.50, 3.06, 3.61)
+        value: 11.0
+        units: m/s
+        population: 115 recreational runners (87 M, 28 F)
+        method: treadmill
+    - reference_value:
+        quantity: Typical test speeds, recreational runners [value 3 of 3]
+        text: 9, 11, 13 km/h (2.50, 3.06, 3.61)
+        value: 13.0
+        units: km/h
+        population: 115 recreational runners (87 M, 28 F)
+        method: treadmill
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9760857
+    self_selected_running_speed:
+    - description: Self-selected running speed
+    - reference_value:
+        quantity: Self-selected running speed
+        text: ≈12.7 km/h (3.53)
+        value: 12.7
+        units: km/h
+        population: Hope et al.
+        method: treadmill
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1180038
+    step_frequency_at_self_selected_speed:
+    - description: Step frequency at self-selected speed
+    - reference_value:
+        quantity: Step frequency at self-selected speed [160 ± 9 steps/min]
+        text: 2.67 ± 0.15 (160 ± 9 steps/min)
+        value: 2.67
+        sd: 0.15
+        units: Hz
+        population: Hope et al.
+        method: treadmill
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1180038
+    step_length_at_self_selected_speed:
+    - description: Step length at self-selected speed
+    - reference_value:
+        quantity: Step length at self-selected speed
+        text: 1.32 (1.25–1.40)
+        value: 1.32
+        min: 1.25
+        max: 1.4
+        units: m
+        population: —
+        method: '[derived] 3.53 / 2.67 (±1 SD of frequency)'
+        verification: derived
+    - citation:
+        title: —
+    step_time_at_self_selected_speed:
+    - description: Step time at self-selected speed
+    - reference_value:
+        quantity: Step time at self-selected speed
+        text: 0.375 (0.355–0.397)
+        value: 0.375
+        min: 0.355
+        max: 0.397
+        units: s
+        population: —
+        method: '[derived] 1/f'
+        verification: derived
+    - citation:
+        title: —
+    duty_factor_contact_time_stride_time:
+    - description: Duty factor (contact time ÷ stride time)
+    - reference_value:
+        quantity: Duty factor (contact time ÷ stride time)
+        text: ≈0.41 group mean (range ≈0.36–0.47)
+        population: recreational runners
+        method: treadmill
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11571469/
+    contact_time_at_3_53_m_s:
+    - description: Contact time at 3.53 m/s
+    - reference_value:
+        quantity: Contact time at 3.53 m/s
+        text: ≈0.31
+        value: 0.31
+        units: s
+        population: —
+        method: '[derived] DF 0.41 × stride time 0.75 s'
+        verification: derived
+    - citation:
+        title: —
+    flight_time_per_step_at_3_53_m_s:
+    - description: Flight time per step at 3.53 m/s
+    - reference_value:
+        quantity: Flight time per step at 3.53 m/s
+        text: ≈0.07
+        value: 0.07
+        units: s
+        population: —
+        method: '[derived] step time − contact time'
+        verification: derived
+    - citation:
+        title: —
+    direction_of_change_with_speed:
+    - description: Direction of change with speed
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11571469/
+    worked_example_speed_step_length_x_cadence:
+    - description: Worked example (speed = step length × cadence)
+    - reference_value:
+        quantity: Worked example (speed = step length × cadence)
+        text: 1.50 m × 3.00 Hz = 4.5 m/s
+        population: illustrative
+        method: —
+    - citation:
+        url: https://eprints.leedsbeckett.ac.uk/id/eprint/7491/6/TheBiomechanicsOfDistanceRunningAM-HANLEY.pdf
+    peak_vertical_grf_running_1_5_to_6_0_m_s:
+    - description: Peak vertical GRF, running 1.5 → 6.0 m/s
+    - reference_value:
+        quantity: Peak vertical GRF, running 1.5 → 6.0 m/s
+        text: ≈2.0 → 2.9
+        units: BW
+        population: 12 men
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/2782094/
+    peak_vertical_grf_rising_linearly_to_6_m_s:
+    - description: Peak vertical GRF, rising linearly to 6 m/s
+    - reference_value:
+        quantity: Peak vertical GRF, rising linearly to 6 m/s
+        text: to ≈2.5 at 6 m/s, then roughly constant in sprinting
+        units: BW
+        population: 23 recreational athletes
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/11415629/
+    slow_jogging_2_3_m_s_vs_walking_or_fast_running:
+    - description: Slow jogging (≈2–3 m/s) vs walking or fast running
+    - reference_value:
+        quantity: Slow jogging (≈2–3 m/s) vs walking or fast running
+        text: peak force and loading rate >50% higher
+        population: 23 recreational athletes
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/11415629/
+    vertical_loading_rate:
+    - description: Vertical loading rate
+    - reference_value:
+        quantity: Vertical loading rate
+        text: 8–30 across 1.5–6 m/s
+        units: BW/s
+        population: 23 recreational athletes
+        method: force plate
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/11415629/
+    pendular_energy_recovery:
+    - description: Pendular energy recovery
+    - reference_value:
+        quantity: Pendular energy recovery
+        text: 0–4%, independent of speed (a bouncing gait, not a pendulum)
+        units: '%'
+        population: Cavagna et al. 1976
+        method: force platform
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1307665
+    external_work_running:
+    - description: External work, running
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1307665
+    net_metabolic_cost_of_transport:
+    - description: Net metabolic cost of transport
+    - reference_value:
+        quantity: Net metabolic cost of transport
+        text: ≈3.9–4 (≈1 kcal/kg/km), nearly independent of speed between ≈1 and 3.5 m/s
+        units: J/kg/m
+        population: encyclopedic summary of the literature
+        method: indirect calorimetry
+    - citation:
+        url: https://www.wikipedia.org/wiki/Running_energetics
+    contact_time_scaling_across_species:
+    - description: Contact time scaling across species
+    - reference_value:
+        quantity: Contact time scaling across species
+        text: t_c ≈ 0.80·L^0.84 / v^0.87 (r² = 0.97)
+        units: s (L in m, v in m/s)
+        population: 12 species of birds and mammals
+        method: regression
+    - citation:
+        url: https://cob.silverchair.com/jeb/article-pdf/203/2/221/3287987/jexbio_203_2_221.pdf
+    contact_time_at_3_5_m_s_l_0_9_m:
+    - description: Contact time at 3.5 m/s, L = 0.9 m
+    - reference_value:
+        quantity: Contact time at 3.5 m/s, L = 0.9 m
+        text: ≈0.26
+        value: 0.26
+        units: s
+        population: —
+        method: '[derived] from the Hoyt formula'
+        verification: derived
+    - citation:
+        title: —
+  s4a_acceleration_phase_start_to_about_30_m:
+    data:
+    - description: 4a. Acceleration phase (start to about 30 m) (table at line 145 of gait_step_parameters.md).
+    elite_10_m_split_including_reaction_time:
+    - description: Elite 10 m split, including reaction time
+    - reference_value:
+        quantity: Elite 10 m split, including reaction time [reaction time 0.146; 20 m 2.88]
+        text: 1.89 (reaction time 0.146; 20 m 2.88)
+        value: 1.89
+        units: s
+        population: Bolt, 9.58 WR, Berlin 2009
+        method: official splits (secondary copy)
+        verification: secondary copy
+    - citation:
+        title: reaction time
+        url: https://forum.finanzen.net/forum/Weiss_einer-t331974?page=11
+    - citation:
+        url: https://worldathletics.org/competitions/world-athletics-championships/12th-iaaf-world-championships-in-athletics-6998524/results/men/100-metres/final/result
+    s10_m_sprint_national_team_soccer:
+    - description: 10 m sprint, national-team soccer
+    - reference_value:
+        quantity: 10 m sprint, national-team soccer [men]
+        text: men 2.01 ± 0.05; women ≈2.17
+        value: 2.01
+        sd: 0.05
+        units: s
+        population: Norwegian Olympic centre database (n = 666 across sports)
+        method: timing gates
+    - reference_value:
+        quantity: 10 m sprint, national-team soccer [women]
+        text: men 2.01 ± 0.05; women ≈2.17
+        value: 2.17
+        units: s
+        population: Norwegian Olympic centre database (n = 666 across sports)
+        method: timing gates
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6655540/table/pone.0215551.t001
+    s10_m_sprint_rugby_league_pre_training:
+    - description: 10 m sprint, rugby league (pre-training)
+    - reference_value:
+        quantity: 10 m sprint, rugby league (pre-training)
+        text: '1.84'
+        value: 1.84
+        units: s
+        population: professional players
+        method: timing gates
+    - citation:
+        url: https://e-space.mmu.ac.uk/628517/3/Sprint%20mechanical%20properties%20of%20professional%20rugby%20league%20.pdf
+    s10_m_sprint_physical_education_students:
+    - description: 10 m sprint, physical-education students
+    - reference_value:
+        quantity: 10 m sprint, physical-education students
+        text: '1.75'
+        value: 1.75
+        units: s
+        population: recreationally active
+        method: timing gates
+    - citation:
+        url: https://eprints.leedsbeckett.ac.uk/id/eprint/2503/8/Reliability%20and%20Usefulness%20of%20Linear%20Sprint%20Testing%20in%20Adolescent%20Rugby%20Union%20and%20League%20Players.pdf
+    athlete_body_mass_norwegian_database:
+    - description: Athlete body mass (Norwegian database)
+    - reference_value:
+        quantity: Athlete body mass (Norwegian database) [women]
+        text: women 65 ± 7; men 80 ± 12 (ages 23 ± 5 and 23 ± 4 y)
+        value: 65.0
+        sd: 7.0
+        units: kg
+        population: 235 F, 431 M, 23 sports
+        method: —
+    - reference_value:
+        quantity: Athlete body mass (Norwegian database) [men]
+        text: women 65 ± 7; men 80 ± 12 (ages 23 ± 5 and 23 ± 4 y)
+        value: 80.0
+        sd: 12.0
+        units: kg
+        population: 235 F, 431 M, 23 sports
+        method: —
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/31339890/
+    f0_elite_sprinters_best_trials:
+    - description: F0, elite sprinters (best trials)
+    - reference_value:
+        quantity: F0, elite sprinters (best trials)
+        text: ≈10.2
+        value: 10.2
+        units: N/kg
+        population: elite sprinters (Bayne)
+        method: radar/split-time F-v model
+    - citation:
+        url: https://sprinz.aut.ac.nz/__data/assets/pdf_file/0016/202930/054_1470_Bayne.pdf
+    pmax_elite_sprinters:
+    - description: Pmax, elite sprinters
+    - reference_value:
+        quantity: Pmax, elite sprinters
+        text: ≈27.4
+        value: 27.4
+        units: W/kg
+        population: elite sprinters (Bayne)
+        method: radar/split-time F-v model
+    - citation:
+        url: https://sprinz.aut.ac.nz/__data/assets/pdf_file/0016/202930/054_1470_Bayne.pdf
+    pmax_bolt_wr_modelled:
+    - description: Pmax, Bolt WR (modelled)
+    - reference_value:
+        quantity: Pmax, Bolt WR (modelled) [value 1 of 2]
+        text: ≈30, reached after ≈1 s
+        value: 30.0
+        units: W/kg
+        population: 1 athlete
+        method: speed–time model
+    - reference_value:
+        quantity: Pmax, Bolt WR (modelled) [reached after]
+        text: ≈30, reached after ≈1 s
+        value: 1.0
+        units: s
+        population: 1 athlete
+        method: speed–time model
+    - citation:
+        url: https://www.euskadi.eus/contenidos/noticia/testing_2018/es_def/adjuntos/MORIN_UPV.pdf
+    single_athlete_example_column_alignment_uncertain:
+    - description: Single-athlete example (column alignment uncertain)
+    - reference_value:
+        quantity: Single-athlete example (column alignment uncertain)
+        text: F0 8.88 N/kg; V0 6.98 m/s; Pmax 16.1 W/kg; height 1.87 m
+        population: 1 athlete
+        method: speed–time model
+    - citation:
+        url: https://www.euskadi.eus/contenidos/noticia/testing_2018/es_def/adjuntos/MORIN_UPV.pdf
+    f_v_model_definitions:
+    - description: F-v model definitions
+    - reference_value:
+        quantity: F-v model definitions
+        text: F0 and V0 are the intercepts of the linear F–v relation; Pmax is the apex of the P–v curve
+          (= F0·V0/4)
+        population: Morin/Samozino
+        method: —
+    - citation:
+        url: https://www.nsca.com/contentassets/4064d19b6e6f48c8b6ac8d602c24a05d/morin-jb.pdf
+    f0_v0_pmax_by_sport_553_athletes:
+    - description: F0/V0/Pmax by sport, 553 athletes
+    - citation:
+        url: https://peerj.com/articles/5937
+    first_step:
+    - description: First step
+    - citation:
+        url: https://stars.library.ucf.edu/scopus2015/5184
+    phase_structure_of_acceleration:
+    - description: Phase structure of acceleration
+    - reference_value:
+        quantity: Phase structure of acceleration
+        text: 3 sections; abrupt change in step frequency, support time and impulses around step 5
+        population: male and female sprinters (Nagahara)
+        method: 50–54 force plates
+    - citation:
+        url: https://ojs.ub.uni-konstanz.de/cpa/article/view/6932
+    horizontal_vs_vertical_force_80_pct_to_100_pct_of_top_speed:
+    - description: Horizontal vs vertical force, 80% → 100% of top speed
+    - reference_value:
+        quantity: Horizontal vs vertical force, 80% → 100% of top speed
+        text: peak horizontal force +24.3%; peak vertical force +2.0%
+        population: 16 semi-professional Australian football players
+        method: non-motorised force treadmill
+    - citation:
+        url: https://ro.ecu.edu.au/ecuworks2011/459
+  s4b_maximum_velocity_phase:
+    data:
+    - description: 4b. Maximum-velocity phase (table at line 164 of gait_step_parameters.md).
+    bolt_maximum_velocity:
+    - description: Bolt maximum velocity
+    - reference_value:
+        quantity: Bolt maximum velocity [60–80 m split mean 12.19 ± 0.26]
+        text: 12.34 (60–80 m split mean 12.19 ± 0.26)
+        value: 12.34
+        units: m/s
+        population: 1 athlete, Berlin 2009
+        method: laser/split analysis
+    - citation:
+        url: https://hrcak.srce.hr/ojs/index.php/kinesiology/article/view/5579
+    - citation:
+        url: https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0032-1306283
+    bolt_step_length_race_average_and_step_rate:
+    - description: Bolt step length (race average) and step rate
+    - reference_value:
+        quantity: Bolt step length (race average) and step rate [value 1 of 2]
+        text: 2.44 m; 4.28 steps/s (source says "stride", but 2.44 × 4.28 = 10.44 m/s = 100 m ÷ 9.58 s,
+          so these are steps)
+        value: 2.44
+        units: m
+        population: 1 athlete
+        method: race analysis
+    - reference_value:
+        quantity: Bolt step length (race average) and step rate [source says "stride", but 2.44 × 4.28
+          = 10.44 m/s = 100 m ÷ 9.58 s, so these are steps]
+        text: 2.44 m; 4.28 steps/s (source says "stride", but 2.44 × 4.28 = 10.44 m/s = 100 m ÷ 9.58 s,
+          so these are steps)
+        value: 4.28
+        units: steps/s
+        population: 1 athlete
+        method: race analysis
+    - citation:
+        url: https://casopisi.junis.ni.ac.rs/index.php/FUPhysEdSport/article/download/4984/3002
+    bolt_contact_time_modelled_and_step_frequency:
+    - description: Bolt contact time (modelled) and step frequency
+    - reference_value:
+        quantity: Bolt contact time (modelled) and step frequency [value 1 of 2]
+        text: 0.091 s; 4.49 Hz
+        value: 0.091
+        units: s
+        population: 1 athlete
+        method: sine-wave model, not measured
+    - reference_value:
+        quantity: Bolt contact time (modelled) and step frequency [value 2 of 2]
+        text: 0.091 s; 4.49 Hz
+        value: 4.49
+        units: Hz
+        population: 1 athlete
+        method: sine-wave model, not measured
+    - citation:
+        url: https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0032-1306283
+    elite_sprinters_at_top_speed:
+    - description: Elite sprinters at top speed
+    - reference_value:
+        quantity: Elite sprinters at top speed [step rate]
+        text: step rate 4.64 Hz; contact ≈0.090 s; flight ≈0.126 s
+        value: 4.64
+        units: Hz
+        population: elite sprinters (2001 study)
+        method: video
+    - reference_value:
+        quantity: Elite sprinters at top speed [contact]
+        text: step rate 4.64 Hz; contact ≈0.090 s; flight ≈0.126 s
+        value: 0.09
+        units: s
+        population: elite sprinters (2001 study)
+        method: video
+    - reference_value:
+        quantity: Elite sprinters at top speed [flight]
+        text: step rate 4.64 Hz; contact ≈0.090 s; flight ≈0.126 s
+        value: 0.126
+        units: s
+        population: elite sprinters (2001 study)
+        method: video
+    - citation:
+        url: https://hrcak.srce.hr/file/44647
+    contact_time_at_top_speed_general:
+    - description: Contact time at top speed, general
+    - reference_value:
+        quantity: Contact time at top speed, general
+        text: 0.09–0.12
+        min: 0.09
+        max: 0.12
+        units: s
+        population: review
+        method: —
+    - citation:
+        url: https://link.springer.com/article/10.2165/00007256-199213060-00002
+    top_speed_weyand_2010_contact_time:
+    - description: 'Top speed (Weyand 2010): contact time'
+    - reference_value:
+        quantity: 'Top speed (Weyand 2010): contact time'
+        text: 0.108 ± 0.004
+        value: 0.108
+        sd: 0.004
+        units: s
+        population: 7 athletes
+        method: force treadmill
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/20093666/
+    top_speed_weyand_2010_vertical_force:
+    - description: 'Top speed (Weyand 2010): vertical force'
+    - reference_value:
+        quantity: 'Top speed (Weyand 2010): vertical force'
+        text: mean ≈2.08 BW over contact; peak ≈3.62 BW
+        units: BW
+        population: 7 athletes
+        method: force treadmill
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/20093666/
+    top_speed_mechanism:
+    - description: Top-speed mechanism
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/11053354/
+    sprint_condition_speed_one_subject:
+    - description: Sprint-condition speed, one subject
+    - reference_value:
+        quantity: Sprint-condition speed, one subject [study conditions 3.5 / 5.0 / 7.0 / >8.0]
+        text: 9.38 (study conditions 3.5 / 5.0 / 7.0 / >8.0)
+        value: 9.38
+        units: m/s
+        population: 9 subjects (Dorn et al. 2012)
+        method: motion capture
+    - citation:
+        url: https://cob.silverchair.com/jeb/article-pdf/215/11/1944/1445059/1944.pdf
+    step_time_at_4_64_hz:
+    - description: Step time at 4.64 Hz
+    - reference_value:
+        quantity: Step time at 4.64 Hz
+        text: '0.216'
+        value: 0.216
+        units: s
+        population: —
+        method: '[derived]'
+        verification: derived
+    - citation:
+        title: —
+    kinetic_energy_per_kg_at_12_34_m_s:
+    - description: Kinetic energy per kg at 12.34 m/s
+    - reference_value:
+        quantity: Kinetic energy per kg at 12.34 m/s
+        text: '76.1'
+        value: 76.1
+        units: J/kg
+        population: —
+        method: '[derived] ½v²'
+        verification: derived
+    - citation:
+        title: —
+  s8_summary_table:
+    data:
+    - description: 8. Summary table (table at line 256 of gait_step_parameters.md).
+    walk_preferred:
+    - description: Walk (preferred)
+    - reference_value:
+        quantity: Mass, kg
+        text: 84 (78–90)
+        value: 84.0
+        min: 78.0
+        max: 90.0
+        units: kg
+    - reference_value:
+        quantity: Step length, m
+        text: 0.68 (0.59–0.77)
+        value: 0.68
+        min: 0.59
+        max: 0.77
+        units: m
+    - reference_value:
+        quantity: Step time, s
+        text: 0.51 (0.50–0.53)¹
+        units: s
+    - reference_value:
+        quantity: Speed, m/s
+        text: 1.31 (1.26–1.43)
+        value: 1.31
+        min: 1.26
+        max: 1.43
+        units: m/s
+    - reference_value:
+        quantity: Whole-body KE, J [derived]
+        text: 72 (62–92)
+        value: 72.0
+        min: 62.0
+        max: 92.0
+    fast_walk:
+    - description: Fast walk
+    - reference_value:
+        quantity: Mass, kg
+        text: 84 (78–90)
+        value: 84.0
+        min: 78.0
+        max: 90.0
+        units: kg
+    - reference_value:
+        quantity: Step length, m
+        text: 0.81 (0.69–0.93)
+        value: 0.81
+        min: 0.69
+        max: 0.93
+        units: m
+    - reference_value:
+        quantity: Step time, s
+        text: 0.47 (0.46–0.49)¹
+        units: s
+    - reference_value:
+        quantity: Speed, m/s
+        text: 1.72 (1.64–1.81)
+        value: 1.72
+        min: 1.64
+        max: 1.81
+        units: m/s
+    - reference_value:
+        quantity: Whole-body KE, J [derived]
+        text: 124 (105–148)
+        value: 124.0
+        min: 105.0
+        max: 148.0
+    jog:
+    - description: Jog
+    - reference_value:
+        quantity: Mass, kg
+        text: 84 (78–90)
+        value: 84.0
+        min: 78.0
+        max: 90.0
+        units: kg
+    - reference_value:
+        quantity: Step length, m
+        text: ≈1.04 (0.94–1.15)²
+        units: m
+    - reference_value:
+        quantity: Step time, s
+        text: ≈0.375 (0.355–0.40)
+        value: 0.375
+        min: 0.355
+        max: 0.4
+        units: s
+    - reference_value:
+        quantity: Speed, m/s
+        text: 2.78 (2.50–3.06)
+        value: 2.78
+        min: 2.5
+        max: 3.06
+        units: m/s
+    - reference_value:
+        quantity: Whole-body KE, J [derived]
+        text: 325 (243–423)
+        value: 325.0
+        min: 243.0
+        max: 423.0
+    run_self_selected_recreational:
+    - description: Run (self-selected, recreational)
+    - reference_value:
+        quantity: Mass, kg
+        text: 84 (78–90)
+        value: 84.0
+        min: 78.0
+        max: 90.0
+        units: kg
+    - reference_value:
+        quantity: Step length, m
+        text: 1.32 (1.25–1.40)
+        value: 1.32
+        min: 1.25
+        max: 1.4
+        units: m
+    - reference_value:
+        quantity: Step time, s
+        text: 0.375 (0.355–0.397)
+        value: 0.375
+        min: 0.355
+        max: 0.397
+        units: s
+    - reference_value:
+        quantity: Speed, m/s
+        text: 3.53 (3.06–4.5)
+        value: 3.53
+        min: 3.06
+        max: 4.5
+        units: m/s
+    - reference_value:
+        quantity: Whole-body KE, J [derived]
+        text: 524 (365–914)
+        value: 524.0
+        min: 365.0
+        max: 914.0
+    sprint_max_velocity_trained:
+    - description: Sprint, max velocity (trained)
+    - reference_value:
+        quantity: Mass, kg
+        text: 75 (65–92)
+        value: 75.0
+        min: 65.0
+        max: 92.0
+        units: kg
+    - reference_value:
+        quantity: Step length, m
+        text: ≈2.05 (1.8–2.3)³
+        units: m
+    - reference_value:
+        quantity: Step time, s
+        text: ≈0.22 (0.21–0.24)
+        value: 0.22
+        min: 0.21
+        max: 0.24
+        units: s
+    - reference_value:
+        quantity: Speed, m/s [8–10; elite 12.3]
+        text: 9.0 (8–10; elite 12.3)
+        value: 9.0
+        units: m/s
+    - reference_value:
+        quantity: Whole-body KE, J [derived] [value 1 of 2]
+        text: 3025 (2080–4600); elite ≈76 J/kg
+        value: 3025.0
+        min: 2080.0
+        max: 4600.0
+    - reference_value:
+        quantity: Whole-body KE, J [derived] [elite]
+        text: 3025 (2080–4600); elite ≈76 J/kg
+        value: 76.0
+        units: J/kg
+  prose_values:
+    data:
+    - description: Values given in the prose lists of gait_step_parameters.md rather than in its tables.
+    walking_step_length_speed_exponent:
+    - description: Walking step length ∝ v^k (5).
+    - reference_value:
+        quantity: Exponent k (Grieve and Gear)
+        text: step length ∝ v^0.42
+        value: 0.42
+        n: '13'
+        population: 13 adults
+        method: filmed
+    - reference_value:
+        quantity: Exponent k (arXiv modelling paper fits)
+        text: exponents of 0.55–0.77
+        min: 0.55
+        max: 0.77
+    - citation:
+        title: secondary source
+        url: https://arxiv.org/pdf/1608.03583
+    - citation:
+        title: original
+        url: https://pubmed.ncbi.nlm.nih.gov/5976536
+    walk_run_transition_froude:
+    - description: Walk–run transition and preferred walking in Froude number (5).
+    - reference_value:
+        quantity: Froude number at walk–run transition
+        text: Fr ≈ 0.5
+        value: 0.5
+    - reference_value:
+        quantity: Measured preferred transition speed
+        text: Measured PTS is 1.8–2.26 m/s
+        min: 1.8
+        max: 2.26
+        units: m/s
+    - reference_value:
+        quantity: Froude number at preferred walking speed
+        text: Fr ≈ 0.2–0.25
+        min: 0.2
+        max: 0.25
+    women_walk_run_transition_offset:
+    - description: Walk–run transition speed, women vs men (6).
+    - reference_value:
+        quantity: Walk–run transition, women relative to men
+        text: about 0.1 m/s lower in women
+        value: -0.1
+        units: m/s
+    us_adult_body_size:
+    - description: US adults aged 20+, 2021–2023 (7).
+    - reference_value:
+        quantity: Height, men
+        text: 68.9 in (175.0 cm)
+        value: 175.0
+        units: cm
+    - reference_value:
+        quantity: Mass, men
+        text: 199.0 lb (90.3 kg)
+        value: 90.3
+        units: kg
+    - reference_value:
+        quantity: Height, women
+        text: 63.5 in (161.3 cm)
+        value: 161.3
+        units: cm
+    - reference_value:
+        quantity: Mass, women
+        text: 171.8 lb (77.9 kg)
+        value: 77.9
+        units: kg
+    - reference_value:
+        quantity: Sex-averaged mass
+        text: 84.1 kg
+        value: 84.1
+        units: kg
+        verification: derived
+    - citation:
+        title: CDC FastStats body measurements
+        url: https://www.cdc.gov/nchs/fastats/body-measurements.htm
+    summary_table_step_frequencies:
+    - description: Step frequencies assumed in the summary table's footnotes (8).
+    - reference_value:
+        quantity: Self-selected jog step frequency at 2.78 m/s
+        text: 2.67 Hz
+        value: 2.67
+        units: Hz
+        verification: assumption
+    - reference_value:
+        quantity: Sprint step frequency
+        text: f = 4.2–4.64 Hz
+        min: 4.2
+        max: 4.64
+        units: Hz

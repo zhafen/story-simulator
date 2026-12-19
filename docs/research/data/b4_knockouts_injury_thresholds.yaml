@@ -1,0 +1,973 @@
+# EC reference data extracted from docs/research/b4_knockouts_injury_thresholds.md; see that report for context.
+combat_ref_b4_knockouts_injury_thresholds:
+  data:
+  - description: Reference values from docs/research/b4_knockouts_injury_thresholds.md (B4 — Knockouts,
+      concussion thresholds, strike counts, and torso injury thresholds).
+  s1_what_physical_quantity_best_predicts_a_knockout_concussion:
+    data:
+    - description: 1. What physical quantity best predicts a knockout / concussion? (table at line 28
+        of b4_knockouts_injury_thresholds.md).
+    rotation_central_to_ko_unconsciousness:
+    - description: Rotation central to KO / unconsciousness
+    - reference_value:
+        quantity: Rotation central to KO / unconsciousness
+        text: Classic Ommaya/Gennarelli work produced unconsciousness with rotational but not pure translational
+          loading; 2020 review argues KO = tissue stretch from rotational acceleration, site still debated
+          (brainstem ARAS vs cortex/thalamocortical)
+        method: Primate inertial loading; narrative review
+    - citation:
+        url: https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2020.570566/full
+    - citation:
+        url: https://practicalneurology.com/articles/2015-apr/helmets-sensors-and-more-a-review
+    fe_modelling_ko_blows_strain_cortex_more_than_brainstem:
+    - description: 'FE modelling: KO blows strain cortex more than brainstem'
+    - citation:
+        url: https://frontiersin.org/journals/neurology/articles/10.3389/fneur.2020.570566/full
+    combined_linear_rotational_best_overall:
+    - description: Combined linear+rotational best overall
+    - reference_value:
+        quantity: Combined linear+rotational best overall
+        text: Rowson & Duma 2013 "combined probability of concussion" (CP) from 63,011 impacts / 37 concussions,
+          adjusted for under-reporting; CP and linear accel. both beat rotational alone (not different
+          from each other)
+        method: Multivariate logistic regression, helmet telemetry
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624001/
+    linear_accel_hic15_best_for_immediate_dx:
+    - description: Linear accel. & HIC15 best for immediate dx
+    - reference_value:
+        quantity: Linear accel. & HIC15 best for immediate dx
+        text: AUC = 0.983 for immediately diagnosed concussion (1,208 players)
+        method: Head Impact Telemetry, HS + college football
+    - citation:
+        url: https://stacks.cdc.gov/view/cdc/29630
+    rotation_brain_strain_best_in_6_dof_mouthguard_data:
+    - description: Rotation / brain strain best in 6-DOF mouthguard data
+    - reference_value:
+        quantity: Rotation / brain strain best in 6-DOF mouthguard data
+        text: Corpus-callosum peak principal strain strongest predictor, then peak rotational accel. and
+          Head Impact Power; small n (2 concussions in >500 impacts; one with LOC)
+        method: Instrumented mouthguard + FE
+    - citation:
+        url: https://web.stanford.edu/group/camlab/cgi-bin/wordpress/wp-content/uploads/Hernandez2015_Article_SixDegree-of-FreedomMeasuremen.pdf
+    - citation:
+        url: https://news.stanford.edu/2015/01/06/measure-concussion-forces-010615/
+    rotational_velocity_gt_rotational_acceleration:
+    - description: Rotational velocity > rotational acceleration
+    - reference_value:
+        quantity: Rotational velocity > rotational acceleration
+        text: Reviews cite Zhang 2004 et al. as showing rotational velocity a better metric than peak
+          rotational accel.
+        method: Review characterisation
+    - citation:
+        title: (search snippet)
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9351374/
+    neck_strength_protective_association:
+    - description: Neck strength protective (association)
+    - reference_value:
+        quantity: Neck strength protective (association)
+        text: Each +1 lb neck strength → concussion odds × 0.95 (OR 0.95); n ≈ 6,704 HS athletes; not
+          significant in females alone; observational
+        method: Pre-season dynamometry + prospective injury surveillance
+    - citation:
+        url: https://link.springer.com/content/pdf/10.1007%2Fs10935-014-0355-2.pdf
+  s1a_concussion_thresholds_risk_curves:
+    data:
+    - description: 1a. Concussion thresholds (risk curves) (table at line 40 of b4_knockouts_injury_thresholds.md).
+    concussed_nfl_player_peak_linear_accel:
+    - description: Concussed NFL player peak linear accel.
+    - reference_value:
+        quantity: Concussed NFL player peak linear accel. [15 ms half-sine]
+        text: 98 ± 28 (15 ms half-sine)
+        value: 98.0
+        sd: 28.0
+        units: g
+        method: Video-guided Hybrid III reconstruction, 31 NFL cases (Pellman 2003)
+    - citation:
+        url: https://www.semanticscholar.org/paper/Concussion-in-Professional-Football:-Reconstruction-Pellman-Viano/8c011be3daa2c3e457bb5a82efdc2f6769758b8e
+    uninjured_struck_nfl_player:
+    - description: Uninjured struck NFL player
+    - reference_value:
+        quantity: Uninjured struck NFL player
+        text: 60 ± 24
+        value: 60.0
+        sd: 24.0
+        units: g
+        method: Video-guided Hybrid III reconstruction, 31 NFL cases (Pellman 2003)
+    - citation:
+        url: https://www.semanticscholar.org/paper/Concussion-in-Professional-Football:-Reconstruction-Pellman-Viano/8c011be3daa2c3e457bb5a82efdc2f6769758b8e
+    concussed_nfl_player_impact_speed:
+    - description: Concussed NFL player impact speed
+    - reference_value:
+        quantity: Concussed NFL player impact speed
+        text: 9.3 ± 1.9
+        value: 9.3
+        sd: 1.9
+        units: m/s
+        method: Video-guided Hybrid III reconstruction, 31 NFL cases (Pellman 2003)
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/14519212/
+    nominal_concussion_tolerance:
+    - description: Nominal concussion tolerance
+    - reference_value:
+        quantity: Nominal concussion tolerance [SI]
+        text: SI 300; HIC 250
+        value: 300.0
+        method: Video-guided Hybrid III reconstruction, 31 NFL cases (Pellman 2003)
+    - reference_value:
+        quantity: Nominal concussion tolerance [HIC]
+        text: SI 300; HIC 250
+        value: 250.0
+        method: Video-guided Hybrid III reconstruction, 31 NFL cases (Pellman 2003)
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/14519212/
+    facemask_impacts_concuss_at_lower_accel:
+    - description: Facemask impacts concuss at lower accel.
+    - reference_value:
+        quantity: Facemask impacts concuss at lower accel.
+        text: 78 ± 18 vs 107–117 other quadrants
+        units: g
+        method: Pellman Part 2
+    - citation:
+        title: (search summary)
+        url: https://pubmed.ncbi.nlm.nih.gov/14519212/
+    concussed_struck_player_part_14_reanalysis:
+    - description: Concussed struck player (Part 14 reanalysis)
+    - reference_value:
+        quantity: Concussed struck player (Part 14 reanalysis) [value 1 of 2]
+        text: 94 ± 28 g; 6432 ± 1813 rad/s²
+        value: 94.0
+        sd: 28.0
+        units: g
+        method: 25 reconstructed NFL impacts, Hybrid III
+    - reference_value:
+        quantity: Concussed struck player (Part 14 reanalysis) [value 2 of 2]
+        text: 94 ± 28 g; 6432 ± 1813 rad/s²
+        value: 6432.0
+        sd: 1813.0
+        units: rad/s²
+        method: 25 reconstructed NFL impacts, Hybrid III
+    - citation:
+        url: https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_68223377
+    s50_pct_concussion_risk_rotational_rowson_2012:
+    - description: 50% concussion risk, rotational (Rowson 2012)
+    - reference_value:
+        quantity: 50% concussion risk, rotational (Rowson 2012)
+        text: 6383 rad/s² with 28.3 rad/s
+        units: rad/s²; rad/s
+        method: Logistic regression; 335 players, 300,977 sub-concussive + 57 concussive impacts
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10465647/
+    mean_concussive_vs_sub_concussive_impact:
+    - description: Mean concussive vs sub-concussive impact
+    - reference_value:
+        quantity: Mean concussive vs sub-concussive impact
+        text: 5022 rad/s², 22.3 rad/s vs 1230 rad/s², 5.5 rad/s
+        units: rad/s²; rad/s
+        method: same dataset
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10465647/
+    s50_pct_75_pct_concussion_linear_as_cited_from_rowson_duma:
+    - description: 50% / 75% concussion, linear (as cited from Rowson-Duma line of work)
+    - reference_value:
+        quantity: 50% / 75% concussion, linear (as cited from Rowson-Duma line of work) [50%]
+        text: 65.1 / 88.5
+        value: 65.1
+        units: g
+        method: secondary citation — confirm
+    - reference_value:
+        quantity: 50% / 75% concussion, linear (as cited from Rowson-Duma line of work) [75% concussion,
+          linear]
+        text: 65.1 / 88.5
+        value: 88.5
+        units: g
+        method: secondary citation — confirm
+    - citation:
+        title: (search summary)
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624001/
+    cp_logistic_model_form:
+    - description: CP logistic model form
+    - reference_value:
+        quantity: CP logistic model form
+        text: P = 1/(1+e^−(β0+β1·a+β2·α+β3·a·α)), a in g, α in rad/s²
+        method: Rowson & Duma 2013
+        verification: unverified
+    - citation:
+        title: 'coefficients [unverified]: β0 ≈ −10.2, β1 ≈ 0.0433, β2 ≈ 0.000873, β3 ≈ −9.2e−7'
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3624001/
+    zhang_yang_king_2004_mtbi_25_50_80_pct:
+    - description: Zhang/Yang/King 2004 mTBI 25/50/80 %
+    - reference_value:
+        quantity: Zhang/Yang/King 2004 mTBI 25/50/80 %
+        text: linear 66/82/106 g; rotational 4600/5900/7900 rad/s²; HIC 151/240/369
+        units: g; rad/s²; —
+        method: FE + NFL reconstructions
+        verification: unverified
+    - citation:
+        title: '[unverified] — paper exists (J Biomech Eng 126(2):226)'
+        url: https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_71986764
+    s10_pct_mtbi_risk_2007_football_study:
+    - description: 10 % MTBI risk (2007 football study)
+    - reference_value:
+        quantity: 10 % MTBI risk (2007 football study) [value 1 of 3]
+        text: 165 g; HIC 400; 9000 rad/s²
+        value: 165.0
+        units: g
+        method: Logistic regression of NFL data
+    - reference_value:
+        quantity: 10 % MTBI risk (2007 football study) [HIC]
+        text: 165 g; HIC 400; 9000 rad/s²
+        value: 400.0
+        units: g; —; rad/s²
+        method: Logistic regression of NFL data
+    - reference_value:
+        quantity: 10 % MTBI risk (2007 football study) [value 3 of 3]
+        text: 165 g; HIC 400; 9000 rad/s²
+        value: 9000.0
+        units: rad/s²
+        method: Logistic regression of NFL data
+    - citation:
+        title: (search snippet)
+        url: https://vtechworks.lib.vt.edu/bitstream/10919/23819/1/Young.pdf
+    ommaya_primate_scaled_50_pct_concussion_in_man:
+    - description: Ommaya primate-scaled 50 % concussion in man
+    - reference_value:
+        quantity: Ommaya primate-scaled 50 % concussion in man
+        text: '> 50 rad/s and > 1800 rad/s²'
+        units: rad/s; rad/s²
+        method: Primate tests scaled by brain mass (1970–71) — old, generally considered low
+    - citation:
+        url: https://saemobilus.sae.org/papers/comparative-tolerances-cerebral-concussion-head-impact-whiplash-injury-primates-700401
+    bric_critical_angular_velocities_50th_pct_male:
+    - description: BrIC critical angular velocities (50th-% male)
+    - reference_value:
+        quantity: BrIC critical angular velocities (50th-% male)
+        text: ωx 66.25, ωy 56.45, ωz 42.87; BrIC = √Σ(ωᵢmax/ωᵢC)²
+        units: rad/s
+        method: FE-derived, NHTSA (Takhounts 2013)
+    - citation:
+        url: https://www-nrd.nhtsa.dot.gov/pdf/ESV/Proceedings/25/25ESV-000072.pdf
+    hic15_regulatory_limit:
+    - description: HIC15 regulatory limit
+    - reference_value:
+        quantity: HIC15 regulatory limit
+        text: 700 (HIC36 1000); HIC15 700 ≈ 5 % AIS 4+ (Mertz 1997)
+        method: FMVSS 208 / IIHS
+    - citation:
+        url: https://www.IIHS.org/media/0256acaf-ba77-4691-94fc-8553c75d650a/dr5MlQ/Ratings/Protocols/archive/measures_frontal_0609.pdf
+    hic_vs_ais_4_risk_alt_regression:
+    - description: HIC vs AIS 4+ risk (alt. regression)
+    - reference_value:
+        quantity: HIC vs AIS 4+ risk (alt. regression)
+        text: ~17 % at HIC15 700; ~55 % at HIC15 1100; ~5 % at 400
+        units: '%'
+        method: logistic regression review
+    - citation:
+        url: https://biomedgrid.com/fulltext/volume5/head-injury-criterion-mini-review.000957.php
+  s2_head_acceleration_produced_by_punches:
+    data:
+    - description: 2. Head acceleration produced by punches (table at line 68 of b4_knockouts_injury_thresholds.md).
+    olympic_straight_punch_force:
+    - description: Olympic straight punch force
+    - reference_value:
+        quantity: Olympic straight punch force
+        text: 3427 ± 811
+        value: 3427.0
+        sd: 811.0
+        units: N
+        method: 7 Olympic boxers, 5 weight classes, 18 straight punches into Hybrid III frangible face
+          (Walilko 2005)
+    - citation:
+        title: (abstract via search)
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    hand_velocity:
+    - description: Hand velocity
+    - reference_value:
+        quantity: Hand velocity
+        text: 9.14 ± 2.06
+        value: 9.14
+        sd: 2.06
+        units: m/s
+        method: 7 Olympic boxers, 5 weight classes, 18 straight punches into Hybrid III frangible face
+          (Walilko 2005)
+    - citation:
+        title: (abstract via search)
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    effective_punch_mass:
+    - description: Effective punch mass
+    - reference_value:
+        quantity: Effective punch mass
+        text: 2.9 ± 2.0
+        value: 2.9
+        sd: 2.0
+        units: kg
+        method: same; heavier classes higher force mainly via effective mass
+    - citation:
+        title: (abstract via search)
+        url: https://pubmed.ncbi.nlm.nih.gov/16183766/
+    head_translational_accel_straight:
+    - description: Head translational accel. (straight)
+    - reference_value:
+        quantity: Head translational accel. (straight) [mean 58 confirmed; SD]
+        text: 58 ± 13 (mean 58 confirmed; SD [unverified])
+        value: 58.0
+        sd: 13.0
+        units: g
+        method: same; heavier classes higher force mainly via effective mass
+        verification: unverified
+    - citation:
+        url: https://www.semanticscholar.org/paper/Biomechanics-of-the-head-for-Olympic-boxer-punches-Walilko-Viano/edbd929ed7812c983b4780fc106ecdf716b58a30
+    head_rotational_accel_straight:
+    - description: Head rotational accel. (straight)
+    - reference_value:
+        quantity: Head rotational accel. (straight) [SD]
+        text: 6343 ± 1789 (SD [unverified])
+        value: 6343.0
+        sd: 1789.0
+        units: rad/s²
+        method: same; heavier classes higher force mainly via effective mass
+        verification: unverified
+    - citation:
+        url: https://www.mjssm.me/clanci/MJSSM_March_2021_Boroushak_31-35.pdf
+    hook_head_accel:
+    - description: Hook head accel.
+    - reference_value:
+        quantity: Hook head accel. [value 1 of 2]
+        text: 71.2 ± 32.2 g; 9306 ± 4485 rad/s²
+        value: 71.2
+        sd: 32.2
+        units: g
+        method: 11 Olympic boxers, 78 blows (hooks, uppercuts, straights) to Hybrid III (Viano 2005, Part
+          10)
+    - reference_value:
+        quantity: Hook head accel. [value 2 of 2]
+        text: 71.2 ± 32.2 g; 9306 ± 4485 rad/s²
+        value: 9306.0
+        sd: 4485.0
+        units: rad/s²
+        method: 11 Olympic boxers, 78 blows (hooks, uppercuts, straights) to Hybrid III (Viano 2005, Part
+          10)
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16331164/
+    uppercut_rotational_accel:
+    - description: Uppercut rotational accel.
+    - reference_value:
+        quantity: Uppercut rotational accel.
+        text: 3181 ± 1343
+        value: 3181.0
+        sd: 1343.0
+        units: rad/s²
+        method: same study, as tabulated in 2022 systematic review
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9351374/
+    interpretation:
+    - description: Interpretation
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/16331164/
+    rear_hand_straight_max_force_elite_intermediate_novice:
+    - description: Rear-hand straight max force, elite / intermediate / novice
+    - reference_value:
+        quantity: Rear-hand straight max force, elite / intermediate / novice [Rear-hand straight max
+          force, elite]
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 4800.0
+        sd: 227.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - reference_value:
+        quantity: Rear-hand straight max force, elite / intermediate / novice [intermediate]
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 3722.0
+        sd: 133.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - reference_value:
+        quantity: Rear-hand straight max force, elite / intermediate / novice [novice]
+        text: 4800 ± 227 / 3722 ± 133 / 2381 ± 116
+        value: 2381.0
+        sd: 116.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - citation:
+        url: https://sponet.de/sponet/Record/4004380
+    lead_hand_straight_same_groups:
+    - description: Lead-hand straight (same groups)
+    - reference_value:
+        quantity: Lead-hand straight (same groups) [value 1 of 3]
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 2847.0
+        sd: 225.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - reference_value:
+        quantity: Lead-hand straight (same groups) [value 2 of 3]
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 2283.0
+        sd: 126.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - reference_value:
+        quantity: Lead-hand straight (same groups) [value 3 of 3]
+        text: 2847 ± 225 / 2283 ± 126 / 1604 ± 97
+        value: 1604.0
+        sd: 97.0
+        units: N
+        method: Boxing dynamometer (Smith et al. 2000), 7/8/8 boxers
+    - citation:
+        url: https://sponet.de/sponet/Record/4004380
+    in_fight_mean_punch_force_pro_bouts:
+    - description: In-fight mean punch force (pro bouts)
+    - reference_value:
+        quantity: In-fight mean punch force (pro bouts) [bout means]
+        text: 866.6 – 1149.2 (bout means)
+        min: 866.6
+        max: 1149.2
+        units: N
+        method: Sensor gloves, 12 boxers, 6 pro bouts; far below lab values; no correlation with body
+          mass
+    - citation:
+        url: https://www.degruyterbrill.com/document/doi/10.2202/1559-0410.1004/html
+    mma_in_vivo_mean_head_impact:
+    - description: MMA in-vivo mean head impact
+    - reference_value:
+        quantity: MMA in-vivo mean head impact [value 1 of 2]
+        text: 38.0 ± 24.3 g; 2567 ± 1739 rad/s²
+        value: 38.0
+        sd: 24.3
+        units: g
+        method: 13 MMA fighters, Stanford MiG2.0 mouthguard (Tiernan 2020)
+    - reference_value:
+        quantity: MMA in-vivo mean head impact [value 2 of 2]
+        text: 38.0 ± 24.3 g; 2567 ± 1739 rad/s²
+        value: 2567.0
+        sd: 1739.0
+        units: rad/s²
+        method: 13 MMA fighters, Stanford MiG2.0 mouthguard (Tiernan 2020)
+    - citation:
+        url: https://arrow.tudublin.ie/creaart/11/
+    mma_highest_angular_impact_per_bout:
+    - description: MMA highest-angular impact per bout
+    - reference_value:
+        quantity: MMA highest-angular impact per bout [value 1 of 2]
+        text: 86.7 ± 18.7 g; 7561 ± 3438 rad/s²
+        value: 86.7
+        sd: 18.7
+        units: g
+        method: 13 MMA fighters, Stanford MiG2.0 mouthguard (Tiernan 2020)
+    - reference_value:
+        quantity: MMA highest-angular impact per bout [value 2 of 2]
+        text: 86.7 ± 18.7 g; 7561 ± 3438 rad/s²
+        value: 7561.0
+        sd: 3438.0
+        units: rad/s²
+        method: 13 MMA fighters, Stanford MiG2.0 mouthguard (Tiernan 2020)
+    - citation:
+        url: https://arrow.tudublin.ie/creaart/11/
+    mma_concussion_vs_no_injury:
+    - description: MMA concussion vs no injury
+    - reference_value:
+        quantity: MMA concussion vs no injury
+        text: max angular accel. +24.7 %; Head Impact Power 20.6 vs 7.15 kW (+189 %)
+        units: '%; kW'
+        method: same; 451 impacts, 5 concussions in competition
+    - citation:
+        url: https://arrow.tudublin.ie/creaart/11/
+    - citation:
+        url: https://arrow.tudublin.ie/creaart/9/
+    throws_takedowns:
+    - description: Throws/takedowns
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9351374/
+  s3_strike_counts_fight_outcomes_chin:
+    data:
+    - description: 3. Strike counts, fight outcomes, "chin" (table at line 96 of b4_knockouts_injury_thresholds.md).
+    ufc_fights_ending_by_ko_true_loc:
+    - description: UFC fights ending by KO (true LOC)
+    - reference_value:
+        quantity: UFC fights ending by KO (true LOC)
+        text: 12.7 % of matches; 6.4 / 100 athlete-exposures
+        units: '%'
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    ufc_fights_ending_by_tko_from_repetitive_strikes:
+    - description: UFC fights ending by TKO from repetitive strikes
+    - reference_value:
+        quantity: UFC fights ending by TKO from repetitive strikes
+        text: 19.1 %; 9.5 / 100 AE
+        units: '%'
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    total_match_ending_head_trauma:
+    - description: Total match-ending head trauma
+    - reference_value:
+        quantity: Total match-ending head trauma
+        text: 31.9 %; 15.9 / 100 AE
+        units: '%'
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    ko_strike_location:
+    - description: KO strike location
+    - reference_value:
+        quantity: KO strike location
+        text: 100 % of KOs from direct head blow; 53.9 % to jaw
+        units: '%'
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    ko_strike_to_stoppage:
+    - description: KO-strike → stoppage
+    - reference_value:
+        quantity: KO-strike → stoppage
+        text: 3.5 s (0–20); 2.6 extra head strikes (0–20)
+        units: s; strikes
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    strikes_in_final_30_s_before_tko:
+    - description: Strikes in final 30 s before TKO
+    - reference_value:
+        quantity: Strikes in final 30 s before TKO
+        text: 18.5 (5–46), 92.3 % to head
+        units: strikes
+        method: Video review, UFC 2006–2012, 844 events (Hutchison 2014, AJSM)
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+    - citation:
+        url: https://combatsportslaw.com/2014/03/27/university-of-toronto-study-finds-rates-of-kos-and-tkos-in-mma-are-higher-than-previously-reported/
+    ufc_2000_2021_head_trauma_finishes:
+    - description: UFC 2000–2021 head-trauma finishes
+    - reference_value:
+        quantity: UFC 2000–2021 head-trauma finishes
+        text: 31.6 % of fights; head trauma = 88.1 % of KO/TKOs
+        units: '%'
+        method: 2,488 UFC fights (Mańka-Malara 2022, IJERPH)
+    - citation:
+        url: https://www.mdpi.com/1660-4601/19/20/13050
+    ufc_head_strikes_absorbed:
+    - description: UFC head strikes absorbed
+    - reference_value:
+        quantity: UFC head strikes absorbed
+        text: 6.30 head strikes/min, of which 2.41 significant
+        units: strikes/min
+        method: same, official UFC stats
+    - citation:
+        url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9603147/
+    ufc_outcome_mix_all_time:
+    - description: UFC outcome mix (all-time)
+    - reference_value:
+        quantity: UFC outcome mix (all-time)
+        text: KO/TKO ~32 %, Sub ~19–20 %, Dec ~47–48 %
+        units: '%'
+        method: Non-peer-reviewed aggregations, ~8,000–8,600 bouts
+    - citation:
+        url: https://agentmma.com/mma-lab/ufc-decision-rate
+    - citation:
+        url: https://joaogouveia89.github.io/ufc_report.html
+    ufc_ko_tko_by_division:
+    - description: UFC KO/TKO by division
+    - reference_value:
+        quantity: UFC KO/TKO by division [HW]
+        text: HW 51.5 % vs women's strawweight 13.4 %
+        value: 51.5
+        units: '%'
+        method: Non-peer-reviewed
+    - reference_value:
+        quantity: UFC KO/TKO by division [women's strawweight]
+        text: HW 51.5 % vs women's strawweight 13.4 %
+        value: 13.4
+        units: '%'
+        method: Non-peer-reviewed
+    - citation:
+        url: https://thefightalgorithm.pages.dev/articles/division-meta
+    most_common_ufc_fight_ending_punch:
+    - description: Most common UFC fight-ending punch
+    - reference_value:
+        quantity: Most common UFC fight-ending punch
+        text: rear straight 29.2 %, lead hook 26.9 %, rear hook 23.9 % (n=271); hooks 50.8 % of 264
+        units: '%'
+        method: Video coding of "critical punch"
+    - citation:
+        url: https://lida.sport-iat.de/dbv/Record/4090466?lng=en
+    - citation:
+        url: https://agentmma.com/mma-lab/most-common-ufc-knockout-punch
+    reach_effect:
+    - description: Reach effect
+    - reference_value:
+        quantity: Reach effect
+        text: +1 cm reach → odds finishing punch is a straight × 1.10
+        units: OR
+        method: logistic regression
+    - citation:
+        url: https://agentmma.com/mma-lab/most-common-ufc-knockout-punch
+    puncher_primes_chance:
+    - description: '"Puncher''s chance"'
+    - reference_value:
+        quantity: '"Puncher''s chance"'
+        text: ~1:2000 completely outclassed; ~1:40 when landing 35–45 % of strikes
+        units: odds
+        method: Logistic regression on 1,815 UFC KO bouts 1997–2020 (Wild, JHSE 2022)
+    - citation:
+        url: https://www.jhse.ua.es/article/view/2022-v17-n2-puncher-s-chance-professional-mixed-martial-arts-com
+    pro_boxing_ko_tko_rate_2014_2024:
+    - description: Pro boxing KO/TKO rate (2014–2024)
+    - reference_value:
+        quantity: Pro boxing KO/TKO rate (2014–2024)
+        text: Men 47 % (15 KO + 32 TKO); women 29 % (5 + 24); per-minute gap ~1 %
+        units: '%'
+        method: ~237,000 BoxRec bouts (AAN 2025 abstract)
+    - citation:
+        url: https://index.mirasmart.com/AAN2025/PDFfiles/AAN2025-005548.html
+    us_pro_boxing_6_mo_2017:
+    - description: US pro boxing, 6 mo. 2017
+    - reference_value:
+        quantity: US pro boxing, 6 mo. 2017 [TKO]
+        text: TKO 35.1 %, KO 18.1 %, decision 46.5 %
+        value: 35.1
+        units: '%'
+        method: 1,690 bouts (AAN abstract)
+    - reference_value:
+        quantity: US pro boxing, 6 mo. 2017 [KO]
+        text: TKO 35.1 %, KO 18.1 %, decision 46.5 %
+        value: 18.1
+        units: '%'
+        method: 1,690 bouts (AAN abstract)
+    - reference_value:
+        quantity: US pro boxing, 6 mo. 2017 [decision]
+        text: TKO 35.1 %, KO 18.1 %, decision 46.5 %
+        value: 46.5
+        units: '%'
+        method: 1,690 bouts (AAN abstract)
+    - citation:
+        url: https://aan.com/MSA/Public/Events/AbstractDetails/43571
+    pro_boxing_ko_predictors:
+    - description: Pro boxing KO predictors
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/37990916/
+    pro_boxing_brain_injury_deaths:
+    - description: Pro boxing brain-injury deaths
+    - reference_value:
+        quantity: Pro boxing brain-injury deaths
+        text: ~1 / 5,000 bouts; 42 % after KO, 35 % after TKO
+        units: rate
+        method: BoxRec 2000–2019, 428,904 bouts
+    - citation:
+        url: https://combatsportslaw.com/2022/06/10/one-in-5000-pro-boxing-bouts-end-in-death-by-brain-injury/
+    compubox_punches_landed_round:
+    - description: CompuBox punches landed / round
+    - reference_value:
+        quantity: CompuBox punches landed / round
+        text: ~13 (LHW) – 19 (LW) avg; elite outliers 40
+        units: punches/round
+        method: CompuBox operator counts (not peer-reviewed)
+    - citation:
+        url: https://www.boxingscene.com/articles/compubox-inside-numbers-sho-wars-gradovich
+    - citation:
+        url: https://ringmagazine.com/news/2Awk13nWfZQNDd1piXl8iX
+    compubox_punches_thrown_round:
+    - description: CompuBox punches thrown / round
+    - reference_value:
+        quantity: CompuBox punches thrown / round
+        text: ~54 implied average (Olivares 83.8 was "nearly 30 above avg")
+        units: punches/round
+        method: CompuBox operator counts (not peer-reviewed)
+    - citation:
+        url: https://www.boxingscene.com/articles/compuboxs-lists-top-performers-2013
+    elite_total_connect_pct:
+    - description: Elite total connect %
+    - reference_value:
+        quantity: Elite total connect %
+        text: Hagler 43.2 % (career leader); power-punch connect 47 %
+        units: '%'
+        method: CompuBox
+    - citation:
+        url: https://api2.compuboxdata.com/reports/49
+    knockdown_survival_ufc:
+    - description: Knockdown survival (UFC)
+    - reference_value:
+        quantity: Knockdown survival (UFC)
+        text: Knocked-down fighter still won 34.4 % of fights continuing past that round
+        units: '%'
+        method: 3,005 fights, non-peer-reviewed
+    - citation:
+        url: https://agentmma.com/mma-lab/ufc-knockdown-survival-rate
+  chin_variance_cumulative_effects:
+    data:
+    - description: Chin variance / cumulative effects (table at line 122 of b4_knockouts_injury_thresholds.md).
+    prior_ko_tko_predicts_next_ko_tko:
+    - description: Prior KO/TKO predicts next KO/TKO
+    - reference_value:
+        quantity: Prior KO/TKO predicts next KO/TKO
+        text: OR 1.13 (95 % CI 1.02–1.25) per prior KO; 22.7 % of 705 KO'd fighters lost next bout by
+          KO/TKO; head strikes absorbed *not* independently significant
+        method: Retrospective UFC 2015–2023
+    - citation:
+        url: https://www.tandfonline.com/doi/full/10.1080/00913847.2026.2631369
+    - citation:
+        url: https://agentmma.com/mma-lab/ufc-knockout-loss-repeat-risk
+    raw_repeat_ko_rate:
+    - description: Raw repeat-KO rate
+    - reference_value:
+        quantity: Raw repeat-KO rate
+        text: 29.3 % after 4th career KO loss vs 13.8 % never-stopped baseline
+        method: Descriptive, non-peer-reviewed
+    - citation:
+        url: https://agentmma.com/mma-lab/ufc-knockout-loss-repeat-risk
+    contrary_evidence:
+    - description: Contrary evidence
+    - citation:
+        url: https://revistas.unileon.es/index.php/artesmarciales/article/download/7477/6135/37296
+    cumulative_sub_concussive_load_football:
+    - description: Cumulative sub-concussive load (football)
+    - reference_value:
+        quantity: Cumulative sub-concussive load (football)
+        text: 57 % of 105 concussions *not* tied to one identifiable impact; delayed-dx players took 32.9
+          ± 24.9 impacts on injury day and 69.7 ± 43.3 in prior 7 days (more than immediate-dx)
+        method: HIT helmet telemetry (Beckwith 2013)
+    - citation:
+        url: https://pubmed.ncbi.nlm.nih.gov/23135364/
+    inter_individual_threshold_spread:
+    - description: Inter-individual threshold spread
+    - reference_value:
+        quantity: Inter-individual threshold spread
+        text: Concussive impact rotational accel. SD ≈ ±28–35 % of mean (e.g. 6432 ± 1813 rad/s²; 94 ±
+          28 g)
+        method: Reconstruction spread
+    - citation:
+        url: https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_proquest_miscellaneous_68223377
+    neck_strength:
+    - description: Neck strength
+    - reference_value:
+        quantity: Neck strength
+        text: −5 % odds per lb neck strength
+        method: see §1
+    - citation:
+        url: https://link.springer.com/content/pdf/10.1007%2Fs10935-014-0355-2.pdf
+  s4_body_shot_kos_liver_solar_plexus:
+    data:
+    - description: 4. Body-shot KOs (liver / solar plexus) (table at line 145 of b4_knockouts_injury_thresholds.md).
+    proposed_liver_shot_mechanism:
+    - description: Proposed liver-shot mechanism
+    - reference_value:
+        quantity: Proposed liver-shot mechanism
+        text: Liver compression → vagal reflex → sudden hypotension/bradycardia (vasovagal-like); fighter
+          typically stays conscious but cannot stand; pain ~30–60 s
+        method: Coaching/sports-medicine commentary, not controlled studies
+    - citation:
+        url: https://www.wikipedia.com/wiki/Liver_shot
+    - citation:
+        url: https://dsps.wi.gov/Credentialing/BoxingMMA/2022-ABC-THE-ANATOMY-OF-THE-KNOcKOUT-FINAL.pdf
+    liver_most_injured_abdominal_organ_in_blunt_trauma:
+    - description: Liver = most-injured abdominal organ in blunt trauma
+    - reference_value:
+        quantity: Liver = most-injured abdominal organ in blunt trauma
+        text: ~38 % of abdominal injuries in crashes
+        method: Epidemiology (Elhagediab & Rouhana 1998)
+    - citation:
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3242546
+    force_limiting_does_not_prevent_liver_injury:
+    - description: Force limiting does not prevent liver injury
+    - citation:
+        url: https://saemobilus.sae.org/content/861879
+    abdominal_viscous_criterion:
+    - description: Abdominal Viscous Criterion
+    - reference_value:
+        quantity: Abdominal Viscous Criterion
+        text: VCmax 1.2 m/s ≈ 25 % risk of AIS ≥ 5 abdominal injury
+        method: Lau & Viano 1986
+    - citation:
+        url: https://saemobilus.sae.org/content/861882
+    commotio_cordis_precordial_blow_to_vf:
+    - description: Commotio cordis (precordial blow → VF)
+    - reference_value:
+        quantity: Commotio cordis (precordial blow → VF)
+        text: VF 7 % at 25 mph (11 m/s), 68 % at 40 mph (18 m/s), lower ≥ 50 mph; ≥ ~50 J energy; vulnerable
+          window ~40 ms of cardiac cycle
+        method: Juvenile swine 8–25 kg, baseball impacts (Link 2003)
+    - citation:
+        url: https://www.qxmd.com/r/12570951
+    - citation:
+        url: https://en.wikipedia.com/wiki/Commotio_cordis
+    solar_plexus_winded:
+    - description: Solar plexus / "winded"
+    - citation:
+        title: —
+    punch_force_available_to_the_body:
+    - description: Punch force available to the body
+    - reference_value:
+        quantity: Punch force available to the body
+        text: Same punch forces as §2 (≈1–5 kN); in UFC, *all* KOs (LOC) were head strikes — body shots
+          end fights as TKO, not LOC
+        method: see §2/§3
+    - citation:
+        url: https://read.qxmd.com/read/24658345
+  s5_thoracic_rib_abdominal_thresholds:
+    data:
+    - description: 5. Thoracic / rib / abdominal thresholds (table at line 163 of b4_knockouts_injury_thresholds.md).
+    viscous_criterion_thorax:
+    - description: Viscous Criterion (thorax)
+    - reference_value:
+        quantity: Viscous Criterion (thorax)
+        text: VCmax = 1.0 m/s ≈ 25 % risk AIS ≥ 4 (frontal)
+        units: m/s
+        method: PMHS + animal blunt impact (Lau & Viano 1986)
+    - citation:
+        url: https://saemobilus.sae.org/content/861882
+    vc_regime:
+    - description: VC regime
+    - reference_value:
+        quantity: VC regime
+        text: VC governs at deformation velocity > 3 m/s; compression criterion governs slow crush
+        units: m/s
+        method: Viano/Lau
+    - citation:
+        url: https://aip.brightspotcdn.com/PTO.v42.i3.26_1.online.pdf
+    lateral_vc:
+    - description: Lateral VC
+    - reference_value:
+        quantity: Lateral VC
+        text: VCmax 1.5 m/s ≈ 25 % serious injury
+        units: m/s
+        method: Pendulum study citing Viano
+        verification: same search; secondary
+    - citation:
+        title: (same search; secondary)
+        url: https://aip.brightspotcdn.com/PTO.v42.i3.26_1.online.pdf
+    compression_c_deflection_chest_depth:
+    - description: Compression (C = deflection / chest depth)
+    - reference_value:
+        quantity: Compression (C = deflection / chest depth)
+        text: '50 % risk any rib fracture: 35 % (age 30) vs 13 % (age 70)'
+        units: '% depth'
+        method: 93 PMHS tests, age 17–86 (Kent & Patrie 2005)
+    - citation:
+        url: https://www.stat.auckland.ac.nz/~lee/330/assigns.dir/kent.patrie.pdf
+    compression_severe_injury:
+    - description: Compression, severe injury
+    - reference_value:
+        quantity: Compression, severe injury
+        text: '50 % risk: 43 % (age 30) vs 33 % (age 70)'
+        units: '% depth'
+        method: 93 PMHS tests, age 17–86 (Kent & Patrie 2005)
+    - citation:
+        url: https://www.stat.auckland.ac.nz/~lee/330/assigns.dir/kent.patrie.pdf
+    serious_injury_frontal_drop:
+    - description: Serious injury, frontal drop
+    - reference_value:
+        quantity: Serious injury, frontal drop
+        text: ~30 % compression of chest breadth
+        units: '%'
+        method: Tarriere 1979 (secondary)
+        verification: secondary
+    - citation:
+        url: https://aip.brightspotcdn.com/PTO.v42.i3.26_1.online.pdf
+    chest_deflection_vs_rib_fracture:
+    - description: Chest deflection vs rib fracture
+    - reference_value:
+        quantity: Chest deflection vs rib fracture
+        text: None < 5.8 cm (2.3 in); frequent > 7.6 cm (3 in); deflection, not force, governs
+        units: cm
+        method: PMHS (Stalnaker & Mohan 1974)
+    - citation:
+        url: https://saemobilus.sae.org/content/740589
+    whole_chest_force_for_rib_fracture_onset:
+    - description: Whole-chest force for rib fracture onset
+    - reference_value:
+        quantity: Whole-chest force for rib fracture onset
+        text: ~4 fractures at ~1340 lbf (≈ 6.0 kN); extensive at 1850 lbf (≈ 8.2 kN); 2.25 in deflection
+          at 1545 lbf
+        units: lbf / kN
+        method: Seated PMHS frontal sled, 10–20 mph (Patrick, Kroell & Mertz 1967)
+    - citation:
+        url: https://saemobilus.sae.org/content/670913
+    isolated_rib_cartilage_3_pt_bending_failure:
+    - description: Isolated rib/cartilage 3-pt bending failure
+    - reference_value:
+        quantity: Isolated rib/cartilage 3-pt bending failure [large SD ≈ 60–70 N]
+        text: ~82–88 N (large SD ≈ 60–70 N)
+        min: 82.0
+        max: 88.0
+        units: N
+        method: Rib + costal cartilage specimens
+    - citation:
+        url: https://stapp.org/wp-content/uploads/SC25-06.pdf
+    rib_structural_variability:
+    - description: Rib structural variability
+    - citation:
+        url: https://ibrc.osu.edu/wp-content/uploads/2017/03/Misicka-Poster-Injury-Biomechanics-Symposium-2017.compressed.pdf
+    abdominal_vc:
+    - description: Abdominal VC
+    - reference_value:
+        quantity: Abdominal VC
+        text: 1.2 m/s ≈ 25 % AIS ≥ 5
+        units: m/s
+        method: Lau & Viano 1986
+    - citation:
+        url: https://saemobilus.sae.org/content/861882
+  s6_suggested_game_parameters_derived_not_sourced:
+    data:
+    - description: 6. Suggested game parameters (derived, not sourced) (table at line 187 of b4_knockouts_injury_thresholds.md).
+    brain_ko_50_pct_point_rotational:
+    - description: Brain-KO 50 % point (rotational)
+    - reference_value:
+        quantity: Suggested default
+        text: α ≈ 6000 rad/s² *and/or* ω ≈ 28 rad/s; σ_ln ≈ 0.3
+        method: §1a Rowson 2012, Part 14 spread
+        verification: derived, not sourced
+    brain_ko_50_pct_point_linear_if_no_rotation:
+    - description: Brain-KO 50 % point (linear, if no rotation)
+    - reference_value:
+        quantity: Suggested default
+        text: ≈ 90 g
+        value: 90.0
+        units: g
+        method: §1a Pellman
+        verification: derived, not sourced
+    clean_elite_hook_to_jaw:
+    - description: Clean elite hook to jaw
+    - reference_value:
+        quantity: Suggested default
+        text: ≈ 70 g, ≈ 9000 rad/s² → ~60–70 % KO chance on fresh chin
+        method: §2 Viano Part 10
+        verification: derived, not sourced
+    average_landed_in_fight_punch:
+    - description: Average landed in-fight punch
+    - reference_value:
+        quantity: Suggested default
+        text: ≈ 1 kN, well sub-threshold
+        method: §2 Pierce
+        verification: derived, not sourced
+    cumulative_damage:
+    - description: Cumulative damage
+    - reference_value:
+        quantity: Suggested default
+        text: each sub-threshold hit lowers remaining threshold slightly; prior career KOs OR ≈ 1.13 each
+        method: §3
+        verification: derived, not sourced
+    body_liver_incapacitation:
+    - description: Body "liver" incapacitation
+    - reference_value:
+        quantity: Suggested default
+        text: function of VC over liver; 25 % severe at VC 1.2 m/s; non-LOC 10–60 s
+        method: §4, §5
+        verification: derived, not sourced
+    rib_fracture:
+    - description: Rib fracture
+    - reference_value:
+        quantity: Suggested default
+        text: chest compression 35 % (young) / 13 % (old) for 50 % any-fracture; or local force ≳ few
+          kN
+        method: §5
+        verification: derived, not sourced

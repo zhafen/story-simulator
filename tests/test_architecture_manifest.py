@@ -32,7 +32,12 @@ pytestmark = pytest.mark.slow
 
 
 def _resolved_components(registrar: Registrar) -> dict:
-    """Components with entity_ref paths resolved, as the iacs report sees them."""
+    """Components with entity_ref paths resolved, as the iacs report sees them.
+
+    Components
+    ----------
+    - how_parent: story_sim_manifest_test_keys
+    """
     entity_id = registrar.get("entity_id")
     field = registrar.get("field")
     hierarchy = parent_from_hierarchy(entity_id)

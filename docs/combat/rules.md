@@ -1,0 +1,84 @@
+# Combat rules (draft v0)
+
+Energy-based combat, worked out by playing player vs. TDTFB by hand.
+Reference data: `docs/research/aggregated_table.md`.
+
+## Entity parameters
+
+| Symbol | Meaning | Default (professional, 75 kg) |
+|---|---|---|
+| P | Power supply: rate energy is gathered | 600 W |
+| E | Energy capacity: max stored energy (and so max single release) | 300 J |
+| H | Binding energy: total absorbed impact energy that defeats the entity | 1500 J (= 5 × E) |
+| t_r | Reaction time = polling period | 0.20 s |
+| m | Body mass; body parts use actual segment masses | 75 kg |
+
+Segment masses (75 kg body): hand+forearm 1.65 kg, whole arm 3.75 kg,
+foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
+
+## Power and storage
+- P **never drives motion directly**. It only fills the energy store, at P,
+  continuously (including while moving), up to the cap E.
+- Every action is paid for from the store.
+- An entity idle at rest before its first poll has an empty store (as of v0).
+- One action per turn; actions cannot be queued for later turns.
+
+## Offense
+- An entity releases stored energy into a body part, which moves at
+  v = √(2·energy/mass) using the part's **actual** mass (no effective-mass factor).
+- Charging time for a release = energy / P.
+
+## Movement
+- A release of energy E_r into whole-body motion adds a velocity change of
+  magnitude Δv = √(2·E_r/m) in any chosen direction (vector addition to the
+  current velocity). Pushing forward gains more than E_r of KE; slowing down or
+  reversing costs effort (backward Δv removes KE). From rest this is just
+  KE = E_r.
+- Reachable region after one step Δt: a disk centred on the coasting position,
+  radius Δv·Δt (full release on the edge, partial releases inside).
+- No friction or drag: a moving body keeps its velocity until it spends
+  energy again. No speed cap (deliberately unrealistic over long distances;
+  revisit if it matters).
+
+## Defense
+- Every impact is **clean** (no glancing blows / missed fraction).
+- The attacker takes no damage from its own strikes (v0 simplification).
+- Split of impact energy between damage and target KE: pending (see open questions).
+- Absorbed energy accumulates; when it exceeds H the entity is defeated.
+- Dodging/blocking costs energy and power like any other action.
+
+## Time and perception
+- Each entity polls its surroundings once every t_r and may act on that poll.
+- Entities have unlimited real time to decide (simulation time is frozen while deciding).
+- Two entities with equal t_r are offset by t_r/2, so turns alternate every t_r/2 = 0.1 s.
+- An entity sees others' positions and velocities, not their stored energy.
+
+## Open questions
+- Collision resolution: fraction of impact energy deposited as damage vs
+  converted to the target's KE (literature review in progress:
+  `docs/research/collision_energy_partition.md`).
+- Does the 0.5 s pre-launch charge (300 J at 600 W) count, and is it visible?
+
+## Working assumptions (v1, used from the 1-vs-3 encounter onward)
+- Strike timing: power-law profile x = D·(t/T)^n with n ≈ 5, so T = 5·D/v.
+  D = 0.6 m (punch), 1.0 m (kick). Limb mass: whole arm 3.75 kg; kick uses
+  ⅓ of the 12 kg leg (swing correction) = 4 kg.
+- Collision (tentative): damage = ½·μ·v_rel²·(1 − e²), μ = m_limb·M/(m_limb+M),
+  e = 0.2; target knockback Δv = (1+e)·m_limb·v_rel/(m_limb+M).
+- Movement releases are delivered at constant power P (duration E_r/P),
+  not instantaneously; the store keeps refilling during the movement. With a
+  store saved over one turn, this gives continuous constant-power motion with
+  a one-turn lag.
+- Entities whose polls coincide decide simultaneously, without seeing each
+  other's choices for that instant.
+
+## Working assumptions (v2, fresh 1-vs-3 encounter)
+- Reaction times: TDTFB t_r = 0.1 s, player t_r = 0.05 s (all poll together at t = 0).
+- Stores start full (player 3000 J, TDTFB 300 J); refill at P as before.
+- Steps: constant force over a step of L = 0.8 m. A step spends a chosen energy
+  E_s from the store; starting at speed v0 along the step direction, it ends at
+  v1 = √(v0² + 2E_s/m) and lasts T = 2L/(v0 + v1). From rest, 200 J → 0.74 s,
+  1000 J → 0.33 s.
+- Strikes: constant force from rest over limb travel D (punch 0.7 m, kick 1.0 m),
+  limb mass 4 kg: contact speed v = √(2E/4), time T = 2D/v (200 J: punch 0.14 s,
+  kick 0.20 s). Damage/knockback as in v1 (e = 0.2).

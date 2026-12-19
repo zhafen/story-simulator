@@ -107,8 +107,8 @@ story_sim_ai_judgment:
     - how_parent: story_sim_function
 
 story_sim_physical_mechanics:
-    - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment.
-    - how: How is a collision or a fit between things decided?
+    - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.
+    - how: How are collisions, fits and blows between bodies decided?
     - how_parent: story_sim_function
 
 # ---------------------------------------------------------------------------
@@ -158,22 +158,22 @@ story_sim_test_infrastructure:
 story_sim_tool_surface_tests:
     - description: Tests of the MCP server's tools against real opened worlds.
     - how: How are the MCP tools checked?
-    - how_parent: story_sim_verification
+    - how_parent: story_sim_runtime_tests
 
 story_sim_simulation_tests:
     - description: Tests of the event-driven simulation kernel.
     - how: How is the event loop checked?
-    - how_parent: story_sim_verification
+    - how_parent: story_sim_runtime_tests
 
 story_sim_judgment_tests:
     - description: Tests of the judgment resolver and responders.
     - how: How are the responders checked?
-    - how_parent: story_sim_verification
+    - how_parent: story_sim_runtime_tests
 
 story_sim_physics_tests:
     - description: Pure-geometry tests of collisions and containment (no registry).
     - how: How is collision geometry checked?
-    - how_parent: story_sim_verification
+    - how_parent: story_sim_runtime_tests
 
 story_sim_human_validated_tests:
     - description: Whole scenarios with person-validated outcomes, run scripted and live.
@@ -233,11 +233,11 @@ story_sim_def_event_components:
 story_sim_def_event:
     - same_as: event_components.event
     - how: How is a happening scheduled?
-    - how_parent: event_components
+    - how_parent: story_sim_event_timing
 story_sim_def_event_state:
     - same_as: event_components.event_state
     - how: How does an event move through a lifecycle?
-    - how_parent: event_components
+    - how_parent: story_sim_event_progress
 story_sim_def_involved_entity:
     - same_as: event_components.involved_entity
     - how: How does an event name who or what the event concerns?
@@ -245,15 +245,27 @@ story_sim_def_involved_entity:
 story_sim_def_outcome:
     - same_as: event_components.outcome
     - how: How is what actually happened recorded?
-    - how_parent: event_components
+    - how_parent: story_sim_event_progress
 story_sim_def_world_clock:
     - same_as: event_components.world_clock
     - how: How is the world's current time kept?
-    - how_parent: event_components
+    - how_parent: story_sim_event_timing
 story_sim_def_pending_resolution:
     - same_as: event_components.pending_resolution
     - how: How is a turn paused mid-resolution resumed?
-    - how_parent: event_components
+    - how_parent: story_sim_event_progress
+story_sim_def_reference_data_components:
+    - same_as: reference_data_components
+    - how: How are measured literature values stored as entity data?
+    - how_parent: story_sim_combat_reference_data
+story_sim_def_reference_value:
+    - same_as: reference_data_components.reference_value
+    - how: How is one measured value recorded with range, units and conditions?
+    - how_parent: reference_data_components
+story_sim_def_citation:
+    - same_as: reference_data_components.citation
+    - how: How is the source behind a measured value recorded?
+    - how_parent: reference_data_components
 
 story_sim_default_scenario:
     - description: A plain starting world (a player, a door, an empty expanse).
@@ -335,22 +347,363 @@ story_sim_check_docstrings_hook:
     - description: Pre-commit hook flagging docstring edits in staged Python files.
     - source_file: scripts/check-docstrings.sh
     - how: How are docstring edits flagged for review?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_commit_checks
 
 story_sim_check_pr_size_hook:
     - description: Pre-commit hook warning when a branch's diff gets large.
     - source_file: scripts/check-pr-size.sh
     - how: How are PRs kept reviewable?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_commit_checks
 
 story_sim_architecture_manifest:
     - description: The project's requirement/solution manifest.
     - source_file: docs/manifest/story-simulator.yaml
     - how: How are requirements and solutions tracked?
-    - how_parent: story_sim_development_tooling
+    - how_parent: story_sim_mission
 
 story_sim_root_main_py:
     - description: Placeholder; the real entry point is story-simulator-mcp.
     - source_file: main.py
     - how: How can someone run the project without knowing the entry-point name?
+    - how_parent: story_sim_local_setup
+
+# ---------------------------------------------------------------------------
+# Sub-needs inside modules: groups a file's own functions, classes and
+# variables (each re-parented here through its docstring's Components
+# section, or a stand-in's how_parent in how_detail.yaml) so no node has
+# more than five children. A group names its module or class by the
+# last two dotted parts of its key (e.g. tests.test_core,
+# test_mcp_server.TestStartWorld), which must stay unique across the
+# joined graph of all three repos; where they aren't (a test file name
+# the sibling repos share), the group sits beside the module instead.
+# ---------------------------------------------------------------------------
+
+story_sim_physics_bodies:
+    - description: Turning recorded position, dimensions and mass rows into boxes.
+    - how: How are boxes built from recorded position and size?
+    - how_parent: story_simulator.physics
+
+story_sim_config_database:
+    - description: Where a save's registry lives (DSN, per-save schema, connection URL).
+    - how: How is a save's database location worked out?
+    - how_parent: story_simulator.config
+
+story_sim_config_judgment:
+    - description: Which responder answers judgment calls, and the in-process one's settings and key.
+    - how: How is the AI that settles judgment calls chosen and authorized?
+    - how_parent: story_simulator.config
+
+story_sim_config_keyed_subagent:
+    - description: The in-process responder's model and time budget, with defaults.
+    - how: How are the in-process AI's model and time limit set?
+    - how_parent: story_sim_config_judgment
+
+story_sim_config_paths:
+    - description: Fixed folders (the world schema and the shipped starting worlds).
+    - how: How are the schema and starting-world folders located?
+    - how_parent: story_simulator.config
+
+story_sim_core_simulation:
+    - description: The event loop proper (choose, decide, follow up, move time, pause for the host).
+    - how: How are happenings run in order, one after another?
+    - how_parent: story_simulator.core
+
+story_sim_core_event_choice:
+    - description: Picking the soonest pending happening and skipping finished or stale ones.
+    - how: How is the next happening picked and confirmed as still due?
+    - how_parent: story_sim_core_simulation
+
+story_sim_core_event_handling:
+    - description: Deciding one happening's outcome, then scheduling what follows from it.
+    - how: How is one happening decided and followed up?
+    - how_parent: story_sim_core_simulation
+
+story_sim_core_world_time:
+    - description: The world clock entity and the time stamped on each write.
+    - how: How does in-story time move forward and get stamped on writes?
+    - how_parent: story_sim_core_simulation
+
+story_sim_core_host_round_trip:
+    - description: The pause/resume protocol with the host (stored pause state and resume-call checks).
+    - how: How does a turn pause for the host and pick back up?
+    - how_parent: story_sim_core_simulation
+
+story_sim_core_saves:
+    - description: Opening or creating a save, and keeping each client's open world apart.
+    - how: How is a save opened and kept per client?
+    - how_parent: story_simulator.core
+
+story_sim_core_save_sources:
+    - description: Which exported folder (full history, current state, or everything) a first open loads.
+    - how: How does a first open pick which exported folder to load?
+    - how_parent: story_sim_core_saves
+
+story_sim_core_database:
+    - description: Making sure Postgres answers and the save's schema exists before a world opens.
+    - how: How is a reachable database guaranteed before a save opens?
+    - how_parent: story_simulator.core
+
+story_sim_core_local_postgres:
+    - description: Auto-starting a stopped local server, only when the DSN is local.
+    - how: How is a local database server started when safe?
+    - how_parent: story_sim_core_database
+
+story_sim_keyed_subagent_logs:
+    - description: Usage and write-trace logs kept for cost tracking and debugging.
+    - how: How are usage and writes recorded for later debugging?
+    - how_parent: story_simulator.keyed_subagent
+
+story_sim_mcp_test_helpers:
+    - description: Direct callers of the mounted registry tools, bypassing the MCP transport.
+    - how: How do the tool tests call the registry tools directly?
+    - how_parent: test_mcp_server.TestRegistryTools
+
+story_sim_start_world_seeding_tests:
+    - description: Tests of where a new save's data comes from.
+    - how: How is a new save's starting data checked?
+    - how_parent: test_mcp_server.TestStartWorld
+
+story_sim_start_world_loading_tests:
+    - description: Tests of which exported folder a first open reads.
+    - how: How is the choice of which saved folder to load checked?
+    - how_parent: test_mcp_server.TestStartWorld
+
+story_sim_start_world_session_tests:
+    - description: Tests of what the session records and returns on open.
+    - how: How is what a session keeps after opening checked?
+    - how_parent: test_mcp_server.TestStartWorld
+
+story_sim_registry_view_tests:
+    - description: Tests of reading a component type's rows, and of calls before a world is open.
+    - how: How is reading every row of one component type checked?
+    - how_parent: test_mcp_server.TestRegistryTools
+
+story_sim_entity_view_tests:
+    - description: Tests of looking up one entity's data.
+    - how: How is looking up everything about one thing checked?
+    - how_parent: test_mcp_server.TestRegistryTools
+
+story_sim_registry_write_tests:
+    - description: Tests of merging written YAML into the world and re-exporting the save.
+    - how: How is recording what happened checked?
+    - how_parent: test_mcp_server.TestRegistryTools
+
+story_sim_write_type_tests:
+    - description: Tests that undeclared or misspelled component types are caught, and declared ones allowed.
+    - how: How are writes with unknown or misspelled component types checked?
+    - how_parent: story_sim_registry_write_tests
+
+story_sim_write_shape_tests:
+    - description: Tests of list-form components versus nested entities in written YAML.
+    - how: How is the layout of written YAML checked?
+    - how_parent: story_sim_registry_write_tests
+
+story_sim_next_event_tests:
+    - description: Tests of choosing which scheduled happening runs next.
+    - how: How is choosing the next happening checked?
+    - how_parent: tests.test_core
+
+story_sim_due_event_tests:
+    - description: Tests that the soonest schedulable happening is picked, and unschedulable ones left out.
+    - how: How is picking the soonest schedulable happening checked?
+    - how_parent: story_sim_next_event_tests
+
+story_sim_finished_event_tests:
+    - description: Tests that completed or interrupted happenings are never picked again.
+    - how: How is skipping finished happenings checked?
+    - how_parent: story_sim_next_event_tests
+
+story_sim_loop_test_helpers:
+    - description: Builders and drivers shared by the loop tests.
+    - how: How do loop tests set up and drive runs?
+    - how_parent: tests.test_event_loop
+
+story_sim_loop_responder_tests:
+    - description: Tests of which responder answers, from settings.
+    - how: How is picking who answers checked?
+    - how_parent: tests.test_event_loop
+
+story_sim_loop_ordering_tests:
+    - description: Tests that happenings run soonest-ending first, including newly planned ones.
+    - how: How is the order happenings run in checked?
+    - how_parent: tests.test_event_loop
+
+story_sim_loop_continuity_tests:
+    - description: Tests that a run survives pauses for the host and a reconnect.
+    - how: How is pausing and reconnecting mid-run checked?
+    - how_parent: tests.test_event_loop
+
+story_sim_resolve_keyed_tests:
+    - description: Tests of the in-process responder (answers, deadline, origin, caching).
+    - how: How is answering in-process, without the host, checked?
+    - how_parent: tests.test_resolve
+
+story_sim_resolve_host_tests:
+    - description: Tests of handing a judgment call to the host, and of unknown responders.
+    - how: How is handing a question back to the host checked?
+    - how_parent: tests.test_resolve
+
+story_sim_resolve_pause_tests:
+    - description: Tests of storing a paused turn and resuming it with the host's answer.
+    - how: How is pausing and resuming a judgment call checked?
+    - how_parent: tests.test_resolve
+
+story_sim_pending_storage_tests:
+    - description: Tests of writing and reading back pause state in the registry.
+    - how: How is storing and reloading a paused turn checked?
+    - how_parent: story_sim_resolve_pause_tests
+
+story_sim_resume_answer_tests:
+    - description: Tests of how a resume call's answer is used or discarded.
+    - how: How is resuming with a fresh answer checked?
+    - how_parent: story_sim_resolve_pause_tests
+
+story_sim_overlap_tests:
+    - description: Tests of when two boxes count as colliding.
+    - how: How is detecting overlap checked?
+    - how_parent: tests.test_physics
+
+story_sim_containment_tests:
+    - description: Tests of when a box counts as within a region.
+    - how: How is detecting fit within a region checked?
+    - how_parent: tests.test_physics
+
+story_sim_physics_test_bodies:
+    - description: The car-sized box the tests build, and its orientation.
+    - how: How are test vehicles built and oriented?
+    - how_parent: tests.test_physics
+
+story_sim_walkthrough_script:
+    - description: The scripted answers and prompts that stand in for a live AI.
+    - how: How are scripted answers fed in place of a live AI?
+    - how_parent: test_scenario.TestDeterministicWalkthrough
+
+story_sim_race_expectations:
+    - description: The expected final states, placements and write order for the race.
+    - how: How is the right end result written down ahead of a run?
+    - how_parent: race.test_scenario
+
+story_sim_live_run_settings:
+    - description: Module-level settings of tests/test_human_validated/helpers.py (driver, model, traces, trials, allowed tools).
+    - how: How are live runs configured?
+    - how_parent: story_sim_scenario_support
+
+story_sim_live_driver_choice:
+    - description: Environment variables and defaults for the client kind and the responder.
+    - how: How are the client kind and answerer picked for a live run?
+    - how_parent: story_sim_live_run_settings
+
+story_sim_live_model_choice:
+    - description: Model defaults per client kind, the override variable, and the tool-call budget.
+    - how: How are the AI model and tool-call budget picked for a live run?
+    - how_parent: story_sim_live_run_settings
+
+story_sim_live_run_records:
+    - description: Where raw traces and repeated-trial results land.
+    - how: How are live runs repeated and the raw traces and results kept?
+    - how_parent: story_sim_live_run_settings
+
+story_sim_manifest_test_keys:
+    - description: Paths and entity keys the manifest tests look up, and the resolver for them.
+    - how: How do manifest tests find the entries under test?
+    - how_parent: tests.test_architecture_manifest
+
+story_sim_docstring_hook_harness:
+    - description: A throwaway git repo and a runner for the docstring hook.
+    - how: How is a throwaway repository made and the pre-commit script invoked?
+    - how_parent: tests.test_check_docstrings_hook
+
+story_sim_pr_size_hook_harness:
+    - description: Module-level helpers of tests/test_check_pr_size_hook.py (a throwaway git repo and a runner for the hook), kept beside the module because the same file name exists in the sibling repos.
+    - how: How is a throwaway repository made and the PR-size script invoked?
+    - how_parent: story_sim_project_tooling_tests
+
+story_sim_detail_standins:
+    - description: Finding module- and class-level variables and writing their stand-ins.
+    - how: How do variables get placeholder entities?
+    - how_parent: scripts.generate_how_detail
+
+story_sim_detail_naming:
+    - description: Entity keys for files and the short refs that name them.
+    - how: How are entity keys and short names worked out?
+    - how_parent: scripts.generate_how_detail
+
+story_sim_detail_test_links:
+    - description: Inferring which nodes each test exercises.
+    - how: How is each test matched to the nodes the test exercises?
+    - how_parent: scripts.generate_how_detail
+
+story_sim_detail_call_binding:
+    - description: Resolving dotted names in a test through its imports to story-simulator objects.
+    - how: How are names in a test traced back to the code being used?
+    - how_parent: story_sim_detail_test_links
+
+story_sim_detail_link_settings:
+    - description: Per-file overrides, tool stand-in names and the output file for inferred links.
+    - how: How are overrides and the written file for validation links set?
+    - how_parent: story_sim_detail_test_links
+
+story_sim_usage_reading:
+    - description: Turning the captured /usage screen into numbers.
+    - how: How is the usage figure pulled out of captured terminal text?
+    - how_parent: scripts.get_usage
+
+story_sim_usage_patterns:
+    - description: Regular expressions for escape codes, promos, percentages and reset times.
+    - how: How are the screen's numbers and noise recognized?
+    - how_parent: story_sim_usage_reading
+
+story_sim_usage_session:
+    - description: Launching and steering an interactive Claude Code run to reach /usage.
+    - how: How is an interactive Claude Code run started and steered?
+    - how_parent: scripts.get_usage
+
+# ---------------------------------------------------------------------------
+# Sub-needs between concepts: groups that keep the world schema, the test
+# groups and the development tooling at five children or fewer.
+# ---------------------------------------------------------------------------
+
+story_sim_event_timing:
+    - description: When a happening runs, against the world clock.
+    - how: How is a happening placed on the world's timeline?
+    - how_parent: event_components
+
+story_sim_event_progress:
+    - description: A happening's lifecycle state, recorded outcome, and paused mid-resolution state.
+    - how: How is a happening followed from scheduled to settled?
+    - how_parent: event_components
+
+story_sim_runtime_tests:
+    - description: Tests of the runtime pieces one at a time (tools, loop, responders, geometry).
+    - how: How is each runtime part checked in isolation?
+    - how_parent: story_sim_verification
+
+story_sim_scenario_support:
+    - description: Shared fixtures, helpers and settings for the scenario tests.
+    - how: How do the scenario tests share setup code and configuration?
+    - how_parent: story_sim_human_validated_tests
+
+story_sim_scenario_fixtures:
+    - description: pytest fixtures for scenarios, their own checks, and the package marker.
+    - how: How is shared pytest setup provided and packaged?
+    - how_parent: story_sim_scenario_support
+
+story_sim_commit_checks:
+    - description: Hooks and CI that check each change.
+    - how: How are mistakes caught before changes land?
+    - how_parent: story_sim_development_tooling
+
+story_sim_local_setup:
+    - description: Package metadata, lockfile, entry-point placeholder and editor/ignore settings.
+    - how: How is a working copy installed, launched and kept tidy?
+    - how_parent: story_sim_development_tooling
+
+story_sim_ai_assistant_setup:
+    - description: Instructions, session settings and usage measurement for AI coding sessions.
+    - how: How are AI coding sessions briefed, equipped and costed?
+    - how_parent: story_sim_development_tooling
+
+story_sim_graph_upkeep:
+    - description: Building, auditing and regenerating the how graph.
+    - how: How is the need tree drawn, checked and kept matching the code?
     - how_parent: story_sim_development_tooling

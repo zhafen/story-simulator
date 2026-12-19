@@ -45,6 +45,25 @@ memory:
             nullable: true
             units: seconds
 
+name_source:
+    - description: One of the original words an entity's name was blended
+        from (see scripts/generate_god_names.py). An entity carries one
+        row per source word.
+    - component_type
+    - field:
+        word:
+            description: The source word, as the tokenizer gave it.
+            type: str
+        language:
+            description: The word's language, where known.
+            type: str
+            nullable: true
+        meaning:
+            description: The word's meaning in English, where it differs
+                from the word itself.
+            type: str
+            nullable: true
+
 physics_components:
     position:
         - description: Component containing the position of an entity.

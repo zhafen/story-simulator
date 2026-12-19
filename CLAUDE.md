@@ -189,15 +189,13 @@ Keep the save's `save_dir` (and `scenario_dir`) in mind for exactly this
 reason — the whole recovery path depends on being able to reopen the same
 save without asking the player to repeat it.
 
-## `parent` means spatially bound, not "belongs to" or "lives at"
+## World rules live in the domain model
 
-In world data, two entities may share a parent/child relation only if
-neither can move beyond a fixed distance from the other: a door and its
-house, a hand and its arm, a room and its building. Anything that can
-travel independently is not a child of where it happens to be, however
-strongly associated -- the gods reside at their home but are not its
-children. Say where such an entity is with a description (or `position`
-once it has one), not with `parent`.
+How the world is modeled as data and how it is simulated (e.g. `parent`
+only between spatially bound entities) is recorded in the how graph's
+domain model, `docs/how_graph/domain_model.yaml`, one entity per rule.
+Read it before authoring world data, and add new rules there rather than
+here.
 
 ## Define a component type's schema before improvising one through gameplay YAML
 

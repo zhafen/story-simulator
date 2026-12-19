@@ -189,6 +189,16 @@ Keep the save's `save_dir` (and `scenario_dir`) in mind for exactly this
 reason — the whole recovery path depends on being able to reopen the same
 save without asking the player to repeat it.
 
+## `parent` means spatially bound, not "belongs to" or "lives at"
+
+In world data, two entities may share a parent/child relation only if
+neither can move beyond a fixed distance from the other: a door and its
+house, a hand and its arm, a room and its building. Anything that can
+travel independently is not a child of where it happens to be, however
+strongly associated -- the gods reside at their home but are not its
+children. Say where such an entity is with a description (or `position`
+once it has one), not with `parent`.
+
 ## Define a component type's schema before improvising one through gameplay YAML
 
 emc2p doesn't require pre-registering a component type — `update_registry`

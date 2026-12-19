@@ -18,7 +18,7 @@ of the other, capitalized.
 Seed 19 with o200k_base gives the four gods of data/olympus/scenario.yaml:
 owing + verzek -> Owzek, anois + cohes -> Anhes, dollars + appris ->
 Dolris, instituciones + termites -> Institites. The last was then shortened
-by hand to Instites, the name actually used.
+by hand to Instes, the name actually used.
 
 Usage: uv run scripts/generate_god_names.py [--encoding o200k_base] [--seed 19] [--count 4]
 (PEP 723 inline metadata: uv installs tiktoken and numpy for this script

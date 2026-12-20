@@ -27,7 +27,7 @@ alone, not as project dependencies. The vocabulary is downloaded on first use.)
 Components
 ----------
 - how: How were the gods' names drawn at random?
-- how_parent: story_sim_olympus_scenario
+- how_parent: story_sim_illacc_scenario
 """
 
 from __future__ import annotations

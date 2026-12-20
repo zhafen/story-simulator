@@ -6,6 +6,64 @@ object:
             description: The type of object, e.g. "door".
             type: str
 
+form:
+    - description: The entity's bodily form -- what shape it takes when it
+        appears in the world, e.g. "stick figure". A current-value fact,
+        not an accumulating log; a change of form adds a new row.
+    - component_type
+    - field:
+        shape:
+            description: The entity's bodily shape, e.g. "stick figure".
+            type: str
+        time:
+            description: World time (seconds since world creation) this
+                form was recorded at, backfilled on merge (see
+                story_simulator.core._next_time_stamp), not authored
+                directly, so it stays nullable for hand-authored rows.
+                Flagged time_dimension so Registry.view_current resolves
+                the row with the highest time as the current form.
+            type: float
+            nullable: true
+            time_dimension: true
+            units: seconds
+
+memory:
+    - description: One thing the owning entity remembers. An accumulating
+        log, not a current-value fact -- an entity carries one memory row
+        per remembered item, and every row stays current.
+    - component_type
+    - field:
+        content:
+            description: What is remembered, in natural language.
+            type: str
+        time:
+            description: World time (seconds since world creation) the
+                memory was formed at. Not time_dimension'd -- memories
+                accumulate rather than replace each other. Nullable for
+                hand-authored rows.
+            type: float
+            nullable: true
+            units: seconds
+
+name_source:
+    - description: One of the original words an entity's name was blended
+        from (see scripts/generate_god_names.py). An entity carries one
+        row per source word.
+    - component_type
+    - field:
+        word:
+            description: The source word, as the tokenizer gave it.
+            type: str
+        language:
+            description: The word's language, where known.
+            type: str
+            nullable: true
+        meaning:
+            description: The word's meaning in English, where it differs
+                from the word itself.
+            type: str
+            nullable: true
+
 physics_components:
     position:
         - description: Component containing the position of an entity.

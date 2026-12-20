@@ -1,0 +1,36 @@
+# The domain model: the rules for how the world is modeled as data and how
+# it is simulated, one entity per rule. Rules live here, in the how graph,
+# not in world saves or manifest/builtins.yaml.
+
+story_sim_domain_model:
+    - description: >
+          The rules a world follows: how real things become entities and
+          components, and how the world may change over time. A save's
+          data and the simulation are both expected to obey them.
+    - how: How are the world's facts kept faithful to how the world works?
+    - how_parent: story_sim_world_state
+
+story_sim_data_modeling_rules:
+    - description: Rules for turning things in the world into entities, components and relations.
+    - how: How are things in the world mapped onto entities and components?
+    - how_parent: story_sim_domain_model
+
+story_sim_simulation_rules:
+    - description: >
+          Rules for how the world may change as time passes. None yet:
+          event-driven simulation of the world is deferred.
+    - how: How are changes to the world constrained as time passes?
+    - how_parent: story_sim_domain_model
+
+story_sim_rule_parent_spatially_bound:
+    - description: >
+          Two entities may share a parent/child relation only if neither
+          can move beyond a fixed distance from the other (spatially
+          bound): a door and its house, a hand and its arm, a room and its
+          building. Anything that can travel on its own is not a child of
+          where it happens to be, however strongly associated -- the gods
+          reside at their home but are not its children. Where such an
+          entity is goes in a description (or position, once it has one),
+          not in parent.
+    - how: How is one entity recorded as part of another?
+    - how_parent: story_sim_data_modeling_rules

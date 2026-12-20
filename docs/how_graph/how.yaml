@@ -133,7 +133,7 @@ story_sim_world_schema:
     - description: The world schema, merged into every world registry.
     - source_file: manifest/builtins.yaml
     - how: How are the kinds of facts a world can hold defined?
-    - how_parent: story_sim_world_state
+    - how_parent: story_sim_data_modeling_rules
 
 story_sim_starting_scenarios:
     - description: A save is a seed scenario plus exported world/ and world_history/ directories.
@@ -206,6 +206,14 @@ story_sim_def_object:
     - same_as: object
     - how: How is an entity's type recorded?
     - how_parent: story_sim_world_schema
+story_sim_def_form:
+    - same_as: form
+    - how: How is an entity's bodily shape recorded?
+    - how_parent: story_sim_world_schema
+story_sim_def_memory:
+    - same_as: memory
+    - how: How are an entity's remembered items kept?
+    - how_parent: story_sim_world_schema
 story_sim_def_physics_components:
     - same_as: physics_components
     - how: How are physical properties recorded?
@@ -271,6 +279,12 @@ story_sim_default_scenario:
     - description: A plain starting world (a player, a door, an empty expanse).
     - source_file: data/default/scenario.yaml
     - how: How does a world start by default?
+    - how_parent: story_sim_starting_scenarios
+
+story_sim_illacc_scenario:
+    - description: A fresh seed of the world Illacc, the gods' home, four unassigned gods and the player.
+    - source_file: data/illacc/scenario.yaml
+    - how: How does a world begin from the gods' home?
     - how_parent: story_sim_starting_scenarios
 
 story_sim_living_world_scenario:

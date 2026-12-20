@@ -189,6 +189,14 @@ Keep the save's `save_dir` (and `scenario_dir`) in mind for exactly this
 reason — the whole recovery path depends on being able to reopen the same
 save without asking the player to repeat it.
 
+## World rules live in the domain model
+
+How the world is modeled as data and how it is simulated (e.g. `parent`
+only between spatially bound entities) is recorded in the how graph's
+domain model, `docs/how_graph/domain_model.yaml`, one entity per rule.
+Read it before authoring world data, and add new rules there rather than
+here.
+
 ## Define a component type's schema before improvising one through gameplay YAML
 
 emc2p doesn't require pre-registering a component type — `update_registry`

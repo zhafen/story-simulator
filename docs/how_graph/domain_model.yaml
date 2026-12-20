@@ -34,3 +34,14 @@ story_sim_rule_parent_spatially_bound:
           not in parent.
     - how: How is one entity recorded as part of another?
     - how_parent: story_sim_data_modeling_rules
+
+story_sim_rule_personality_from_namesake:
+    - description: >
+          A new god's personality is seeded as its first memory after its
+          naming memory, drawn from its name's source words (name_source):
+          a few personality options are written from what those words
+          suggest, the user picks or blends one, and it is recorded as a
+          first-person memory row. The randomness is the name's words, so
+          the personality needs no further random draw.
+    - how: How does a newly named god gain a personality?
+    - how_parent: story_sim_data_modeling_rules

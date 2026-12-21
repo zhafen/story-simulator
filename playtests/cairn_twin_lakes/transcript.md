@@ -291,3 +291,54 @@ cellar hatch out back at night?"
 > leans on the counter. "Jandy's fifteen. What I saw, nobody believes anyway."
 
 **End of round 5.** Hester: 11gp → 9gp. Drum wants 15gp for what he saw.
+
+## Round 6 (from here each player's prompt opens with the result of their own last turn)
+
+### Patch
+
+Patch thanks Flavia, goes next door and counts all 15gp, every coin they have,
+onto the counter. "F-fifteen. For what you saw of Jandy. I'll b-believe you.
+I've seen stranger things than most people have." What did he see, where and
+when?
+
+> narrator: The boy, Drum, pockets it and lowers his voice. "Us lads play a
+> game out at Deadmill, the old mill up Old Mill Road, north of town. Stand
+> with your back to the west door; last one standing wins. A week back,
+> afternoon, I heard a pop behind me. Turned round, and a man walked out the
+> south door and the ground swallowed him. Gone. Not a local, but I'd seen him
+> before somewhere. Can't swear it was Jandy." He shrugs. "Reeve said I was
+> drunk."
+
+### Mireille
+
+Mireille leans over the counter and sets down 2gp. "You said Jandy keeps a room
+here. If he walked off on foot, his things are still up there. Show us his
+room, lad."
+
+> narrator: Drum glances at the closed back door. "Reeve said nobody goes in.
+> Reeve's out, though." He takes them up. At a glance: a made bed, a clothes
+> chest at its foot, a small table with an inkpot and a stack of blank pages.
+> No bag anywhere.
+
+### Ebon
+
+Ebon turns back to Flavia before leaving. "Madam, one more thing. Did Aldra
+ever have business with Reeve Trellis, or any reason to go out to the old mill
+up Old Mill Road, the one they call Deadmill?"
+
+> narrator: "We sold the Inn its meat, that's all. Aldra thought the Reeve a
+> pretty talker and no more. Deadmill? Nobody goes up there but children."
+
+### Hester
+
+Hester kneels at the chest and goes through it layer by layer, knocking the
+bottom and sides for a false panel. "Tax man with no bag. Then whatever he
+cared about is in here, or someone's had it."
+
+> narrator: Shirts, a spare coat in the Cities' colours, a razor and strop, a
+> good pair of boots. All folded neatly, undisturbed. The panels are solid;
+> nothing hidden.
+
+**End of round 6.** Patch: 15gp → 0. Mireille: 12gp → 10gp. The party has its
+first lead on Jandy: a man swallowed by the ground at Deadmill's south door a
+week ago.

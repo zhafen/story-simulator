@@ -56,6 +56,7 @@ textarea{width:100%;min-height:120px;background:var(--panel);color:var(--ink);bo
   <button id="copy">Copy sprite text</button>
   <button id="load">Load text below</button>
   <button id="reset">Reset to saved</button>
+  <button id="saveall" title="Send every sprite you have changed to Claude, without replacing the saved versions">Save all for Claude</button>
 </div>
 <p id="msg" class="note" role="status" aria-live="polite"></p>
 <textarea id="txt" spellcheck="false" placeholder="palette: k=#2b2d3a …&#10;one row of letters per pixel row ('.' = clear)"></textarea>
@@ -160,8 +161,27 @@ $("reset").onclick=()=>{snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px
 // only a width (or pixel-ratio) change re-lays out.
 let lastLayout="";
 addEventListener("resize",()=>{const k=document.querySelector("main").clientWidth+"/"+devicePixelRatio;if(k===lastLayout)return;lastLayout=k;layout();draw();});
-let start;try{start=parse(localStorage.getItem(KEY)||TEMPLATE);}catch{start=parse(TEMPLATE);}
+function stored(w,v){try{return localStorage.getItem("pixel-editor:"+w+"-"+v)||(v==="right"?localStorage.getItem("pixel-editor:"+w+"-side"):null);}catch{return null;}}
+let start;try{start=parse(stored(who,view)||TEMPLATE);}catch{start=parse(TEMPLATE);}
 load(start);paletteUI();
+// "Save all for Claude": every view whose working copy in this browser differs
+// from the saved sprite goes to the artifact's database (working/<who>-<view>),
+// where Claude reads it. The saved sprites (TEMPLATES) are never touched.
+let dbP=null;try{dbP=window.claude&&claude.use?claude.use("db"):null;}catch{}
+$("saveall").onclick=async()=>{
+  try{localStorage.setItem(KEY,toText());}catch{}
+  const db=dbP?await dbP:null;
+  if(!db){say("Can't reach the save store here; use Copy sprite text instead.",true);return;}
+  $("saveall").disabled=true;let n=0,failed=0;
+  const norm=t=>(t||"").trim().split(/\r?\n/).filter(l=>l.trim()&&!/^palette:/i.test(l.trim())).map(l=>l.trim()).join("\n");
+  for(const w of Object.keys(TEMPLATES))for(const v of Object.keys(TEMPLATES[w])){
+    const t=stored(w,v);
+    if(!t||norm(t)===norm(TEMPLATES[w][v]))continue;
+    try{await db.doc("working/"+w+"-"+v).set({who:w,view:v,text:t,savedAt:new Date().toISOString()});n++;}catch(e){failed++;}
+  }
+  $("saveall").disabled=false;
+  say(failed?("Sent "+n+", "+failed+" failed. Try again."):(n?("Sent "+n+" changed sprite"+(n>1?"s":"")+" to Claude. Saved versions unchanged."):"Nothing differs from the saved sprites."),!!failed);
+};
 function markView(){$("name").textContent=(who==="base"?"base character":who[0].toUpperCase()+who.slice(1))+", "+view;
   document.querySelectorAll("#views button").forEach(x=>x.classList.toggle("on",x.dataset.v===view));
   document.querySelectorAll("#whos button").forEach(x=>x.classList.toggle("on",x.dataset.w===who));}
@@ -170,7 +190,7 @@ function switchTo(w,v){
   try{localStorage.setItem(KEY,toText());}catch{}
   who=w;view=v;TEMPLATE=TEMPLATES[who][view];KEY="pixel-editor:"+who+"-"+view;
   try{localStorage.setItem("pixel-editor:who",who);localStorage.setItem("pixel-editor:view",view);}catch{}
-  let s;try{s=parse(localStorage.getItem(KEY)||TEMPLATE);}catch{s=parse(TEMPLATE);}
+  let s;try{s=parse(stored(who,view)||TEMPLATE);}catch{s=parse(TEMPLATE);}
   undo=[];redo=[];load(s);markView();say("Editing "+$("name").textContent+".");}
 document.querySelectorAll("#views button").forEach(btn=>btn.onclick=()=>{if(btn.dataset.v!==view)switchTo(who,btn.dataset.v);});
 document.querySelectorAll("#whos button").forEach(btn=>btn.onclick=()=>{if(btn.dataset.w!==who)switchTo(btn.dataset.w,view);});

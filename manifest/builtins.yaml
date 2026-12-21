@@ -64,6 +64,22 @@ name_source:
             type: str
             nullable: true
 
+gender:
+    - description: >
+        The entity's gender, as a person or persona. For the gods it was
+        sampled at random (seed 2026) from an approximate Gen Z
+        distribution: woman 47.5%, man 47.5%, nonbinary 3%, trans woman
+        1%, trans man 1% (after Pew Research Center 2022, about 5% of
+        US adults under 30 trans or nonbinary).
+    - component_type
+    - field:
+        value:
+            description: The gender (e.g. woman, man, nonbinary, trans woman, trans man).
+            type: str
+        pronouns:
+            description: Pronouns used for the entity, e.g. she/her.
+            type: str
+
 sprite:
     - description: >
         A small pixel image of the entity seen from above, for the

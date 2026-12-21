@@ -138,3 +138,48 @@ at it." She tips the frame out to check its back and the wall behind.
 > it, bare wall; the back of the frame is clean.
 
 **End of round 2.** All four kept to one action and two questions.
+
+## Round 3
+
+### Patch
+
+Patch stays downstairs with Flavia, turning their hat in their hands. "M-my
+friends say there's a new painting upstairs, a f-figure in white rising out of
+water, with three wavy lines on it. Was that Aldra's? Where did it come from,
+and when did it go up?" Does she know what the figure and lines mean?
+
+> narrator: "Aldra bought it a few months back. Paid a fortune for it; I told
+> him he was mad. That's Rivulus, the river god. Aldra was Tideborn, devout as
+> they come. The three lines are the god's mark." Her voice catches. "He wore
+> the same on a pendant."
+
+### Mireille
+
+Mireille scratches the horse's neck, then searches the Cities wagon end to end:
+under the bench, along the bed boards for a box or false bottom, the planks
+and wheels for blood or scrapes. "Tithe men don't leave their wagons for weeks
+on end. So where's yours gone?"
+
+> narrator: No hidden box, no false bottom, no papers, no blood or scrapes. A
+> week's dust lies on the bench; it hasn't moved in about that long.
+
+### Ebon
+
+Ebon calls softly down the stairs: "Madam, would you bring up the key to his
+desk? Whatever he kept in it might tell us where he went that night."
+
+> narrator: Flavia comes up, takes a key from a chain at her neck and unlocks
+> the drawer: a box of coins and a sales ledger. She stands by, arms folded.
+
+### Hester
+
+Hester leaves the coins and takes the ledger. "Coins tell you he got paid.
+This tells you who paid him." What's written on the last day, and does any big
+sale or odd buyer stand out in the weeks before?
+
+> narrator: The last day is ordinary: chickens, a side of mutton, sausages,
+> each with a townsfolk name. The tally at the foot stops halfway down the
+> column, unfinished. The weeks before are the same steady trade, households
+> and the Inn; no big sale, no stranger's name.
+
+**End of round 3.** All four kept to one action and two questions.

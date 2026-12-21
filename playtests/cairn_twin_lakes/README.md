@@ -53,3 +53,12 @@ Warden's rulings and rolls, the `> narrator:` text), then refresh the
 Conversation Topics page (a row per round under `cairn_playtest` in emc2p
 `docs/manifest/discussions.yaml`), the registry tab and any viewer whose
 data changed, so everything stays consistent round by round.
+
+## Warden: reveal on request, not up front
+
+Describe a scene in two or three sentences: only what anyone would notice at
+a glance. Details (marks, prints, what's in a drawer, what an NPC knows) come
+out only when a player looks, asks or acts for them, and only as far as that
+look or question reaches. NPCs answer what they're asked, in their own
+manner, and don't volunteer the rest. Leave players room to ask "what else?"
+(Rule added after round 2, where the Warden handed over too much unprompted.)

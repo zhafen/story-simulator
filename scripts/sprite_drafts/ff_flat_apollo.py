@@ -115,8 +115,8 @@ def owzek_back():
     for y in range(16,24): out.putpixel((10,y),O+(255,))   # back seam of the coat
     for x in (5,14): out.putpixel((x,20),LED+(255,))        # ledger corners peeking past the arms
     return out
-def owzek_side():
-    # facing right
+def owzek_side(stylus=False):
+    # facing right; stylus=True for the left-facing view, where the left hand and its stylus are the near ones
     cx,hy=10,9.5; r=6.2
     out=Image.new('RGBA',(W,H),(0,0,0,0))
     parts=[lambda t:t.rect(7,25,9,26,SLATE), lambda t:t.rect(10,25,12,26,SLATE),
@@ -127,9 +127,11 @@ def owzek_side():
     for p in parts: out.alpha_composite(layer(p))
     for x in (13,14): out.putpixel((x,16),BR+(255,))        # brass on the ledger's top edge? chain end
     for y in (8,9,10,11): out.putpixel((14,y),EY+(255,))    # one eye slit toward the front
+    if stylus:
+        for x,y in ((12,17),(12,18)): out.putpixel((x,y),BR+(255,))   # brass stylus in the near (left) hand
     for y in range(16,24,2): out.putpixel((12,y),BR+(255,)) # clasps along the coat front
     return out
-v2=[('front',owzek('C')),('side',owzek_side()),('back',owzek_back()),('side (left)',owzek_side().transpose(Image.FLIP_LEFT_RIGHT))]
+v2=[('front',owzek('C')),('side',owzek_side()),('back',owzek_back()),('side (left)',owzek_side(True).transpose(Image.FLIP_LEFT_RIGHT))]
 SC=10; pad=30
 sheet=Image.new('RGB',(len(v2)*(W*SC+pad)+pad,H*SC+80),'white'); d=ImageDraw.Draw(sheet)
 for n,(name,img) in enumerate(v2):

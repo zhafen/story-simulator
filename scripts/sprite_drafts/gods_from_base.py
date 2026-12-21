@@ -22,12 +22,13 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base_template import FRONT as BASE_FRONT, PALETTE as BASE_PALETTE  # noqa: E402
 
-# Owzek: slate skin, bald; ink-blue sleeveless coat (c, mid-tone d) over a cream
-# tunic and trousers (w); brass chain and clasps (g); red ledger
-# (r, mid-tone q) under his left arm (viewer's right); brass stylus in his right
-# hand (viewer's left); bare feet.
+# Owzek: slate skin, bald; ink-blue sleeveless coat (c, mid-tone d) over a dark
+# plum tunic and trousers (w; was cream, which read as pale arms against the
+# slate head and hands); brass chain and clasps (g); red ledger (r, mid-tone q)
+# under the left arm (viewer's right); brass stylus in the right hand (viewer's
+# left); bare feet.
 OWZEK_PALETTE = ('s=#819796 t=#577277 e=#090a14 c=#253a5e d=#172038 '
-                 'w=#e7d5b3 g=#de9e41 r=#a53030 q=#752438')
+                 'w=#4d2b32 g=#de9e41 r=#a53030 q=#752438')
 OWZEK = """\
 ....................
 ....................

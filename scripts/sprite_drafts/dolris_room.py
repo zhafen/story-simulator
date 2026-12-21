@@ -7,8 +7,11 @@ X=lambda x:round(M+(x+RW/2)*PPM); Y=lambda y:round(M+(RD/2-y)*PPM)      # room-c
 box=lambda x,y,w,h,**k:d.rectangle([X(x-w/2),Y(y+h/2),X(x+w/2)-1,Y(y-h/2)-1],**k)
 WALL=hx('#577277'); T=0.2
 d.rectangle([X(-3),Y(2.5),X(3)-1,Y(-2.5)-1],fill=WALL,outline=INK)
-d.rectangle([X(-3+T),Y(2.5-T),X(3-T)-1,Y(-2.5+T)-1],fill=hx('#ffffff'),outline=INK)
-d.rectangle([X(-.6),Y(-2.5+T)-1,X(.6)-1,Y(-2.5)],fill=hx('#ffffff'))          # entrance gap, south
+FLOOR=hx('#ebede9'); GRID=hx('#c7cfcc')
+d.rectangle([X(-3+T),Y(2.5-T),X(3-T)-1,Y(-2.5+T)-1],fill=FLOOR,outline=INK)
+for gx in range(-2,3): d.line([X(gx),Y(2.5-T)+1,X(gx),Y(-2.5+T)-2],fill=GRID)         # 1 m floor tiles
+for gy in range(-2,3): d.line([X(-3+T)+1,Y(gy),X(3-T)-2,Y(gy)],fill=GRID)
+d.rectangle([X(-.6),Y(-2.5+T)-1,X(.6)-1,Y(-2.5)-1],fill=FLOOR)                          # entrance gap, south
 for x in (X(-.6)-1,X(.6)): d.line([x,Y(-2.5+T)-1,x,Y(-2.5)],fill=INK)
 box(0,2.1,5.6,.4,fill=hx('#202e37'),outline=INK)                                # specimen shelves
 for k in range(8): d.rectangle([X(-2.5+k*.7)+2,Y(2.1)-1,X(-2.5+k*.7)+3,Y(2.1)],fill=hx('#c7cfcc'))

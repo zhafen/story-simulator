@@ -18,3 +18,4 @@ palette). Run with the project venv, e.g.
 - No character ever gets a mouth: faces are eyes only.
 - Draw each side view on its own rather than mirroring the other: anything held or worn on one side (a stylus, a trowel, a hair streak) shows only from that side.
 - Anything behind a limb (clasps, a cord, a hem band) stays hidden by the limb and its outline; it never paints over the outline.
+- `cast_lineup.py`: all four gods side by side, front view.

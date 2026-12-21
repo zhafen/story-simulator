@@ -9,14 +9,19 @@ hexp=lambda R:[(X(R*math.cos(math.radians(a))),Y(R*math.sin(math.radians(a)))) f
 T=0.3/math.cos(math.radians(30))
 d.polygon(hexp(Rc),fill=hx('#ad7757'),outline=INK)
 d.polygon(hexp(Rc-T/2),outline=hx('#d7b594'))                                   # paler cap line
-d.polygon(hexp(Rc-T),fill=hx('#ffffff'),outline=INK)
-d.rectangle([X(-.5),Y(-2.6),X(.5),Y(-3.05)],fill=hx('#ffffff'))                 # entrance, middle of the south side
+FLOOR=hx('#ebede9')
+d.polygon(hexp(Rc-T),fill=FLOOR,outline=INK)
+d.rectangle([X(-.5),Y(-2.6),X(.5),Y(-3.0)],fill=FLOOR)                 # entrance, middle of the south side
 for x in (X(-.5),X(.5)): d.line([x,Y(-2.65),x,Y(-3)],fill=INK)
 mx,my=3*math.cos(math.radians(30)),3*math.sin(math.radians(30)); ux,uy=-.5,math.sqrt(3)/2; nx,ny=uy,-ux   # north-east side: midpoint, along, outward
-gap=[(mx+ux*.75+nx*.2,my+uy*.75+ny*.2),(mx-ux*.75+nx*.2,my-uy*.75+ny*.2),(mx-ux*.75-nx*.45,my-uy*.75-ny*.45),(mx+ux*.75-nx*.45,my+uy*.75-ny*.45)]
-d.polygon([(X(a),Y(b)) for a,b in gap],fill=hx('#ffffff'))                      # the gap she has eaten away
+gap=[(mx+ux*.75+nx*.08,my+uy*.75+ny*.08),(mx-ux*.75+nx*.08,my-uy*.75+ny*.08),(mx-ux*.75-nx*.45,my-uy*.75-ny*.45),(mx+ux*.75-nx*.45,my+uy*.75-ny*.45)]
+d.polygon([(X(a),Y(b)) for a,b in gap],fill=FLOOR)                      # the gap she has eaten away
 for s in (1,-1):
     a,b=mx+s*ux*.85,my+s*uy*.85; d.ellipse([X(a)-2,Y(b)-2,X(a)+2,Y(b)+2],fill=hx('#7a4841'),outline=INK)   # broken wall ends
+import random; rnd=random.Random(7)                                              # sawdust drifting from the gnawed gap and the Mound
+for cx_,cy_,n in ((mx-.5,my-.3,14),(0,0,10)):
+    for _ in range(n):
+        a,b=cx_+rnd.uniform(-.9,.9),cy_+rnd.uniform(-.9,.9); img.putpixel((round(X(a)),round(Y(b))),hx('#d7b594'))
 box=lambda x,y,w,h,**k:d.rectangle([X(x-w/2),Y(y+h/2),X(x+w/2)-1,Y(y-h/2)-1],**k)
 box(-2.2,0,.8,1.6,fill=hx('#7a4841'),outline=INK)                               # salvage stack: three beams, end-grain north
 for k in range(3):

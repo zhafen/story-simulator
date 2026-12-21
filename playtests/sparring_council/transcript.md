@@ -21,3 +21,19 @@ I'll stand in the ring with them first. I'm not the strongest of us, but each bl
 The ground: don't put it on the commons. That square belongs to all of us, and a fight shouldn't spill onto the table where we keep our promises. Put it north, on the road to the Towers, past the halls and well short of Instes's yard. Make it a square fourteen metres a side, about seven of their strides each way. The floor should be packed earth, raked flat, firm enough to plant a foot on and soft enough to land on, and it should show footprints, so each step can be read afterward. The boundary is a single white plank laid flat, the same wood as my bridges. Cross it and the exchange is over. Put one bench at the south edge, and by it my stool and the strongbox.
 
 My terms. We bow before and after, so both sides agree the debt is open and then that it is closed. Either of us can stop the bout with one word, and that word is honoured at once. Every blow gets written down: where it landed, what it cost the one who threw it, what it did to the one who took it. I stand behind the newcomer. Whatever harm comes to them in that ring, I owe them for it, and I will repay it.
+
+## Anhes
+
+*Anhes runs the gold thread on his wrist between two fingers.*
+
+"Owzek, you should be the one in the ring. You keep count from the inside, and that's worth more to the newcomer than strength. A first lesson in how fighting works should come from someone who wants them to understand it, not from someone who wants to win. So I back you, and I won't stand in myself. I'll be where I always am, looking for what holds the thing together.
+
+I agree with the ground. North on the Towers road, fourteen metres a side, packed earth that keeps footprints, the white plank as the edge. It also suits me to have it on the path behind my Loom. Everything that happens there can be followed back to the commons.
+
+I'd add two things to your terms.
+
+First, before every exchange, the two of you stand still in the centre and breathe once together. A blow is only honest if both of you start it from the now, not from something carried in from before.
+
+Second, I'll stand at the north edge, across from your stool, and tie a thread to each fighter's wrist. They'll be loose, so they won't hold anyone back. But when a strike lands, the threads will show how one body answered the other: who leaned, who gave ground, where the force went. Your ledger records what each blow cost. My threads would record what joined the two of you while it happened. Read together afterward, they might show us what a fight actually is.
+
+Dolris should weigh both records afterward. She'll see what the bout was worth, which neither of us can."

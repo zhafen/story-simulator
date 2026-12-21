@@ -87,8 +87,10 @@ def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
     if pos:
         meta.append(f"at {float(pos['x']):g}, {float(pos['y']):g} m" + (f", {float(pos['z']):g} m up" if float(pos.get("z") or 0) else ""))
     dims = comps.get("dimensions")
-    if dims:
-        meta.append(" × ".join(f"{float(dims[k]):g}" for k in ("x", "y", "z") if k in dims) + " m")
+    if dims and any(dims.get(k) is not None for k in ("x", "y", "z")):
+        meta.append(" × ".join(f"{float(dims[k]):g}" for k in ("x", "y", "z") if dims.get(k) is not None) + " m")
+    elif dims:
+        meta.append("dropped, no size")
     desc = comps.get("description")
     text = str((desc.get("value") if isinstance(desc, dict) else desc) or "No description yet.")
     named = re.match(r"(?:The )?([^:.,]{2,45}):", text)
@@ -188,7 +190,7 @@ def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, go
 
 
 def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict]:
-    """Draw an entity with no art from what it is: a god's sprite, the Towers from the code, the mountain, grounds, boxes.
+    """Draw an entity with no art from what it is: a god's sprite, the great tablet, the Towers from the code, floors, stairs, grounds, boxes.
 
     Components
     ----------
@@ -204,30 +206,25 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     z0 = float(comps["position"].get("z") or 0)
     h = float((comps.get("dimensions") or {}).get("z") or 0)
     w, s, e, n = fp
-    if kind == "mountain":
-        # the cut face's outline, then the far slope rising behind it to the mountain's back foot
-        prof = [(-.5, 0), (-.44, .23), (-.36, .58), (-.27, .86), (-.19, .97), (-.07, 1), (.04, .99), (.17, .95), (.27, .83), (.37, .55), (.46, .21), (.5, 0)]
-        cx, width = (w + e) / 2, e - w
-        ridge = [v for a, b in prof for v in (plan.X(cx + a * width), plan.Y(s, b * h))]
-        rise = plan.Y(s) - plan.Y(n)  # the far foot shows above the ridge in the 3/4 view: a rounded back
-        back = ridge + [v for k in range(24, -1, -1) for v in (plan.X(cx + (k / 24 - .5) * width * .9),
-                                                              plan.Y(n) + rise * (1 - math.sin(math.pi * k / 24) ** .6))]
-        return [poly(back, STONE[4], INK)]
-    if kind == "cliff":
-        prof = [(-.5, 0), (-.44, .23), (-.36, .58), (-.27, .86), (-.19, .97), (-.07, 1), (.04, .99), (.17, .95), (.27, .83), (.37, .55), (.46, .21), (.5, 0)]
-        cx, width = (w + e) / 2, e - w
-        out = [poly([v for a, b in prof for v in (plan.X(cx + a * width), plan.Y(s, b * h))], STONE[3], INK)]
-        for k in range(1, int(h // 50)):  # strata of the cut, every 50 m
-            zz = k * 50 / h
-            xs = [cx + a * width for (a, b), (a2, b2) in zip(prof, prof[1:]) for a in [a + (a2 - a) * ((zz - b) / (b2 - b))] if (b - zz) * (b2 - zz) < 0]
-            if len(xs) == 2:
-                out.append(poly([plan.X(xs[0]) + 2, plan.Y(s, k * 50), plan.X(xs[1]) - 2, plan.Y(s, k * 50)], None, STONE[2], 2))
+    if kind == "tablet":  # the great tablet: its south face, an engraved frame, and its top
+        out = plan.box(fp, z0, h, STONE[2], STONE[3])
+        m = 6.0
+        out.append(poly([plan.X(w + m), plan.Y(s, m), plan.X(e - m), plan.Y(s, m), plan.X(e - m), plan.Y(s, h - m),
+                         plan.X(w + m), plan.Y(s, h - m), plan.X(w + m), plan.Y(s, m)], None, STONE[4], 3))
         return out
+    if kind == "floor":
+        return floor_layer(plan, fp, z0, h)
+    if kind == "stair":
+        return stair_layer(plan, fp, z0, h)
     if kind == "towers":
         return []  # drawn tablet by tablet
     if kind == "tower":
         t = tablets.get(alias.removeprefix("towers_").replace("_", "-"))
-        out = plan.box(fp, z0, h, STONE[1], STONE[2])
+        proud = (w, s, e, min(n, s + 2.0))  # only the part standing out of its recess in the great tablet shows
+        r = .6  # the recess's shadow around it on the great tablet's face
+        out = [poly([plan.X(w - r), plan.Y(s + 2, z0), plan.X(e + r), plan.Y(s + 2, z0), plan.X(e + r), plan.Y(s + 2, z0 + h + r),
+                     plan.X(w - r), plan.Y(s + 2, z0 + h + r)], STONE[5])]
+        out += plan.box(proud, z0, h, STONE[0], STONE[1])
         if t:
             for tier in t["tiers"][1:]:  # a plate line at the foot of each upper tier
                 out.append(poly([plan.X(w), plan.Y(s, t["z"] + tier["z"]), plan.X(e), plan.Y(s, t["z"] + tier["z"])], None, STONE[3], 3))
@@ -259,6 +256,53 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     return plan.box(fp, z0, h, top, STONE[3])
 
 
+def floor_layer(plan: Plan, fp: tuple, z0: float, h: float) -> list[dict]:
+    """Draw a walkable floor: a stone gallery slab, its top a ledge, with a parapet along its open south edge.
+
+    Components
+    ----------
+    - how: How is a walkable ledge along a tier drawn to read as a floor?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    w, s, e, n = fp
+    out = plan.box(fp, z0, h, STONE[0], STONE[3])
+    out += plan.box((w, s, e, s + .3), z0 + h, 1.1, STONE[1], STONE[2])
+    return out
+
+
+def stair_layer(plan: Plan, fp: tuple, z0: float, h: float) -> list[dict]:
+    """Draw a switchback stair: its stairwell's face crossed by flights of 16 steps, turning every 2.88 m.
+
+    Components
+    ----------
+    - how: How is a stair between floors drawn at the steps' own scale?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    w, s, e, n = fp
+    out = plan.box(fp, z0, h, STONE[1], STONE[3])
+    flight, land = 2.88, 1.5
+    for k in range(int(h // flight)):
+        a, b = (w + land, e - land) if k % 2 == 0 else (e - land, w + land)
+        zz = z0 + k * flight
+        out.append(poly([plan.X(a), plan.Y(s, zz), plan.X(b), plan.Y(s, zz + flight)], None, STONE[5], 2))
+    return out
+
+
+def retired(comps: dict) -> bool:
+    """Return whether an entity was dropped from the world: its current dimensions row has no size.
+
+    The registry keeps everything, so a thing that no longer stands keeps
+    its last position but has its size cleared.
+
+    Components
+    ----------
+    - how: How is a dropped entity kept off the map but still findable?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    dims = comps.get("dimensions")
+    return isinstance(dims, dict) and all(dims.get(k) is None for k in ("x", "y", "z"))
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:
     """Return the whole map: drawables in drawing order, and every entity's tappable rectangle and description.
 
@@ -275,11 +319,11 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
-    placed = {a: c for a, c in world.items() if c.get("position")}
+    placed = {a: c for a, c in world.items() if c.get("position") and not retired(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
     west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6
-    north = max(f[3] for f in fps.values()) + 6
+    north = max(fps[a][3] + tops[a] * tilt / ppm for a in fps) + 6  # tall things rise up the picture past their north edge
     south = min(f[1] for f in fps.values()) - 6
     plan = Plan(west, north, ppm, tilt)
     inside = {}  # each entity that a hand-drawn place already pictures, and that place

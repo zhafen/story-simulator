@@ -84,9 +84,24 @@ story_sim_rule_tower_size_from_code:
           72-character line is 1.8 m) and 5 cm per line of height (two
           character widths); a tier is as tall as its tallest file and a
           tablet as wide as its widest tier. scripts/relere_towers.py
-          does the measuring. As the code grows or shrinks the Towers,
-          and the mountain sized to hold them, change with it: their
-          recorded sizes are a snapshot to be remeasured, like any size
-          in Relere.
+          does the measuring. The Towers are set into the south face of
+          one far larger stone tablet, the great tablet, sized to frame
+          them with a wide margin of plain stone on every side and
+          above. As the code grows or shrinks the Towers, and the great
+          tablet framing them, change with it: their recorded sizes are
+          a snapshot to be remeasured, like any size in Relere.
     - how: How are the sizes of things that stand for code decided?
+    - how_parent: story_sim_size_rules
+
+story_sim_rule_floors_walkable_at_human_scale:
+    - description: >
+          However large a thing is, a place in it meant to be stood on is
+          built at human scale. Each tier of a Tower is a storey: its
+          height still comes from the code (as tall as its tallest file),
+          but along its foot runs a real stone floor a 1.8 m person can
+          walk, a gallery a few metres deep with a parapet, and stairs
+          with ordinary steps (about 18 cm high, 28 cm deep, landings
+          every flight) climb between the floors. Each floor and stair is
+          its own entity, so it can be found, stood on and talked about.
+    - how: How are the places in huge structures made usable by a person?
     - how_parent: story_sim_size_rules

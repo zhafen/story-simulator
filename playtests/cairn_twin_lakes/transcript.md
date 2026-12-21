@@ -183,3 +183,60 @@ sale or odd buyer stand out in the weeks before?
 > and the Inn; no big sale, no stranger's name.
 
 **End of round 3.** All four kept to one action and two questions.
+
+## Round 4
+
+### Patch
+
+While the others are upstairs, Patch goes behind the counter and searches the
+work area with their magnifying eye, as they'd examine a body: the block, the
+knives and cleavers on their hooks, the floor and the back door. Is anything
+missing or out of place? Where does the back lead, and did anyone go out that
+way?
+
+> narrator: Knives and cleavers all on their hooks, none missing. The blood on
+> the block is animal; feathers and chips, nothing dragged. Under the block's
+> lip, a fine seam and a small latch. The back door opens onto a narrow dirt
+> alley between the shop and the Inn; nothing marks the shop's doorstep.
+> Across the alley, at the foot of the Inn's wall, a small trapdoor with a
+> chain on it.
+
+### Mireille
+
+Mireille leaves the stable and walks round into the alley to the trapdoor. She
+crouches and looks it over without touching the chain, then puts her ear to
+the boards. "Patch! There's a cellar hatch out here, chained shut." Is the
+chain locked, old or recently handled? Does she hear or smell anything below?
+
+*Warden note: Mireille's prompt wrongly said the stable faces the alley (it is
+on the Inn's west side; the alley is on the east). Corrected; her action
+already had her walk round, so nothing changed.*
+
+> narrator: Locked with a brass padlock, new and oiled; the hinges rubbed
+> bright with use. The dirt around it is trodden with heavy boot prints, many
+> of them, some old, some fresh. Through the boards: no voices; a smell of
+> onions, cured meat and sacking; rats busy below.
+
+### Ebon
+
+Ebon goes back down with Flavia and points to the latch Patch found. "Madam,
+what does he keep under here? Will you open it for us, or may we?"
+
+*Warden: takings are 1d20 × the hour; d20 = 16, hour 3: 48gp.*
+
+> narrator: "The day's takings. We keep them there till evening, then they go
+> up to the desk." She flips it open: 48gp in a shallow tray, nothing else.
+
+### Hester
+
+Hester leaves the coin box alone and goes window by window, checking every
+sill and latch for scuffs, mud or an unfastened catch. "Took his boots and coat
+and left the money. Didn't go down past the wife, maybe." Does any window show
+it was opened or climbed through, and what does it look out on?
+
+> narrator: None. Every latch is fastened, every sill clean, no scuffs or mud.
+> From the west pair you look straight down into the alley, where Mireille is
+> crouched by the chained hatch at the foot of the Inn's wall.
+
+**End of round 4.** All four kept to one action and two questions. It's three
+o'clock; the Inn is about to open.

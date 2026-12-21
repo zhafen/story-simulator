@@ -146,3 +146,106 @@ and who has the trapdoor key, and come back here after dark."
 
 **End of round 1.** Party plan: drinks at the Inn at three; ask who has the
 shuttered room and the trapdoor key; return after dark to cut the chain.
+
+## Round 2 (Day 1, three o'clock, the Stuffed Inn)
+
+> narrator: At three a lanky, sardonic teenager unbolts the Stuffed Inn:
+> three tables, a counter, stairs up to the guest rooms, a closed office door
+> at the back. "Soup's onion. Beer's weak. Rooms are ten a night, stable's
+> five. Reeve'll be down in a minute if you're the notice people." A handsome
+> man in a good coat comes down the stairs, smiling wide, drawling: "Well now.
+> Visitors. Welcome to the Stuffed Inn, friends. Reeve Trellis. And you
+> are...?" He offers his hand to whoever is nearest.
+
+### Patch
+
+Patch takes the Reeve's hand: a surgeon's handshake, brief and dry, noting
+his palm (soft or calloused, rope burns, chain grime), and as they let go
+their glass eye drifts to his boots: size, weight, fresh alley mud. "P-Patch.
+Barber-surgeon. We're the notice p-people, yes. Both notices, actually. We
+came about the tithingman, Jandy. The b-boy says he keeps a room here. Is
+that his wagon in your stable, the one in Cities' colors?" And, as if it
+barely matters: "And when did anyone last s-see him? Did he leave his
+things?" Patch watches his face more than his words, and says nothing of the
+trapdoor.
+
+*Warden: no roll.*
+
+> narrator: The Reeve's hands are soft, a gentleman's, but a raw red chafe
+> runs across the inside of his fingers, like a rope or a sack's neck leaves.
+> His boots are big, heavy, good leather, with dark dirt packed in the welts.
+> "Pleasure, Pat, was it? Jandy came in a week or so back, took his usual
+> room, went off wandering the way scriveners do. Never came round to collect
+> the tithe, which, I'll be honest, has put me in an awkward spot with the
+> Cities. His things? Drum sees to the rooms. Drum!" The boy rolls his eyes.
+> "Soup's on the house for anyone come to help." He glances once at the
+> office door.
+
+### Mireille
+
+Mireille takes the soup with a loud "Bless you, Reeve, that's handsome of
+you," notes the boots and the chafe and doesn't look at either for long. At
+the counter: "Drum, is it? I'll take a room. Ten, you said?" (10gp) "That
+shuttered one looking at the butcher's would suit me. Whose is that? And
+Jandy's things. Is his room still made up? Who's got keys to it, just you?"
+She reads Drum, watches the office door, listens for rats, and slips him her
+last 2gp for "anything a newcomer ought to know."
+
+*Warden: no roll. Mireille's gold: 12 → 0.*
+
+> narrator: Drum pockets it, unimpressed. "Shuttered one's empty. Nobody
+> wants the room that looks at the butcher's. You can have it, enjoy the
+> chickens. Jandy's room's as he left it; Reeve said don't touch it. Bed
+> made, clothes in the chest, no satchel, he always carried that. Keys: me
+> and the Reeve." He smirks. "Two gold buys you that. I saw something a week
+> back you'd actually want to hear. That's fifteen." He plainly thinks the
+> Reeve is a phony. Under the floorboards at the back, rats scrabble busily
+> toward the office: a lot of food is stored down there.
+
+### Ebon
+
+Ebon takes the soup with a small bow ("Folk in my trade rarely get fed for
+free"), then drifts to the counter with his back to the Reeve. "Fourteen,"
+he breathes, sliding every coin he owns under his palm. "All I've got, boy.
+The dead pay me poorly." Louder: "Patch, lend me one gold for the bread,
+would you?" To Drum: "Not here. Tell me where we can talk."
+
+*Warden: DEX save to pass the coin unseen, d20 = 6 vs DEX 13: success.
+Ebon's gold: 14 → 0. Drum counts Mireille's 2 toward the 15.*
+
+> narrator: "With the loud one's two, call it square." Drum shows Mireille
+> up to the shuttered room, Ebon trailing, and talks low: "Us lads play a
+> game on Old Mill Road, out at Deadmill. Stand with your back to the mill's
+> west door; last one standing wins. A week back I heard a pop behind me. I
+> turned and a man walked out the south door and the ground swallowed him.
+> Gone. Not a local, but I'd seen him before somewhere. Nobody believed me."
+> He shrugs. "Reeve said I was drunk."
+
+### Hester
+
+Hester drops onto the bench by Patch and works through the soup. "That
+pot's got a split seam. I can hear it weep from here. I mend tin, Reeve.
+Fair rates. A place feeding a whole town out of its cellar must have a stack
+of dented pans down there. Show me the stores and I'll fix the lot for a
+meal and a bed." Then, bluntly: "That hatch in the alley, by your east wall,
+with the chain on it. Whose is it? Lot of heavy boots going in and out of a
+cellar door for a place that only opens at three." She watches his boots,
+not his face, comparing the dirt.
+
+*Warden: no roll; Hester only watches.*
+
+> narrator: The smile holds a beat too long. "Generous, friend, but Drum
+> does the pots, and the cellar's tithe stores. Cities' property. Can't have
+> folk rummaging in it, you understand." His eyes flick to the office door.
+> "That hatch is an old delivery chute, locked from inside so nobody helps
+> themselves to the town's tithe. Boots? Drum's, I'd expect." Without seeming
+> to, he scrapes one boot against the bench leg; the dirt that falls is dark
+> and damp, the same as the alley's. "Now you'll excuse me, the town's
+> affairs don't run themselves." He goes into the office and you hear the
+> lock turn behind him.
+
+**End of round 2.** Learned: the Reeve's chafed hands and alley-dirt boots;
+he refuses the cellar and calls the hatch a delivery chute; Drum and the
+Reeve hold the keys; Jandy's satchel is gone with him; Drum saw a stranger
+swallowed by the ground at Deadmill's south door a week ago. Mireille has
+the shuttered room. Mireille and Ebon are out of gold.

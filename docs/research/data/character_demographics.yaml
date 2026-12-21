@@ -1,0 +1,36 @@
+# EC reference data: the distributions new characters' gender and sexual
+# orientation are sampled from. Chosen by the user (2026-12-21), loosely
+# starting from Gen Z survey figures (Pew Research Center 2022, Gallup
+# 2024) and then deliberately raising the non-straight, nonbinary and
+# transgender shares. Design choices, not measurements.
+character_demographics:
+  data:
+  - description: >
+      Sampling distributions for a new character's gender and sexual
+      orientation. Each category is one reference_value whose value is
+      its probability; each distribution sums to 1.
+  gender_distribution:
+    data:
+    - description: >
+        Gender. For a character drawn as transgender, being a trans man
+        or a trans woman follows from their sex assigned at birth, which
+        is sampled separately.
+    gender_man:
+    - reference_value: {quantity: Probability of gender man, text: 40%, value: 0.40, units: fraction, method: user's choice}
+    gender_woman:
+    - reference_value: {quantity: Probability of gender woman, text: 40%, value: 0.40, units: fraction, method: user's choice}
+    gender_nonbinary:
+    - reference_value: {quantity: Probability of gender nonbinary, text: 10%, value: 0.10, units: fraction, method: user's choice}
+    gender_transgender:
+    - reference_value: {quantity: Probability of being transgender, text: 10%, value: 0.10, units: fraction, method: user's choice}
+  orientation_distribution:
+    data:
+    - description: Sexual orientation.
+    orientation_straight:
+    - reference_value: {quantity: Probability of orientation straight, text: 50%, value: 0.50, units: fraction, method: user's choice}
+    orientation_bisexual:
+    - reference_value: {quantity: Probability of orientation bisexual, text: 20%, value: 0.20, units: fraction, method: user's choice}
+    orientation_gay_lesbian:
+    - reference_value: {quantity: Probability of orientation gay or lesbian, text: 20%, value: 0.20, units: fraction, method: user's choice}
+    orientation_asexual:
+    - reference_value: {quantity: Probability of orientation asexual, text: 10%, value: 0.10, units: fraction, method: user's choice}

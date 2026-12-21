@@ -33,12 +33,75 @@ anhes:
       '
 - object:
     type: god
+- sprite:
+    palette: k=#2b2d3a b=#1e1d39 r=#e8c170 g=#884b2b i=#0b0d12 h=#402751
+    pixels: '....................
+
+      ....................
+
+      ........kkkk........
+
+      ......kkbbbbkk......
+
+      ...kkkbbbbbrbbkkk...
+
+      ..kbbbbbbbbrrbbbbk..
+
+      ..kbbbbbbbbbrbbbbk..
+
+      ..kbbggggggggggbbk..
+
+      ..kbbgggiggigggbbk..
+
+      ..kbbgggiggigggbbk..
+
+      ..kbggggiggiggggbk..
+
+      ...kggggiggiggggk...
+
+      ....kggggggggggk....
+
+      ....kggggggggggk....
+
+      .....kkggggggkk.....
+
+      ....kkhkkkkkkhkk....
+
+      ...kggkhhhhhhkggk...
+
+      ...kggkhhhhhhkrrk...
+
+      ...kggkhhhhhhkggk...
+
+      ...kggrrrrrrrrggk...
+
+      ...kggkhhrrhhkggk...
+
+      ....kkhhhrrhhhkk....
+
+      ....khhhhhhhhhhk....
+
+      .....kkkkkkkkkk.....
+
+      ......kggkkggk......
+
+      ......kggkkggk......
+
+      ......kggkkggk......
+
+      .......kk..kk.......'
+    time: 0.0
 - description: 'Anhes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: anois (Irish,
     "now") and cohes (as in cohesion).'
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
+- position:
+    time: 0.0
+    x: 9.0
+    y: 11.0
+    z: 0.0
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -47,6 +110,11 @@ anhes:
     value: straight
 - form:
     shape: stick figure
+- memory:
+    content: 'My room is round, 8 m across, because a circle has a centre and everything
+      in it can be held by that centre. No walls: a ring of gold posts and one thread,
+      open on the south so anyone may walk in. A gold spiral leads from the Gap to
+      the Knot Stone, where I sit to think.'
 - sprite:
     palette: k=#2b2d3a b=#1e1d39 r=#e8c170 g=#884b2b i=#0b0d12 h=#402751
     pixels: '....................
@@ -126,6 +194,126 @@ anhes:
     word: cohes
     language: English
     meaning: fragment of cohesion
+anhes_gathering_bench:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Gathering Bench: a curved bench along the west edge of Anhes''s room,
+      3 m long and 0.5 m deep, seating three: Owzek, Dolris and Instes.'
+- position:
+    time: 0.0
+    x: 5.5
+    y: 12.0
+    z: 0.0
+- dimensions:
+    x: 0.5
+    y: 3.0
+    z: 0.45
+anhes_knot_stone:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Knot Stone: a low round stone of deep violet at the exact centre of
+      Anhes''s room, 1 m across and 40 cm high, where the floor''s gold spiral ends.
+      Anhes sits on it to think.'
+- position:
+    time: 0.0
+    x: 9.0
+    y: 12.0
+    z: 0.0
+- dimensions:
+    x: 1.0
+    y: 1.0
+    z: 0.4
+anhes_loom:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Loom: an upright wooden frame against the north edge of Anhes''s room,
+      2 m wide, 1.8 m tall and 0.5 m deep, where Anhes ties scattered threads into
+      something whole.'
+- position:
+    time: 0.0
+    x: 9.0
+    y: 15.5
+    z: 0.0
+- dimensions:
+    x: 2.0
+    y: 0.5
+    z: 1.8
+anhes_room:
+- object:
+    type: place
+- description:
+    time: 0.0
+    value: 'Anhes''s room in Relere: round, 8 m across, with no walls. White floor
+      like Relere, with one inlaid gold line spiralling from the Gap (the entrance
+      on the south side) to the Knot Stone at the centre. Placed for now just north
+      of Owzek''s counting-house, the Gap facing its north opening; not yet agreed
+      with the neighbours.'
+- position:
+    time: 0.0
+    x: 9.0
+    y: 12.0
+    z: 0.0
+- dimensions:
+    x: 8.0
+    y: 8.0
+    z: 2.0
+anhes_sleeping_mat:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Sleeping Mat: a violet mat 2 m by 1 m at the east edge of Anhes''s
+      room, for rest.'
+- position:
+    time: 0.0
+    x: 12.125
+    y: 12.0
+    z: 0.0
+- dimensions:
+    x: 1.0
+    y: 2.0
+    z: 0.05
+anhes_thread_basket:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Thread Basket: a round woven basket 0.6 m across, beside the Loom
+      on its east side, holding loose gold thread.'
+- position:
+    time: 0.0
+    x: 10.5
+    y: 15.2
+    z: 0.0
+- dimensions:
+    x: 0.6
+    y: 0.6
+    z: 0.5
+anhes_thread_ring:
+- object:
+    type: object
+- description:
+    time: 0.0
+    value: 'The Thread Ring, the edge of Anhes''s room: twenty-four slim gold posts,
+      each 2 m tall and 5 cm thick, evenly spaced and joined by one continuous gold
+      thread at shoulder height. A 1.2 m gap on the south side (the Gap) is the entrance,
+      where the thread stops and is knotted at each post. It marks the room without
+      shutting anyone out.'
+- position:
+    time: 0.0
+    x: 9.0
+    y: 12.0
+    z: 0.0
+- dimensions:
+    x: 8.0
+    y: 8.0
+    z: 2.0
 dolris:
 - gender:
     pronouns: she/her
@@ -291,10 +479,10 @@ owzek:
 - object:
     type: god
 - position:
+    time: 0.0
     x: 9.0
     y: 1.875
     z: 0.0
-    time: 0.0
 - sprite:
     palette: k=#0b0d12
     pixels: '....k.... ...k.k... ....k.... ..kkkkk.. ....k.... ....k.... ...k.k...
@@ -441,10 +629,10 @@ owzek_counting_house:
       of what each god owes the others are kept. Its south-west corner is Relere''s
       origin for now.'
 - position:
+    time: 0.0
     x: 9.0
     y: 3.0
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 18.0
     y: 6.0
@@ -467,10 +655,10 @@ owzek_ledger_desk:
     value: Owzek's ledger-desk, at the exact center of the counting-house. The ledger
       on it starts empty.
 - position:
+    time: 0.0
     x: 9.0
     y: 3.0
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 3.0
     y: 1.5
@@ -491,10 +679,10 @@ owzek_shelf_anhes:
     value: The open shelf section for Anhes's records in Owzek's counting-house, against
       the north wall. Empty so far.
 - position:
+    time: 0.0
     x: 4.875
     y: 5.625
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 6.75
     y: 0.75
@@ -515,10 +703,10 @@ owzek_shelf_dolris:
     value: The open shelf section for Dolris's records in Owzek's counting-house,
       against the north wall. Empty so far.
 - position:
+    time: 0.0
     x: 13.125
     y: 5.625
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 6.75
     y: 0.75
@@ -539,10 +727,10 @@ owzek_shelf_instes:
     value: The open shelf section for Instes's records in Owzek's counting-house,
       against the south wall. Empty so far.
 - position:
+    time: 0.0
     x: 4.875
     y: 0.375
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 6.75
     y: 0.75
@@ -563,10 +751,10 @@ owzek_shelf_owzek:
     value: The open shelf section for Owzek's records in Owzek's counting-house, against
       the south wall. Empty so far.
 - position:
+    time: 0.0
     x: 13.125
     y: 0.375
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 6.75
     y: 0.75
@@ -586,10 +774,10 @@ owzek_sign:
     value: 'A sign on the inside of the counting-house''s west wall by the door: whoever
       is owed, I stand behind it.'
 - position:
+    time: 0.0
     x: 0.1
     y: 4.875
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 0.2
     y: 0.75
@@ -608,10 +796,10 @@ owzek_stool:
     time: 0.0
     value: A sturdy stool just inside the counting-house door.
 - position:
+    time: 0.0
     x: 1.125
     y: 1.875
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 0.75
     y: 0.75
@@ -631,10 +819,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, holding what Owzek would repay
       a guaranteed debt with; its contents are Owzek's to decide.
 - position:
+    time: 0.0
     x: 1.125
     y: 4.125
     z: 0.0
-    time: 0.0
 - dimensions:
     x: 0.75
     y: 0.75

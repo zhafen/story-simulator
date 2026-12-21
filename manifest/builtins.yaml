@@ -64,6 +64,25 @@ name_source:
             type: str
             nullable: true
 
+sprite:
+    - description: >
+        A small pixel image of the entity seen from above, for the
+        top-down renderer (scripts/render_top_down.py). It is stretched
+        over the entity's footprint (dimensions x by y, centered on
+        position; one meter square without dimensions), so each pixel
+        covers footprint / pixel count. The first row is the north edge.
+    - component_type
+    - field:
+        pixels:
+            description: The image as rows of palette keys, one character
+                per pixel, rows separated by spaces or newlines, all of
+                one length. "." is transparent.
+            type: str
+        palette:
+            description: Space-separated key=color pairs, colors as hex
+                (e.g. "k=#222222 w=#ffffff").
+            type: str
+
 physics_components:
     position:
         - description: Component containing the position of an entity.

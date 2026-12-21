@@ -125,11 +125,10 @@ def owzek_side(stylus=False):
            lambda t:t.rect(10,16,11,19,SLATE), lambda t:t.rect(11,19,13,20,SLATE),  # near arm reaching to the ledger
            lambda t:t.ell(cx,hy,r,r*.95,SLATE)]
     for p in parts: out.alpha_composite(layer(p))
-    for x in (13,14): out.putpixel((x,16),BR+(255,))        # brass on the ledger's top edge? chain end
     for y in (8,9,10,11): out.putpixel((14,y),EY+(255,))    # one eye slit toward the front
     if stylus:
-        for x,y in ((12,17),(12,18)): out.putpixel((x,y),BR+(255,))   # brass stylus in the near (left) hand
-    for y in range(16,24,2): out.putpixel((12,y),BR+(255,)) # clasps along the coat front
+        for y in (15,16): out.putpixel((13,y),BR+(255,))   # brass stylus in the near (left) hand, poking up past the ledger
+    for y in (21,23): out.putpixel((12,y),BR+(255,))        # clasps on the coat front, below the arm
     return out
 v2=[('front',owzek('C')),('side',owzek_side()),('back',owzek_back()),('side (left)',owzek_side(True).transpose(Image.FLIP_LEFT_RIGHT))]
 SC=10; pad=30

@@ -79,10 +79,42 @@ story_sim_quality:
 # Function
 # ---------------------------------------------------------------------------
 
+story_sim_narrative:
+    - description: The story itself, as told and moved forward turn by turn - agents acting in the world, events unfolding, judgment deciding outcomes.
+    - how: How are stories told and advanced?
+    - how_parent: story_sim_function
+
+story_sim_agent_play:
+    - description: Agents (a game master, players, characters) act in a world and learn about it only through what the world tells them.
+    - how: How do agents interact with the world?
+    - how_parent: story_sim_narrative
+
+story_sim_short_turns:
+    - description: >
+          Each agent turn should be one small step - one action, one or two
+          questions - so the world can answer before the next step, instead
+          of a long turn that tries to handle everything at once. No
+          solution yet; to be addressed later.
+    - how: How does a player act in small steps, one action at a time?
+    - how_parent: story_sim_agent_play
+    - note: >
+          Evidence, Cairn playtest take 3, round 1 (all on the road, at one
+          lumber wagon): Ebon asked six or seven questions in one turn (who
+          the Crawkos were, why their place fell, where the graveyard is,
+          who keeps it, whether anyone was buried lately, where the timber
+          was cut, whether the wood looks odd). Mireille asked five (the
+          horse, what the lumber is for and who pays, where to hear talk,
+          what became of the shop, any rats). Hester asked three, Patch two
+          with sub-parts. Take 1 was the same: Mireille questioned Flavia
+          on four topics and searched the whole upper floor in one turn;
+          Ebon did an exhaustive search of window, sill, wall and alley.
+          The player prompt asks for 1-2 short paragraphs but sets no limit
+          on actions or questions.
+
 story_sim_ai_game_master_interface:
     - description: Characters (the player's included) act through an MCP-aware agent acting as game master; story-simulator gives it tools.
     - how: How do characters act in the story?
-    - how_parent: story_sim_function
+    - how_parent: story_sim_agent_play
 
 story_sim_game_data_access:
     - description: >
@@ -99,12 +131,12 @@ story_sim_world_state:
 story_sim_event_driven_simulation:
     - description: Pop the soonest event, resolve it, plan what follows; pause when only the host can answer.
     - how: How do events unfold over time?
-    - how_parent: story_sim_function
+    - how_parent: story_sim_narrative
 
 story_sim_ai_judgment:
     - description: Each resolve/plan step is answered by the host, its subagent, or an in-process keyed subagent.
     - how: How does AI decide what happens?
-    - how_parent: story_sim_function
+    - how_parent: story_sim_narrative
 
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.

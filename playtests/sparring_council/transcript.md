@@ -37,3 +37,17 @@ First, before every exchange, the two of you stand still in the centre and breat
 Second, I'll stand at the north edge, across from your stool, and tie a thread to each fighter's wrist. They'll be loose, so they won't hold anyone back. But when a strike lands, the threads will show how one body answered the other: who leaned, who gave ground, where the force went. Your ledger records what each blow cost. My threads would record what joined the two of you while it happened. Read together afterward, they might show us what a fight actually is.
 
 Dolris should weigh both records afterward. She'll see what the bout was worth, which neither of us can."
+
+## Dolris
+
+*Dolris sets her small balance on the table between them, pans level.*
+
+"You both named me, for different work. I'll take the work Anhes gave me. I'm built to lean over a thing and look at it closely, not to plant my feet and take a blow. And the newcomer shouldn't learn the price of a strike from someone who hasn't learned it herself yet. Owzek, the ring is yours. I back you.
+
+I agree to the ground as you've laid it out: north on the road, fourteen metres, packed earth that keeps footprints, the white plank as the edge. I have one amendment and one addition.
+
+The amendment is about your last term, Owzek. You say you'll owe the newcomer for any harm they take. Owe it, but don't wipe it away. They came here to learn what a blow costs. If every cost is repaid before they've felt it, the lesson is worth nothing. Write the debt down, and settle it after they've understood it.
+
+The addition: before the first bow, both of you stand on my great balance. I'll write down each body's weight, height and reach on a tag. You can't honestly weigh a blow without knowing what threw it and what took it. Then the bout goes in single exchanges. After each one you stop, and I set your ledger line beside Anhes's thread and write why it cost what it did. When I can't say why, the tag stays blank until we can. Slow is fine. We're learning the thing, not hurrying through it.
+
+I'll stand at the east edge, with my balance, between your stool and his threads."

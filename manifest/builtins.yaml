@@ -128,6 +128,17 @@ sprite:
             description: Space-separated key=color pairs, colors as hex
                 (e.g. "k=#222222 w=#ffffff").
             type: str
+        side:
+            description: The body's side view facing right (east), in the
+                same form and palette as pixels. Empty for things drawn
+                only from above.
+            type: str
+            nullable: true
+        back:
+            description: The body's back view, in the same form and
+                palette as pixels.
+            type: str
+            nullable: true
         time:
             description: World time this sprite row was recorded at,
                 backfilled on merge. Flagged time_dimension so a redrawn

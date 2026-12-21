@@ -351,7 +351,11 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         else:
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
-        items.append({"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)})
+        item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)}
+        if a in gods and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
+            sp = c["sprite"]
+            item["views"] = [png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[k]})) for k in ("pixels", "side", "back")]
+        items.append(item)
     for a, c in world.items():  # things with no place on the map can still be found and read
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})

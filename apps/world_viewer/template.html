@@ -35,6 +35,7 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 #info h2{font:700 24px/1.1 "Pixelify Sans",monospace;margin:0 0 4px;color:var(--brass)}
 #info .meta{color:var(--soft);font-size:14px;margin:0 0 8px}
 #info p{margin:0}
+#iviews img{width:80px;height:112px;image-rendering:pixelated;margin:8px 8px 0 0}
 #info code{font-size:12px;color:var(--soft)}
 </style></head><body><main>
 <header><h1>Relere</h1><p class="sub">Search, drag to pan, pinch or use + and − to zoom, tap anything to read it.</p></header>
@@ -46,7 +47,7 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 <div id="wrap"><canvas id="map" role="img" aria-label="Map of Relere in a 3/4 view"></canvas>
  <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
  <div id="scale" aria-hidden="true"></div></div>
-<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p><code id="iid"></code></p></section>
+<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
 </main>
 <script>
 {
@@ -90,6 +91,7 @@ function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
 function show(i){
  sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
  $('itext').textContent=i?i.text:'Every placed thing in the save on one map. Search for anything, or tap it.';$('iid').textContent=i?'#'+i.id:'';
+ $('iviews').innerHTML=i&&i.views?i.views.map((u,k)=>'<img alt="'+['front','side','back'][k]+' view" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
  if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);
  draw()}

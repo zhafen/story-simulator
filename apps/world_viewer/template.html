@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relere viewer</title>
+<meta name="claude:search" content="A tappable pixel-art viewer of the places in a story world. Pick a place, then tap any object or character in its top-down map to read what it is. Retro RPG floor plans in ink blue, cream and brass.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:16px}
+h1{font:700 clamp(30px,7vw,46px)/1.05 "Pixelify Sans",monospace;margin:4px 0}
+.sub{color:var(--soft);margin:0 0 12px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.row button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--card);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif}
+#places button{border-radius:8px;background:transparent;border-color:var(--card)}
+.row button[aria-pressed=true]{border-color:var(--brass);color:#fff}
+.row button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+#map{position:relative;width:100%;background:#fff;border-radius:6px;overflow:hidden;touch-action:manipulation;cursor:pointer}
+#map img{width:100%;height:100%;display:block;image-rendering:pixelated}
+#hl{position:absolute;border:3px solid var(--brass);border-radius:3px;box-shadow:0 0 0 2px #10141f;pointer-events:none;display:none}
+@media(prefers-reduced-motion:no-preference){#hl{transition:all .15s}}
+#info{background:var(--card);border-radius:8px;padding:16px 18px;min-height:140px}
+#info h2{font:700 24px/1.1 "Pixelify Sans",monospace;margin:0 0 4px;color:var(--brass)}
+#info .meta{color:var(--soft);font-size:14px;margin:0 0 10px}
+#info p{margin:0}
+</style></head><body><main>
+<h1 id="title">Relere</h1>
+<p class="sub">Pick a place, then tap anything in it.</p>
+<div id="places" class="row" role="group" aria-label="Places"></div>
+<div id="map" role="img" aria-label="Top-down map of the place"><img id="pic" alt=""><div id="hl"></div></div>
+<div id="items" class="row" role="group" aria-label="Things here"></div>
+<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p></section>
+</main>
+<script>
+{
+const scenes=/*DATA*/null;
+const $=i=>document.getElementById(i),map=$('map'),pic=$('pic'),hl=$('hl'),places=$('places'),itemsEl=$('items');
+let sc=null;
+function button(id,label){const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=label;b.setAttribute('aria-pressed','false');return b}
+function show(e,edge){
+ $('iname').textContent=e.name;$('imeta').textContent=e.meta;$('itext').textContent=e.text;
+ for(const b of itemsEl.children)b.setAttribute('aria-pressed',b.dataset.id===e.id);
+ if(!e.rect){hl.style.display='none';return}
+ const [x0,y0,x1,y1]=e.rect,p=3;
+ Object.assign(hl.style,{display:'block',borderRadius:e.edge?'50%':'3px',left:((x0-p)/sc.w*100)+'%',top:((y0-p)/sc.h*100)+'%',width:((x1-x0+2*p)/sc.w*100)+'%',height:((y1-y0+2*p)/sc.h*100)+'%'});
+}
+function openScene(id){
+ sc=scenes.find(s=>s.id===id)||scenes[0];if(!sc)return;
+ $('title').textContent=sc.name;pic.src=sc.img;map.style.aspectRatio=sc.w+'/'+sc.h;
+ for(const b of places.children)b.setAttribute('aria-pressed',b.dataset.id===sc.id);
+ itemsEl.replaceChildren(button(sc.id,'The place itself'),...sc.items.map(i=>button(i.id,i.name)));
+ show(sc);
+ if(location.hash.slice(1)!==sc.id)history.replaceState(null,'','#'+sc.id);
+}
+places.replaceChildren(...scenes.map(s=>button(s.id,s.name)));
+places.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openScene(b.dataset.id)});
+itemsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=sc.items.find(x=>x.id===b.dataset.id);show(i||sc)});
+map.addEventListener('click',e=>{
+ const b=map.getBoundingClientRect(),k=sc.w/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k,reach=18*k;
+ let best=null,bd=Infinity;
+ for(const i of sc.items){
+  const [x0,y0,x1,y1]=i.rect;let d;
+  if(i.edge){const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;d=Math.abs(Math.hypot((x-cx)/rx,(y-cy)/ry)-1)*Math.min(rx,ry)}
+  else{const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);d=Math.hypot(dx,dy);if(d===0)d=-1/((x1-x0)*(y1-y0))}
+  if(d<bd){bd=d;best=i}
+ }
+ show(best&&bd<=reach?best:sc);
+});
+addEventListener('hashchange',()=>openScene(location.hash.slice(1)));
+openScene(location.hash.slice(1));
+}
+</script></body></html>

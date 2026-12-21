@@ -12,7 +12,7 @@ Usage: uv run python scripts/render_top_down.py SAVE_DIR OUT.png [--ppm 16]
 Components
 ----------
 - how: How is a world drawn as a top-down pixel image?
-- how_parent: story_sim_illacc_scenario
+- how_parent: story_sim_world_viewer
 """
 
 from __future__ import annotations

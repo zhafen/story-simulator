@@ -12,7 +12,7 @@ Usage: uv run python scripts/render_top_down.py SAVE_DIR OUT.png [--ppm 16]
 Components
 ----------
 - how: How is a world drawn as a top-down pixel image?
-- how_parent: story_sim_world_state
+- how_parent: story_sim_illacc_scenario
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ def current_components(save_dir: Path) -> dict[str, dict[str, dict]]:
 
     Components
     ----------
-    - how: How are an entity's current components read from a save?
+    - how: How is the latest state of each entity read from a save?
     """
     entities: dict[str, dict[str, dict]] = {}
     for f in sorted((save_dir / "world").glob("*.yaml")):
@@ -66,7 +66,7 @@ def render(save_dir: Path, ppm: int) -> Image.Image:
 
     Components
     ----------
-    - how: How are sprites laid out at their entities' positions?
+    - how: How are sprites laid out at entity positions?
     """
     placed = []
     for alias, comps in current_components(save_dir).items():

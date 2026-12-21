@@ -82,6 +82,14 @@ sprite:
             description: Space-separated key=color pairs, colors as hex
                 (e.g. "k=#222222 w=#ffffff").
             type: str
+        time:
+            description: World time this sprite row was recorded at,
+                backfilled on merge. Flagged time_dimension so a redrawn
+                sprite replaces the old one as the entity's current look.
+            type: float
+            nullable: true
+            time_dimension: true
+            units: seconds
 
 physics_components:
     position:

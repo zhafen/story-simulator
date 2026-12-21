@@ -75,7 +75,10 @@ story_sim_rule_bodies_as_particles:
           particle: a compact, rounded figure (a round head with slit
           eyes, a small body, short arms and legs, simple hair) in its
           sprite, and a simple round shape in calculations. The real
-          shape is used again only when a situation needs it.
+          shape is used again only when a situation needs it. When bodies
+          meet physically (sparring), a body's position is its centre of
+          mass and its dimensions are its hitbox, placed relative to that
+          centre of mass with dimensions.z_offset.
     - how: How is a body simplified for drawing and physics?
     - how_parent: story_sim_size_rules
 

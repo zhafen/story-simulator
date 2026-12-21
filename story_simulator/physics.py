@@ -1,7 +1,8 @@
 """Collision detection over the registry's position/dimensions/mass components.
 
 Every entity with both `position` and `dimensions` is an axis-aligned box:
-centered on its position in x and y, resting on it in z (see `dimensions`'
+centered on its position in x and y, and in z starting z_offset from it
+(0 unless set: resting on it; see `dimensions`'
 description in manifest/builtins.yaml). One that also has `mass` is a solid
 body; one without is a region (a parking spot, a street, ...). Two solid
 bodies collide when their boxes overlap; a body is inside a region when its
@@ -25,7 +26,7 @@ _FIELDS = ["position.x", "position.y", "position.z", "dimensions.x", "dimensions
 
 @dataclass(frozen=True)
 class Body:
-    """An entity's axis-aligned box; z extends upward from position. Non-solid bodies are regions.
+    """An entity's axis-aligned box; z extends upward from position + z_offset. Non-solid bodies are regions.
 
     Components
     ----------
@@ -36,6 +37,7 @@ class Body:
     position: tuple[float, float, float]
     dimensions: tuple[float, float, float]
     solid: bool
+    z_offset: float = 0.0
 
     def bounds(self) -> list[tuple[float, float]]:
         """(low, high) extent along x, y, z.
@@ -45,7 +47,8 @@ class Body:
         - how: How far does a body extend?
         """
         (x, y, z), (dx, dy, dz) = self.position, self.dimensions
-        return [(x - dx / 2, x + dx / 2), (y - dy / 2, y + dy / 2), (z, z + dz)]
+        z0 = z + self.z_offset
+        return [(x - dx / 2, x + dx / 2), (y - dy / 2, y + dy / 2), (z0, z0 + dz)]
 
 
 def collides(a: Body, b: Body) -> bool:
@@ -83,6 +86,8 @@ def load_bodies(registrar: Registrar) -> dict[str, Body]:
     df = registrar.safe_view_current(_FIELDS).to_pandas()
     df = df.dropna(subset=[f for f in _FIELDS if f != "position.z"])
     massive = set(registrar.safe_view_current("mass.value").to_pandas().get("entity_id.display_alias", []))
+    offsets = registrar.safe_view_current("dimensions.z_offset").to_pandas()
+    offsets = dict(zip(offsets.get("entity_id.display_alias", []), offsets.get("dimensions.z_offset", [])))
     bodies = {}
     for _, row in df.iterrows():
         z = 0.0 if math.isnan(row["position.z"]) else row["position.z"]
@@ -92,6 +97,7 @@ def load_bodies(registrar: Registrar) -> dict[str, Body]:
             position=(row["position.x"], row["position.y"], z),
             dimensions=(row["dimensions.x"], row["dimensions.y"], row["dimensions.z"]),
             solid=alias in massive,
+            z_offset=0.0 if offsets.get(alias) is None or math.isnan(offsets[alias]) else float(offsets[alias]),
         )
     return bodies
 
@@ -114,7 +120,7 @@ def check_collisions(
         raise ValueError(f"{alias!r} has no current position and dimensions.")
     body = bodies[alias]
     cx, cy, cz = body.position
-    body = Body(alias, (cx if x is None else x, cy if y is None else y, cz if z is None else z), body.dimensions, body.solid)
+    body = Body(alias, (cx if x is None else x, cy if y is None else y, cz if z is None else z), body.dimensions, body.solid, body.z_offset)
     others = [b for a, b in bodies.items() if a != alias]
     return {
         "alias": alias,

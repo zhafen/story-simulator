@@ -84,3 +84,17 @@ def test_nothing_is_inside_a_solid():
     - how_parent: story_sim_containment_tests
     """
     assert not inside(CAR, Body("truck", (0.0, 0.0, 0.0), (10.0, 5.0, 5.0), solid=True))
+
+
+def test_z_offset_places_box_relative_to_position():
+    """A body positioned at its centre of mass: z_offset puts the box's bottom below it.
+
+    Components
+    ----------
+    - how: How is a hitbox placed relative to a centre of mass?
+    - how_parent: story_sim_physics_bodies
+    """
+    fighter = Body("fighter", (0.0, 0.0, 1.0), (0.45, 0.3, 1.8), solid=True, z_offset=-1.0)
+    assert fighter.bounds()[2] == (0.0, 1.8)
+    assert collides(fighter, Body("floor_block", (0.0, 0.0, 0.0), (1.0, 1.0, 0.5), solid=True))
+    assert not collides(fighter, Body("lintel", (0.0, 0.0, 1.8), (1.0, 1.0, 0.5), solid=True))

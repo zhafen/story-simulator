@@ -354,7 +354,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)}
         if a in gods and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
             sp = c["sprite"]
-            item["views"] = [png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[k]})) for k in ("pixels", "side", "back")]
+            item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
+                             for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)]
         items.append(item)
     for a, c in world.items():  # things with no place on the map can still be found and read
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):

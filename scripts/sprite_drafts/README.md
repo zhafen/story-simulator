@@ -24,4 +24,5 @@ palette). Run with the project venv, e.g.
 - Anything behind a limb (clasps, a cord, a hem band) stays hidden by the limb and its outline; it never paints over the outline.
 - `base_template.py`: the base character all sprites start from (front edited by the user in the pixel editor, side drawn from it). No outlines in this style: parts are separated by a darker mid-tone.
 - `cast_lineup.py`: all four gods side by side, front view.
+- `gods_from_base.py`: the four gods' fronts redrawn from `base_template.py`'s front in its outline-free style, as sprite text for the pixel editor; writes `gods_from_base.png` (base plus gods at 12x and 2x).
 - `room3q.py`: shared 3/4-view helpers used by the room scripts.

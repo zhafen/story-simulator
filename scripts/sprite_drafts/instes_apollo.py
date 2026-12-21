@@ -21,7 +21,7 @@ def instes():
     for x,y in ((4,21),(4,22)): P(x,y,HANDLE)                             # trowel in her right hand (viewer's left)
     for x,y in ((3,23),(4,23),(5,23),(4,24)): P(x,y,BLADE)
     for ex in (8,11):
-        for y in (9,10): P(ex,y,EYE)                                      # dot eyes
+        for y in (8,9,10,11): P(ex,y,EYE)                                      # dot eyes
     return out
 def instes_side(trowel=True):
     # facing right: the near side is her right, which holds the trowel; the left-facing view has the empty hand near
@@ -38,7 +38,7 @@ def instes_side(trowel=True):
     if trowel:
         for x,y in ((11,20),(12,20)): P(x,y,HANDLE)
         for x,y in ((13,19),(13,20),(14,20)): P(x,y,BLADE)
-    for y in (9,10): P(14,y,EYE)
+    for y in (8,9,10,11): P(14,y,EYE)
     return out
 def instes_back():
     out=_new(); P=lambda x,y,c: out.putpixel((x,y),c+(255,))

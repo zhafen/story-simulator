@@ -26,7 +26,7 @@ def dolris():
     for x in range(2,7): P(x,22,SLATE_)
     for x in (2,6): P(x,23,PALE)
     for ex in (8,11):
-        for y in (9,10): P(ex,y,EYE)
+        for y in (8,9,10,11): P(ex,y,EYE)
     return out
 def dolris_side(balance=True):
     # facing right: near side is her right, which holds the balance
@@ -44,7 +44,7 @@ def dolris_side(balance=True):
         P(11,20,SLATE_)
         for x in range(11,16): P(x,21,SLATE_)
         for x in (11,15): P(x,22,PALE)
-    for y in (9,10): P(14,y,EYE)
+    for y in (8,9,10,11): P(14,y,EYE)
     return out
 def dolris_back():
     out=_new(); P=lambda x,y,c: out.putpixel((x,y),c+(255,))

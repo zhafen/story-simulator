@@ -51,3 +51,19 @@ The amendment is about your last term, Owzek. You say you'll owe the newcomer fo
 The addition: before the first bow, both of you stand on my great balance. I'll write down each body's weight, height and reach on a tag. You can't honestly weigh a blow without knowing what threw it and what took it. Then the bout goes in single exchanges. After each one you stop, and I set your ledger line beside Anhes's thread and write why it cost what it did. When I can't say why, the tag stays blank until we can. Slow is fine. We're learning the thing, not hurrying through it.
 
 I'll stand at the east edge, with my balance, between your stool and his threads."
+
+## Instes
+
+*Instes taps the flat of her trowel once on the table edge.*
+
+"I back Owzek too. Four of us agree, so the ring is yours. I'm not stepping in for the first bout. I'm built to slip through gaps, not to stand and take a blow. But if the newcomer wants a second partner later, someone who gives ground and comes back from the side, I'll stand in then.
+
+The ground runs along my road, so I'll build it. I agree to the square, the packed earth and the plank. I have three amendments.
+
+First, no walls. I'll set a pale beam frame at the four corners, waist high and open on every side, so anyone passing on the road can watch. A fight nobody can see shouldn't be part of Relere.
+
+Second, the floor gets raked after every exchange, but only once Dolris has read the footprints and written her tag. Then I rake it smooth for the next one. The prints aren't lost. I'll press each one into a clay tile and take it to my yard. Nothing worn out gets thrown away, and that includes what a fight leaves behind.
+
+Third, the ground stays unfinished. Fourteen metres is right for now. If we learn the square is too small, or the plank is in the wrong place, I'll eat the corner and lay it again. We're learning, so the ground should be able to learn too.
+
+I'll stand at the west edge, opposite Dolris, holding my trowel. If a plank breaks or the earth gives way under a foot, I'll mend it between exchanges, not during one."

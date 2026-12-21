@@ -87,3 +87,54 @@ wears a soldier's livery coat.
 Flavia are, that the Reeve pays for the Crawko repair in Dunston for an
 unnamed backer, where the dead are buried, and that a Cities wagon sits in the
 Inn's stable.
+
+## Round 2 (from here: one action and at most two questions per turn)
+
+### Patch
+
+"The b-butcher's shop is open now and the Inn isn't until three. I'd like to
+t-talk to his wife before anyone else does." Patch heads into town, finds the
+shop, takes off their hat and waits for Flavia to look up. "M-Mistress Flavia?
+I'm Patch, a surgeon. I'm s-so sorry about your husband. Could you tell me
+about the last day you saw him, where he went and what he was doing?"
+
+> narrator: The market square is packing up as the bell rings two. A shop
+> with a headless chicken painted on its door; the Stuffed Inn beside it,
+> shut, its stable open. In the shop: wood chips, feathers, a bloody block,
+> and a broad, red-eyed woman in a bloodied apron cutting at it. "Two weeks
+> back. An ordinary day. He worked the block, ate his supper, went upstairs to
+> count the day's coins at his desk. I went to bed. In the morning he was
+> gone, boots and coat with him. Where to, I couldn't tell you."
+
+### Mireille
+
+Mireille leaves Patch with the widow and goes to the Inn's open stable.
+"Shut inn, open stable. Let's see what's been sitting in there." What state is
+the Cities wagon in, and is there a horse, or anyone looking after it?
+
+> narrator: The wagon is painted in the Cities' colours, its bed empty. In one
+> stall, a horse, fed and groomed, fresh hay and water. Someone tends it, but
+> nobody's there now.
+
+### Ebon
+
+Ebon follows Patch into the shop, hat off. "I'm sorry, madam. Two weeks of not
+knowing is a heavy thing. Would you let me see the desk upstairs, where he
+counted his coins that last night?" Were that day's coins still there in the
+morning?
+
+> narrator: "Go up. The coins were there, stacked, half of them counted. I've
+> locked them in the drawer since." Upstairs at a glance: a bed, a desk under
+> a large painting, windows on every side.
+
+### Hester
+
+Hester ties the donkey at the shop door and goes up after Ebon, straight to
+the painting. "A man counting coin sits facing a picture every night, he looks
+at it." She tips the frame out to check its back and the wall behind.
+
+> narrator: A figure rising from water in a white robe, three wavy lines cut
+> into its front. The canvas is new and bright; it hasn't hung long. Behind
+> it, bare wall; the back of the frame is clean.
+
+**End of round 2.** All four kept to one action and two questions.

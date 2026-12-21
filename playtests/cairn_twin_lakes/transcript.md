@@ -22,3 +22,68 @@ Turn order: Patch → Mireille → Ebon → Hester.
 > The path runs north through stubbled fields. Ahead, the land narrows
 > between two lakes, and the roofs of a town show at the neck. Coming toward
 > you down the path: two men with a horse and a wagon loaded with lumber.
+
+## Round 1
+
+### Patch
+
+Patch hangs back, rubbing the dried red flower in their pocket, then lifts a
+webbed hand and steps aside for the wagon. "G-good afternoon. Is that, uh,
+Isthmus Town up ahead? We're h-headed there. W-were you coming from it? Has
+anyone there heard what happened to the butcher? Aldra? Or seen a t-tithe
+collector come through, Jandy?" Meanwhile they look the men, horse and load
+over as they would a patient.
+
+> narrator: The men pull up, glad of the rest. Calloused hands, sawdust in
+> their hair, no hurts. The load is fresh-sawn planks, pale and clean; the
+> horse is sound. They've come from the town. "That's Isthmus, aye. The
+> butcher? Everyone's heard he's gone. Nobody knows where. Tithe man,
+> couldn't say; we don't mix with Cities folk."
+
+### Mireille
+
+Mireille offers the horse her hand, then booms: "Fresh-cut timber the day
+after harvest? Somebody in Isthmus is building, or fixing something. What's
+it for? And who's paying you for it? Where would a stranger go in town to hear
+the real talk? And the butcher's shop: is it shut up now?" She checks the
+wagon and wheels for rats.
+
+> narrator: The horse noses her palm, calm. No rats. The older man: "Me and
+> my brother Berk are hired to fix up the old Crawko place in Dunston. Fell in
+> ten years back. Who's paying? Nobody's said. The Reeve calls him a real
+> philanthropist, wants to give back." He shrugs. "Talk's at the Stuffed Inn;
+> opens at three. Butcher's shop's still open; his wife Flavia keeps it."
+
+### Ebon
+
+Ebon, softly: "A house that fell ten years ago, and now someone wants it
+rebuilt. Who were the Crawkos, and what happened to them? Is there a burying
+ground in Dunston, or here at Isthmus? Who buries the dead here, and has
+anyone been laid to rest these past two weeks? Where was this timber cut?" He
+looks the planks over for staining or old, dead wood.
+
+> narrator: "Crawkos were fishing folk, like all Dunston once. East Lake went
+> sour, the fish went, they went. House just rotted." Dunston is down a side
+> trail off this path, an hour from town. "Burying ground's on the west shore
+> of Isthmus. Nobody buried lately. Folk go missing round here, they don't
+> get buried." Ordinary pine, sawn in town this week, nothing odd in the
+> grain.
+
+### Hester
+
+Hester thumbs a plank. "That's a lot of good timber for a house nobody's
+lived in for ten years. Someone's paying *you*. Who hands over the money, and
+what's it look like?" She taps her notice. "And the tithe man. Did you see
+one go past on this road, two weeks back or so? You'd have noticed." She
+wears a soldier's livery coat.
+
+> narrator: The brothers eye the livery and get a shade more polite. "Reeve
+> pays us. Plain coin, half up front, rest when it's done." Tithe man on the
+> road? They shake their heads. "Not on the road. Though there's a Cities
+> wagon been sat in the Inn's stable a good while, now you say it." They
+> click to the horse and roll on south.
+
+**End of round 1.** The party has learned the town's name and where talk and
+Flavia are, that the Reeve pays for the Crawko repair in Dunston for an
+unnamed backer, where the dead are buried, and that a Cities wagon sits in the
+Inn's stable.

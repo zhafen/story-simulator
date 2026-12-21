@@ -45,3 +45,11 @@ touches `data/`.
 - **Start** with the suggested opening scene in `adventure_brief.md`
   (section 12). The Omen in `party.md` has already been "read aloud",
   and each sheet repeats it.
+
+## After every round
+
+Append the round to `transcript.md` (each player's action as written, the
+Warden's rulings and rolls, the `> narrator:` text), then refresh the
+Conversation Topics page (a row per round under `cairn_playtest` in emc2p
+`docs/manifest/discussions.yaml`), the registry tab and any viewer whose
+data changed, so everything stays consistent round by round.

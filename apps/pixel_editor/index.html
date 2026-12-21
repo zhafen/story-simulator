@@ -162,8 +162,24 @@ $("reset").onclick=()=>{snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px
 let lastLayout="";
 addEventListener("resize",()=>{const k=document.querySelector("main").clientWidth+"/"+devicePixelRatio;if(k===lastLayout)return;lastLayout=k;layout();draw();});
 function stored(w,v){try{return localStorage.getItem("pixel-editor:"+w+"-"+v)||(v==="right"?localStorage.getItem("pixel-editor:"+w+"-side"):null);}catch{return null;}}
-let start;try{start=parse(stored(who,view)||TEMPLATE);}catch{start=parse(TEMPLATE);}
-load(start);paletteUI();
+// When the saved sprite changes (e.g. after Claude saves what "Save all" sent),
+// it replaces this browser's working copy on next open. The working copy is
+// never lost: it is kept under "<key>:prev" and is one Undo away.
+const rowsOf=t=>(t||"").trim().split(/\r?\n/).filter(l=>l.trim()&&!/^palette:/i.test(l.trim())).map(l=>l.trim()).join("\n");
+function opening(w,v){
+  const k="pixel-editor:"+w+"-"+v, t=TEMPLATES[w][v], wc=stored(w,v);
+  let base=null;try{base=localStorage.getItem(k+":base");}catch{}
+  if(wc&&base===t){try{return {s:parse(wc)};}catch{}}
+  let prev=null;
+  if(wc&&rowsOf(wc)!==rowsOf(t)){try{localStorage.setItem(k+":prev",wc);prev=parse(wc);}catch{}}
+  try{localStorage.setItem(k+":base",t);localStorage.setItem(k,t);}catch{}
+  return {s:parse(t),prev};
+}
+function openView(){const o=opening(who,view);load(o.s);
+  if(o.prev){undo=[o.prev.px.map(r=>r.slice())];$("undo").disabled=false;say("Loaded the newer saved version. ↶ Undo brings back your previous copy.");}
+  return o;}
+let start=null;
+openView();paletteUI();
 // "Save all for Claude": every view whose working copy in this browser differs
 // from the saved sprite goes to the artifact's database (working/<who>-<view>),
 // where Claude reads it. The saved sprites (TEMPLATES) are never touched.
@@ -190,8 +206,7 @@ function switchTo(w,v){
   try{localStorage.setItem(KEY,toText());}catch{}
   who=w;view=v;TEMPLATE=TEMPLATES[who][view];KEY="pixel-editor:"+who+"-"+view;
   try{localStorage.setItem("pixel-editor:who",who);localStorage.setItem("pixel-editor:view",view);}catch{}
-  let s;try{s=parse(stored(who,view)||TEMPLATE);}catch{s=parse(TEMPLATE);}
-  undo=[];redo=[];load(s);markView();say("Editing "+$("name").textContent+".");}
+  markView();say("Editing "+$("name").textContent+".");openView();}
 document.querySelectorAll("#views button").forEach(btn=>btn.onclick=()=>{if(btn.dataset.v!==view)switchTo(who,btn.dataset.v);});
 document.querySelectorAll("#whos button").forEach(btn=>btn.onclick=()=>{if(btn.dataset.w!==who)switchTo(btn.dataset.w,view);});
 </script>

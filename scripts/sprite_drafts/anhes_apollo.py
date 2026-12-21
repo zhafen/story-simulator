@@ -32,3 +32,38 @@ for n,(name,img) in enumerate(v):
     x=pad+n*(W*SC+pad); big=img.resize((W*SC,H*SC),Image.NEAREST); sheet.paste(big,(x,10),big)
     sm=img.resize((W*2,H*2),Image.NEAREST); sheet.paste(sm,(x,H*SC+14),sm); d.text((x+50,H*SC+40),name,fill='black')
 sheet.save('anhes_apollo.png')
+
+# --- chosen: B, violet-indigo robe; turnaround ---
+ROBE,HAIR=hx('#402751'),hx('#1e1d39')
+def anhes_back():
+    cx,hy,r=10,9.5,6.2
+    out=Image.new('RGBA',(W,H),(0,0,0,0)); P=lambda x,y,c: out.putpixel((x,y),c+(255,))
+    parts=[lambda t:t.rect(7,23,8,26,SKIN), lambda t:t.rect(11,23,12,26,SKIN),
+           lambda t:t.poly([(6.5,15),(13.5,15),(14.5,22),(5.5,22)],ROBE),
+           lambda t:t.rect(4,16,5,19,SKIN), lambda t:t.rect(14,16,15,19,SKIN),
+           lambda t:(t.ell(cx,hy,r,r*.95,SKIN), t.ell(cx,hy,r+.4,r*.95+.4,HAIR,clip=lambda x,y:y<hy+r*.55))]  # hair covers the back of the head
+    for p in parts: out.alpha_composite(layer(p))
+    for x in range(6,14): P(x,19,GOLD)                     # cord runs round the back
+    P(4,17,GOLD); P(5,17,GOLD)                             # his left wrist is on the viewer's left from behind
+    return out
+def anhes_side(loop=False):
+    # facing right; loop=True for the left-facing view, where his left wrist is the near one
+    cx,hy,r=10,9.5,6.2
+    out=Image.new('RGBA',(W,H),(0,0,0,0)); P=lambda x,y,c: out.putpixel((x,y),c+(255,))
+    parts=[lambda t:t.rect(8,23,9,26,SKIN), lambda t:t.rect(10,23,12,26,SKIN),
+           lambda t:t.poly([(7.5,15),(12.5,15),(13.5,22),(6.5,22)],ROBE),
+           lambda t:t.rect(9,16,10,20,SKIN),                                     # near arm hanging at the side
+           lambda t:(t.ell(cx,hy,r,r*.95,SKIN), t.ell(cx,hy,r+.4,r*.95+.4,HAIR,clip=lambda x,y:y<hy-r*.55 or (x<cx-1 and y<hy+r*.5)))]
+    for p in parts: out.alpha_composite(layer(p))
+    for x,y in ((13,4),(14,5),(14,6)): P(x,y,GOLD)          # streak at the front of the hair
+    for x in range(7,14): P(x,19,GOLD)                        # cord, crossing over the near arm
+    P(13,20,GOLD); P(13,21,GOLD)                              # cord end hanging at the front
+    if loop: P(9,18,GOLD); P(10,18,GOLD)
+    for y in (8,9,10,11): P(14,y,EY)                          # one eye toward the front
+    return out
+v2=[('front',anhes(ROBE,HAIR)),('side (right)',anhes_side()),('back',anhes_back()),('side (left)',anhes_side(True).transpose(Image.FLIP_LEFT_RIGHT))]
+sheet=Image.new('RGB',(len(v2)*(W*SC+pad)+pad,H*SC+80),'white'); d=ImageDraw.Draw(sheet)
+for n,(name,img) in enumerate(v2):
+    x=pad+n*(W*SC+pad); big=img.resize((W*SC,H*SC),Image.NEAREST); sheet.paste(big,(x,10),big)
+    sm=img.resize((W*2,H*2),Image.NEAREST); sheet.paste(sm,(x,H*SC+14),sm); d.text((x+50,H*SC+40),name,fill='black')
+sheet.save('anhes_turnaround.png')

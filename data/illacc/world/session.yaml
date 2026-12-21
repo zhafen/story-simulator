@@ -1789,9 +1789,9 @@ relere:
       and, for now, the root of the world''s infrastructure: everything else that
       gets built starts here. A vast space, pure white in every direction. The gods''
       four rooms stand around an open commons at its centre, and 500 m north, set
-      into the cut face of a mountain, rise the Towers, the realm''s source of magic.
-      Its layout, and the size of everything in it, may change as new decisions are
-      made or as the code it reflects grows. The name blends relato (Spanish/Portuguese,
+      into the face of an enormous stone tablet, rise the Towers, the realm''s source
+      of magic. Its layout, and the size of everything in it, may change as new decisions
+      are made or as the code it reflects grows. The name blends relato (Spanish/Portuguese,
       "story") and there: the place the story is told from (name_entity seed 25).'
 - object:
     type: place
@@ -1803,23 +1803,21 @@ relere:
     word: there
     language: English
 relere_cliff_face:
+- dimensions:
+    time: 0.0
 - object:
     type: cliff
+- description:
+    time: 0.0
+    value: 'The cliff face (dropped): it was to be the flat south face of the cut
+      mountain, holding the Towers, but there is no mountain. The great tablet''s
+      south face stands where it was, 500 m north of the gods'' rooms, and holds the
+      Towers instead. Kept for the record; it has no size.'
 - position:
     time: 0.0
     x: 0.0
     y: 520.0
     z: 0.0
-- dimensions:
-    time: 0.0
-    x: 900.0
-    y: 0.5
-    z: 650.0
-- description:
-    time: 0.0
-    value: 'The cliff face: the flat south face of the cut mountain, sheer grey stone
-      900 m wide at its foot and 650 m high, its foot 500 m north of the gods'' rooms.
-      The three Towers are set into it as stone tablets in relief.'
 relere_commons:
 - object:
     type: place
@@ -1841,26 +1839,45 @@ relere_commons:
       its Gap opening south; Dolris''s room is to the south, its entrance facing north;
       Instes''s hexagon is to the east, a gap eaten in its west face. Its centre,
       where the table stands, is Relere''s origin.'
+relere_great_tablet:
+- object:
+    type: tablet
+- position:
+    time: 0.0
+    x: 0.0
+    y: 550.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 500.0
+    y: 60.0
+    z: 720.0
+- description:
+    time: 0.0
+    value: 'The great tablet: one enormous upright slab of grey stone, 500 m wide,
+      720 m tall and 60 m thick, standing on the white floor of Relere with its south
+      face 500 m north of the gods'' rooms. The three Towers are set into that face
+      as smaller tablets, 315 m across and 510 m tall together, framed by a wide margin
+      of plain stone: about 85 m beyond their stairs on either side and 210 m above
+      the highest. Its size, like the Towers'', follows decisions made about Relere
+      and the code''s growth: it is sized to frame them with room to spare and is
+      subject to change as they change, as all things in Relere may.'
 relere_mountain:
+- dimensions:
+    time: 0.0
 - object:
     type: mountain
+- description:
+    time: 0.0
+    value: 'The cut mountain (dropped): it was to be one half of a mountain cut open,
+      holding the Towers in its cut face, but 500 m turned out smaller than pictured,
+      so there is no mountain. The great tablet stands in its place. Kept for the
+      record; it has no size and nothing stands in it.'
 - position:
     time: 0.0
     x: 0.0
     y: 770.0
     z: 0.0
-- dimensions:
-    time: 0.0
-    x: 900.0
-    y: 500.0
-    z: 650.0
-- description:
-    time: 0.0
-    value: 'The cut mountain: one half of a mountain cut open from peak to foot, 900
-      m wide at its foot, 650 m high and 500 m deep from the cut back to its far slope,
-      north of the gods'' rooms. Its cut face looks south toward them and holds the
-      Towers. It is sized to hold the Towers comfortably, and grows with them: its
-      size, like theirs, follows the code, as all things in Relere may change.'
 relere_reading_ground:
 - object:
     type: place
@@ -1904,96 +1921,529 @@ relere_towers:
 - position:
     time: 0.0
     x: 0.0
-    y: 519.0
+    y: 520.0
     z: 0.0
 - dimensions:
     time: 0.0
-    x: 311.9
-    y: 2.0
+    x: 315.175
+    y: 4.0
     z: 510.1
 - description:
     time: 0.0
     value: 'The Towers: Relere''s major source of magic, three flat stone tablets
-      set into the cliff face of the cut mountain, 510 m tall in all, their nearest
+      set into the south face of the great tablet, 510 m tall in all, their nearest
       edge 500 m north of the gods'' rooms. Each is the in-world form of one body
       of code, every Python file a spire carved in its face, tiered by how deep its
       imports go; the oldest, emc2p, is the bottom tablet, and the two that are built
-      on it stand side by side on top. Their sizes are measured from the code''s line
-      counts at the Towers'' scale of 2.5 cm per character of a line''s width (a typical
-      72-character line is 1.8 m long) and 5 cm per line of height. Its size follows
-      the code and changes as the code grows or shrinks, as all things in Relere may.
-      The gods read them from the reading ground.'
+      on it stand side by side on top. Every tier is a storey with a stone floor a
+      person can walk, and stairs climb from floor to floor. Their sizes are measured
+      from the code''s line counts at the Towers'' scale of 2.5 cm per character of
+      a line''s width (a typical 72-character line is 1.8 m long) and 5 cm per line
+      of height. Its size follows the code and changes as the code grows or shrinks,
+      as all things in Relere may. The gods read them from the reading ground and
+      from their floors.'
 towers_emc2p:
 - object:
     type: tower
 - position:
     time: 0.0
     x: 0.0
-    y: 519.0
+    y: 520.0
     z: 0.0
 - dimensions:
     time: 0.0
     x: 60.775
-    y: 2.0
+    y: 4.0
     z: 305.35
 - description:
     time: 0.0
     value: 'The oldest Tower (emc2p): the bottom tablet of the Towers, a flat slab
-      of grey stone 60.8 m wide and 305.4 m tall, standing 2 m proud of the cliff
-      face. Carved in it are 97 spires, one for each Python file of emc2p (21,873
-      lines), in 7 tiers by import depth, the files that import nothing else in it
-      at the bottom; each spire has the outline of its file''s text. The tallest is
-      tests/ecs_system/test_registry.py, 71.0 m. Its size is measured from the code
-      at the Towers'' scale of 2.5 cm per character of a line''s width (a typical
-      72-character line is 1.8 m long) and 5 cm per line of height. Its size follows
-      the code and changes as the code grows or shrinks, as all things in Relere may.'
+      of grey stone 60.8 m wide and 305.4 m tall, set 2 m into a recess in the great
+      tablet''s south face and standing 2 m proud of it. Carved in it are 97 spires,
+      one for each Python file of emc2p (21,873 lines), in 7 tiers by import depth,
+      the files that import nothing else in it at the bottom; each spire has the outline
+      of its file''s text. The tallest is tests/ecs_system/test_registry.py, 71.0
+      m. Each tier is a storey with a walkable stone floor along its foot, 3 m deep
+      with a parapet, and a stair climbs beside the tablet from floor to floor. Its
+      size is measured from the code at the Towers'' scale of 2.5 cm per character
+      of a line''s width (a typical 72-character line is 1.8 m long) and 5 cm per
+      line of height. Its size follows the code and changes as the code grows or shrinks,
+      as all things in Relere may.'
+towers_emc2p_floor_1:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: -0.5
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 1 of the oldest Tower: its ground floor, a stone gallery along the
+      foot of tier 1 of 7, at the tablet''s foot, paved flush with the ground. It
+      runs the tablet''s full 60.8 m width, 3 m deep, on a 0.5 m slab with a 1.1 m
+      parapet along its open south edge, wide enough for two people to pass; the tier''s
+      spires, 60.8 m of them across, rise from its back edge, 29.1 m to the tallest,
+      and its walking surface is 29.1 m below the next floor. Its height is the code''s:
+      each tier is as tall as its tallest file. Like the Towers it changes as the
+      code does.'
+towers_emc2p_floor_2:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 28.6
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 2 of the oldest Tower: its second floor, a stone gallery along the
+      foot of tier 2 of 7, 29.1 m up. It runs the tablet''s full 60.8 m width, 3 m
+      deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide enough
+      for two people to pass; the tier''s spires, 36.6 m of them across, rise from
+      its back edge, 65.5 m to the tallest, and its walking surface is 65.6 m below
+      the next floor. Its height is the code''s: each tier is as tall as its tallest
+      file. Like the Towers it changes as the code does.'
+towers_emc2p_floor_3:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 94.15
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 3 of the oldest Tower: its third floor, a stone gallery along the
+      foot of tier 3 of 7, 94.7 m up. It runs the tablet''s full 60.8 m width, 3 m
+      deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide enough
+      for two people to pass; the tier''s spires, 38.9 m of them across, rise from
+      its back edge, 71.0 m to the tallest, and its walking surface is 71.0 m below
+      the next floor. Its height is the code''s: each tier is as tall as its tallest
+      file. Like the Towers it changes as the code does.'
+towers_emc2p_floor_4:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 165.1
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 4 of the oldest Tower: its fourth floor, a stone gallery along the
+      foot of tier 4 of 7, 165.6 m up. It runs the tablet''s full 60.8 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 32.4 m of them across, rise
+      from its back edge, 48.8 m to the tallest, and its walking surface is 48.8 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_emc2p_floor_5:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 213.85
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 5 of the oldest Tower: its fifth floor, a stone gallery along the
+      foot of tier 5 of 7, 214.4 m up. It runs the tablet''s full 60.8 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 10.9 m of them across, rise
+      from its back edge, 20.0 m to the tallest, and its walking surface is 19.9 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_emc2p_floor_6:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 233.8
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 6 of the oldest Tower: its sixth floor, a stone gallery along the
+      foot of tier 6 of 7, 234.3 m up. It runs the tablet''s full 60.8 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 29.2 m of them across, rise
+      from its back edge, 38.5 m to the tallest, and its walking surface is 38.5 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_emc2p_floor_7:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 0.0
+    y: 516.5
+    z: 272.3
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 7 of the oldest Tower: its seventh floor, a stone gallery along
+      the foot of tier 7 of 7, 272.8 m up. It runs the tablet''s full 60.8 m width,
+      3 m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 22.8 m of them across, rise
+      from its back edge, 32.6 m to the tallest, and its walking surface is the top
+      floor; the spires above it are the last. Its height is the code''s: each tier
+      is as tall as its tallest file. Like the Towers it changes as the code does.'
+towers_emc2p_stair:
+- object:
+    type: stair
+- position:
+    time: 0.0
+    x: 34.138
+    y: 517.5
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 7.5
+    y: 5.0
+    z: 305.35
+- description:
+    time: 0.0
+    value: 'Stair of the oldest Tower: a switchback stair of stone cut against the
+      great tablet''s face beside the oldest Tower''s east edge, climbing 305.4 m
+      from the ground to the oldest Tower''s top, where it comes out on the story-simulator
+      Tower''s ground floor, with a landing onto every floor on the way. Steps are
+      18 cm high and 28 cm deep in flights of 16, 1.5 m wide, turning on a 1.5 m landing
+      every 2.9 m of height, about 1,696 steps in all, inside a 7.5 by 5 m stairwell
+      with a parapet: made for a person 1.8 m tall. As the Towers grow it grows with
+      them.'
 towers_iacs:
 - object:
     type: tower
 - position:
     time: 0.0
-    x: -89.913
-    y: 519.0
+    x: -91.55
+    y: 520.0
     z: 305.35
 - dimensions:
     time: 0.0
     x: 132.075
-    y: 2.0
+    y: 4.0
     z: 204.75
 - description:
     time: 0.0
     value: 'The iacs Tower (iacs): one of the two upper tablets, standing on the oldest
       Tower west of the other, a flat slab of grey stone 132.1 m wide and 204.8 m
-      tall, standing 2 m proud of the cliff face. Carved in it are 90 spires, one
-      for each Python file of iacs (17,923 lines), in 5 tiers by import depth, the
-      files that import nothing else in it at the bottom; each spire has the outline
-      of its file''s text. The tallest is poc/how_chain/emc2p/registry.py, 45.0 m.
-      Its size is measured from the code at the Towers'' scale of 2.5 cm per character
-      of a line''s width (a typical 72-character line is 1.8 m long) and 5 cm per
-      line of height. Its size follows the code and changes as the code grows or shrinks,
-      as all things in Relere may.'
+      tall, set 2 m into a recess in the great tablet''s south face and standing 2
+      m proud of it. Carved in it are 90 spires, one for each Python file of iacs
+      (17,965 lines), in 5 tiers by import depth, the files that import nothing else
+      in it at the bottom; each spire has the outline of its file''s text. The tallest
+      is poc/how_chain/emc2p/registry.py, 45.0 m. Each tier is a storey with a walkable
+      stone floor along its foot, 3 m deep with a parapet, and a stair climbs beside
+      the tablet from floor to floor. Its size is measured from the code at the Towers''
+      scale of 2.5 cm per character of a line''s width (a typical 72-character line
+      is 1.8 m long) and 5 cm per line of height. Its size follows the code and changes
+      as the code grows or shrinks, as all things in Relere may.'
+towers_iacs_floor_1:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: -91.05
+    y: 516.5
+    z: 304.85
+- dimensions:
+    time: 0.0
+    x: 133.075
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 1 of the iacs Tower: its ground floor, a stone gallery along the
+      foot of tier 1 of 5, 305.4 m up, on the oldest Tower''s top, its two halves
+      meeting the other upper Tower''s across the 2 m gap. It runs the tablet''s full
+      133.1 m width, 3 m deep, on a 0.5 m slab with a 1.1 m parapet along its open
+      south edge, wide enough for two people to pass; the tier''s spires, 132.1 m
+      of them across, rise from its back edge, 39.2 m to the tallest, and its walking
+      surface is 39.2 m below the next floor. Its height is the code''s: each tier
+      is as tall as its tallest file. Like the Towers it changes as the code does.'
+towers_iacs_floor_2:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: -91.05
+    y: 516.5
+    z: 344.1
+- dimensions:
+    time: 0.0
+    x: 133.075
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 2 of the iacs Tower: its second floor, a stone gallery along the
+      foot of tier 2 of 5, 344.6 m up. It runs the tablet''s full 133.1 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 30.5 m of them across, rise
+      from its back edge, 45.0 m to the tallest, and its walking surface is 45.0 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_iacs_floor_3:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: -91.05
+    y: 516.5
+    z: 389.05
+- dimensions:
+    time: 0.0
+    x: 133.075
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 3 of the iacs Tower: its third floor, a stone gallery along the
+      foot of tier 3 of 5, 389.6 m up. It runs the tablet''s full 133.1 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 31.9 m of them across, rise
+      from its back edge, 41.6 m to the tallest, and its walking surface is 41.5 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_iacs_floor_4:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: -91.05
+    y: 516.5
+    z: 430.6
+- dimensions:
+    time: 0.0
+    x: 133.075
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 4 of the iacs Tower: its fourth floor, a stone gallery along the
+      foot of tier 4 of 5, 431.1 m up. It runs the tablet''s full 133.1 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 19.0 m of them across, rise
+      from its back edge, 41.6 m to the tallest, and its walking surface is 41.6 m
+      below the next floor. Its height is the code''s: each tier is as tall as its
+      tallest file. Like the Towers it changes as the code does.'
+towers_iacs_floor_5:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: -91.05
+    y: 516.5
+    z: 472.2
+- dimensions:
+    time: 0.0
+    x: 133.075
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 5 of the iacs Tower: its fifth floor, a stone gallery along the
+      foot of tier 5 of 5, 472.7 m up. It runs the tablet''s full 133.1 m width, 3
+      m deep, on a 0.5 m slab with a 1.1 m parapet along its open south edge, wide
+      enough for two people to pass; the tier''s spires, 5.7 m of them across, rise
+      from its back edge, 37.4 m to the tallest, and its walking surface is the top
+      floor; the spires above it are the last. Its height is the code''s: each tier
+      is as tall as its tallest file. Like the Towers it changes as the code does.'
+towers_iacs_stair:
+- object:
+    type: stair
+- position:
+    time: 0.0
+    x: -161.338
+    y: 517.5
+    z: 305.35
+- dimensions:
+    time: 0.0
+    x: 7.5
+    y: 5.0
+    z: 167.35
+- description:
+    time: 0.0
+    value: 'Stair of the iacs Tower: a switchback stair of stone cut against the great
+      tablet''s face beside the iacs Tower''s west edge, climbing 167.4 m from the
+      iacs Tower''s ground floor to its top floor, with a landing onto every floor
+      on the way. Steps are 18 cm high and 28 cm deep in flights of 16, 1.5 m wide,
+      turning on a 1.5 m landing every 2.9 m of height, about 930 steps in all, inside
+      a 7.5 by 5 m stairwell with a parapet: made for a person 1.8 m tall. As the
+      Towers grow it grows with them.'
 towers_story_simulator:
 - object:
     type: tower
 - position:
     time: 0.0
-    x: 67.038
-    y: 519.0
+    x: 67.037
+    y: 520.0
     z: 305.35
 - dimensions:
     time: 0.0
-    x: 177.825
-    y: 2.0
+    x: 181.1
+    y: 4.0
     z: 112.5
 - description:
     time: 0.0
     value: 'The story-simulator Tower (story-simulator): one of the two upper tablets,
-      standing on the oldest Tower east of the other, a flat slab of grey stone 177.8
-      m wide and 112.5 m tall, standing 2 m proud of the cliff face. Carved in it
-      are 87 spires, one for each Python file of story-simulator (9,928 lines), in
-      4 tiers by import depth, the files that import nothing else in it at the bottom;
-      each spire has the outline of its file''s text. The tallest is story_simulator/core.py,
-      42.5 m. Its size is measured from the code at the Towers'' scale of 2.5 cm per
-      character of a line''s width (a typical 72-character line is 1.8 m long) and
-      5 cm per line of height. Its size follows the code and changes as the code grows
-      or shrinks, as all things in Relere may.'
+      standing on the oldest Tower east of the other, a flat slab of grey stone 181.1
+      m wide and 112.5 m tall, set 2 m into a recess in the great tablet''s south
+      face and standing 2 m proud of it. Carved in it are 91 spires, one for each
+      Python file of story-simulator (10,529 lines), in 4 tiers by import depth, the
+      files that import nothing else in it at the bottom; each spire has the outline
+      of its file''s text. The tallest is story_simulator/core.py, 42.5 m. Each tier
+      is a storey with a walkable stone floor along its foot, 3 m deep with a parapet,
+      and a stair climbs beside the tablet from floor to floor. Its size is measured
+      from the code at the Towers'' scale of 2.5 cm per character of a line''s width
+      (a typical 72-character line is 1.8 m long) and 5 cm per line of height. Its
+      size follows the code and changes as the code grows or shrinks, as all things
+      in Relere may.'
+towers_story_simulator_floor_1:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 66.537
+    y: 516.5
+    z: 304.85
+- dimensions:
+    time: 0.0
+    x: 182.1
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 1 of the story-simulator Tower: its ground floor, a stone gallery
+      along the foot of tier 1 of 4, 305.4 m up, on the oldest Tower''s top, its two
+      halves meeting the other upper Tower''s across the 2 m gap. It runs the tablet''s
+      full 182.1 m width, 3 m deep, on a 0.5 m slab with a 1.1 m parapet along its
+      open south edge, wide enough for two people to pass; the tier''s spires, 181.1
+      m of them across, rise from its back edge, 21.2 m to the tallest, and its walking
+      surface is 21.2 m below the next floor. Its height is the code''s: each tier
+      is as tall as its tallest file. Like the Towers it changes as the code does.'
+towers_story_simulator_floor_2:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 66.537
+    y: 516.5
+    z: 326.0
+- dimensions:
+    time: 0.0
+    x: 182.1
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 2 of the story-simulator Tower: its second floor, a stone gallery
+      along the foot of tier 2 of 4, 326.5 m up. It runs the tablet''s full 182.1
+      m width, 3 m deep, on a 0.5 m slab with a 1.1 m parapet along its open south
+      edge, wide enough for two people to pass; the tier''s spires, 57.0 m of them
+      across, rise from its back edge, 42.5 m to the tallest, and its walking surface
+      is 42.5 m below the next floor. Its height is the code''s: each tier is as tall
+      as its tallest file. Like the Towers it changes as the code does.'
+towers_story_simulator_floor_3:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 66.537
+    y: 516.5
+    z: 368.5
+- dimensions:
+    time: 0.0
+    x: 182.1
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 3 of the story-simulator Tower: its third floor, a stone gallery
+      along the foot of tier 3 of 4, 369.0 m up. It runs the tablet''s full 182.1
+      m width, 3 m deep, on a 0.5 m slab with a 1.1 m parapet along its open south
+      edge, wide enough for two people to pass; the tier''s spires, 27.0 m of them
+      across, rise from its back edge, 20.4 m to the tallest, and its walking surface
+      is 20.4 m below the next floor. Its height is the code''s: each tier is as tall
+      as its tallest file. Like the Towers it changes as the code does.'
+towers_story_simulator_floor_4:
+- object:
+    type: floor
+- position:
+    time: 0.0
+    x: 66.537
+    y: 516.5
+    z: 388.9
+- dimensions:
+    time: 0.0
+    x: 182.1
+    y: 3.0
+    z: 0.5
+- description:
+    time: 0.0
+    value: 'Floor 4 of the story-simulator Tower: its fourth floor, a stone gallery
+      along the foot of tier 4 of 4, 389.4 m up. It runs the tablet''s full 182.1
+      m width, 3 m deep, on a 0.5 m slab with a 1.1 m parapet along its open south
+      edge, wide enough for two people to pass; the tier''s spires, 13.5 m of them
+      across, rise from its back edge, 28.5 m to the tallest, and its walking surface
+      is the top floor; the spires above it are the last. Its height is the code''s:
+      each tier is as tall as its tallest file. Like the Towers it changes as the
+      code does.'
+towers_story_simulator_stair:
+- object:
+    type: stair
+- position:
+    time: 0.0
+    x: 161.338
+    y: 517.5
+    z: 305.35
+- dimensions:
+    time: 0.0
+    x: 7.5
+    y: 5.0
+    z: 84.05
+- description:
+    time: 0.0
+    value: 'Stair of the story-simulator Tower: a switchback stair of stone cut against
+      the great tablet''s face beside the story-simulator Tower''s east edge, climbing
+      84.1 m from the story-simulator Tower''s ground floor to its top floor, with
+      a landing onto every floor on the way. Steps are 18 cm high and 28 cm deep in
+      flights of 16, 1.5 m wide, turning on a 1.5 m landing every 2.9 m of height,
+      about 467 steps in all, inside a 7.5 by 5 m stairwell with a parapet: made for
+      a person 1.8 m tall. As the Towers grow it grows with them.'

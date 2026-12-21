@@ -92,7 +92,7 @@ def owzek(var='A'):
     elif var!='C':
         for x,y in ((7,17),(8,18),(11,18),(12,17)): P(x,y,BR)
     else:
-        for x,y in ((7,16),(8,16),(11,16),(12,16)): P(x,y,BR)
+        for x,y in ((9,23),(10,23)): P(x,y,BR)   # clasps down the coat front; the ledger and its outline hide all but the lowest (row 23)
     if var=='D':
         for x,y in ((4,12),(4,11),(5,10)): P(x,y,BR)
     elif var=='C': P(13,18,BR); P(13,17,BR)
@@ -128,7 +128,7 @@ def owzek_side(stylus=False):
     for y in (8,9,10,11): out.putpixel((14,y),EY+(255,))    # one eye slit toward the front
     if stylus:
         for y in (15,16): out.putpixel((13,y),BR+(255,))   # brass stylus in the near (left) hand, poking up past the ledger
-    for y in (21,23): out.putpixel((12,y),BR+(255,))        # clasps on the coat front, below the arm
+    out.putpixel((12,23),BR+(255,))                          # lowest clasp, row 23 as in front; the arm and its outline hide the rest
     return out
 v2=[('front',owzek('C')),('side',owzek_side()),('back',owzek_back()),('side (left)',owzek_side(True).transpose(Image.FLIP_LEFT_RIGHT))]
 SC=10; pad=30

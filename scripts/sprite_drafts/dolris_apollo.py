@@ -6,7 +6,8 @@ SKIN=hx('#d7b594'); HAIR=hx('#752438'); EYE=hx('#19332d'); DRESS=hx('#468232'); 
 BOOT=hx('#19332d'); SLATE_=hx('#394a50')
 cx,hy,r=10,9.5,6.2
 def _new(): return Image.new('RGBA',(W,H),(0,0,0,0))
-def _bun(t): t.ell(cx,2.5,3.0,1.9,HAIR)                                   # high round bun, outlined on its own
+def _bun(x,y):                                                                  # round bun set toward the back of the head
+    return lambda t:t.ell(x,y,2.6,1.9,HAIR)
 def _head(t,clip):
     t.ell(cx,hy,r,r*.95,SKIN); t.ell(cx,hy,r+.4,r*.95+.4,HAIR,clip=clip)
 def dolris():
@@ -16,7 +17,7 @@ def dolris():
            lambda t:t.poly([(6.5,15),(13.5,15),(14,22),(6,22)],DRESS),                  # straight knee-length dress
            lambda t:(t.rect(4,16,5,20,DRESS),t.rect(4,21,5,21,SKIN)),                    # long sleeves, hands
            lambda t:(t.rect(14,16,15,20,DRESS),t.rect(14,21,15,21,SKIN)),
-           _bun, lambda t:_head(t,lambda x,y:y<6.5 or ((x<4.5 or x>15.5) and y<hy))]           # hair pulled up and back
+           _bun(cx,3.0), lambda t:_head(t,lambda x,y:y<6.5 or ((x<4.5 or x>15.5) and y<hy))]           # hair pulled up and back
     for p in parts: out.alpha_composite(layer(p))
     for x in range(6,14): P(x,19,PALE)                                                   # sash
     for x in range(6,14): P(x,21,PALE)                                                   # hem
@@ -26,7 +27,6 @@ def dolris():
     for x in (2,6): P(x,24,PALE)
     for ex in (8,11):
         for y in (9,10): P(ex,y,EYE)
-    P(9,12,EYE); P(10,12,EYE)                                                            # small level mouth
     return out
 def dolris_side(balance=True):
     # facing right: near side is her right, which holds the balance
@@ -35,7 +35,7 @@ def dolris_side(balance=True):
            lambda t:t.rect(8,24,10,26,BOOT), lambda t:t.rect(10,24,13,26,BOOT),
            lambda t:t.poly([(7.5,15),(12.5,15),(13,22),(7,22)],DRESS),
            lambda t:(t.rect(9,16,10,20,DRESS),t.rect(9,21,10,21,SKIN)),
-           _bun, lambda t:_head(t,lambda x,y:y<6.5 or (x<cx-1 and y<hy))]
+           _bun(cx-4.2,3.6), lambda t:_head(t,lambda x,y:y<6.5 or (x<cx-1 and y<hy))]
     for p in parts: out.alpha_composite(layer(p))
     for x in (7,8,11,12): P(x,19,PALE)                                                   # sash, behind the near arm
     for x in (7,8,11,12): P(x,21,PALE)
@@ -45,7 +45,6 @@ def dolris_side(balance=True):
         for x in range(11,16): P(x,22,SLATE_)
         for x in (11,15): P(x,23,PALE)
     for y in (9,10): P(14,y,EYE)
-    P(14,12,EYE)
     return out
 def dolris_back():
     out=_new(); P=lambda x,y,c: out.putpixel((x,y),c+(255,))
@@ -54,7 +53,7 @@ def dolris_back():
            lambda t:t.poly([(6.5,15),(13.5,15),(14,22),(6,22)],DRESS),
            lambda t:(t.rect(4,16,5,20,DRESS),t.rect(4,21,5,21,SKIN)),
            lambda t:(t.rect(14,16,15,20,DRESS),t.rect(14,21,15,21,SKIN)),
-           _bun, lambda t:_head(t,lambda x,y:y<hy+1.5)]                                        # pulled-up hair, nape showing
+           lambda t:_head(t,lambda x,y:y<hy+1.5), _bun(cx,5.2)]                                        # pulled-up hair, nape showing
     for p in parts: out.alpha_composite(layer(p))
     for x in range(6,14): P(x,19,PALE)
     for x in range(6,14): P(x,21,PALE)

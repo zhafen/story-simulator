@@ -11,3 +11,10 @@ palette). Run with the project venv, e.g.
 - `anhes_room.py`: Anhes's round room at person scale (16 px/m), from above. Run beside `anhes_apollo.py` and `ff_flat_apollo.py`.
 - `dolris_apollo.py`, `instes_apollo.py`: Dolris and Instes in the Apollo palette, front, sides and back.
 - `dolris_room.py`, `instes_room.py`: their rooms at person scale (16 px/m), from above.
+
+## Style rules
+
+- Flat chibi field sprites, 20 x 28 px for a 1.8 m body (16 px per metre), Apollo palette, no shading.
+- No character ever gets a mouth: faces are eyes only.
+- Draw each side view on its own rather than mirroring the other: anything held or worn on one side (a stylus, a trowel, a hair streak) shows only from that side.
+- Anything behind a limb (clasps, a cord, a hem band) stays hidden by the limb and its outline; it never paints over the outline.

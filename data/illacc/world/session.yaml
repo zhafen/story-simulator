@@ -1664,11 +1664,6 @@ owzek:
       '
 - object:
     type: god
-- position:
-    time: 1.0
-    x: 0.0
-    y: 43.0
-    z: 0.0
 - sprite:
     back: '....................
 
@@ -1893,6 +1888,17 @@ owzek:
 
       .........sssss......'
     time: 3.0
+- spatial_configuration:
+    time: 1.0
+    com_x: 0.0
+    com_y: 43.0
+    com_z: 1.0
+    hitbox_min_x: -0.225
+    hitbox_max_x: 0.225
+    hitbox_min_y: -0.15
+    hitbox_max_y: 0.15
+    hitbox_min_z: -1.0
+    hitbox_max_z: 0.8
 - description:
     time: 1.0
     value: 'Owzek, a god (an AI persona) residing at Relere: the Guarantor, who keeps
@@ -1910,6 +1916,11 @@ owzek:
       door stands the debt shelf, for what the two upper Towers owe the oldest one,
       and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
       his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
+- position:
+    time: 1.0
+    x: 0.0
+    y: 43.0
+    z: 1.0
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -2896,6 +2907,22 @@ player:
       it.'
 - object:
     type: player
+- spatial_configuration:
+    time: 1.0
+    com_x: 0.0
+    com_y: 37.0
+    com_z: 1.0
+    hitbox_min_x: -0.225
+    hitbox_max_x: 0.225
+    hitbox_min_y: -0.15
+    hitbox_max_y: 0.15
+    hitbox_min_z: -1.0
+    hitbox_max_z: 0.8
+- position:
+    time: 1.0
+    x: 0.0
+    y: 37.0
+    z: 1.0
 - sprite:
     back: '....................
 
@@ -3121,11 +3148,6 @@ player:
     time: 1.0
 - form:
     shape: stick figure
-- position:
-    time: 1.0
-    x: 0.0
-    y: 37.0
-    z: 0.0
 relere:
 - description:
     time: 0.0
@@ -3307,9 +3329,15 @@ relere_towers:
       of height. Its size follows the code and changes as the code grows or shrinks,
       as all things in Relere may. The gods read them from the reading ground and
       from their floors.'
+simulation_clock:
+- world_clock: 1.0
 sparring_bout:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 1.0
 - description:
     time: 1.0
     value: The first sparring bout between the player and Owzek at the sparring ground,

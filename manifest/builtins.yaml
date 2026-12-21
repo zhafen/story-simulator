@@ -186,6 +186,72 @@ physics_components:
                 nullable: true
                 time_dimension: true
                 units: seconds
+    spatial_configuration:
+        - description: >
+            A body's spatial configuration for physical contact (e.g.
+            sparring): its centre of mass, and its hitbox as an
+            axis-aligned box given relative to that centre of mass. One
+            component so the two always move together; the hitbox need
+            not be centred on the centre of mass (a standing person's
+            centre of mass sits about 55% of the way up). For a body that
+            has one, its centre of mass is where it is: position is kept
+            in step with com_x/com_y/com_z.
+        - component_type
+        - field:
+            com_x:
+                description: Centre of mass, x (east (+) / west (-)), in meters relative to the origin, same frame as position.
+                type: float
+                nullable: false
+                units: meters
+            com_y:
+                description: Centre of mass, y (north (+) / south (-)), in meters relative to the origin, same frame as position.
+                type: float
+                nullable: false
+                units: meters
+            com_z:
+                description: Centre of mass, z (up (+) / down (-)), in meters relative to the origin, same frame as position.
+                type: float
+                nullable: false
+                units: meters
+            hitbox_min_x:
+                description: Hitbox lower bound along x, in meters relative to the centre of mass (usually negative).
+                type: float
+                nullable: false
+                units: meters
+            hitbox_max_x:
+                description: Hitbox upper bound along x, in meters relative to the centre of mass (usually positive).
+                type: float
+                nullable: false
+                units: meters
+            hitbox_min_y:
+                description: Hitbox lower bound along y, in meters relative to the centre of mass (usually negative).
+                type: float
+                nullable: false
+                units: meters
+            hitbox_max_y:
+                description: Hitbox upper bound along y, in meters relative to the centre of mass (usually positive).
+                type: float
+                nullable: false
+                units: meters
+            hitbox_min_z:
+                description: Hitbox lower bound along z, in meters relative to the centre of mass (usually negative).
+                type: float
+                nullable: false
+                units: meters
+            hitbox_max_z:
+                description: Hitbox upper bound along z, in meters relative to the centre of mass (usually positive).
+                type: float
+                nullable: false
+                units: meters
+            time:
+                description: World time (seconds since world creation) this
+                    row was recorded at; flagged time_dimension so the row
+                    with the highest time is the body's current
+                    configuration.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     velocity:
         - description: Component containing the velocity of an entity, in the
             same x/y/z axes as `position`. Zero for anything at rest.

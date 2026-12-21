@@ -240,3 +240,54 @@ it was opened or climbed through, and what does it look out on?
 
 **End of round 4.** All four kept to one action and two questions. It's three
 o'clock; the Inn is about to open.
+
+## Round 5 (three o'clock)
+
+### Patch
+
+Patch nods toward the open back door. "M-Mistress Flavia, there's a chained
+cellar hatch out in the alley with a new brass lock, and a lot of b-boots have
+been in and out of it. Is that your cellar? Who has the key? Could you open it
+for us?"
+
+> narrator: From the street, the Inn's front door unbolts. "That's not ours.
+> That's the Inn's cellar, Reeve Trellis's. Him and the boy who works there, I
+> suppose. I've no key; you'd ask the Reeve." She frowns. "I've heard boots out
+> there some nights. Thought it was deliveries."
+
+### Mireille
+
+Mireille brushes off her knees, walks round and ducks into the Inn. "Afternoon!
+There's a Cities wagon in your stable that's been sitting a good while, and a
+horse eating your hay. Whose are they, and where's the man who drove them in?"
+
+> narrator: Three tables, a counter, stairs up, a closed door at the back. A
+> lanky, sardonic teenager behind the counter: "Jandy's. Cities tithe man, keeps
+> a room here. Came in a week or so back, wandered off on foot, never came
+> back. I feed the horse 'cause nobody else will." Where is he? A thin smile.
+> "If I knew that for certain, I'd be charging you for it."
+
+### Ebon
+
+Ebon crouches at the block. "With your leave, madam." He lifts the latch under
+the lip. Does it open, and what's inside?
+
+*Warden note: Ebon repeated his round-4 action. His prompts had relayed only
+the others' turns, never the answer to his own, so he hadn't heard it. Logged
+as a known problem; every prompt now starts with the player's own last result.*
+
+> narrator: The same shallow tray of the day's takings, 48gp, nothing else.
+
+### Hester
+
+Hester comes down, collects the donkey and goes into the Inn. At the counter
+beside Mireille she puts down 2gp under a flat hand. "You said you'd charge.
+I'm buying. What do you know about where Jandy went, and who's using your
+cellar hatch out back at night?"
+
+> narrator: The boy slides the coins out from under her hand. "Two buys you
+> the cellar. Reeve's cellar, tithe stores. Hatch is the Reeve's lock; I've
+> only got the inside door. Boots at night? Not mine, I'm home by dark." He
+> leans on the counter. "Jandy's fifteen. What I saw, nobody believes anyway."
+
+**End of round 5.** Hester: 11gp → 9gp. Drum wants 15gp for what he saw.

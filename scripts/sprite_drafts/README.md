@@ -6,3 +6,4 @@ directory. `ff_flat.py` is the current direction (flat chibi figures in the
 style of 16-bit JRPG field sprites, and Owzek's variants in Owzek's own
 palette). Run with the project venv, e.g.
 `uv run python scripts/sprite_drafts/ff_flat.py`.
+- `owzek_lodging.py`: Owzek's counting-house at person scale (16 px/m, 3/4 view), Apollo colours. Run from a directory holding `ff_flat_apollo.py`.

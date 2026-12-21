@@ -67,7 +67,7 @@ const TEMPLATES={"front": "palette: k=#2b2d3a h=#577277 s=#c7cfcc e=#090a14 c=#a
 let view=(location.hash.slice(1) in TEMPLATES)?location.hash.slice(1):(()=>{try{return localStorage.getItem("pixel-editor:view")||"side"}catch{return "side"}})();
 let TEMPLATE=TEMPLATES[view];
 let KEY="pixel-editor:base-"+view;
-let W=20,H=28,px=[],letters={},tool="pen",colour=OUTLINE,mirror=false,grid=true,undo=[],redo=[];
+let D=1,W=20,H=28,px=[],letters={},tool="pen",colour=OUTLINE,mirror=false,grid=true,undo=[],redo=[];
 const $=id=>document.getElementById(id), cv=$("cv"), ctx=cv.getContext("2d");
 
 function parse(text){
@@ -92,19 +92,24 @@ function toText(){
 }
 let S=16;
 function layout(){
-  const avail=Math.min(document.querySelector("main").clientWidth-90, 520);
-  S=Math.max(8,Math.floor(Math.min(avail/W,(innerHeight*.48)/H)));
-  const d=devicePixelRatio||1; cv.width=W*S*d;cv.height=H*S*d;cv.style.width=W*S+"px";cv.style.height=H*S+"px";ctx.setTransform(d,0,0,d,0,0);
-  for(const [id,k] of [["p1",1],["p3",3]]){const c=$(id);c.width=W;c.height=H;c.style.width=W*k+"px";c.style.height=H*k+"px";}
+  // Every sprite pixel must cover a whole number of device pixels, or a
+  // fractional devicePixelRatio (common on phones) makes some columns wider
+  // than others and edges look ragged. So sizes are picked in device pixels.
+  const avail=Math.min(document.querySelector("main").clientWidth-90, 520), d=devicePixelRatio||1;
+  S=Math.max(8,Math.floor(Math.min(avail/W,(screen.height*.48)/H)));
+  lastLayout=document.querySelector("main").clientWidth+"/"+d;
+  D=Math.max(1,Math.round(S*d)); // device pixels per sprite pixel on the big canvas
+  cv.width=W*D;cv.height=H*D;cv.style.width=W*D/d+"px";cv.style.height=H*D/d+"px";ctx.setTransform(1,0,0,1,0,0);
+  for(const [id,k] of [["p1",1],["p3",3]]){const c=$(id),n=Math.max(1,Math.round(k*d));c.width=W*n;c.height=H*n;c.dataset.n=n;c.style.width=W*n/d+"px";c.style.height=H*n/d+"px";}
 }
 function draw(){
-  ctx.clearRect(0,0,W*S,H*S);
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){ctx.fillStyle=px[y][x];ctx.fillRect(x*S,y*S,S,S);}
-  if(grid){ctx.strokeStyle="rgba(21,29,40,.14)";ctx.lineWidth=1;ctx.beginPath();
-    for(let x=0;x<=W;x++){ctx.moveTo(x*S+.5,0);ctx.lineTo(x*S+.5,H*S);} for(let y=0;y<=H;y++){ctx.moveTo(0,y*S+.5);ctx.lineTo(W*S,y*S+.5);} ctx.stroke();}
-  if(mirror){ctx.strokeStyle="rgba(232,193,112,.7)";ctx.beginPath();ctx.moveTo(W*S/2,0);ctx.lineTo(W*S/2,H*S);ctx.stroke();}
-  for(const id of ["p1","p3"]){const c=$(id).getContext("2d");c.clearRect(0,0,W,H);
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){c.fillStyle=px[y][x];c.fillRect(x,y,1,1);}}
+  ctx.clearRect(0,0,W*D,H*D);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){ctx.fillStyle=px[y][x];ctx.fillRect(x*D,y*D,D,D);}
+  if(grid){ctx.fillStyle="rgba(21,29,40,.14)";
+    for(let x=0;x<=W;x++)ctx.fillRect(Math.min(x*D,W*D-1),0,1,H*D); for(let y=0;y<=H;y++)ctx.fillRect(0,Math.min(y*D,H*D-1),W*D,1);}
+  if(mirror){ctx.fillStyle="rgba(232,193,112,.7)";ctx.fillRect(Math.round(W*D/2),0,1,H*D);}
+  for(const id of ["p1","p3"]){const c=$(id),g=c.getContext("2d"),n=+c.dataset.n;g.clearRect(0,0,c.width,c.height);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){g.fillStyle=px[y][x];g.fillRect(x*n,y*n,n,n);}}
   $("undo").disabled=!undo.length;$("redo").disabled=!redo.length;
   usedPal();try{localStorage.setItem(KEY,toText());}catch{}
 }
@@ -147,7 +152,11 @@ let msgT;function say(t,err){const m=$("msg");m.textContent=t;m.classList.toggle
 $("load").onclick=()=>{let s;try{s=parse($("txt").value);}catch(err){say("Couldn't load: "+err.message,true);return;}
   snap();letters=s.letters;W=s.w;H=s.h;px=s.px;layout();draw();say("Loaded.");};
 $("reset").onclick=()=>{snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px;W=s.w;H=s.h;layout();draw();say("Reset to the base template. ↶ Undo brings your drawing back.");};
-addEventListener("resize",()=>{layout();draw();});
+// A phone's address bar showing or hiding fires resize with only the height
+// changed; re-sizing then would make the pixels jump while scrolling, so
+// only a width (or pixel-ratio) change re-lays out.
+let lastLayout="";
+addEventListener("resize",()=>{const k=document.querySelector("main").clientWidth+"/"+devicePixelRatio;if(k===lastLayout)return;lastLayout=k;layout();draw();});
 let start;try{start=parse(localStorage.getItem(KEY)||TEMPLATE);}catch{start=parse(TEMPLATE);}
 load(start);paletteUI();
 function markView(){$("name").textContent="base character, "+view;document.querySelectorAll("#views button").forEach(x=>x.classList.toggle("on",x.dataset.v===view));}

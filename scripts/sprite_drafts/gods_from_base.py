@@ -102,7 +102,8 @@ ANHES = """\
 # bun sits behind the crown, so the front view hides it); tall
 # deep-green eyes; verdigris-blue dress (c, mid-tone d) to the knee with pale
 # aqua (a) hem, cuffs and sash; slate boots (b); small slate hand balance with
-# pale aqua pans in her right hand (viewer's left).
+# pale aqua pans in her right hand (viewer's left), held on the inside: it
+# hangs over the skirt and her right boot.
 DOLRIS_PALETTE = ('k=#2b2d3a s=#d7b594 t=#ad7757 e=#19332d h=#752438 '
                   'c=#4f8fba d=#3c5e8b a=#a4dddb b=#394a50')
 DOLRIS = """\
@@ -136,12 +137,11 @@ DOLRIS = """\
 ......kkk..kkk......"""
 
 # Instes: pale waxy cream skin; rust-red bob (h) with a straight fringe, falling
-# past the jaw;
-# tall dark eyes; moss-green smock (c, mid-tone d) to the knee with a lime (l)
+# past the jaw; tall dark eyes; moss-green smock (c, mid-tone d) to the knee with a lime (l)
 # collar and hem band; timber-brown boots (b); mason's trowel (handle g, blade
-# w, blade mid-tone x) in her right hand (viewer's left).
+# w) in her right hand (viewer's left), held on the inside over the skirt.
 INSTES_PALETTE = ('k=#2b2d3a s=#e7d5b3 t=#c09473 e=#341c27 h=#a53030 '
-                  'c=#468232 d=#25562e l=#a8ca58 b=#4d2b32 g=#884b2b w=#c7cfcc x=#819796')
+                  'c=#468232 d=#25562e l=#a8ca58 b=#4d2b32 g=#884b2b w=#c7cfcc')
 INSTES = """\
 ....................
 ....................

@@ -189,4 +189,12 @@ story_sim_cairn_twin_lakes_playtest:
     - known_problem:
           value: The spoken voice relay called Patch "he"; Patch is they/them.
           workaround: Keep Patch's pronouns in every relay prompt and written summary.
+    - known_problem:
+          value: >
+              Each player's prompt relayed only what the others did since that
+              player's last turn, so a player never heard the answer to their
+              own action. In take 3 round 5 Ebon re-opened the butcher-block
+              latch, not knowing Flavia had already shown it (48gp) in answer
+              to him in round 4.
+          workaround: Start every player prompt with the result of that player's own last turn.
     - how_parent: story_sim_agent_play

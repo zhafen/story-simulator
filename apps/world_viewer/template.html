@@ -1,74 +1,154 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Relere viewer</title>
-<meta name="claude:search" content="A tappable pixel-art viewer of the places in a story world. Pick a place, then tap any object or character in its top-down map to read what it is. Retro RPG floor plans in ink blue, cream and brass.">
+<meta name="claude:search" content="A pannable, zoomable pixel-art map of a story world in a 3/4 view, from the gods' rooms around a shared commons to giant stone tower tablets carved into a cliff. Search for anything by name to fly to it, drag to pan, pinch to zoom, tap to read what it is. Retro RPG style in ink blue, cream and brass.">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e}
+:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f}
 *{box-sizing:border-box;min-width:0}
+html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:900px;margin:0 auto;padding:16px}
-h1{font:700 clamp(30px,7vw,46px)/1.05 "Pixelify Sans",monospace;margin:4px 0}
-.sub{color:var(--soft);margin:0 0 12px;font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.row button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--card);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif}
-#places button{border-radius:8px;background:transparent;border-color:var(--card)}
-.row button[aria-pressed=true]{border-color:var(--brass);color:#fff}
-.row button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-#map{position:relative;width:100%;background:#fff;border-radius:6px;overflow:hidden;touch-action:manipulation;cursor:pointer}
-#map img{width:100%;height:100%;display:block;image-rendering:pixelated}
-#hl{position:absolute;border:3px solid var(--brass);border-radius:3px;box-shadow:0 0 0 2px #10141f;pointer-events:none;display:none}
-@media(prefers-reduced-motion:no-preference){#hl{transition:all .15s}}
-#info{background:var(--card);border-radius:8px;padding:16px 18px;min-height:140px}
+main{max-width:1000px;margin:0 auto;padding:12px 12px 24px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
+.sub{color:var(--soft);margin:0;font-size:14px}
+.search{position:relative}
+#q{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);color:var(--ink);font:16px Inter,sans-serif;padding:0 18px}
+#q:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+#hits{position:absolute;z-index:5;left:0;right:0;top:52px;margin:0;padding:6px;list-style:none;background:var(--card);border-radius:12px;box-shadow:0 8px 24px #0008;max-height:50vh;overflow:auto}
+#hits[hidden]{display:none}
+#hits button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:15px Inter,sans-serif}
+#hits button:hover,#hits button:focus-visible,#hits button[aria-selected=true]{background:var(--deep);outline:none}
+#hits small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--card);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif}
+.chips button:focus-visible,.zoom button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+#wrap{position:relative;height:min(64vh,720px);min-height:300px;border-radius:8px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wrap.drag{cursor:grabbing}
+#map{display:block;width:100%;height:100%}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);color:var(--ink);font:700 22px/1 Inter,sans-serif;box-shadow:0 2px 6px #0006}
+.zoom button.txt{font-size:12px}
+#scale{position:absolute;left:10px;bottom:10px;background:#10141fcc;color:var(--ink);font:12px Inter,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
+#info{background:var(--card);border-radius:8px;padding:14px 18px;min-height:120px}
 #info h2{font:700 24px/1.1 "Pixelify Sans",monospace;margin:0 0 4px;color:var(--brass)}
-#info .meta{color:var(--soft);font-size:14px;margin:0 0 10px}
+#info .meta{color:var(--soft);font-size:14px;margin:0 0 8px}
 #info p{margin:0}
+#info code{font-size:12px;color:var(--soft)}
 </style></head><body><main>
-<h1 id="title">Relere</h1>
-<p class="sub">Tap a place on the map, then anything in it.</p>
-<div id="places" class="row" role="group" aria-label="Places"></div>
-<div id="map" role="img" aria-label="Top-down map of the place"><img id="pic" alt=""><div id="hl"></div></div>
-<div id="items" class="row" role="group" aria-label="Things here"></div>
-<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p></section>
+<header><h1>Relere</h1><p class="sub">Search, drag to pan, pinch or use + and − to zoom, tap anything to read it.</p></header>
+<div class="search" role="search">
+ <input id="q" type="search" placeholder="Find anything: Towers, stool, Dolris…" autocomplete="off" aria-label="Find an entity" aria-controls="hits" aria-expanded="false">
+ <ul id="hits" role="listbox" hidden></ul>
+</div>
+<nav class="chips" id="chips" aria-label="Jump to"></nav>
+<div id="wrap"><canvas id="map" role="img" aria-label="Map of Relere in a 3/4 view"></canvas>
+ <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
+ <div id="scale" aria-hidden="true"></div></div>
+<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p><code id="iid"></code></p></section>
 </main>
 <script>
 {
-const scenes=/*DATA*/null;
-const $=i=>document.getElementById(i),map=$('map'),pic=$('pic'),hl=$('hl'),places=$('places'),itemsEl=$('items');
-let sc=null;
-function button(id,label){const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=label;b.setAttribute('aria-pressed','false');return b}
-function show(e,edge){
- $('iname').textContent=e.name;$('imeta').textContent=e.meta;$('itext').textContent=e.text;
- for(const b of itemsEl.children)b.setAttribute('aria-pressed',b.dataset.id===e.id);
- if(!e.rect){hl.style.display='none';return}
- const [x0,y0,x1,y1]=e.rect,p=3;
- Object.assign(hl.style,{display:'block',borderRadius:e.edge?'50%':'3px',left:((x0-p)/sc.w*100)+'%',top:((y0-p)/sc.h*100)+'%',width:((x1-x0+2*p)/sc.w*100)+'%',height:((y1-y0+2*p)/sc.h*100)+'%'});
-}
-function openScene(id){
- sc=scenes.find(s=>s.id===id)||scenes[0];if(!sc)return;
- $('title').textContent=sc.name;pic.src=sc.img;map.style.aspectRatio=sc.w+'/'+sc.h;
- for(const b of places.children)b.setAttribute('aria-pressed',b.dataset.id===sc.id);
- itemsEl.replaceChildren(...(sc.id==='relere'?[]:[button(sc.id,'The place itself'),...sc.items.map(i=>button(i.id,i.name))]));
- show(sc);
- if(location.hash.slice(1)!==sc.id)history.replaceState(null,'','#'+sc.id);
-}
-places.replaceChildren(...scenes.map(s=>button(s.id,s.name)));
-places.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openScene(b.dataset.id)});
-function pick(i){if(i&&i.goto)openScene(i.goto);else show(i||sc)}
-itemsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(sc.items.find(x=>x.id===b.dataset.id))});
-map.addEventListener('click',e=>{
- const b=map.getBoundingClientRect(),k=sc.w/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k,reach=18*k;
- let best=null,bd=Infinity;
- for(const i of sc.items){
-  const [x0,y0,x1,y1]=i.rect;let d;
-  if(i.edge){const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;d=Math.abs(Math.hypot((x-cx)/rx,(y-cy)/ry)-1)*Math.min(rx,ry)}
-  else{const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);d=Math.hypot(dx,dy);if(d===0)d=-1/((x1-x0)*(y1-y0))}
-  if(d<bd){bd=d;best=i}
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),wrap=$('wrap'),cv=$('map'),ctx=cv.getContext('2d'),q=$('q'),hits=$('hits');
+const byId=Object.fromEntries(D.items.map(i=>[i.id,i]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Map pixels: D.ppm per metre of floor; the view is a scale s (screen px per map px) and the map point at the view's top-left.
+let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null;
+const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=d.img;d.el=im;return d});
+const MAXS=8,minS=()=>Math.min(W/D.w,H/D.h)*.9;
+function resize(){const r=wrap.getBoundingClientRect();dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw()}
+function clampView(){s=Math.max(minS(),Math.min(MAXS,s));const mw=W/s,mh=H/s;
+ ox=mw>=D.w?(D.w-mw)/2:Math.max(-mw*.4,Math.min(D.w-mw*.6,ox));oy=mh>=D.h?(D.h-mh)/2:Math.max(-mh*.4,Math.min(D.h-mh*.6,oy))}
+function draw(){
+ if(!W)return;clampView();
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
+ const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
+ for(const d of D.scene){
+  if(d.img){if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+d.ih<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y);continue}
+  const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
+  if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
+  const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
+  if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}
+  if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,d.f?Math.min(1,px*1.2):d.w*Math.min(1,Math.max(px,1/Math.max(s,1))));ctx.stroke()}
  }
- pick(best&&bd<=reach?best:null);
-});
-addEventListener('hashchange',()=>openScene(location.hash.slice(1)));
-openScene(location.hash.slice(1));
+ if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
+  ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
+ const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px`:`100 m = ${(m*100).toFixed(0)} px`;
+}
+// Zoom about a screen point, keeping the map point under it still.
+function zoomAt(f,sx=W/2,sy=H/2){const mx=ox+sx/s,my=oy+sy/s;s=Math.max(minS(),Math.min(MAXS,s*f));ox=mx-sx/s;oy=my-sy/s;draw()}
+function flyTo(ts,tx,ty){ // tx,ty: map point to centre
+ cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(MAXS,ts));
+ const s0=s,cx0=ox+W/2/s,cy0=oy+H/2/s,t0=performance.now(),dur=reduce?0:550;
+ const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+  s=Math.exp(Math.log(s0)+(Math.log(ts)-Math.log(s0))*e);const cx=cx0+(tx-cx0)*e,cy=cy0+(ty-cy0)*e;ox=cx-W/2/s;oy=cy-H/2/s;draw();
+  if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
+function show(i){
+ sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
+ $('itext').textContent=i?i.text:'Every placed thing in the save on one map. Search for anything, or tap it.';$('iid').textContent=i?'#'+i.id:'';
+ if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
+ if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+ draw()}
+function focusOn(i){
+ show(i);if(!i||!i.rect)return;const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);
+ flyTo(Math.min(W*.55/rw,H*.55/rh,4),(x0+x1)/2,(y0+y1)/2)}
+// Tapping picks the smallest thing under the finger, or the nearest within reach.
+function pick(sx,sy){
+ const x=ox+sx/s,y=oy+sy/s,reach=16/s;let best=null,bd=Infinity;
+ for(const i of D.items){if(!i.rect)continue;const [x0,y0,x1,y1]=i.rect;
+  const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);let d=Math.hypot(dx,dy);
+  if(d===0)d=-1/Math.max(1e-6,(x1-x0)*(y1-y0))-(i.thin?1:0);if(d<bd){bd=d;best=i}}
+ show(best&&bd<=reach?best:null)}
+// Pointers: one drags, two pinch; a short press without movement is a tap.
+const pts=new Map();let tap=null,pinch=null;
+wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;wrap.setPointerCapture(e.pointerId);cancelAnimationFrame(anim);
+ pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pts.size===1)tap={x:e.clientX,y:e.clientY,t:performance.now()};else{tap=null;const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s}}
+ wrap.classList.add('drag')});
+wrap.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const r=wrap.getBoundingClientRect();
+ if(pts.size===1){ox-=(e.clientX-p.x)/s;oy-=(e.clientY-p.y)/s;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;p.x=e.clientX;p.y=e.clientY;draw();return}
+ const [a0,b0]=[...pts.values()],mx0=(a0.x+b0.x)/2-r.left,my0=(a0.y+b0.y)/2-r.top;p.x=e.clientX;p.y=e.clientY;
+ const [a,b]=[...pts.values()],mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top,d=Math.hypot(a.x-b.x,a.y-b.y);
+ const cx=ox+mx0/s,cy=oy+my0/s;s=Math.max(minS(),Math.min(MAXS,pinch.s*d/pinch.d));ox=cx-mx/s;oy=cy-my/s;draw()});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+ if(tap&&pts.size===0&&performance.now()-tap.t<500){const r=wrap.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}
+ if(pts.size<2)pinch=null;if(pts.size===1){const [p]=pts.values();tap=null}if(!pts.size)wrap.classList.remove('drag')}
+wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+wrap.addEventListener('wheel',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zin').onclick=()=>zoomAt(2);$('zout').onclick=()=>zoomAt(.5);$('zall').onclick=()=>{show(null);overview()};
+wrap.tabIndex=0;wrap.addEventListener('keydown',e=>{const k={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];
+ if(k){ox+=k[0]/s;oy+=k[1]/s;draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5);else if(e.key==='-')zoomAt(1/1.5)});
+// Search: any entity by id, name or description; places and gods first.
+const rank=i=>i.kind==='god'?0:/place|towers|tower|mountain|cliff/.test(i.kind||'')?1:2;
+let shown=[],cur=-1;
+function search(){const t=q.value.trim().toLowerCase();cur=-1;
+ if(!t){hits.hidden=true;q.setAttribute('aria-expanded','false');return}
+ shown=D.items.map(i=>{const n=i.name.toLowerCase(),id=i.id.toLowerCase(),x=i.text.toLowerCase();
+  const sc=n.startsWith(t)||id.startsWith(t)?0:n.includes(t)||id.includes(t)?1:x.includes(t)?2:9;return [sc,rank(i),i]})
+  .filter(r=>r[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2].name.localeCompare(b[2].name)).slice(0,10).map(r=>r[2]);
+ hits.replaceChildren(...(shown.length?shown:[null]).map((i,k)=>{const li=document.createElement('li');
+  if(!i){li.innerHTML='<button disabled>Nothing by that name</button>';return li}
+  const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.id='hit'+k;b.dataset.id=i.id;
+  b.textContent=i.name;const sm=document.createElement('small');sm.textContent=i.meta+' · '+i.id;b.append(sm);li.append(b);return li}));
+ hits.hidden=false;q.setAttribute('aria-expanded','true')}
+function choose(id){hits.hidden=true;q.setAttribute('aria-expanded','false');q.blur();focusOn(byId[id])}
+q.addEventListener('input',search);q.addEventListener('focus',search);
+q.addEventListener('keydown',e=>{const bs=[...hits.querySelectorAll('button[data-id]')];
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;cur=(cur+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.setAttribute('aria-selected',k===cur));q.setAttribute('aria-activedescendant',bs[cur].id);e.preventDefault()}
+ else if(e.key==='Enter'&&bs.length){choose(bs[Math.max(cur,0)].dataset.id);e.preventDefault()}else if(e.key==='Escape'){hits.hidden=true}});
+hits.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)choose(b.dataset.id)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))hits.hidden=true});
+// Quick jumps: the places, then the Towers.
+const chips=D.items.filter(i=>i.rect&&/^(place|towers)$/.test(i.kind||'')).sort((a,b)=>(a.kind==='towers')-(b.kind==='towers')||a.name.localeCompare(b.name));
+$('chips').replaceChildren(...[{id:'',name:'Everything'},...chips].map(i=>{const b=document.createElement('button');b.type='button';b.textContent=i.name;
+ b.onclick=()=>i.id?focusOn(byId[i.id]):(show(null),overview());return b}));
+function route(){const i=byId[decodeURIComponent(location.hash.slice(1))];if(i){focusOn(i)}}
+addEventListener('hashchange',route);addEventListener('resize',resize);
+resize();s=minS()/.9;ox=(D.w-W/s)/2;oy=(D.h-H/s)/2;show(null);
+if(location.hash)route();else{const c=D.items.find(i=>i.id==='relere_commons');if(c){const [x0,y0,x1,y1]=c.rect;s=Math.min(W/(x1-x0)/3.2,H/(y1-y0)/3.2);ox=(x0+x1)/2-W/2/s;oy=(y0+y1)/2-H/2/s;draw()}}
 }
 </script></body></html>

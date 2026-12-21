@@ -1,7 +1,9 @@
-"""Anhes's round room in a 3/4 view (from a little in front and above), 16 px per metre, Apollo palette."""
+"""Anhes's round room in a 3/4 view (from a little in front and above), 16 px per metre, Apollo palette.
+
+The room only: the world viewer stands Anhes in it from the registry.
+"""
 import math
 from room3q import Room, hx, INK, ellipse, K
-exec(open('anhes_apollo.py').read().split('\nv=[')[0])     # anhes()
 FLOOR, EDGE, GOLDL, GOLDD = hx('#ebede9'), hx('#c7cfcc'), hx('#e8c170'), hx('#de9e41')
 ROBE, HAIR, WOOD, WEAVE, MAT = hx('#402751'), hx('#1e1d39'), hx('#7a4841'), hx('#be772b'), hx('#7a367b')
 Rr = 4.0; R = Room(8, 8)
@@ -27,6 +29,6 @@ draws += [(3.4, loom),
                                 [(-(Rr - .8) * math.cos(t), (Rr - .8) * math.sin(t)) for t in [.38 - .76 * i / 20 for i in range(21)]], .45, WOOD)),   # Gathering Bench
           (0.01, lambda: (R.box(3.125, 0, 1.0, 2.0, .05, MAT), R.box(3.125, .7, .8, .4, .08, hx('#a23e8c'), z0=.05))),   # Sleeping Mat and pillow
           (0.02, lambda: R.cyl(0, 0, .5, .5, .4, ROBE)),                                                                    # Knot Stone
-          (-1.0, lambda: R.sprite(anhes(ROBE, HAIR), 0, -1.0))]
+          ]
 for _, f in sorted(draws, key=lambda t: -t[0]): f()
 print(R.save('anhes_room'))

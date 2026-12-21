@@ -15,6 +15,11 @@ story_sim_data_modeling_rules:
     - how: How are things in the world mapped onto entities and components?
     - how_parent: story_sim_domain_model
 
+story_sim_size_rules:
+    - description: Rules for how big things in the world are, and how sizes are simplified or derived.
+    - how: How are the sizes of things in the world decided?
+    - how_parent: story_sim_data_modeling_rules
+
 story_sim_simulation_rules:
     - description: >
           Rules for how the world may change as time passes. None yet:
@@ -67,7 +72,7 @@ story_sim_rule_bodies_as_particles:
           sprite, and a simple round shape in calculations. The real
           shape is used again only when a situation needs it.
     - how: How is a body simplified for drawing and physics?
-    - how_parent: story_sim_data_modeling_rules
+    - how_parent: story_sim_size_rules
 
 story_sim_rule_tower_size_from_code:
     - description: >
@@ -84,4 +89,4 @@ story_sim_rule_tower_size_from_code:
           recorded sizes are a snapshot to be remeasured, like any size
           in Relere.
     - how: How are the sizes of things that stand for code decided?
-    - how_parent: story_sim_data_modeling_rules
+    - how_parent: story_sim_size_rules

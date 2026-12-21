@@ -1,22 +1,24 @@
-"""Build a phone-friendly world viewer page: every place in a save, with tappable objects.
+"""Build a phone-friendly world viewer page: all of a save's world as one pannable, searchable 3/4-view map.
 
-Reads the save's current state (save_dir/world/). Each entity whose
-`object` type is `place` and that has `position` and `dimensions` becomes
-a scene; the scene's objects are the other entities whose position lies
-inside that footprint. A scene's picture is a hand-drawn PNG when one is
-given (--art PLACE=PNG@X,Y[,TILT], where X,Y is the pixel of the place
-footprint's north-west corner at --ppm pixels per metre, and TILT, for
-art drawn in a 3/4 view, is how many pixels per metre of an object's
-height it rises up the picture), otherwise the
-place's sprites drawn by render_top_down. Tapping an object shows its
-registry description.
+Reads the save's current state (save_dir/world/) and lays every entity
+with a position out on one continuous map, drawn in the 3/4 view of
+scripts/sprite_drafts/README.md: the floor as a plan at --ppm pixels per
+metre, heights lifted up the picture at --tilt pixels per metre. A place
+with hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the
+place footprint's north-west corner in the art) is drawn from it, with
+the gods standing in it from their registry sprites; everything else is
+drawn from its position and dimensions, and the Towers from the code
+they stand for (--towers, a built infrastructure-tower page, measured by
+relere_towers.py). The page finds any entity by search or by
+#entity-id, pans and zooms to it and shows its registry description;
+tapping anything shows its description too.
 
 Usage: uv run python scripts/build_world_viewer.py SAVE_DIR OUT.html \
-    [--art PLACE=PNG@X,Y[,TILT] ...] [--ppm 16]
+    [--art PLACE=PNG@X,Y ...] [--towers TOWER.html] [--ppm 16] [--tilt 11]
 
 Components
 ----------
-- how: How does a phone viewer learn what each object in a place is?
+- how: How does a phone viewer find and show anything in the world?
 - how_parent: story_sim_world_viewer
 """
 
@@ -26,6 +28,8 @@ import argparse
 import base64
 import io
 import json
+import math
+import random
 import re
 import sys
 from pathlib import Path
@@ -34,10 +38,12 @@ import yaml
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, sprite_image  # noqa: E402
 
-area = lambda fp: (fp[2] - fp[0]) * (fp[3] - fp[1])  # square metres of a footprint
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
+INK, GOLD = "#10141f", "#e8c170"
+STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
 
 
 def footprint(comps: dict) -> tuple[float, float, float, float] | None:
@@ -46,6 +52,7 @@ def footprint(comps: dict) -> tuple[float, float, float, float] | None:
     Components
     ----------
     - how: How is an entity's ground rectangle found from position and dimensions?
+    - how_parent: scripts.build_world_viewer.build
     """
     pos = comps.get("position")
     if not pos:
@@ -60,26 +67,6 @@ def footprint(comps: dict) -> tuple[float, float, float, float] | None:
         w = h = 1.0
     x, y = float(pos["x"]), float(pos["y"])
     return x - w / 2, y - h / 2, x + w / 2, y + h / 2
-
-
-def drawn_scene(place: tuple, members: dict, ppm: int) -> tuple[Image.Image, int, int]:
-    """Draw a place from its members' sprites; return the image and the footprint's NW pixel.
-
-    Components
-    ----------
-    - how: How is a place without hand-drawn art pictured?
-    - how_parent: story_sim_world_viewer
-    """
-    w0, s0, e0, n0 = place
-    pad = ppm
-    canvas = Image.new("RGBA", (round((e0 - w0) * ppm) + 2 * pad, round((n0 - s0) * ppm) + 2 * pad), "white")
-    for comps in sorted(members.values(), key=lambda c: -area(footprint(c))):
-        if "sprite" not in comps:
-            continue
-        w, s, e, n = footprint(comps)
-        img = sprite_image(comps["sprite"]).resize((max(1, round((e - w) * ppm)), max(1, round((n - s) * ppm))), Image.NEAREST)
-        canvas.alpha_composite(img, (pad + round((w - w0) * ppm), pad + round((n0 - n) * ppm)))
-    return canvas, pad, pad
 
 
 def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
@@ -98,13 +85,13 @@ def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
         meta.append(f"{comps['gender'].get('value')}, {comps['gender'].get('pronouns')}")
     pos = comps.get("position")
     if pos:
-        meta.append(f"at {float(pos['x']):g}, {float(pos['y']):g} m")
+        meta.append(f"at {float(pos['x']):g}, {float(pos['y']):g} m" + (f", {float(pos['z']):g} m up" if float(pos.get("z") or 0) else ""))
     dims = comps.get("dimensions")
     if dims:
         meta.append(" × ".join(f"{float(dims[k]):g}" for k in ("x", "y", "z") if k in dims) + " m")
     desc = comps.get("description")
     text = str((desc.get("value") if isinstance(desc, dict) else desc) or "No description yet.")
-    named = re.match(r"The ([^:.,]{2,30}):", text)
+    named = re.match(r"(?:The )?([^:.,]{2,45}):", text)
     words = alias.split("_")
     if named:
         name = named.group(1)
@@ -118,12 +105,166 @@ def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
     return {"name": name, "meta": " · ".join(meta), "text": text}
 
 
-def build(save_dir: Path, art: dict[str, tuple[Path, int, int, float]], ppm: int) -> list[dict]:
-    """Return one scene per place: picture, and each object's rectangle in picture pixels.
+class Plan:
+    """Metres to map pixels in the 3/4 view: x east, y north, z up; heights lift by `tilt` px per metre.
 
     Components
     ----------
-    - how: How is a save split into places and the objects inside each place?
+    - how: How do metres in the world become pixels in a 3/4 view?
+    """
+
+    def __init__(self, west: float, north: float, ppm: int, tilt: float):
+        self.west, self.north, self.ppm, self.tilt = west, north, ppm, tilt
+
+    def X(self, x: float) -> float:
+        return (x - self.west) * self.ppm
+
+    def Y(self, y: float, z: float = 0.0) -> float:
+        return (self.north - y) * self.ppm - z * self.tilt
+
+    def rect(self, fp: tuple, z0: float = 0.0, h: float = 0.0) -> list[float]:
+        """Picture rectangle covering a footprint's top and south face, from height z0 to z0 + h."""
+        w, s, e, n = fp
+        return [round(v, 1) for v in (self.X(w), self.Y(n, z0 + h), self.X(e), self.Y(s, z0))]
+
+    def box(self, fp: tuple, z0: float, h: float, top: str, side: str, outline: str | None = INK) -> list[dict]:
+        """A 3/4-view box as two polygons: its south face, then its top."""
+        w, s, e, n = fp
+        front = [self.X(w), self.Y(s, z0), self.X(e), self.Y(s, z0), self.X(e), self.Y(s, z0 + h), self.X(w), self.Y(s, z0 + h)]
+        lid = [self.X(w), self.Y(s, z0 + h), self.X(e), self.Y(s, z0 + h), self.X(e), self.Y(n, z0 + h), self.X(w), self.Y(n, z0 + h)]
+        out = [poly(lid, top, outline)]
+        return ([poly(front, side, outline)] if h > 0 else []) + out
+
+
+def poly(points: list[float], fill: str | None, stroke: str | None = None, width: float = 1.0) -> dict:
+    """One drawable: a closed polygon (fill) or, with fill None, an open line, in map pixels.
+
+    Components
+    ----------
+    - how: How is a shape handed to the page for drawing?
+    - how_parent: scripts.build_world_viewer.Plan
+    """
+    pts = [round(v, 1) for v in points]
+    return {"p": pts, "f": fill, "s": stroke, "w": width,
+            "b": [min(pts[0::2]), min(pts[1::2]), max(pts[0::2]), max(pts[1::2])]}
+
+
+def png_uri(img: Image.Image) -> str:
+    """Return an image as a PNG data URI, to embed in the page.
+
+    Components
+    ----------
+    - how: How are pictures carried inside a single page?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, gods: set[str], world: dict) -> list[dict]:
+    """Draw a place from its hand-drawn art, then its gods from their sprites; return the drawables.
+
+    Pure white in the art is Relere's own floor around the place, so it is
+    made see-through to let neighbouring places show.
+
+    Components
+    ----------
+    - how: How are hand-drawn places and the gods standing in each place put on the map?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    path, x0, y0 = art
+    img = Image.open(path).convert("RGBA")
+    px = img.load()
+    for yy in range(img.height):
+        for xx in range(img.width):
+            if px[xx, yy][:3] == (255, 255, 255):
+                px[xx, yy] = (0, 0, 0, 0)
+    left, top = plan.X(fp[0]) - x0, plan.Y(fp[3]) - y0
+    out = [{"img": png_uri(img), "x": round(left, 1), "y": round(top, 1), "iw": img.width, "ih": img.height}]
+    for god in sorted((m for m in members if m in gods and "sprite" in world[m]), key=lambda m: -float(world[m]["position"]["y"])):
+        out += shape_layer(plan, god, world[god], {})
+    return out
+
+
+def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict]:
+    """Draw an entity with no art from what it is: a god's sprite, the Towers from the code, the mountain, grounds, boxes.
+
+    Components
+    ----------
+    - how: How is an entity without hand-drawn art pictured from the entity's size and kind?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    kind = (comps.get("object") or {}).get("type")
+    if kind == "god" and "sprite" in comps:  # a body stands with its sprite centred over its position
+        sp, p = sprite_image(comps["sprite"]), comps["position"]
+        return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
+                 "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
+    fp = footprint(comps)
+    z0 = float(comps["position"].get("z") or 0)
+    h = float((comps.get("dimensions") or {}).get("z") or 0)
+    w, s, e, n = fp
+    if kind == "mountain":
+        # the cut face's outline, then the far slope rising behind it to the mountain's back foot
+        prof = [(-.5, 0), (-.44, .23), (-.36, .58), (-.27, .86), (-.19, .97), (-.07, 1), (.04, .99), (.17, .95), (.27, .83), (.37, .55), (.46, .21), (.5, 0)]
+        cx, width = (w + e) / 2, e - w
+        ridge = [v for a, b in prof for v in (plan.X(cx + a * width), plan.Y(s, b * h))]
+        rise = plan.Y(s) - plan.Y(n)  # the far foot shows above the ridge in the 3/4 view: a rounded back
+        back = ridge + [v for k in range(24, -1, -1) for v in (plan.X(cx + (k / 24 - .5) * width * .9),
+                                                              plan.Y(n) + rise * (1 - math.sin(math.pi * k / 24) ** .6))]
+        return [poly(back, STONE[4], INK)]
+    if kind == "cliff":
+        prof = [(-.5, 0), (-.44, .23), (-.36, .58), (-.27, .86), (-.19, .97), (-.07, 1), (.04, .99), (.17, .95), (.27, .83), (.37, .55), (.46, .21), (.5, 0)]
+        cx, width = (w + e) / 2, e - w
+        out = [poly([v for a, b in prof for v in (plan.X(cx + a * width), plan.Y(s, b * h))], STONE[3], INK)]
+        for k in range(1, int(h // 50)):  # strata of the cut, every 50 m
+            zz = k * 50 / h
+            xs = [cx + a * width for (a, b), (a2, b2) in zip(prof, prof[1:]) for a in [a + (a2 - a) * ((zz - b) / (b2 - b))] if (b - zz) * (b2 - zz) < 0]
+            if len(xs) == 2:
+                out.append(poly([plan.X(xs[0]) + 2, plan.Y(s, k * 50), plan.X(xs[1]) - 2, plan.Y(s, k * 50)], None, STONE[2], 2))
+        return out
+    if kind == "towers":
+        return []  # drawn tablet by tablet
+    if kind == "tower":
+        t = tablets.get(alias.removeprefix("towers_").replace("_", "-"))
+        out = plan.box(fp, z0, h, STONE[1], STONE[2])
+        if t:
+            for tier in t["tiers"][1:]:  # a plate line at the foot of each upper tier
+                out.append(poly([plan.X(w), plan.Y(s, t["z"] + tier["z"]), plan.X(e), plan.Y(s, t["z"] + tier["z"])], None, STONE[3], 3))
+            for sp in t["spires"]:  # each file's spire carved in the face, the outline of its text from the top down
+                x, top, step = sp["x"], sp["z"] + sp["h"], sp["h"] / len(sp["shape"])
+                pts = [plan.X(x), plan.Y(s, top)]
+                for k, sw in enumerate(sp["shape"]):
+                    pts += [plan.X(x + max(sw, .05)), plan.Y(s, top - k * step), plan.X(x + max(sw, .05)), plan.Y(s, top - (k + 1) * step)]
+                pts += [plan.X(x), plan.Y(s, sp["z"])]
+                out.append(poly(pts, STONE[4] if "/tests/" not in "/" + sp["f"].split("/", 1)[1] else STONE[5]))
+        return out
+    if alias.endswith("_thread"):
+        return [poly([plan.X((w + e) / 2), plan.Y(s), plan.X((w + e) / 2), plan.Y(n)], None, GOLD, 2)]
+    if kind == "place" and h <= .1:  # flat grounds: a path, the reading ground, the salvage yard
+        if "salvage" in alias:
+            out = [poly(plan.box(fp, 0, 0, "#c09473", "#c09473")[0]["p"], "#c09473", "#7a4841")]
+            rnd = random.Random(alias)
+            for _ in range(9):  # stacks of old beams and worn things, kept by kind
+                cx, cy, bw, bd = rnd.uniform(w + 1.5, e - 1.5), rnd.uniform(s + 1.5, n - 1.5), rnd.uniform(1, 2.2), rnd.uniform(.5, 1)
+                out += plan.box((cx - bw / 2, cy - bd / 2, cx + bw / 2, cy + bd / 2), 0, rnd.uniform(.3, .9), rnd.choice(["#be772b", "#7a4841", "#d7b594"]), "#4d2b32")
+            return out
+        if "reading" in alias:
+            r = (e - w) / 2 - 2
+            ring = [v for k in range(40) for v in (plan.X((w + e) / 2 + r * math.cos(k * .157)), plan.Y((s + n) / 2 + r * math.sin(k * .157)))]
+            return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], STONE[2]), poly(ring, None, STONE[2], 2)]
+        return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], None)]
+    sprite = comps.get("sprite")
+    top = sorted(sprite["palette"].split())[0].split("=")[1] if sprite else STONE[1]
+    return plan.box(fp, z0, h, top, STONE[3])
+
+
+def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:
+    """Return the whole map: drawables in drawing order, and every entity's tappable rectangle and description.
+
+    Components
+    ----------
+    - how: How is a save turned into one map where every entity can be found?
     """
     world = current_components(save_dir)
     for f in sorted((save_dir / "world").glob("*.yaml")):  # descriptions are often plain values, not dicts
@@ -132,70 +273,46 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int, float]], ppm: int
                 if isinstance(row, dict) and "description" in row and alias in world:
                     d = row["description"]
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
+    tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
-    scenes, pictures = [], []
-    for alias, comps in world.items():
-        if (comps.get("object") or {}).get("type") != "place" or not comps.get("dimensions"):
-            continue
-        place = footprint(comps)
-        members = {
-            a: c for a, c in world.items()
-            if a != alias and (c.get("object") or {}).get("type") not in ("place", "event")
-            and c.get("position") and place[0] <= float(c["position"]["x"]) <= place[2]
-            and place[1] <= float(c["position"]["y"]) <= place[3]
-        }
-        if alias in art:
-            path, x0, y0, tilt = art[alias]
-            img = Image.open(path).convert("RGBA")
+    placed = {a: c for a, c in world.items() if c.get("position")}
+    fps = {a: footprint(c) for a, c in placed.items()}
+    tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
+    west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6
+    north = max(f[3] for f in fps.values()) + 6
+    south = min(f[1] for f in fps.values()) - 6
+    plan = Plan(west, north, ppm, tilt)
+    inside = {}  # each entity that a hand-drawn place already pictures, and that place
+    for p in art:
+        w, s, e, n = fps[p]
+        for a, f in fps.items():
+            if a != p and a not in art and w <= (f[0] + f[2]) / 2 <= e and s <= (f[1] + f[3]) / 2 <= n:
+                inside[a] = p
+    drawn = [a for a in placed if a not in inside]
+    flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions")
+    order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1]))  # flat grounds first, then north to south
+    scene = []
+    for a in order:
+        if a in art:
+            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a], gods, world)
         else:
-            img, x0, y0 = drawn_scene(place, members, ppm)
-            tilt = 0.0
-        buf = io.BytesIO()
-        img.save(buf, "PNG")
-        items = []
-        for a, c in members.items():
-            w, s, e, n = footprint(c)
-            rise = tilt * float((c.get("dimensions") or {}).get("z", 0))
-            rect = [x0 + (w - place[0]) * ppm, y0 + (place[3] - n) * ppm - rise, x0 + (e - place[0]) * ppm, y0 + (place[3] - s) * ppm]
-            items.append({"id": a, "rect": [round(v, 1) for v in rect], "edge": area((w, s, e, n)) >= 0.9 * area(place), **describe(a, c, gods)})
-        items.sort(key=lambda i: (i["rect"][2] - i["rect"][0]) * (i["rect"][3] - i["rect"][1]))
-        scenes.append({"id": alias, **describe(alias, comps, gods), "w": img.width, "h": img.height,
-                       "img": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "items": items})
-        pictures.append((img, x0, y0, place))
-    scenes.sort(key=lambda sc: sc["name"])
-    return [overview(scenes, pictures, world, gods, ppm)] + scenes if scenes else []
-
-
-def overview(scenes: list[dict], pictures: list[tuple], world: dict, gods: set[str], ppm: int) -> dict:
-    """Return a scene of the whole world: every place's picture at its true position, each a way in.
-
-    Components
-    ----------
-    - how: How does the viewer show all the places at once and lead into each one?
-    """
-    fps = [place for _, _, _, place in pictures]
-    bx0, by0 = min(f[0] for f in fps) - 1.5, min(f[1] for f in fps) - 1.5
-    bx1, by1 = max(f[2] for f in fps) + 1.5, max(f[3] for f in fps) + 1.5
-    canvas = Image.new("RGBA", (round((bx1 - bx0) * ppm), round((by1 - by0) * ppm)), "white")
-    for img, x0, y0, place in sorted(pictures, key=lambda p: -area(p[3])):
-        pic = img.copy()
-        px = pic.load()  # Relere's white around the place shows through to its neighbours
-        for yy in range(pic.height):
-            for xx in range(pic.width):
-                if px[xx, yy][:3] == (255, 255, 255):
-                    px[xx, yy] = (0, 0, 0, 0)
-        canvas.alpha_composite(pic, (round((place[0] - bx0) * ppm - x0), round((by1 - place[3]) * ppm - y0)))
+            scene += shape_layer(plan, a, placed[a], tablets)
     items = []
-    for sc, (_, _, _, place) in zip(scenes, pictures):
-        rect = [(place[0] - bx0) * ppm, (by1 - place[3]) * ppm, (place[2] - bx0) * ppm, (by1 - place[1]) * ppm]
-        items.append({"id": sc["id"], "goto": sc["id"], "rect": [round(v, 1) for v in rect], "edge": False,
-                      "name": sc["name"], "meta": sc["meta"], "text": sc["text"]})
-    buf = io.BytesIO()
-    canvas.save(buf, "PNG")
-    return {"id": "relere", "name": "All of Relere", "meta": "the gods' home",
-            "text": "Every place in Relere at its true position. Tap a place to go in.",
-            "w": canvas.width, "h": canvas.height,
-            "img": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "items": items}
+    for a, c in placed.items():
+        z0 = float(c["position"].get("z") or 0)
+        if a in gods and "sprite" in c:
+            sp = sprite_image(c["sprite"])
+            x, y = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"]))
+            rect = [round(v, 1) for v in (x - sp.width / 2, y - sp.height / 2, x + sp.width / 2, y + sp.height / 2)]
+        else:
+            rect = plan.rect(fps[a], z0, tops[a] - z0)
+        kind = (c.get("object") or {}).get("type")
+        items.append({"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)})
+    for a, c in world.items():  # things with no place on the map can still be found and read
+        if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
+            items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
+    items.sort(key=lambda i: i["name"])
+    return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items}
 
 
 def main() -> None:
@@ -208,18 +325,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("save_dir", type=Path)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--art", action="append", default=[], help="PLACE=PNG@X,Y[,TILT]")
-    parser.add_argument("--ppm", type=int, default=16, help="pixels per metre")
+    parser.add_argument("--art", action="append", default=[], help="PLACE=PNG@X,Y")
+    parser.add_argument("--towers", type=Path, help="a built infrastructure-tower page (emc2p apps/infra_tower/build.py)")
+    parser.add_argument("--ppm", type=int, default=16, help="pixels per metre of floor")
+    parser.add_argument("--tilt", type=float, default=11, help="pixels per metre of height")
     args = parser.parse_args()
     art = {}
     for spec in args.art:
         place, rest = spec.split("=", 1)
         path, xy = rest.rsplit("@", 1)
-        x, y, *tilt = xy.split(",")
-        art[place] = (Path(path), int(x), int(y), float(tilt[0]) if tilt else 0.0)
-    data = json.dumps(build(args.save_dir, art, args.ppm)).replace("</", "<\\/")
+        x, y = xy.split(",")[:2]
+        art[place] = (Path(path), int(x), int(y))
+    data = json.dumps(build(args.save_dir, art, args.towers, args.ppm, args.tilt), separators=(",", ":")).replace("</", "<\\/")
     args.out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", data))
-    print(f"wrote {args.out}")
+    print(f"wrote {args.out} ({args.out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

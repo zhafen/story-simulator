@@ -27,6 +27,7 @@ button:disabled{opacity:.4}
 h2{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:600}
 textarea{width:100%;min-height:120px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px/1.25 ui-monospace,monospace;padding:8px}
 .note{color:var(--mute);font-size:13px}
+#msg{margin:0 0 6px;min-height:1.2em}#msg.err{color:#e07a6a}
 </style>
 </head>
 <body>
@@ -54,6 +55,7 @@ textarea{width:100%;min-height:120px;background:var(--panel);color:var(--ink);bo
   <button id="load">Load text below</button>
   <button id="reset">Reset to template</button>
 </div>
+<p id="msg" class="note" role="status" aria-live="polite"></p>
 <textarea id="txt" spellcheck="false" placeholder="palette: k=#2b2d3a …&#10;one row of letters per pixel row ('.' = clear)"></textarea>
 <p class="note">Tap a colour, then tap or drag on pixels. Mirror paints the matching pixel on the other side too. Work is kept in this browser between visits. "Copy sprite text" gives the palette and pixel rows a sprite is saved as; paste it back to me to save it.</p>
 </main>
@@ -164,8 +166,12 @@ $("grid").onclick=()=>{grid=!grid;$("grid").classList.toggle("on",grid);draw();}
 $("undo").onclick=()=>{if(!undo.length)return;redo.push(px.map(r=>r.slice()));px=undo.pop();draw();};
 $("redo").onclick=()=>{if(!redo.length)return;undo.push(px.map(r=>r.slice()));px=redo.pop();draw();};
 $("copy").onclick=async()=>{const t=toText();$("txt").value=t;try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied ✓";}catch{$("txt").select();$("copy").textContent="Selected — copy it";}setTimeout(()=>$("copy").textContent="Copy sprite text",1800);};
-$("load").onclick=()=>{try{snap();const s=parse($("txt").value);letters=s.letters;W=s.w;H=s.h;px=s.px;layout();draw();}catch(err){undo.pop();alert(err.message);}};
-$("reset").onclick=()=>{if(confirm("Replace the drawing with the base template?")){snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px;W=s.w;H=s.h;layout();draw();}};
+// No alert/confirm/prompt anywhere: the page runs in a sandboxed iframe
+// (no allow-modals), where those are silently ignored and confirm() is false.
+let msgT;function say(t,err){const m=$("msg");m.textContent=t;m.classList.toggle("err",!!err);clearTimeout(msgT);msgT=setTimeout(()=>m.textContent="",err?6000:2500);}
+$("load").onclick=()=>{let s;try{s=parse($("txt").value);}catch(err){say("Couldn't load: "+err.message,true);return;}
+  snap();letters=s.letters;W=s.w;H=s.h;px=s.px;layout();draw();say("Loaded.");};
+$("reset").onclick=()=>{snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px;W=s.w;H=s.h;layout();draw();say("Reset to the base template. ↶ Undo brings your drawing back.");};
 addEventListener("resize",()=>{layout();draw();});
 let start;try{start=parse(localStorage.getItem(KEY)||TEMPLATE);}catch{start=parse(TEMPLATE);}
 load(start);paletteUI();

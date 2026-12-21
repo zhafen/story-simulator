@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Editor</title>
+<style>
+:root{--bg:#151d28;--panel:#202e37;--ink:#ebede9;--mute:#a8b5b2;--line:#394a50;--acc:#e8c170}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-left)) 28px}
+h1{font-size:16px;margin:2px 0 4px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{min-height:40px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+button:disabled{opacity:.4}
+.stage{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+#cv{touch-action:none;background:repeating-conic-gradient(#dfe3e1 0 25%,#f2f3f1 0 50%) 0 0/16px 16px;border:1px solid var(--line);border-radius:6px;display:block;image-rendering:pixelated}
+.side{display:flex;flex-direction:column;gap:8px;align-items:center}
+.side canvas{image-rendering:pixelated;background:#ebede9;border:1px solid var(--line);border-radius:4px}
+.cur{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--mute)}
+.cur i{width:28px;height:28px;border-radius:6px;border:2px solid var(--ink);display:inline-block}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:3px}
+.pal button{min-width:0;min-height:30px;padding:0;border-radius:6px}
+.pal button.on{outline:3px solid var(--acc);outline-offset:1px}
+.pal .clear{background:repeating-conic-gradient(#888 0 25%,#ccc 0 50%) 0 0/10px 10px}
+h2{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:600}
+textarea{width:100%;min-height:120px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px/1.25 ui-monospace,monospace;padding:8px}
+.note{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Pixel Editor · <span id="name">base character, front</span></h1>
+<div class="bar">
+  <button id="t-pen" class="on">✏️ Paint</button>
+  <button id="t-fill">🪣 Fill</button>
+  <button id="t-pick">💧 Pick</button>
+  <button id="mirror" title="Paint both sides of the centre line">⇋ Mirror</button>
+  <button id="undo">↶</button><button id="redo">↷</button>
+  <button id="grid" class="on">Grid</button>
+</div>
+<div class="stage">
+  <canvas id="cv"></canvas>
+  <div class="side"><span class="note">1×</span><canvas id="p1"></canvas><span class="note">3×</span><canvas id="p3"></canvas></div>
+</div>
+<div class="cur">Colour: <i id="sw"></i><span id="hex"></span></div>
+<div class="pal" id="pal"></div>
+<h2>In this sprite</h2>
+<div class="pal" id="used"></div>
+<h2>Save and load</h2>
+<div class="bar">
+  <button id="copy">Copy sprite text</button>
+  <button id="load">Load text below</button>
+  <button id="reset">Reset to template</button>
+</div>
+<textarea id="txt" spellcheck="false" placeholder="palette: k=#2b2d3a …&#10;one row of letters per pixel row ('.' = clear)"></textarea>
+<p class="note">Tap a colour, then tap or drag on pixels. Mirror paints the matching pixel on the other side too. Work is kept in this browser between visits. "Copy sprite text" gives the palette and pixel rows a sprite is saved as; paste it back to me to save it.</p>
+</main>
+<script>
+const APOLLO="172038 253a5e 3c5e8b 4f8fba 73bed3 a4dddb 19332d 25562e 468232 75a743 a8ca58 d0da91 4d2b32 7a4841 ad7757 c09473 d7b594 e7d5b3 341c27 602c2c 884b2b be772b de9e41 e8c170 241527 411d31 752438 a53030 cf573c da863e 1e1d39 402751 7a367b a23e8c c65197 df84a5 090a14 10141f 151d28 202e37 394a50 577277 819796 a8b5b2 c7cfcc ebede9".split(" ").map(h=>"#"+h);
+const OUTLINE="#2b2d3a";
+const TEMPLATE=`palette: k=#2b2d3a h=#577277 s=#c7cfcc e=#090a14 c=#a8b5b2 d=#819796 b=#394a50
+....................
+....................
+........kkkk........
+......kkhhhhkk......
+.....khhhhhhhhk.....
+....khhhhhhhhhhk....
+...khhhhhhhhhhhhk...
+...khsssssssssshk...
+..khhsssessessshhk..
+..khhsssessessshhk..
+..khhsssessessshhk..
+...khsssessessshk...
+...khsssssssssshk...
+....kssssssssssk....
+.....kksssssskk.....
+....kkckddddkckk....
+...kcckcccccckcck...
+...kcckcccccckcck...
+...kcckcccccckcck...
+...kcckcccccckcck...
+...ksskcccccckssk...
+....kkddddddddkk....
+....kcccccccccck....
+.....kkkkkkkkkk.....
+.....kbbbkkbbbk.....
+.....kbbbkkbbbk.....
+.....kbbbkkbbbk.....
+......kkk..kkk......`;
+const KEY="pixel-editor:base-front";
+let W=20,H=28,px=[],letters={},tool="pen",colour=OUTLINE,mirror=false,grid=true,undo=[],redo=[];
+const $=id=>document.getElementById(id), cv=$("cv"), ctx=cv.getContext("2d");
+
+function parse(text){
+  const lines=text.split(/\r?\n/).map(l=>l.replace(/^\s*-?\s*/,"").trimEnd()).filter(l=>l.trim());
+  const pl=lines.find(l=>/^palette:/i.test(l)); if(!pl) throw Error("No 'palette:' line");
+  const map={}; for(const m of pl.matchAll(/(\S)=(#[0-9a-fA-F]{6})/g)) map[m[1]]=m[2].toLowerCase();
+  const rows=lines.filter(l=>l!==pl&&/^[^\s:]+$/.test(l));
+  if(!rows.length) throw Error("No pixel rows");
+  const w=Math.max(...rows.map(r=>r.length));
+  return {letters:map,w,h:rows.length,px:rows.map(r=>[...r.padEnd(w,".")].map(c=>c==="."?null:(map[c]||null)))};
+}
+function load(s,keepUndo){
+  if(!keepUndo){undo=[];redo=[];}
+  letters=s.letters;W=s.w;H=s.h;px=s.px.map(r=>r.slice());layout();draw();
+}
+function toText(){
+  const used=[...new Set(px.flat().filter(Boolean))], map={}, taken=new Set();
+  for(const [l,c] of Object.entries(letters)) if(used.includes(c)&&!Object.values(map).includes(l)&&!map[c]){map[c]=l;taken.add(l);}
+  const pool="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".split("").filter(l=>!taken.has(l));
+  for(const c of used) if(!map[c]) map[c]=pool.shift();
+  return "palette: "+Object.entries(map).map(([c,l])=>`${l}=${c}`).join(" ")+"\n"+px.map(r=>r.map(c=>c?map[c]:".").join("")).join("\n");
+}
+let S=16;
+function layout(){
+  const avail=Math.min(document.querySelector("main").clientWidth-90, 520);
+  S=Math.max(8,Math.floor(Math.min(avail/W,(innerHeight*.48)/H)));
+  const d=devicePixelRatio||1; cv.width=W*S*d;cv.height=H*S*d;cv.style.width=W*S+"px";cv.style.height=H*S+"px";ctx.setTransform(d,0,0,d,0,0);
+  for(const [id,k] of [["p1",1],["p3",3]]){const c=$(id);c.width=W;c.height=H;c.style.width=W*k+"px";c.style.height=H*k+"px";}
+}
+function draw(){
+  ctx.clearRect(0,0,W*S,H*S);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){ctx.fillStyle=px[y][x];ctx.fillRect(x*S,y*S,S,S);}
+  if(grid){ctx.strokeStyle="rgba(21,29,40,.14)";ctx.lineWidth=1;ctx.beginPath();
+    for(let x=0;x<=W;x++){ctx.moveTo(x*S+.5,0);ctx.lineTo(x*S+.5,H*S);} for(let y=0;y<=H;y++){ctx.moveTo(0,y*S+.5);ctx.lineTo(W*S,y*S+.5);} ctx.stroke();}
+  if(mirror){ctx.strokeStyle="rgba(232,193,112,.7)";ctx.beginPath();ctx.moveTo(W*S/2,0);ctx.lineTo(W*S/2,H*S);ctx.stroke();}
+  for(const id of ["p1","p3"]){const c=$(id).getContext("2d");c.clearRect(0,0,W,H);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(px[y][x]){c.fillStyle=px[y][x];c.fillRect(x,y,1,1);}}
+  $("undo").disabled=!undo.length;$("redo").disabled=!redo.length;
+  usedPal();try{localStorage.setItem(KEY,toText());}catch{}
+}
+function swatch(c,box){
+  const b=document.createElement("button");b.title=c||"clear";
+  if(c)b.style.background=c;else b.className="clear";
+  if(c===colour)b.classList.add("on");
+  b.onclick=()=>{colour=c;setTool(tool==="pick"?"pen":tool);paletteUI();};box.appendChild(b);
+}
+function paletteUI(){const p=$("pal");p.innerHTML="";swatch(null,p);swatch(OUTLINE,p);APOLLO.forEach(c=>swatch(c,p));usedPal();
+  $("sw").style.background=colour||"repeating-conic-gradient(#888 0 25%,#ccc 0 50%) 0 0/10px 10px";$("hex").textContent=colour?colour+(colour===OUTLINE?" (outline)":""):"clear (eraser)";}
+function usedPal(){const u=$("used");u.innerHTML="";[...new Set(px.flat().filter(Boolean))].forEach(c=>swatch(c,u));}
+function setTool(t){tool=t;for(const k of ["pen","fill","pick"])$("t-"+k).classList.toggle("on",k===t);}
+function snap(){undo.push(px.map(r=>r.slice()));if(undo.length>200)undo.shift();redo=[];}
+function setPx(x,y){px[y][x]=colour;if(mirror)px[y][W-1-x]=colour;}
+function fill(x,y){
+  const from=px[y][x];if(from===colour)return;const st=[[x,y]];
+  while(st.length){const [a,b]=st.pop();if(a<0||b<0||a>=W||b>=H||px[b][a]!==from)continue;px[b][a]=colour;st.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}
+}
+function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);return x>=0&&y>=0&&x<W&&y<H?[x,y]:null;}
+let down=false,last=null;
+cv.addEventListener("pointerdown",e=>{const c=cell(e);if(!c)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+  if(tool==="pick"){colour=px[c[1]][c[0]];setTool("pen");paletteUI();return;}
+  snap();if(tool==="fill"){fill(...c);if(mirror){const k=colour;fill(W-1-c[0],c[1]);}draw();return;}
+  down=true;last=c;setPx(...c);draw();});
+cv.addEventListener("pointermove",e=>{if(!down)return;const c=cell(e);if(!c||(last&&c[0]===last[0]&&c[1]===last[1]))return;
+  // fill the gap between samples so fast drags leave no holes
+  const [x0,y0]=last,n=Math.max(Math.abs(c[0]-x0),Math.abs(c[1]-y0));
+  for(let i=1;i<=n;i++)setPx(Math.round(x0+(c[0]-x0)*i/n),Math.round(y0+(c[1]-y0)*i/n));last=c;draw();});
+for(const ev of ["pointerup","pointercancel"])cv.addEventListener(ev,()=>{down=false;last=null;});
+$("t-pen").onclick=()=>setTool("pen");$("t-fill").onclick=()=>setTool("fill");$("t-pick").onclick=()=>setTool("pick");
+$("mirror").onclick=()=>{mirror=!mirror;$("mirror").classList.toggle("on",mirror);draw();};
+$("grid").onclick=()=>{grid=!grid;$("grid").classList.toggle("on",grid);draw();};
+$("undo").onclick=()=>{if(!undo.length)return;redo.push(px.map(r=>r.slice()));px=undo.pop();draw();};
+$("redo").onclick=()=>{if(!redo.length)return;undo.push(px.map(r=>r.slice()));px=redo.pop();draw();};
+$("copy").onclick=async()=>{const t=toText();$("txt").value=t;try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied ✓";}catch{$("txt").select();$("copy").textContent="Selected — copy it";}setTimeout(()=>$("copy").textContent="Copy sprite text",1800);};
+$("load").onclick=()=>{try{snap();const s=parse($("txt").value);letters=s.letters;W=s.w;H=s.h;px=s.px;layout();draw();}catch(err){undo.pop();alert(err.message);}};
+$("reset").onclick=()=>{if(confirm("Replace the drawing with the base template?")){snap();const s=parse(TEMPLATE);letters=s.letters;px=s.px;W=s.w;H=s.h;layout();draw();}};
+addEventListener("resize",()=>{layout();draw();});
+let start;try{start=parse(localStorage.getItem(KEY)||TEMPLATE);}catch{start=parse(TEMPLATE);}
+load(start);paletteUI();
+</script>
+</body>
+</html>

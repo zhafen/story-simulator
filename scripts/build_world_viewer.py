@@ -192,7 +192,7 @@ def overview(scenes: list[dict], pictures: list[tuple], world: dict, gods: set[s
                       "name": sc["name"], "meta": sc["meta"], "text": sc["text"]})
     buf = io.BytesIO()
     canvas.save(buf, "PNG")
-    return {"id": "relere", "name": "All of Relere", "meta": "the gods' home, seen from above",
+    return {"id": "relere", "name": "All of Relere", "meta": "the gods' home",
             "text": "Every place in Relere at its true position. Tap a place to go in.",
             "w": canvas.width, "h": canvas.height,
             "img": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), "items": items}

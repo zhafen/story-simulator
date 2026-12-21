@@ -1,28 +1,23 @@
-"""Dolris's room at person scale (16 px per metre), seen from above, Apollo palette."""
-from PIL import Image, ImageDraw
-exec(open('dolris_apollo.py').read().split("\nif __name__")[0])   # dolris(), hx, W, H, O
-INK=O; PPM=16; M=24; RW,RD=6,5
-img=Image.new('RGB',(RW*PPM+2*M,RD*PPM+2*M),hx('#ffffff')); d=ImageDraw.Draw(img)
-X=lambda x:round(M+(x+RW/2)*PPM); Y=lambda y:round(M+(RD/2-y)*PPM)      # room-centred metres, north up
-box=lambda x,y,w,h,**k:d.rectangle([X(x-w/2),Y(y+h/2),X(x+w/2)-1,Y(y-h/2)-1],**k)
-WALL=hx('#577277'); T=0.2
-d.rectangle([X(-3),Y(2.5),X(3)-1,Y(-2.5)-1],fill=WALL,outline=INK)
-FLOOR=hx('#ebede9'); GRID=hx('#c7cfcc')
-d.rectangle([X(-3+T),Y(2.5-T),X(3-T)-1,Y(-2.5+T)-1],fill=FLOOR,outline=INK)
-for gx in range(-2,3): d.line([X(gx),Y(2.5-T)+1,X(gx),Y(-2.5+T)-2],fill=GRID)         # 1 m floor tiles
-for gy in range(-2,3): d.line([X(-3+T)+1,Y(gy),X(3-T)-2,Y(gy)],fill=GRID)
-d.rectangle([X(-.6),Y(-2.5+T)-1,X(.6)-1,Y(-2.5)-1],fill=FLOOR)                          # entrance gap, south
-for x in (X(-.6)-1,X(.6)): d.line([x,Y(-2.5+T)-1,x,Y(-2.5)],fill=INK)
-box(0,2.1,5.6,.4,fill=hx('#202e37'),outline=INK)                                # specimen shelves
-for k in range(8): d.rectangle([X(-2.5+k*.7)+2,Y(2.1)-1,X(-2.5+k*.7)+3,Y(2.1)],fill=hx('#c7cfcc'))
-box(2.5,1.3,.6,1.2,fill=hx('#577277'),outline=INK)                              # writing desk
-box(1.95,1.3,.4,.4,fill=hx('#752438'),outline=INK)                              # stool
-box(-2.35,0,.9,2,fill=hx('#a4dddb'),outline=INK)                                # cot
-box(-2.35,.75,.7,.35,fill=hx('#ebede9'),outline=INK)                            # pillow end
-box(-2.4,-2.05,.8,.5,fill=hx('#73bed3'),outline=INK)                            # tag chest
-box(0,-1.8,1.5,1,fill=hx('#a4dddb'),outline=INK)                                # rug
-box(0,0,1.6,.9,fill=hx('#4f8fba'),outline=INK)                                  # weighing table
-d.line([X(-.4),Y(0),X(.4),Y(0)],fill=hx('#394a50'),width=2)                     # great balance: beam and pans
-for x in (-.4,.4): d.ellipse([X(x)-3,Y(0)-3,X(x)+3,Y(0)+3],fill=hx('#a4dddb'),outline=INK)
-s=dolris(); img.paste(s,(X(1.0)-10,Y(-1.0)-14),s)                               # Dolris, south-east of the table
-img.save('dolris_room_1x.png'); img.resize((img.width*3,img.height*3),Image.NEAREST).save('dolris_room.png')
+"""Dolris's room in a 3/4 view (from a little in front and above), 16 px per metre, Apollo palette."""
+from room3q import Room, hx, INK
+exec(open('dolris_apollo.py').read().split("\nif __name__")[0])   # dolris()
+R = Room(6, 5); FLOOR, GRID, WALL = hx('#ebede9'), hx('#c7cfcc'), hx('#577277'); T = .2
+R.flat([(-3, 2.5), (3, 2.5), (3, -2.5), (-3, -2.5)], FLOOR)
+for gx in range(-2, 3): R.draw.line([R.X(gx), R.Y(2.5) + 1, R.X(gx), R.Y(-2.5) - 1], fill=GRID)      # 1 m floor tiles
+for gy in range(-2, 3): R.draw.line([R.X(-3) + 1, R.Y(gy), R.X(3) - 1, R.Y(gy)], fill=GRID)
+R.box(0, 2.5 - T / 2, 6, T, 1, WALL)                                                  # north wall
+R.box(-3 + T / 2, 0, T, 5, 1, WALL); R.box(3 - T / 2, 0, T, 5, 1, WALL)              # west and east walls
+R.box(0, 2.1, 5.6, .4, 1.8, hx('#202e37'))                                            # specimen shelves, tags on the front
+for k in range(8):
+    for z in (.5, 1.2): R.draw.rectangle([R.X(-2.45 + k * .7), R.Y(1.9, z), R.X(-2.45 + k * .7) + 1, R.Y(1.9, z) + 1], fill=hx('#c7cfcc'))
+R.box(2.5, 1.3, .6, 1.2, .75, hx('#577277'))                                          # writing desk
+R.box(1.95, 1.3, .4, .4, .45, hx('#752438'))                                          # stool
+R.box(-2.35, 0, .9, 2, .4, hx('#a4dddb')); R.box(-2.35, .75, .7, .35, .1, hx('#ebede9'), z0=.4)   # cot and pillow
+R.flat([(-.75, -1.3), (.75, -1.3), (.75, -2.3), (-.75, -2.3)], hx('#a4dddb'))          # rug by the door
+R.box(0, 0, 1.6, .9, .9, hx('#4f8fba'))                                               # weighing table
+R.box(0, 0, .06, .06, .6, hx('#394a50'), z0=.9); R.box(0, 0, .8, .06, .05, hx('#394a50'), z0=1.45)   # great balance
+for x in (-.4, .4): R.cyl(x, 0, .14, .1, .04, hx('#a4dddb'))if False else R.block([(x + .14 * c, s * .1) for c, s in ((1, 0), (.7, .7), (0, 1), (-.7, .7), (-1, 0), (-.7, -.7), (0, -1), (.7, -.7))], .04, hx('#a4dddb'), z0=1.15)
+R.sprite(dolris(), 1.0, -1.0)
+R.box(-2.4, -2.05, .8, .5, .5, hx('#73bed3'))                                          # tag chest
+R.box(-1.8, -2.5 + T / 2, 2.4, T, 1, WALL); R.box(1.8, -2.5 + T / 2, 2.4, T, 1, WALL)  # south wall, either side of the door
+print(R.save('dolris_room'))

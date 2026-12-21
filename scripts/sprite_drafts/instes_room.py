@@ -1,38 +1,39 @@
-"""Instes's hexagonal room at person scale (16 px per metre), seen from above, Apollo palette."""
-import math
-from PIL import Image, ImageDraw
-exec(open('instes_apollo.py').read().split("\nif __name__")[0])   # instes(), hx, W, H, O
-INK=O; PPM=16; M=24; Rc=2*math.sqrt(3); FW,FH=2*Rc,6.0                    # circumradius 3.46 m, 6 m flat to flat
-img=Image.new('RGB',(round(FW*PPM)+2*M,round(FH*PPM)+2*M),hx('#ffffff')); d=ImageDraw.Draw(img)
-X=lambda x:M+(x+FW/2)*PPM; Y=lambda y:M+(FH/2-y)*PPM
-hexp=lambda R:[(X(R*math.cos(math.radians(a))),Y(R*math.sin(math.radians(a)))) for a in range(0,360,60)]
-T=0.3/math.cos(math.radians(30))
-d.polygon(hexp(Rc),fill=hx('#ad7757'),outline=INK)
-d.polygon(hexp(Rc-T/2),outline=hx('#d7b594'))                                   # paler cap line
-FLOOR=hx('#ebede9')
-d.polygon(hexp(Rc-T),fill=FLOOR,outline=INK)
-d.rectangle([X(-.5),Y(-2.6),X(.5),Y(-3.0)],fill=FLOOR)                 # entrance, middle of the south side
-for x in (X(-.5),X(.5)): d.line([x,Y(-2.65),x,Y(-3)],fill=INK)
-mx,my=3*math.cos(math.radians(30)),3*math.sin(math.radians(30)); ux,uy=-.5,math.sqrt(3)/2; nx,ny=uy,-ux   # north-east side: midpoint, along, outward
-gap=[(mx+ux*.75+nx*.08,my+uy*.75+ny*.08),(mx-ux*.75+nx*.08,my-uy*.75+ny*.08),(mx-ux*.75-nx*.45,my-uy*.75-ny*.45),(mx+ux*.75-nx*.45,my+uy*.75-ny*.45)]
-d.polygon([(X(a),Y(b)) for a,b in gap],fill=FLOOR)                      # the gap she has eaten away
-for s in (1,-1):
-    a,b=mx+s*ux*.85,my+s*uy*.85; d.ellipse([X(a)-2,Y(b)-2,X(a)+2,Y(b)+2],fill=hx('#7a4841'),outline=INK)   # broken wall ends
-import random; rnd=random.Random(7)                                              # sawdust drifting from the gnawed gap and the Mound
-for cx_,cy_,n in ((mx-.5,my-.3,14),(0,0,10)):
-    for _ in range(n):
-        a,b=cx_+rnd.uniform(-.9,.9),cy_+rnd.uniform(-.9,.9); img.putpixel((round(X(a)),round(Y(b))),hx('#d7b594'))
-box=lambda x,y,w,h,**k:d.rectangle([X(x-w/2),Y(y+h/2),X(x+w/2)-1,Y(y-h/2)-1],**k)
-box(-2.2,0,.8,1.6,fill=hx('#7a4841'),outline=INK)                               # salvage stack: three beams, end-grain north
-for k in range(3):
-    x0=X(-2.6)+k*4+1; d.line([x0+3,Y(.8),x0+3,Y(-.8)-1],fill=INK); d.rectangle([x0,Y(.8),x0+2,Y(.8)+2],fill=hx('#c09473'))
-box(1.7,1.2,1.2,.5,fill=hx('#577277'),outline=INK); box(1.7,1.2,.9,.25,fill=hx('#a8ca58'))   # mixing trough
-box(-.5,2.35,1.5,.6,outline=INK); box(-.5,2.35,1.3,.2,fill=hx('#d0da91'),outline=INK)        # scaffold: plank and poles
-for x in (-1.15,.15):
-    for y in (2.55,2.15): d.rectangle([X(x)-1,Y(y)-1,X(x)+1,Y(y)+1],fill=hx('#be772b'),outline=INK)
-d.ellipse([X(1.2-.95),Y(-1.6+.45),X(1.2+.95),Y(-1.6-.45)],fill=hx('#25562e'),outline=INK)   # sleeping hollow
-d.ellipse([X(1.85)-4,Y(-1.6)-3,X(1.85)+4,Y(-1.6)+3],fill=hx('#75a743'),outline=INK)
-d.ellipse([X(-.7),Y(.7),X(.7),Y(-.7)],fill=hx('#884b2b'),outline=INK)                       # the Mound, with tunnel holes
-for a,b in ((-.25,.25),(.2,.1),(-.05,-.3),(.3,-.25)): d.rectangle([X(a)-1,Y(b)-1,X(a),Y(b)],fill=hx('#4d2b32'))
-s=instes(); img.paste(s,(round(X(-.3))-10,round(Y(-1.4))-14),s)
-img.save('instes_room_1x.png'); img.resize((img.width*3,img.height*3),Image.NEAREST).save('instes_room.png')
+"""Instes's hexagonal room in a 3/4 view (from a little in front and above), 16 px per metre, Apollo palette."""
+import math, random
+from room3q import Room, hx, INK, ellipse
+exec(open('instes_apollo.py').read().split("\nif __name__")[0])   # instes()
+Rc = 2 * math.sqrt(3); Ti = .3 / math.cos(math.radians(30)); R = Room(2 * Rc, 6.0)
+FLOOR, EARTH, CAP, BROKEN = hx('#ebede9'), hx('#ad7757'), hx('#d7b594'), hx('#7a4841')
+V = lambda r, i: (r * math.cos(math.radians(60 * i)), r * math.sin(math.radians(60 * i)))
+R.flat([V(Rc - Ti, i) for i in range(6)], FLOOR)
+rnd = random.Random(7)                                                   # sawdust from the gnawed gap and the Mound
+for sx, sy, n in ((2.1, 1.2, 14), (0, 0, 10)):
+    for _ in range(n): R.img.putpixel((round(R.X(sx + rnd.uniform(-.9, .9))), round(R.Y(sy + rnd.uniform(-.9, .9)))), CAP + (255,))
+lerp = lambda p, q, t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+gaps = {0: (.5 - .75 / Rc, .5 + .75 / Rc), 4: (.5 - .5 / Rc, .5 + .5 / Rc)}   # north-east gap she has eaten; south entrance
+draws = []
+for i in range(6):
+    o0, o1, n0, n1 = V(Rc, i), V(Rc, i + 1), V(Rc - Ti, i), V(Rc - Ti, i + 1)
+    spans = [(0, gaps[i][0]), (gaps[i][1], 1)] if i in gaps else [(0, 1)]
+    for a, b in spans:
+        quad = [lerp(o0, o1, a), lerp(o0, o1, b), lerp(n0, n1, b), lerp(n0, n1, a)]
+        draws.append((sum(p[1] for p in quad) / 4, lambda q=quad: R.block(q, 1.2, CAP, EARTH)))
+    if i == 0:
+        for t in gaps[0]:
+            x, y = lerp(lerp(o0, o1, t), lerp(n0, n1, t), .5)
+            draws.append((y - .01, lambda x=x, y=y: R.box(x, y, .22, .22, 1.25, BROKEN)))   # broken ends
+def stack():
+    R.box(-2.2, 0, .8, 1.6, .6, BROKEN)
+    for k in range(3): R.draw.rectangle([R.X(-2.55 + k * .27), R.Y(-.8, .45), R.X(-2.55 + k * .27) + 2, R.Y(-.8, .45) + 3], fill=hx('#c09473'))   # end-grain
+def scaffold():
+    for x in (-1.2, .2):
+        for y in (2.55, 2.15): R.box(x, y, .08, .08, 2.0, hx('#be772b'))
+    R.box(-.5, 2.35, 1.5, .6, .05, hx('#d0da91'), z0=1.2)
+def mound():
+    R.cone(0, 0, .7, .2, 2.2, hx('#884b2b'))
+    for a, z in ((-.25, .5), (.2, 1.0), (-.05, 1.5), (.3, .3)): R.draw.rectangle([R.X(a), R.Y(-.5, z), R.X(a) + 1, R.Y(-.5, z) + 1], fill=hx('#4d2b32'))
+draws += [(2.35, scaffold), (1.2, lambda: (R.box(1.7, 1.2, 1.2, .5, .4, hx('#577277')), R.box(1.7, 1.2, .95, .3, .0, hx('#a8ca58'), z0=.4))),
+          (0.0, stack), (0.01, mound), (-1.4, lambda: R.sprite(instes(), -.3, -1.4)),
+          (-1.6, lambda: (R.cyl(1.2, -1.6, .95, .45, .2, hx('#25562e')), R.cyl(1.85, -1.6, .25, .18, .1, hx('#75a743'))))]
+for _, f in sorted(draws, key=lambda t: -t[0]): f()
+print(R.save('instes_room'))

@@ -55,8 +55,9 @@ def anhes_side(loop=False):
            lambda t:t.rect(9,16,10,20,SKIN),                                     # near arm hanging at the side
            lambda t:(t.ell(cx,hy,r,r*.95,SKIN), t.ell(cx,hy,r+.4,r*.95+.4,HAIR,clip=lambda x,y:y<hy-r*.55 or (x<cx-1 and y<hy+r*.5)))]
     for p in parts: out.alpha_composite(layer(p))
-    for x,y in ((13,4),(14,5),(14,6)): P(x,y,GOLD)          # streak at the front of the hair
-    for x in range(7,14): P(x,19,GOLD)                        # cord, crossing over the near arm
+    if loop:                                                  # the streak is on his left, so only the left-facing view shows it
+        for x,y in ((13,4),(14,5),(14,6)): P(x,y,GOLD)
+    for x in (7,12,13): P(x,19,GOLD)                     # cord, passing behind the near arm
     P(13,20,GOLD); P(13,21,GOLD)                              # cord end hanging at the front
     if loop: P(9,18,GOLD); P(10,18,GOLD)
     for y in (8,9,10,11): P(14,y,EY)                          # one eye toward the front

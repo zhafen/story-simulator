@@ -103,6 +103,39 @@ def owzek(var='A'):
     return out
 O=(0x10,0x14,0x1f); EY=(0x10,0x14,0x1f)
 SLATE=(0x81,0x97,0x96); COAT=(0x25,0x3a,0x5e); TUN=(0xe7,0xd5,0xb3); BR=(0xde,0x9e,0x41); LED=(0x75,0x24,0x38)
+
+def owzek_back():
+    cx,hy=10,9.5; r=6.2
+    out=Image.new('RGBA',(W,H),(0,0,0,0))
+    parts=[lambda t:t.rect(6,25,8,26,SLATE), lambda t:t.rect(11,25,13,26,SLATE),
+           lambda t:t.poly([(6.5,15),(13.5,15),(14.5,24),(5.5,24)],COAT),
+           lambda t:t.rect(4,16,5,19,SLATE), lambda t:t.rect(14,16,15,19,SLATE),
+           lambda t:t.ell(cx,hy,r,r*.95,SLATE)]
+    for p in parts: out.alpha_composite(layer(p))
+    for y in range(16,24): out.putpixel((10,y),O+(255,))   # back seam of the coat
+    for x in (5,14): out.putpixel((x,20),LED+(255,))        # ledger corners peeking past the arms
+    return out
+def owzek_side():
+    # facing right
+    cx,hy=10,9.5; r=6.2
+    out=Image.new('RGBA',(W,H),(0,0,0,0))
+    parts=[lambda t:t.rect(7,25,9,26,SLATE), lambda t:t.rect(10,25,12,26,SLATE),
+           lambda t:t.poly([(7.5,15),(12.5,15),(13.5,24),(6.5,24)],COAT),
+           lambda t:t.rect(13,17,14,21,LED),                        # ledger held out in front
+           lambda t:t.rect(10,16,11,19,SLATE), lambda t:t.rect(11,19,13,20,SLATE),  # near arm reaching to the ledger
+           lambda t:t.ell(cx,hy,r,r*.95,SLATE)]
+    for p in parts: out.alpha_composite(layer(p))
+    for x in (13,14): out.putpixel((x,16),BR+(255,))        # brass on the ledger's top edge? chain end
+    for y in (8,9,10,11): out.putpixel((14,y),EY+(255,))    # one eye slit toward the front
+    for y in range(16,24,2): out.putpixel((12,y),BR+(255,)) # clasps along the coat front
+    return out
+v2=[('front',owzek('C')),('side',owzek_side()),('back',owzek_back()),('side (left)',owzek_side().transpose(Image.FLIP_LEFT_RIGHT))]
+SC=10; pad=30
+sheet=Image.new('RGB',(len(v2)*(W*SC+pad)+pad,H*SC+80),'white'); d=ImageDraw.Draw(sheet)
+for n,(name,img) in enumerate(v2):
+    x=pad+n*(W*SC+pad); big=img.resize((W*SC,H*SC),Image.NEAREST); sheet.paste(big,(x,10),big)
+    sm=img.resize((W*2,H*2),Image.NEAREST); sheet.paste(sm,(x,H*SC+14),sm); d.text((x+50,H*SC+40),name,fill='black')
+sheet.save('owzek_turnaround.png')
 names=[('A  as chosen','A'),('B  closed coat, brass clasps','B'),('C  ledger held in front','C'),('D  flared coat, stylus raised','D'),('E  short coat, long chain','E')]
 v=[(n,owzek(k)) for n,k in names]
 SC=10; pad=30

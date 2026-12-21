@@ -68,3 +68,20 @@ story_sim_rule_bodies_as_particles:
           shape is used again only when a situation needs it.
     - how: How is a body simplified for drawing and physics?
     - how_parent: story_sim_data_modeling_rules
+
+story_sim_rule_tower_size_from_code:
+    - description: >
+          Relere's Towers are the in-world form of the code: one stone
+          tablet per repository, one spire per Python file, tiered by
+          import depth, as on emc2p's infrastructure tower page. Their
+          dimensions are not chosen but measured from the code's line
+          counts at 2.5 cm per character of a line's width (a typical
+          72-character line is 1.8 m) and 5 cm per line of height (two
+          character widths); a tier is as tall as its tallest file and a
+          tablet as wide as its widest tier. scripts/relere_towers.py
+          does the measuring. As the code grows or shrinks the Towers,
+          and the mountain sized to hold them, change with it: their
+          recorded sizes are a snapshot to be remeasured, like any size
+          in Relere.
+    - how: How are the sizes of things that stand for code decided?
+    - how_parent: story_sim_data_modeling_rules

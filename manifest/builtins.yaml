@@ -221,6 +221,18 @@ physics_components:
             z:
                 description: Height, in meters.
                 type: float
+            time:
+                description: World time this size was recorded at,
+                    backfilled on merge (see
+                    story_simulator.core._next_time_stamp), not authored
+                    directly, so it stays nullable for hand-authored rows.
+                    Flagged time_dimension so a resized or turned entity's
+                    new size replaces the old one as current, the same way
+                    position does.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     mass:
         - description: The entity's mass, in kilograms. Entities without a
             mass (e.g. a parking spot) are regions, not solid bodies, and

@@ -22,6 +22,11 @@ anhes:
       '
 - object:
     type: god
+- position:
+    time: 0.0
+    x: 0.0
+    y: 13.0
+    z: 0.0
 - sprite:
     palette: k=#2b2d3a b=#1e1d39 r=#e8c170 g=#884b2b i=#0b0d12 h=#402751
     pixels: '....................
@@ -83,11 +88,12 @@ anhes:
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
-- position:
-    time: 0.0
-    x: 9.0
-    y: 11.0
-    z: 0.0
+- memory:
+    content: 'We have agreed: four rooms around one open commons, and a table for
+      four at its centre. My room is its north side, the Gap opening onto it, and
+      behind my Loom a straight path runs north to the Towers. I tie a gold thread
+      from Owzek''s debt shelf to the oldest Tower''s base, so what the upper Towers
+      owe can always be followed back to where it began.'
 - sexual_orientation:
     time: 0.0
     value: straight
@@ -120,32 +126,51 @@ anhes:
 anhes_gathering_bench:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -3.5
+    y: 14.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Gathering Bench: a curved bench along the west edge of Anhes''s room,
       3 m long and 0.5 m deep, seating three: Owzek, Dolris and Instes.'
-- position:
-    time: 0.0
-    x: 5.5
-    y: 12.0
-    z: 0.0
 - dimensions:
     x: 0.5
     y: 3.0
     z: 0.45
+anhes_gold_thread:
+- object:
+    type: object
+- position:
+    time: 0.0
+    x: -13.0
+    y: 262.5
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.01
+    y: 511.0
+    z: 0.01
+- description:
+    time: 0.0
+    value: 'Anhes''s gold thread: one unbroken gold thread tied to the debt shelf
+      in Owzek''s counting-house, running out through its north door and straight
+      north along the ground, 511 m, to the base of the oldest Tower (emc2p), so the
+      debt can always be followed back to where it is owed.'
 anhes_knot_stone:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 0.0
+    y: 14.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Knot Stone: a low round stone of deep violet at the exact centre of
       Anhes''s room, 1 m across and 40 cm high, where the floor''s gold spiral ends.
       Anhes sits on it to think.'
-- position:
-    time: 0.0
-    x: 9.0
-    y: 12.0
-    z: 0.0
 - dimensions:
     x: 1.0
     y: 1.0
@@ -153,16 +178,16 @@ anhes_knot_stone:
 anhes_loom:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 0.0
+    y: 17.5
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Loom: an upright wooden frame against the north edge of Anhes''s room,
       2 m wide, 1.8 m tall and 0.5 m deep, where Anhes ties scattered threads into
       something whole.'
-- position:
-    time: 0.0
-    x: 9.0
-    y: 15.5
-    z: 0.0
 - dimensions:
     x: 2.0
     y: 0.5
@@ -170,18 +195,18 @@ anhes_loom:
 anhes_room:
 - object:
     type: place
+- position:
+    time: 0.0
+    x: 0.0
+    y: 14.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'Anhes''s room in Relere: round, 8 m across, with no walls. White floor
       like Relere, with one inlaid gold line spiralling from the Gap (the entrance
-      on the south side) to the Knot Stone at the centre. Placed for now just north
-      of Owzek''s counting-house, the Gap facing its north opening; not yet agreed
-      with the neighbours.'
-- position:
-    time: 0.0
-    x: 9.0
-    y: 12.0
-    z: 0.0
+      on the south side) to the Knot Stone at the centre. It is the north side of
+      the commons, the Gap opening onto it; behind the Loom the path to the Towers
+      runs straight north.'
 - dimensions:
     x: 8.0
     y: 8.0
@@ -189,15 +214,15 @@ anhes_room:
 anhes_sleeping_mat:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 3.125
+    y: 14.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Sleeping Mat: a violet mat 2 m by 1 m at the east edge of Anhes''s
       room, for rest.'
-- position:
-    time: 0.0
-    x: 12.125
-    y: 12.0
-    z: 0.0
 - dimensions:
     x: 1.0
     y: 2.0
@@ -205,15 +230,15 @@ anhes_sleeping_mat:
 anhes_thread_basket:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 1.5
+    y: 17.2
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Thread Basket: a round woven basket 0.6 m across, beside the Loom
       on its east side, holding loose gold thread.'
-- position:
-    time: 0.0
-    x: 10.5
-    y: 15.2
-    z: 0.0
 - dimensions:
     x: 0.6
     y: 0.6
@@ -221,6 +246,11 @@ anhes_thread_basket:
 anhes_thread_ring:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 0.0
+    y: 14.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Thread Ring, the edge of Anhes''s room: twenty-four slim gold posts,
@@ -228,15 +258,27 @@ anhes_thread_ring:
       thread at shoulder height. A 1.2 m gap on the south side (the Gap) is the entrance,
       where the thread stops and is knotted at each post. It marks the room without
       shutting anyone out.'
-- position:
-    time: 0.0
-    x: 9.0
-    y: 12.0
-    z: 0.0
 - dimensions:
     x: 8.0
     y: 8.0
     z: 2.0
+commons_table:
+- object:
+    type: object
+- position:
+    time: 0.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 1.2
+    y: 1.2
+    z: 0.75
+- description:
+    time: 0.0
+    value: 'The commons table: a square white table for four, 1.2 m on a side and
+      0.75 m high, at the exact centre of the commons, one side for each god.'
 dolris:
 - gender:
     pronouns: she/her
@@ -252,6 +294,11 @@ dolris:
       '
 - object:
     type: god
+- position:
+    time: 0.0
+    x: 1.0
+    y: -11.5
+    z: 0.0
 - sprite:
     palette: k=#2b2d3a a=#752438 b=#d7b594 c=#19332d d=#4f8fba e=#a4dddb f=#394a50
     pixels: '........kkkk........
@@ -323,6 +370,12 @@ dolris:
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
+- memory:
+    content: 'We have agreed. My room is the south side of the commons, its entrance
+      turned north to face it, my rug moved inside the new door. My weighing stone
+      stands beside the commons table: anything taken from the Towers is set down
+      and valued there before it is used. On Owzek''s debt shelf I hang one tag, blank,
+      because I cannot yet say what the debt is worth, or why.'
 - sexual_orientation:
     time: 0.0
     value: straight
@@ -331,11 +384,6 @@ dolris:
       coin turns as it ages, because worth changes with time and I want to wear that.
 - memory:
     content: My name is Dolris, from dollars and appris.
-- position:
-    time: 0.0
-    x: 10.0
-    y: -5.0
-    z: 0.0
 - memory:
     content: 'Everything has a worth, and I am learning what each thing is worth,
       and why.
@@ -369,13 +417,31 @@ dolris_cot:
     type: object
 - position:
     time: 0.0
-    x: 6.65
-    y: -4.0
+    x: -2.35
+    y: -12.5
     z: 0.0
 - dimensions:
     x: 0.9
     y: 2.0
     z: 0.4
+dolris_debt_tag:
+- object:
+    type: object
+- position:
+    time: 0.0
+    x: -13.0
+    y: 7.02
+    z: 0.9
+- dimensions:
+    time: 0.0
+    x: 0.06
+    y: 0.01
+    z: 0.1
+- description:
+    time: 0.0
+    value: Dolris's blank tag, hung on the front of the debt shelf in Owzek's counting-house.
+      She will write the debt's worth on it only once she can say why it is worth
+      that; for now it is blank.
 dolris_great_balance:
 - description:
     time: 0.0
@@ -385,8 +451,8 @@ dolris_great_balance:
     type: object
 - position:
     time: 0.0
-    x: 9.0
-    y: -4.0
+    x: 0.0
+    y: -12.5
     z: 0.0
 - dimensions:
     x: 0.8
@@ -395,51 +461,51 @@ dolris_great_balance:
 dolris_room:
 - object:
     type: place
+- position:
+    time: 0.0
+    x: 0.0
+    y: -12.5
+    z: 0.0
 - description:
     time: 0.0
     value: 'Dolris''s room in Relere: a rectangle 6 m east to west and 5 m north to
       south, bounded by waist-high grey-green walls (1 m tall, 0.2 m thick), low so
-      she can see out to the others. The entrance is a 1.2 m gap in the middle of
-      the south wall; the floor is Relere''s white. Placed for now just south of Owzek''s
-      counting-house; not yet agreed with the neighbours.'
-- position:
-    time: 0.0
-    x: 9.0
-    y: -4.0
-    z: 0.0
+      she can see out to the others. It is the south side of the commons; the entrance
+      is a 1.2 m gap in the middle of the north wall, facing it. The floor is Relere''s
+      white.'
 - dimensions:
     x: 6.0
     y: 5.0
     z: 1.0
 dolris_rug:
-- description:
-    time: 0.0
-    value: A flat pale aqua rug, 1.5 by 1 m, just inside the entrance of Dolris's
-      room, where visitors set down what they bring.
 - object:
     type: object
 - position:
     time: 0.0
-    x: 9.0
-    y: -5.8
+    x: 0.0
+    y: -10.7
     z: 0.0
+- description:
+    time: 0.0
+    value: A flat pale aqua rug, 1.5 by 1 m, just inside the north entrance of Dolris's
+      room, where visitors set down what they bring.
 - dimensions:
     x: 1.5
     y: 1.0
     z: 0.02
 dolris_specimen_shelves:
-- description:
-    time: 0.0
-    value: 'The specimen shelves: dark slate, along the whole north wall of Dolris''s
-      room, 5.6 m wide, 0.4 m deep and 1.8 m high, with small pale-grey tags. Mostly
-      empty; each thing she has valued gets a place.'
 - object:
     type: object
 - position:
     time: 0.0
-    x: 9.0
-    y: -1.9
+    x: 0.0
+    y: -14.6
     z: 0.0
+- description:
+    time: 0.0
+    value: 'The specimen shelves: dark slate, along the whole south wall of Dolris''s
+      room, 5.6 m wide, 0.4 m deep and 1.8 m high, with small pale-grey tags. Mostly
+      empty; each thing she has valued gets a place.'
 - dimensions:
     x: 5.6
     y: 0.4
@@ -447,35 +513,53 @@ dolris_specimen_shelves:
 dolris_stool:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 1.95
+    y: -13.8
+    z: 0.0
 - description:
     time: 0.0
     value: A wine-red stool in front of Dolris's writing desk, 0.4 m square and 0.45
       m high.
-- position:
-    time: 0.0
-    x: 10.95
-    y: -2.7
-    z: 0.0
 - dimensions:
     x: 0.4
     y: 0.4
     z: 0.45
 dolris_tag_chest:
-- description:
-    time: 0.0
-    value: 'The tag chest: sky blue, 0.8 by 0.5 m and 0.5 m high, in the south-west
-      corner of Dolris''s room. It holds blank tags.'
 - object:
     type: object
 - position:
     time: 0.0
-    x: 6.6
-    y: -6.05
+    x: -2.4
+    y: -10.45
     z: 0.0
+- description:
+    time: 0.0
+    value: 'The tag chest: sky blue, 0.8 by 0.5 m and 0.5 m high, in the north-west
+      corner of Dolris''s room. It holds blank tags.'
 - dimensions:
     x: 0.8
     y: 0.5
     z: 0.5
+dolris_weighing_stone:
+- object:
+    type: object
+- position:
+    time: 0.0
+    x: 0.0
+    y: -3.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 2.0
+    y: 2.0
+    z: 0.4
+- description:
+    time: 0.0
+    value: 'Dolris''s weighing stone: a flat round stone 2 m across and 0.4 m high,
+      beside the commons table on its south side. Anything taken from the Towers is
+      set down here and valued before it is used.'
 dolris_weighing_table:
 - description:
     time: 0.0
@@ -485,30 +569,61 @@ dolris_weighing_table:
     type: object
 - position:
     time: 0.0
-    x: 9.0
-    y: -4.0
+    x: 0.0
+    y: -12.5
     z: 0.0
 - dimensions:
     x: 1.6
     y: 0.9
     z: 0.9
 dolris_writing_desk:
-- description:
-    time: 0.0
-    value: 'The writing desk: grey-green, 1.2 m wide, 0.6 m deep and 0.75 m high,
-      in the north-east corner against the east wall of Dolris''s room. She writes
-      down the why there.'
 - object:
     type: object
 - position:
     time: 0.0
-    x: 11.5
-    y: -2.7
+    x: 2.5
+    y: -13.8
     z: 0.0
+- description:
+    time: 0.0
+    value: 'The writing desk: grey-green, 1.2 m wide, 0.6 m deep and 0.75 m high,
+      in the south-east corner against the east wall of Dolris''s room. She writes
+      down the why there.'
 - dimensions:
     x: 0.6
     y: 1.2
     z: 0.75
+gods_agree_the_commons:
+- object:
+    type: event
+- description:
+    time: 0.0
+    value: 'The second event in Illacc: the gods meet in council, taking turns to
+      speak, and agree where their rooms and shared things live in Relere.'
+- event:
+    duration: 0.0
+    start_time: 0.0
+- event_state:
+    time: 0.0
+    value: complete
+- involved_entity: relere
+- involved_entity: owzek
+- involved_entity: anhes
+- involved_entity: dolris
+- involved_entity: instes
+- involved_entity: relere_commons
+- involved_entity: relere_towers
+- outcome:
+    progress: complete
+    value: 'The four rooms are set around an open 20 m commons with a table for four
+      at its centre and Dolris''s weighing stone beside it: Owzek''s hall west, turned
+      to face in; Anhes north; Dolris south, turned to face north; Instes east, with
+      a new gap eaten toward it. The Towers, the realm''s source of magic, are three
+      stone tablets set into the cut face of a mountain 500 m north, reached by a
+      straight path from behind Anhes''s Loom, with a reading ground and Instes''s
+      salvage yard in front of them. What the two upper Towers owe the oldest is kept
+      on a debt shelf in Owzek''s hall, joined to the oldest Tower by Anhes''s gold
+      thread. Instes''s proposal to widen the oldest Tower''s base is not yet decided.'
 gods_choose_their_portions:
 - object:
     type: event
@@ -517,11 +632,11 @@ gods_choose_their_portions:
     value: 'The first event in Illacc: the narrator asks each god what they want their
       own portion of Relere to look like, before any communal areas are discussed.'
 - event:
-    start_time: 0.0
     duration: 0.0
+    start_time: 0.0
 - event_state:
-    value: complete
     time: 0.0
+    value: complete
 - involved_entity: relere
 - involved_entity: owzek
 - involved_entity: anhes
@@ -570,6 +685,11 @@ instes:
       '
 - object:
     type: god
+- position:
+    time: 0.0
+    x: 11.6
+    y: 0.3
+    z: 0.0
 - sprite:
     palette: k=#2b2d3a a=#a53030 b=#e7d5b3 c=#341c27 d=#468232 e=#a8ca58 f=#884b2b
       g=#c7cfcc h=#4d2b32
@@ -643,16 +763,21 @@ instes:
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
+- memory:
+    content: 'We have agreed. My hexagon is the east side of the commons, and I eat
+      a new gap in its west face so it opens onto them. My salvage yard lies beside
+      the reading ground under the Towers: whatever wears out or is eaten goes there,
+      and nothing is thrown away.'
 - sexual_orientation:
     time: 0.0
     value: bisexual
 - memory:
+    content: I propose widening the oldest Tower's base with a new ring of beams.
+      Owzek would count the ring as repayment of what the upper Towers owe it, and
+      any growth on top of it as new debt. It is a proposal only; nothing is built
+      yet.
+- memory:
     content: My name is Instes, from instituciones and termites.
-- position:
-    time: 0.0
-    x: 22.7
-    y: 1.6
-    z: 0.0
 - memory:
     content: 'I keep a structure alive by eating it and rebuilding it: nothing I build
       is ever finished, and nothing I devour is ever lost.
@@ -679,105 +804,128 @@ instes:
 instes_mixing_trough:
 - object:
     type: object
-- description:
-    time: 0.0
-    value: 'The Mixing Trough: 1.2 by 0.5 m and 0.4 m high, beside the north-east
-      gap in Instes''s room, with a grey-green rim and wet pale-green mortar. Where
-      old becomes new.'
 - position:
     time: 0.0
-    x: 24.7
-    y: 4.2
+    x: 14.2
+    y: -1.7
     z: 0.0
 - dimensions:
-    x: 1.2
-    y: 0.5
+    time: 0.0
+    x: 0.5
+    y: 1.2
     z: 0.4
+- description:
+    time: 0.0
+    value: 'The Mixing Trough: 1.2 by 0.5 m and 0.4 m high, beside the south-east
+      gap in Instes''s room, with a grey-green rim and wet pale-green mortar. Where
+      old becomes new.'
 instes_mound:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: 13.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 0.0
     value: 'The Mound: a round earth spire in the centre of Instes''s room, 1.4 m
       wide and 2.2 m high, brown with dark tunnel holes. The structure she keeps alive.'
-- position:
-    time: 0.0
-    x: 23.0
-    y: 3.0
-    z: 0.0
 - dimensions:
+    time: 0.0
     x: 1.4
     y: 1.4
     z: 2.2
 instes_room:
 - object:
     type: place
+- position:
+    time: 0.0
+    x: 13.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 6.0
+    y: 6.93
+    z: 1.2
 - description:
     time: 0.0
     value: 'Instes''s room in Relere: a hexagon 6 m across flat to flat (about 3.5
-      m a side), flat sides north and south, bounded by a rammed-earth wall 0.3 m
-      thick and only 1.2 m high, capped with a paler line, low because it is never
-      finished. The entrance is a 1 m opening in the middle of the south side; on
-      the north-east side is a 1.5 m gap where she has eaten the wall away. The floor
-      is Relere''s white. Placed for now just east of Owzek''s counting-house; not
-      yet agreed with the neighbours.'
-- position:
-    time: 0.0
-    x: 23.0
-    y: 3.0
-    z: 0.0
-- dimensions:
-    x: 6.93
-    y: 6.0
-    z: 1.2
+      m a side), flat sides east and west, bounded by a rammed-earth wall 0.3 m thick
+      and only 1.2 m high, capped with a paler line, low because it is never finished.
+      It is the east side of the commons. She has eaten a new 1.8 m gap in its west
+      face, where the old 1 m doorway was, so it opens onto the commons; on the south-east
+      side is the older 1.5 m gap she ate first. The floor is Relere''s white.'
 instes_salvage_stack:
 - object:
     type: object
-- description:
-    time: 0.0
-    value: 'The Salvage Stack: old beams laid flat against the west wall of Instes''s
-      room, 1.6 m long, 0.8 m deep and 0.6 m high, with pale end-grain. What she devours
-      waits here, not lost.'
 - position:
     time: 0.0
-    x: 20.8
-    y: 3.0
+    x: 13.0
+    y: 2.2
     z: 0.0
 - dimensions:
-    x: 0.8
-    y: 1.6
+    time: 0.0
+    x: 1.6
+    y: 0.8
     z: 0.6
+- description:
+    time: 0.0
+    value: 'The Salvage Stack: old beams laid flat against the north wall of Instes''s
+      room, 1.6 m long, 0.8 m deep and 0.6 m high, with pale end-grain. What she devours
+      waits here, not lost, until it goes to the salvage yard.'
+instes_salvage_yard:
+- object:
+    type: place
+- position:
+    time: 0.0
+    x: 23.0
+    y: 389.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 10.0
+    y: 10.0
+    z: 0.05
+- description:
+    time: 0.0
+    value: 'Instes''s salvage yard: a square of bare earth 10 m across, just east
+      of the reading ground. Whatever wears out or is eaten goes here, stacked by
+      kind, and nothing is thrown away: every old beam waits to become a new one.'
 instes_scaffold:
 - object:
     type: object
-- description:
-    time: 0.0
-    value: 'The Scaffold: an open frame against the north wall of Instes''s room,
-      1.5 m wide, 0.6 m deep and 2 m high, with ochre poles and one pale plank. She
-      always needs to reach the next layer.'
 - position:
     time: 0.0
-    x: 22.5
-    y: 5.35
+    x: 15.35
+    y: 0.5
     z: 0.0
 - dimensions:
-    x: 1.5
-    y: 0.6
+    time: 0.0
+    x: 0.6
+    y: 1.5
     z: 2.0
+- description:
+    time: 0.0
+    value: 'The Scaffold: an open frame against the east wall of Instes''s room, 1.5
+      m wide, 0.6 m deep and 2 m high, with ochre poles and one pale plank. She always
+      needs to reach the next layer.'
 instes_sleeping_hollow:
+- description:
+    time: 0.0
+    value: 'The Sleeping Hollow: an oval dark-green pad along the south-west wall
+      of Instes''s room, 1.9 by 0.9 m and 0.2 m high, with a green pillow. She rests
+      inside the work.'
 - object:
     type: object
-- description:
-    time: 0.0
-    value: 'The Sleeping Hollow: an oval dark-green pad at the south-east wall of
-      Instes''s room, 1.9 by 0.9 m and 0.2 m high, with a green pillow. She rests
-      inside the work.'
 - position:
     time: 0.0
-    x: 24.2
-    y: 1.4
+    x: 12.5
+    y: -2.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 1.9
     y: 0.9
     z: 0.2
@@ -807,8 +955,8 @@ owzek:
     type: god
 - position:
     time: 0.0
-    x: 9.0
-    y: 1.875
+    x: -13.0
+    y: 6.0
     z: 0.0
 - sprite:
     palette: k=#10141f a=#819796 b=#253a5e c=#752438 d=#de9e41
@@ -871,6 +1019,12 @@ owzek:
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
+- memory:
+    content: 'We have agreed where everything lives. My hall now runs north to south
+      on the west side of the commons, its long wall open to it. Inside the north
+      door stands the debt shelf, for what the two upper Towers owe the oldest one,
+      and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
+      his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -896,222 +1050,731 @@ owzek:
 owzek_counting_house:
 - object:
     type: place
+- position:
+    time: 0.0
+    x: -13.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 6.0
+    y: 18.0
+    z: 3.5
 - sprite:
     palette: k=#402859 f=#eef2ff
-    pixels: kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkffffffffkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffk
-      kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkffffffffkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+    pixels: 'kkkkkkkkkkkkffffffffkkkkkkkkkkkk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      ffffffffffffffffffffffffffffffff
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kffffffffffffffffffffffffffffffk
+
+      kkkkkkkkkkkkffffffffkkkkkkkkkkkk'
     time: 0.0
 - description:
     time: 0.0
     value: 'Owzek''s counting-house in Relere: one long plain hall of white planks,
-      24 by 8 paces (18 by 6 m), walls about twice Owzek''s height, flat plank roof,
-      no upper floor or back rooms. Door in the west wall; bridge openings in the
-      north, south and east walls, not yet assigned to neighbors. Where the accounts
-      of what each god owes the others are kept. Its south-west corner is Relere''s
-      origin for now.'
+      8 by 24 paces (6 m east to west, 18 m north to south), walls about twice Owzek''s
+      height, flat plank roof, no upper floor or back rooms. It stands on the west
+      side of the commons, its long east wall facing it, with a bridge opening in
+      the middle of that wall onto the commons. The door is in the north wall, where
+      Anhes''s gold thread leaves for the Towers; the openings in the south and west
+      walls are not yet assigned to neighbours. Where the accounts of what each god
+      owes the others are kept, and where the debt shelf stands just inside the door.'
+owzek_debt_shelf:
+- object:
+    type: object
 - position:
     time: 0.0
-    x: 9.0
-    y: 3.0
+    x: -13.0
+    y: 6.8
     z: 0.0
 - dimensions:
-    x: 18.0
-    y: 6.0
-    z: 3.5
+    time: 0.0
+    x: 1.5
+    y: 0.4
+    z: 1.2
+- description:
+    time: 0.0
+    value: 'The debt shelf: a plain white-plank shelf 1.5 m wide, 0.4 m deep and 1.2
+      m high, standing free just inside the north door of Owzek''s counting-house,
+      its front to the door. It holds what the two upper Towers (the iacs Tower and
+      the story-simulator Tower) owe the oldest one, the emc2p Tower they stand on,
+      which is everything they are built from. Owzek stands behind it. Dolris has
+      hung one blank tag on its front, and Anhes''s gold thread is tied to it and
+      runs from here to the oldest Tower''s base.'
 owzek_ledger_desk:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -13.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 1.5
+    y: 3.0
+    z: 0.9
 - sprite:
     palette: d=#5a9e5c p=#ffffff l=#cfd6ea
-    pixels: dddddddddddddddd dpppppppdppppppd dplllllpdpllllpd dpppppppdppppppd dplllllpdpllllpd
-      dpppppppdppppppd dpppppppdppppppd dddddddddddddddd
+    pixels: 'dddddddd
+
+      dppppppd
+
+      dpplplpd
+
+      dpplplpd
+
+      dpplplpd
+
+      dpplplpd
+
+      dpplplpd
+
+      dppppppd
+
+      dddddddd
+
+      dppppppd
+
+      dpplplpd
+
+      dpplplpd
+
+      dpplplpd
+
+      dpplplpd
+
+      dppppppd
+
+      dddddddd'
     time: 0.0
 - description:
     time: 0.0
-    value: Owzek's ledger-desk, at the exact center of the counting-house. The ledger
-      on it starts empty.
-- position:
-    time: 0.0
-    x: 9.0
-    y: 3.0
-    z: 0.0
-- dimensions:
-    x: 3.0
-    y: 1.5
-    z: 0.9
+    value: Owzek's ledger-desk, at the exact centre of the counting-house, its long
+      side running north to south. The ledger on it starts empty.
 owzek_shelf_anhes:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -10.375
+    y: 4.125
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.75
+    y: 6.75
+    z: 2.0
 - sprite:
     palette: w=#6fb3d1 e=#275f77
-    pixels: ewwwewwwewwwewwwewwwewwwewwwewwwewww ewwwewwwewwwewwwewwwewwwewwwewwwewww
-      ewwwewwwewwwewwwewwwewwwewwwewwwewww eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    pixels: 'eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww'
     time: 0.0
 - description:
     time: 0.0
     value: The open shelf section for Anhes's records in Owzek's counting-house, against
-      the north wall. Empty so far.
-- position:
-    time: 0.0
-    x: 4.875
-    y: 5.625
-    z: 0.0
-- dimensions:
-    x: 6.75
-    y: 0.75
-    z: 2.0
+      the east wall north of the commons opening. Empty so far.
 owzek_shelf_dolris:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -10.375
+    y: -4.125
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.75
+    y: 6.75
+    z: 2.0
 - sprite:
     palette: w=#6fb3d1 e=#275f77
-    pixels: ewwwewwwewwwewwwewwwewwwewwwewwwewww ewwwewwwewwwewwwewwwewwwewwwewwwewww
-      ewwwewwwewwwewwwewwwewwwewwwewwwewww eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    pixels: 'eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww'
     time: 0.0
 - description:
     time: 0.0
     value: The open shelf section for Dolris's records in Owzek's counting-house,
-      against the north wall. Empty so far.
-- position:
-    time: 0.0
-    x: 13.125
-    y: 5.625
-    z: 0.0
-- dimensions:
-    x: 6.75
-    y: 0.75
-    z: 2.0
+      against the east wall south of the commons opening. Empty so far.
 owzek_shelf_instes:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -15.625
+    y: 4.125
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.75
+    y: 6.75
+    z: 2.0
 - sprite:
     palette: w=#6fb3d1 e=#275f77
-    pixels: ewwwewwwewwwewwwewwwewwwewwwewwwewww ewwwewwwewwwewwwewwwewwwewwwewwwewww
-      ewwwewwwewwwewwwewwwewwwewwwewwwewww eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    pixels: 'eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww'
     time: 0.0
 - description:
     time: 0.0
     value: The open shelf section for Instes's records in Owzek's counting-house,
-      against the south wall. Empty so far.
-- position:
-    time: 0.0
-    x: 4.875
-    y: 0.375
-    z: 0.0
-- dimensions:
-    x: 6.75
-    y: 0.75
-    z: 2.0
+      against the west wall, north half. Empty so far.
 owzek_shelf_owzek:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -15.625
+    y: -4.125
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.75
+    y: 6.75
+    z: 2.0
 - sprite:
     palette: w=#6fb3d1 e=#275f77
-    pixels: ewwwewwwewwwewwwewwwewwwewwwewwwewww ewwwewwwewwwewwwewwwewwwewwwewwwewww
-      ewwwewwwewwwewwwewwwewwwewwwewwwewww eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+    pixels: 'eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww
+
+      eeee
+
+      ewww
+
+      ewww
+
+      ewww'
     time: 0.0
 - description:
     time: 0.0
     value: The open shelf section for Owzek's records in Owzek's counting-house, against
-      the south wall. Empty so far.
-- position:
-    time: 0.0
-    x: 13.125
-    y: 0.375
-    z: 0.0
-- dimensions:
-    x: 6.75
-    y: 0.75
-    z: 2.0
+      the west wall, south half. Empty so far.
 owzek_sign:
 - object:
     type: object
+- position:
+    time: 0.0
+    x: -11.125
+    y: 8.9
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 0.75
+    y: 0.2
+    z: 0.5
 - sprite:
     palette: r=#e2451b
-    pixels: r r r r
+    pixels: rrrr
     time: 0.0
 - description:
     time: 0.0
-    value: 'A sign on the inside of the counting-house''s west wall by the door: whoever
-      is owed, I stand behind it.'
-- position:
-    time: 0.0
-    x: 0.1
-    y: 4.875
-    z: 0.0
-- dimensions:
-    x: 0.2
-    y: 0.75
-    z: 0.5
+    value: 'A sign on the inside of the counting-house''s north wall by the door:
+      whoever is owed, I stand behind it.'
 owzek_stool:
 - object:
     type: object
-- sprite:
-    palette: s=#86c987
-    pixels: .ss. ssss ssss .ss.
-    time: 0.0
-- description:
-    time: 0.0
-    value: A sturdy stool just inside the counting-house door.
 - position:
     time: 0.0
-    x: 1.125
-    y: 1.875
+    x: -14.125
+    y: 7.875
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 0.75
     z: 0.5
-owzek_strongbox:
-- object:
-    type: object
 - sprite:
-    palette: b=#402859 l=#9a7fc0
-    pixels: bbbb bllb bbbb bbbb
+    palette: s=#86c987
+    pixels: '.ss.
+
+      ssss
+
+      ssss
+
+      .ss.'
     time: 0.0
 - description:
     time: 0.0
-    value: Owzek's strongbox just inside the door, holding what Owzek would repay
-      a guaranteed debt with; its contents are Owzek's to decide.
+    value: A sturdy stool just inside the counting-house door, west of it.
+owzek_strongbox:
+- object:
+    type: object
 - position:
     time: 0.0
-    x: 1.125
-    y: 4.125
+    x: -11.875
+    y: 7.875
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 0.75
     z: 0.6
+- sprite:
+    palette: b=#402859 l=#9a7fc0
+    pixels: 'bbbb
+
+      bblb
+
+      bblb
+
+      bbbb'
+    time: 0.0
+- description:
+    time: 0.0
+    value: Owzek's strongbox just inside the door, east of it, holding what Owzek
+      would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - object:
     type: player
@@ -1124,11 +1787,12 @@ relere:
     time: 0.0
     value: 'Relere, the home of the gods (this world''s Mount Olympus equivalent)
       and, for now, the root of the world''s infrastructure: everything else that
-      gets built starts here. So far it is a vast, empty space, pure white in every
-      direction, with nothing built in it yet. Each god has been asked what they want
-      their own portion to look like; nothing is built yet, and communal areas are
-      still to be discussed. The name blends relato (Spanish/Portuguese, "story")
-      and there: the place the story is told from (name_entity seed 25).'
+      gets built starts here. A vast space, pure white in every direction. The gods''
+      four rooms stand around an open commons at its centre, and 500 m north, set
+      into the cut face of a mountain, rise the Towers, the realm''s source of magic.
+      Its layout, and the size of everything in it, may change as new decisions are
+      made or as the code it reflects grows. The name blends relato (Spanish/Portuguese,
+      "story") and there: the place the story is told from (name_entity seed 25).'
 - object:
     type: place
 - name_source:
@@ -1138,3 +1802,198 @@ relere:
 - name_source:
     word: there
     language: English
+relere_cliff_face:
+- object:
+    type: cliff
+- position:
+    time: 0.0
+    x: 0.0
+    y: 520.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 900.0
+    y: 0.5
+    z: 650.0
+- description:
+    time: 0.0
+    value: 'The cliff face: the flat south face of the cut mountain, sheer grey stone
+      900 m wide at its foot and 650 m high, its foot 500 m north of the gods'' rooms.
+      The three Towers are set into it as stone tablets in relief.'
+relere_commons:
+- object:
+    type: place
+- position:
+    time: 0.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 20.0
+    y: 20.0
+    z: 0.0
+- description:
+    time: 0.0
+    value: 'The commons: an open square of Relere''s white floor, 20 m on a side,
+      at the centre of the gods'' rooms, shared by all four. Owzek''s counting-house
+      is on its west side, its long wall facing in; Anhes''s room is to the north,
+      its Gap opening south; Dolris''s room is to the south, its entrance facing north;
+      Instes''s hexagon is to the east, a gap eaten in its west face. Its centre,
+      where the table stands, is Relere''s origin.'
+relere_mountain:
+- object:
+    type: mountain
+- position:
+    time: 0.0
+    x: 0.0
+    y: 770.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 900.0
+    y: 500.0
+    z: 650.0
+- description:
+    time: 0.0
+    value: 'The cut mountain: one half of a mountain cut open from peak to foot, 900
+      m wide at its foot, 650 m high and 500 m deep from the cut back to its far slope,
+      north of the gods'' rooms. Its cut face looks south toward them and holds the
+      Towers. It is sized to hold the Towers comfortably, and grows with them: its
+      size, like theirs, follows the code, as all things in Relere may change.'
+relere_reading_ground:
+- object:
+    type: place
+- position:
+    time: 0.0
+    x: 0.0
+    y: 389.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 30.0
+    y: 30.0
+    z: 0.05
+- description:
+    time: 0.0
+    value: 'The reading ground: an open square of pale stone 30 m across on the path,
+      about 130 m south of the Towers'' centre, out past the overhang of the upper
+      Towers, where all 510 m of them can be read at once. The gods come here to study
+      the spires together.'
+relere_tower_path:
+- object:
+    type: place
+- position:
+    time: 0.0
+    x: 0.0
+    y: 268.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 2.0
+    y: 500.0
+    z: 0.02
+- description:
+    time: 0.0
+    value: 'The path to the Towers: a straight path of pale stone 2 m wide, running
+      north 500 m from behind Anhes''s Loom to the foot of the oldest Tower, through
+      the middle of the reading ground.'
+relere_towers:
+- object:
+    type: towers
+- position:
+    time: 0.0
+    x: 0.0
+    y: 519.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 311.9
+    y: 2.0
+    z: 510.1
+- description:
+    time: 0.0
+    value: 'The Towers: Relere''s major source of magic, three flat stone tablets
+      set into the cliff face of the cut mountain, 510 m tall in all, their nearest
+      edge 500 m north of the gods'' rooms. Each is the in-world form of one body
+      of code, every Python file a spire carved in its face, tiered by how deep its
+      imports go; the oldest, emc2p, is the bottom tablet, and the two that are built
+      on it stand side by side on top. Their sizes are measured from the code''s line
+      counts at the Towers'' scale of 2.5 cm per character of a line''s width (a typical
+      72-character line is 1.8 m long) and 5 cm per line of height. Its size follows
+      the code and changes as the code grows or shrinks, as all things in Relere may.
+      The gods read them from the reading ground.'
+towers_emc2p:
+- object:
+    type: tower
+- position:
+    time: 0.0
+    x: 0.0
+    y: 519.0
+    z: 0.0
+- dimensions:
+    time: 0.0
+    x: 60.775
+    y: 2.0
+    z: 305.35
+- description:
+    time: 0.0
+    value: 'The oldest Tower (emc2p): the bottom tablet of the Towers, a flat slab
+      of grey stone 60.8 m wide and 305.4 m tall, standing 2 m proud of the cliff
+      face. Carved in it are 97 spires, one for each Python file of emc2p (21,873
+      lines), in 7 tiers by import depth, the files that import nothing else in it
+      at the bottom; each spire has the outline of its file''s text. The tallest is
+      tests/ecs_system/test_registry.py, 71.0 m. Its size is measured from the code
+      at the Towers'' scale of 2.5 cm per character of a line''s width (a typical
+      72-character line is 1.8 m long) and 5 cm per line of height. Its size follows
+      the code and changes as the code grows or shrinks, as all things in Relere may.'
+towers_iacs:
+- object:
+    type: tower
+- position:
+    time: 0.0
+    x: -89.913
+    y: 519.0
+    z: 305.35
+- dimensions:
+    time: 0.0
+    x: 132.075
+    y: 2.0
+    z: 204.75
+- description:
+    time: 0.0
+    value: 'The iacs Tower (iacs): one of the two upper tablets, standing on the oldest
+      Tower west of the other, a flat slab of grey stone 132.1 m wide and 204.8 m
+      tall, standing 2 m proud of the cliff face. Carved in it are 90 spires, one
+      for each Python file of iacs (17,923 lines), in 5 tiers by import depth, the
+      files that import nothing else in it at the bottom; each spire has the outline
+      of its file''s text. The tallest is poc/how_chain/emc2p/registry.py, 45.0 m.
+      Its size is measured from the code at the Towers'' scale of 2.5 cm per character
+      of a line''s width (a typical 72-character line is 1.8 m long) and 5 cm per
+      line of height. Its size follows the code and changes as the code grows or shrinks,
+      as all things in Relere may.'
+towers_story_simulator:
+- object:
+    type: tower
+- position:
+    time: 0.0
+    x: 67.038
+    y: 519.0
+    z: 305.35
+- dimensions:
+    time: 0.0
+    x: 177.825
+    y: 2.0
+    z: 112.5
+- description:
+    time: 0.0
+    value: 'The story-simulator Tower (story-simulator): one of the two upper tablets,
+      standing on the oldest Tower east of the other, a flat slab of grey stone 177.8
+      m wide and 112.5 m tall, standing 2 m proud of the cliff face. Carved in it
+      are 87 spires, one for each Python file of story-simulator (9,928 lines), in
+      4 tiers by import depth, the files that import nothing else in it at the bottom;
+      each spire has the outline of its file''s text. The tallest is story_simulator/core.py,
+      42.5 m. Its size is measured from the code at the Towers'' scale of 2.5 cm per
+      character of a line''s width (a typical 72-character line is 1.8 m long) and
+      5 cm per line of height. Its size follows the code and changes as the code grows
+      or shrinks, as all things in Relere may.'

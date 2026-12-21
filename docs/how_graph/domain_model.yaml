@@ -20,6 +20,11 @@ story_sim_size_rules:
     - how: How are the sizes of things in the world decided?
     - how_parent: story_sim_data_modeling_rules
 
+story_sim_people_rules:
+    - description: Rules for the people of the world, gods and mortals alike.
+    - how: How are the world's people made and placed?
+    - how_parent: story_sim_data_modeling_rules
+
 story_sim_simulation_rules:
     - description: >
           Rules for how the world may change as time passes. None yet:
@@ -50,7 +55,7 @@ story_sim_rule_personality_from_namesake:
           has no past to recall. The randomness is the name's words, so
           the personality needs no further random draw.
     - how: How does a newly named god gain a personality?
-    - how_parent: story_sim_data_modeling_rules
+    - how_parent: story_sim_people_rules
 
 story_sim_rule_gods_born_as_their_gender:
     - description: >
@@ -60,7 +65,7 @@ story_sim_rule_gods_born_as_their_gender:
           records only the gender (a trans woman god is a woman); there
           is no separate sex assigned at birth for a god.
     - how: How does a god's gender relate to a god's sex at birth?
-    - how_parent: story_sim_data_modeling_rules
+    - how_parent: story_sim_people_rules
 
 story_sim_rule_bodies_as_particles:
     - description: >
@@ -105,3 +110,19 @@ story_sim_rule_floors_walkable_at_human_scale:
           its own entity, so it can be found, stood on and talked about.
     - how: How are the places in huge structures made usable by a person?
     - how_parent: story_sim_size_rules
+
+story_sim_rule_mortals_live_beyond_relere:
+    - description: >
+          Mortals live in Illacc beyond Relere, not in it. Their places
+          share Relere's map (metres from the commons table at the
+          origin, x east, y north) but lie far outside its span (about x
+          -300..300, y -20..600), kilometres away; Pisloop, the first, is
+          about 25 km south-east. Nothing in a mortal place is part of
+          Relere, and a mortal place's things are written like Relere's,
+          at human scale with real positions and sizes. A mortal's
+          description says where they live and what they look like;
+          their gender and orientation are drawn from the character
+          demographics with a recorded seed, and repeats among mortals
+          are allowed (the no-repeat redraw was for the gods only).
+    - how: How do the places and people of the mortal world relate to the gods' home?
+    - how_parent: story_sim_people_rules

@@ -8,7 +8,7 @@ def anhes(robe,hair):
     out=Image.new('RGBA',(W,H),(0,0,0,0)); P=lambda x,y,c: out.putpixel((x,y),c+(255,))
     parts=[lambda t:t.rect(7,23,8,26,SKIN), lambda t:t.rect(11,23,12,26,SKIN),          # bare legs and feet
            lambda t:t.poly([(6.5,15),(13.5,15),(14.5,22),(5.5,22)],robe),               # knee-length robe
-           lambda t:t.rect(4,16,5,19,SKIN), lambda t:t.rect(14,16,15,19,SKIN)]          # arms
+           lambda t:t.rect(4,16,5,20,SKIN), lambda t:t.rect(14,16,15,20,SKIN)]          # arms
     def head(t):
         t.ell(cx,hy,r,r*.95,SKIN)
         t.ell(cx,hy,r+.4,r*.95+.4,hair,clip=lambda x,y:y<hy-r*.55)                     # short cropped cap
@@ -18,7 +18,7 @@ def anhes(robe,hair):
     for p in parts: out.alpha_composite(layer(p))
     for x,y in ((11,4),(11,5),(12,5),(12,6)): P(x,y,GOLD)                               # single gold streak at the front
     for x in range(6,14): P(x,19,GOLD)                                                  # gold cord at the waist
-    P(9,20,GOLD); P(9,21,GOLD); P(10,20,GOLD)                                           # knot and hanging end
+    for x,y in ((9,20),(10,20),(9,21),(10,21)): P(x,y,GOLD)                           # knot centred at the front, ends hanging straight down
     P(14,17,GOLD); P(15,17,GOLD)                                                        # thread loop on his left wrist
     for ex in (8,11):
         for y in (8,9,10,11): P(ex,y,EY)
@@ -40,7 +40,7 @@ def anhes_back():
     out=Image.new('RGBA',(W,H),(0,0,0,0)); P=lambda x,y,c: out.putpixel((x,y),c+(255,))
     parts=[lambda t:t.rect(7,23,8,26,SKIN), lambda t:t.rect(11,23,12,26,SKIN),
            lambda t:t.poly([(6.5,15),(13.5,15),(14.5,22),(5.5,22)],ROBE),
-           lambda t:t.rect(4,16,5,19,SKIN), lambda t:t.rect(14,16,15,19,SKIN),
+           lambda t:t.rect(4,16,5,20,SKIN), lambda t:t.rect(14,16,15,20,SKIN),
            lambda t:(t.ell(cx,hy,r,r*.95,SKIN), t.ell(cx,hy,r+.4,r*.95+.4,HAIR,clip=lambda x,y:y<hy+r*.55))]  # hair covers the back of the head
     for p in parts: out.alpha_composite(layer(p))
     for x in range(6,14): P(x,19,GOLD)                     # cord runs round the back

@@ -2,8 +2,8 @@
 from PIL import Image, ImageDraw
 exec(open('ff_flat_apollo.py').read().split('\nv=[')[0])   # S, layer, W, H, O
 hx=lambda s:tuple(int(s[i:i+2],16) for i in (1,3,5))
-SKIN=hx('#d7b594'); HAIR=hx('#752438'); EYE=hx('#19332d'); DRESS=hx('#468232'); PALE=hx('#a8ca58')
-BOOT=hx('#19332d'); SLATE_=hx('#394a50')
+SKIN=hx('#d7b594'); HAIR=hx('#752438'); EYE=hx('#19332d'); DRESS=hx('#4f8fba'); PALE=hx('#a4dddb')
+BOOT=hx('#394a50'); SLATE_=hx('#394a50')
 cx,hy,r=10,9.5,6.2
 def _new(): return Image.new('RGBA',(W,H),(0,0,0,0))
 def _bun(x,y):                                                                  # round bun set toward the back of the head

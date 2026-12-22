@@ -42,7 +42,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <div class="opts" id="opts"></div>
 
 <div class="plots">
-  <figure><figcaption>Position vs time (dots are landings; dotted line is the goal)</figcaption><canvas id="cx"></canvas></figure>
+  <figure><figcaption>Position vs time (dots are landings; dotted line is the goal; faint dashed: jogging, running, sprinting from rest)</figcaption><canvas id="cx"></canvas></figure>
   <figure><figcaption>Path: height of the centre of mass vs position (height stretched)</figcaption><canvas id="cz"></canvas></figure>
   <figure><figcaption>Forward speed vs time</figcaption><canvas id="cv"></canvas></figure>
   <figure><figcaption>Energy in store vs time</figcaption><canvas id="ce"></canvas></figure>
@@ -55,6 +55,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
 <li>Energy: <b>all available</b>, or <b>all available up to a cap</b>.</li>
 <li>Landing: <b>absorb vertical</b>: costs ½m v<sub>z</sub>², forward speed kept. <b>Stop, free</b>: all motion stops, no cost. <b>Stop, paid</b>: all motion stops, costs the whole landing KE ½m(v<sub>x</sub>² + v<sub>z</sub>²). <b>Stop, threshold</b>: all motion stops; landing KE up to the threshold is absorbed free, the rest costs energy.</li>
+<li>Reference lines (rough): accelerating from rest to a top speed v with time constant τ, x = v(t − τ(1 − e<sup>−t/τ</sup>)): jog 2.7 m/s (τ 0.4 s), run 5 m/s (τ 0.7 s), sprint 9.5 m/s (τ 1.2 s; elite top speed is about 12 m/s, Bolt 12.3 m/s, docs/research/gait_step_parameters.md).</li>
 <li>Assumption (not yet decided): when a landing costs more than the store holds, the rest is paid standing on the ground at P, and a fighter left with an empty store waits on the ground until it holds the relaunch energy before kicking again.</li>
 </ul></details>
 
@@ -130,6 +131,14 @@ function draw(){
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;
   let g=axes($('cx'),T,xmax,'t (s)','x (m)');
   g.c.setLineDash([3,3]);g.c.strokeStyle=css('--mute');g.c.beginPath();g.c.moveTo(g.X(0),g.Y(D));g.c.lineTo(g.X(T),g.Y(D));g.c.stroke();g.c.setLineDash([]);
+  // faint references, from rest: x = v(t - tau(1 - e^(-t/tau))) (Furusawa-style acceleration; rough values)
+  g.c.save();g.c.beginPath();g.c.rect(g.X(0),g.Y(xmax),g.X(T)-g.X(0),g.Y(0)-g.Y(xmax));g.c.clip();
+  g.c.globalAlpha=.45;g.c.strokeStyle=css('--mute');g.c.fillStyle=css('--mute');g.c.lineWidth=1.2;g.c.setLineDash([6,4]);
+  for(const [name,v,tau] of [['jog 2.7 m/s',2.7,0.4],['run 5 m/s',5,0.7],['sprint 9.5 m/s',9.5,1.2]]){
+    const xr=t=>v*(t-tau*(1-Math.exp(-t/tau)));g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(xr(t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke();
+    let tl=T;if(xr(T)>xmax){let lo=0,hi=T;for(let i=0;i<40;i++){const md=(lo+hi)/2;xr(md)>xmax?hi=md:lo=md}tl=lo}
+    g.c.fillText(name,g.X(tl)-g.c.measureText(name).width-3,g.Y(xr(tl))+(xr(T)>xmax?12:-4))}
+  g.c.restore();
   for(const k of 'AB'){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(posAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke();
     g.c.fillStyle=col[k];for(const [t,x] of r.land)if(t<=T){g.c.beginPath();g.c.arc(g.X(t),g.Y(x),2,0,7);g.c.fill()}}
   const zmax=Math.max(0.05,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.15;

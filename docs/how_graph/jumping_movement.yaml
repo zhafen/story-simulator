@@ -1,0 +1,95 @@
+# Jumping movement: the user's scanned design questions (2026-12-22), each
+# with its candidate answers as `solution` relations (none selected yet).
+# Notes and derivations: docs/combat/jumping_movement.md.
+
+story_sim_jumping_movement:
+    - description: >
+          Fighters move by jumping: each kick adds a velocity v_k at angle
+          theta_k on top of the forward velocity already carried. The
+          user's scanned notes, with their questions, candidate answers and
+          derivations; the hop chain is a first sketch of one combination.
+    - source_file: docs/combat/jumping_movement.md
+    - source_file: docs/combat/scans/jumping_movement_2026-12-22.jpg
+    - source_file: docs/combat/hop_chain.py
+    - how: How does a fighter cover ground between strikes?
+    - how_parent: story_sim_combat_rules_drafts
+
+story_sim_jump_landing:
+    - description: How a jump's landing is handled.
+    - how: How does a hop come back down to the ground?
+    - how_parent: story_sim_jumping_movement
+
+story_sim_jump_landing_absorb_with_energy:
+    - description: Energy must be spent to absorb the landing's impact.
+    - solution: story_sim_jump_landing
+    - how: How does a landing cost energy to absorb the impact?
+    - how_parent: story_sim_jump_landing
+
+story_sim_jump_landing_energy_past_threshold:
+    - description: Past a threshold impact, energy must be spent to absorb the landing.
+    - solution: story_sim_jump_landing
+    - how: How does a hard landing past a threshold cost energy?
+    - how_parent: story_sim_jump_landing
+
+story_sim_jump_landing_bounce:
+    - description: The landing bounces, with a coefficient of restitution.
+    - solution: story_sim_jump_landing
+    - how: How does a landing bounce back with a coefficient of restitution?
+    - how_parent: story_sim_jump_landing
+
+story_sim_jump_landing_free:
+    - description: No energy is spent on landing.
+    - solution: story_sim_jump_landing
+    - how: How does a landing cost no energy?
+    - how_parent: story_sim_jump_landing
+
+story_sim_jump_launch_angle:
+    - description: How a kick's launch angle is decided.
+    - how: How is a kick's launch angle decided?
+    - how_parent: story_sim_jumping_movement
+
+story_sim_jump_angle_fixed:
+    - description: A fixed kick angle.
+    - solution: story_sim_jump_launch_angle
+    - how: How is a kick launched at a fixed angle?
+    - how_parent: story_sim_jump_launch_angle
+
+story_sim_jump_angle_max_distance:
+    - description: >
+          The angle that maximizes the jump's distance:
+          cos theta_k = -v_0/(4 v_k) + sqrt(v_0^2/(16 v_k^2) + 1/2), the
+          user's derivation (docs/combat/jumping_movement.md, 2b) with the
+          quadratic formula's denominator corrected from 2 to 4; 45 degrees
+          from rest.
+    - source_file: docs/combat/jump_angles.py::max_distance_angle
+    - solution: story_sim_jump_launch_angle
+    - how: How is the angle chosen that carries a kick farthest?
+    - how_parent: story_sim_jump_launch_angle
+
+story_sim_jump_angle_target_distance:
+    - description: >
+          The angle whose jump lands exactly at a target distance: a quartic
+          in sin theta_k with no cubic term, solved in closed form by
+          Ferrari's method (docs/combat/jumping_movement.md, 2c); zero, one
+          or two angles.
+    - source_file: docs/combat/jump_angles.py::target_distance_angles
+    - solution: story_sim_jump_launch_angle
+    - how: How is the angle chosen that lands a kick at a target distance?
+    - how_parent: story_sim_jump_launch_angle
+
+story_sim_jump_energy_spent:
+    - description: How much stored energy a kick spends.
+    - how: How is the energy a kick spends decided?
+    - how_parent: story_sim_jumping_movement
+
+story_sim_jump_energy_all:
+    - description: All available energy.
+    - solution: story_sim_jump_energy_spent
+    - how: How does a kick spend all available energy?
+    - how_parent: story_sim_jump_energy_spent
+
+story_sim_jump_energy_capped:
+    - description: All available energy, up to a lower cap.
+    - solution: story_sim_jump_energy_spent
+    - how: How does a kick spend available energy up to a lower cap?
+    - how_parent: story_sim_jump_energy_spent

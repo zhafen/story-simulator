@@ -1,0 +1,270 @@
+# Lessons from agents-of-glass (github.com/chris-arsenault/agents-of-glass,
+# main, reviewed 2026-12-22): a closed-loop tabletop RPG where one DM agent
+# and four player agents, each a separate `claude -p`/codex invocation, play
+# through an orchestrator and a single `glass` CLI over an embedded SQLite
+# store. Paths in descriptions are relative to that repository. Nothing here
+# is selected: these are candidates for the user to choose from.
+
+story_sim_aog_lessons:
+    - description: >
+          What agents-of-glass learned running five model players through
+          long campaigns: which state to make hard, how small to keep the
+          tool surface, how to hand turns between players, how to make
+          scenes end, and how to keep prose specific and in distinct
+          voices. Sources: README.md, docs/principles/, docs/design/, and
+          its root-level problem briefs and ledgers.
+    - how: How can a table of model players run a long campaign without drifting, stalling or bloating?
+    - how_parent: story_sim_agent_play
+
+# ---------------------------------------------------------------------------
+# Hard state vs prose
+# ---------------------------------------------------------------------------
+
+story_sim_aog_hard_state_choice:
+    - description: Which facts are stored as structured state and which are left in narration.
+    - how: How is the choice made between storing a fact and leaving the fact in narration?
+    - how_parent: story_sim_aog_lessons
+
+story_sim_aog_codify_only_what_drifts:
+    - description: >
+          Codify only what the model players drift on - dice, numeric
+          character state, inventory, canonical names and relationships,
+          speaker/mode/scene labels, event timing - and leave intent, turn
+          structure, questions and visibility in prose. The single test:
+          if players disagree about this, is the session lost?
+          (docs/principles/codify-only-what-drifts.md). Compares to our
+          domain model and the CLAUDE.md rule to define a component type
+          before improvising one; emc2p itself accepts any component name.
+    - solution: story_sim_aog_hard_state_choice
+    - how: How does one yes/no test about losing the session decide what gets a schema?
+    - how_parent: story_sim_aog_hard_state_choice
+
+story_sim_aog_neutral_facts:
+    - description: >
+          Load-bearing continuity is written as neutral
+          `subject.predicate = value` facts (glass fact set / glass done
+          --fact), kept apart from the colourful public prose; search over
+          past turns is a recall aid, never the record
+          (docs/design/context-packages.md, docs/design/persistence.md,
+          src/cli/facts.py). Our `description` component carries both
+          kinds of text at once.
+    - solution: story_sim_aog_hard_state_choice
+    - how: How is continuity kept as plain subject-predicate-value statements apart from the narration?
+    - how_parent: story_sim_aog_hard_state_choice
+
+story_sim_aog_soften_lifecycle_state:
+    - description: >
+          State the players cannot reliably maintain is softened rather
+          than given more commands: inventory becomes loadout (normal
+          access to an affordance), lasting loss becomes a character
+          consequence ("down a witness bell until resupplied"), and clocks
+          become scene-local pacing aids cleared at scene end; item ids
+          never encode status like -spent (clock-and-item-state-problem-brief.md).
+          Seen after a sealed-away cane stayed on a sheet and came back
+          into play.
+    - solution: story_sim_aog_hard_state_choice
+    - how: How are inventory and countdowns kept coarse enough for model players to keep up to date?
+    - how_parent: story_sim_aog_hard_state_choice
+
+story_sim_aog_events_inlined:
+    - description: >
+          Every mutation is an event the tool records, not something the
+          player restates: the orchestrator wraps each turn's prose with a
+          header and inlines one-line mechanical events (rolls, HP) from
+          the audit log; failed runs are kept, never retried or rewritten
+          (docs/principles/transcripts-as-corpus.md). Our registry already
+          keeps full history (world_history/), but turns' narration is not
+          stored alongside it.
+    - solution: story_sim_aog_hard_state_choice
+    - how: How does the transcript carry each roll and HP change next to the narration behind the change?
+    - how_parent: story_sim_aog_hard_state_choice
+
+# ---------------------------------------------------------------------------
+# Tool surface
+# ---------------------------------------------------------------------------
+
+story_sim_aog_tool_surface:
+    - description: How the commands offered to a model player are kept few enough to be used correctly.
+    - how: How is the set of commands a model player sees kept usable?
+    - how_parent: story_sim_aog_lessons
+
+story_sim_aog_single_cli_contract:
+    - description: >
+          Players touch the campaign only through one CLI: no file writes,
+          no scratch files, no SQL, no direct API calls, and stdout is
+          never state; a missing command means close with a blocker, not a
+          workaround. Role permissions are enforced per command
+          (docs/design/architecture.md, src/cli/role.py, src/cli/api_grants.py).
+          Compares to our MCP tool surface (update_registry, view_entity).
+    - solution: story_sim_aog_tool_surface
+    - how: How is every read and write funneled through one command-line program?
+    - how_parent: story_sim_aog_tool_surface
+
+story_sim_aog_situational_commands:
+    - description: >
+          Players are not expected to learn the whole CLI: each turn's
+          prompt injects a core facade (check, done, find) plus only the
+          commands this role, mode and turn type need, with a rule not to
+          browse for others (glass-command-surface.md;
+          ContextBuilder._turn_mcp_tool_surface in src/orchestrator/context.py; the doc names the older _turn_command_surface).
+    - solution: story_sim_aog_tool_surface
+    - how: How does a turn's prompt list only the few commands the current moment calls for?
+    - how_parent: story_sim_aog_tool_surface
+
+story_sim_aog_subtract_not_add:
+    - description: >
+          When players misuse state, the fix is subtractive: no new
+          commands, no mini-language inside an existing command, no legacy
+          path left alive beside a new one, no prose inference in
+          deterministic code, and no extra LLM reconciliation call
+          (rejected shapes in clock-and-item-state-problem-brief.md).
+    - solution: story_sim_aog_tool_surface
+    - how: How are misused state features fixed by removing paths instead of adding new ones?
+    - how_parent: story_sim_aog_tool_surface
+
+# ---------------------------------------------------------------------------
+# Turns and handoffs
+# ---------------------------------------------------------------------------
+
+story_sim_aog_turn_handoff:
+    - description: How a turn is bounded and when play passes to a different player.
+    - how: How is a turn bounded, and when does play pass to someone else?
+    - how_parent: story_sim_aog_lessons
+
+story_sim_aog_minimize_actor_transitions:
+    - description: >
+          Every switch of player costs a fresh prompt and a rebuilt scene,
+          so work stays in the current turn when that player has authority:
+          the DM rolls a PC's check itself instead of asking for it, DM
+          turns answer several questions at once, and brief reactions go
+          to rapid-response rounds (docs/principles/minimize-actor-transitions.md).
+    - solution: story_sim_aog_turn_handoff
+    - how: How is play kept with the current player unless another player's judgment is needed?
+    - how_parent: story_sim_aog_turn_handoff
+
+story_sim_aog_verified_turn_boundary:
+    - description: >
+          A turn is staged with `glass turn begin`, closed with `glass
+          done`, and its public prose committed with `glass turn append
+          --body`; the orchestrator advances only from that committed row
+          and ignores stdout and files (docs/design/turn-loop.md,
+          src/orchestrator/runner.py, src/cli/commands/turn.py).
+    - solution: story_sim_aog_turn_handoff
+    - how: How does the orchestrator accept a turn only once the turn's closeout and prose are committed?
+    - how_parent: story_sim_aog_turn_handoff
+
+story_sim_aog_message_bus:
+    - description: >
+          Out-of-turn talk goes over a typed message bus (`glass msg <type>
+          <recipient> <body>`) with per-reader checkpoints, so players
+          coordinate without public back-and-forth turns; unknown types
+          fail with the closest valid one (docs/design/messaging.md,
+          src/cli/messages.py). Compares to our Cairn playtest relays,
+          where a player never heard the answer to their own action.
+    - solution: story_sim_aog_turn_handoff
+    - how: How do players pass notes to each other outside the public turn order?
+    - how_parent: story_sim_aog_turn_handoff
+
+story_sim_aog_atomic_action_turn:
+    - description: >
+          One action per turn, but kept whole: upkeep, movement, the
+          action, any roll and its immediate outcome all in one
+          invocation, measured in seconds of fiction, with no handoff just
+          to move dice around (docs/design/turn-loop.md "Action Scenes";
+          templates/methodologies/action-scene-player.md).
+    - solution: story_sim_short_turns
+    - how: How does a single invocation carry one action through the roll to the outcome?
+    - how_parent: story_sim_short_turns
+
+# ---------------------------------------------------------------------------
+# Scene closure
+# ---------------------------------------------------------------------------
+
+story_sim_aog_scene_closure:
+    - description: >
+          Scenes that never end: the DM keeps adding one more twist and
+          players propose continuations, because helpfulness favours
+          continuing; prompting alone does not fix it
+          (docs/design/scene-ending.md). We have no closure mechanism yet.
+    - how: How is a scene made to land instead of gaining one more twist?
+    - how_parent: story_sim_aog_lessons
+
+story_sim_aog_declared_end_and_budget:
+    - description: >
+          On entering a mode the DM pre-declares resolution conditions,
+          and the orchestrator (not the agents) counts turn and twist
+          budgets: wrap pressure at 75%, forced mode end at 100%
+          (docs/design/scene-ending.md, layers A-C).
+    - solution: story_sim_aog_scene_closure
+    - how: How do pre-declared endings plus orchestrator-counted budgets force a wrap-up?
+    - how_parent: story_sim_aog_scene_closure
+
+story_sim_aog_scene_clock_and_beats:
+    - description: >
+          Every active scene must declare a scene-specific clock and at
+          least one beat; a beat lasts at most 10 non-pass turns, at most 3
+          are live, and after 4-5 closed beats `glass beat check` says the
+          scene may close when its clock lands
+          (scene-clock-beat-tracking-proposal.md, src/cli/scene_beats.py).
+          Its verification run went from one 19-turn scene to three scenes
+          of about 7 turns (prompt-guard-ledger.md, D8 and "cinderline").
+    - solution: story_sim_aog_scene_closure
+    - how: How do a per-scene clock and turn-capped beats show when a scene can close?
+    - how_parent: story_sim_aog_scene_closure
+
+story_sim_aog_closer_vote:
+    - description: >
+          A separate invocation, biased toward ending, reads only recent
+          turns and the resolution conditions every K turns and votes
+          should_close with a confidence; above a threshold the
+          orchestrator forces the wrap (docs/design/scene-ending.md, layer
+          D; deferred there as the most expensive layer).
+    - solution: story_sim_aog_scene_closure
+    - how: How does an independent reader biased toward ending vote to wrap a scene up?
+    - how_parent: story_sim_aog_scene_closure
+
+# ---------------------------------------------------------------------------
+# Prose and voice
+# ---------------------------------------------------------------------------
+
+story_sim_aog_prose_and_voice:
+    - description: How narration stays specific to the setting and each player keeps a distinct voice over many turns.
+    - how: How does narration stay specific, and each player distinct, over hundreds of turns?
+    - how_parent: story_sim_aog_lessons
+
+story_sim_aog_resist_generic_drift:
+    - description: >
+          Treat generic fantasy as the failure state and defend in layers:
+          inject specific facts, names and lore every prompt, give each
+          player stated tastes (including hating generic drift), make the
+          DM the gatekeeper of canon, and review transcripts for slop
+          (docs/principles/resist-generic-drift.md,
+          docs/reviews/guidance.md, docs/reviews/fluent-non-compositional-prose.md).
+          Compares to our personality-from-namesake rule.
+    - solution: story_sim_aog_prose_and_voice
+    - how: How is the pull toward stock fantasy names and tropes resisted turn after turn?
+    - how_parent: story_sim_aog_prose_and_voice
+
+story_sim_aog_two_layer_prompt:
+    - description: >
+          A custom system prompt per player (role base + persona + prose
+          style, all inlined, never referenced as files) replaces the
+          default coding-agent prompt; the per-turn message carries only
+          the current situation and the exact tool call shapes
+          (docs/design/prompt-writing.md, src/orchestrator/system_prompt.py,
+          templates/prompts/, templates/styles/). After this, four distinct
+          registers reached the page (prompt-guard-ledger.md, M4).
+    - solution: story_sim_aog_prose_and_voice
+    - how: How is identity kept in a fixed system prompt while each turn's message holds only the moment?
+    - how_parent: story_sim_aog_prose_and_voice
+
+story_sim_aog_guard_ledger:
+    - description: >
+          Every prompt guard is a regression fix recorded in a ledger with
+          the failure it fixed, a cause hypothesis and a disposition
+          (relocate, keep, drop); a guard is dropped only when an upstream
+          fix removes its cause, and a fresh campaign checks whether the
+          failure returns (prompt-guard-ledger.md, PROMPT-OVERHAUL-PLAN.md).
+    - solution: story_sim_aog_prose_and_voice
+    - how: How are prompt warnings tracked so a warning can be removed once the underlying cause is fixed?
+    - how_parent: story_sim_aog_prose_and_voice

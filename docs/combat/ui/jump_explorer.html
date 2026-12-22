@@ -84,8 +84,8 @@ function targetAngle(vk,v0,d){const tm=maxAngle(vk,v0);if(dist(vk,v0,tm)<d)retur
 function simulate(o,m,T){
   let t=0,x=0,v0=0,e=o.cap;const segs=[],land=[],estore=[[0,e]];
   const refill=(dt)=>{e=Math.min(o.cap,e+o.P*dt)};
-  let n=0;
-  while(t<T&&n<20000){n++;
+  let n=0;const t0=performance.now();
+  while(t<T&&n<20000&&performance.now()-t0<200){n++;
     if(e<=1e-9){const need=(Math.min(o.relaunch,o.cap)-e)/o.P;if(!isFinite(need)||o.P<=0)break;segs.push({t0:t,t1:t+need,x0:x,vx:0,vz:0});t+=need;e=Math.min(o.relaunch,o.cap);estore.push([t,e]);continue}
     let E=o.en==='cap'?Math.min(e,o.enArg):e;if(E<=1e-9)break;
     const vk=Math.sqrt(2*E/m);
@@ -111,15 +111,17 @@ function css(v){const d=document.createElement('i');d.style.color=`var(${v})`;do
 function axes(cv,xmax,ymax,xl,yl){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
   const W=r.width,H=r.height,L=42,B=26,Tp=8,R=10,cs=getComputedStyle(document.body);c.font='11px system-ui';c.fillStyle=css('--ink');c.strokeStyle=css('--line');
   const X=v=>L+(W-L-R)*v/xmax,Y=v=>H-B-(H-B-Tp)*v/ymax;
-  const tick=(mx)=>{const raw=mx/5,p=10**Math.floor(Math.log10(raw)),s=[1,2,5,10].map(k=>k*p).find(k=>k>=raw);return s};
+  const tick=(mx)=>{if(!(mx>0)||!isFinite(mx))return 1;const raw=mx/5,p=10**Math.floor(Math.log10(raw)),s=[1,2,5,10].map(k=>k*p).find(k=>k>=raw);return s};
   const sx=tick(xmax),sy=tick(ymax);c.lineWidth=1;c.globalAlpha=.9;
   for(let v=0;v<=xmax+1e-9;v+=sx){c.beginPath();c.moveTo(X(v),Tp);c.lineTo(X(v),H-B);c.stroke();c.fillText(+v.toFixed(2),X(v)-6,H-B+14)}
   for(let v=0;v<=ymax+1e-9;v+=sy){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(+v.toFixed(2),4,Y(v)+4)}
   c.fillStyle=css('--mute');c.fillText(xl,W-R-c.measureText(xl).width,H-B-4);c.fillText(yl,L+4,Tp+10);c.globalAlpha=1;return {c,X,Y}}
 
+const LAST={};
 function draw(){
-  const m=+$('m').value,T=+$('T').value,D=+$('D').value,cs=getComputedStyle(document.body);
-  const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>o[el.dataset.f]=el.type==='number'?+el.value:el.value);opts[k]=o;
+  const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
+  const m=num('m',1,75),T=num('T',0.05,1),D=num('D',0,6),cs=getComputedStyle(document.body);
+  const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     document.querySelector(`[data-k="${k}"][data-f="angArg"]`).disabled=o.ang==='max';
     document.querySelector(`[data-k="${k}"][data-f="enArg"]`).disabled=o.en!=='cap';
     document.querySelector(`[data-k="${k}"][data-f="landArg"]`).disabled=o.land!=='stopthresh'}

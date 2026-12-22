@@ -141,10 +141,12 @@ story_sim_jump_energy_cruise:
     - description: >
           Kicks follow the chosen angle rule but spend only enough energy
           to bring the forward speed up to a cruise speed (default a
-          recreational run, 3.53 m/s), all available if that is not
-          enough. With the absorb landing nothing slows the fighter, so
-          once at cruise speed no more energy is spent and the store
-          refills. Tried in docs/combat/ui/jump_explorer.html.
+          recreational run, 3.53 m/s). At cruise speed no energy goes
+          forward: each kick is straight up, sized by a cruise hop length
+          (default: repeat the air time of the last full kick before
+          cruise, 0.30 s, 1.07 m at 600 W). Each hop costs 1/2 m vz^2 to
+          kick and again to land; the store gains P t in flight, balancing
+          at vz = 2P/(mg). Tried in docs/combat/ui/jump_explorer.html.
     - solution: story_sim_jump_energy_spent
     - how: How does a kick spend only enough to hold a cruise speed and bank the rest?
     - how_parent: story_sim_jump_energy_spent

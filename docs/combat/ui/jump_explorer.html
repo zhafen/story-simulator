@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jump explorer</title>
+<meta name="claude:search" content="Interactive physics explorer comparing two options for a fighter who travels by jumping. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted side by side. A jump simulator or calculator with four line charts.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--a:light-dark(#1f5fbf,#6ea6ff);--b:light-dark(#c4501b,#ff8a55)}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +18,7 @@ fieldset.A legend{color:var(--a)}fieldset.B legend{color:var(--b)}
 .row{display:grid;grid-template-columns:8.5em 1fr 6.5em;gap:8px;align-items:center;margin:5px 0}
 .row label{color:var(--mute);font-size:.9rem}
 select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%}
-input[disabled]{opacity:.35}
+input.idle:not(:focus){color:var(--mute);border-style:dashed}
 .sum{font-size:.88rem;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
 .sum b{color:var(--ink)}
 .shared{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px}
@@ -31,7 +32,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 </head>
 <body>
 <h1>Jump explorer</h1>
-<p class="lede">Two options side by side. A fighter starts at rest and travels by jumping. Each option sets how a kick's angle, how much energy it spends, and how the landing is handled.</p>
+<p class="lede">Two options side by side. A fighter starts at rest and travels by jumping. Each option sets how a kick's angle, how much energy it spends, and how the landing is handled. Every number can be edited; a dashed box isn't in use yet, and typing in it switches its setting on.</p>
 
 <div class="shared">
   <label>Run for <input id="T" type="number" value="1" min="0.1" step="0.1"> s</label>
@@ -123,9 +124,8 @@ function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,1),D=num('D',0,6),cs=getComputedStyle(document.body);
   const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
-    document.querySelector(`[data-k="${k}"][data-f="angArg"]`).disabled=o.ang==='max';
-    document.querySelector(`[data-k="${k}"][data-f="enArg"]`).disabled=o.en!=='cap';
-    document.querySelector(`[data-k="${k}"][data-f="landArg"]`).disabled=o.land!=='stopthresh'}
+    const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
+    idle('angArg',o.ang==='max');idle('enArg',o.en!=='cap');idle('landArg',o.land!=='stopthresh')}
   const runs={A:simulate(opts.A,m,T),B:simulate(opts.B,m,T)},col={A:css('--a'),B:css('--b')};
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;
@@ -157,7 +157,11 @@ function draw(){
   for(const k of 'AB'){const r=runs[k],tr=tReach(r,D),nl=r.land.filter(l=>l[0]<=T).length;
     $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl} landings`}
 }
-document.addEventListener('input',draw);addEventListener('resize',draw);draw();
+// Typing a number the current setting ignores switches to the setting that uses it.
+const USES={angArg:['ang','fixed'],enArg:['en','cap'],landArg:['land','stopthresh']};
+document.addEventListener('input',e=>{const el=e.target,u=USES[el.dataset.f];
+  if(u&&el.classList.contains('idle')&&isFinite(parseFloat(el.value)))document.querySelector(`[data-k="${el.dataset.k}"][data-f="${u[0]}"]`).value=u[1];
+  draw()});addEventListener('resize',draw);draw();
 </script>
 </body>
 </html>

@@ -3885,6 +3885,22 @@ owzek:
     language: Dutch
     meaning: fragment of verzekeren, "to insure"
     word: verzek
+owzek_check_in_1:
+- object:
+    type: event
+- description:
+    time: 1.0
+    value: 'Owzek''s first check-in in the sparring bout: once their reaction time
+      has passed (t_r = 0.20 s, the draft combat rules'' default), Owzek takes in
+      their surroundings and may act. Bout time t = 0.2 s (world time 1.2 s).'
+- event:
+    duration: 0.2
+    start_time: 1.0
+- event_state:
+    time: 1.0
+    value: planned
+- involved_entity: owzek
+- involved_entity: sparring_bout
 owzek_counting_house:
 - object:
     type: place
@@ -5324,6 +5340,23 @@ player:
     x: 0.0
     y: 37.0
     z: 0.0
+player_check_in_1:
+- object:
+    type: event
+- description:
+    time: 1.0
+    value: 'The player''s first check-in in the sparring bout: once their reaction
+      time has passed (t_r = 0.20 s, the draft combat rules'' default), the player
+      takes in their surroundings and may act. Bout time t = 0.2 s (world time 1.2
+      s).'
+- event:
+    duration: 0.2
+    start_time: 1.0
+- event_state:
+    time: 1.0
+    value: planned
+- involved_entity: player
+- involved_entity: sparring_bout
 relere:
 - description:
     time: 0.0
@@ -5577,6 +5610,16 @@ simulation_clock:
 sparring_bout:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The bout opens: bout time t = 0 s (world time 1 s). The player and Owzek
+      stand at their marks on the sparring ground, 6 m apart on the north-south line,
+      at rest. Nothing else has happened yet.'
+- pending_resolution:
+    answers: '["Recorded sparring_bout outcome (bout opens at t=0, world 1 s) and
+      event_state complete.\n"]'
+    is_checkpoint: false
+    time: 1.0
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -5585,6 +5628,9 @@ sparring_bout:
     time: 1.0
     value: The first sparring bout between the player and Owzek at the sparring ground,
       worked out one step at a time with the user.
+- event_state:
+    time: 1.0
+    value: complete
 - event:
     duration: 0.0
     start_time: 1.0

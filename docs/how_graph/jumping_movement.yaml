@@ -1,5 +1,6 @@
 # Jumping movement: the user's scanned design questions (2026-12-22), each
-# with its candidate answers as `solution` relations (none selected yet).
+# with its candidate answers as `solution` relations; selected (2026-12-22):
+# absorb the landing with energy, max-distance angle, all available energy.
 # Notes and derivations: docs/combat/jumping_movement.md.
 
 story_sim_jumping_movement:
@@ -22,8 +23,14 @@ story_sim_jump_landing:
     - how_parent: story_sim_jumping_movement
 
 story_sim_jump_landing_absorb_with_energy:
-    - description: Energy must be spent to absorb the landing's impact.
-    - solution: story_sim_jump_landing
+    - description: >
+          Energy must be spent to absorb the landing's impact: the downward
+          KE, 1/2 m vz^2, while the forward speed is kept. Selected
+          2026-12-22, with max-distance angles, all available energy and
+          P = 600 W (docs/combat/jump_travel.py, land_appr 'absorb').
+    - solution:
+          value: story_sim_jump_landing
+          selected: true
     - how: How does a landing cost energy to absorb the impact?
     - how_parent: story_sim_jump_landing
 
@@ -64,7 +71,9 @@ story_sim_jump_angle_max_distance:
           quadratic formula's denominator corrected from 2 to 4; 45 degrees
           from rest.
     - source_file: docs/combat/jump_angles.py::max_distance_angle
-    - solution: story_sim_jump_launch_angle
+    - solution:
+          value: story_sim_jump_launch_angle
+          selected: true
     - how: How is the angle chosen that carries a kick farthest?
     - how_parent: story_sim_jump_launch_angle
 
@@ -86,7 +95,9 @@ story_sim_jump_energy_spent:
 
 story_sim_jump_energy_all:
     - description: All available energy.
-    - solution: story_sim_jump_energy_spent
+    - solution:
+          value: story_sim_jump_energy_spent
+          selected: true
     - how: How does a kick spend all available energy?
     - how_parent: story_sim_jump_energy_spent
 

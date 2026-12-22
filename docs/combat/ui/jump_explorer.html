@@ -35,7 +35,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <p class="lede">Two options side by side. A fighter starts at rest and travels by jumping. Each option sets how a kick's angle, how much energy it spends, and how the landing is handled. Every number can be edited; a dashed box isn't in use yet, and typing in it switches its setting on.</p>
 
 <div class="shared">
-  <label>Run for <input id="T" type="number" value="1" min="0.1" step="0.1"> s</label>
+  <label>Run for <input id="T" type="number" value="2" min="0.1" step="0.1"> s</label>
   <label>Goal line <input id="D" type="number" value="6" min="0" step="0.5"> m</label>
   <label>Mass <input id="m" type="number" value="75" step="1"> kg</label>
 </div>
@@ -122,7 +122,7 @@ function axes(cv,xmax,ymax,xl,yl){const r=cv.getBoundingClientRect(),dpr=deviceP
 const LAST={};
 function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
-  const m=num('m',1,75),T=num('T',0.05,1),D=num('D',0,6),cs=getComputedStyle(document.body);
+  const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
   const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
     idle('angArg',o.ang==='max');idle('enArg',o.en!=='cap');idle('landArg',o.land!=='stopthresh')}

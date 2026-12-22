@@ -98,3 +98,29 @@ scan.
 
 Example: v_k = 2.83, v_0 = 2.0: d = 0.5 → 10.5°; d = 1.0 → 22.0°;
 d = 1.5 → 37.9° or 76.1°.
+
+## jump_move loop (second scan)
+
+Scan: `scans/jump_move_2026-12-22.jpg`. As written:
+
+    def jump_move(char: Character, angle_appr: str, energy_appr: str,
+                  land_appr: str, d_target: float):
+        # Initial jump
+        e = allocate_energy(char, energy_appr)
+        pm: ProjectileMotion = choose_launch_angle(e, angle_appr)
+        d_travelled = pm.distance
+        e_avail = land_jump(pm, char, land_appr)
+        if d_travelled <= d_target:
+            e = allocate_energy(char, energy_appr, e_avail)
+            pm = choose_launch_angle(e, angle_appr)
+            d_travelled += pm.distance
+            e_avail = land_jump(pm, char, land_appr)
+
+Intent (user, 2026-12-22): a loop that continues while the distance
+travelled is short of the target; the available energy belongs on the
+character; choose_launch_angle defines a ProjectileMotion (distance,
+landing time, how hard the landing is); land_jump uses it and the landing
+approach to set the energy for the next jump. Implemented in
+`jump_travel.py` as a `while` loop with the energy on `Character`; the
+whole-trip goal (`d_goal`) is kept apart from the per-jump target distance
+of the 'target' angle approach.

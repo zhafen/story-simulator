@@ -198,7 +198,7 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     - how_parent: scripts.build_world_viewer.build
     """
     kind = (comps.get("object") or {}).get("type")
-    if kind == "god" and "sprite" in comps:  # a body stands with its sprite centred over its position
+    if kind in ("god", "player") and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
                  "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
@@ -319,6 +319,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
+    bodies = gods | {a for a, c in world.items() if (c.get("object") or {}).get("type") == "player"}  # drawn and listed by their sprites
     placed = {a: c for a, c in world.items() if c.get("position") and not retired(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
@@ -338,13 +339,13 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     scene = []
     for a in order:
         if a in art:
-            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a], gods, world)
+            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a], bodies, world)
         else:
             scene += shape_layer(plan, a, placed[a], tablets)
     items = []
     for a, c in placed.items():
         z0 = float(c["position"].get("z") or 0)
-        if a in gods and "sprite" in c:
+        if a in bodies and "sprite" in c:
             sp = sprite_image(c["sprite"])
             x, y = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"]))
             rect = [round(v, 1) for v in (x - sp.width / 2, y - sp.height / 2, x + sp.width / 2, y + sp.height / 2)]
@@ -352,7 +353,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
         item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)}
-        if a in gods and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
+        if a in bodies and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
             sp = c["sprite"]
             item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
                              for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)]

@@ -77,10 +77,6 @@ function draw(){
  }
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
   ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
- if(sel&&sel.hop){const h=sel.hop;ctx.beginPath();ctx.arc(h.x,h.y,h.r,0,2*Math.PI);ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.stroke();
-  ctx.lineWidth=1.5*px;ctx.strokeStyle='#2b6cb0';ctx.stroke();
-  ctx.font=`bold ${14*px}px sans-serif`;ctx.textBaseline='middle';const lab=`dt = ${h.t.toFixed(2)} s`,lx=h.x+h.r*.71+4*px,ly=h.y+h.r*.71+6*px;
-  ctx.lineWidth=3*px;ctx.strokeStyle='#fff';ctx.strokeText(lab,lx,ly);ctx.fillStyle='#2b6cb0';ctx.fillText(lab,lx,ly)}
  const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px`:`100 m = ${(m*100).toFixed(0)} px`;
 }
 // Zoom about a screen point, keeping the map point under it still.
@@ -95,7 +91,6 @@ function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
 function show(i){
  sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
  $('itext').textContent=i?i.text:'Every placed thing in the save on one map. Search for anything, or tap it.';$('iid').textContent=i?'#'+i.id:'';
- $('itext').textContent+=i&&i.hop?` Jump reach with ${i.hop.e} J: ${i.hop.rm} m any way, landing ${i.hop.t} s later.`:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
  if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);

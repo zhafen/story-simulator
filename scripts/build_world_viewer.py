@@ -303,26 +303,6 @@ def retired(comps: dict) -> bool:
     return isinstance(dims, dict) and all(dims.get(k) is None for k in ("x", "y", "z"))
 
 
-def hop_reach(comps: dict, store_j: float = 300.0, mass_kg: float = 75.0, g: float = 9.81) -> dict:
-    """Return how far and how long a body's longest jump is if it spends its whole energy store.
-
-    A provisional calculation for the viewer, from docs/combat/rules.md:
-    the store becomes speed v = sqrt(2E/m), launched at 45 degrees from and
-    back to the same centre-of-mass height, so the time is 2 v sin45 / g
-    and the range v^2 / g. The store is the rules' full 300 J and the mass
-    the rules' 75 kg unless the body carries mass.value; there is no
-    energy component yet, so every body is taken to have a full store.
-
-    Components
-    ----------
-    - how: How does the viewer show where a selected body could jump with its current energy?
-    - how_parent: scripts.build_world_viewer.build
-    """
-    m = float((comps.get("mass") or {}).get("value") or mass_kg)
-    v = math.sqrt(2 * store_j / m)
-    return {"r": v * v / g, "t": 2 * v * math.sqrt(0.5) / g, "e": store_j}
-
-
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:
     """Return the whole map: drawables in drawing order, and every entity's tappable rectangle and description.
 
@@ -373,10 +353,6 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
         item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)}
-        if a in bodies:  # where it could land with its energy, drawn round it when selected
-            hop = hop_reach(c)
-            item["hop"] = {"x": round(plan.X(float(c["position"]["x"])), 1), "y": round(plan.Y(float(c["position"]["y"])), 1),
-                           "r": round(hop["r"] * plan.ppm, 2), "rm": round(hop["r"], 2), "t": round(hop["t"], 2), "e": hop["e"]}
         if a in bodies and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
             sp = c["sprite"]
             item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]

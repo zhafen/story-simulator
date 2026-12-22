@@ -136,3 +136,14 @@ story_sim_jump_stop_threshold:
     - solution: story_sim_jump_landing_stop_all
     - how: How does a full stop cost only the kinetic energy above a free allowance?
     - how_parent: story_sim_jump_landing_stop_all
+
+story_sim_jump_energy_cruise:
+    - description: >
+          All available energy until a kick can afford to bring the forward
+          speed to a cruise speed (default a recreational run, 3.53 m/s)
+          with a hop of a set air time (default 0.1 s, a running step's
+          flight phase); from then on each kick spends only that and the
+          rest stays in the store. Tried in docs/combat/ui/jump_explorer.html.
+    - solution: story_sim_jump_energy_spent
+    - how: How does a kick spend only enough to hold a cruise speed and bank the rest?
+    - how_parent: story_sim_jump_energy_spent

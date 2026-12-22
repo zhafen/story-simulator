@@ -95,3 +95,33 @@ story_sim_jump_energy_capped:
     - solution: story_sim_jump_energy_spent
     - how: How does a kick spend available energy up to a lower cap?
     - how_parent: story_sim_jump_energy_spent
+
+story_sim_jump_landing_stop_all:
+    - description: >
+          The landing stops all motion, forward included, so every jump
+          starts from rest. Three variants, tried in the jump explorer
+          (docs/combat/ui/jump_explorer.html).
+    - source_file: docs/combat/ui/jump_explorer.html
+    - solution: story_sim_jump_landing
+    - how: How does a fighter come to a full stop on touching down?
+    - how_parent: story_sim_jump_landing
+
+story_sim_jump_stop_free:
+    - description: All motion stops on landing at no energy cost.
+    - solution: story_sim_jump_landing_stop_all
+    - how: How does a full stop cost nothing?
+    - how_parent: story_sim_jump_landing_stop_all
+
+story_sim_jump_stop_paid:
+    - description: All motion stops on landing, costing the whole landing KE, 1/2 m (vx^2 + vz^2).
+    - solution: story_sim_jump_landing_stop_all
+    - how: How does a full stop cost all the kinetic energy of the fall and the run?
+    - how_parent: story_sim_jump_landing_stop_all
+
+story_sim_jump_stop_threshold:
+    - description: >
+          All motion stops on landing; landing KE up to a fixed threshold
+          is absorbed free, and the rest costs energy.
+    - solution: story_sim_jump_landing_stop_all
+    - how: How does a full stop cost only the kinetic energy above a free allowance?
+    - how_parent: story_sim_jump_landing_stop_all

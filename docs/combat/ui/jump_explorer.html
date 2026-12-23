@@ -56,7 +56,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
 <li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
 <li>Kick cost: <b>ground push</b> (default) charges the change in ground-frame kinetic energy, ½m(Δv<sub>x</sub>² + v<sub>z</sub>²) + m v₀ Δv<sub>x</sub>: the foot is planted, so the leg pushes against ground that the body is moving over at v₀ (the same in the body's frame once the Earth's energy is counted). The landing does not brake the body's forward speed. <b>Particle frame</b> charges only ½m v<sub>k</sub>², as if pushing off something moving with the body. Under ground push, max distance and target distance are found numerically.</li>
-<li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b> (ignores the angle rule): every hop has a fixed cruise air time (default 0.15 s, a jogging step's flight phase). While below the cruise speed, the forward part of each kick uses only the energy the flight gathers beyond the hop's own kick and landing, P·t − m v<sub>z</sub>², so the store stays near full while speeding up; at cruise speed each kick is straight up, and the hop length is cruise speed × air time (0.3 m at 2 m/s). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). <b>Fixed air time, spare energy forward</b>: the same hops as cruise, with no cruise speed, so every hop keeps adding the flight's spare energy forward. Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
+<li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b> (ignores the angle rule): every hop has a fixed cruise air time (default 0.15 s, a jogging step's flight phase). While below the cruise speed, the forward part of each kick uses only the energy the flight gathers beyond the hop's own kick and landing, P·t − m v<sub>z</sub>², so the store stays near full while speeding up; at cruise speed each kick is straight up, and the hop length is cruise speed × air time (0.3 m at 2 m/s). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). <b>Fixed air time, spare energy forward</b>: the same hops as cruise, with no cruise speed, so every hop keeps adding the flight's spare energy forward. <b>Fixed air time, whole store forward</b>: the same fixed-air-time hops, but each kick puts everything left in the store after the vertical part into forward speed. Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
 <li>Landing cost: <b>absorb vertical</b>: the leg soaks up the downward speed at touchdown, paid ½m v<sub>z</sub>², and the forward speed is kept (no braking).</li>
 <li>Reference lines (rough): accelerating from rest to a top speed v with time constant τ, x = v(t − τ(1 − e<sup>−t/τ</sup>)): jog 2.7 m/s (τ 0.4 s), run 5 m/s (τ 0.7 s), sprint 9.5 m/s (τ 1.2 s; elite top speed is about 12 m/s, Bolt 12.3 m/s, docs/research/gait_step_parameters.md).</li>
 <li>If a landing needs more energy than the store holds, or the store is empty when it is time to kick, the fighter stops and holds its position for the rest of the run (a sign something is off), and the summary says so.</li>
@@ -65,7 +65,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <script>
 const G=9.81;
 const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
-const EN={all:'All available',cap:'All available, up to a cap',cruise:'Just enough to reach a cruise speed',spare:'Fixed air time, spare energy forward'};
+const EN={all:'All available',cap:'All available, up to a cap',cruise:'Just enough to reach a cruise speed',spare:'Fixed air time, spare energy forward',airall:'Fixed air time, whole store forward'};
 const COST={ground:'Ground push: ½m v_k² + m v₀ Δvₓ',particle:'Particle frame: ½m v_k²'};
 const LAND={absorb:'Absorb vertical (forward kept)'};
 const DEF={A:{cost:'ground',ang:'max',angArg:45,en:'cruise',enArg:0.204,land:'absorb',P:800,cap:0.408,vc:2,air:0.15},
@@ -106,10 +106,10 @@ function simulate(o,m,T){
   while(t<T&&n<20000&&performance.now()-t0<200){n++;
     let E=o.en==='cap'?Math.min(e,o.enArg):e;
     let kick=null;  // cruise: [forward speed added, vertical speed]
-    if(o.en==='cruise'||o.en==='spare'){
+    if(o.en==='cruise'||o.en==='spare'||o.en==='airall'){
       // every hop has the fixed air time; the forward part only uses what the flight gathers beyond
       // the hop's own kick and landing, so the store stays where it is while speeding up
-      const vc=o.en==='spare'?Infinity:o.vc,vz=G*o.air/2,spare=Math.max(0,o.P*o.air-m*vz*vz),dvx=Math.min((vc-v0<1e-6?0:vc-v0),gp?-v0+Math.sqrt(v0*v0+2*spare/m):Math.sqrt(2*spare/m));
+      const vc=o.en==='cruise'?o.vc:Infinity,vz=G*o.air/2,spare=Math.max(0,o.en==='airall'?e-0.5*m*vz*vz:o.P*o.air-m*vz*vz),dvx=Math.min((vc-v0<1e-6?0:vc-v0),gp?-v0+Math.sqrt(v0*v0+2*spare/m):Math.sqrt(2*spare/m));
       if(vz<=0){stopped='cruise air time is zero; holding position';break}
       if(v0>=vc-1e-6&&!cruiseNote)cruiseNote=`cruise from ${t.toFixed(2)} s: hops of ${o.air.toFixed(2)} s air time, ${(v0*o.air).toFixed(2)} m long, ${(0.5*m*vz*vz).toFixed(0)} J kick + ${(0.5*m*vz*vz).toFixed(0)} J landing, store gains ${(o.P*o.air).toFixed(0)} J in flight`;
       E=0.5*m*(dvx*dvx+vz*vz)+(gp?m*v0*dvx:0);kick=[dvx,vz];
@@ -151,8 +151,8 @@ function draw(){
   const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
-    const fixedAir=o.en==='cruise'||o.en==='spare';  // fixed air time sets the angle itself
-    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',o.en!=='cruise'&&o.en!=='spare');}
+    const fixedAir=o.en==='cruise'||o.en==='spare'||o.en==='airall';  // fixed air time sets the angle itself
+    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',!fixedAir);}
   const runs={A:simulate(opts.A,m,T),B:simulate(opts.B,m,T)},col={A:css('--a'),B:css('--b')};
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;

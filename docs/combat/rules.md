@@ -7,7 +7,7 @@ Reference data: `docs/research/aggregated_table.md`.
 
 | Symbol | Meaning | Default (professional, 75 kg) |
 |---|---|---|
-| P | Power supply: rate energy is gathered | 1100 W (was 600 W; set 2026-12-23 so hopping reaches sprint speeds, see docs/combat/jumping_movement.md) |
+| P | Power supply: rate energy is gathered | 900 W (was 600 W, briefly 1100 W; set 2026-12-23 so hopping with the whole store forward reaches sprint speeds, see docs/combat/jumping_movement.md) |
 | E | Energy capacity: max stored energy (and so max single release) | 300 J |
 | H | Binding energy: total absorbed impact energy that defeats the entity | 1500 J (= 5 × E) |
 | t_r | Reaction time = polling period | 0.20 s |
@@ -57,7 +57,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - Collision resolution: fraction of impact energy deposited as damage vs
   converted to the target's KE (literature review in progress:
   `docs/research/collision_energy_partition.md`).
-- Does the 0.5 s pre-launch charge (300 J: 0.5 s at the old 600 W, 0.27 s at 1100 W) count, and is it visible?
+- Does the 0.5 s pre-launch charge (300 J: 0.5 s at the old 600 W, 0.33 s at 900 W) count, and is it visible?
 
 ## Working assumptions (v1, used from the 1-vs-3 encounter onward)
 - Strike timing: power-law profile x = D·(t/T)^n with n ≈ 5, so T = 5·D/v.

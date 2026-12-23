@@ -113,3 +113,13 @@ Still at your t = 2.4 s check-in: how much energy do you put into lifting and tu
 
 ### Owzek
 Sixty joules, and the eighteen to lift on top of that, so seventy-eight in all. Forty would get my shin there at the same moment as their foot, and I won't guarantee a block with no margin. A shin still arriving is no better than a knee left standing. Sixty puts it in place about two hundredths of a second early, which is enough. A hundred would buy speed I don't need and take it out of the answer I owe them. That leaves me two hundred and twenty-two, so my hundred-joule kick is fully covered with plenty in reserve. I'll write it down as seventy-eight to receive their blow and a hundred to return it.
+
+## Fifth check-in question (bout t = 2.6 s)
+
+### Narrator
+Bout time t = 2.6 s, your check-in. At t = 2.53 s the newcomer's kick met your raised shin. Both are hard surfaces, so the impact was fairly elastic: 37.5 J was lost in the collision, split evenly, 18.75 J off your binding energy and 18.75 J off theirs (each of you now 1481 of 1500 J). Your lifted leg was knocked back at 5.3 m/s and you've caught it, with no cost; it is still off the ground. Their kicking foot carried on forward at 1.8 m/s and is also still raised, about 0.75 m from you centre to centre. Your store has refilled to full, 300 J; so has theirs. You cannot yet see what they choose at this same instant. What do you want to do, how much energy do you spend on each movement, and why? (State the joules: whoever acts states the energy each movement uses.)
+
+### Owzek
+The block held, and it cost us each the same, eighteen and three quarters off both our bodies, so that part is already even. Their blow is still unanswered, though, and I said my answer would come once my foot was down. So first I'll set it down under control, square beneath me: ten joules, no more, since gravity does most of that work. Then I'll pay what I said I'd pay: one kick at their legs, a hundred joules, aimed low at the shin of the leg they're standing on, the same mark they chose for me. I'm not kicking at the foot they still have raised. Knocking aside a limb that's already spent isn't an answer, and I won't count it as one.
+
+That's a hundred and ten in all, leaving me a hundred and ninety, which I'll keep in hand with my hands up. I'm writing it down as one blow for one blow: their hundred at t = 2.25 seconds, my hundred now. Nothing more unless they open another line.

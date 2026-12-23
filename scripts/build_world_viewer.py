@@ -11,7 +11,9 @@ drawn from its position and dimensions, and the Towers from the code
 they stand for (--towers, a built infrastructure-tower page, measured by
 relere_towers.py). The page finds any entity by search or by
 #entity-id, pans and zooms to it and shows its registry description;
-tapping anything shows its description too.
+tapping anything shows its description too. The latest encounter (an
+event with check-ins, such as a sparring bout) gets a time slider that
+replays its fighters' recorded positions from save_dir/world_history/.
 
 Usage: uv run python scripts/build_world_viewer.py SAVE_DIR OUT.html \
     [--art PLACE=PNG@X,Y ...] [--towers TOWER.html] [--ppm 16] [--tilt 11]
@@ -303,6 +305,82 @@ def retired(comps: dict) -> bool:
     return isinstance(dims, dict) and all(dims.get(k) is None for k in ("x", "y", "z"))
 
 
+def raw_rows(directory: Path) -> dict[str, list[dict]]:
+    """Return every entity's component rows, in file order, from all the EC yaml files in `directory`.
+
+    Components
+    ----------
+    - how: How are an entity's repeated rows (involved entities, a position's history) read from a save?
+    - how_parent: scripts.build_world_viewer.encounter
+    """
+    out: dict[str, list[dict]] = {}
+    for f in sorted(directory.glob("*.yaml")):
+        for alias, rows in (yaml.safe_load(f.read_text()) or {}).items():
+            if isinstance(rows, list):
+                out.setdefault(alias, []).extend(r for r in rows if isinstance(r, dict))
+    return out
+
+
+def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
+    """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
+
+    An encounter is an event that other events (its check-ins) name as an
+    involved entity, such as a sparring bout. Its fighters are the bodies
+    it involves that have position rows recorded after it starts; their
+    tracks come from the save's full history (save_dir/world_history/),
+    one point per recorded position with the velocity recorded with it,
+    from the last position at or before the start to the latest recorded
+    time. Each check-in is marked at its end time (start_time + duration).
+
+    Components
+    ----------
+    - how: How does the viewer replay an encounter from its first moment to its latest?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    rows = raw_rows(save_dir / "world")
+    involved = {a: [r["involved_entity"] for r in rs if isinstance(r.get("involved_entity"), str)] for a, rs in rows.items()}
+    events = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "event" and (c.get("event") or {}).get("start_time") is not None}
+    hosts = [e for e in events if any(e in involved.get(o, []) for o in events)]
+    if not hosts:
+        return None
+    host = max(hosts, key=lambda e: float(world[e]["event"]["start_time"]))
+    start = float(world[host]["event"]["start_time"])
+    history = raw_rows(save_dir / "world_history")
+    fighters = []
+    for a in involved[host]:
+        if a not in bodies or "sprite" not in world.get(a, {}):
+            continue
+        pos = {float(r["position"]["time"]): r["position"] for r in history.get(a, []) if "position" in r and r["position"].get("time") is not None}
+        vel = {float(r["velocity"]["time"]): r["velocity"] for r in history.get(a, []) if "velocity" in r and r["velocity"].get("time") is not None}
+        times = sorted(t for t in pos if t > start)
+        if not times:
+            continue
+        before = [t for t in pos if t <= start]
+        times = ([max(before)] if before else []) + times
+        track = []
+        for t in times:
+            v = vel[max((tv for tv in vel if tv <= t), default=None)] if any(tv <= t for tv in vel) else {}
+            track.append([max(t, start), float(pos[t]["x"]), float(pos[t]["y"]),
+                          float(v.get("x") or 0), float(v.get("y") or 0), float(v.get("z") or 0)])
+        sp = sprite_image(world[a]["sprite"])
+        name = next((i["name"] for i in items if i["id"] == a), a)
+        fighters.append({"id": a, "name": name, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track})
+    if not fighters:
+        return None
+    end = max(f["track"][-1][0] for f in fighters)
+    checks = []
+    for e in sorted(events):
+        if host not in involved.get(e, []):
+            continue
+        ev = world[e]["event"]
+        t = float(ev["start_time"]) + float(ev.get("duration") or 0)
+        who = [f["name"] for f in fighters if f["id"] in involved[e]]
+        if start <= t <= end + 1e-9:
+            checks.append({"t": round(t, 6), "who": who, "state": (world[e].get("event_state") or {}).get("value")})
+    ground = next((a for a in involved[host] if (world.get(a, {}).get("object") or {}).get("type") == "place"), None)
+    return {"id": host, "start": start, "end": end, "ground": ground, "fighters": fighters, "checks": checks}
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:
     """Return the whole map: drawables in drawing order, and every entity's tappable rectangle and description.
 
@@ -333,13 +411,16 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         for a, f in fps.items():
             if a != p and a not in art and w <= (f[0] + f[2]) / 2 <= e and s <= (f[1] + f[3]) / 2 <= n:
                 inside[a] = p
-    drawn = [a for a in placed if a not in inside]
+    items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
+    enc = encounter(save_dir, world, bodies, items0)
+    moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
+    drawn = [a for a in placed if a not in inside and a not in moving]
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions")
     order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1]))  # flat grounds first, then north to south
     scene = []
     for a in order:
         if a in art:
-            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a], bodies, world)
+            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
         else:
             scene += shape_layer(plan, a, placed[a], tablets)
     items = []
@@ -362,7 +443,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
-    return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items}
+    return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
+            "plan": {"west": west, "north": north, "tilt": tilt}, "encounter": enc}
 
 
 def main() -> None:

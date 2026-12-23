@@ -8,6 +8,14 @@ description and flies to it; `#entity_id` in the URL does the same; tapping
 anything shows its registry description. Drag or one finger pans; pinch, the
 wheel or the + and − buttons zoom, from a 1 m stool up to the whole great tablet.
 
+The latest encounter (an event other events name as involved, such as the
+sparring bout) gets a time slider under the map, with play (at quarter speed),
+pause and step buttons, from its start to the latest recorded time. Its fighters
+are drawn at the slider's time from their position and velocity history in
+`world_history/`: straight between recorded contacts, with each hop's arc in
+height. It shows bout and world time, each fighter's speed and the gap between
+them, and marks each check-in on the slider.
+
 `art/` holds hand-drawn pictures of places (made by the scripts in
 `scripts/sprite_drafts/`: `owzek_room.py`, `anhes_room.py`, `dolris_room.py`,
 `instes_room.py`, `commons.py`; save their `_1x.png` here). The gods are not in

@@ -67,7 +67,7 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
  <div id="scale" aria-hidden="true"></div></div>
 <section id="tl" hidden aria-label="Encounter timeline">
  <div class="tlhead"><a id="tlname" href="#"></a><span id="tlclock" aria-live="polite"></span></div>
- <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at quarter speed" title="Play at quarter speed">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
+ <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at real time" title="Play at real time">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
   <div class="tltrack"><input id="tlr" type="range" min="0" step="0.001" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
  <p id="tlstats"></p><p id="tlchecks"></p>
 </section>
@@ -129,13 +129,13 @@ if(E){
   let txt=E.fighters.map((f,k)=>f.name+' '+fmt(st[k].speed)+' m/s').join(' · ');
   if(st.length===2)txt+=' · gap '+fmt(Math.hypot(st[0].m[0]-st[1].m[0],st[0].m[1]-st[1].m[1]))+' m (centre to centre)';
   $('tlstats').textContent=txt;draw()};
- const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play at quarter speed')};
+ const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play at real time')};
  rng.addEventListener('input',()=>{stop();setT(E.start+ +rng.value)});
  $('tlprev').onclick=()=>{stop();setT([...keys].reverse().find(k=>k<T-1e-6)??E.start)};
  $('tlnext').onclick=()=>{stop();setT(keys.find(k=>k>T+1e-6)??E.end)};
  $('tlplay').onclick=()=>{if(play){stop();return}if(T>=E.end-1e-6)setT(E.start);
   $('tlplay').textContent='❚❚';$('tlplay').setAttribute('aria-label','Pause');let last=performance.now();
-  const step=now=>{setT(T+(now-last)/1000*.25);last=now;if(T>=E.end){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};
+  const step=now=>{setT(T+(now-last)/1000);last=now;if(T>=E.end){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};
  $('tl').hidden=false;setT(E.end);
 }
 // Zoom about a screen point, keeping the map point under it still.

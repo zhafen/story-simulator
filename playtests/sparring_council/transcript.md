@@ -97,3 +97,13 @@ Bout time t = 2.0 s, your check-in. You stopped at t = 1.7 s and have stood stil
 They've crossed the line before I could name it, so the words I meant to say are already answered. I won't kick them as they land. They're inside my reach, and the opening is real, but a blow thrown at someone who's only walking in would be a debt I opened on their behalf, and I said the first blow would be theirs. I'll stay planted with my store full, turn my weight a little onto my back foot so I can give ground or answer, and keep my hands up between us.
 
 While they're still in the air I'll say it short: "You've stepped in. I'm ready to answer." Then I'll watch. If they strike, I'll answer in kind and no harder, and I'll write down whose blow came first. If they only stand there, I'll wait for them.
+
+## Fourth check-in question (bout t = 2.4 s)
+
+### Narrator
+Bout time t = 2.4 s, your check-in. Since 2.0 s you have done what you said: planted, weight onto your back foot, hands up, store full (300 J). You began speaking at 2.0 s; the whole sentence takes about two seconds, so you are partway through it, around "You've stepped in. I'm…". At your 2.2 s poll the newcomer was still in the air, coming on at 1.4 m/s, nothing new. At t = 2.25 s they touched down 0.75 m from you, centre to centre, braked to a stop, and at once began a kick at your legs. The foot has been moving for 0.15 s: it is about 0.28 m along its 1.0 m path and accelerating, now at about 3.8 m/s. If nothing changes it reaches your legs at about t = 2.53 s, 0.13 s from now, at about 7.1 m/s (about 100 J). Your next poll after this is t = 2.6 s. What do you want to do, and why?
+
+### Owzek
+I'll stop speaking where I am. They've answered the sentence before I finished it. The first blow is theirs, and I'll write it down that way: their kick, about a hundred joules, at t = 2.25 s. With my weight already on my back foot, I'll draw my front leg back and lift it, turning the shin outward to meet their foot, so that what reaches me is bone I offered, not a knee I left standing. I won't step away. Giving ground now would teach them that a kick buys space, and that isn't the price I want them to learn.
+
+Then, as soon as my foot is down again, I'll answer in kind and no harder: one kick at their legs, about a hundred joules, the same weight they spent, drawn from my store. I'll keep the rest of my store and my hands up. One blow for one blow, so the ledger stays even, and they can see exactly what their opening cost them.

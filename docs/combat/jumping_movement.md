@@ -124,3 +124,52 @@ approach to set the energy for the next jump. Implemented in
 `jump_travel.py` as a `while` loop with the energy on `Character`; the
 whole-trip goal (`d_goal`) is kept apart from the per-jump target distance
 of the 'target' angle approach.
+
+## Agreed model (2026-12-23)
+
+Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
+
+1. **Series of jumps.** Movement is a series of hops. Between leaving and
+   touching the ground the body follows simple projectile motion.
+2. **Ground contact, two phases.**
+   - *Landing:* the leg nullifies the downward speed, costing ½ m v_z²;
+     forward speed is kept (no braking). Landing rule: absorb vertical.
+   - *Launch:* foot + Earth, as one mass, push the body with v_k (body
+     frame) at θ_k, costing ½ m v_k² + m v_0 v_k cos θ_k ("ground push",
+     the change in ground-frame KE), with v_0 the forward speed kept after
+     landing and v_k including the next hop's vertical part. The
+     particle-frame cost ½ m v_k² stays only as a comparison. Negative
+     work (braking, stopping, turning, e.g. θ_k = 180°) is charged at its
+     magnitude, possibly weighted lower; otherwise a backward push would
+     gain energy.
+3. **The fighter chooses** each jump's energy and angle. Minimum air time
+   t_jump_min = 0.15 s (configurable) prevents gliding: v_z ≥ v_jump_min =
+   ½ g t_jump_min ≈ 0.74 m/s, vertical energy ≥ ½ m v_jump_min². Small hops
+   pay: smoother power use without hitting the store cap mid-flight, more
+   control over direction, and cheaper per second (kick + landing cost
+   m v_z² per hop, an average drain of m g v_z / 2).
+4. **Two bracketing approaches** (both selected):
+   - *First:* minimum-air-time hops; the forward part of each kick uses
+     only the hop's spare energy, P t − m v_z², so the store stays near
+     full ("fixed air time, spare energy forward" in the explorer).
+   - *Second:* the same until a cruise speed (default 2 m/s), then no more
+     forward energy; each hop still pays the minimum vertical hop (~20 J
+     kick + 20 J landing at 75 kg).
+   - Tried, not selected: "whole store forward" (a head start from the
+     initial 300 J, then about the same per-hop gain, store near empty).
+     The 2026-12-22 picks (max-distance angle, all available energy) are
+     superseded: under ground push they top out at v ≈ √(g h_cap) whatever
+     the power, and with a fixed air time "max distance" reduces to putting
+     the spare energy forward.
+5. **Fit.** The first seconds' acceleration matches a run at ~700 W and a
+   sprint at ~1100 W. There is no top speed (v² grows ~linearly with time:
+   700 W → 4.7 m/s at 2 s, 9.5 at 8 s; 1100 W → 6.6 at 2 s, 9.5 at 4 s,
+   13.3 at 8 s), so a cruise speed must cap it. The explorer's run/sprint
+   reference curves were rough estimates, not data (research notes:
+   recreational run 3.53 m/s, trained sprint ~9 m/s, elite ~12 m/s).
+6. **Power** P = 1100 W (`rules.md`); store cap 300 J unchanged.
+7. **Reusable phases:** projectile motion (e.g. throwing), landing (fall
+   damage: whatever the store cannot absorb hurts), launch (one-off jumps
+   as well as runs).
+8. **Open:** forward braking at landing (the deferred b setting), and so
+   stopping and turning; the fall-damage rule (damage per unabsorbed joule).

@@ -1954,6 +1954,10 @@ owzek:
     language: Dutch
     meaning: fragment of verzekeren, "to insure"
     word: verzek
+- energy:
+    store: 300.0
+    binding: 1481.25
+    time: 3.6
 owzek_check_in_1:
 - object:
     type: event
@@ -2082,8 +2086,30 @@ owzek_check_in_4:
 owzek_check_in_5:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.4 s (world 3.4 s) Owzek saw the newcomer''s kick coming
+      at their legs (foot about 0.28 m along its 1.0 m path, due at t ~ 2.53 s) and
+      stopped speaking where they were ("You''ve stepped in. I''m..."). With their
+      weight already on the back foot, they drew the front leg back, lifted it and
+      turned the shin outward to meet the foot: 60 J to move the shin (about 0.3 m,
+      4 kg, in place at t ~ 2.51 s) plus 18 J to lift the leg, 78 J in all, store
+      300 -> 222 J (full again at t = 2.487 s). They did not give ground (y = 40.062
+      m). Stated intention: once the foot is down again, answer in kind and no harder,
+      one kick of about 100 J at the newcomer''s legs, keeping the rest of the store
+      and the hands up. Contact at bout t = 2.533 s (world 3.533 s): the newcomer''s
+      100 J kick (foot 7.07 m/s, 4 kg) met Owzek''s raised, turned-out shin (lifted
+      leg, 4 kg), shin on foot, e = 0.5 (docs/combat/rules.md). Collision loss 37.5
+      J, split by 1 - e in equal parts: 18.75 J off each one''s binding energy (1500
+      -> 1481.25 J). Owzek''s leg was knocked back at 5.3 m/s; the newcomer''s foot
+      carried on at 1.8 m/s. Stopping the limbs after the hit costs nothing (for now).
+      Energy is recorded in `energy` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_5 resolved: stopped speaking; drew the front leg back,
+      lifted it and turned the shin out to meet the kick (60 J + 18 J lift = 78 J,
+      in place ~2.51 s), no ground given; intends one ~100 J answering kick at the
+      newcomer''s legs once the foot is down. Contact at t = 2.533 s recorded (18.75
+      J off each binding). Energy rows written for both."]'
     is_checkpoint: false
     time: 3.4000000000000004
 - description:
@@ -2091,11 +2117,32 @@ owzek_check_in_5:
     value: 'Owzek''s fifth check-in in the sparring bout: their next poll (every t_r
       = 0.20 s), guard raised and mid-sentence. Owzek takes in their surroundings
       and may act. Bout time t = 2.4 s (world time 3.4 s).'
+- event_state:
+    time: 3.4000000000000004
+    value: complete
 - event:
     duration: 0.2
     start_time: 3.2
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_6:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 3.6
+- description:
+    time: 3.0
+    value: 'Owzek''s sixth check-in in the sparring bout: their next poll (every t_r
+      = 0.20 s), just after the newcomer''s kick met their raised shin at t = 2.533
+      s (shin knocked back, binding 1481.25 J, store full). Owzek takes in their surroundings
+      and may act. Bout time t = 2.6 s (world time 3.6 s).'
+- event:
+    duration: 0.2
+    start_time: 3.4
 - event_state:
-    time: 3.2
+    time: 3.4000000000000004
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -3315,6 +3362,10 @@ player:
     z: 0.0
 - form:
     shape: stick figure
+- energy:
+    store: 300.0
+    binding: 1481.25
+    time: 3.6
 player_check_in_1:
 - object:
     type: event
@@ -3456,8 +3507,22 @@ player_check_in_4:
 player_check_in_5:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.4 s (world 3.4 s) the player was mid-kick at Owzek''s legs
+      (started at t = 2.25 s, contact due t ~ 2.53 s), committed, with nothing new
+      to act on: Owzek''s own t = 2.4 s choice, made at the same instant, was not
+      yet visible. The kick carried on. Store 106.5 J after the t = 2.25 s costs,
+      full again (300 J) at t = 2.465 s. Contact at bout t = 2.533 s (world 3.533
+      s): the newcomer''s 100 J kick (foot 7.07 m/s, 4 kg) met Owzek''s raised, turned-out
+      shin (lifted leg, 4 kg), shin on foot, e = 0.5 (docs/combat/rules.md). Collision
+      loss 37.5 J, split by 1 - e in equal parts: 18.75 J off each one''s binding
+      energy (1500 -> 1481.25 J). Owzek''s leg was knocked back at 5.3 m/s; the newcomer''s
+      foot carried on at 1.8 m/s. Stopping the limbs after the hit costs nothing (for
+      now). Energy is recorded in `energy` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_5 resolved: mid-kick, committed, nothing new to act
+      on; the kick carried on. Contact at t = 2.533 s recorded (18.75 J off each binding)."]'
     is_checkpoint: false
     time: 3.4000000000000004
 - description:
@@ -3465,11 +3530,32 @@ player_check_in_5:
     value: 'The player''s fifth check-in in the sparring bout: their next poll (every
       t_r = 0.20 s), mid-kick at Owzek''s legs (contact due at t ~ 2.53 s). Bout time
       t = 2.4 s (world time 3.4 s).'
+- event_state:
+    time: 3.4000000000000004
+    value: complete
 - event:
     duration: 0.2
     start_time: 3.2
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_6:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 3.6
+- description:
+    time: 3.0
+    value: 'The player''s sixth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), just after their kick met Owzek''s raised shin at t = 2.533 s
+      (foot carrying on at 1.8 m/s, binding 1481.25 J, store full). The player takes
+      in their surroundings and may act. Bout time t = 2.6 s (world time 3.6 s).'
+- event:
+    duration: 0.2
+    start_time: 3.4
 - event_state:
-    time: 3.2
+    time: 3.4000000000000004
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -3659,6 +3745,7 @@ simulation_clock:
 - world_clock: 1.2
 - world_clock: 3.2
 - world_clock: 1.0
+- world_clock: 3.6
 - world_clock: 3.0
 - world_clock: 3.4000000000000004
 - world_clock: 2.6

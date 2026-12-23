@@ -270,6 +270,38 @@ physics_components:
             value:
                 description: The mass in kilograms.
                 type: float
+    energy:
+        - description: A body's two energy pools in a fight (see
+            docs/combat/rules.md and docs/combat/jumping_movement.md). `store`
+            pays for every movement and strike ("offense"); `binding` is
+            what the body can still absorb before it is defeated
+            ("defense"). Costs are instantaneous, so a cost is recorded as
+            a row just before it and a row just after; between rows the
+            values change linearly (refill at a constant power), so a
+            reader can interpolate.
+        - component_type
+        - field:
+            store:
+                description: Energy in the store, in joules. Every action
+                    is paid from it; it refills continuously at the power P
+                    (900 W) up to the capacity E (300 J).
+                type: float
+                units: joules
+            binding:
+                description: Binding energy H remaining, in joules. Starts
+                    at 1500 J (5 E) and is depleted by absorbed collision
+                    damage; at 0 the body is defeated.
+                type: float
+                units: joules
+            time:
+                description: World time (seconds since world creation) this
+                    row holds at. Flagged time_dimension so
+                    Registry.view_current resolves the row with the highest
+                    time as the current values, the same way position does.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
 
 event_components:
     event:

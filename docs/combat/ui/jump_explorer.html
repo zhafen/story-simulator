@@ -55,7 +55,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>The store refills at the power P all the time (in the air and on the ground), up to its capacity.</li>
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
 <li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
-<li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b>: kicks follow the chosen angle rule, each spending only enough energy to bring the forward speed up to the cruise speed (all available if that is not enough). At cruise speed no more energy goes forward: each kick is straight up with a fixed cruise air time (default 0.15 s, a jogging step's flight phase), so the hop length is cruise speed × air time (0.3 m at 2 m/s). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
+<li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b> (ignores the angle rule): every hop has a fixed cruise air time (default 0.15 s, a jogging step's flight phase). While below the cruise speed, the forward part of each kick uses only the energy the flight gathers beyond the hop's own kick and landing, P·t − m v<sub>z</sub>², so the store stays near full while speeding up; at cruise speed each kick is straight up, and the hop length is cruise speed × air time (0.3 m at 2 m/s). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
 <li>Landing: <b>absorb vertical</b>: costs ½m v<sub>z</sub>², forward speed kept. <b>Stop, free</b>: all motion stops, no cost. <b>Stop, paid</b>: all motion stops, costs the whole landing KE ½m(v<sub>x</sub>² + v<sub>z</sub>²). <b>Stop, threshold</b>: all motion stops; landing KE up to the threshold is absorbed free, the rest costs energy.</li>
 <li>Reference lines (rough): accelerating from rest to a top speed v with time constant τ, x = v(t − τ(1 − e<sup>−t/τ</sup>)): jog 2.7 m/s (τ 0.4 s), run 5 m/s (τ 0.7 s), sprint 9.5 m/s (τ 1.2 s; elite top speed is about 12 m/s, Bolt 12.3 m/s, docs/research/gait_step_parameters.md).</li>
 <li>If a landing needs more energy than the store holds, or the store is empty when it is time to kick, the fighter stops and holds its position for the rest of the run (a sign something is off), and the summary says so.</li>
@@ -90,22 +90,21 @@ function simulate(o,m,T){
   const refill=(dt)=>{e=Math.min(o.cap,e+o.P*dt)};
   const angle=(vk,v0)=>o.ang==='fixed'?o.angArg*Math.PI/180:o.ang==='max'?maxAngle(vk,v0):targetAngle(vk,v0,o.angArg);
   const gain=(E)=>{const vk=Math.sqrt(2*E/m);return vk*Math.cos(angle(vk,v0))};  // forward speed a kick of E adds
-  let n=0,cruiseVz=0,cruiseNote='';const t0=performance.now();
+  let n=0,cruiseNote='';const t0=performance.now();
   while(t<T&&n<20000&&performance.now()-t0<200){n++;
     let E=o.en==='cap'?Math.min(e,o.enArg):e;
+    let kick=null;  // cruise: [forward speed added, vertical speed]
     if(o.en==='cruise'){
-      if(v0>=o.vc-1e-9){  // at cruise speed: no energy forward, a straight-up kick each hop
-        if(!cruiseVz)cruiseVz=G*o.air/2;  // fixed air time: v_z = g·t/2, hop length = v·t
-        const vz=cruiseVz;
-        if(!cruiseNote.includes('cruise from'))cruiseNote+=`cruise from ${t.toFixed(2)} s: hops of ${(2*vz/G).toFixed(2)} s air time, ${(v0*2*vz/G).toFixed(2)} m long, ${(0.5*m*vz*vz).toFixed(0)} J kick + ${(0.5*m*vz*vz).toFixed(0)} J landing, store gains ${(o.P*2*vz/G).toFixed(0)} J in flight`;
-        if(vz<=0){stopped='cruise hop size is zero; holding position';break}
-        E=0.5*m*vz*vz;
-        if(E>e+1e-9){stopped=`cruise kick at ${t.toFixed(2)} s needs ${E.toFixed(0)} J with ${e.toFixed(0)} J stored; holding position`;segs.push({t0:t,t1:Infinity,x0:x,vx:0,vz:0});break}
-      }else if(gain(e)>o.vc-v0){let lo=0,hi=e;for(let i=0;i<50;i++){const md=(lo+hi)/2;gain(md)<o.vc-v0?lo=md:hi=md}E=hi}  // just enough to reach vc
+      // every hop has the fixed air time; the forward part only uses what the flight gathers beyond
+      // the hop's own kick and landing, so the store stays where it is while speeding up
+      const vz=G*o.air/2,spare=o.P*o.air-m*vz*vz,dvx=Math.min(Math.max(0,o.vc-v0),Math.sqrt(Math.max(0,2*spare/m)));
+      if(vz<=0){stopped='cruise air time is zero; holding position';break}
+      if(v0>=o.vc-1e-9&&!cruiseNote)cruiseNote=`cruise from ${t.toFixed(2)} s: hops of ${o.air.toFixed(2)} s air time, ${(v0*o.air).toFixed(2)} m long, ${(0.5*m*vz*vz).toFixed(0)} J kick + ${(0.5*m*vz*vz).toFixed(0)} J landing, store gains ${(o.P*o.air).toFixed(0)} J in flight`;
+      E=0.5*m*(dvx*dvx+vz*vz);kick=[dvx,vz];
+      if(E>e+1e-9){stopped=`kick at ${t.toFixed(2)} s needs ${E.toFixed(0)} J with ${e.toFixed(0)} J stored; holding position`;segs.push({t0:t,t1:Infinity,x0:x,vx:0,vz:0});break}
     }
     if(E<=1e-9){stopped=`store empty at ${t.toFixed(2)} s; holding position`;break}
-    const cruising=o.en==='cruise'&&v0>=o.vc-1e-9;
-    const vk=Math.sqrt(2*E/m),th=cruising?Math.PI/2:angle(vk,v0);
+    const vk=Math.sqrt(2*E/m),th=kick?Math.atan2(kick[1],kick[0]):angle(vk,v0);
     const vx=v0+vk*Math.cos(th),vz=vk*Math.sin(th),fl=2*vz/G;
     e-=E;estore.push([t,e]);
     segs.push({t0:t,t1:t+fl,x0:x,vx,vz});

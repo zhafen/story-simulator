@@ -139,15 +139,15 @@ story_sim_jump_stop_threshold:
 
 story_sim_jump_energy_cruise:
     - description: >
-          Kicks follow the chosen angle rule but spend only enough energy
-          to bring the forward speed up to a cruise speed (default a
-          recreational run, 3.53 m/s). At cruise speed no energy goes
-          forward: each kick is straight up with a fixed cruise air time
-          (default 0.15 s, a jogging step's flight phase), so the hop
-          length scales with speed (0.3 m at 2 m/s, 20 J each way).
-          Each hop costs 1/2 m vz^2 to
-          kick and again to land; the store gains P t in flight, balancing
-          at vz = 2P/(mg). Tried in docs/combat/ui/jump_explorer.html.
+          Careful jogging. Every hop has a fixed air time (default 0.15 s,
+          a jogging step's flight phase). Below the cruise speed (default
+          2 m/s) the forward part of each kick uses only what the flight
+          gathers beyond the hop's own kick and landing, P t - m vz^2, so
+          the store stays near full while speeding up (2 m/s after two
+          hops at 600 W); at cruise speed each kick is straight up, hop
+          length = speed x air time (0.3 m at 2 m/s, 20 J kick + 20 J
+          landing vs 90 J gathered). Ignores the launch-angle rule. Tried in
+          docs/combat/ui/jump_explorer.html.
     - solution: story_sim_jump_energy_spent
     - how: How does a kick spend only enough to hold a cruise speed and bank the rest?
     - how_parent: story_sim_jump_energy_spent

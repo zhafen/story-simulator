@@ -3214,6 +3214,10 @@ owzek:
     store: 300.0
     time: 1.0
 - energy:
+    binding: 1369.05
+    store: 237.0
+    time: 3.8001
+- energy:
     binding: 1481.25
     store: 290.0
     time: 3.6001
@@ -3806,6 +3810,10 @@ owzek:
     store: 300.0
     time: 3.6112
 - energy:
+    binding: 1369.05
+    store: 300.0
+    time: 3.87
+- energy:
     binding: 1500.0
     store: 300.0
     time: 1.199
@@ -3850,6 +3858,10 @@ owzek:
     binding: 1481.25
     store: 300.0
     time: 3.719
+- energy:
+    binding: 1369.05
+    store: 300.0
+    time: 3.999
 - form:
     shape: stick figure
 - position:
@@ -3921,6 +3933,10 @@ owzek:
     y: -1.587
     z: 0.736
 - energy:
+    binding: 1369.05
+    store: 300.0
+    time: 4.0
+- energy:
     binding: 1500.0
     store: 300.0
     time: 1.3274
@@ -3957,19 +3973,24 @@ owzek:
       promises: whoever is owed, I guarantee they will be repaid.
 
       '
+- position:
+    time: 3.817
+    x: 0.0
+    y: 40.067
+    z: 1.0
 - velocity:
     time: 1.35
     x: 0.0
     y: -2.0
     z: 0.736
 - energy:
-    binding: 1500.0
-    store: 204.1
-    time: 1.35
-- energy:
     binding: 1369.05
     store: 272.0
     time: 3.8
+- energy:
+    binding: 1500.0
+    store: 204.1
+    time: 1.35
 - name_source:
     language: English
     meaning: being in debt
@@ -3979,6 +4000,11 @@ owzek:
     x: 0.0
     y: 42.462
     z: 1.0
+- velocity:
+    time: 3.817
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - energy:
     binding: 1500.0
     store: 300.0
@@ -4457,6 +4483,30 @@ owzek_check_in_6:
 owzek_check_in_7:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.8 s (world 3.8 s), just after the newcomer''s 200 J kick
+      landed in their stomach, Owzek let the 100 J kick they had started at t = 2.72
+      s run on at the energy already in it, spending nothing more on it (the answer
+      owed for the first blow). They dug the standing foot in against the 0.61 m/s
+      push: 15 J, stopped within ~0.02 s and under 1 cm (y ~ 40.067, at rest by world
+      ~ 3.817 s). They brought the left forearm down across the belly: 20 J. Store
+      272 -> 237 J at t = 2.8 s, full again at t ~ 2.87 s. They said: "That''s two
+      from you. I owe you one more, and I''ll pay it." Owzek could not see the newcomer''s
+      own t = 2.8 s choice start (simultaneous poll). Outcome at bout t ~ 3.0 s (world
+      ~ 4.0 s): Owzek''s 100 J kick at the newcomer''s standing shin, started at t
+      = 2.72 s, ran to full extension and reached nothing: the newcomer had jumped
+      back (2.633 m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding
+      back), so the gap centre to centre was about 1.28 m against the kick''s 1.05
+      m reach and the foot finished about 0.23 m short. No contact, no change of binding
+      energy (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy`
+      rows.'
+- pending_resolution:
+    answers: '["owzek_check_in_7 resolved: kick runs on (no new energy), brace 15
+      J (at rest ~3.817), forearm across the belly 20 J, spoken terms. The kick misses
+      at t ~ 3.0 s (0.23 m short). Energy rows written."]'
+    is_checkpoint: false
+    time: 3.8000000000000003
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -4469,11 +4519,37 @@ owzek_check_in_7:
       100 J kick at the newcomer''s standing shin under way since t = 2.72 s. Owzek
       takes in their surroundings and may act. Bout time t = 2.8 s (world time 3.8
       s).'
+- event_state:
+    time: 3.8000000000000003
+    value: complete
 - event:
     duration: 0.2
     start_time: 3.6
 - event_state:
     time: 3.6
+    value: planned
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_8:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 4.0
+- description:
+    time: 4.0
+    value: 'Owzek''s eighth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), as their 100 J kick finishes at full extension about 0.23 m short
+      of the newcomer, who jumped back and is still sliding away at 2.633 m/s (gap
+      ~1.28 m), forearm across the belly, store full (300 J), binding 1369.05 J. Owzek
+      takes in their surroundings and may act. Bout time t = 3.0 s (world time 4.0
+      s).'
+- event:
+    duration: 0.2
+    start_time: 3.8
+- event_state:
+    time: 3.8000000000000003
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -5667,13 +5743,17 @@ player:
     z: 1.8
     z_offset: -1.0
 - energy:
-    binding: 1481.25
-    store: 100.0
-    time: 3.6001
+    binding: 1411.15
+    store: 0.0
+    time: 3.8001
 - energy:
     binding: 1500.0
     store: 300.0
     time: 1.0
+- energy:
+    binding: 1481.25
+    store: 100.0
+    time: 3.6001
 - object:
     type: player
 - position:
@@ -5713,6 +5793,10 @@ player:
     binding: 1481.25
     store: 279.1
     time: 3.799
+- energy:
+    binding: 1411.15
+    store: 134.9
+    time: 3.949
 - energy:
     binding: 1500.0
     store: 300.0
@@ -5966,6 +6050,10 @@ player:
     y: 0.0
     z: 0.0
 - energy:
+    binding: 1411.15
+    store: 115.0
+    time: 3.95
+- energy:
     binding: 1500.0
     store: 206.2
     time: 1.2
@@ -5994,6 +6082,10 @@ player:
     binding: 1500.0
     store: 300.0
     time: 1.3042
+- energy:
+    binding: 1411.15
+    store: 159.1
+    time: 3.999
 - position:
     time: 1.35
     x: 0.0
@@ -6004,6 +6096,10 @@ player:
     x: 0.0
     y: 1.4
     z: 0.736
+- energy:
+    binding: 1411.15
+    store: 160.0
+    time: 4.0
 - energy:
     binding: 1500.0
     store: 300.0
@@ -6018,6 +6114,11 @@ player:
     store: 259.7
     time: 1.35
 - position:
+    time: 3.8
+    x: 0.0
+    y: 39.31
+    z: 1.0
+- position:
     time: 1.5
     x: 0.0
     y: 37.42
@@ -6026,6 +6127,11 @@ player:
     binding: 1500.0
     store: 300.0
     time: 1.3948
+- velocity:
+    time: 3.8
+    x: 0.0
+    y: -2.633
+    z: 0.736
 - velocity:
     time: 1.5
     x: 0.0
@@ -6040,10 +6146,20 @@ player:
     x: 0.0
     y: 37.63
     z: 1.0
+- position:
+    time: 3.95
+    x: 0.0
+    y: 38.915
+    z: 1.0
 - energy:
     binding: 1500.0
     store: 259.7
     time: 1.5
+- velocity:
+    time: 3.95
+    x: 0.0
+    y: -2.633
+    z: 0.0
 - velocity:
     time: 1.65
     x: 0.0
@@ -6502,6 +6618,28 @@ player_check_in_6:
 player_check_in_7:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.8 s (world 3.8 s), right after their kick landed in Owzek''s
+      stomach, the player jumped back with the full store, 280 J: a one-leg launch
+      off the standing leg, minimum air time 0.15 s (v_z 0.736 m/s, 20 J), the other
+      260 J backward, 2.633 m/s toward -y. Store 280 -> 0 J at t = 2.8 s. Landed at
+      t = 2.95 s, 0.395 m back (y 39.31 -> 38.915), landing 20 J: store 0 + 135 refill
+      - 20 = 115 J at t = 2.95 s; landing kept the backward speed, so still moving
+      back at 2.633 m/s (y ~ 38.783 and store 160 J at t = 3.0 s). Owzek could not
+      see it start (simultaneous poll). Outcome at bout t ~ 3.0 s (world ~ 4.0 s):
+      Owzek''s 100 J kick at the newcomer''s standing shin, started at t = 2.72 s,
+      ran to full extension and reached nothing: the newcomer had jumped back (2.633
+      m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding back), so
+      the gap centre to centre was about 1.28 m against the kick''s 1.05 m reach and
+      the foot finished about 0.23 m short. No contact, no change of binding energy
+      (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy` rows.'
+- pending_resolution:
+    answers: '["player_check_in_7 resolved: 280 J jump back (2.633 m/s toward -y,
+      landed t = 2.95 s at y 38.915, still sliding back). Owzek''s kick misses at
+      t ~ 3.0 s. Rows written."]'
+    is_checkpoint: false
+    time: 3.8000000000000003
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -6512,11 +6650,36 @@ player_check_in_7:
       t_r = 0.20 s), at the instant their 200 J kick landed in Owzek''s stomach (foot
       rebounding at 1.4 m/s, binding 1411.15 J, store 280 J). The player takes in
       their surroundings and may act. Bout time t = 2.8 s (world time 3.8 s).'
+- event_state:
+    time: 3.8000000000000003
+    value: complete
 - event:
     duration: 0.2
     start_time: 3.6
 - event_state:
     time: 3.6
+    value: planned
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_8:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 4.0
+- description:
+    time: 4.0
+    value: 'The player''s eighth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), after the jump back: landed at t = 2.95 s and still sliding back
+      at 2.633 m/s (y ~ 38.783), Owzek''s kick having finished about 0.23 m short
+      (gap ~1.28 m), store 160 J, binding 1411.15 J. The player takes in their surroundings
+      and may act. Bout time t = 3.0 s (world time 4.0 s).'
+- event:
+    duration: 0.2
+    start_time: 3.8
+- event_state:
+    time: 3.8000000000000003
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -6778,6 +6941,7 @@ simulation_clock:
 - world_clock: 3.0
 - world_clock: 3.4000000000000004
 - world_clock: 2.6
+- world_clock: 4.0
 sparring_bout:
 - object:
     type: event

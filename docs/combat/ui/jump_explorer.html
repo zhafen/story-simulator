@@ -18,7 +18,7 @@ fieldset.A legend{color:var(--a)}fieldset.B legend{color:var(--b)}
 .row{display:grid;grid-template-columns:8.5em 1fr 6.5em;gap:8px;align-items:center;margin:5px 0}
 .row label{color:var(--mute);font-size:.9rem}
 select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%}
-input.idle:not(:focus){color:var(--mute);border-style:dashed}
+input.idle:not(:focus),select.idle:not(:focus){color:var(--mute);border-style:dashed}
 .sum{font-size:.88rem;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
 .sum b{color:var(--ink)}
 .shared{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px}
@@ -151,7 +151,8 @@ function draw(){
   const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
-    idle('angArg',o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',o.en!=='cruise'&&o.en!=='spare');}
+    const fixedAir=o.en==='cruise'||o.en==='spare';  // fixed air time sets the angle itself
+    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',o.en!=='cruise'&&o.en!=='spare');}
   const runs={A:simulate(opts.A,m,T),B:simulate(opts.B,m,T)},col={A:css('--a'),B:css('--b')};
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;

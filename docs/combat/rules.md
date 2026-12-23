@@ -95,3 +95,4 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (2026-12-23).
 - Collision damage is split between the two surfaces in proportion to each
   one's 1 − e (equal parts when both have the same e) (2026-12-23).
+- Braking happens only at a ground contact; a brake costing more than the store can spend there takes what it can (keeping enough for the next hop) and the body hops on and brakes again at the next contact (2026-12-23).

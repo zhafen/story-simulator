@@ -57,7 +57,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
 <li>Kick cost: <b>ground push</b> (default) charges the change in ground-frame kinetic energy, ½m(Δv<sub>x</sub>² + v<sub>z</sub>²) + m v₀ Δv<sub>x</sub>: the foot is planted, so the leg pushes against ground that the body is moving over at v₀ (the same in the body's frame once the Earth's energy is counted). The landing does not brake the body's forward speed. <b>Particle frame</b> charges only ½m v<sub>k</sub>², as if pushing off something moving with the body. Under ground push, max distance and target distance are found numerically.</li>
 <li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b> (ignores the angle rule): every hop has a fixed cruise air time (default 0.15 s, a jogging step's flight phase). While below the cruise speed, the forward part of each kick uses only the energy the flight gathers beyond the hop's own kick and landing, P·t − m v<sub>z</sub>², so the store stays near full while speeding up; at cruise speed each kick is straight up, and the hop length is cruise speed × air time (0.3 m at 2 m/s). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). <b>Fixed air time, spare energy forward</b>: the same hops as cruise, with no cruise speed, so every hop keeps adding the flight's spare energy forward. Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
-<li>Landing: <b>absorb vertical</b>: costs ½m v<sub>z</sub>², forward speed kept. <b>Stop, free</b>: all motion stops, no cost. <b>Stop, paid</b>: all motion stops, costs the whole landing KE ½m(v<sub>x</sub>² + v<sub>z</sub>²). <b>Stop, threshold</b>: all motion stops; landing KE up to the threshold is absorbed free, the rest costs energy.</li>
+<li>Landing cost: <b>absorb vertical</b>: the leg soaks up the downward speed at touchdown, paid ½m v<sub>z</sub>², and the forward speed is kept (no braking).</li>
 <li>Reference lines (rough): accelerating from rest to a top speed v with time constant τ, x = v(t − τ(1 − e<sup>−t/τ</sup>)): jog 2.7 m/s (τ 0.4 s), run 5 m/s (τ 0.7 s), sprint 9.5 m/s (τ 1.2 s; elite top speed is about 12 m/s, Bolt 12.3 m/s, docs/research/gait_step_parameters.md).</li>
 <li>If a landing needs more energy than the store holds, or the store is empty when it is time to kick, the fighter stops and holds its position for the rest of the run (a sign something is off), and the summary says so.</li>
 </ul></details>
@@ -67,16 +67,16 @@ const G=9.81;
 const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
 const EN={all:'All available',cap:'All available, up to a cap',cruise:'Just enough to reach a cruise speed',spare:'Fixed air time, spare energy forward'};
 const COST={ground:'Ground push: ½m v_k² + m v₀ Δvₓ',particle:'Particle frame: ½m v_k²'};
-const LAND={absorb:'Absorb vertical (forward kept)',stopfree:'Stop all motion, free',stoppaid:'Stop all motion, paid',stopthresh:'Stop all motion, threshold'};
-const DEF={A:{cost:'ground',ang:'max',angArg:45,en:'cruise',enArg:0.204,land:'absorb',landArg:0.136,P:600,cap:0.408,vc:2,air:0.15},
-           B:{cost:'ground',ang:'max',angArg:45,en:'spare',enArg:0.204,land:'absorb',landArg:0.136,P:600,cap:0.408,vc:2,air:0.15}};
+const LAND={absorb:'Absorb vertical (forward kept)'};
+const DEF={A:{cost:'ground',ang:'max',angArg:45,en:'cruise',enArg:0.204,land:'absorb',P:600,cap:0.408,vc:2,air:0.15},
+           B:{cost:'ground',ang:'max',angArg:45,en:'spare',enArg:0.204,land:'absorb',P:600,cap:0.408,vc:2,air:0.15}};
 const $=id=>document.getElementById(id);
 function sel(o,v){return Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
 function panel(k){const d=DEF[k];return `<fieldset class="${k}"><legend>Option ${k}</legend>
 <div class="row"><label>Kick cost</label><select data-k="${k}" data-f="cost">${sel(COST,d.cost)}</select><span></span></div>
 <div class="row"><label>Launch angle</label><select data-k="${k}" data-f="ang">${sel(ANG,d.ang)}</select><input data-k="${k}" data-f="angArg" type="number" step="any" value="${d.angArg}" title="angle (deg) or target distance (m)"></div>
 <div class="row"><label>Energy spent</label><select data-k="${k}" data-f="en">${sel(EN,d.en)}</select><input data-k="${k}" data-f="enArg" type="number" step="any" value="${d.enArg}" title="cap, h = E/mg (m)"></div>
-<div class="row"><label>Landing</label><select data-k="${k}" data-f="land">${sel(LAND,d.land)}</select><input data-k="${k}" data-f="landArg" type="number" step="any" value="${d.landArg}" title="free-absorb threshold, h = E/mg (m)"></div>
+<div class="row"><label>Landing cost</label><select data-k="${k}" data-f="land">${sel(LAND,d.land)}</select><span></span></div>
 <div class="row"><label>Power (W)</label><input data-k="${k}" data-f="P" type="number" step="any" value="${d.P}"><span></span></div>
 <div class="row"><label>Store cap h (m)</label><input data-k="${k}" data-f="cap" type="number" step="any" value="${d.cap}"><span></span></div>
 <div class="row"><label>Cruise speed (m/s)</label><input data-k="${k}" data-f="vc" type="number" step="any" value="${d.vc}" title="cruise speed; default a recreational run, 3.53 m/s"><span></span></div>
@@ -122,8 +122,7 @@ function simulate(o,m,T){
     segs.push({t0:t,t1:t+fl,x0:x,vx,vz});
     refill(fl);t+=fl;x+=vx*fl;estore.push([t,e]);
     let cost=0;
-    if(o.land==='absorb'){cost=0.5*m*vz*vz;v0=vx}
-    else{const ke=0.5*m*(vx*vx+vz*vz);cost=o.land==='stopfree'?0:o.land==='stoppaid'?ke:Math.max(0,ke-o.landArg);v0=0}
+    cost=0.5*m*vz*vz;v0=vx;  // absorb the vertical speed; forward speed kept
     land.push([t,x]);
     if(cost>e+1e-9){stopped=`landing at ${t.toFixed(2)} s needed ${cost.toFixed(0)} J with ${e.toFixed(0)} J stored; holding position`;segs.push({t0:t,t1:Infinity,x0:x,vx:0,vz:0});break}
     e-=cost;estore.push([t,e]);
@@ -150,9 +149,9 @@ function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
   const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
-    o.h=o.cap;for(const f of ['enArg','landArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
+    o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
-    idle('angArg',o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',o.en!=='cruise'&&o.en!=='spare');idle('landArg',o.land!=='stopthresh')}
+    idle('angArg',o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',o.en!=='cruise'&&o.en!=='spare');}
   const runs={A:simulate(opts.A,m,T),B:simulate(opts.B,m,T)},col={A:css('--a'),B:css('--b')};
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;
@@ -187,7 +186,7 @@ function draw(){
     $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl} landings${r.stopped?'<br>Note: '+r.stopped:''}`}
 }
 // Typing a number the current setting ignores switches to the setting that uses it.
-const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise'],landArg:['land','stopthresh']};
+const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise']};
 document.addEventListener('input',e=>{const el=e.target,u=USES[el.dataset.f];
   if(u&&el.classList.contains('idle')&&isFinite(parseFloat(el.value)))document.querySelector(`[data-k="${el.dataset.k}"][data-f="${u[0]}"]`).value=u[1];
   draw()});addEventListener('resize',draw);draw();

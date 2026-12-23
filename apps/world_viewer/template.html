@@ -68,7 +68,7 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 <section id="tl" hidden aria-label="Encounter timeline">
  <div class="tlhead"><a id="tlname" href="#"></a><span id="tlclock" aria-live="polite"></span></div>
  <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at real time" title="Play at real time">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
-  <div class="tltrack"><input id="tlr" type="range" min="0" step="0.001" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
+  <div class="tltrack"><input id="tlr" type="range" min="0" step="0.1" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
  <p id="tlstats"></p><p id="tlchecks"></p>
 </section>
 <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
@@ -131,8 +131,8 @@ if(E){
   $('tlstats').textContent=txt;draw()};
  const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play at real time')};
  rng.addEventListener('input',()=>{stop();setT(E.start+ +rng.value)});
- $('tlprev').onclick=()=>{stop();setT([...keys].reverse().find(k=>k<T-1e-6)??E.start)};
- $('tlnext').onclick=()=>{stop();setT(keys.find(k=>k>T+1e-6)??E.end)};
+ $('tlprev').onclick=()=>{stop();setT(E.start+Math.ceil((T-E.start)/.1-1-1e-6)*.1)};
+ $('tlnext').onclick=()=>{stop();setT(E.start+Math.floor((T-E.start)/.1+1+1e-6)*.1)};
  $('tlplay').onclick=()=>{if(play){stop();return}if(T>=E.end-1e-6)setT(E.start);
   $('tlplay').textContent='❚❚';$('tlplay').setAttribute('aria-label','Pause');let last=performance.now();
   const step=now=>{setT(T+(now-last)/1000);last=now;if(T>=E.end){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};

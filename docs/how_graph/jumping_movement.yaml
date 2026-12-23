@@ -59,6 +59,7 @@ story_sim_jump_landing_absorb_with_energy:
               First selected 2026-12-22, confirmed 2026-12-23 as the
               explorer's landing rule 'absorb vertical'.
     - how: How does a landing cost energy to absorb the impact?
+    - option_how_allowed: true
     - how_parent: story_sim_jump_landing
 
 story_sim_jump_fall_damage:
@@ -101,7 +102,6 @@ story_sim_jump_forward_braking_same_cost:
               stopping and turning are charged the same way as speeding
               up: muscles pay for braking too, and a backward push must
               not gain energy.
-    - how: How is braking at touchdown charged with the same energy change as a push?
     - how_parent: story_sim_jump_forward_braking
 
 story_sim_jump_forward_braking_weighted:
@@ -114,7 +114,6 @@ story_sim_jump_forward_braking_weighted:
           note: >-
               Braking costs the full magnitude, no
               discount for muscles.
-    - how: How is slowing down charged at a discount to speeding up?
     - how_parent: story_sim_jump_forward_braking
 
 story_sim_jump_landing_energy_past_threshold:
@@ -124,13 +123,11 @@ story_sim_jump_landing_energy_past_threshold:
     - solution:
           value: story_sim_jump_landing
           note: 'Absorb vertical charges every landing, not only hard ones.'
-    - how: How does a hard landing past a threshold cost energy?
     - how_parent: story_sim_jump_landing
 
 story_sim_jump_landing_bounce:
     - description: The landing bounces, with a coefficient of restitution.
     - solution: story_sim_jump_landing
-    - how: How does a landing bounce back with a coefficient of restitution?
     - how_parent: story_sim_jump_landing
 
 story_sim_jump_landing_free:
@@ -138,7 +135,6 @@ story_sim_jump_landing_free:
     - solution:
           value: story_sim_jump_landing
           note: 'A free landing lets hops of any size cost only their kick.'
-    - how: How does a landing cost no energy?
     - how_parent: story_sim_jump_landing
 
 story_sim_jump_landing_stop_all:
@@ -151,6 +147,7 @@ story_sim_jump_landing_stop_all:
               Removed from the explorer as duplicates of forward braking
               (see story_sim_jump_forward_braking).
     - how: How does a fighter come to a full stop on touching down?
+    - option_how_allowed: true
     - how_parent: story_sim_jump_landing
 
 story_sim_jump_stop_free:
@@ -158,7 +155,6 @@ story_sim_jump_stop_free:
     - solution:
           value: story_sim_jump_landing_stop_all
           note: 'Removed from the explorer with the other full-stop variants.'
-    - how: How does a full stop cost nothing?
     - how_parent: story_sim_jump_landing_stop_all
 
 story_sim_jump_stop_paid:
@@ -168,7 +164,6 @@ story_sim_jump_stop_paid:
     - solution:
           value: story_sim_jump_landing_stop_all
           note: 'Removed from the explorer with the other full-stop variants.'
-    - how: How does a full stop cost all the kinetic energy of the fall and the run?
     - how_parent: story_sim_jump_landing_stop_all
 
 story_sim_jump_stop_threshold:
@@ -178,7 +173,6 @@ story_sim_jump_stop_threshold:
     - solution:
           value: story_sim_jump_landing_stop_all
           note: 'Removed from the explorer with the other full-stop variants.'
-    - how: How does a full stop cost only the kinetic energy above a free allowance?
     - how_parent: story_sim_jump_landing_stop_all
 
 story_sim_jump_launch:
@@ -209,7 +203,6 @@ story_sim_jump_kick_ground_push:
               Chosen as the explorer's kick cost 'ground push': speeding
               up gets dearer as speed grows, as it should for a planted
               foot.
-    - how: How is a kick charged for pushing against ground the body moves over?
     - how_parent: story_sim_jump_launch
 
 story_sim_jump_kick_particle_frame:
@@ -221,7 +214,6 @@ story_sim_jump_kick_particle_frame:
           note: >-
               Kept only as a comparison: speeding up then gets no dearer
               as speed grows.
-    - how: How is a kick charged as if pushing off something moving along with the body?
     - how_parent: story_sim_jump_launch
 
 story_sim_jump_hop_choice:
@@ -261,13 +253,11 @@ story_sim_jump_angle_min_air_time:
           note: >-
               With a fixed air time the max-distance choice reduces to
               this: put the spare energy forward.
-    - how: How does the angle follow from a fixed vertical hop plus the forward share?
     - how_parent: story_sim_jump_launch_angle
 
 story_sim_jump_angle_fixed:
     - description: A fixed kick angle.
     - solution: story_sim_jump_launch_angle
-    - how: How is a kick launched at a fixed angle?
     - how_parent: story_sim_jump_launch_angle
 
 story_sim_jump_angle_max_distance:
@@ -286,7 +276,6 @@ story_sim_jump_angle_max_distance:
               push, max distance with all available energy tops out at v ~
               sqrt(g h_cap) whatever the power, and with a fixed air time
               the choice reduces to putting the spare energy forward.
-    - how: How is the angle chosen that carries a kick farthest?
     - how_parent: story_sim_jump_launch_angle
 
 story_sim_jump_angle_target_distance:
@@ -299,7 +288,6 @@ story_sim_jump_angle_target_distance:
     - solution:
           value: story_sim_jump_launch_angle
           note: 'Not for running; may serve one-off jumps.'
-    - how: How is the angle chosen that lands a kick at a target distance?
     - how_parent: story_sim_jump_launch_angle
 
 story_sim_jump_energy_spent:
@@ -325,7 +313,6 @@ story_sim_jump_energy_spare_forward:
           note: >-
               One of the three selected approaches: the middle ground,
               keeping the store near full.
-    - how: How does each kick put only the flight's spare energy into forward speed?
     - how_parent: story_sim_jump_energy_spent
 
 story_sim_jump_energy_cruise:
@@ -342,7 +329,6 @@ story_sim_jump_energy_cruise:
           note: >-
               One of the three selected approaches: caps the other
               approaches' unbounded speed.
-    - how: How does a kick spend only enough to hold a cruise speed and bank the rest?
     - how_parent: story_sim_jump_energy_spent
 
 story_sim_jump_energy_whole_store:
@@ -361,7 +347,6 @@ story_sim_jump_energy_whole_store:
           note: >-
               One of the three selected approaches: at 900 W it fits a
               sprint.
-    - how: How does each kick pour everything left in the store into forward speed?
     - how_parent: story_sim_jump_energy_spent
 
 story_sim_jump_energy_all:
@@ -373,13 +358,11 @@ story_sim_jump_energy_all:
               Selected 2026-12-22, superseded 2026-12-23: big hops waste
               the landing cost and hit the store cap mid-flight, and with
               max distance under ground push top out at v ~ sqrt(g h_cap).
-    - how: How does a kick spend all available energy?
     - how_parent: story_sim_jump_energy_spent
 
 story_sim_jump_energy_capped:
     - description: All available energy, up to a lower cap.
     - solution: story_sim_jump_energy_spent
-    - how: How does a kick spend available energy up to a lower cap?
     - how_parent: story_sim_jump_energy_spent
 
 story_sim_jump_power:
@@ -410,7 +393,6 @@ story_sim_jump_power_900w:
           note: >-
               Replaces 1100 W (docs/combat/rules.md): sprinting with the
               whole store forward needs less power.
-    - how: How do fighters get enough power to sprint with the whole store forward?
     - how_parent: story_sim_jump_power
 
 story_sim_jump_power_1100w:
@@ -423,7 +405,6 @@ story_sim_jump_power_1100w:
           note: >-
               Selected earlier on 2026-12-23, superseded the same day by
               900 W with the whole store forward.
-    - how: How do fighters get enough power to sprint on spare energy alone?
     - how_parent: story_sim_jump_power
 
 story_sim_jump_power_700w:
@@ -432,7 +413,6 @@ story_sim_jump_power_700w:
     - solution:
           value: story_sim_jump_power
           note: 'Too little for sprinting.'
-    - how: How is power set to match a run rather than a sprint?
     - how_parent: story_sim_jump_power
 
 story_sim_jump_power_600w:
@@ -445,5 +425,4 @@ story_sim_jump_power_600w:
           note: >-
               Chosen 2026-12-22 with max-distance angles and all available
               energy; superseded 2026-12-23 by 1100 W, then 900 W.
-    - how: How was power first set for the max-distance, all-energy combination?
     - how_parent: story_sim_jump_power

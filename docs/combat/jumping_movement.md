@@ -173,6 +173,6 @@ Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
 7. **Reusable phases:** projectile motion (e.g. throwing), landing (fall
    damage: whatever the store cannot absorb goes to binding energy H), launch (one-off jumps
    as well as runs).
-8. **Open:** forward braking at landing (the deferred b setting), and so
-   stopping and turning. Proposed: the same calculation, charging the
-   magnitude m v_0 Δv − ½ m Δv² (a full stop costs ½ m v_0²).
+8. **Forward braking** at landing (for stopping and turning) uses the same
+   calculation, charging the magnitude m v_0 Δv − ½ m Δv², so braking
+   costs more the faster you go and a full stop costs ½ m v_0².

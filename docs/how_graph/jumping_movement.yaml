@@ -62,7 +62,10 @@ story_sim_jump_fall_damage:
     - description: >
           If the store cannot pay a landing's 1/2 m v_z^2, the unpaid part
           hurts the character: the landing rule doubles as fall damage.
-          Open: the damage per unabsorbed joule is not yet decided.
+          The unpaid energy goes to the character's binding energy H
+          (docs/combat/rules.md), like any other damage. Decided
+          2026-12-23.
+    - source_file: docs/combat/rules.md
     - how: How does a landing too hard for the store to absorb hurt?
     - how_parent: story_sim_jump_landing_absorb_with_energy
 
@@ -74,6 +77,19 @@ story_sim_jump_forward_braking:
           pushes at launch instead.
     - how: How does touching down shed forward speed, for stopping and turning?
     - how_parent: story_sim_jump_landing_absorb_with_energy
+
+story_sim_jump_forward_braking_same_cost:
+    - description: >
+          Use the same energy calculation as the launch push: shedding
+          delta_v of forward speed at v_0 costs the magnitude of the change
+          in ground-frame KE, m v_0 delta_v - 1/2 m delta_v^2 (a full stop
+          costs 1/2 m v_0^2). Taken without the magnitude, the formula would
+          go negative and pay the character more the faster they go; with
+          it, braking costs more the faster they go. Proposed 2026-12-23,
+          not yet selected.
+    - solution: story_sim_jump_forward_braking
+    - how: How is braking at touchdown charged with the same energy change as a push?
+    - how_parent: story_sim_jump_forward_braking
 
 story_sim_jump_landing_energy_past_threshold:
     - description: >
@@ -186,8 +202,8 @@ story_sim_jump_negative_work_magnitude:
 story_sim_jump_negative_work_weighted:
     - description: >
           Charge the magnitude of the work at a lower weight than speeding
-          up, since braking muscles work eccentrically. Open: possible
-          refinement, not selected.
+          up, since braking muscles work eccentrically. Rejected
+          2026-12-23: braking costs the full magnitude.
     - solution: story_sim_jump_negative_work
     - how: How is slowing down charged at a discount to speeding up?
     - how_parent: story_sim_jump_negative_work

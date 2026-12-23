@@ -140,7 +140,7 @@ Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
      landing and v_k including the next hop's vertical part. The
      particle-frame cost ½ m v_k² stays only as a comparison. Negative
      work (braking, stopping, turning, e.g. θ_k = 180°) is charged at its
-     magnitude, possibly weighted lower; otherwise a backward push would
+     magnitude, at full weight (no discount for braking); otherwise a backward push would
      gain energy.
 3. **The fighter chooses** each jump's energy and angle. Minimum air time
    t_jump_min = 0.15 s (configurable) prevents gliding: v_z ≥ v_jump_min =
@@ -171,7 +171,8 @@ Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
    sprint ~9 m/s, elite ~12 m/s).
 6. **Power** P = 900 W (`rules.md`); store cap 300 J unchanged.
 7. **Reusable phases:** projectile motion (e.g. throwing), landing (fall
-   damage: whatever the store cannot absorb hurts), launch (one-off jumps
+   damage: whatever the store cannot absorb goes to binding energy H), launch (one-off jumps
    as well as runs).
 8. **Open:** forward braking at landing (the deferred b setting), and so
-   stopping and turning; the fall-damage rule (damage per unabsorbed joule).
+   stopping and turning. Proposed: the same calculation, charging the
+   magnitude m v_0 Δv − ½ m Δv² (a full stop costs ½ m v_0²).

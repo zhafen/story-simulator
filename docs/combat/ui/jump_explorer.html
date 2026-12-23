@@ -44,7 +44,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 
 <div class="plots">
   <figure><figcaption>Position vs time (dots are landings; dotted line is the goal; faint dashed: jogging, running, sprinting from rest)</figcaption><canvas id="cx"></canvas></figure>
-  <figure><figcaption>Path: height of the centre of mass vs position (height stretched)</figcaption><canvas id="cz"></canvas></figure>
+  <figure><figcaption>Path: height of the centre of mass vs position (equal scales on both axes)</figcaption><canvas id="cz"></canvas></figure>
   <figure><figcaption>Forward speed vs time</figcaption><canvas id="cv"></canvas></figure>
   <figure><figcaption>Energy in store vs time, as a height h = E/mg</figcaption><canvas id="ce"></canvas></figure>
 </div>
@@ -157,8 +157,10 @@ function draw(){
   g.c.restore();
   for(const k of 'AB'){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(posAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke();
     g.c.fillStyle=col[k];for(const [t,x] of r.land)if(t<=T){g.c.beginPath();g.c.arc(g.X(t),g.Y(x),2,0,7);g.c.fill()}}
-  const zmax=Math.max(0.05,opts.A.h,opts.B.h,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.1;
-  g=axes($('cz'),xmax,zmax,'x (m)','height above start (m)');
+  const zmax=Math.max(0.05,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.1;
+  // equal scales: 1 m up = 1 m across, so widen whichever axis has room to spare
+  let pxm=xmax,pzm=zmax;{const cv=$('cz'),pw=cv.getBoundingClientRect().width-52;cv.style.height=Math.min(260,Math.max(110,34+pw*2.5*zmax/xmax))+'px';const r=cv.getBoundingClientRect(),k=(r.height-26-8)/(r.width-42-10);pzm=Math.max(zmax,xmax*k);pxm=pzm/k}
+  g=axes($('cz'),pxm,pzm,'x (m)','height above start (m)');
   for(const k of 'AB'){g.c.strokeStyle=col[k];g.c.lineWidth=1.6;for(const s of runs[k].segs){if(s.t0>=T||s.vz===0)continue;g.c.beginPath();for(let i=0;i<=30;i++){const tt=Math.min(s.t1,T)-s.t0,u=tt*i/30,p=[g.X(s.x0+s.vx*u),g.Y(s.vz*u-G*u*u/2)];i?g.c.lineTo(...p):g.c.moveTo(...p)}g.c.stroke()}}
   const vmax=Math.max(0.5,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vx)))*1.1;
   g=axes($('cv'),T,vmax,'t (s)','vₓ (m/s)');

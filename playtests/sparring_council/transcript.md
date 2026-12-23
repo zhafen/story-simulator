@@ -77,3 +77,13 @@ The bout has opened: bout time t = 0 s. You and the player, a plain grey-clad hu
 I'll come forward slowly, in small hops at about two metres a second, and keep my store full the whole way. I won't spend it all to close the gap at once. A full store is credit I haven't drawn on yet, and the first thing I owe the newcomer is to show them a fight can be opened without debt. I want to reach them still able to answer whatever they choose, whether that's to strike, to step aside or to stop.
 
 So my first line in the ledger is small and plain: one short hop toward them, its cost and what it bought me. Let them watch what a step costs before they learn what a blow costs. If they spend everything to rush me, they'll see where that leaves them, and I'll write that down too.
+
+## Second check-in question (bout t = 1.6 s)
+
+### Narrator
+Bout time t = 1.6 s, your check-in. Since t = 0.2 s you have done what you said: small 0.15 s hops toward the newcomer, reaching 2 m/s by t = 0.5 s and holding it, each hop costing about 20 J to kick and 20 J to land while your store refills at 900 W. Your store is full again, about 300 J. The newcomer walked toward you at 1.4 m/s in the same small hops. At t = 1.4 s, as their foot came down, they braked to a stop (about 74 J) and now stand still, store full again, about 300 J. Centre to centre you are now 1.58 m apart: one and a half times kicking distance. A straight kick reaches about 1.05 m, a 0.9 m leg plus half a body's depth. Right now you are in the air, 0.05 s into a hop that will land at t = 1.7 s, 0.20 m closer. If you change nothing, you will touch down 1.38 m from them, still moving toward them at 2 m/s. What do you want to do, and why?
+
+### Owzek
+When my foot comes down at 1.38 metres, I'll brake and stop there, square to them, outside the reach of their kick and outside the reach of mine. They stopped to wait for me, so I'll stop to answer them. If I carry two metres a second into their range, I bring momentum I'd have to spend before I could do anything else, and I won't step into their reach owing that. Stopping costs me something too, but my store refills while I stand, and I'd rather pay that small, plain cost than borrow against a step I can't take back.
+
+Once I'm still, I'll hold my ground and wait one breath, as Anhes asked, and then say to them: "This is the edge of a kick. One more step from either of us crosses it. You choose whether we take it." I want the first blow to be theirs to open, so they know that crossing that line is a choice they made, with its cost written down.

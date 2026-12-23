@@ -67,7 +67,7 @@ const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
 const EN={all:'All available',cap:'All available, up to a cap',cruise:'Just enough to reach a cruise speed'};
 const LAND={absorb:'Absorb vertical (forward kept)',stopfree:'Stop all motion, free',stoppaid:'Stop all motion, paid',stopthresh:'Stop all motion, threshold'};
 const DEF={A:{ang:'max',angArg:45,en:'cruise',enArg:0.204,land:'absorb',landArg:0.136,P:600,cap:0.408,vc:2,hop:0},
-           B:{ang:'max',angArg:45,en:'all',enArg:0.204,land:'absorb',landArg:0.136,P:600,cap:0.408,vc:3.53,hop:0}};
+           B:{ang:'max',angArg:45,en:'all',enArg:0.204,land:'absorb',landArg:0.136,P:600,cap:0.408,vc:2,hop:0}};
 const $=id=>document.getElementById(id);
 function sel(o,v){return Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
 function panel(k){const d=DEF[k];return `<fieldset class="${k}"><legend>Option ${k}</legend>

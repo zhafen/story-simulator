@@ -81,7 +81,6 @@ def registry_url(save_dir: Path) -> str:
     Components
     ----------
     - how: How does the registrar connect to a save's schema?
-    - option_how_allowed: true
     - how_parent: story_sim_config_database
     """
     __iacs__ = {"solution of": "story_simulator_mission.concurrent_readable_registry"}

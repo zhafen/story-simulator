@@ -316,7 +316,6 @@ def _ensure_postgres_running() -> None:
     Components
     ----------
     - how: How is a reachable database guaranteed?
-    - option_how_allowed: true
     - how_parent: story_sim_core_database
     """
     __iacs__ = {"solution of": "story_simulator_mission.dev_db_bootstrap"}

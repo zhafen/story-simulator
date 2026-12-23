@@ -150,7 +150,6 @@ def start_world(
     __iacs__ = {
         "solution of": "story_simulator_mission.tool_catalog.start_world",
         "how": "How does a player open or resume a world?",
-        "option_how_allowed": True,
     }
     return core.start_world(ctx.request_context.session, save_dir, scenario_dir, client_trace_path)
 
@@ -196,7 +195,6 @@ async def advance_simulation(ctx: Context, resume_token: str | None = None, answ
     __iacs__ = {
         "solution of": "story_simulator_mission.tool_catalog.advance_simulation",
         "how": "How does the host move the story forward in time?",
-        "option_how_allowed": True,
     }
     return await core.advance_simulation(ctx.request_context.session, resume_token, answer)
 

@@ -143,8 +143,9 @@ story_sim_jump_energy_cruise:
           to bring the forward speed up to a cruise speed (default a
           recreational run, 3.53 m/s). At cruise speed no energy goes
           forward: each kick is straight up, sized by a cruise hop length
-          (default: repeat the air time of the last full kick before
-          cruise, 0.30 s, 1.07 m at 600 W). Each hop costs 1/2 m vz^2 to
+          (default: the smaller of the last kick before cruise and the
+          largest hop the store affords and sustains, vz <= 2P/(mg)).
+          Each hop costs 1/2 m vz^2 to
           kick and again to land; the store gains P t in flight, balancing
           at vz = 2P/(mg). Tried in docs/combat/ui/jump_explorer.html.
     - solution: story_sim_jump_energy_spent

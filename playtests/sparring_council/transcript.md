@@ -87,3 +87,13 @@ Bout time t = 1.6 s, your check-in. Since t = 0.2 s you have done what you said:
 When my foot comes down at 1.38 metres, I'll brake and stop there, square to them, outside the reach of their kick and outside the reach of mine. They stopped to wait for me, so I'll stop to answer them. If I carry two metres a second into their range, I bring momentum I'd have to spend before I could do anything else, and I won't step into their reach owing that. Stopping costs me something too, but my store refills while I stand, and I'd rather pay that small, plain cost than borrow against a step I can't take back.
 
 Once I'm still, I'll hold my ground and wait one breath, as Anhes asked, and then say to them: "This is the edge of a kick. One more step from either of us crosses it. You choose whether we take it." I want the first blow to be theirs to open, so they know that crossing that line is a choice they made, with its cost written down.
+
+## Third check-in question (bout t = 2.0 s)
+
+### Narrator
+Bout time t = 2.0 s, your check-in. You stopped at t = 1.7 s and have stood still since, store full (300 J); you have not yet spoken, the breath you meant to wait is not over. At t = 1.8 s the newcomer, standing 1.38 m from you, launched toward you again in small 0.15 s hops at 1.4 m/s, the same walking pace as before. They touched down and hopped again at t = 1.95 s. Right now they are in the air, centre to centre 1.10 m from you and closing at 1.4 m/s; they will land at t = 2.1 s, 0.96 m from you, inside your kicking reach (1.05 m) though not yet inside a punch's (about 0.85 m). You cannot see what they mean to do when they land. What do you want to do, and why?
+
+### Owzek
+They've crossed the line before I could name it, so the words I meant to say are already answered. I won't kick them as they land. They're inside my reach, and the opening is real, but a blow thrown at someone who's only walking in would be a debt I opened on their behalf, and I said the first blow would be theirs. I'll stay planted with my store full, turn my weight a little onto my back foot so I can give ground or answer, and keep my hands up between us.
+
+While they're still in the air I'll say it short: "You've stepped in. I'm ready to answer." Then I'll watch. If they strike, I'll answer in kind and no harder, and I'll write down whose blow came first. If they only stand there, I'll wait for them.

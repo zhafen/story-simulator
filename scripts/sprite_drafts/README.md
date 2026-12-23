@@ -26,3 +26,4 @@ palette). Run with the project venv, e.g.
 - `cast_lineup.py`: all four gods side by side, front view.
 - `gods_from_base.py`: the four gods' fronts redrawn from `base_template.py`'s front in its outline-free style, as sprite text for the pixel editor; writes `gods_from_base.png` (base plus gods at 12x and 2x).
 - `room3q.py`: shared 3/4-view helpers used by the room scripts.
+- `first_clash.py`: the first clash of the sparring bout (t = 2.53 s, the kick meeting Owzek's checking shin) as a 320 x 180 illustration upscaled x4, the fighters redrawn from their sprites in fighting poses on the sparring ground; writes `docs/combat/art/first_clash.png`.

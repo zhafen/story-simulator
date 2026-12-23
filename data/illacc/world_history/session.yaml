@@ -4091,6 +4091,27 @@ owzek_check_in_2:
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_3:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 3.0
+- description:
+    time: 3.0
+    value: Owzek's third check-in in the sparring bout. Their t = 1.8 s poll coincided
+      with the player's, so they could not yet see the newcomer's launch and held
+      still per their plan (store full). At this poll they see the player approaching
+      and may act. Bout time t = 2.0 s (world time 3.0 s).
+- event:
+    duration: 0.2
+    start_time: 2.8
+- event_state:
+    time: 2.8000000000000003
+    value: planned
+- involved_entity: owzek
+- involved_entity: sparring_bout
 owzek_counting_house:
 - object:
     type: place
@@ -5282,6 +5303,11 @@ player:
     z_offset: -1.0
 - object:
     type: player
+- position:
+    time: 2.8
+    x: 0.0
+    y: 38.68
+    z: 1.0
 - spatial_configuration:
     time: 1.0
     com_x: 0.0
@@ -5533,8 +5559,18 @@ player:
 
       .........kkkkk......'
     time: 1.0
+- velocity:
+    time: 2.8
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - form:
     shape: stick figure
+- position:
+    time: 2.95
+    x: 0.0
+    y: 38.89
+    z: 1.0
 - position:
     time: 1.0
     x: 0.0
@@ -5550,6 +5586,11 @@ player:
     x: 0.0
     y: 37.21
     z: 1.0
+- velocity:
+    time: 2.95
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - velocity:
     time: 1.35
     x: 0.0
@@ -5681,8 +5722,27 @@ player_check_in_1:
 player_check_in_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 1.8 s (world 2.8 s) the player, seeing Owzek stopped 1.38
+      m away, chose to move in: hop toward Owzek at 1.4 m/s in 0.15 s hops (multiple
+      if necessary) to just inside punching radius (taken as 0.85 m centre to centre),
+      brake on the landing that gets there, then throw a punch with 100 J (1/3 of
+      their 300 J cap). At each poll they are prepared to halt if they see an aggressive
+      action toward them or Owzek moving away. First hop from y = 38.68 m: a 93.8
+      J kick (+1.40 m/s forward, 0.736 m/s up), store 300 J -> 206.2 J. At the t =
+      1.95 s touchdown (world 2.95 s, y = 38.89 m, 1.172 m from Owzek) they absorbed
+      20 J and kicked 20.3 J to hold 1.4 m/s, store about 259.4 J. Energy store has
+      no component yet; values recorded here.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 2.8000000000000003
+- pending_resolution:
+    answers: '["player_check_in_2 resolved: began hopping toward Owzek at 1.4 m/s
+      to close to punching radius (0.85 m) and throw a 100 J punch; touchdown + kick
+      at t = 1.95 s (y = 38.89 m); positions/velocities and outcome recorded, event_state
+      complete."]'
     is_checkpoint: false
     time: 2.8000000000000003
 - description:
@@ -5690,11 +5750,31 @@ player_check_in_2:
     value: 'The player''s second check-in in the sparring bout: their next poll (every
       t_r = 0.20 s) after their stop at t = 1.4 s. The player takes in their surroundings
       and may act. Bout time t = 1.8 s (world time 2.8 s).'
+- event_state:
+    time: 2.8000000000000003
+    value: complete
 - event:
     duration: 0.2
     start_time: 2.6
 - event_state:
     time: 1.2
+    value: planned
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_3:
+- object:
+    type: event
+- description:
+    time: 3.0
+    value: 'The player''s third check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), mid-approach toward Owzek. The player takes in their surroundings
+      and may continue, halt or change course. Bout time t = 2.0 s (world time 3.0
+      s).'
+- event:
+    duration: 0.2
+    start_time: 2.8
+- event_state:
+    time: 2.8000000000000003
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -5950,6 +6030,7 @@ simulation_clock:
 - world_clock: 2.8000000000000003
 - world_clock: 1.2
 - world_clock: 1.0
+- world_clock: 3.0
 - world_clock: 2.6
 sparring_bout:
 - object:

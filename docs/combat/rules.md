@@ -86,3 +86,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   the same strike rule with an estimated effective limb mass and travel D
   (2026-12-23; e.g. a shin check: 4 kg, D ≈ 0.3 m, plus lifting against gravity).
 - The character acting states the energy each movement uses (2026-12-23).
+- Collision restitution e depends on the body part struck (2026-12-23):
+  0.5 for shins, feet, hands, forearms, knees and elbows; 0.35 for thighs,
+  upper arms and shoulders; 0.2 everywhere else (head, throat, ribs, belly,
+  groin, joints struck from the side).

@@ -265,20 +265,20 @@ story_sim_jump_angle_target_distance:
 
 story_sim_jump_energy_spent:
     - description: >
-          How much stored energy a kick spends. The first and second
-          approaches are both selected, as the bracket of the fighter's
-          behaviour.
+          How much stored energy a kick spends. Three approaches are
+          selected, spanning full sprint to cautious approach: whole store
+          forward, spare energy forward, and cruise.
     - how: How is the energy a kick spends decided?
     - how_parent: story_sim_jump_hop_choice
 
 story_sim_jump_energy_spare_forward:
     - description: >
-          First approach ("fixed air time, spare energy forward" in the
+          Second approach ("fixed air time, spare energy forward" in the
           explorer): minimum-air-time hops; the forward part of each kick
           uses only the hop's spare energy, P t - m v_z^2 (what the flight
           gathers beyond its own kick and landing), so the store stays
           near full. Has no top speed: v^2 grows about linearly with time.
-          Selected 2026-12-23, with the second approach as the bracket.
+          Selected 2026-12-23, one of the three approaches.
     - source_file: docs/combat/jumping_movement.md
     - solution:
           value: story_sim_jump_energy_spent
@@ -288,12 +288,12 @@ story_sim_jump_energy_spare_forward:
 
 story_sim_jump_energy_cruise:
     - description: >
-          Second approach: the same as the first until a cruise speed is
+          Third approach (cautious): the same as the second until a cruise speed is
           reached (default 2 m/s), then no more forward energy; each hop
           still pays the minimum vertical hop (about 20 J kick + 20 J
-          landing at 75 kg), hop length = speed x air time. Caps the first
-          approach's unbounded speed. Selected 2026-12-23, with the first
-          approach as the bracket.
+          landing at 75 kg), hop length = speed x air time. Caps the other
+          approaches' unbounded speed. Selected 2026-12-23, one of the
+          three approaches.
     - source_file: docs/combat/jumping_movement.md
     - solution:
           value: story_sim_jump_energy_spent
@@ -303,12 +303,18 @@ story_sim_jump_energy_cruise:
 
 story_sim_jump_energy_whole_store:
     - description: >
-          Whole store forward: the same minimum-air-time hops, but
+          First approach (full sprint; "fixed air time, whole store
+          forward" in the explorer): the same minimum-air-time hops, but
           everything left in the store after the vertical part goes
           forward. A head start from dumping the initial 300 J, then about
-          the same per-hop gain as the first approach, running with the
-          store near empty. Tried in the explorer; not selected.
-    - solution: story_sim_jump_energy_spent
+          the same per-hop gain as spare energy forward, running with the
+          store near empty. At 900 W it fits a sprint: 6.3 m/s at 2 s,
+          8.5 at 4 s, 11.9 at 8 s. Selected 2026-12-23, one of the three
+          approaches.
+    - source_file: docs/combat/jumping_movement.md
+    - solution:
+          value: story_sim_jump_energy_spent
+          selected: true
     - how: How does each kick pour everything left in the store into forward speed?
     - how_parent: story_sim_jump_energy_spent
 
@@ -331,11 +337,12 @@ story_sim_jump_energy_capped:
 story_sim_jump_power:
     - description: >
           The character's power P refills the store (cap 300 J,
-          unchanged) all the time. Under the first approach the first few
-          seconds' acceleration is close to a run at about 700 W and a
-          sprint at about 1100 W, but the model has no top speed (700 W:
-          4.7 m/s at 2 s, 9.5 at 8 s; 1100 W: 6.6 m/s at 2 s, 9.5 at 4 s,
-          13.3 at 8 s), so a cruise speed must cap it. The explorer's
+          unchanged) all the time. The first few seconds' acceleration is
+          close to a run at about 700 W with spare energy forward, and to a
+          sprint at 900 W with the whole store forward (or about 1100 W
+          with spare energy forward). The model has no top speed (900 W,
+          whole store forward: 6.3 m/s at 2 s, 8.5 at 4 s, 11.9 at 8 s),
+          so a cruise speed must cap it. The explorer's
           run/sprint reference curves were rough estimates, not data
           (research notes: recreational run 3.53 m/s, trained sprint about
           9 m/s, elite about 12 m/s).
@@ -344,15 +351,25 @@ story_sim_jump_power:
     - how: How much power refills a fighter's energy store?
     - how_parent: story_sim_jumping_movement
 
-story_sim_jump_power_1100w:
+story_sim_jump_power_900w:
     - description: >
-          P = 1100 W, so fighters can comfortably reach sprinting
-          acceleration. Selected 2026-12-23 (docs/combat/rules.md).
+          P = 900 W: enough to sprint when the whole store goes forward.
+          Selected 2026-12-23 (docs/combat/rules.md), replacing 1100 W.
     - source_file: docs/combat/rules.md
     - solution:
           value: story_sim_jump_power
           selected: true
-    - how: How do fighters get enough power to sprint?
+    - how: How do fighters get enough power to sprint with the whole store forward?
+    - how_parent: story_sim_jump_power
+
+story_sim_jump_power_1100w:
+    - description: >
+          P = 1100 W, sprinting acceleration with spare energy forward.
+          Selected earlier on 2026-12-23, superseded the same day by 900 W
+          with the whole store forward.
+    - source_file: docs/combat/rules.md
+    - solution: story_sim_jump_power
+    - how: How do fighters get enough power to sprint on spare energy alone?
     - how_parent: story_sim_jump_power
 
 story_sim_jump_power_700w:
@@ -366,7 +383,7 @@ story_sim_jump_power_700w:
 story_sim_jump_power_600w:
     - description: >
           P = 600 W, chosen 2026-12-22 with max-distance angles and all
-          available energy. Superseded 2026-12-23 by 1100 W.
+          available energy. Superseded 2026-12-23 (by 1100 W, then 900 W).
     - solution: story_sim_jump_power
     - how: How was power first set for the max-distance, all-energy combination?
     - how_parent: story_sim_jump_power

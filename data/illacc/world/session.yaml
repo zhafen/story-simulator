@@ -2024,8 +2024,18 @@ owzek_check_in_2:
 owzek_check_in_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.0 s (world 3.0 s) Owzek saw the newcomer hopping in toward
+      them and chose not to kick as they land: they stay planted, shift their weight
+      onto the back foot, raise their hands between them, and keep their store full
+      (300 J). They begin saying "You''ve stepped in. I''m ready to answer." (about
+      2 s of speech, t = 2.0 to 4.0 s, world 3.0 to 5.0 s). They will answer a strike
+      in kind and no harder. No change of position (y = 40.062 m, standing).'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_3 resolved: Owzek stays planted, weight back, hands
+      up, store full (300 J), begins \"You''ve stepped in. I''m ready to answer.\"
+      (t = 2.0-4.0 s); will answer a strike in kind and no harder. No position change."]'
     is_checkpoint: false
     time: 3.0
 - description:
@@ -2034,11 +2044,58 @@ owzek_check_in_3:
       with the player's, so they could not yet see the newcomer's launch and held
       still per their plan (store full). At this poll they see the player approaching
       and may act. Bout time t = 2.0 s (world time 3.0 s).
+- event_state:
+    time: 3.0
+    value: complete
 - event:
     duration: 0.2
     start_time: 2.8
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_4:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.2 s (world 3.2 s) Owzek holds as at t = 2.0 s: the newcomer
+      is still in the air, nothing new. Planted, weight back, hands up, store full
+      (300 J), still speaking ("You''ve stepped in. I''m ready to answer."). No change
+      of position.'
+- pending_resolution:
+    answers: '["owzek_check_in_4 resolved: holds as at t = 2.0 s (newcomer still in
+      the air)."]'
+    is_checkpoint: false
+    time: 3.2
+- description:
+    time: 3.0
+    value: 'Owzek''s fourth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), guard raised and mid-sentence. Owzek takes in their surroundings
+      and may act. Bout time t = 2.2 s (world time 3.2 s).'
 - event_state:
-    time: 2.8000000000000003
+    time: 3.2
+    value: complete
+- event:
+    duration: 0.2
+    start_time: 3.0
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_5:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 3.4000000000000004
+- description:
+    time: 3.0
+    value: 'Owzek''s fifth check-in in the sparring bout: their next poll (every t_r
+      = 0.20 s), guard raised and mid-sentence. Owzek takes in their surroundings
+      and may act. Bout time t = 2.4 s (world time 3.4 s).'
+- event:
+    duration: 0.2
+    start_time: 3.2
+- event_state:
+    time: 3.2
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -3012,6 +3069,11 @@ player:
     z_offset: -1.0
 - object:
     type: player
+- position:
+    time: 3.25
+    x: 0.0
+    y: 39.31
+    z: 1.0
 - spatial_configuration:
     time: 1.0
     com_x: 0.0
@@ -3246,18 +3308,13 @@ player:
 
       .........kkkkk......'
     time: 1.0
+- velocity:
+    time: 3.25
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - form:
     shape: stick figure
-- position:
-    time: 2.95
-    x: 0.0
-    y: 38.89
-    z: 1.0
-- velocity:
-    time: 2.95
-    x: 0.0
-    y: 1.4
-    z: 0.736
 player_check_in_1:
 - object:
     type: event
@@ -3332,17 +3389,87 @@ player_check_in_2:
 player_check_in_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: At bout t = 2.0 s (world 3.0 s), mid-hop, the player saw Owzek still standing
+      where they stopped (Owzek's own t = 2.0 s choice, made at the same instant,
+      is not yet visible). Neither halt condition (an aggressive action toward them,
+      or Owzek moving away) was met, so they continued the approach. At the t = 2.1
+      s touchdown (world 3.1 s, y = 39.10 m) they absorbed 20 J and kicked 20.3 J
+      to hold 1.4 m/s, store about 259.4 J (energy store has no component yet; values
+      recorded here).
+- pending_resolution:
+    answers: '["player_check_in_3 resolved: continue (Owzek seen still standing, no
+      halt condition met); touchdown + kick at t = 2.1 s (y = 39.10 m) recorded, event_state
+      complete."]'
+    is_checkpoint: false
+    time: 3.0
 - description:
     time: 3.0
     value: 'The player''s third check-in in the sparring bout: their next poll (every
       t_r = 0.20 s), mid-approach toward Owzek. The player takes in their surroundings
       and may continue, halt or change course. Bout time t = 2.0 s (world time 3.0
       s).'
+- event_state:
+    time: 3.0
+    value: complete
 - event:
     duration: 0.2
     start_time: 2.8
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_4:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.2 s (world 3.2 s), mid-hop, the player saw Owzek''s raised
+      guard and weight shifted onto the back foot, and heard "You''ve...". Treating
+      this as their cue, they switched from the planned punch to a 100 J kick at Owzek''s
+      legs, to start on touchdown. At the t = 2.25 s touchdown (world 3.25 s, y =
+      39.31 m, 0.752 m centre to centre from Owzek) they absorbed 20 J and braked
+      to a stop for 73.5 J, then started the kick with 100 J: store 300 J (refilled
+      in flight) -> 106.5 J. Kick per docs/combat/rules.md v2: constant force from
+      rest, 4 kg limb, 1.0 m travel, contact speed 7.07 m/s, duration 0.283 s, so
+      contact is due at world ~3.533 s (t ~ 2.53 s) if nothing changes. No strike
+      component exists yet; the kick is recorded here.'
+- pending_resolution:
+    answers: '["player_check_in_4 resolved: switched to a 100 J kick at Owzek''s legs;
+      touchdown + brake to a stop at t = 2.25 s (y = 39.31 m), kick started, contact
+      due world ~3.533 s."]'
+    is_checkpoint: false
+    time: 3.2
+- description:
+    time: 3.0
+    value: 'The player''s fourth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), mid-hop toward Owzek. The player takes in their surroundings
+      and may continue, halt or change course. Bout time t = 2.2 s (world time 3.2
+      s).'
 - event_state:
-    time: 2.8000000000000003
+    time: 3.2
+    value: complete
+- event:
+    duration: 0.2
+    start_time: 3.0
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_5:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 3.4000000000000004
+- description:
+    time: 3.0
+    value: 'The player''s fifth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), mid-kick at Owzek''s legs (contact due at t ~ 2.53 s). Bout time
+      t = 2.4 s (world time 3.4 s).'
+- event:
+    duration: 0.2
+    start_time: 3.2
+- event_state:
+    time: 3.2
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -3530,8 +3657,10 @@ relere_towers:
 simulation_clock:
 - world_clock: 2.8000000000000003
 - world_clock: 1.2
+- world_clock: 3.2
 - world_clock: 1.0
 - world_clock: 3.0
+- world_clock: 3.4000000000000004
 - world_clock: 2.6
 sparring_bout:
 - object:

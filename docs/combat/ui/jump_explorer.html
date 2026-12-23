@@ -43,8 +43,8 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <div class="opts" id="opts"></div>
 
 <div class="plots">
-  <figure><figcaption>Position vs time (dots are landings; dotted line is the goal; faint dashed: jogging, running, sprinting from rest; faint lines every h)</figcaption><canvas id="cx"></canvas></figure>
-  <figure><figcaption>Path: height of the centre of mass vs position (height stretched; faint grid every h, the store cap as a height)</figcaption><canvas id="cz"></canvas></figure>
+  <figure><figcaption>Position vs time (dots are landings; dotted line is the goal; faint dashed: jogging, running, sprinting from rest)</figcaption><canvas id="cx"></canvas></figure>
+  <figure><figcaption>Path: height of the centre of mass vs position (height stretched)</figcaption><canvas id="cz"></canvas></figure>
   <figure><figcaption>Forward speed vs time</figcaption><canvas id="cv"></canvas></figure>
   <figure><figcaption>Energy in store vs time, as a height h = E/mg</figcaption><canvas id="ce"></canvas></figure>
 </div>
@@ -54,7 +54,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>A kick of energy E adds speed v<sub>k</sub> = √(2E/m) at angle θ on top of the forward speed already carried. Flight time 2v<sub>k</sub>sinθ/g, from and back to the same height.</li>
 <li>The store refills at the power P all the time (in the air and on the ground), up to its capacity.</li>
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
-<li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise. The faint lines are spaced by each option's store cap h.</li>
+<li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
 <li>Energy: <b>all available</b>; <b>all available up to a cap</b>; or <b>cruise</b>: kicks follow the chosen angle rule, each spending only enough energy to bring the forward speed up to the cruise speed (all available if that is not enough). At cruise speed no more energy goes forward: each kick is straight up, so the hop path is flatter, and its size is the cruise hop length (0, the default, is the smaller of the last kick before cruise and the largest hop the fighter can afford: the last kick's air time, cut to what the store affords at the first cruise kick and to the break-even hop v<sub>z</sub> = 2P/(mg), so the default never runs the store down). Each cruise hop costs ½m v<sub>z</sub>² to kick and the same to land, while the store gains P·t<sub>air</sub>; it balances at v<sub>z</sub> = 2P/(mg). Default cruise speed: a recreational run, 3.53 m/s (docs/research/data/gait_step_parameters.yaml).</li>
 <li>Landing: <b>absorb vertical</b>: costs ½m v<sub>z</sub>², forward speed kept. <b>Stop, free</b>: all motion stops, no cost. <b>Stop, paid</b>: all motion stops, costs the whole landing KE ½m(v<sub>x</sub>² + v<sub>z</sub>²). <b>Stop, threshold</b>: all motion stops; landing KE up to the threshold is absorbed free, the rest costs energy.</li>
 <li>Reference lines (rough): accelerating from rest to a top speed v with time constant τ, x = v(t − τ(1 − e<sup>−t/τ</sup>)): jog 2.7 m/s (τ 0.4 s), run 5 m/s (τ 0.7 s), sprint 9.5 m/s (τ 1.2 s; elite top speed is about 12 m/s, Bolt 12.3 m/s, docs/research/gait_step_parameters.md).</li>
@@ -138,11 +138,6 @@ function axes(cv,xmax,ymax,xl,yl){const r=cv.getBoundingClientRect(),dpr=deviceP
   c.fillStyle=css('--mute');c.fillText(xl,W-R-c.measureText(xl).width,H-B-4);c.fillText(yl,L+4,Tp+10);c.globalAlpha=1;return {c,X,Y}}
 
 const LAST={};
-// faint lines every h (each option's store cap as a height, E/mg), in the option's colour
-function hLines(g,col,h,{vert=false,hor=true,xmax,ymax}){if(!(h>0))return;g.c.save();g.c.globalAlpha=.18;g.c.strokeStyle=col;g.c.lineWidth=1;
-  if(hor)for(let v=h,i=0;v<=ymax&&i<400;v+=h,i++){g.c.beginPath();g.c.moveTo(g.X(0),g.Y(v));g.c.lineTo(g.X(xmax),g.Y(v));g.c.stroke()}
-  if(vert)for(let v=h,i=0;v<=xmax&&i<400;v+=h,i++){g.c.beginPath();g.c.moveTo(g.X(v),g.Y(0));g.c.lineTo(g.X(v),g.Y(ymax));g.c.stroke()}
-  g.c.restore()}
 function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
@@ -154,7 +149,6 @@ function draw(){
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;
   let g=axes($('cx'),T,xmax,'t (s)','x (m)');
-  for(const k of 'AB')hLines(g,col[k],opts[k].h,{xmax:T,ymax:xmax});
   g.c.setLineDash([3,3]);g.c.strokeStyle=css('--mute');g.c.beginPath();g.c.moveTo(g.X(0),g.Y(D));g.c.lineTo(g.X(T),g.Y(D));g.c.stroke();g.c.setLineDash([]);
   // faint references, from rest: x = v(t - tau(1 - e^(-t/tau))) (Furusawa-style acceleration; rough values)
   g.c.save();g.c.beginPath();g.c.rect(g.X(0),g.Y(xmax),g.X(T)-g.X(0),g.Y(0)-g.Y(xmax));g.c.clip();
@@ -168,7 +162,6 @@ function draw(){
     g.c.fillStyle=col[k];for(const [t,x] of r.land)if(t<=T){g.c.beginPath();g.c.arc(g.X(t),g.Y(x),2,0,7);g.c.fill()}}
   const zmax=Math.max(0.05,opts.A.h,opts.B.h,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.1;
   g=axes($('cz'),xmax,zmax,'x (m)','height above start (m)');
-  for(const k of 'AB')hLines(g,col[k],opts[k].h,{vert:true,xmax,ymax:zmax});
   for(const k of 'AB'){g.c.strokeStyle=col[k];g.c.lineWidth=1.6;for(const s of runs[k].segs){if(s.t0>=T||s.vz===0)continue;g.c.beginPath();for(let i=0;i<=30;i++){const tt=Math.min(s.t1,T)-s.t0,u=tt*i/30,p=[g.X(s.x0+s.vx*u),g.Y(s.vz*u-G*u*u/2)];i?g.c.lineTo(...p):g.c.moveTo(...p)}g.c.stroke()}}
   const vmax=Math.max(0.5,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vx)))*1.1;
   g=axes($('cv'),T,vmax,'t (s)','vₓ (m/s)');

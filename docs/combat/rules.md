@@ -90,3 +90,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   0.5 for shins, feet, hands, forearms, knees and elbows; 0.35 for thighs,
   upper arms and shoulders; 0.2 everywhere else (head, throat, ribs, belly,
   groin, joints struck from the side).
+- Collision target mass: the effective mass of the body part struck, when it
+  isn't braced (e.g. a lifted leg, ⅓ of 12 kg = 4 kg), not the whole body
+  (2026-12-23).
+- Collision damage is split between the two surfaces in proportion to each
+  one's 1 − e (equal parts when both have the same e) (2026-12-23).

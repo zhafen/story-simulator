@@ -82,3 +82,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - Strikes: constant force from rest over limb travel D (punch 0.7 m, kick 1.0 m),
   limb mass 4 kg: contact speed v = √(2E/4), time T = 2D/v (200 J: punch 0.14 s,
   kick 0.20 s). Damage/knockback as in v1 (e = 0.2).
+- Any limb movement (blocks, checks, guards), not only punches and kicks, uses
+  the same strike rule with an estimated effective limb mass and travel D
+  (2026-12-23; e.g. a shin check: 4 kg, D ≈ 0.3 m, plus lifting against gravity).
+- The character acting states the energy each movement uses (2026-12-23).

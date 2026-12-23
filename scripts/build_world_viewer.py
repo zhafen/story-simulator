@@ -330,7 +330,10 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     tracks come from the save's full history (save_dir/world_history/),
     one point per recorded position with the velocity recorded with it,
     from the last position at or before the start to the latest recorded
-    time. Each check-in is marked at its end time (start_time + duration).
+    time. Each fighter's `energy` rows (store and binding, J) come from the
+    same history, for the energy bars; the latest of either kind of row
+    sets the end. Fighters are ordered by y at the start, lowest first.
+    Each check-in is marked at its end time (start_time + duration).
 
     Components
     ----------
@@ -364,10 +367,16 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
                           float(v.get("x") or 0), float(v.get("y") or 0), float(v.get("z") or 0)])
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
-        fighters.append({"id": a, "name": name, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track})
+        energy = sorted([float(r["energy"]["time"]), float(r["energy"]["store"]), float(r["energy"]["binding"])]
+                        for r in history.get(a, []) if "energy" in r and r["energy"].get("time") is not None)
+        fighters.append({"id": a, "name": name, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,
+                         "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)
+                                    if t > start or k + 1 == len(energy) or energy[k + 1][0] > start]})
     if not fighters:
         return None
-    end = max(f["track"][-1][0] for f in fighters)
+    # The fighter further south (lower y at the start) is drawn on the left of the energy bars.
+    fighters.sort(key=lambda f: f["track"][0][2])
+    end = max(max(f["track"][-1][0], f["energy"][-1][0] if f["energy"] else start) for f in fighters)
     checks = []
     for e in sorted(events):
         if host not in involved.get(e, []):

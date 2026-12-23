@@ -30,7 +30,18 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
 .zoom button{width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);color:var(--ink);font:700 22px/1 Inter,sans-serif;box-shadow:0 2px 6px #0006}
 .zoom button.txt{font-size:12px}
-#scale{position:absolute;left:10px;bottom:10px;background:#10141fcc;color:var(--ink);font:12px Inter,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
+#scale{position:absolute;left:10px;top:10px;background:#10141fcc;color:var(--ink);font:12px Inter,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
+/* Each fighter's energy pools during the encounter, in the map's bottom corners. */
+.en{position:absolute;bottom:8px;width:min(190px,calc(50% - 14px));background:#10141fd9;border:2px solid var(--card);box-shadow:0 0 0 2px var(--deep);padding:5px 8px 6px;pointer-events:none;font:12px/1.2 Inter,sans-serif;color:var(--ink)}
+.en[hidden]{display:none}
+.en.l{left:8px}.en.r{right:8px}
+.en b{display:block;font:700 15px/1.1 "Pixelify Sans",monospace;color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.en .row{display:flex;white-space:nowrap;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;margin-top:2px}
+.en .row span:first-child{color:var(--soft)}.en .row span+span{font-size:11px}
+.en .bar{height:10px;background:var(--deep);border:1px solid #3a5482;position:relative}
+.en .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
+.en .bar.d i{background:var(--ink)}
+.en .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#10141f 9% 10%)}
 #tl{background:var(--card);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
 #tl[hidden]{display:none}
 .tlhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
@@ -64,7 +75,8 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 <nav class="chips" id="chips" aria-label="Jump to"></nav>
 <div id="wrap"><canvas id="map" role="img" aria-label="Map of Relere in a 3/4 view"></canvas>
  <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
- <div id="scale" aria-hidden="true"></div></div>
+ <div id="scale" aria-hidden="true"></div>
+ <div class="en l" id="en0" hidden role="group"></div><div class="en r" id="en1" hidden role="group"></div></div>
 <section id="tl" hidden aria-label="Encounter timeline">
  <div class="tlhead"><a id="tlname" href="#"></a><span id="tlclock" aria-live="polite"></span></div>
  <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at real time" title="Play at real time">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
@@ -114,6 +126,12 @@ if(E){
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];
   let x=r[1],y=r[2],z=0;if(n&&t>r[0]){const u=(t-r[0])/(n[0]-r[0]),dt=t-r[0];x+=(n[1]-r[1])*u;y+=(n[2]-r[2])*u;if(r[5]>0)z=Math.max(0,r[5]*dt-g*dt*dt/2)}
   return {m:[x,y,z],speed:Math.hypot(r[3],r[4])}};
+ // Energy bars: store ("offense", of 300 J) and binding ("defense", of 1500 J), linear between recorded rows.
+ const jf=v=>(+v.toFixed(2)).toString(),energyAt=(rows,t)=>{let i=0;while(i<rows.length-1&&rows[i+1][0]<=t)i++;const r=rows[i],n=rows[i+1];
+  if(!n||t<=r[0])return [r[1],r[2]];const u=(t-r[0])/(n[0]-r[0]);return [r[1]+(n[1]-r[1])*u,r[2]+(n[2]-r[2])*u]};
+ E.fighters.slice(0,2).forEach((f,k)=>{if(!f.energy||!f.energy.length)return;const box=$('en'+k);
+  box.innerHTML='<b></b><div class="row"><span>offense</span><span class="sv"></span></div><div class="bar"><i class="st"></i></div><div class="row"><span>defense</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>';
+  box.querySelector('b').textContent=f.name;f.en={box,st:box.querySelector('.st'),bi:box.querySelector('.bi'),sv:box.querySelector('.sv'),bv:box.querySelector('.bv')};box.hidden=false});
  const rng=$('tlr'),span=E.end-E.start;rng.max=span.toFixed(3);
  const ground=E.ground&&byId[E.ground];$('tlname').textContent=ground?'Encounter at '+ground.name:E.id.replace(/_/g,' ');$('tlname').href='#'+(E.ground||'');
  const byT={};for(const c of E.checks)(byT[c.t]=byT[c.t]||[]).push(c);
@@ -128,7 +146,11 @@ if(E){
   $('tlclock').textContent='bout '+fmt(T-E.start)+' s · world '+fmt(T)+' s';
   let txt=E.fighters.map((f,k)=>f.name+' '+fmt(st[k].speed)+' m/s').join(' · ');
   if(st.length===2)txt+=' · gap '+fmt(Math.hypot(st[0].m[0]-st[1].m[0],st[0].m[1]-st[1].m[1]))+' m (centre to centre)';
-  $('tlstats').textContent=txt;draw()};
+  $('tlstats').textContent=txt;
+  E.fighters.slice(0,2).forEach((f,k)=>{if(!f.en)return;const v=energyAt(f.energy,T);f.en.st.style.width=Math.max(0,Math.min(100,v[0]/300*100))+'%';
+   f.en.bi.style.width=Math.max(0,Math.min(100,v[1]/1500*100))+'%';f.en.sv.textContent=v[0].toFixed(1)+' / 300 J';f.en.bv.textContent=jf(v[1])+' / 1500 J';
+   f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')});
+  draw()};
  const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play at real time')};
  rng.addEventListener('input',()=>{stop();setT(E.start+ +rng.value)});
  $('tlprev').onclick=()=>{stop();setT(E.start+Math.ceil((T-E.start)/.1-1-1e-6)*.1)};

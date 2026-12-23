@@ -14,7 +14,14 @@ pause and 0.1 s step buttons, from its start to the latest recorded time. Its fi
 are drawn at the slider's time from their position and velocity history in
 `world_history/`: straight between recorded contacts, with each hop's arc in
 height. It shows bout and world time, each fighter's speed and the gap between
-them, and marks each check-in on the slider.
+them, and marks each check-in on the slider. Each fighter's two energy pools
+are shown as bars in the map's bottom corners, labelled with their name (the
+fighter further south at the start on the left, the other on the right):
+"offense", the store (of 300 J), and "defense", the binding energy (of
+1500 J), each with its value in joules, read from the `energy` rows in
+`world_history/` and interpolated linearly between rows at the slider's time.
+The slider runs to the latest position or energy row. The map's scale label
+sits at the top left, out of the bars' way.
 
 `art/` holds hand-drawn pictures of places (made by the scripts in
 `scripts/sprite_drafts/`: `owzek_room.py`, `anhes_room.py`, `dolris_room.py`,

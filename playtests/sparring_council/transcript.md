@@ -67,3 +67,13 @@ Second, the floor gets raked after every exchange, but only once Dolris has read
 Third, the ground stays unfinished. Fourteen metres is right for now. If we learn the square is too small, or the plank is in the wrong place, I'll eat the corner and lay it again. We're learning, so the ground should be able to learn too.
 
 I'll stand at the west edge, opposite Dolris, holding my trowel. If a plank breaks or the earth gives way under a foot, I'll mend it between exchanges, not during one."
+
+## First check-in question (bout t = 0.2 s)
+
+### Narrator
+The bout has opened: bout time t = 0 s. You and the player, a plain grey-clad human about 1.8 m tall and 75 kg, stand on the packed earth of the sparring ground about 6 m apart. Both of you start with a full energy store, about 300 J, enough for a jump of about 0.41 m. You move by hops: each kick spends stored energy, each landing costs you absorbing your downward speed, and your store refills at your power (800 W, for now). Pushing forward costs more the faster you are already going. You could cruise cautiously at about 2 m/s in small 0.15 s hops that keep your store full, or you could spend to accelerate as fast as you can. Your first check-in is at your reaction time, bout t = 0.2 s, the same moment as the player's. What would you like to do as your first step in this fight, and why?
+
+### Owzek
+I'll come forward slowly, in small hops at about two metres a second, and keep my store full the whole way. I won't spend it all to close the gap at once. A full store is credit I haven't drawn on yet, and the first thing I owe the newcomer is to show them a fight can be opened without debt. I want to reach them still able to answer whatever they choose, whether that's to strike, to step aside or to stop.
+
+So my first line in the ledger is small and plain: one short hop toward them, its cost and what it bought me. Let them watch what a step costs before they learn what a blow costs. If they spend everything to rush me, they'll see where that leaves them, and I'll write that down too.

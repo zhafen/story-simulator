@@ -96,3 +96,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - Collision damage is split between the two surfaces in proportion to each
   one's 1 − e (equal parts when both have the same e) (2026-12-23).
 - Braking happens only at a ground contact; a brake costing more than the store can spend there takes what it can (keeping enough for the next hop) and the body hops on and brakes again at the next contact (2026-12-23).
+- A parry (a limb moved to meet an incoming strike) raises the collision's
+  restitution by half: e_parry = min(0.9, 1.5·e), e.g. a forearm parry
+  0.5 → 0.75. Parry limb effective mass: a third of the whole arm (1.25 kg),
+  like the kick's swing correction (2026-12-24).

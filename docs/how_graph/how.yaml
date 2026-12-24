@@ -134,6 +134,18 @@ story_sim_event_driven_simulation:
     - description: Pop the soonest event, resolve it, plan what follows; pause when only the host can answer.
     - how: How do events unfold over time?
     - how_parent: story_sim_narrative
+    - question:
+          value: >
+              Turn on the event-based simulation? What would one of the previous turns
+              have looked like with it?
+          suggestion: >
+              Yes for stretches like this: schedule events (landings, line ends, a strike's
+              contact) and wake each fighter only when something they can perceive
+              changes, instead of a check-in every 0.2 s. The 4.6-5.2 s retreat would have
+              been about four events (launch, T at 5.12, Owzek seeing it at the next poll,
+              the stop) rather than six full polls each. Have a subagent replay one turn
+              that way for the council.
+          status: open
 
 story_sim_ai_judgment:
     - description: Each resolve/plan step is answered by the host, its subagent, or an in-process keyed subagent.
@@ -332,6 +344,10 @@ story_sim_illacc_history:
     - source_file: data/illacc/world_history/session.yaml
     - how: How is every change to the gods' world kept?
     - how_parent: story_sim_illacc_scenario
+    - question:
+          value: For existing illacc data, accept best-effort grouping by world time with an unplaced bucket?
+          suggestion: Yes; exact attribution starts once the log exists.
+          status: open
 
 story_sim_allsides_scenario:
     - description: The Allsides world, a separate save built from the source tables of zhafen/stories' allsides/world/ (magic archetypes, spells, creatures, settings, ...), one yaml per table, never yet opened.
@@ -483,6 +499,10 @@ story_sim_core_event_handling:
     - description: Deciding one happening's outcome, then scheduling what follows from it.
     - how: How is one happening decided and followed up?
     - how_parent: story_sim_core_simulation
+    - question:
+          value: Event sim - is a line stopping an event too (check-in one poll later), like a line starting?
+          suggestion: Yes; any start or stop of speech is perceivable and gets a check-in 0.2 s later.
+          status: open
 
 story_sim_core_world_time:
     - description: The world clock entity and the time stamped on each write.

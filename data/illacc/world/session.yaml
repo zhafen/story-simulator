@@ -1943,12 +1943,25 @@ owzek:
 - sexual_orientation:
     time: 0.0
     value: asexual
+- energy:
+    binding: 1112.02
+    store: 264.0
+    time: 5.6
 - memory:
     content: 'I choose how I look: slate-grey and bald, a long ink-blue coat with
       brass clasps over cream, bare feet, a brass chain with a link for every promise
       I stand behind, and my red ledger always with me.'
 - memory:
     content: My name is Owzek, from owing and verzek.
+- collision:
+    body_part: foot
+    damage: 19.59
+    energy: 94.34
+    other: player
+    time: 5.4874
+    x: 0.0
+    y: 39.2173
+    z: 1.05
 - memory:
     content: 'I keep the ledger of what each owes the others, and I stand behind their
       promises: whoever is owed, I guarantee they will be repaid.
@@ -1980,10 +1993,6 @@ owzek:
     language: Dutch
     meaning: fragment of verzekeren, "to insure"
     word: verzek
-- energy:
-    binding: 1131.61
-    store: 104.1
-    time: 5.4
 - position:
     time: 5.3831
     x: 0.0
@@ -2268,8 +2277,46 @@ owzek_check_in_14:
 owzek_check_in_15:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 4.4 s (world 5.4 s), planted at y 39.589 with their 200 J
+      kick at the newcomer''s belly under way since t = 4.35 s (foot 0.0625 m along
+      its 1.0 m path at 2.5 m/s), left forearm across the belly, free hand at the
+      face, store ~ 104.1 J, binding 1131.61 J, the newcomer standing at y 39.067
+      with the right hand up at the face (gap 0.522 m), Owzek let the kick finish
+      unchanged and braced the standing leg: 20 J, store 104.1 -> 84.1 J at t = 4.4001
+      s, refilling at 900 W; guards stay. They count the newcomer''s punch to the
+      chest as a fourth line owed. Owzek could not see the newcomer''s own t = 4.4
+      s choice (simultaneous poll): the newcomer parried with the right hand at full
+      store. The player''s parry: the right hand from the face guard down to in front
+      of the belly, 0.5 m of travel, whole store 87.8 J into the parry limb (a third
+      of the arm, 1.25 kg): 11.85 m/s at the end of its travel, T 0.0844 s, store
+      87.8 -> 0 J at t = 4.4001 s, in place at t ~ 4.4845 s. Contact at bout t = 4.4874
+      s (world 5.4874 s), where the kick''s reach (0.05 + 1.0 (tau/T)^2 m centre to
+      centre, tau 0.1374 s of T 0.2 s) met the 0.5217 m gap: foot 0.472 m along its
+      path at 6.868 m/s (94.34 J), both bodies at rest. The parry was in place about
+      0.003 s before, so the foot met the player''s right forearm braced against the
+      body: the whole body (75 kg) took it, foot 4 kg, mu = 4*75/79 kg, e = min(0.9,
+      1.5 * 0.5) = 0.75 (forearm parry against foot); collision loss 1/2 mu v^2 (1
+      - e^2) = 39.18 J, split by 1 - e in equal parts: 19.59 J off the player''s forearm
+      (1257.56 -> 1237.97 J) and 19.59 J off Owzek''s foot (1131.61 -> 1112.02 J).
+      Impulse 45.64 N s: the player''s body pushed back (-y, away from Owzek) at 0.6086
+      m/s; Owzek''s foot rebounded at 4.54 m/s, Owzek''s body unmoved (braced). Stopping
+      the limbs after the hit costs nothing (for now). As the foot landed Owzek began
+      to say "The second. Paid in full." (6 syllables, about 1.33 s at ~4.5 syllables/s,
+      from t = 4.4874 s): by t = 4.6 s only about half a syllable is out ("The sec—"
+      just beginning), and they are still speaking. The newcomer skidded to a stop
+      (y 39.064). Store at contact ~ 162.7 J. At t = 4.6 s (world 5.6 s): planted
+      at y 39.589, kick spent, forearm across the belly, free hand at the face, mid-sentence,
+      store ~ 264.0 J, binding 1112.02 J; gap 0.525 m. Energy is recorded in `energy`
+      rows, the contact in `collision` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_15 resolved: kick runs on unchanged, standing leg braced
+      (20 J, store 84.1), guards stay, the chest punch counted as a fourth line owed.
+      Kick contact world 5.4874 on the newcomer''s parrying forearm (e 0.75): 39.18
+      J loss, 19.59 off Owzek''s foot (1112.02) and the newcomer''s forearm (1237.97);
+      foot rebounded 4.54 m/s. Began ''The second. Paid in full.'' at contact: only
+      ''The sec-'' out by 4.6, still speaking. Store ~264.0 at 4.6. Rows written."]'
     is_checkpoint: false
     time: 5.4
 - description:
@@ -2282,11 +2329,37 @@ owzek_check_in_15:
       at the face, store about 104.1 J; the newcomer standing braced at y ~ 39.067,
       right hand up in guard, gap about 0.522 m. Owzek takes in their surroundings
       and may act. Bout time t = 4.4 s (world time 5.4 s).'
+- event_state:
+    time: 5.4
+    value: complete
 - event:
     duration: 0.2
     start_time: 5.2
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_16:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 5.6000000000000005
+- description:
+    time: 5.0
+    value: 'Owzek''s sixteenth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), planted at y ~ 39.589, their kick spent (it landed on the newcomer''s
+      parrying forearm at t = 4.4874 s, foot binding 1112.02 J), left forearm across
+      the belly, free hand at the face, store about 264.0 J; the newcomer standing
+      braced at y ~ 39.064, right forearm before the belly, gap about 0.525 m. Owzek
+      began saying "The second. Paid in full." at t = 4.4874 s; at t = 4.6 s only
+      about half a syllable is out ("The sec—"), due to finish near t ~ 5.82 s. Owzek
+      takes in their surroundings and may act. Bout time t = 4.6 s (world time 5.6
+      s).'
+- event:
+    duration: 0.2
+    start_time: 5.4
 - event_state:
-    time: 5.2
+    time: 5.4
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -3805,6 +3878,10 @@ player:
     time: 1.0
 - form:
     shape: stick figure
+- energy:
+    binding: 1237.97
+    store: 165.9
+    time: 5.6
 - collision:
     body_part: hand
     damage: 84.72
@@ -3814,20 +3891,25 @@ player:
     x: 0.0
     y: 39.363
     z: 1.65
-- energy:
-    binding: 1257.56
-    store: 87.8
-    time: 5.4
 - position:
-    time: 5.3831
+    time: 5.4974
     x: 0.0
-    y: 39.0673
+    y: 39.0643
     z: 1.0
 - velocity:
-    time: 5.3831
+    time: 5.4974
     x: 0.0
     y: 0.0
     z: 0.0
+- collision:
+    body_part: forearm
+    damage: 19.59
+    energy: 94.34
+    other: owzek
+    time: 5.4874
+    x: 0.0
+    y: 39.2173
+    z: 1.05
 - collision:
     body_part: hand
     damage: 55.03
@@ -4119,8 +4201,44 @@ player_check_in_14:
 player_check_in_15:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 4.4 s (world 5.4 s), standing at rest at y 39.067 with the
+      right hand up at the face, the left punch spent, store ~ 87.8 J, binding 1257.56
+      J, Owzek planted at y 39.589 with a 200 J kick at the player''s belly under
+      way (gap 0.522 m), the player parried with the right hand, spending the whole
+      store. The player''s parry: the right hand from the face guard down to in front
+      of the belly, 0.5 m of travel, whole store 87.8 J into the parry limb (a third
+      of the arm, 1.25 kg): 11.85 m/s at the end of its travel, T 0.0844 s, store
+      87.8 -> 0 J at t = 4.4001 s, in place at t ~ 4.4845 s. The player could not
+      see Owzek''s own t = 4.4 s choice (simultaneous poll): Owzek let the kick finish
+      and braced the standing leg. Contact at bout t = 4.4874 s (world 5.4874 s),
+      where the kick''s reach (0.05 + 1.0 (tau/T)^2 m centre to centre, tau 0.1374
+      s of T 0.2 s) met the 0.5217 m gap: foot 0.472 m along its path at 6.868 m/s
+      (94.34 J), both bodies at rest. The parry was in place about 0.003 s before,
+      so the foot met the player''s right forearm braced against the body: the whole
+      body (75 kg) took it, foot 4 kg, mu = 4*75/79 kg, e = min(0.9, 1.5 * 0.5) =
+      0.75 (forearm parry against foot); collision loss 1/2 mu v^2 (1 - e^2) = 39.18
+      J, split by 1 - e in equal parts: 19.59 J off the player''s forearm (1257.56
+      -> 1237.97 J) and 19.59 J off Owzek''s foot (1131.61 -> 1112.02 J). Impulse
+      45.64 N s: the player''s body pushed back (-y, away from Owzek) at 0.6086 m/s;
+      Owzek''s foot rebounded at 4.54 m/s, Owzek''s body unmoved (braced). Stopping
+      the limbs after the hit costs nothing (for now). As the foot landed Owzek began
+      to say "The second. Paid in full." (6 syllables, about 1.33 s at ~4.5 syllables/s,
+      from t = 4.4874 s): by t = 4.6 s only about half a syllable is out ("The sec—"
+      just beginning), and they are still speaking. The player skidded to a stop against
+      the push at once: 1/2 * 75 * 0.6086^2 = 13.89 J (store 78.6 -> 64.7 J), stopped
+      within ~0.01 s and about 3 mm (y 39.064, at rest by world ~5.4974 s). At t =
+      4.6 s (world 5.6 s): standing at y 39.064, right forearm before the belly, the
+      left punch spent, store ~ 165.9 J, binding 1237.97 J; gap 0.525 m. Energy is
+      recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_15 resolved: right-hand parry at full store (87.8
+      J, 1.25 kg over 0.5 m, 11.85 m/s, in place ~4.4845; store 0). Kick contact world
+      5.4874 on the forearm, in time by ~0.003 s (e 0.75): 39.18 J loss, 19.59 off
+      the player''s forearm (1237.97) and Owzek''s foot (1112.02); pushed back 0.6086
+      m/s, skidded to a stop for 13.89 J (store 64.7). Owzek has begun a line (''The
+      sec-''). Store ~165.9 at 4.6. Rows written."]'
     is_checkpoint: false
     time: 5.4
 - description:
@@ -4133,11 +4251,37 @@ player_check_in_15:
       t = 4.35 s (foot 0.0625 m along its 1.0 m path at 2.5 m/s, due around t ~ 4.49
       s), gap about 0.522 m. The player takes in their surroundings and may act. Bout
       time t = 4.4 s (world time 5.4 s).'
+- event_state:
+    time: 5.4
+    value: complete
 - event:
     duration: 0.2
     start_time: 5.2
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_16:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 5.6000000000000005
+- description:
+    time: 5.0
+    value: 'The player''s sixteenth check-in in the sparring bout: their next poll
+      (every t_r = 0.20 s), standing braced at y ~ 39.064 after skidding to a stop,
+      just after parrying Owzek''s kick with the right forearm at t = 4.4874 s (forearm
+      binding 1237.97 J), right forearm before the belly, left punch spent, store
+      about 165.9 J; Owzek planted at y ~ 39.589, kick spent, forearm across the belly,
+      free hand at the face, gap about 0.525 m. Owzek began saying "The second. Paid
+      in full." at t = 4.4874 s; at t = 4.6 s only about half a syllable is out ("The
+      sec—"), due to finish near t ~ 5.82 s. The player takes in their surroundings
+      and may act. Bout time t = 4.6 s (world time 5.6 s).'
+- event:
+    duration: 0.2
+    start_time: 5.4
 - event_state:
-    time: 5.2
+    time: 5.4
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -4643,6 +4787,7 @@ simulation_clock:
 - world_clock: 4.4
 - world_clock: 3.6
 - world_clock: 5.4
+- world_clock: 5.6000000000000005
 - world_clock: 3.0
 - world_clock: 3.4000000000000004
 - world_clock: 2.6

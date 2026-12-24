@@ -302,6 +302,51 @@ physics_components:
                 nullable: true
                 time_dimension: true
                 units: seconds
+    collision:
+        - description: One contact between this body and another (a blow
+            landing, a block), as this body felt it. A collision between
+            two bodies is recorded as two rows, one on each, sharing time,
+            energy and point of contact; damage and body_part are each
+            body's own. An accumulating log, not a current value, so time
+            is not flagged time_dimension (every contact stays visible).
+            The binding energy lost is also reflected in the body's
+            `energy` rows; see docs/combat/rules.md for how damage follows
+            from energy and elasticity.
+        - component_type
+        - field:
+            time:
+                description: World time (seconds since world creation) of
+                    the contact.
+                type: float
+                units: seconds
+            other:
+                description: Alias of the other body in the contact.
+                type: str
+            energy:
+                description: Energy the strike brought into the contact
+                    (the striker's spend on it), in joules.
+                type: float
+                units: joules
+            damage:
+                description: Binding energy this body lost in the contact,
+                    in joules.
+                type: float
+                units: joules
+            body_part:
+                description: The part of this body that took the contact
+                    (e.g. foot, shin, belly).
+                type: str
+            x:
+                description: X of the point of contact, in meters, same axes
+                    as `position`.
+                type: float
+            y:
+                description: Y of the point of contact, in meters.
+                type: float
+            z:
+                description: Z (height above the ground) of the point of
+                    contact, in meters.
+                type: float
 
 event_components:
     event:

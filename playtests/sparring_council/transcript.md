@@ -254,3 +254,25 @@ Bout time t = 22.6 s, your check-in. The newcomer's word was "pause", finished a
 They came to the counter with their hands down and asked properly. That's all I ever wanted from them. I won't take the offer. Hitting someone who's standing still and waiting isn't collecting a debt, it's just taking, and I don't keep books that way. A settlement has to be agreed by both sides, not handed over to calm me down. So I lower my guard: the forearm comes down off my chest and the other hand drops from my chin to my side, about ten joules for both. I stay where I'm standing, 5.7 metres off, and don't step toward them. I'm not spending anything else.
 
 Then I'll say, about five seconds' worth: "Yes. Let's talk. I won't strike someone with their hands down. What's owed stays written; we'll settle it after." It isn't struck off, but it can wait while we talk.
+
+## Conversation event 1 (bout t = 27.71 s)
+
+### Narrator
+The same question to each of the four gods: "It is 27.6 s and Owzek has just finished speaking. You cannot see what anyone else chooses at this same instant. What do you do now: say something (what, to whom), move, or wait for someone else? If you speak, give the exact words."
+
+(The true time was t = 27.71 s: Owzek's answer ended at about 27.7112 s. From here the conversation runs on events rather than polls: one check-in for everyone at the end of each utterance.)
+
+### Owzek
+I've said my piece. They asked to talk, so the next words are theirs, and I'm not going to fill the room before they've had the chance. I stay where I'm standing, 5.7 metres off, hands at my sides, the ledger under my arm, and spend nothing on moving. If a few breaths go by and nobody speaks, I'll say two words to the newcomer, short enough to finish: "Go on." Then I wait and listen. The others are watching too, and if one of them has something owed to say first, I'll let them say it.
+
+### Anhes
+I stay where I am at the north edge. I'll wait one breath so the newcomer has room to answer Owzek first, since the question was theirs to ask. If nobody speaks in that breath, I'll run the gold thread between two fingers and say, to the newcomer and loud enough for all of us: "Well paused. I'm Anhes. Ask whatever you came to ask; the four of us will hold the ring open while you do."
+
+### Dolris
+I stay at the east edge, balance level in my right hand, and say one short thing, to both of them: "Then I'll leave the tag on that debt blank until you've talked. I can't weigh it yet." After that I wait. The newcomer asked to talk, so the next words are theirs, and I'd rather listen than fill the quiet.
+
+### Instes
+I stay where I am at the west edge, trowel lowered, and wait a breath for the newcomer, since it was their pause and theirs to open. If nobody fills the gap, I'll say to the newcomer, calm and not loud: "Nice to meet you too. I'm Instes, I'm on the west side. Talking is good, nothing here is finished anyway. Say what you came to say."
+
+### Player
+I wait 5 seconds to see if anyone says anything.

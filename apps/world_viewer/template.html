@@ -166,9 +166,11 @@ if(E){
   return {m:[x,y,z],v:[r[3],r[4]],speed:Math.hypot(r[3],r[4])}};
  // Lighter segment on offense: what refills (at RATE W) before the fighter's next poll (every POLL s from the bout start).
  const POLL=0.2,RATE=900;
- // Energy bars: store ("offense", of 300 J) and binding ("defense", of 1500 J), linear between recorded rows.
+ // Energy bars: store ("offense", of 300 J) and binding ("defense", of 1500 J). Between recorded rows the store refills
+ // at RATE W (up to 300 J, and no higher than the next row's value) and the binding holds; a drop (a spend, a hit) is a
+ // step at the next row's time, never a ramp.
  const jf=v=>(+v.toFixed(2)).toString(),energyAt=(rows,t)=>{let i=0;while(i<rows.length-1&&rows[i+1][0]<=t)i++;const r=rows[i],n=rows[i+1];
-  if(!n||t<=r[0])return [r[1],r[2]];const u=(t-r[0])/(n[0]-r[0]);return [r[1]+(n[1]-r[1])*u,r[2]+(n[2]-r[2])*u]};
+  if(!n||t<=r[0])return [r[1],r[2]];const s=Math.min(300,r[1]+RATE*(t-r[0]));return [n[1]>=r[1]?Math.min(s,n[1]):s,r[2]]};
  E.fighters.slice(0,2).forEach((f,k)=>{if(!f.energy||!f.energy.length)return;const box=$('en'+k);
   box.innerHTML='<b></b><div class="row"><span>offense</span><span class="sv"></span></div><div class="bar"><i class="st"></i><i class="rc"></i></div><div class="row"><span>defense</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>';
   box.querySelector('b').textContent=f.name;f.en={box,st:box.querySelector('.st'),rc:box.querySelector('.rc'),bi:box.querySelector('.bi'),sv:box.querySelector('.sv'),bv:box.querySelector('.bv')};box.hidden=false});

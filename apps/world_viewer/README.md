@@ -19,7 +19,9 @@ are shown as bars in the map's bottom corners, labelled with their name (the
 fighter further south at the start on the left, the other on the right):
 "offense", the store (of 300 J), and "defense", the binding energy (of
 1500 J), each with its value in joules, read from the `energy` rows in
-`world_history/` and interpolated linearly between rows at the slider's time.
+`world_history/`. Between rows the store refills at 900 W (up to 300 J, not
+past the next row's value) and the binding holds, so a spend or a hit shows
+as an instant drop at its row rather than a ramp.
 A lighter segment after the offense bar shows how much the store will refill
 (at 900 W, up to 300 J) before that fighter's next poll (every 0.2 s from the
 bout's start), with the amount in brackets.

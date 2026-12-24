@@ -371,8 +371,10 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
                           float(v.get("x") or 0), float(v.get("y") or 0), float(v.get("z") or 0)])
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
-        energy = sorted([float(r["energy"]["time"]), float(r["energy"]["store"]), float(r["energy"]["binding"])]
-                        for r in history.get(a, []) if "energy" in r and r["energy"].get("time") is not None)
+        # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
+        energy = sorted(([float(r["energy"]["time"]), float(r["energy"]["store"]), float(r["energy"]["binding"])]
+                         for r in history.get(a, []) if "energy" in r and r["energy"].get("time") is not None),
+                        key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
         fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,
                          "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)

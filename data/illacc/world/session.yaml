@@ -1943,22 +1943,12 @@ owzek:
 - sexual_orientation:
     time: 0.0
     value: asexual
-- position:
-    time: 4.9
-    x: 0.0
-    y: 39.51
-    z: 1.0
 - memory:
     content: 'I choose how I look: slate-grey and bald, a long ink-blue coat with
       brass clasps over cream, bare feet, a brass chain with a link for every promise
       I stand behind, and my red ledger always with me.'
 - memory:
     content: My name is Owzek, from owing and verzek.
-- velocity:
-    time: 4.9
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - memory:
     content: 'I keep the ledger of what each owes the others, and I stand behind their
       promises: whoever is owed, I guarantee they will be repaid.
@@ -1973,10 +1963,6 @@ owzek:
     x: 0.0
     y: 39.363
     z: 1.65
-- energy:
-    binding: 1219.65
-    store: 300.0
-    time: 5.2
 - name_source:
     language: English
     meaning: being in debt
@@ -1994,6 +1980,29 @@ owzek:
     language: Dutch
     meaning: fragment of verzekeren, "to insure"
     word: verzek
+- energy:
+    binding: 1131.61
+    store: 104.1
+    time: 5.4
+- position:
+    time: 5.3831
+    x: 0.0
+    y: 39.589
+    z: 1.0
+- velocity:
+    time: 5.3831
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- collision:
+    body_part: chest
+    damage: 88.04
+    energy: 156.98
+    other: player
+    time: 5.3731
+    x: 0.0
+    y: 39.4363
+    z: 1.35
 owzek_check_in_1:
 - object:
     type: event
@@ -2198,8 +2207,46 @@ owzek_check_in_13:
 owzek_check_in_14:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 4.2 s (world 5.2 s), planted at y 39.510, forearm across the
+      belly, free hand at the face, store 300 J, binding 1219.65 J, the newcomer standing
+      braced at y 39.070 (gap 0.440 m), Owzek said: "The first is paid." They took
+      a short step back on a low hop: 30 J (20.3 J up, v_z 0.736 m/s, 0.15 s in the
+      air; 9.7 J back, 0.5086 m/s toward +y), store 300 -> 270 J at t = 4.2001 s,
+      full again at t ~ 4.2334 s. Owzek could not see the newcomer''s own t = 4.2
+      s choice (simultaneous poll): the newcomer released the charged left punch at
+      their chest when the store filled. Owzek landed at bout t = 4.35 s (world 5.35
+      s) at y 39.586, 0.076 m back: landing 20.3 J, braked to a stop 1/2 * 75 * 0.5086^2
+      = 9.7 J, planted; then a 200 J kick at the newcomer''s belly (4 kg limb, constant
+      force from rest, 10 m/s at full extension 1.0 m out, 0.2 s): store 300 -> 70
+      J at t = 4.3501 s, refilling at 900 W. As it went they said: "This is the second,
+      at full weight." Contact at bout t = 4.3731 s (world 5.3731 s), where the punch''s
+      reach (0.15 + 0.7 (tau/T)^2 m centre to centre, tau 0.0827 s of T 0.1143 s)
+      met the 0.5163 m gap: fist 0.366 m along its path at 8.859 m/s (156.98 J), both
+      bodies at rest. Owzek was planted and braced, so the whole body (75 kg) took
+      it: fist 4 kg, mu = 4*75/79 kg, e 0.2 (chest); collision loss 1/2 mu v^2 (1
+      - e^2) = 143.07 J, split by 1 - e (chest 0.8, hand 0.5): 88.04 J off Owzek''s
+      chest (1219.65 -> 1131.61 J) and 55.03 J off the player''s hand (1312.59 ->
+      1257.56 J). Impulse 40.37 N s: each body pushed apart at 0.5383 m/s (the player
+      toward -y, Owzek toward +y). Both on the ground, each braked it at once: 1/2
+      * 75 * 0.5383^2 = 10.87 J apiece, stopped within ~0.01 s and under 3 mm (player
+      y 39.067, Owzek y 39.589, at rest by world ~5.3831 s). Stopping the limbs after
+      the hit costs nothing (for now). Owzek held their stance against the push (braked,
+      store 90.8 -> 79.9 J). Owzek''s kick runs on from t = 4.35 s: 200 J into a 4
+      kg limb, 10 m/s at full extension 1.0 m out, T 0.2 s; at t = 4.4 s the foot
+      is 0.0625 m along its path at 2.5 m/s (reach 0.1125 m centre to centre against
+      a gap of about 0.522 m), due at the belly around t ~ 4.49 s. At t = 4.4 s (world
+      5.4 s): planted at y 39.589, the kick under way, forearm across the belly, free
+      hand at the face, store ~ 104.1 J, binding 1131.61 J; gap 0.522 m. Energy is
+      recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_14 resolved: ''The first is paid.'' Short step back
+      (low hop, 30 J, store 270), landed at 4.35 at y 39.586 (-20.3, braked -9.7),
+      200 J kick at the newcomer''s belly (store 70). ''This is the second, at full
+      weight.'' Punch contact world 5.3731 in the chest: 143.07 J loss, 88.04 off
+      Owzek''s chest (1131.61), 55.03 off the newcomer''s hand (1257.56); pushed apart
+      0.5383 m/s, each braked 10.87 J. Kick still travelling at 4.4. Rows written."]'
     is_checkpoint: false
     time: 5.2
 - description:
@@ -2210,11 +2257,36 @@ owzek_check_in_14:
       free hand at the face, store 300 J (full since t ~ 4.124 s); the newcomer standing
       braced at y ~ 39.070, right hand up in guard, gap about 0.440 m. Owzek takes
       in their surroundings and may act. Bout time t = 4.2 s (world time 5.2 s).'
+- event_state:
+    time: 5.2
+    value: complete
 - event:
     duration: 0.2
     start_time: 5.0
-- event_state:
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_15:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 5.4
+- description:
     time: 5.0
+    value: 'Owzek''s fifteenth check-in in the sparring bout: their next poll (every
+      t_r = 0.20 s), planted at y ~ 39.589 after a short step back, the newcomer''s
+      punch having landed in their chest at t = 4.3731 s (binding 1131.61 J), their
+      200 J kick at the newcomer''s belly under way since t = 4.35 s (foot 0.0625
+      m along its 1.0 m path at 2.5 m/s), left forearm across the belly, free hand
+      at the face, store about 104.1 J; the newcomer standing braced at y ~ 39.067,
+      right hand up in guard, gap about 0.522 m. Owzek takes in their surroundings
+      and may act. Bout time t = 4.4 s (world time 5.4 s).'
+- event:
+    duration: 0.2
+    start_time: 5.2
+- event_state:
+    time: 5.2
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -3743,19 +3815,28 @@ player:
     y: 39.363
     z: 1.65
 - energy:
-    binding: 1312.59
-    store: 218.6
-    time: 5.2
+    binding: 1257.56
+    store: 87.8
+    time: 5.4
 - position:
-    time: 5.0864
+    time: 5.3831
     x: 0.0
-    y: 39.07
+    y: 39.0673
     z: 1.0
 - velocity:
-    time: 5.0864
+    time: 5.3831
     x: 0.0
     y: 0.0
     z: 0.0
+- collision:
+    body_part: hand
+    damage: 55.03
+    energy: 156.98
+    other: owzek
+    time: 5.3731
+    x: 0.0
+    y: 39.4363
+    z: 1.35
 - collision:
     body_part: shin
     damage: 13.84
@@ -3978,8 +4059,43 @@ player_check_in_13:
 player_check_in_14:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 4.2 s (world 5.2 s), standing braced at y 39.070 with the
+      right hand up in guard and the left punch charging, store ~ 218.6 J, binding
+      1312.59 J, Owzek planted at y 39.510 (gap 0.440 m), the player kept to their
+      plan: release the left punch at Owzek''s chest when the store is full. Owzek
+      said "The first is paid." and stepped back on a low hop (0.5086 m/s toward +y).
+      The player could not see Owzek''s own t = 4.2 s choice (simultaneous poll).
+      The store filled at bout t = 4.2904 s (218.6 + 900 * 0.0904 = 300 J) and the
+      punch went: 300 J into a 4 kg limb over 0.7 m of travel (12.247 m/s at full
+      extension, T 0.1143 s), store 300 -> 0 J, refilling at 900 W. Owzek landed at
+      t = 4.35 s at y 39.586, braked to a stop and launched a 200 J kick at the player''s
+      belly, saying "This is the second, at full weight." Contact at bout t = 4.3731
+      s (world 5.3731 s), where the punch''s reach (0.15 + 0.7 (tau/T)^2 m centre
+      to centre, tau 0.0827 s of T 0.1143 s) met the 0.5163 m gap: fist 0.366 m along
+      its path at 8.859 m/s (156.98 J), both bodies at rest. Owzek was planted and
+      braced, so the whole body (75 kg) took it: fist 4 kg, mu = 4*75/79 kg, e 0.2
+      (chest); collision loss 1/2 mu v^2 (1 - e^2) = 143.07 J, split by 1 - e (chest
+      0.8, hand 0.5): 88.04 J off Owzek''s chest (1219.65 -> 1131.61 J) and 55.03
+      J off the player''s hand (1312.59 -> 1257.56 J). Impulse 40.37 N s: each body
+      pushed apart at 0.5383 m/s (the player toward -y, Owzek toward +y). Both on
+      the ground, each braked it at once: 1/2 * 75 * 0.5383^2 = 10.87 J apiece, stopped
+      within ~0.01 s and under 3 mm (player y 39.067, Owzek y 39.589, at rest by world
+      ~5.3831 s). Stopping the limbs after the hit costs nothing (for now). The player
+      skidded to a stop against the push (store 74.4 -> 63.6 J). Owzek''s kick runs
+      on from t = 4.35 s: 200 J into a 4 kg limb, 10 m/s at full extension 1.0 m out,
+      T 0.2 s; at t = 4.4 s the foot is 0.0625 m along its path at 2.5 m/s (reach
+      0.1125 m centre to centre against a gap of about 0.522 m), due at the belly
+      around t ~ 4.49 s. At t = 4.4 s (world 5.4 s): standing at y 39.067, right hand
+      up in guard, the left punch spent, store ~ 87.8 J, binding 1257.56 J; gap 0.522
+      m. Energy is recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_14 resolved: left punch released at Owzek''s chest
+      at full store (300 J at 4.2904, store 0). Owzek stepped back 0.076 m and kicked
+      at the belly from 4.35. Contact world 5.3731: 143.07 J loss, 55.03 off the player''s
+      hand (1257.56), 88.04 off Owzek''s chest (1131.61); pushed back 0.5383 m/s,
+      skidded to a stop for 10.87 J (store 63.6). Store ~87.8 at 4.4. Rows written."]'
     is_checkpoint: false
     time: 5.2
 - description:
@@ -3992,11 +4108,36 @@ player_check_in_14:
       at y ~ 39.510, kick spent, forearm across the belly, free hand at the face,
       gap about 0.440 m. The player takes in their surroundings and may act. Bout
       time t = 4.2 s (world time 5.2 s).'
+- event_state:
+    time: 5.2
+    value: complete
 - event:
     duration: 0.2
     start_time: 5.0
-- event_state:
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_15:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 5.4
+- description:
     time: 5.0
+    value: 'The player''s fifteenth check-in in the sparring bout: their next poll
+      (every t_r = 0.20 s), standing braced at y ~ 39.067 after skidding to a stop,
+      just after their left punch landed in Owzek''s chest at t = 4.3731 s (hand binding
+      1257.56 J), right hand up in guard, left punch spent, store about 87.8 J; Owzek
+      planted at y ~ 39.589 with a 200 J kick at the player''s belly under way since
+      t = 4.35 s (foot 0.0625 m along its 1.0 m path at 2.5 m/s, due around t ~ 4.49
+      s), gap about 0.522 m. The player takes in their surroundings and may act. Bout
+      time t = 4.4 s (world time 5.4 s).'
+- event:
+    duration: 0.2
+    start_time: 5.2
+- event_state:
+    time: 5.2
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -4501,6 +4642,7 @@ simulation_clock:
 - world_clock: 1.0
 - world_clock: 4.4
 - world_clock: 3.6
+- world_clock: 5.4
 - world_clock: 3.0
 - world_clock: 3.4000000000000004
 - world_clock: 2.6

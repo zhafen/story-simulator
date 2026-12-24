@@ -234,3 +234,13 @@ Bout time t = 4.8 s, your check-in. At 4.6 s you broke off your line and began "
 They're leaving the counter, and I don't run a debtor down in the street. I don't chase anyone either. What's owed stays owed whether they're one metre off or ten, and it's written down either way. So I let "Still owed." finish this time, all of it, and start nothing new over the top of it. I stay where I've stopped. Forearm stays across the lower chest and belly, hand stays at my face, and I spend maybe five joules keeping my feet set under me. Nothing else.
 
 That leaves the purse almost full, close to three hundred, while theirs is down near empty from all that running. If they turn and come back, I'm ready at full weight. If they keep going, I'll wait and see what they want before I say another word.
+
+## Fifteenth check-in question (bout t = 5.2 s)
+
+### Narrator
+Bout time t = 5.2 s, your check-in. "Still owed." finished at about 5.04 s and was heard in full. You have stood where you stopped, guards up, store full (300 J). The newcomer kept going backward in low hops, faster at each landing — 3.4 m/s after their landing at 5.05 s. At about 5.12 s, as the gap passed 2 metres and still in the air, they brought both hands up into a T, the right hand flat across the top of the left — a sign you may or may not know — and began to call out a word; so far you have heard "pau—". They have thrown nothing since the chest punch. Right now they are about 2.3 m from you and still moving away at about 3.7 m/s; their store is nearly empty (they keep spending it on speed). Binding: you 1112 of 1500 J, them 1238 J. You cannot see what they choose at this same instant. What do you want to do, how many joules for each movement, and why? If you speak, say what (speech takes about 4.5 syllables a second, and a new line cuts off an unfinished one).
+
+### Owzek
+A raised hand and half a word. I don't know the sign for certain, but "pau—" sounds like pause, and a T made with the hands looks like someone asking the counter to close for a moment. I said I'd wait and see what they want, and this is them starting to tell me. So I let them finish the word. I don't speak over it, and I don't move toward them. I stay where I've stopped and spend about five joules keeping my feet set. I lower the hand at my face a little, to chin height, about five joules, so they can see I've heard them, but the forearm stays across my chest and belly until I know what they're asking. I'm not spending anything else.
+
+Nothing is struck off. A pause isn't a payment: the second, the third and the fourth all stay on the books, and I'm keeping the purse full. But if they want to stop the clock and talk, I'm willing to hear it. I'll answer once they've finished.

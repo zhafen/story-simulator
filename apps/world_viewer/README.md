@@ -33,14 +33,22 @@ area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
 energy they lost (faint at about 19 J, near full at about 112 J). A ✸ above the
 slider marks each hit and jumps to it; 0.1 s steps landing within the window
 show it too.
-A thin brass ring on the ground around each fighter's feet shows how far one
-hop could carry them with everything in their store at the slider's time,
-under the fixed-air-time approach (docs/combat/jumping_movement.md, "Agreed
-model (2026-12-23)"): a 0.15 s hop's vertical launch (v_z = g·0.15/2 ≈
-0.736 m/s) costs ½·m·v_z² (≈ 20.3 J at 75 kg, the fighter's `mass`), the rest
-goes forward from rest, v = √(2(E − that)/m), and the radius is v·0.15 s
-(0.41 m on a full 300 J store). It is labelled with the radius and the air
-time, drawn under the sprites, and hidden when the store can't pay for a hop.
+Two thin rings on the ground around the player's feet (the fighter whose id
+is `player`) show their strike reach, centre to centre as the bout uses it:
+kick 1.05 m (brass, solid; 0.9 m leg travel plus the opponent's 0.15 m
+half-depth) and punch 0.85 m (cream, dashed; 0.7 m plus 0.15 m). A dotted line
+joins the two fighters' feet, labelled with the gap and how long the player
+would take to close to kick range moving forward as fast as possible, in
+seconds and in 0.2 s polls (e.g. "1.75 m · 0.31 s (1.6 polls) to kick
+range"), or "in kick range". Fastest forward is the agreed jump model with the
+whole store going forward (docs/combat/jumping_movement.md, "Agreed model
+(2026-12-23)", explorer option `airall`): 0.15 s hops with v_z = g·0.15/2, whose
+½·m·v_z² (≈ 20.3 J at the player's 75 kg `mass`) is paid at every launch and
+again at every landing; everything else in the store goes into forward speed,
+v = √(v² + 2·spare/m), starting from the store at the slider's time and the
+player's current speed toward the opponent, with the store refilling at 900 W
+(capped at 300 J) in the air. From rest on a full store the first hop goes
+about 2.73 m/s. Both are drawn under the sprites.
 In this projection a ground circle stays a circle on screen (floor is 16 px
 per metre both ways).
 The slider runs to the latest position or energy row. The map's scale label

@@ -320,3 +320,25 @@ I stop at "Ni—" and let it go; Owzek answered Dolris first and their line open
 
 ### Player
 If the gods are talking over each other, I'm gonna pause and let them resolve. So I'll wait another 5 seconds.
+
+## Conversation event 4 (bout t = 32.33 s)
+
+### Narrator
+To Owzek: "It is 32.33 s. You and Instes both stopped at once and each signalled the other to go ahead; it has been silent for 0.2 s. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words." To Instes: "It is 32.33 s. You and Owzek both stopped at once and each signalled the other to go ahead; it has been silent for 0.2 s. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words." To Anhes and Dolris: "It is 32.33 s. Owzek and Instes both stopped at once and each signalled the other to go ahead; it has been silent for 0.2 s, and the newcomer is still silent. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words."
+
+(Instes, Owzek, Anhes and Dolris all started speaking at once, at t = 32.3337 s: Instes to the newcomer (26 syllables, about 5.78 s), Owzek to Instes (7 syllables, about 1.56 s), Anhes and Dolris to Owzek and Instes (11 and 6 syllables, about 2.44 s and 1.33 s). Speech starting counts as an event, so everyone checks in one poll time (0.2 s) after the onset, at t = 32.53 s, when each line is about 0.9 syllable out: "Ni—", "In—", "In—", "In—".)
+
+### Owzek
+Two yields cancel out, and someone has to close the account. I stay where I am, hands at my sides, ledger under my arm, and say to Instes, plainly and only once: "Instes, you first. I'll follow." Then I fall silent again and leave the floor to her, and after her to the newcomer.
+
+### Anhes
+I speak now, from the north edge, to both of them, before the courtesy hardens into a second knot: "Instes first, then Owzek. One thread at a time." I stay where I am, lift my left hand a little toward Instes so the order is plain, and then fall silent again, keeping my eyes on the newcomer. My own greeting can wait until theirs are done.
+
+### Dolris
+Both pans have settled level, and a level balance will sit there forever unless someone sets a weight on one side. So I break the tie, plainly and without moving from the east edge, to Owzek and Instes: "Instes first, then Owzek." Then I fall silent again, balance still in my right hand, and wait for the newcomer.
+
+### Instes
+Owzek's nod was clear, so I take the gap rather than leave it open to another double-start. I stay put at the west edge, trowel lowered, and speak to the newcomer: "Nice to meet you too. I'm Instes; the west side's mine. Talking's good. Nothing here is finished anyway. Go on." I keep it short so the floor comes back to them, and I tip my head to Owzek once more when I'm done, in case they want to add their line.
+
+### Player
+Okay, I'll keep waiting.

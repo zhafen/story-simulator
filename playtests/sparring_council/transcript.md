@@ -214,3 +214,13 @@ Speech takes time, about 4.5 syllables/s, and each new line cuts off an unfinish
 - t = 4.4874 s, "The second. Paid in full.": still speaking at t = 4.6 s, about half a syllable out (recorded as "The sec—")
 
 The line planned at t = 1.6 s ("This is the edge of a kick...") was never spoken: the newcomer stepped in before the breath Owzek meant to wait was over.
+
+## Thirteenth check-in question (bout t = 4.6 s)
+
+### Narrator
+Bout time t = 4.6 s, your check-in. First, about your words: speech takes time (about 4.5 syllables a second), and each new line you started cut off the one before, so almost nothing you meant to say was heard — only fragments like "You've step—", "That one mi—", "The fi—", "Thi—", "Th—". Right now you are half a syllable into "The second. Paid in full." Your kick reached them at 4.487 s, but they parried in time: their right forearm came down in front of their belly 0.003 s before your foot arrived. The foot struck the forearm: 39 J of damage split evenly, 19.6 J to their forearm and 19.6 J to your foot (your binding 1132 → 1112 of 1500 J; theirs 1258 → 1238). It pushed them back a little; they stopped with a short skid. Right now: you both stand still, 0.52 m apart centre to centre, inside punching and kicking reach for both of you. Your kick is spent and your foot is back down; your forearm is across your belly and your other hand is in front of your face. Your store is about 264 J; theirs about 166 J, refilling (full at about 4.75 s). Their right forearm is in front of their belly; their left hand is back after the punch. You cannot see what they choose at this same instant. What do you want to do, how many joules for each movement, and why? If you speak, say what.
+
+### Owzek
+Then I've been talking over my own payments, and nobody could read a word of the receipts. That's a bad habit for a ledger-keeper, and I'm ending it. I stop the line where it is. It isn't true anyway: they barred the door with their forearm, and a payment that only lands on a guard isn't settled. The second stays on the books, along with the third and the fourth. I won't tender it again into the same raised arm. One quick step straight back, about forty joules, to roughly a metre: out of their punch, still inside my kick. I'll tilt the forearm up a hand's width so it covers the bottom of my chest as well as my belly, about ten joules, because that's the door they collected at last time. My other hand stays in front of my face.
+
+That's about fifty, leaving some two hundred and fourteen in hand while theirs fills. I'd rather be standing with a full purse when they're full than spend it now into a guard. I'll say just two words, short enough to finish: "Still owed."

@@ -52,11 +52,15 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 .tlrow{display:flex;gap:8px;align-items:center}
 .tlrow button{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--deep);color:var(--ink);font:700 16px/1 Inter,sans-serif}
 .tlrow button:focus-visible,#tlr:focus-visible,#tlmarks button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.tltrack{position:relative;flex:1;padding-bottom:18px}
+.tltrack{position:relative;flex:1;padding:14px 0 18px}
 #tlr{width:100%;height:28px;margin:0;accent-color:var(--brass)}
 #tlmarks{position:absolute;left:8px;right:8px;bottom:0;height:18px}
 #tlmarks button{position:absolute;top:0;transform:translateX(-50%);width:auto;min-width:22px;height:18px;padding:0 3px;border:0;border-radius:4px;background:transparent;color:var(--brass);font:600 11px/18px Inter,sans-serif;white-space:nowrap}
 #tlmarks button::before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:6px;background:var(--brass)}
+/* Hits: a starburst above the slider at each contact's time. */
+#tlhits{position:absolute;left:8px;right:8px;top:0;height:14px}
+#tlhits button{position:absolute;top:-3px;transform:translateX(-50%);width:20px;height:18px;padding:0;border:0;background:transparent;color:var(--ink);font:700 14px/18px Inter,sans-serif}
+#tlhits button:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
 #tlmarks button.planned{color:var(--soft)}
 #tlmarks button.planned::before{background:var(--soft)}
 #tlstats{margin:0;font-size:14px}
@@ -81,7 +85,7 @@ h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
 <section id="tl" hidden aria-label="Encounter timeline">
  <div class="tlhead"><a id="tlname" href="#"></a><span id="tlclock" aria-live="polite"></span></div>
  <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at real time" title="Play at real time">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
-  <div class="tltrack"><input id="tlr" type="range" min="0" step="0.1" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
+  <div class="tltrack"><div id="tlhits"></div><input id="tlr" type="range" min="0" step="0.1" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
  <p id="tlstats"></p><p id="tlchecks"></p>
 </section>
 <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
@@ -112,18 +116,34 @@ function draw(){
   if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}
   if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,d.f?Math.min(1,px*1.2):d.w*Math.min(1,Math.max(px,1/Math.max(s,1))));ctx.stroke()}
  }
- if(E)for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(f.el.complete)ctx.drawImage(f.el,f.at.x-f.iw/2,f.at.y-f.ih/2)}
+ if(E){for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;ctx.drawImage(f.el,x0,y0);
+   if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
+  for(const b of E.live||[])burst(b,px)}
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
   ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
  const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px`:`100 m = ${(m*100).toFixed(0)} px`;
 }
+// An impact starburst at a contact point: brass spikes, a cream star, a white core, speed lines; b.r in map px.
+function burst(b,px){const {sx,sy,r,a,rot}=b,n=12;ctx.save();ctx.globalAlpha=a;ctx.translate(sx,sy);ctx.rotate(rot);
+ ctx.strokeStyle='#de9e41';ctx.lineWidth=Math.max(px,r*.09);ctx.lineCap='round';ctx.beginPath();
+ for(let i=0;i<8;i++){const t=i/8*Math.PI*2+.2;ctx.moveTo(Math.cos(t)*r*1.12,Math.sin(t)*r*1.12);ctx.lineTo(Math.cos(t)*r*(1.55+.2*(i%2)),Math.sin(t)*r*(1.55+.2*(i%2)))}ctx.stroke();
+ const star=(k,f)=>{ctx.beginPath();for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,q=i%2?.4:(i%4?.72:1);ctx.lineTo(Math.cos(t)*r*k*q,Math.sin(t)*r*k*q)}ctx.closePath();ctx.fillStyle=f;ctx.fill()};
+ star(1,'#de9e41');ctx.strokeStyle='#10141f';ctx.lineWidth=Math.max(px,r*.05);ctx.stroke();star(.66,'#e7d5b3');
+ ctx.beginPath();ctx.arc(0,0,r*.24,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
 // The latest encounter's time slider: each fighter's recorded track, straight lines between contacts in plan,
 // a projectile hop (g = 9.81 m/s²) in height after any contact that launched upward.
 const E=D.encounter,P=D.plan;let T=E?E.end:0,play=null;
 if(E){
  const g=9.81,X=x=>(x-P.west)*D.ppm,Y=(y,z)=>(P.north-y)*D.ppm-z*P.tilt,fmt=v=>v.toFixed(2);
  const keys=[...new Set([E.start,E.end,...E.fighters.flatMap(f=>f.track.map(r=>r[0])),...E.checks.map(c=>c.t)].map(v=>+v.toFixed(6)))].sort((a,b)=>a-b);
- for(const f of E.fighters){f.el=new Image();f.el.onload=draw;f.el.src=f.img}
+ // Each fighter's flash: a white silhouette of the sprite, laid over it.
+ for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const g=c.getContext('2d');
+  g.drawImage(f.el,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,f.iw,f.ih);f.wh=c;draw()};f.el.src=f.img}
+ // Hits: from each contact for HIT s of bout time, an icon whose area grows with the strike's energy
+ // (radius 10 map px at 100 J), and a flash on each fighter struck, stronger with the damage taken.
+ const HIT=.22,hits=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/100),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
+ const ihm=E.fighters.reduce((a,f)=>a+f.ih,0)/E.fighters.length;  // a sprite's height spans the body's 1.8 m, feet at its bottom
+ const hitAt=h=>({sx:X(h.x),sy:Y(h.y,0)+ihm/2-h.z*ihm/1.8});
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];
   let x=r[1],y=r[2],z=0;if(n&&t>r[0]){const u=(t-r[0])/(n[0]-r[0]),dt=t-r[0];x+=(n[1]-r[1])*u;y+=(n[2]-r[2])*u;if(r[5]>0)z=Math.max(0,r[5]*dt-g*dt*dt/2)}
   return {m:[x,y,z],speed:Math.hypot(r[3],r[4])}};
@@ -142,10 +162,18 @@ if(E){
   b.style.left=((t-E.start)/span*100)+'%';b.textContent=fmt(t-E.start);b.className=cs.every(c=>c.state==='planned')?'planned':'';
   b.setAttribute('aria-label','Check-in at bout time '+fmt(t-E.start)+' s: '+cs.map(c=>c.who.join(', ')+(c.state==='planned'?' (planned)':'')).join('; '));
   b.onclick=()=>setT(+t);return b}));
+ const nm=id=>(E.fighters.find(f=>f.id===id)||{name:id}).name;
+ $('tlhits').replaceChildren(...hits.map(h=>{const b=document.createElement('button');b.type='button';b.textContent='✸';b.style.left=((h.t-E.start)/span*100)+'%';
+  const d=Object.entries(h.dmg).map(([id,v])=>nm(id)+' −'+jf(v)+' J').join(', ');b.title='Hit at '+fmt(h.t-E.start)+' s: '+jf(h.energy)+' J ('+d+')';
+  b.setAttribute('aria-label','Hit at bout time '+fmt(h.t-E.start)+' s: '+jf(h.energy)+' J strike; '+d);b.onclick=()=>{stop();setT(h.t)};return b}));
  $('tlchecks').textContent='Check-ins: '+Object.entries(byT).map(([t,cs])=>fmt(t-E.start)+' s '+cs.map(c=>c.who.join(' and ')+(c.state==='planned'?' (planned)':'')).join(', ')).join(' · ');
  window.setT=function(t){T=Math.max(E.start,Math.min(E.end,t));rng.value=(T-E.start).toFixed(3);
   const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2])};const it=byId[f.id];
    if(it)it.rect=[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
+  for(const f of E.fighters)f.fl=0;E.live=[];
+  for(const h of hits){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
+   E.live.push({...p,r:hitR(h.energy)*(.8+.4*Math.sqrt(Math.max(0,u))),a:fade,rot:h.t*37});
+   for(const f of E.fighters)if(h.dmg[f.id])f.fl=Math.max(f.fl,flashAmp(h.dmg[f.id])*Math.pow(1-Math.max(0,u),1.2))}
   $('tlclock').textContent='bout '+fmt(T-E.start)+' s · world '+fmt(T)+' s';
   let txt=E.fighters.map((f,k)=>f.name+' '+fmt(st[k].speed)+' m/s').join(' · ');
   if(st.length===2)txt+=' · gap '+fmt(Math.hypot(st[0].m[0]-st[1].m[0],st[0].m[1]-st[1].m[1]))+' m (centre to centre)';

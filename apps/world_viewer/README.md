@@ -23,6 +23,16 @@ fighter further south at the start on the left, the other on the right):
 A lighter segment after the offense bar shows how much the store will refill
 (at 900 W, up to 300 J) before that fighter's next poll (every 0.2 s from the
 bout's start), with the amount in brackets.
+Each contact between the fighters (their `collision` rows in `world_history/`,
+one per body, joined on time and point of contact) shows for 0.22 s of bout
+time from the contact, fading: a starburst (brass, cream, white core, speed
+lines) at the point of contact, projected like the fighters (a sprite's height
+spans the body's 1.8 m, so the contact's height lifts it up the sprite), its
+area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
+200 J); and each fighter struck flashes white, stronger with the binding
+energy they lost (faint at about 19 J, near full at about 112 J). A ✸ above the
+slider marks each hit and jumps to it; 0.1 s steps landing within the window
+show it too.
 The slider runs to the latest position or energy row. The map's scale label
 sits at the top left, out of the bars' way.
 

@@ -334,6 +334,10 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     same history, for the energy bars; the latest of either kind of row
     sets the end. Fighters are ordered by y at the start, lowest first.
     Each check-in is marked at its end time (start_time + duration).
+    Each contact between fighters (their `collision` rows, one per body,
+    joined on time and point of contact) becomes one hit: its time, point,
+    strike energy and the damage each fighter took, for the impact icon
+    and flashes.
 
     Components
     ----------
@@ -386,8 +390,19 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         who = [f["name"] for f in fighters if f["id"] in involved[e]]
         if start <= t <= end + 1e-9:
             checks.append({"t": round(t, 6), "who": who, "state": (world[e].get("event_state") or {}).get("value")})
+    hits: dict[tuple, dict] = {}
+    for f in fighters:
+        for r in history.get(f["id"], []):
+            c = r.get("collision")
+            if not isinstance(c, dict) or c.get("time") is None or not start <= float(c["time"]) <= end + 1e-9:
+                continue
+            key = tuple(round(float(c.get(k) or 0), 3) for k in ("time", "x", "y", "z"))
+            h = hits.setdefault(key, {"t": key[0], "x": key[1], "y": key[2], "z": key[3], "energy": 0.0, "dmg": {}})
+            h["energy"] = max(h["energy"], float(c.get("energy") or 0))
+            h["dmg"][f["id"]] = float(c.get("damage") or 0)
     ground = next((a for a in involved[host] if (world.get(a, {}).get("object") or {}).get("type") == "place"), None)
-    return {"id": host, "start": start, "end": end, "ground": ground, "fighters": fighters, "checks": checks}
+    return {"id": host, "start": start, "end": end, "ground": ground, "fighters": fighters, "checks": checks,
+            "hits": [hits[k] for k in sorted(hits)]}
 
 
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:

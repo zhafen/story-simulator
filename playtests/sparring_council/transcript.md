@@ -199,3 +199,18 @@ Bout time t = 4.4 s, your check-in. You stepped back as planned and landed at 4.
 That one went in the book before I'd finished feeling it: a fourth line, about a hundred and fifty, paid at the chest, at the one door I'd left open. That's mine to answer for, not theirs. They collected where I wasn't guarding. But the second is already out the door, and I don't pull a payment back because a new bill arrived. The kick goes on as I launched it, two hundred at the belly, with nothing added and nothing taken off. Their store is nearly empty, so this is the moment it can actually arrive. I'll spend about twenty joules bracing my standing leg so the push of it doesn't skid me off my mark. Forearm stays across my belly, hand stays in front of my face. Their right is still up there, and I'm not moving one guard to patch another.
 
 That leaves about eighty-four in hand, to steady myself when it lands or to cover the chest if they come in again. The third and the fourth both wait. They're written down, and I'll pay them in order. As the foot reaches them: "The second. Paid in full."
+
+### Narrator note (bout t = 4.6 s)
+Speech takes time, about 4.5 syllables/s, and each new line cuts off an unfinished one (provisional). What was actually heard of each of Owzek's lines so far:
+
+- t = 2.0 s, "You've stepped in. I'm ready to answer.": "You've step—" (Owzek broke off at t = 2.4 s)
+- t = 2.8 s, "That's two from you. I owe you one more, and I'll pay it.": "That—" (cut off at t = 3.0 s)
+- t = 3.0 s, "That one missed, so I still owe you both. Get your breath back. When you come in again, or I come to you, I'll pay them at full weight.": "That one mi—" (cut off at t = 3.6 s)
+- t = 3.6 s, "The first, at full weight.": "The fi—" (cut off at t = 3.9 s)
+- t = 3.9 s, "This is the first one.": "Thi—" (cut off at t = 4.0764 s)
+- t = 4.0764 s, "That's the first one. I've written the second and the third down, and I'll pay them both.": "Tha—" (cut off at t = 4.2 s)
+- t = 4.2 s, "The first is paid.": "Th—" (cut off at t = 4.35 s)
+- t = 4.35 s, "This is the second, at full weight.": "Th—" (cut off at t = 4.4874 s)
+- t = 4.4874 s, "The second. Paid in full.": still speaking at t = 4.6 s, about half a syllable out (recorded as "The sec—")
+
+The line planned at t = 1.6 s ("This is the edge of a kick...") was never spoken: the newcomer stepped in before the breath Owzek meant to wait was over.

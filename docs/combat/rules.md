@@ -100,3 +100,5 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   restitution by half: e_parry = min(0.9, 1.5·e), e.g. a forearm parry
   0.5 → 0.75. Parry limb effective mass: a third of the whole arm (1.25 kg),
   like the kick's swing correction (2026-12-24).
+- Speech takes time, about 4.5 syllables/s; a new line cuts off an unfinished
+  one (provisional) (2026-12-24).

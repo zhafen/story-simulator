@@ -1,3 +1,374 @@
+allsides_archetype_bomber:
+- description:
+    time: 6.0
+    value: 'bomber: Creates explosions or bombs.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_booster:
+- description:
+    time: 6.0
+    value: 'booster: Manipulates momentum.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_constructor:
+- description:
+    time: 6.0
+    value: 'constructor: Manipulates material to create structures.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_curver:
+- description:
+    time: 6.0
+    value: 'curver: Manipulates space-time.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_elementalist:
+- description:
+    time: 6.0
+    value: 'elementalist: Controls elements in a classic way.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_enchanter:
+- description:
+    time: 6.0
+    value: 'enchanter: Enchants items to boost their power.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_exciter:
+- description:
+    time: 6.0
+    value: 'exciter: Manipulates temperature.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_gambler:
+- description:
+    time: 6.0
+    value: 'gambler: Manipulates probability.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_grower:
+- description:
+    time: 6.0
+    value: 'grower: Manipulates living, but not-intelligent, things (e.g. plants).'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_hatcher:
+- description:
+    time: 6.0
+    value: 'hatcher: Creates autonomous creatures.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_healer:
+- description:
+    time: 6.0
+    value: 'healer: Heals organic matter.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_hefter:
+- description:
+    time: 6.0
+    value: 'hefter: Manipulates inertia.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_mover:
+- description:
+    time: 6.0
+    value: 'mover: Floats objects (also called telekinesis).'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_oscillator:
+- description:
+    time: 6.0
+    value: 'oscillator: Creates and manipulates waves.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_preserver:
+- description:
+    time: 6.0
+    value: 'preserver: Keeps things as they are.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_puppeteer:
+- description:
+    time: 6.0
+    value: 'puppeteer: Creates precisly controlled golems/puppets.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_sensor:
+- description:
+    time: 6.0
+    value: 'sensor: Enhanced "seeing" of surroundings.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_strike_master:
+- description:
+    time: 6.0
+    value: 'strike master: Mastery over specific moves, for example an incredibly
+      powerful slash.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_tamer:
+- description:
+    time: 6.0
+    value: 'tamer: Tames existing creatures.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_teleporter:
+- description:
+    time: 6.0
+    value: 'teleporter: Vanishes things from one position to the next.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_transformer:
+- description:
+    time: 6.0
+    value: 'transformer: Changes their own body.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_twister:
+- description:
+    time: 6.0
+    value: 'twister: Manipulates others magic to throw them off.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_warrior:
+- description:
+    time: 6.0
+    value: 'warrior: Enhances their own body.'
+- object:
+    type: magic archetype
+- likelihood: 1.0
+allsides_archetype_water_sculptor:
+- description:
+    time: 6.0
+    value: 'water sculptor: Warps flows of water into long-lasting shapes. Works by
+      connecting to the node soul.'
+- object:
+    type: magic archetype
+- likelihood: 0.0
+allsides_archetype_world_warper:
+- description:
+    time: 6.0
+    value: 'world warper: Manipulates not just space and time, but truly the story
+      and world itself.'
+- object:
+    type: magic archetype
+- likelihood: 0.0
+allsides_energy_energy_to_create_a_bodys_worth_of_mass:
+- description:
+    time: 6.0
+    value: 'Energy to create a bodys worth of mass: a characteristic energy of magic
+      output, 6.3e+18 J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: energy to create a bodys worth of mass
+    text: 6.3e+18 J
+    value: 6.3e+18
+    units: J
+    method: physics.mass_energy(70 kg)
+allsides_energy_good_estimate_of_energy_to_heat_a_body_to_400_degrees:
+- description:
+    time: 6.0
+    value: 'Good estimate of energy to heat a body to 400 degrees: a characteristic
+      energy of magic output, 1.3e+08 J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: good estimate of energy to heat a body to 400 degrees
+    text: 1.3e+08 J
+    value: 130000000.0
+    units: J
+    method: physics.temp_change_to_energy(70 kg, 400 F, 70 F, water)
+allsides_energy_person_traveling_at_60_mph:
+- description:
+    time: 6.0
+    value: 'Person traveling at 60 mph: a characteristic energy of magic output, 5e+04
+      J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: person traveling at 60 mph
+    text: 5e+04 J
+    value: 50000.0
+    units: J
+    method: physics.kinetic_energy(70 kg, 60 mph); kinetic_energy is m v^2 as written
+      in physics.py (no factor 1/2)
+allsides_energy_rough_estimate_of_energy_to_heat_a_body_to_400_degrees:
+- description:
+    time: 6.0
+    value: 'Rough estimate of energy to heat a body to 400 degrees: a characteristic
+      energy of magic output, 1.1e+08 J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: rough estimate of energy to heat a body to 400 degrees
+    text: 1.1e+08 J
+    value: 110000000.0
+    units: J
+    method: physics.thermal_energy(70 kg, 400 F) - thermal_energy(70 kg, 70 F)
+allsides_energy_shooting_a_bullet:
+- description:
+    time: 6.0
+    value: 'Shooting a bullet: a characteristic energy of magic output, 4e+03 J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: shooting a bullet
+    text: 4e+03 J
+    value: 4000.0
+    units: J
+    method: physics.kinetic_energy(0.007 kg, 1700 mph); kinetic_energy is m v^2 as
+      written in physics.py (no factor 1/2)
+allsides_energy_swinging_a_sword:
+- description:
+    time: 6.0
+    value: 'Swinging a sword: a characteristic energy of magic output, 7.3e+03 J.'
+- object:
+    type: characteristic energy
+- reference_value:
+    quantity: swinging a sword
+    text: 7.3e+03 J
+    value: 7300.0
+    units: J
+    method: physics.kinetic_energy(2 lb, 60 mph); kinetic_energy is m v^2 as written
+      in physics.py (no factor 1/2)
+allsides_specific_heat_air:
+- description:
+    time: 6.0
+    value: 'Specific heat capacity of air: 1.012 J/g/K, as used by physics.temp_change_to_energy.'
+- object:
+    type: material constant
+- reference_value:
+    quantity: specific heat capacity of air
+    text: '1.012'
+    value: 1.012
+    units: J / g / K
+allsides_specific_heat_water:
+- description:
+    time: 6.0
+    value: 'Specific heat capacity of water: 4.1813 J/g/K, as used by physics.temp_change_to_energy.'
+- object:
+    type: material constant
+- reference_value:
+    quantity: specific heat capacity of water
+    text: '4.1813'
+    value: 4.1813
+    units: J / g / K
+allsides_spell_exciter_excite:
+- description:
+    time: 6.0
+    value: 'Excite: The most basic spell, increases the temperature of an object.'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_exciter
+allsides_spell_exciter_freeze:
+- description:
+    time: 6.0
+    value: 'Freeze: The opposite of exciting, remove energy to drastically cool something
+      down.'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_exciter
+allsides_spell_exciter_item_brand:
+- description:
+    time: 6.0
+    value: 'Item Brand: Heat up a specific item, often aiming to strike with it.'
+- object:
+    type: spell
+- likelihood: 0.5
+- magic_archetype: allsides_archetype_exciter
+allsides_spell_hefter_heft:
+- description:
+    time: 6.0
+    value: 'Heft: Boost the mass of an object (can be the user)'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_hefter
+allsides_spell_hefter_inertia_cycling:
+- description:
+    time: 6.0
+    value: 'Inertia Cycling: Requires connecting the user to a sturdy object with
+      a sturdy chain. The user uses Massive Strike to send the object flying, and
+      before it reaches the end uses Heft to boost its inertia, sending the user flying.
+      The process can be repeated as many times as need be.'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_hefter
+allsides_spell_hefter_massive_strike:
+- description:
+    time: 6.0
+    value: 'Massive Strike: Heft an object, and strike with it'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_hefter
+allsides_spell_mover_bullets:
+- description:
+    time: 6.0
+    value: 'Bullets: What it sounds like. High technique cost.'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_mover
+allsides_spell_water_sculptor_flow_braiding:
+- description:
+    time: 6.0
+    value: 'Flow Braiding: Interweave multiple different flows'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_water_sculptor
+allsides_spell_water_sculptor_flow_riding:
+- description:
+    time: 6.0
+    value: 'Flow Riding: Ride created sculptures'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_water_sculptor
+allsides_spell_water_sculptor_wash_away:
+- description:
+    time: 6.0
+    value: 'Wash Away: Sweeps up objects in the stream'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_water_sculptor
+allsides_spell_water_sculptor_water_laser:
+- description:
+    time: 6.0
+    value: 'Water Laser: Narrow the stream to greatly increase acceleration'
+- object:
+    type: spell
+- likelihood: 1.0
+- magic_archetype: allsides_archetype_water_sculptor
 anhes:
 - description:
     time: 0.0

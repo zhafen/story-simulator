@@ -67,3 +67,12 @@ The first open creates its Postgres schema and, from the first
 which then take precedence over the table files. To keep this directory a
 pristine template instead, pass it as `scenario_dir` with a new, empty
 `save_dir`; it is copied there first.
+
+## Copied into Illacc
+
+Illacc (`data/illacc`) holds a copy of the magic tables only: the
+archetypes, the spells (with their `magic_archetype` links) and
+`magic_reference_values.yaml`, under the same `allsides_` keys. They were
+loaded into its registry with `update_registry` (no positions or parents:
+they are abstract reference data) and live in its `world/`
+and `world_history/` exports, not as separate files.

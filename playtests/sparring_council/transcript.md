@@ -143,3 +143,13 @@ Bout time t = 3.0 s, your check-in. You braced, and the push stopped almost at o
 A miss isn't a payment. My first answer reached nothing, so both lines are still open in my column: a hundred and two hundred, owed and unpaid. I'll bring my kicking foot back and set it down under me, square, about ten joules, and keep my forearm across my belly. I won't chase. They emptied their store to get away, and running them down while they're spent at two and a half metres a second would mean drawing on my full store against their empty one. That's collecting with interest they never agreed to, and I don't keep that kind of account.
 
 So I'll stand with two hundred and ninety in hand and let them refill. Then I'll say it across the gap: "That one missed, so I still owe you both. Get your breath back. When you come in again, or I come to you, I'll pay them at full weight."
+
+## Eighth check-in question (bout t = 3.6 s)
+
+### Narrator
+Bout time t = 3.6 s, your check-in. Since 3.0 s you have stood as you said, forearm across your belly, store full again (300 J). The newcomer braked by hops: they landed at 3.1 s and hopped on, landed again at 3.25 s and came to a stop. They have stood still since, 1.75 m from you centre to centre, beyond kicking reach (about 1.05 m) and punching reach (about 0.85 m). Their store refilled at 3.53 s and is full (300 J). Binding: you 1369 of 1500 J, them 1411 J. You cannot see what they choose at this same instant. What do you want to do, how many joules for each movement, and why?
+
+### Owzek
+They've got their breath back, and so have I. Both stores are full now, so going to them isn't collecting with interest. It's the even footing I said I'd wait for. I'll come to them: one low hop forward, about seventy centimetres, to land just inside my kicking reach. Sixty joules for the hop, and I'll keep my forearm across my belly while I travel, since that door stays shut. When my foot lands, I'll pay the first line: one kick at the shin of their standing leg, a hundred joules, the same weight they opened with.
+
+That's a hundred and sixty spent, leaving a hundred and forty in hand. The two hundred I still owe them waits until this one has landed. I won't stack one answer on another and pay neither. As I come in I'll say it: "The first, at full weight." So they know exactly which line I'm settling.

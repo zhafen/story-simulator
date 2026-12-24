@@ -40,7 +40,8 @@ half-depth) and punch 0.85 m (cream, dashed; 0.7 m plus 0.15 m). A dotted line
 joins the two fighters' feet, labelled with the gap and how long the player
 would take to close to kick range moving forward as fast as possible, in
 seconds and in 0.2 s polls (e.g. "1.75 m · 0.31 s (1.6 polls) to kick
-range"), or "in kick range". Fastest forward is the agreed jump model with the
+range"), or "in kick range". When the sprites cover most of that line, it is drawn
+offset to the side (screen-left) with thin leaders back to each fighter's feet. Fastest forward is the agreed jump model with the
 whole store going forward (docs/combat/jumping_movement.md, "Agreed model
 (2026-12-23)", explorer option `airall`): 0.15 s hops with v_z = g·0.15/2, whose
 ½·m·v_z² (≈ 20.3 J at the player's 75 kg `mass`) is paid at every launch and

@@ -118,7 +118,15 @@ function draw(){
  }
  if(E){ctx.lineWidth=1.5*px;ctx.font='600 '+(10*px)+'px Inter,sans-serif';
   const G=E.guide;if(G){for(const c of G.rings){ctx.strokeStyle=c.col;ctx.setLineDash(c.dash.map(v=>v*px));ctx.beginPath();ctx.ellipse(G.x,G.y,c.r,c.r,0,0,Math.PI*2);ctx.stroke()}
-   if(G.line){ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.line.x,G.line.y);ctx.stroke()}ctx.setLineDash([])}
+   if(G.line){
+    // If the sprites cover most of the feet-to-feet line, draw it offset to the side (perpendicular, toward
+    // screen-left) past the sprites' half-width, with thin leaders back to each fighter's feet.
+    const L=G.line,rects=E.fighters.map(f=>[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2]);let hid=0;
+    for(let i=0;i<=20;i++){const qx=G.x+(L.x-G.x)*i/20,qy=G.y+(L.y-G.y)*i/20;if(rects.some(r=>qx>r[0]&&qx<r[2]&&qy>r[1]&&qy<r[3]))hid++}
+    let ox=0,oy=0;if(hid>6){const dx=L.x-G.x,dy=L.y-G.y,n=Math.hypot(dx,dy)||1;let nx=-dy/n,ny=dx/n;if(nx>0){nx=-nx;ny=-ny}
+     const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;ox=nx*off;oy=ny*off;
+     ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+ox,G.y+oy);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+ox,L.y+oy);ctx.stroke()}
+    L.ox=ox;L.oy=oy;ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+ox,G.y+oy);ctx.lineTo(L.x+ox,L.y+oy);ctx.stroke()}ctx.setLineDash([])}
   for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;ctx.drawImage(f.el,x0,y0);
    if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px);
@@ -127,7 +135,7 @@ function draw(){
   if(G){ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3*px;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.fillStyle='#253a5e';
    const lab=(t,x,y)=>{ctx.strokeText(t,x,y);ctx.fillText(t,x,y)};ctx.textAlign='left';
    G.rings.forEach((c,k)=>lab(c.label,G.x+c.r+3*px,G.y+(k?-6:6)*px));
-   if(G.line){ctx.textAlign='left';lab(G.line.label,(G.x+G.line.x)/2+G.w/2+4*px,(G.y+G.line.y)/2)}}}
+   if(G.line){const L=G.line;const ls=L.label.replace(' · ','\n').replace(' to kick',' \nto kick').split('\n'),ly=(G.y+L.y)/2+L.oy,lx=L.ox?(G.x+L.x)/2+L.ox-4*px:(G.x+L.x)/2+G.w/2+4*px;ctx.textAlign=L.ox?'right':'left';ls.forEach((t,i)=>lab(t.trim(),lx,ly+(i-(ls.length-1)/2)*12*px))}}}
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
   ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
  const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px`:`100 m = ${(m*100).toFixed(0)} px`;

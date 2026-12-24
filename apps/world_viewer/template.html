@@ -116,7 +116,9 @@ function draw(){
   if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}
   if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,d.f?Math.min(1,px*1.2):d.w*Math.min(1,Math.max(px,1/Math.max(s,1))));ctx.stroke()}
  }
- if(E){for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;ctx.drawImage(f.el,x0,y0);
+ if(E){ctx.lineWidth=1.5*px;ctx.strokeStyle='#de9e41';ctx.fillStyle='#253a5e';ctx.textAlign='left';ctx.textBaseline='middle';ctx.font='600 '+(11*px)+'px Inter,sans-serif';
+  for(const f of E.fighters){const c=f.reach;if(!c)continue;ctx.beginPath();ctx.ellipse(c.x,c.y,c.r,c.r,0,0,Math.PI*2);ctx.stroke();ctx.fillText(c.label,c.x+Math.max(c.r,f.iw/2)+3*px,c.y)}
+  for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;ctx.drawImage(f.el,x0,y0);
    if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
@@ -155,6 +157,9 @@ if(E){
  E.fighters.slice(0,2).forEach((f,k)=>{if(!f.energy||!f.energy.length)return;const box=$('en'+k);
   box.innerHTML='<b></b><div class="row"><span>offense</span><span class="sv"></span></div><div class="bar"><i class="st"></i><i class="rc"></i></div><div class="row"><span>defense</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>';
   box.querySelector('b').textContent=f.name;f.en={box,st:box.querySelector('.st'),rc:box.querySelector('.rc'),bi:box.querySelector('.bi'),sv:box.querySelector('.sv'),bv:box.querySelector('.bv')};box.hidden=false});
+ // One-hop reach (fixed air time): a 0.15 s hop's vertical part (v_z = g t/2) costs ½ m v_z², the rest of the store goes
+ // forward from rest, v = √(2(E − that)/m); radius v·0.15 s on the ground around the fighter's feet. No hop below the vertical cost.
+ const TAIR=.15,VZ=g*TAIR/2,reachOf=(f,E0)=>{const m=f.mass||75,ev=m*VZ*VZ/2;return E0<ev?null:Math.sqrt(2*(E0-ev)/m)*TAIR};
  const rng=$('tlr'),span=E.end-E.start;rng.max=span.toFixed(3);
  const ground=E.ground&&byId[E.ground];$('tlname').textContent=ground?'Encounter at '+ground.name:E.id.replace(/_/g,' ');$('tlname').href='#'+(E.ground||'');
  const byT={};for(const c of E.checks)(byT[c.t]=byT[c.t]||[]).push(c);
@@ -178,7 +183,9 @@ if(E){
   let txt=E.fighters.map((f,k)=>f.name+' '+fmt(st[k].speed)+' m/s').join(' · ');
   if(st.length===2)txt+=' · gap '+fmt(Math.hypot(st[0].m[0]-st[1].m[0],st[0].m[1]-st[1].m[1]))+' m (centre to centre)';
   $('tlstats').textContent=txt;
-  E.fighters.slice(0,2).forEach((f,k)=>{if(!f.en)return;const v=energyAt(f.energy,T);const sp=Math.max(0,Math.min(100,v[0]/300*100));f.en.st.style.width=sp+'%';const tn=E.start+POLL*(Math.floor((T-E.start)/POLL+1e-6)+1),rec=Math.max(0,Math.min(300-v[0],RATE*(tn-T)));f.en.rc.style.left=sp+'%';f.en.rc.style.width=Math.min(100-sp,rec/300*100)+'%';
+  for(const [k,f] of E.fighters.entries()){const r=f.energy&&f.energy.length?reachOf(f,energyAt(f.energy,T)[0]):null,a=st[k].m;
+   f.reach=r===null?null:{x:X(a[0]),y:Y(a[1],0)+f.ih/2,r:r*D.ppm,label:r.toFixed(2)+' m · '+TAIR.toFixed(2)+' s'}}
+ E.fighters.slice(0,2).forEach((f,k)=>{if(!f.en)return;const v=energyAt(f.energy,T);const sp=Math.max(0,Math.min(100,v[0]/300*100));f.en.st.style.width=sp+'%';const tn=E.start+POLL*(Math.floor((T-E.start)/POLL+1e-6)+1),rec=Math.max(0,Math.min(300-v[0],RATE*(tn-T)));f.en.rc.style.left=sp+'%';f.en.rc.style.width=Math.min(100-sp,rec/300*100)+'%';
    f.en.bi.style.width=Math.max(0,Math.min(100,v[1]/1500*100))+'%';f.en.sv.textContent=v[0].toFixed(1)+(rec>0.05?' (+'+rec.toFixed(0)+')':'')+' / 300 J';f.en.bv.textContent=jf(v[1])+' / 1500 J';
    f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')});
   draw()};

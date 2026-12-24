@@ -33,6 +33,16 @@ area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
 energy they lost (faint at about 19 J, near full at about 112 J). A ✸ above the
 slider marks each hit and jumps to it; 0.1 s steps landing within the window
 show it too.
+A thin brass ring on the ground around each fighter's feet shows how far one
+hop could carry them with everything in their store at the slider's time,
+under the fixed-air-time approach (docs/combat/jumping_movement.md, "Agreed
+model (2026-12-23)"): a 0.15 s hop's vertical launch (v_z = g·0.15/2 ≈
+0.736 m/s) costs ½·m·v_z² (≈ 20.3 J at 75 kg, the fighter's `mass`), the rest
+goes forward from rest, v = √(2(E − that)/m), and the radius is v·0.15 s
+(0.41 m on a full 300 J store). It is labelled with the radius and the air
+time, drawn under the sprites, and hidden when the store can't pay for a hop.
+In this projection a ground circle stays a circle on screen (floor is 16 px
+per metre both ways).
 The slider runs to the latest position or energy row. The map's scale label
 sits at the top left, out of the bars' way.
 

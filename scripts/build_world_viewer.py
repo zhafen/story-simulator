@@ -397,7 +397,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             c = r.get("collision")
             if not isinstance(c, dict) or c.get("time") is None or not start <= float(c["time"]) <= end + 1e-9:
                 continue
-            key = tuple(round(float(c.get(k) or 0), 3) for k in ("time", "x", "y", "z"))
+            key = tuple(round(float(c.get(k) or 0), 4 if k == "time" else 3) for k in ("time", "x", "y", "z"))
             h = hits.setdefault(key, {"t": key[0], "x": key[1], "y": key[2], "z": key[3], "energy": 0.0, "dmg": {}})
             h["energy"] = max(h["energy"], float(c.get("energy") or 0))
             h["dmg"][f["id"]] = float(c.get("damage") or 0)

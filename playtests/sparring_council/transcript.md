@@ -159,3 +159,13 @@ Still at your t = 3.6 s check-in: your numbers don't fit together, so please res
 
 ### Owzek
 Then I had the sums wrong, and a wrong sum gets corrected in the ledger, not hidden. No high hop: two hundred and fifty-seven to launch and more to land would leave me under forty, and I'd arrive in reach with nothing to pay the first line with. I'll come in on low hops instead: a hundred and fifty to set out at about 1.9 metres a second, then hop on twice at that pace, three low hops, about 0.4 seconds, forearm across my belly the whole way. That keeps a hundred back for the kick at the shin of their standing leg the moment my foot lands inside reach, and leaves a thin margin besides. Same terms as I said: "The first, at full weight."
+
+## Ninth check-in question (bout t = 3.8 s)
+
+### Narrator
+Bout time t = 3.8 s, your check-in. You set out as you said at 3.6 s: 150 J, 1.86 m/s forward in low hops, forearm across your belly, saying "The first, at full weight." You landed at 3.75 s and hopped on. But at 3.6 s, at the same instant, the newcomer also came at you: a low hop forward with 150 J, the same 1.86 m/s, and they hopped on at 3.75 s too, not braking. You are closing at 3.7 m/s. Right now you are both in the air, 1.01 m apart centre to centre: just inside your kicking reach (1.05 m), not yet inside a punch's (0.85 m). You both land at 3.9 s; if nothing changes you'll land 0.45 m apart, almost body to body. Your store is about 289 J; theirs is about the same. Binding: you 1369 of 1500 J, them 1411 J. You cannot see what they choose at this same instant. A kick takes about 0.28 s at 100 J (0.2 s at 200 J) to land; a punch is quicker over its shorter reach. What do you want to do, how many joules for each movement, and why?
+
+### Owzek
+We both came to settle at the same moment, so neither of us is being collected from. That's fair. But if I land body to body, a kick at the shin has no room to travel, and a debt paid in the wrong coin isn't paid. The first was lent as a kick, so I'll repay it as a kick. When my feet come down at 3.9 s I'll plant them and brake, spending all my forward speed, about 110 joules, so I stop where I land instead of running into them. Forearm stays across my belly. Then, straight off that planted stance, one kick at the shin of their standing leg, 100 joules, no more and no less than they opened with.
+
+That's 210 out of 289, leaving me about 80 to steady myself or cover up if they get in close. I won't throw a punch to make up for lost room. Paying a different line early just to win the moment would muddle the books. As my foot goes out: "This is the first one."

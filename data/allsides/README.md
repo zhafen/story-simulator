@@ -1,9 +1,15 @@
-# Allsides reference tables
+# Allsides
 
-Reusable source tables from the Allsides world, the
-`allsides/world/` folder of the `zhafen/stories` repository, written as emc2p EC
-yaml. One entity per table row, one yaml per source table. Every entity key
-starts with `allsides_` so it can't collide with Illacc's own entities.
+The Allsides world as its own story-simulator save: the reusable source
+tables of the `allsides/world/` folder of the `zhafen/stories` repository,
+written as emc2p EC yaml. One entity per table row, one yaml per source
+table, plus `scenario.yaml`, the world entity `allsides` itself. Every entity
+key starts with `allsides_`, so entities copied into another world (as
+Illacc's copy of the magic tables is) keep the same keys and can't collide
+with that world's own entities.
+
+The table files are written by `scripts/extract_allsides.py`; `scenario.yaml`
+and this README are hand-written.
 
 Each row becomes:
 - `description`: `Name: Description`, as the source writes them.
@@ -17,6 +23,7 @@ Each row becomes:
 
 | File | Source | Entities |
 |---|---|---|
+| `scenario.yaml` | (hand-written) | the world entity `allsides` (`object.type: world`) |
 | `archetypes.yaml` | `magic/archetypes.xlsx` | 25 magic archetypes |
 | `spells.yaml` | `magic/{exciter,hefter,mover,water_sculptor}/spells.xlsx` | 11 spells, each linked to its archetype with `magic_archetype` (new component type, a directed_relation) |
 | `creatures.yaml` | `creatures/creatures.xlsx` | 2 creatures (Zher, Puppeh), plus Food Chain Rank |
@@ -48,14 +55,15 @@ Each row becomes:
 
 ## Loading
 
-These files are **not** loaded by `start_world`. Its first-open loader reads
-exactly one source, in this order: `world_history/`, then `world/`, then a
-recursive glob of the whole save. It only does this when the registry is
-empty. `data/illacc` already has `world_history/`, so this folder is skipped.
-To bring the tables into the registry, either:
-- pass a file's contents to `update_registry`, or
-- run `registrar.update(input_dirs=["data/illacc/allsides"])` on the open
-  registrar.
+This directory is a pristine, never-yet-opened save: it has neither
+`world_history/` nor `world/`, so `start_world`'s first-open loader falls
+back to reading every yaml under it (recursively) as one source. Open it as
+the save directory itself, with no separate `scenario_dir`:
 
-Either way, the tables then become part of the world and are re-exported into
-`world/` and `world_history/`.
+    start_world(save_dir="data/allsides")
+
+The first open creates its Postgres schema and, from the first
+`update_registry` on, writes `world/` and `world_history/` exports here,
+which then take precedence over the table files. To keep this directory a
+pristine template instead, pass it as `scenario_dir` with a new, empty
+`save_dir`; it is copied there first.

@@ -276,3 +276,25 @@ I stay where I am at the west edge, trowel lowered, and wait a breath for the ne
 
 ### Player
 I wait 5 seconds to see if anyone says anything.
+
+## Conversation event 2 (bout t = 31.93 s)
+
+### Narrator
+The same question to the three gods who did not just speak: "It is 31.93 s and Dolris has just finished speaking. What do you do now: say something (what, to whom), move, or wait? If you speak, give the exact words." To Dolris: "It is 31.93 s and you have just finished speaking. What do you do now: say something (what, to whom), move, or wait? If you speak, give the exact words."
+
+(Owzek and Instes both started speaking at once, at t = 31.9336 s. Someone starting to speak counts as an event, so everyone checks in one poll time (0.2 s) after the onset, at t = 32.13 s.)
+
+### Owzek
+Dolris is right to leave it blank; nothing gets weighed before it's heard. The newcomer still hasn't spoken, and they asked for this talk, so I give them the floor plainly. I stay where I am, hands at my sides, ledger under my arm, and say to Dolris and then to the newcomer, short enough to finish: "Fair, Dolris. Newcomer, go on. We're listening." Then I stop talking and wait for them.
+
+### Anhes
+I stay at the north edge. The newcomer still hasn't answered and the question was theirs, so I give it one more breath. If they stay quiet, I run the gold thread between two fingers and say to the newcomer, loud enough for all of us: "Well paused. I'm Anhes. Ask what you came to ask; the four of us will hold the ring open while you do."
+
+### Dolris
+I say nothing more and stay where I am at the east edge, my balance held level in my right hand. I've said what I came to say. The newcomer asked for this talk and Owzek agreed to it, so the next words are theirs, and I'd rather wait and listen than fill the quiet myself.
+
+### Instes
+I stay at the west edge, trowel lowered, and since the newcomer still hasn't opened their pause, I fill the gap now, calm and not loud, to the newcomer: "Nice to meet you too. I'm Instes, the west side's mine. Talking is good; nothing here is finished anyway. Say what you came to say."
+
+### Player
+I nod and wait another 5 seconds to see if anyone else talks.

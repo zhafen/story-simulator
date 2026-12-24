@@ -1,0 +1,115 @@
+# Allsides reference table: characteristic magic energies and specific heats.
+# Extracted from stories/allsides/world/magic/magic.ipynb (printed output) and magic/physics.py (zhafen/stories); see README.md.
+
+allsides_energy_swinging_a_sword:
+    -   description:
+            value: >-
+                Swinging a sword: a characteristic energy of magic output,
+                7.3e+03 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: swinging a sword
+            text: 7.3e+03 J
+            value: 7300.0
+            units: J
+            method: physics.kinetic_energy(2 lb, 60 mph); kinetic_energy is
+                m v^2 as written in physics.py (no factor 1/2)
+
+allsides_energy_person_traveling_at_60_mph:
+    -   description:
+            value: >-
+                Person traveling at 60 mph: a characteristic energy of magic
+                output, 5e+04 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: person traveling at 60 mph
+            text: 5e+04 J
+            value: 50000.0
+            units: J
+            method: physics.kinetic_energy(70 kg, 60 mph); kinetic_energy
+                is m v^2 as written in physics.py (no factor 1/2)
+
+allsides_energy_shooting_a_bullet:
+    -   description:
+            value: >-
+                Shooting a bullet: a characteristic energy of magic output,
+                4e+03 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: shooting a bullet
+            text: 4e+03 J
+            value: 4000.0
+            units: J
+            method: physics.kinetic_energy(0.007 kg, 1700 mph); kinetic_energy
+                is m v^2 as written in physics.py (no factor 1/2)
+
+allsides_energy_rough_estimate_of_energy_to_heat_a_body_to_400_degrees:
+    -   description:
+            value: >-
+                Rough estimate of energy to heat a body to 400 degrees: a
+                characteristic energy of magic output, 1.1e+08 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: rough estimate of energy to heat a body to 400 degrees
+            text: 1.1e+08 J
+            value: 110000000.0
+            units: J
+            method: physics.thermal_energy(70 kg, 400 F) - thermal_energy(70
+                kg, 70 F)
+
+allsides_energy_good_estimate_of_energy_to_heat_a_body_to_400_degrees:
+    -   description:
+            value: >-
+                Good estimate of energy to heat a body to 400 degrees: a characteristic
+                energy of magic output, 1.3e+08 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: good estimate of energy to heat a body to 400 degrees
+            text: 1.3e+08 J
+            value: 130000000.0
+            units: J
+            method: physics.temp_change_to_energy(70 kg, 400 F, 70 F, water)
+
+allsides_energy_energy_to_create_a_bodys_worth_of_mass:
+    -   description:
+            value: >-
+                Energy to create a bodys worth of mass: a characteristic energy
+                of magic output, 6.3e+18 J.
+    -   object:
+            type: characteristic energy
+    -   reference_value:
+            quantity: energy to create a bodys worth of mass
+            text: 6.3e+18 J
+            value: 6.3e+18
+            units: J
+            method: physics.mass_energy(70 kg)
+
+allsides_specific_heat_air:
+    -   description:
+            value: >-
+                Specific heat capacity of air: 1.012 J/g/K, as used by physics.temp_change_to_energy.
+    -   object:
+            type: material constant
+    -   reference_value:
+            quantity: specific heat capacity of air
+            text: '1.012'
+            value: 1.012
+            units: J / g / K
+
+allsides_specific_heat_water:
+    -   description:
+            value: >-
+                Specific heat capacity of water: 4.1813 J/g/K, as used by
+                physics.temp_change_to_energy.
+    -   object:
+            type: material constant
+    -   reference_value:
+            quantity: specific heat capacity of water
+            text: '4.1813'
+            value: 4.1813
+            units: J / g / K

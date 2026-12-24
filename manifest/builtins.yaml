@@ -575,3 +575,30 @@ reference_data_components:
                 description: Link to the source.
                 type: str
                 nullable: true
+    likelihood:
+        - description: >
+            The relative weight for drawing this entry at random from its
+            reference table, as the source table gives it (the Likelihood
+            column of the Allsides tables, data/illacc/allsides/). 0 means
+            the entry is never drawn at random, only used deliberately;
+            larger values are drawn more often, relative to the other
+            entries of the same table. A property of a table row, not a
+            current-value fact, so it carries no time field.
+        - component_type
+        - field:
+            value:
+                description: The draw weight, 0 or more.
+                type: float
+                nullable: true
+    magic_archetype:
+        - description: >
+            The magic archetype (e.g. hefter, exciter) the owning entity
+            belongs to, referenced by value -- a spell's archetype, or a
+            species' natural archetype. A plain relation, not parent: a
+            spell is not spatially bound to its archetype.
+        - parent: directed_relation
+        - component_type
+        - field:
+            value:
+                description: The archetype entity this entity belongs to.
+                type: entity_ref

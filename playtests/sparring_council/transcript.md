@@ -298,3 +298,25 @@ I stay at the west edge, trowel lowered, and since the newcomer still hasn't ope
 
 ### Player
 I nod and wait another 5 seconds to see if anyone else talks.
+
+## Conversation event 3 (bout t = 32.13 s)
+
+### Narrator
+To Owzek: "It is 32.13 s. You and Instes started speaking at the same instant; you've said "Fai—" and heard her "Ni—". What do you do now: carry on, stop, change what you say, move, or wait? If you speak, give the exact words." To Instes: "It is 32.13 s. You and Owzek started speaking at the same instant; you've said "Ni—" and heard their "Fai—". What do you do now: carry on, stop, change what you say, move, or wait? If you speak, give the exact words." To Anhes and Dolris: "It is 32.13 s. Owzek and Instes have both just started speaking at once ("Fai—", "Ni—"); the newcomer nodded and is silent. What do you do now: say something (what, to whom), move, or wait? If you speak, give the exact words."
+
+(Owzek and Instes both stopped at t = 32.1336 s, on "Fai—" and "Ni—". A line stopping counts as an event the same way a line starting does, so everyone checks in one poll time (0.2 s) later, at t = 32.33 s; the player's 5 s wait is interrupted there.)
+
+### Owzek
+I stop on "Fai—" and let it drop. Instes is greeting the newcomer, which is more than I was going to say, and two voices at once settle nothing. I give her a small nod to say go ahead, stay where I am with my hands at my sides and the ledger under my arm, and say nothing more. After she finishes, the floor belongs to the newcomer, and I wait for them.
+
+### Anhes
+I wait, silent, at the north edge. Two voices are already tangled in the ring, and a third would only knot it tighter. I let Owzek and Instes find which of them goes first, keep my eyes on the newcomer, and run the gold thread on my wrist once between two fingers. Once the ring is quiet again and the newcomer still hasn't spoken, I'll say what I planned: "Well paused. I'm Anhes. Ask what you came to ask; the four of us will hold the ring open while you do."
+
+### Dolris
+I stay silent and still at the east edge, balance level in my right hand. Two voices have already started at once, and a third would only bury both. I've said my piece; I'll wait and let Owzek and Instes sort out who goes first, then hear what the newcomer has to say.
+
+### Instes
+I stop at "Ni—" and let it go; Owzek answered Dolris first and their line opens the way for the newcomer anyway, so mine can wait. I stay at the west edge, trowel lowered, quiet, and give Owzek a small tip of the head to carry on. My greeting keeps; I'll lay it in once the newcomer has had their say, or if a gap opens after Owzek finishes.
+
+### Player
+If the gods are talking over each other, I'm gonna pause and let them resolve. So I'll wait another 5 seconds.

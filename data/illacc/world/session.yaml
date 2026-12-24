@@ -1650,11 +1650,11 @@ obrad:
       '
 owzek:
 - collision:
-    time: 3.533
-    other: player
-    energy: 100.0
-    damage: 18.75
     body_part: shin
+    damage: 18.75
+    energy: 100.0
+    other: player
+    time: 3.533
     x: 0.0
     y: 39.91
     z: 0.45
@@ -1915,11 +1915,11 @@ owzek:
       .........sssss......'
     time: 3.0
 - collision:
-    time: 3.8
-    other: player
-    energy: 200.0
-    damage: 112.2
     body_part: belly
+    damage: 112.2
+    energy: 200.0
+    other: player
+    time: 3.8
     x: 0.0
     y: 39.917
     z: 1.05
@@ -1944,20 +1944,39 @@ owzek:
     time: 0.0
     value: asexual
 - energy:
-    binding: 1369.05
-    store: 289.4
-    time: 4.8
+    binding: 1233.49
+    store: 300.0
+    time: 4.8978
 - memory:
     content: 'I choose how I look: slate-grey and bald, a long ink-blue coat with
       brass clasps over cream, bare feet, a brass chain with a link for every promise
       I stand behind, and my red ledger always with me.'
 - memory:
     content: My name is Owzek, from owing and verzek.
+- position:
+    time: 4.8978
+    x: 0.0
+    y: 39.513
+    z: 1.002
 - memory:
     content: 'I keep the ledger of what each owes the others, and I stand behind their
       promises: whoever is owed, I guarantee they will be repaid.
 
       '
+- velocity:
+    time: 4.8978
+    x: 0.0
+    y: -1.329
+    z: -0.714
+- collision:
+    body_part: face
+    damage: 135.56
+    energy: 204.4
+    other: player
+    time: 4.8978
+    x: 0.0
+    y: 39.363
+    z: 1.65
 - name_source:
     language: English
     meaning: being in debt
@@ -1966,16 +1985,6 @@ owzek:
     language: Dutch
     meaning: fragment of verzekeren, "to insure"
     word: verzek
-- velocity:
-    time: 4.75
-    x: 0.0
-    y: -1.86
-    z: 0.736
-- position:
-    time: 4.8
-    x: 0.0
-    y: 39.695
-    z: 1.025
 owzek_check_in_1:
 - object:
     type: event
@@ -3348,11 +3357,11 @@ pisloop_well:
       beside it is where the hamlet lights a fire on feast nights.'
 player:
 - collision:
-    time: 3.533
-    other: owzek
-    energy: 100.0
-    damage: 18.75
     body_part: foot
+    damage: 18.75
+    energy: 100.0
+    other: owzek
+    time: 3.533
     x: 0.0
     y: 39.91
     z: 0.45
@@ -3382,11 +3391,11 @@ player:
     hitbox_min_z: -1.0
     hitbox_max_z: 0.8
 - collision:
-    time: 3.8
-    other: owzek
-    energy: 200.0
-    damage: 70.1
     body_part: foot
+    damage: 70.1
+    energy: 200.0
+    other: owzek
+    time: 3.8
     x: 0.0
     y: 39.917
     z: 1.05
@@ -3613,22 +3622,31 @@ player:
 
       .........kkkkk......'
     time: 1.0
+- energy:
+    binding: 1326.43
+    store: 87.9
+    time: 4.8978
 - form:
     shape: stick figure
-- energy:
-    binding: 1411.15
-    store: 289.4
-    time: 4.8
-- velocity:
-    time: 4.75
-    x: 0.0
-    y: 1.86
-    z: 0.736
 - position:
-    time: 4.8
+    time: 4.8978
     x: 0.0
-    y: 38.687
-    z: 1.025
+    y: 38.869
+    z: 1.002
+- velocity:
+    time: 4.8978
+    x: 0.0
+    y: 1.329
+    z: -0.714
+- collision:
+    body_part: hand
+    damage: 84.72
+    energy: 204.4
+    other: owzek
+    time: 4.8978
+    x: 0.0
+    y: 39.363
+    z: 1.65
 player_check_in_1:
 - object:
     type: event
@@ -3736,8 +3754,29 @@ player_check_in_11:
 player_check_in_12:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 3.8 s (world 4.8 s), mid-hop toward +y at 1.860 m/s with 289.4
+      J in store, the player threw a punch at Owzek''s face with the whole store:
+      289.4 J into a 4 kg limb over 0.7 m of travel (12.03 m/s at full extension,
+      0.1164 s). Store 289.4 -> 0 J at t = 3.8001 s, refilling at 900 W. Owzek, hopping
+      in toward -y at 1.860 m/s with the forearm across the belly, left the face open.
+      Contact at bout t = 3.8978 s (world 4.8978 s): gap 0.644 m centre to centre,
+      fist 0.494 m out at 10.109 m/s relative to the shoulder (204.4 J), relative
+      speed 13.828 m/s with the 3.719 m/s closing. Both airborne, so Owzek''s head
+      was unbraced: target 6 kg, fist 4 kg, mu 2.4 kg, e 0.2 (face); collision loss
+      1/2 mu v^2 (1 - e^2) = 220.28 J, split by 1 - e: 135.56 J off Owzek''s binding
+      (1369.05 -> 1233.49 J) and 84.72 J off the player''s hand (1411.15 -> 1326.43
+      J). Impulse 39.82 N s: each body''s speed along y dropped 0.531 m/s (player
+      +1.860 -> +1.329, Owzek -1.860 -> -1.329), vertical velocity unchanged; both
+      still in the air, due to land at t ~ 3.9 s. Store at contact ~ 87.9 J (player),
+      300 J (Owzek, full since t ~ 3.812 s). Energy is recorded in `energy` rows,
+      the contact in `collision` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_12 resolved: full-store punch (289.4 J) at Owzek''s
+      face, contact world 4.8978 (204.4 J at contact, 220.28 J loss: Owzek face -135.56
+      -> 1233.49, player hand -84.72 -> 1326.43), both slowed 0.531 m/s along y. Rows
+      written."]'
     is_checkpoint: false
     time: 4.8
 - description:
@@ -3748,12 +3787,12 @@ player_check_in_12:
       1411.15 J; Owzek hopping in too (1.860 m/s toward -y, y ~ 39.695, forearm across
       the belly), gap about 1.008 m. The player takes in their surroundings and may
       act. Bout time t = 3.8 s (world time 4.8 s).'
+- event_state:
+    time: 4.8
+    value: complete
 - event:
     duration: 0.2
     start_time: 4.6
-- event_state:
-    time: 4.6000000000000005
-    value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
 player_check_in_2:

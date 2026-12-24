@@ -342,3 +342,47 @@ Owzek's nod was clear, so I take the gap rather than leave it open to another do
 
 ### Player
 Okay, I'll keep waiting.
+
+## Conversation event 5 (bout t = 32.53 s)
+
+### Narrator
+To Owzek: "It is 32.53 s. You have begun \"Instes, you first. I'll follow.\" and are about one syllable in; at the same instant Instes began her greeting to the newcomer and Anhes and Dolris began their own lines to you and Instes: you hear Instes's \"Ni—\" and Anhes's and Dolris's \"In—\". What do you do now: carry on, stop, or change the line?" To Anhes and Dolris: the same, with their own lines begun (\"Instes first, then Owzek. One thread at a time.\" / \"Instes first, then Owzek.\") and Instes's \"Ni—\" and the others' \"In—\" heard. To Instes: "It is 32.53 s. You have begun your greeting to the newcomer and are about one syllable in; at the same instant Owzek, Anhes and Dolris began lines to you: you hear three \"In—\". What do you do now: carry on, stop, or change the line?"
+
+(Owzek, Anhes and Dolris all stopped on "In—" at t = 32.5337 s, each line cut there; Owzek turned their head to Instes with their right palm opened slightly toward her, Anhes kept his left hand lifted toward Instes a moment and then lowered it, Dolris lowered her balance a little toward Instes; no costs recorded for the gestures. Instes carried on with her greeting unchanged, to end at t ≈ 38.1115 s. The three stops are events; by the user's choice for this polling event, each person checks in after their own reaction time, 0.2 s plus a seeded uniform draw in ±0.04 s (seed 20261224): the player 0.169 s (t = 32.7027 s), Owzek 0.191 s (32.7247), Dolris 0.199 s (32.7327), Instes 0.201 s (32.7347), Anhes 0.239 s (32.7727).)
+
+### Owzek
+I stop on "In—" and say nothing more: three of us are already saying the same thing, and Instes's greeting is the only line that belongs in the air right now. I stay where I am, hands at my sides, ledger under my left arm, and turn my head toward Instes with my right palm opened slightly toward her, the go-ahead with no words on it. Then I wait, silent, for her to finish, and after her the newcomer.
+
+### Anhes
+I stop on "In—" and let the rest of the line go unsaid; Instes is already doing exactly what I was about to ask for, and three of us naming her over her own greeting only tangles the thread. I keep my left hand lifted toward her a moment longer, a quiet "yours", then lower it to my side, stay where I am at the north edge, and wait in silence for her to speak.
+
+### Dolris
+Three of us began weighing the same tie while Instes herself had already set the weight down, so my words add nothing to the pan. I stop on "In—" and say nothing more. I stay where I am at the east edge, balance still in my right hand, and lower it a little toward Instes, so that she knows to go on with her greeting. Then I wait in silence for her and the newcomer.
+
+### Instes
+They're all saying my name, so I take it as the floor being handed to me, not a fight for it. I carry on without stopping, staying put at the west edge with the trowel lowered, and say my line to the newcomer as planned: "Nice to meet you too. I'm Instes; the west side's mine. Talking's good. Nothing here is finished anyway. Go on." I keep it at that length, and when I finish I tip my head toward Owzek so they know it's their turn next.
+
+### Player
+I'm going to keep waiting until the gods finish clearing up their misunderstandings.
+
+## Conversation event 6 (bout t ≈ 32.70–32.77 s, offset reactions)
+
+### Narrator
+Each at their own reaction time, in time order: to Owzek (32.72 s), Dolris (32.73 s), Instes (32.73 s) and Anhes (32.77 s): "Owzek, Anhes and Dolris all stopped on \"In—\" at 32.53 s and fell silent. Only Instes is still speaking, a couple of syllables into her greeting to the newcomer. What do you do now: speak, move, or wait?" (Instes's own question: she is the only one still speaking, the others having stopped on \"In—\"; carry on, stop, or change the line?) The player's check-in came first, at 32.70 s.
+
+(Nobody's view changes from an earlier one in this sequence: the player keeps waiting, Owzek, Dolris and Anhes wait, and Instes carries on unchanged. The next event for all five is the end of Instes's line, at t = 32.3337 + 26/4.5 = 38.11148 s, recorded as t = 38.1115 s (world 39.1115 s), heard in full by all: "Nice to meet you too. I'm Instes; the west side's mine. Talking's good. Nothing here is finished anyway. Go on." Everyone checks in at that instant, with no offset.)
+
+### Owzek
+I wait. I keep still, hands at my sides and ledger under my left arm, my head turned toward Instes so she can finish her greeting without anyone talking over her. When she's done, the newcomer has the floor, and I'll listen.
+
+### Dolris
+Only Instes is speaking now, as it should be; anything I add would only muddy the pan. I wait in silence at the east edge, balance lowered, listening to her greeting and watching the newcomer, and I keep my own words until she and Owzek have had theirs.
+
+### Instes
+The floor is mine and everyone has stepped back, so I carry on without changing a word, staying at the west edge with the trowel lowered: "Nice to meet you too. I'm Instes; the west side's mine. Talking's good. Nothing here is finished anyway. Go on." When I finish I tip my head toward Owzek, so they know it's their turn.
+
+### Anhes
+I wait. Instes's greeting is the one thread running now, and I let it run to its end without a word over it; I stay still at the north edge, hands at my sides, the gold loop on my wrist untouched, and keep my eyes on the newcomer so they can see they have my attention when she finishes.
+
+### Player
+(No new words; still keeping to: "I'm going to keep waiting until the gods finish clearing up their misunderstandings.")

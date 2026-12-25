@@ -111,3 +111,35 @@ uv run python scripts/build_world_viewer.py data/illacc OUT.html --towers /tmp/t
 
 `@X,Y` is the pixel of the place footprint's north-west corner in the art
 (what each room script prints).
+
+## Rebuilt by the sim each turn
+
+The sim can rebuild the page itself after every export of the save, so the
+page always shows every tab (Chat, Events, Log, 3/4 view) as of the latest
+registry write. It is off unless `STORY_SIM_VIEWER_OUT` is set in the
+environment the sim (the `story-simulator-mcp` server, or any in-process
+driver) runs in:
+
+```bash
+export STORY_SIM_VIEWER_OUT=/abs/path/world_viewer.html
+# optional: the rest of build_world_viewer.py's options, shell-quoted
+export STORY_SIM_VIEWER_ARGS="--towers /abs/tower.html --art relere_commons=/abs/art/commons.png@24,48 ..."
+```
+
+`story_simulator/world_viewer_refresh.py` hooks the save's export (every
+`update_registry` write re-exports `world/` and `world_history/`) and calls
+`build_world_viewer.write_viewer` in-process. Beside the page it writes
+`<out>.stamp.json`: `world_time` (the slider's latest time), `rows` (history
+rows in the Log), `history_sha256` (of the exported yaml), `built_at` and
+`seconds`. An export that leaves the history, options and save unchanged is
+not rebuilt. The sim cannot publish a Claude artifact, so the orchestrating
+Claude publishes the page after each turn, using the stamp to see it is
+fresh. A failed rebuild (bad options, a missing art file) logs a warning and
+the registry write carries on. Relative paths in `STORY_SIM_VIEWER_ARGS` are
+read from the sim's working directory, so absolute ones are safer. Restart
+`story-simulator-mcp` (`pkill -f story-simulator-mcp`) for it to see a change
+to either variable.
+
+A rebuild of the Illacc save (about 3,000 history rows, five art places and
+the towers) takes about 0.6 s; the save's yaml is read with libyaml's C
+parser, without which it took about 4 s.

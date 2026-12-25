@@ -23,6 +23,22 @@ from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw
 
+YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)  # libyaml's C parser, ~10x faster on a long save
+
+
+def load_yaml(path: Path):
+    """Parse one EC yaml file with the fastest safe loader available.
+
+    A long save's history is megabytes of yaml, and the pure-Python
+    parser takes seconds over it; libyaml's gives the same data.
+
+    Components
+    ----------
+    - how: How is a save's yaml read quickly enough to rebuild the viewer every turn?
+    - how_parent: scripts.render_top_down.current_components
+    """
+    return yaml.load(path.read_text(), Loader=YAML_LOADER)
+
 
 def current_components(save_dir: Path) -> dict[str, dict[str, dict]]:
     """Return each entity's latest row of every component type, from save_dir/world/.
@@ -33,7 +49,7 @@ def current_components(save_dir: Path) -> dict[str, dict[str, dict]]:
     """
     entities: dict[str, dict[str, dict]] = {}
     for f in sorted((save_dir / "world").glob("*.yaml")):
-        for alias, rows in (yaml.safe_load(f.read_text()) or {}).items():
+        for alias, rows in (load_yaml(f) or {}).items():
             if not isinstance(rows, list):
                 continue
             comps = entities.setdefault(alias, {})

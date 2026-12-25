@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import gzip
 import io
 import json
 import math
@@ -45,7 +46,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
-from render_top_down import current_components, sprite_image  # noqa: E402
+from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
 from world_viewer_timeline import registry_log, speech_lines  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
@@ -325,7 +326,7 @@ def raw_rows(directory: Path) -> dict[str, list[dict]]:
     """
     out: dict[str, list[dict]] = {}
     for f in sorted(directory.glob("*.yaml")):
-        for alias, rows in (yaml.safe_load(f.read_text()) or {}).items():
+        for alias, rows in (load_yaml(f) or {}).items():
             if isinstance(rows, list):
                 out.setdefault(alias, []).extend(r for r in rows if isinstance(r, dict))
     return out
@@ -431,7 +432,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     """
     world = current_components(save_dir)
     for f in sorted((save_dir / "world").glob("*.yaml")):  # descriptions are often plain values, not dicts
-        for alias, rows in (yaml.safe_load(f.read_text()) or {}).items():
+        for alias, rows in (load_yaml(f) or {}).items():
             for row in rows if isinstance(rows, list) else []:
                 if isinstance(row, dict) and "description" in row and alias in world:
                     d = row["description"]
@@ -526,12 +527,30 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
             "events": events, "log": registry_log(history)}
 
 
-def main() -> None:
-    """Write the viewer page for SAVE_DIR to OUT.html.
+def parse_art(specs: list[str]) -> dict[str, tuple[Path, int, int]]:
+    """Turn --art PLACE=PNG@X,Y strings into {place: (png, x, y)}.
 
     Components
     ----------
-    - how: How is the world viewer built from the command line?
+    - how: How are the hand-drawn places named on the command line?
+    - how_parent: scripts.build_world_viewer.main
+    """
+    art = {}
+    for spec in specs:
+        place, rest = spec.split("=", 1)
+        path, xy = rest.rsplit("@", 1)
+        x, y = xy.split(",")[:2]
+        art[place] = (Path(path), int(x), int(y))
+    return art
+
+
+def arg_parser() -> argparse.ArgumentParser:
+    """Return the command line's parser, shared with the sim's automatic rebuild (STORY_SIM_VIEWER_ARGS).
+
+    Components
+    ----------
+    - how: How does the sim's rebuild take the same options as the command line?
+    - how_parent: scripts.build_world_viewer.main
     """
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("save_dir", type=Path)
@@ -540,17 +559,47 @@ def main() -> None:
     parser.add_argument("--towers", type=Path, help="a built infrastructure-tower page (emc2p apps/infra_tower/build.py)")
     parser.add_argument("--ppm", type=int, default=16, help="pixels per metre of floor")
     parser.add_argument("--angle", type=float, default=40, help="degrees the view tips from straight down (10-80)")
+    return parser
+
+
+def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dict[str, tuple[Path, int, int]] | None = None,
+                 ppm: int = 16, angle: float = 40) -> dict:
+    """Write the viewer page for save_dir to out, every tab (Chat, Events, Log, 3/4 view) at once; return what it shows.
+
+    The page is written to a temporary file beside `out` and moved into
+    place, so a reader never sees half a page. Returns the latest world
+    time on the slider and the number of history rows in the Log, which is
+    how a caller can tell one build from the next without git.
+
+    Components
+    ----------
+    - how: How is the whole viewer page written from a save in one call?
+    - how_parent: scripts.build_world_viewer.main
+    """
+    if not 10 <= angle <= 80:
+        raise ValueError("angle must be 10-80 degrees: 0 is a flat plan, 90 a side view")
+    out = Path(out)
+    page = build(Path(save_dir), art or {}, Path(towers) if towers else None, ppm, angle)
+    data = json.dumps(page, separators=(",", ":")).replace("</", "<\\/")
+    tmp = out.with_name(f".{out.name}.tmp")
+    tmp.write_text(TEMPLATE.read_text().replace("/*DATA*/null", data))
+    tmp.replace(out)
+    rows = len(json.loads(gzip.decompress(base64.b64decode(page["log"]))))
+    return {"world_time": max(page["keys"], default=0.0), "rows": rows, "bytes": out.stat().st_size}
+
+
+def main() -> None:
+    """Write the viewer page for SAVE_DIR to OUT.html.
+
+    Components
+    ----------
+    - how: How is the world viewer built from the command line?
+    """
+    parser = arg_parser()
     args = parser.parse_args()
-    art = {}
-    for spec in args.art:
-        place, rest = spec.split("=", 1)
-        path, xy = rest.rsplit("@", 1)
-        x, y = xy.split(",")[:2]
-        art[place] = (Path(path), int(x), int(y))
     if not 10 <= args.angle <= 80:
         parser.error("--angle must be 10-80 degrees: 0 is a flat plan, 90 a side view")
-    data = json.dumps(build(args.save_dir, art, args.towers, args.ppm, args.angle), separators=(",", ":")).replace("</", "<\\/")
-    args.out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", data))
+    write_viewer(args.save_dir, args.out, args.towers, parse_art(args.art), args.ppm, args.angle)
     print(f"wrote {args.out} ({args.out.stat().st_size // 1024} KB)")
 
 

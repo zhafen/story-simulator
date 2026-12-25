@@ -36,7 +36,7 @@ from pathlib import Path
 import psycopg
 import psycopg.sql
 import yaml
-from emc2p.mcp_server import SOURCE_KEY, RegistrarSessions
+from emc2p.mcp_server import SOURCE_KEY
 from emc2p.registrar import Registrar
 
 from story_simulator.config import (
@@ -48,6 +48,7 @@ from story_simulator.config import (
     registry_url,
     resolve_database_dsn,
 )
+from story_simulator.world_viewer_refresh import ViewerRefreshingSessions
 from story_simulator import physics
 from story_simulator.resolve import JudgmentRequest, NeedsExternalInput, TurnReplay
 
@@ -184,7 +185,9 @@ def _next_time_stamp(registrar: Registrar) -> float:
 
 # Session state (which Registrar/save_dir a session is talking to) plus
 # view_registry/view_entity/update_registry/consolidate_review themselves.
-registrar_sessions = RegistrarSessions(
+# Each export of a save also rebuilds the world viewer page when
+# STORY_SIM_VIEWER_OUT is set (see story_simulator/world_viewer_refresh.py).
+registrar_sessions = ViewerRefreshingSessions(
     time_provider=_next_time_stamp,
     export_dirname=WORLD_DIRNAME,
     export_history_dirname=WORLD_HISTORY_DIRNAME,

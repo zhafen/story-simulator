@@ -208,4 +208,4 @@ def registry_log(history: dict[str, list[dict]]) -> str:
                 fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
                 rows.append([alias, comp, None if t is None else round(float(t), 6), fields])
     data = json.dumps(rows, separators=(",", ":"), default=str).encode()
-    return base64.b64encode(gzip.compress(data, 9)).decode()
+    return base64.b64encode(gzip.compress(data, 9, mtime=0)).decode()

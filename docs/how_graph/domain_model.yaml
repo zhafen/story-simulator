@@ -149,3 +149,14 @@ story_sim_rule_orchestrator_is_the_world_soul:
           (bout t = 237.35 s).
     - how: How do the world's characters know and reach the orchestrator?
     - how_parent: story_sim_people_rules
+
+story_sim_rule_speech_recorded_as_data:
+    - description: >
+          Every line a person says, aloud or in the instant proximity text
+          chat, is recorded when it is said as a `speech` row on its
+          speaker (start time, words, how long it takes at about 4.5
+          syllables per second, what was heard if it was cut off, who was
+          in earshot, its thread), not only quoted in an event's outcome.
+          Earshot is 20 m, strict.
+    - how: How is what people say kept in the world's data?
+    - how_parent: story_sim_data_modeling_rules

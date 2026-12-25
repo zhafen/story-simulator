@@ -76,6 +76,13 @@ def test_speech_rows_are_read_directly_and_the_prose_is_not_scraped():
     assert lines[2]["chat"] and "chat" not in lines[0]
 
 
+def test_a_long_line_is_still_read_from_the_prose():
+    """A line of hundreds of characters (the player's 184-syllable opening) is not dropped by the fallback scraper."""
+    words = "Hello. " + "We need a space to keep track of it all, and a place for it. " * 12
+    history = {"dolris_check_in_1": checkin(10.0, f'Dolris speaks, starting at t = 9.2 s (world 10.2 s): "{words.strip()}" (184 syllables).')}
+    assert [len(r["words"]) for r in speech_lines(history, WORLD, NAMES, 1.0)] == [len(words.strip())]
+
+
 def test_a_save_without_speech_rows_falls_back_to_the_prose():
     """With no `speech` rows at all, chat_lines is speech_lines' reading of the outcomes."""
     history = {"dolris_check_in_1": checkin(10.0, 'Dolris says it, from t = 9.2 s (world 10.2 s): "Is it paid?" (4 syllables).')}

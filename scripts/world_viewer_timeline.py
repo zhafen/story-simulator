@@ -30,7 +30,7 @@ import re
 from collections import Counter
 
 SYLLABLES_PER_S = 4.5
-LINE = re.compile(r'"([^"]{2,600}?)"\s*\((\d+) syllables?')
+LINE = re.compile(r'"([^"]{2,3000}?)"\s*\((\d+) syllables?')  # a 184-syllable line runs past 700 characters
 CHAT = re.compile(r'[Tt]ext-chat message from ((?:[Tt]he )?\w+) \(thread "([^"]+)"[^"]{0,200}?: "([^"]{1,600}?)"')
 FRAGMENT = re.compile(r'"([^"]{1,80}?)—"|stopped after "([^"]{1,40})"')
 

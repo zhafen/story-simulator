@@ -67,7 +67,12 @@ but is not attached to, or needed by, an actual played session.
 > `description` for what an entity is; and the event machinery
 > (`event`/`event_state`/`involved_entity`/`outcome`, plus internal
 > `world_clock`/`pending_resolution`, and check-in timing's
-> `random_seed`/`check_in_interval`). Freeform `location`/`state`, and the
+> `random_seed`/`check_in_interval`), and `speech`: each line a person
+> says or text-chats, one row on its speaker written when it starts
+> (start_time, text, duration, heard, heard_by, thread). The resolve
+> prompt and server instructions ask for it; the world viewer's Chat reads
+> it, falling back to scraping outcome prose only for saves with no
+> speech rows. Freeform `location`/`state`, and the
 > shelved modules' `character`/`memory`/`agenda`/`active`/`origin`/`size`/
 > `appearance`/`agent`, were removed -- restore them alongside any shelved
 > code that needs them.

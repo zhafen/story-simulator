@@ -2,93 +2,152 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Relere viewer</title>
-<meta name="claude:search" content="A pannable, zoomable pixel-art map of a story world in a 3/4 view, from the gods' rooms around a shared commons to giant stone tower tablets, storey by storey, set into one enormous stone tablet. Search for anything by name to fly to it, drag to pan, pinch to zoom, tap to read what it is. Retro RPG style in ink blue, cream and brass.">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A phone-first viewer for a story world's history: a time slider over everything recorded, the conversation as chat bubbles, every event, a log of every registry change by world time, and a pixel-art 3/4 view of the gods' home where the sparring bout replays. Retro RPG style in ink blue, cream and brass.">
 <style>
-:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f}
+:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f;--line:#3a5482;--px:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1000px;margin:0 auto;padding:12px 12px 24px;display:flex;flex-direction:column;gap:10px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
-h1{font:700 clamp(26px,6vw,40px)/1.05 "Pixelify Sans",monospace;margin:0}
-.sub{color:var(--soft);margin:0;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:0 10px 40px}
+/* The top bar: time, slider, the current event and the view tabs stay in reach while the page scrolls. */
+#top{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 0;border-bottom:2px solid var(--deep);box-shadow:0 6px 12px -8px #000a}
+.bar1{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+h1{font:700 20px/1.1 var(--px);margin:0;letter-spacing:.5px;color:var(--brass)}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink)}
+.tlrow{display:flex;gap:6px;align-items:center;margin-top:4px}
+.tlrow>button{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);font-weight:700;font-size:16px;line-height:1}
+.tltrack{position:relative;flex:1;padding:12px 2px 10px}
+#tlr{display:block;width:100%;height:30px;margin:0;accent-color:var(--brass)}
+#tlticks{position:absolute;left:10px;right:10px;bottom:2px;height:8px;pointer-events:none}
+#tlticks i{position:absolute;top:0;width:2px;height:8px;background:var(--line)}
+#tlticks i.sp{background:var(--ink);height:6px;top:2px}
+#tlhits{position:absolute;left:10px;right:10px;top:-2px;height:16px}
+#tlhits button{position:absolute;top:0;transform:translateX(-50%);width:22px;height:18px;padding:0;border:0;background:transparent;color:var(--ink);font:700 14px/18px sans-serif}
+#now{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:var(--deep);padding:6px 10px;margin:2px 0 6px;min-height:44px}
+#now b{color:var(--brass);font-weight:600}
+#now .l1,#now .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#now .l2{color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabs button{min-height:46px;border:0;border-radius:10px 10px 0 0;background:var(--card);font-weight:600;font-size:15px;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--deep)}
+section[role=tabpanel]{padding-top:10px}
+section[hidden]{display:none}
+.muted{color:var(--soft);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--card);background:transparent;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--card);border-color:var(--brass)}
+/* Chat: one bubble per spoken line, in time order; the player on the right. */
+#chat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.msg.me{flex-direction:row-reverse}
+.msg img{flex:none;width:40px;height:56px;image-rendering:pixelated;background:var(--deep);border-radius:8px}
+.bub{background:var(--card);border-radius:14px 14px 14px 4px;padding:8px 12px;max-width:min(78%,560px)}
+.me .bub{background:#3b4f37;border-radius:14px 14px 4px 14px}
+.bub .who{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.bub .who b{color:var(--brass)}
+.bub .who span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bub p{margin:2px 0 0;overflow-wrap:anywhere}
+.bub .meant{font-size:13px;color:var(--soft);margin-top:4px}
+.bub .live{font-size:12px;color:var(--brass)}
+.bub.cut p.said::after{content:" ✂";color:var(--soft);font-size:12px}
+/* Events and the registry log: groups by world time, newest (at the slider's time) first. */
+.grp{margin:0 0 12px}
+.grp h3{position:sticky;top:var(--toph,190px);z-index:2;margin:0 0 6px;padding:4px 8px;font:600 14px/1.4 system-ui,sans-serif;background:var(--deep);border-radius:8px;color:var(--brass);font-variant-numeric:tabular-nums}
+.grp h3 span{color:var(--soft);font-weight:400}
+.card{background:var(--card);border-radius:10px;padding:8px 12px;margin:0 0 6px}
+.card .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.card .hd b{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;line-height:1.6;padding:0 7px;border-radius:9px;background:var(--deep);color:var(--brass)}
+.tag.st{color:var(--soft)}
+.ent{border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-decoration:underline dotted var(--soft);text-underline-offset:3px;min-height:32px}
+.fl{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}
+.fl div{margin:1px 0}
+.fl i{font-style:normal;color:var(--soft)}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.more{border:0;background:none;color:var(--brass);padding:4px 0;font-size:13px;min-height:32px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+.filters select,.filters input{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--card);background:var(--deep);padding:0 8px;font-size:15px}
+.filters input{grid-column:1/-1}
+details.un>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brass)}
+.wide{display:block;width:100%;min-height:44px;border-radius:10px;border:2px solid var(--card);background:transparent;font-weight:600;margin:6px 0}
+/* The 3/4 view. */
+details#mapbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:var(--brass)}
+details#mapbox>summary::after{content:"Hide ▲";font-size:13px;color:var(--soft);font-weight:600}
+details#mapbox:not([open])>summary::after{content:"Show ▼"}
+.find{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 8px}
 .search{position:relative}
-#q{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);color:var(--ink);font:16px Inter,sans-serif;padding:0 18px}
-#q:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
-#hits{position:absolute;z-index:5;left:0;right:0;top:52px;margin:0;padding:6px;list-style:none;background:var(--card);border-radius:12px;box-shadow:0 8px 24px #0008;max-height:50vh;overflow:auto}
+#jump{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);padding:0 14px;font-size:16px}
+#q{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);font-size:16px;padding:0 18px}
+#hits{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card);border-radius:12px;box-shadow:0 8px 24px #0008;max-height:50vh;overflow:auto}
 #hits[hidden]{display:none}
-#hits button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:15px Inter,sans-serif}
-#hits button:hover,#hits button:focus-visible,#hits button[aria-selected=true]{background:var(--deep);outline:none}
+#hits button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-radius:8px;background:transparent;font-size:15px}
+#hits button:hover,#hits button[aria-selected=true]{background:var(--deep)}
 #hits small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--card);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif}
-.chips button:focus-visible,.zoom button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-#wrap{position:relative;height:min(64vh,720px);min-height:300px;border-radius:8px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wrap{position:relative;height:min(62vh,640px);min-height:300px;border-radius:10px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #wrap.drag{cursor:grabbing}
 #map{display:block;width:100%;height:100%}
-.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
-.zoom button{width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);color:var(--ink);font:700 22px/1 Inter,sans-serif;box-shadow:0 2px 6px #0006}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);font:700 22px/1 sans-serif;box-shadow:0 2px 6px #0006}
 .zoom button.txt{font-size:12px}
-#scale{position:absolute;left:10px;top:10px;background:#10141fcc;color:var(--ink);font:12px Inter,sans-serif;padding:3px 8px;border-radius:6px;pointer-events:none}
-/* Each fighter's energy pools during the encounter, in the map's bottom corners. */
-.en{position:absolute;bottom:8px;width:min(190px,calc(50% - 14px));background:#10141fd9;border:2px solid var(--card);box-shadow:0 0 0 2px var(--deep);padding:5px 8px 6px;pointer-events:none;font:12px/1.2 Inter,sans-serif;color:var(--ink)}
+#scale{position:absolute;left:8px;top:8px;background:#10141fcc;font-size:12px;padding:3px 8px;border-radius:6px;pointer-events:none}
+#legend{display:flex;flex-direction:column;gap:2px;margin:8px 0;font-size:14px}
+#legend[hidden]{display:none}
+#legend div{display:flex;align-items:center;gap:8px}
+#legend svg{flex:none}
+#legend span{font-variant-numeric:tabular-nums}
+.ens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.en{background:var(--deep);border:2px solid var(--card);padding:6px 8px;font-size:12px;line-height:1.25}
 .en[hidden]{display:none}
-.en.l{left:8px}.en.r{right:8px}
-.en b{display:block;font:700 15px/1.1 "Pixelify Sans",monospace;color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
-.en .row{display:flex;white-space:nowrap;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums;margin-top:2px}
-.en .row span:first-child{color:var(--soft)}.en .row span+span{font-size:11px}
-.en .bar{height:10px;background:var(--deep);border:1px solid #3a5482;position:relative}
+.en b{display:block;font:700 15px/1.1 var(--px);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.en .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-variant-numeric:tabular-nums;margin-top:3px}
+.en .row span:first-child{color:var(--soft)}
+.en .bar{height:10px;background:#0a0d15;border:1px solid var(--line);position:relative}
 .en .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
 .en .bar.d i{background:var(--ink)}
-.en .bar i.rc{background:var(--brass);opacity:.35}
-.en .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#10141f 9% 10%)}
-#tl{background:var(--card);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
-#tl[hidden]{display:none}
-.tlhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline}
-.tlhead a{font:700 18px "Pixelify Sans",monospace;color:var(--brass);text-decoration:none}
-#tlclock,#tlstats{font-variant-numeric:tabular-nums}
-#tlclock{color:var(--ink);font-size:14px}
-.tlrow{display:flex;gap:8px;align-items:center}
-.tlrow button{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--deep);color:var(--ink);font:700 16px/1 Inter,sans-serif}
-.tlrow button:focus-visible,#tlr:focus-visible,#tlmarks button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
-.tltrack{position:relative;flex:1;padding:14px 0 18px}
-#tlr{width:100%;height:28px;margin:0;accent-color:var(--brass)}
-#tlmarks{position:absolute;left:8px;right:8px;bottom:0;height:18px}
-#tlmarks button{position:absolute;top:0;transform:translateX(-50%);width:auto;min-width:22px;height:18px;padding:0 3px;border:0;border-radius:4px;background:transparent;color:var(--brass);font:600 11px/18px Inter,sans-serif;white-space:nowrap}
-#tlmarks button::before{content:"";position:absolute;left:50%;top:-6px;width:2px;height:6px;background:var(--brass)}
-/* Hits: a starburst above the slider at each contact's time. */
-#tlhits{position:absolute;left:8px;right:8px;top:0;height:14px}
-#tlhits button{position:absolute;top:-3px;transform:translateX(-50%);width:20px;height:18px;padding:0;border:0;background:transparent;color:var(--ink);font:700 14px/18px Inter,sans-serif}
-#tlhits button:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
-#tlmarks button.planned{color:var(--soft)}
-#tlmarks button.planned::before{background:var(--soft)}
-#tlstats{margin:0;font-size:14px}
-#tlchecks{margin:0;font-size:13px;color:var(--soft)}
-#info{background:var(--card);border-radius:8px;padding:14px 18px;min-height:120px}
-#info h2{font:700 24px/1.1 "Pixelify Sans",monospace;margin:0 0 4px;color:var(--brass)}
-#info .meta{color:var(--soft);font-size:14px;margin:0 0 8px}
+.en .bar i.rc{opacity:.35}
+.en .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#0a0d15 9% 10%)}
+#info{background:var(--card);border-radius:10px;padding:12px 14px}
+#info h2{font:700 20px/1.15 var(--px);margin:0 0 4px;color:var(--brass)}
+#info .meta{color:var(--soft);font-size:14px;margin:0 0 6px}
 #info p{margin:0}
-#iviews img{width:64px;height:90px;image-rendering:pixelated;margin:8px 8px 0 0}
+#iviews img{width:48px;height:68px;image-rendering:pixelated;margin:8px 8px 0 0}
 #info code{font-size:12px;color:var(--soft)}
+@media (min-width:700px){.find{grid-template-columns:2fr 1fr}h1{font-size:24px}#clock{font-size:15px}.filters{grid-template-columns:1fr 1fr 2fr}.filters input{grid-column:auto}}
 </style></head><body><main>
-<header><h1>Relere</h1><p class="sub">Search, drag to pan, pinch or use + and − to zoom, tap anything to read it.</p></header>
-<div class="search" role="search">
- <input id="q" type="search" placeholder="Find anything: Towers, floor, stool, Dolris…" autocomplete="off" aria-label="Find an entity" aria-controls="hits" aria-expanded="false">
- <ul id="hits" role="listbox" hidden></ul>
-</div>
-<nav class="chips" id="chips" aria-label="Jump to"></nav>
-<div id="wrap"><canvas id="map" role="img" aria-label="Map of Relere in a 3/4 view"></canvas>
- <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
- <div id="scale" aria-hidden="true"></div>
- <div class="en l" id="en0" hidden role="group"></div><div class="en r" id="en1" hidden role="group"></div></div>
-<section id="tl" hidden aria-label="Encounter timeline">
- <div class="tlhead"><a id="tlname" href="#"></a><span id="tlclock" aria-live="polite"></span></div>
- <div class="tlrow"><button id="tlprev" aria-label="Step back">⏮</button><button id="tlplay" aria-label="Play at real time" title="Play at real time">▶</button><button id="tlnext" aria-label="Step forward">⏭</button>
-  <div class="tltrack"><div id="tlhits"></div><input id="tlr" type="range" min="0" step="0.1" aria-label="Encounter time"><div id="tlmarks"></div></div></div>
- <p id="tlstats"></p><p id="tlchecks"></p>
+<header id="top">
+ <div class="bar1"><h1>Relere</h1><span id="clock" aria-live="off"></span></div>
+ <div class="tlrow"><button id="tlprev" aria-label="Previous recorded moment">⏮</button><button id="tlplay" aria-label="Play">▶</button><button id="tlnext" aria-label="Next recorded moment">⏭</button>
+  <div class="tltrack"><div id="tlhits"></div><input id="tlr" type="range" min="0" max="10000" step="1" aria-label="World time"><div id="tlticks" aria-hidden="true"></div></div></div>
+ <button id="now" aria-label="Current event: open in the event list"><span class="l1"></span><span class="l2"></span></button>
+ <nav class="tabs" role="tablist" aria-label="Views">
+  <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="true">Chat</button><button role="tab" id="t-events" aria-controls="p-events" aria-selected="false">Events</button><button role="tab" id="t-log" aria-controls="p-log" aria-selected="false">Log</button><button role="tab" id="t-map" aria-controls="p-map" aria-selected="false">3/4 view</button>
+ </nav>
+</header>
+<section id="p-chat" role="tabpanel" aria-labelledby="t-chat">
+ <nav class="chips" id="threads" aria-label="Threads"></nav>
+ <ol id="chat" aria-live="polite"></ol>
+ <p class="muted" id="chatnote"></p>
 </section>
-<section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
+<section id="p-events" role="tabpanel" aria-labelledby="t-events" hidden><div id="evlist"></div></section>
+<section id="p-log" role="tabpanel" aria-labelledby="t-log" hidden>
+ <div class="filters"><select id="fent" aria-label="Entity"></select><select id="fcomp" aria-label="Component"></select><input id="ftext" type="search" placeholder="Find text in rows…" aria-label="Find text in rows"></div>
+ <p class="muted" id="logsum"></p><div id="loglist"></div>
+</section>
+<section id="p-map" role="tabpanel" aria-labelledby="t-map" hidden>
+ <details id="mapbox" open><summary>3/4 view</summary>
+ <div id="wrap"><canvas id="map" role="img" aria-label="Relere in a 3/4 view"></canvas>
+  <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
+  <div id="scale" aria-hidden="true"></div></div>
+ <div id="legend" hidden></div>
+ <div class="ens"><div class="en" id="en0" hidden role="group"></div><div class="en" id="en1" hidden role="group"></div></div>
+ </details>
+ <div class="find"><div class="search" role="search">
+  <input id="q" type="search" placeholder="Find: Towers, stool, Dolris…" autocomplete="off" aria-label="Find an entity" aria-controls="hits" aria-expanded="false">
+  <ul id="hits" role="listbox" hidden></ul>
+ </div><select id="jump" aria-label="Jump to a place"></select></div>
+ <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
+</section>
 </main>
 <script>
 {
@@ -96,166 +155,244 @@ const D=/*DATA*/null;
 const $=i=>document.getElementById(i),wrap=$('wrap'),cv=$('map'),ctx=cv.getContext('2d'),q=$('q'),hits=$('hits');
 const byId=Object.fromEntries(D.items.map(i=>[i.id,i]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Map pixels: D.ppm per metre of floor; the view is a scale s (screen px per map px) and the map point at the view's top-left.
-let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null;
-const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=d.img;d.el=im;return d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=v=>v.toFixed(2),E=D.encounter,P=D.plan,B0=E?E.start:0;
+const bout=t=>E?'bout '+fmt(t-B0)+' s':'world '+fmt(t)+' s';
+// ---------- Time: one slider over every recorded moment. Long quiet gaps are squeezed to GAP s of slider
+// so the busy stretches (a fight, a pile-up of voices) get the room; play still runs at real time in busy parts.
+const KEYS=[...new Set([...(D.keys||[]),...(E?[E.start,E.end]:[])].map(v=>+(+v).toFixed(4)))].sort((a,b)=>a-b);
+const T0=KEYS[0]??0,T1=KEYS[KEYS.length-1]??0,GAP=1.2;
+const CUM=[0];for(let i=1;i<KEYS.length;i++)CUM.push(CUM[i-1]+Math.min(KEYS[i]-KEYS[i-1],GAP));
+const UMAX=CUM[CUM.length-1]||1,rng=$('tlr');
+function tToU(t){let i=0;while(i<KEYS.length-2&&KEYS[i+1]<=t)i++;const a=KEYS[i],b=KEYS[i+1];if(b===undefined)return 0;
+ const f=b>a?Math.max(0,Math.min(1,(t-a)/(b-a))):0;return (CUM[i]+f*(CUM[i+1]-CUM[i]))/UMAX*10000}
+function uToT(u){const c=u/10000*UMAX;let i=0;while(i<CUM.length-2&&CUM[i+1]<=c)i++;const w=CUM[i+1]-CUM[i];
+ return KEYS[i]+(w>0?(c-CUM[i])/w:0)*((KEYS[i+1]??KEYS[i])-KEYS[i])}
+let T=T1,play=null;const listeners=[];
+function setT(t,fromRange){T=Math.max(T0,Math.min(T1,t));if(!fromRange)rng.value=Math.round(tToU(T));
+ $('clock').textContent=(E?bout(T)+' · ':'')+'world '+fmt(T)+' s';rng.setAttribute('aria-valuetext',$('clock').textContent);
+ for(const f of listeners)f(T);render()}
+// Ticks: each spoken line's start (cream) and each event's end (blue).
+$('tlticks').replaceChildren(...[...(D.events||[]).map(e=>[e.t+e.dur,'']),...(D.chat||[]).map(c=>[c.t,'sp'])].map(([t,c])=>{const i=document.createElement('i');i.className=c;i.style.left=(tToU(t)/100)+'%';return i}));
+const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play')};
+rng.addEventListener('input',()=>{stop();setT(uToT(+rng.value),true)});
+const keyStep=d=>{stop();const k=d<0?[...KEYS].reverse().find(v=>v<T-1e-4):KEYS.find(v=>v>T+1e-4);if(k!==undefined)setT(k)};
+$('tlprev').onclick=()=>keyStep(-1);$('tlnext').onclick=()=>keyStep(1);
+$('tlplay').onclick=()=>{if(play){stop();return}if(T>=T1-1e-6)setT(T0);$('tlplay').textContent='❚❚';$('tlplay').setAttribute('aria-label','Pause');
+ let last=performance.now(),u=tToU(T);const step=now=>{u+=(now-last)/1000/UMAX*10000;last=now;rng.value=Math.round(u);setT(uToT(u),true);
+  if(T>=T1-1e-6){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};
+document.addEventListener('keydown',e=>{if(e.target.matches('input[type=search],select'))return;if(e.key===','||e.key==='['){keyStep(-1)}else if(e.key==='.'||e.key===']'){keyStep(1)}});
+// ---------- Tabs.
+const tabs=['chat','events','log','map'];let tab='chat';
+function showTab(n,focus){tab=n;for(const k of tabs){$('t-'+k).setAttribute('aria-selected',k===n);$('p-'+k).hidden=k!==n}
+ if(focus)$('t-'+n).focus();if(n==='map')resize();if(n==='chat')chatKey='';else window.scrollTo({top:0});render()}
+tabs.forEach((k,i)=>{const b=$('t-'+k);b.onclick=()=>showTab(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){showTab(tabs[(i+d+4)%4],true);e.preventDefault()}}});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px')).observe($('top'));
+// ---------- The current event, at the top.
+const EV=(D.events||[]).map(e=>({...e,end:e.t+e.dur}));
+function nowLine(t){const done=EV.filter(e=>e.end<=t+1e-6),last=done.length?done[done.length-1].end:null;
+ const at=done.filter(e=>Math.abs(e.end-last)<1e-4);
+ const sp=(D.chat||[]).filter(c=>c.t<=t+1e-6&&t<c.t+heardDur(c)+.6).slice(-2);
+ $('now').querySelector('.l1').innerHTML=at.length?'<b>'+esc(at[0].label)+'</b>'+(at.length>1?' +'+(at.length-1)+' more':'')+' · '+esc(bout(last)):'<b>Before any event</b>';
+ $('now').querySelector('.l2').textContent=sp.length?sp.map(c=>c.name+': “'+spoken(c,t).text+'”').join('  '):(at.length?'no one speaking':'');}
+$('now').onclick=()=>showTab('events');
+listeners.push(t=>nowLine(t));
+// ---------- Chat: spoken lines (from check-in outcomes), each shown as heard by the slider's time.
+const heardDur=c=>c.heard?c.dur*Math.max(.05,(c.heard.length+.5)/c.words.length):c.dur;
+function spoken(c,t){const full=c.heard?c.heard+'—':c.words,el=t-c.t,hd=heardDur(c);
+ if(el>=hd)return {text:full,live:false};const n=Math.max(1,Math.round(c.words.length*el/c.dur));
+ return {text:(c.heard?c.words.slice(0,Math.min(n,c.heard.length)):c.words.slice(0,n))+'…',live:true}}
+const face=id=>{const i=byId[id];return i&&i.views?i.views[0][1]:''};
+let thread=(D.threads&&D.threads[0]||{}).id,chatKey='';
+$('threads').replaceChildren(...(D.threads||[]).map(th=>{const b=document.createElement('button');b.type='button';b.textContent=th.name;
+ b.setAttribute('aria-pressed',th.id===thread);b.onclick=()=>{thread=th.id;[...$('threads').children].forEach(x=>x.setAttribute('aria-pressed',x===b));chatKey='';render()};return b}));
+function renderChat(){const lines=(D.chat||[]).filter(c=>c.thread===thread&&c.t<=T+1e-6);
+ const states=lines.map(c=>spoken(c,T));const key=thread+'|'+lines.length+'|'+states.map(s=>s.text.length).join(',');if(key===chatKey)return;
+ const grew=lines.length!==+(chatKey.split('|')[1]||-1);chatKey=key;
+ $('chat').replaceChildren(...lines.map((c,k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'');
+  li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+
+   '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
+ $('chatnote').textContent=lines.length?'':'Nothing said yet at this time. Move the slider later.';
+ if(grew&&lines.length&&tab==='chat'&&!play)$('chat').lastElementChild.scrollIntoView({block:'nearest'})}
+// ---------- History rows: [entity, component, world time or null, fields], gzipped in the page.
+let ROWS=null,GROUPS=[],UNPLACED=[],EVROWS={};
+async function inflate(){try{const bin=Uint8Array.from(atob(D.log),c=>c.charCodeAt(0));
+  const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();ROWS=JSON.parse(txt)}
+ catch(e){ROWS=[];$('logsum').textContent='This browser cannot unpack the registry rows (needs DecompressionStream).';return}
+ const byT=new Map();for(const r of ROWS){if(r[2]===null){UNPLACED.push(r);continue}const k=+r[2].toFixed(4);if(!byT.has(k))byT.set(k,[]);byT.get(k).push(r)}
+ GROUPS=[...byT.entries()].sort((a,b)=>a[0]-b[0]);
+ for(const r of ROWS)(EVROWS[r[0]]=EVROWS[r[0]]||[]).push(r);
+ const ents=[...new Set(ROWS.map(r=>r[0]))].sort(),comps=[...new Set(ROWS.map(r=>r[1]))].sort();
+ $('fent').innerHTML='<option value="">All entities ('+ents.length+')</option>'+ents.map(e=>'<option>'+esc(e)+'</option>').join('');
+ $('fcomp').innerHTML='<option value="">All components ('+comps.length+')</option>'+comps.map(e=>'<option>'+esc(e)+'</option>').join('');
+ logKey=evKey='';render()}
+const LONG=220;
+function val(v){return typeof v==='string'?v:JSON.stringify(v)}
+function fieldsHtml(f){return '<div class="fl">'+Object.entries(f).map(([k,v])=>{const s=val(v);return '<div'+(s.length>LONG?' class="clamp" title="Tap to show all"':'')+'><i>'+esc(k)+':</i> '+esc(s)+'</div>'}).join('')+'</div>'}
+document.addEventListener('click',e=>{const c=e.target.closest('.clamp');if(c){c.classList.remove('clamp');c.removeAttribute('title')}});
+// ---------- Registry log view.
+let logKey='',logShown=40;
+const fEnt=$('fent'),fComp=$('fcomp'),fText=$('ftext');
+const keep=r=>(!fEnt.value||r[0]===fEnt.value)&&(!fComp.value||r[1]===fComp.value)&&(!fText.value||JSON.stringify(r[3]).toLowerCase().includes(fText.value.toLowerCase())||r[0].includes(fText.value.toLowerCase()));
+[fEnt,fComp].forEach(s=>s.onchange=()=>{logShown=40;logKey='';render()});fText.oninput=()=>{logShown=40;logKey='';render()};
+const rowHtml=(r,showT)=>'<div class="card"><div class="hd"><button class="ent" data-ent="'+esc(r[0])+'">'+esc(r[0])+'</button><span class="tag">'+esc(r[1])+'</span>'+(showT&&r[2]!==null?'<span class="tag st">'+esc(bout(r[2]))+'</span>':'')+'</div>'+fieldsHtml(r[3])+'</div>';
+$('loglist').addEventListener('click',e=>{const b=e.target.closest('[data-ent]');if(b){fEnt.value=b.dataset.ent;logShown=40;logKey='';render();$('p-log').scrollIntoView()}});
+function renderLog(){if(!ROWS){$('logsum').textContent='Unpacking the registry rows…';return}
+ const n=GROUPS.findIndex(g=>g[0]>T+1e-6),upto=n<0?GROUPS.length:n,key=upto+'|'+logShown+'|'+fEnt.value+'|'+fComp.value+'|'+fText.value;if(key===logKey)return;logKey=key;
+ const gs=[];for(let i=upto-1;i>=0&&gs.length<logShown;i--){const rs=GROUPS[i][1].filter(keep);if(rs.length)gs.push([GROUPS[i][0],rs])}
+ let older=0;for(let i=upto-1;i>=0;i--)if(GROUPS[i][1].some(keep))older++;older-=gs.length;
+ const later=GROUPS.slice(upto).reduce((a,g)=>a+g[1].filter(keep).length,0),un=UNPLACED.filter(keep);
+ $('logsum').textContent=gs.reduce((a,g)=>a+g[1].length,0)+' rows shown at '+gs.length+' times up to world '+fmt(T)+' s'+(later?' · '+later+' later rows hidden':'')+'.';
+ $('loglist').innerHTML=gs.map(([t,rs])=>'<div class="grp"><h3>world '+fmt(t)+' s'+(E?' <span>· '+esc(bout(t))+' · '+rs.length+' row'+(rs.length>1?'s':'')+'</span>':'')+'</h3>'+rs.map(r=>rowHtml(r,false)).join('')+'</div>').join('')+
+  (older>0?'<button class="wide" id="logmore">Show older ('+older+' more times)</button>':'')+
+  '<details class="un"><summary>Unplaced: rows with no time ('+un.length+')</summary><div id="unlist"></div></details>';
+ const m=$('logmore');if(m)m.onclick=()=>{logShown+=60;render()};
+ const d=$('loglist').querySelector('details.un');d.ontoggle=()=>{if(d.open&&!d.dataset.done){d.dataset.done=1;$('unlist').innerHTML=un.slice(0,400).map(r=>rowHtml(r,false)).join('')+(un.length>400?'<p class="muted">First 400 shown; filter by entity or component to see the rest.</p>':'')}}}
+// ---------- Events view: every event that has started by the slider's time, newest first, with its state then.
+let evKey='',evShown=40;
+function evState(id,t){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='event_state'&&r[2]!==null&&r[2]<=t+1e-6);return rs.length?rs[rs.length-1][3].value:null}
+function evDesc(id,t){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='description');const tr=rs.filter(r=>r[2]!==null&&r[2]<=t+1e-6);const r=(tr.length?tr:rs)[tr.length?tr.length-1:0];return r?val(r[3].value??r[3]):''}
+function evOutcome(id){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='outcome').map(r=>val(r[3].value??''));return rs.find(o=>o.slice(0,200).includes('supersedes'))||rs[rs.length-1]||''}
+function renderEvents(){if(!ROWS){$('evlist').innerHTML='<p class="muted">Unpacking the registry rows…</p>';return}
+ const started=EV.filter(e=>e.t<=T+1e-6),key=started.length+'|'+EV.filter(e=>e.end<=T+1e-6).length+'|'+evShown;if(key===evKey)return;evKey=key;
+ const by=new Map();for(const e of started){const k=+e.t.toFixed(4);if(!by.has(k))by.set(k,[]);by.get(k).push(e)}
+ const gs=[...by.entries()].sort((a,b)=>b[0]-a[0]),shown=gs.slice(0,evShown);
+ $('evlist').innerHTML=(gs.length?'':'<p class="muted">No event has started yet at this time.</p>')+shown.map(([t,es])=>'<div class="grp"><h3>'+esc(bout(t))+' <span>· world '+fmt(t)+' s · '+es.length+' event'+(es.length>1?'s':'')+'</span></h3>'+es.map(e=>{
+  const st=evState(e.id,T)||(e.end<=T+1e-6?'complete':'under way'),o=e.end<=T+1e-6?evOutcome(e.id):'';
+  return '<div class="card"><div class="hd"><b>'+esc(e.label)+'</b><span class="tag st">'+esc(st)+'</span><span class="tag">'+fmt(e.dur)+' s</span></div><div class="fl"><div class="clamp">'+esc(evDesc(e.id,T))+'</div>'+(o?'<div class="clamp"><i>outcome:</i> '+esc(o)+'</div>':'')+'</div></div>'}).join('')+'</div>').join('')+
+  (gs.length>evShown?'<button class="wide" id="evmore">Show older ('+(gs.length-evShown)+' more times)</button>':'');
+ const m=$('evmore');if(m)m.onclick=()=>{evShown+=60;render()}}
+function render(){if(tab==='chat')renderChat();else if(tab==='log')renderLog();else if(tab==='events')renderEvents();else draw()}
+// ---------- The 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
+let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
+const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=d.img;d.el=im;d.sy=d.sy||1;return d});
 const MAXS=8,minS=()=>Math.min(W/D.w,H/D.h)*.9;
-function resize(){const r=wrap.getBoundingClientRect();dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);draw()}
+function resize(){const r=wrap.getBoundingClientRect();if(!r.width)return;dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ if(!placed){placed=true;home()}draw()}
 function clampView(){s=Math.max(minS(),Math.min(MAXS,s));const mw=W/s,mh=H/s;
  ox=mw>=D.w?(D.w-mw)/2:Math.max(-mw*.4,Math.min(D.w-mw*.6,ox));oy=mh>=D.h?(D.h-mh)/2:Math.max(-mh*.4,Math.min(D.h-mh*.6,oy))}
+const X=x=>(x-P.west)*D.ppm,Y=(y,z)=>(P.north-y)*D.ppm*P.k-z*P.tilt;
 function draw(){
- if(!W)return;clampView();
+ if(!W||tab!=='map')return;clampView();
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  for(const d of D.scene){
-  if(d.img){if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+d.ih<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y);continue}
+  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y,d.iw,h);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
   if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}
   if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,d.f?Math.min(1,px*1.2):d.w*Math.min(1,Math.max(px,1/Math.max(s,1))));ctx.stroke()}
  }
- if(E){ctx.lineWidth=1.5*px;ctx.font='600 '+(10*px)+'px Inter,sans-serif';
-  const G=E.guide;if(G){for(const c of G.rings){ctx.strokeStyle=c.col;ctx.setLineDash(c.dash.map(v=>v*px));ctx.beginPath();ctx.ellipse(G.x,G.y,c.r,c.r,0,0,Math.PI*2);ctx.stroke()}
-   if(G.line){
-    // If the sprites cover most of the feet-to-feet line, draw it offset to the side (perpendicular, toward
-    // screen-left) past the sprites' half-width, with thin leaders back to each fighter's feet.
-    const L=G.line,rects=E.fighters.map(f=>[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2]);let hid=0;
+ if(E){ctx.lineWidth=1.5*px;
+  // Ground guides under the sprites: the player's reach rings (circles on the ground, so ellipses in this view) and
+  // the feet-to-feet line, set off to the side when the sprites would hide it. Their numbers are in the legend.
+  const G=E.guide;if(G){for(const c of G.rings){ctx.strokeStyle=c.col;ctx.lineWidth=2*px;ctx.setLineDash(c.dash.map(v=>v*px));ctx.beginPath();ctx.ellipse(G.x,G.y,c.r,c.r*P.k,0,0,Math.PI*2);ctx.stroke()}
+   if(G.line){const L=G.line,rects=E.fighters.map(f=>[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2]);let hid=0;
     for(let i=0;i<=20;i++){const qx=G.x+(L.x-G.x)*i/20,qy=G.y+(L.y-G.y)*i/20;if(rects.some(r=>qx>r[0]&&qx<r[2]&&qy>r[1]&&qy<r[3]))hid++}
-    let ox=0,oy=0;if(hid>6){const dx=L.x-G.x,dy=L.y-G.y,n=Math.hypot(dx,dy)||1;let nx=-dy/n,ny=dx/n;if(nx>0){nx=-nx;ny=-ny}
-     const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;ox=nx*off;oy=ny*off;
-     ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+ox,G.y+oy);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+ox,L.y+oy);ctx.stroke()}
-    L.ox=ox;L.oy=oy;ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+ox,G.y+oy);ctx.lineTo(L.x+ox,L.y+oy);ctx.stroke()}ctx.setLineDash([])}
-  for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;ctx.drawImage(f.el,x0,y0);
-   if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
-  for(const b of E.live||[])burst(b,px);
-  // The guide's labels over the sprites, with a pale halo: ring labels just east of their rings (punch's a line
-  // above kick's, the rings being only 0.2 m apart), the gap's beside the line's midpoint.
-  if(G){ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3*px;ctx.strokeStyle='rgba(255,255,255,.85)';ctx.fillStyle='#253a5e';
-   const lab=(t,x,y)=>{ctx.strokeText(t,x,y);ctx.fillText(t,x,y)};ctx.textAlign='left';
-   G.rings.forEach((c,k)=>lab(c.label,G.x+c.r+3*px,G.y+(k?-6:6)*px));
-   if(G.line){const L=G.line;const ls=L.label.replace(' · ','\n').replace(' to kick',' \nto kick').split('\n'),ly=(G.y+L.y)/2+L.oy,lx=L.ox?(G.x+L.x)/2+L.ox-4*px:(G.x+L.x)/2+G.w/2+4*px;ctx.textAlign=L.ox?'right':'left';ls.forEach((t,i)=>lab(t.trim(),lx,ly+(i-(ls.length-1)/2)*12*px))}}}
+    let lx=0,ly=0;if(hid>6){const dx=L.x-G.x,dy=L.y-G.y,n=Math.hypot(dx,dy)||1;let nx=-dy/n,ny=dx/n;if(nx>0){nx=-nx;ny=-ny}
+     const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;lx=nx*off;ly=ny*off;
+     ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+lx,G.y+ly);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}
+    ctx.strokeStyle='#253a5e';ctx.lineWidth=1.5*px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+lx,G.y+ly);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}ctx.setLineDash([])}
+  for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
+   ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
+   ctx.drawImage(f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
+  for(const b of E.live||[])burst(b,px)}
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
   ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
- const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px`:`100 m = ${(m*100).toFixed(0)} px`;
+ const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px across`:`100 m = ${(m*100).toFixed(0)} px across`;
 }
-// An impact starburst at a contact point: brass spikes, a cream star, a white core, speed lines; b.r in map px.
+// An impact starburst at a contact point: brass spikes, a cream star, a white core; b.r in map px.
 function burst(b,px){const {sx,sy,r,a,rot}=b,n=12;ctx.save();ctx.globalAlpha=a;ctx.translate(sx,sy);ctx.rotate(rot);
  ctx.strokeStyle='#de9e41';ctx.lineWidth=Math.max(px,r*.09);ctx.lineCap='round';ctx.beginPath();
  for(let i=0;i<8;i++){const t=i/8*Math.PI*2+.2;ctx.moveTo(Math.cos(t)*r*1.12,Math.sin(t)*r*1.12);ctx.lineTo(Math.cos(t)*r*(1.55+.2*(i%2)),Math.sin(t)*r*(1.55+.2*(i%2)))}ctx.stroke();
  const star=(k,f)=>{ctx.beginPath();for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,q=i%2?.4:(i%4?.72:1);ctx.lineTo(Math.cos(t)*r*k*q,Math.sin(t)*r*k*q)}ctx.closePath();ctx.fillStyle=f;ctx.fill()};
  star(1,'#de9e41');ctx.strokeStyle='#10141f';ctx.lineWidth=Math.max(px,r*.05);ctx.stroke();star(.66,'#e7d5b3');
  ctx.beginPath();ctx.arc(0,0,r*.24,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
-// The latest encounter's time slider: each fighter's recorded track, straight lines between contacts in plan,
-// a projectile hop (g = 9.81 m/s²) in height after any contact that launched upward.
-const E=D.encounter,P=D.plan;let T=E?E.end:0,play=null;
+// The encounter's fighters at the slider's time: straight between recorded contacts in plan, a projectile hop
+// (g = 9.81 m/s²) in height after any contact that launched upward; energy bars; hits; the player's reach guides.
 if(E){
- const g=9.81,X=x=>(x-P.west)*D.ppm,Y=(y,z)=>(P.north-y)*D.ppm-z*P.tilt,fmt=v=>v.toFixed(2);
- const keys=[...new Set([E.start,E.end,...E.fighters.flatMap(f=>f.track.map(r=>r[0])),...E.checks.map(c=>c.t)].map(v=>+v.toFixed(6)))].sort((a,b)=>a-b);
- // Each fighter's flash: a white silhouette of the sprite, laid over it.
- for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const g=c.getContext('2d');
-  g.drawImage(f.el,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,f.iw,f.ih);f.wh=c;draw()};f.el.src=f.img}
- // Hits: from each contact for HIT s of bout time, an icon whose area grows with the strike's energy
+ const g=9.81;
+ for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const x=c.getContext('2d');
+  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,f.iw,f.ih);f.wh=c;draw()};f.el.src=f.img}
+ // Hits: for HIT s of bout time from each contact, a starburst whose area grows with the strike's energy
  // (radius 10 map px at 100 J), and a flash on each fighter struck, stronger with the damage taken.
- const HIT=.22,hits=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/100),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
+ const HIT=.22,hitsL=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/100),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
  const ihm=E.fighters.reduce((a,f)=>a+f.ih,0)/E.fighters.length;  // a sprite's height spans the body's 1.8 m, feet at its bottom
  const hitAt=h=>({sx:X(h.x),sy:Y(h.y,0)+ihm/2-h.z*ihm/1.8});
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];
   let x=r[1],y=r[2],z=0;if(n&&t>r[0]){const u=(t-r[0])/(n[0]-r[0]),dt=t-r[0];x+=(n[1]-r[1])*u;y+=(n[2]-r[2])*u;if(r[5]>0)z=Math.max(0,r[5]*dt-g*dt*dt/2)}
   return {m:[x,y,z],v:[r[3],r[4]],speed:Math.hypot(r[3],r[4])}};
- // Lighter segment on offense: what refills (at RATE W) before the fighter's next poll (every POLL s from the bout start).
  const POLL=0.2,RATE=900;
- // Energy bars: store ("offense", of 300 J) and binding ("defense", of 1500 J). Between recorded rows the store refills
- // at RATE W (up to 300 J, and no higher than the next row's value) and the binding holds; a drop (a spend, a hit) is a
- // step at the next row's time, never a ramp.
+ // Energy: store ("offense", of 300 J) and binding ("defense", of 1500 J). Between rows the store refills at RATE W
+ // (up to 300 J, no higher than the next row) and the binding holds; a spend or a hit is a step at its row.
  const jf=v=>(+v.toFixed(2)).toString(),energyAt=(rows,t)=>{let i=0;while(i<rows.length-1&&rows[i+1][0]<=t)i++;const r=rows[i],n=rows[i+1];
   if(!n||t<=r[0])return [r[1],r[2]];const s=Math.min(300,r[1]+RATE*(t-r[0]));return [n[1]>=r[1]?Math.min(s,n[1]):s,r[2]]};
  E.fighters.slice(0,2).forEach((f,k)=>{if(!f.energy||!f.energy.length)return;const box=$('en'+k);
   box.innerHTML='<b></b><div class="row"><span>offense</span><span class="sv"></span></div><div class="bar"><i class="st"></i><i class="rc"></i></div><div class="row"><span>defense</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>';
   box.querySelector('b').textContent=f.name;f.en={box,st:box.querySelector('.st'),rc:box.querySelector('.rc'),bi:box.querySelector('.bi'),sv:box.querySelector('.sv'),bv:box.querySelector('.bv')};box.hidden=false});
- // The player's strike rings (centre to centre: 0.9 m leg / 0.7 m punch travel + 0.15 m opponent half-depth).
  const KICK=1.05,PUNCH=0.85;
  // Fastest close to kick range, the agreed jump model with the whole store forward (docs/combat/jumping_movement.md,
  // "Agreed model (2026-12-23)", explorer `airall`): every hop lasts TAIR with v_z = g·TAIR/2, whose ½ m v_z² is paid at
- // each launch and again at each landing; whatever else the store holds goes into forward speed, v = √(v² + 2·spare/m),
- // and the store refills at JP W (capped at JCAP) while airborne. Returns seconds from now until the gap is ≤ KICK.
+ // each launch and again at each landing; the rest of the store goes into forward speed, v = √(v² + 2·spare/m),
+ // and the store refills at JP W (capped at JCAP) in the air. Returns seconds until the gap is ≤ KICK.
  const TAIR=.15,VZ=g*TAIR/2,JP=900,JCAP=300;
  const closeTime=(need,E0,v0,m)=>{if(need<=0)return 0;const c=m*VZ*VZ/2;let t=0,e=E0,d=0;
-  if(e<c){t=(c-e)/JP;e=c}                                          // wait for the first launch's vertical cost
-  let v=Math.sqrt(v0*v0+2*Math.max(0,e-c)/m);e=0;                   // launch: vertical + everything spare forward
+  if(e<c){t=(c-e)/JP;e=c}
+  let v=Math.sqrt(v0*v0+2*Math.max(0,e-c)/m);e=0;
   for(let i=0;i<10000;i++){if(v>0&&d+v*TAIR>=need)return t+(need-d)/v;d+=v*TAIR;t+=TAIR;
-   e=Math.min(JCAP,e+JP*TAIR)-c;                                     // refill in the air, landing's vertical cost
-   const sp=Math.max(0,e-c);v=Math.sqrt(v*v+2*sp/m);e=Math.max(0,e-sp-c)}  // relaunch with the rest forward
+   e=Math.min(JCAP,e+JP*TAIR)-c;const sp=Math.max(0,e-c);v=Math.sqrt(v*v+2*sp/m);e=Math.max(0,e-sp-c)}
   return Infinity};
- const rng=$('tlr'),span=E.end-E.start;rng.max=span.toFixed(3);
- const ground=E.ground&&byId[E.ground];$('tlname').textContent=ground?'Encounter at '+ground.name:E.id.replace(/_/g,' ');$('tlname').href='#'+(E.ground||'');
- const byT={};for(const c of E.checks)(byT[c.t]=byT[c.t]||[]).push(c);
- $('tlmarks').replaceChildren(...Object.entries(byT).map(([t,cs])=>{const b=document.createElement('button');b.type='button';
-  b.style.left=((t-E.start)/span*100)+'%';b.textContent=fmt(t-E.start);b.className=cs.every(c=>c.state==='planned')?'planned':'';
-  b.setAttribute('aria-label','Check-in at bout time '+fmt(t-E.start)+' s: '+cs.map(c=>c.who.join(', ')+(c.state==='planned'?' (planned)':'')).join('; '));
-  b.onclick=()=>setT(+t);return b}));
  const nm=id=>(E.fighters.find(f=>f.id===id)||{name:id}).name;
- $('tlhits').replaceChildren(...hits.map(h=>{const b=document.createElement('button');b.type='button';b.textContent='✸';b.style.left=((h.t-E.start)/span*100)+'%';
-  const d=Object.entries(h.dmg).map(([id,v])=>nm(id)+' −'+jf(v)+' J').join(', ');b.title='Hit at '+fmt(h.t-E.start)+' s: '+jf(h.energy)+' J ('+d+')';
-  b.setAttribute('aria-label','Hit at bout time '+fmt(h.t-E.start)+' s: '+jf(h.energy)+' J strike; '+d);b.onclick=()=>{stop();setT(h.t)};return b}));
- $('tlchecks').textContent='Check-ins: '+Object.entries(byT).map(([t,cs])=>fmt(t-E.start)+' s '+cs.map(c=>c.who.join(' and ')+(c.state==='planned'?' (planned)':'')).join(', ')).join(' · ');
- window.setT=function(t){T=Math.max(E.start,Math.min(E.end,t));rng.value=(T-E.start).toFixed(3);
-  const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2])};const it=byId[f.id];
+ $('tlhits').replaceChildren(...hitsL.map(h=>{const b=document.createElement('button');b.type='button';b.textContent='✸';b.style.left=(tToU(h.t)/100)+'%';
+  const d=Object.entries(h.dmg).map(([id,v])=>nm(id)+' −'+jf(v)+' J').join(', ');b.title='Hit at '+bout(h.t)+': '+jf(h.energy)+' J ('+d+')';
+  b.setAttribute('aria-label','Hit at '+bout(h.t)+': '+jf(h.energy)+' J strike; '+d);b.onclick=()=>{stop();setT(h.t)};return b}));
+ const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
+ listeners.push(T=>{
+  const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
    if(it)it.rect=[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
   for(const f of E.fighters)f.fl=0;E.live=[];
-  for(const h of hits){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
+  for(const h of hitsL){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
    E.live.push({...p,r:hitR(h.energy)*(.8+.4*Math.sqrt(Math.max(0,u))),a:fade,rot:h.t*37});
    for(const f of E.fighters)if(h.dmg[f.id])f.fl=Math.max(f.fl,flashAmp(h.dmg[f.id])*Math.pow(1-Math.max(0,u),1.2))}
-  $('tlclock').textContent='bout '+fmt(T-E.start)+' s · world '+fmt(T)+' s';
-  let txt=E.fighters.map((f,k)=>f.name+' '+fmt(st[k].speed)+' m/s').join(' · ');
-  if(st.length===2)txt+=' · gap '+fmt(Math.hypot(st[0].m[0]-st[1].m[0],st[0].m[1]-st[1].m[1]))+' m (centre to centre)';
-  $('tlstats').textContent=txt;
-  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;
-  if(pk>=0){const f=E.fighters[pk],a=st[pk].m,gx=X(a[0]),gy=Y(a[1],0)+f.ih/2;
-   E.guide={x:gx,y:gy,w:f.iw,rings:[{r:KICK*D.ppm,col:'#de9e41',dash:[],label:'kick '+KICK.toFixed(2)+' m'},{r:PUNCH*D.ppm,col:'#c9b48c',dash:[4,3],label:'punch '+PUNCH.toFixed(2)+' m'}]};
-   const ok=E.fighters.findIndex((o,k)=>k!==pk);
+  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>esc(f.name)+' '+fmt(st[k].speed)+' m/s').join(' · ');
+  if(pk>=0){const f=E.fighters[pk],a=st[pk].m;
+   E.guide={x:f.at.gx,y:f.at.gy,rings:[{r:KICK*D.ppm,col:'#de9e41',dash:[]},{r:PUNCH*D.ppm,col:'#b59a64',dash:[4,3]}]};
+   let gapTxt='';const ok=E.fighters.findIndex((o,k)=>k!==pk);
    if(ok>=0){const o=E.fighters[ok],b=st[ok].m,dx=b[0]-a[0],dy=b[1]-a[1],gap=Math.hypot(dx,dy);
     const v0=gap>0?Math.max(0,(st[pk].v[0]*dx+st[pk].v[1]*dy)/gap):0,e0=f.energy&&f.energy.length?energyAt(f.energy,T)[0]:0;
-    const tc=closeTime(gap-KICK,e0,v0,f.mass||75);
-    E.guide.line={x:X(b[0]),y:Y(b[1],0)+o.ih/2,label:fmt(gap)+' m · '+(gap<=KICK?'in kick range':isFinite(tc)?fmt(tc)+' s ('+(tc/POLL).toFixed(1)+' polls) to kick range':'out of reach')}}}
- E.fighters.slice(0,2).forEach((f,k)=>{if(!f.en)return;const v=energyAt(f.energy,T);const sp=Math.max(0,Math.min(100,v[0]/300*100));f.en.st.style.width=sp+'%';const tn=E.start+POLL*(Math.floor((T-E.start)/POLL+1e-6)+1),rec=Math.max(0,Math.min(300-v[0],RATE*(tn-T)));f.en.rc.style.left=sp+'%';f.en.rc.style.width=Math.min(100-sp,rec/300*100)+'%';
+    const tc=closeTime(gap-KICK,e0,v0,f.mass||75);E.guide.line={x:o.at.gx,y:o.at.gy};
+    gapTxt='gap '+fmt(gap)+' m (centre to centre) · '+(gap<=KICK?'in kick range':isFinite(tc)?fmt(tc)+' s ('+(tc/POLL).toFixed(1)+' polls) to kick range':'out of reach')}
+   $('legend').innerHTML='<div>'+sw('#de9e41','')+'<span>'+esc(f.name)+'’s kick reach '+KICK.toFixed(2)+' m</span></div><div>'+sw('#b59a64','5 4')+'<span>punch reach '+PUNCH.toFixed(2)+' m</span></div>'+
+    (gapTxt?'<div>'+sw('#7f93b8','2 4')+'<span>'+gapTxt+'</span></div>':'')+'<div class="muted">'+leg+'</div>';$('legend').hidden=false}
+  E.fighters.slice(0,2).forEach(f=>{if(!f.en)return;const v=energyAt(f.energy,T);const sp=Math.max(0,Math.min(100,v[0]/300*100));f.en.st.style.width=sp+'%';
+   const tn=E.start+POLL*(Math.floor((T-E.start)/POLL+1e-6)+1),rec=T<=E.end?Math.max(0,Math.min(300-v[0],RATE*(tn-T))):0;f.en.rc.style.left=sp+'%';f.en.rc.style.width=Math.min(100-sp,rec/300*100)+'%';
    f.en.bi.style.width=Math.max(0,Math.min(100,v[1]/1500*100))+'%';f.en.sv.textContent=v[0].toFixed(1)+(rec>0.05?' (+'+rec.toFixed(0)+')':'')+' / 300 J';f.en.bv.textContent=jf(v[1])+' / 1500 J';
-   f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')});
-  draw()};
- const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play at real time')};
- rng.addEventListener('input',()=>{stop();setT(E.start+ +rng.value)});
- $('tlprev').onclick=()=>{stop();setT(E.start+Math.ceil((T-E.start)/.1-1-1e-6)*.1)};
- $('tlnext').onclick=()=>{stop();setT(E.start+Math.floor((T-E.start)/.1+1+1e-6)*.1)};
- $('tlplay').onclick=()=>{if(play){stop();return}if(T>=E.end-1e-6)setT(E.start);
-  $('tlplay').textContent='❚❚';$('tlplay').setAttribute('aria-label','Pause');let last=performance.now();
-  const step=now=>{setT(T+(now-last)/1000);last=now;if(T>=E.end){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};
- $('tl').hidden=false;setT(E.end);
+   f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')})});
 }
-// Zoom about a screen point, keeping the map point under it still.
+// The view's home: the encounter's fighters, close enough to see them; else the commons; else everything.
+function fitRect(x0,y0,x1,y1,cap){s=Math.min(W/Math.max(x1-x0,1),H/Math.max(y1-y0,1),cap);ox=(x0+x1)/2-W/2/s;oy=(y0+y1)/2-H/2/s}
+function home(){if(E&&E.fighters[0].at){const pad=2.5*D.ppm,xs=E.fighters.flatMap(f=>[f.at.x-f.iw/2,f.at.x+f.iw/2]),ys=E.fighters.flatMap(f=>[f.at.y-f.ih/2,f.at.gy]);
+  fitRect(Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad,4.5);return}
+ const c=byId.relere_commons;if(c&&c.rect){const [x0,y0,x1,y1]=c.rect,w=x1-x0,h=y1-y0;fitRect(x0-w,y0-h,x1+w,y1+h,8);return}
+ s=minS()/.9;ox=(D.w-W/s)/2;oy=(D.h-H/s)/2}
 function zoomAt(f,sx=W/2,sy=H/2){const mx=ox+sx/s,my=oy+sy/s;s=Math.max(minS(),Math.min(MAXS,s*f));ox=mx-sx/s;oy=my-sy/s;draw()}
-function flyTo(ts,tx,ty){ // tx,ty: map point to centre
- cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(MAXS,ts));
+function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(MAXS,ts));
  const s0=s,cx0=ox+W/2/s,cy0=oy+H/2/s,t0=performance.now(),dur=reduce?0:550;
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2;
   s=Math.exp(Math.log(s0)+(Math.log(ts)-Math.log(s0))*e);const cx=cx0+(tx-cx0)*e,cy=cy0+(ty-cy0)*e;ox=cx-W/2/s;oy=cy-H/2/s;draw();
   if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
-function show(i){
- sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
- $('itext').textContent=i?i.text:'Every placed thing in the save on one map. Search for anything, or tap it.';$('iid').textContent=i?'#'+i.id:'';
+function show(i){sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
+ $('itext').textContent=i?i.text:'Every placed thing in the save. Search for anything, or tap it on the map.';$('iid').textContent=i?'#'+i.id:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
- if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);
- draw()}
-function focusOn(i){
- show(i);if(!i||!i.rect)return;const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);
+ if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);draw()}
+function focusOn(i){show(i);if(!i||!i.rect)return;if(tab!=='map')showTab('map');const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);
  flyTo(Math.min(W*.55/rw,H*.55/rh,4),(x0+x1)/2,(y0+y1)/2)}
-// Tapping picks the smallest thing under the finger, or the nearest within reach.
-function pick(sx,sy){
- const x=ox+sx/s,y=oy+sy/s,reach=16/s;let best=null,bd=Infinity;
- for(const i of D.items){if(!i.rect)continue;const [x0,y0,x1,y1]=i.rect;
-  const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);let d=Math.hypot(dx,dy);
+function pick(sx,sy){const x=ox+sx/s,y=oy+sy/s,reach=16/s;let best=null,bd=Infinity;
+ for(const i of D.items){if(!i.rect)continue;const [x0,y0,x1,y1]=i.rect;const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);let d=Math.hypot(dx,dy);
   if(d===0)d=-1/Math.max(1e-6,(x1-x0)*(y1-y0))-(i.thin?1:0);if(d<bd){bd=d;best=i}}
  show(best&&bd<=reach?best:null)}
 // Pointers: one drags, two pinch; a short press without movement is a tap.
@@ -271,12 +408,14 @@ wrap.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)retur
  const cx=ox+mx0/s,cy=oy+my0/s;s=Math.max(minS(),Math.min(MAXS,pinch.s*d/pinch.d));ox=cx-mx/s;oy=cy-my/s;draw()});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
  if(tap&&pts.size===0&&performance.now()-tap.t<500){const r=wrap.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}
- if(pts.size<2)pinch=null;if(pts.size===1){const [p]=pts.values();tap=null}if(!pts.size)wrap.classList.remove('drag')}
+ if(pts.size<2)pinch=null;if(pts.size===1)tap=null;if(!pts.size)wrap.classList.remove('drag')}
 wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
 wrap.addEventListener('wheel',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 $('zin').onclick=()=>zoomAt(2);$('zout').onclick=()=>zoomAt(.5);$('zall').onclick=()=>{show(null);overview()};
 wrap.tabIndex=0;wrap.addEventListener('keydown',e=>{const k={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];
  if(k){ox+=k[0]/s;oy+=k[1]/s;draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5);else if(e.key==='-')zoomAt(1/1.5)});
+$('mapbox').addEventListener('toggle',()=>{if($('mapbox').open)resize()});
+addEventListener('resize',()=>{if(tab==='map')resize()});
 // Search: any entity by id, name or description; places and gods first.
 const rank=i=>i.kind==='god'?0:/place|towers|tower|tablet|floor|stair/.test(i.kind||'')?1:2;
 let shown=[],cur=-1;
@@ -297,13 +436,15 @@ q.addEventListener('keydown',e=>{const bs=[...hits.querySelectorAll('button[data
  else if(e.key==='Enter'&&bs.length){choose(bs[Math.max(cur,0)].dataset.id);e.preventDefault()}else if(e.key==='Escape'){hits.hidden=true}});
 hits.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)choose(b.dataset.id)});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))hits.hidden=true});
-// Quick jumps: the places, then the Towers.
-const chips=D.items.filter(i=>i.rect&&/^(place|towers|tablet)$/.test(i.kind||'')).sort((a,b)=>(a.kind==='towers')-(b.kind==='towers')||a.name.localeCompare(b.name));
-$('chips').replaceChildren(...[{id:'',name:'Everything'},...chips].map(i=>{const b=document.createElement('button');b.type='button';b.textContent=i.name;
- b.onclick=()=>i.id?focusOn(byId[i.id]):(show(null),overview());return b}));
-function route(h=location.hash){const i=byId[decodeURIComponent(h.slice(1))];if(i){focusOn(i)}}
-addEventListener("hashchange",()=>route());addEventListener('resize',resize);
-const h0=location.hash;resize();s=minS()/.9;ox=(D.w-W/s)/2;oy=(D.h-H/s)/2;show(null);
-if(h0)route(h0);else{const c=D.items.find(i=>i.id==='relere_commons');if(c){const [x0,y0,x1,y1]=c.rect;s=Math.min(W/(x1-x0)/3.2,H/(y1-y0)/3.2);ox=(x0+x1)/2-W/2/s;oy=(y0+y1)/2-H/2/s;draw()}}
+// Jump to: the fighters, everything, the places, then the Towers.
+const jumps=D.items.filter(i=>i.rect&&/^(place|towers|tablet)$/.test(i.kind||'')).sort((a,b)=>(a.kind==='towers')-(b.kind==='towers')||a.name.localeCompare(b.name));
+const J=[...(E?[{id:'#fighters',name:'The fighters'}]:[]),{id:'#all',name:'Everything'},...jumps];
+$('jump').innerHTML='<option value="">Jump to…</option>'+J.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');
+$('jump').onchange=e=>{const v=e.target.value;e.target.value='';if(v==='#fighters'){show(null);home();draw()}else if(v==='#all'){show(null);overview()}else if(v)focusOn(byId[v]);$('mapbox').open=true;window.scrollTo({top:0})};
+function route(h=location.hash){const i=byId[decodeURIComponent(h.slice(1))];if(i){showTab('map');focusOn(i)}}
+addEventListener('hashchange',()=>route());
+window.viewer={setT:t=>{stop();setT(t)},showTab,get T(){return T},B0};
+show(null);setT(T1);inflate();
+if(location.hash)route(location.hash);
 }
 </script></body></html>

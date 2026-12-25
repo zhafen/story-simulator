@@ -1,21 +1,49 @@
 # World viewer
 
-`template.html` is filled in by `scripts/build_world_viewer.py`, which reads a
-save's current state and draws all of it as one continuous, pannable map in
-the 3/4 view of `scripts/sprite_drafts/README.md` (16 px per metre of floor,
-heights lifted 11 px per metre). Search finds any entity by id, name or
-description and flies to it; `#entity_id` in the URL does the same; tapping
-anything shows its registry description. Drag or one finger pans; pinch, the
-wheel or the + and − buttons zoom, from a 1 m stool up to the whole great tablet.
+`template.html` is filled in by `scripts/build_world_viewer.py`. It is built
+phone-first (390 px wide, no sideways scroll, 44 px touch targets) and still
+works on a desktop; one self-contained file, no network.
+
+At the top, always in reach: the world and bout time, a slider over every
+moment the save's `world_history/` recorded (long quiet gaps are squeezed to
+1.2 s of slider so a fight or a pile-up of voices gets the room; ⏮ ⏭ step to
+the previous or next recorded moment, ▶ plays), ticks for each spoken line
+(cream) and event (blue), ✸ for each hit, and the current event with whoever
+is speaking. Under it four tabs, all following the slider:
+
+- **Chat**: the conversation as bubbles in time order (the player on the
+  right), speaker, bout time, words. Lines are read from check-in `outcome`
+  rows by `scripts/world_viewer_timeline.py` (a quoted line followed by its
+  syllable count is a line begun; its speaker is voted across every check-in
+  that retells it). A line still being said shows as much as had been heard
+  (4.5 syllables/s); a line cut off shows only what was heard ("Th—") with
+  what was meant beneath. Lines sit in threads; for now one, the encounter's
+  ground, and a line only needs a `thread` to go elsewhere (e.g. per topic).
+- **Events**: every event begun by then, newest first, its state then, its
+  description, and its outcome once complete.
+- **Log**: every `world_history/` row with a world time, grouped by time,
+  newest (at the slider) first, each as entity, component and fields; filter
+  by entity, component or text; rows with no time in an "Unplaced" group.
+  The rows ride in the page gzipped and are unpacked by the browser's
+  DecompressionStream.
+- **3/4 view** (collapsible): the map below, then its legend, the energy
+  cards, search, "Jump to…" and the tapped entity's card.
+
+The 3/4 view draws all of a save's world as one continuous, pannable map,
+looking down 40° from straight down (`--angle`, never 0): floor at 16 px per
+metre east-west and 16·cos 40° north-south, heights lifted 16·sin 40° px per
+metre; the hand-drawn art is squashed to match and bodies stand upright, each
+with a shadow. It opens on the encounter's fighters. Search finds any entity
+by id, name or description and flies to it; `#entity_id` in the URL does the
+same; tapping anything shows its registry description. Drag or one finger
+pans; pinch, the wheel or the + and − buttons zoom.
 
 The latest encounter (an event other events name as involved, such as the
-sparring bout) gets a time slider under the map, with play (at real time),
-pause and 0.1 s step buttons, from its start to the latest recorded time. Its fighters
+sparring bout) is replayed by the slider. Its fighters
 are drawn at the slider's time from their position and velocity history in
 `world_history/`: straight between recorded contacts, with each hop's arc in
-height. It shows bout and world time, each fighter's speed and the gap between
-them, and marks each check-in on the slider. Each fighter's two energy pools
-are shown as bars in the map's bottom corners, labelled with their name (the
+height. The legend shows each fighter's speed. Each fighter's two energy pools
+are shown as cards under the map, labelled with their name (the
 fighter further south at the start on the left, the other on the right):
 "offense", the store (of 300 J), and "defense", the binding energy (of
 1500 J), each with its value in joules, read from the `energy` rows in
@@ -33,17 +61,18 @@ spans the body's 1.8 m, so the contact's height lifts it up the sprite), its
 area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
 200 J); and each fighter struck flashes white, stronger with the binding
 energy they lost (faint at about 19 J, near full at about 112 J). A ✸ above the
-slider marks each hit and jumps to it; 0.1 s steps landing within the window
-show it too.
+slider marks each hit and jumps to it.
 Two thin rings on the ground around the player's feet (the fighter whose id
 is `player`) show their strike reach, centre to centre as the bout uses it:
 kick 1.05 m (brass, solid; 0.9 m leg travel plus the opponent's 0.15 m
 half-depth) and punch 0.85 m (cream, dashed; 0.7 m plus 0.15 m). A dotted line
-joins the two fighters' feet, labelled with the gap and how long the player
-would take to close to kick range moving forward as fast as possible, in
-seconds and in 0.2 s polls (e.g. "1.75 m · 0.31 s (1.6 polls) to kick
-range"), or "in kick range". When the sprites cover most of that line, it is drawn
-offset to the side (screen-left) with thin leaders back to each fighter's feet. Fastest forward is the agreed jump model with the
+joins the two fighters' feet. The legend under the map, not the drawing,
+carries their numbers, so no label ever overlaps another: the two reaches, the
+gap and how long the player would take to close to kick range moving forward
+as fast as possible, in seconds and in 0.2 s polls (e.g. "gap 1.75 m · 0.31 s
+(1.6 polls) to kick range"), or "in kick range". When the sprites cover most
+of the line, it is drawn offset to the side (screen-left) with thin leaders
+back to each fighter's feet. Fastest forward is the agreed jump model with the
 whole store going forward (docs/combat/jumping_movement.md, "Agreed model
 (2026-12-23)", explorer option `airall`): 0.15 s hops with v_z = g·0.15/2, whose
 ½·m·v_z² (≈ 20.3 J at the player's 75 kg `mass`) is paid at every launch and
@@ -52,10 +81,8 @@ v = √(v² + 2·spare/m), starting from the store at the slider's time and the
 player's current speed toward the opponent, with the store refilling at 900 W
 (capped at 300 J) in the air. From rest on a full store the first hop goes
 about 2.73 m/s. Both are drawn under the sprites.
-In this projection a ground circle stays a circle on screen (floor is 16 px
-per metre both ways).
-The slider runs to the latest position or energy row. The map's scale label
-sits at the top left, out of the bars' way.
+In this projection a ground circle is an ellipse on screen, cos 40° as deep
+as it is wide. The map's scale label (east-west) sits at the top left.
 
 `art/` holds hand-drawn pictures of places (made by the scripts in
 `scripts/sprite_drafts/`: `owzek_room.py`, `anhes_room.py`, `dolris_room.py`,

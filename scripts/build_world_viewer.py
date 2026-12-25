@@ -1,26 +1,30 @@
-"""Build a phone-friendly world viewer page: all of a save's world as one pannable, searchable 3/4-view map.
+"""Build a phone-first world viewer page: a save's whole history on one time slider, as chat, events, a registry log and a 3/4 view.
 
-Reads the save's current state (save_dir/world/) and lays every entity
-with a position out on one continuous map, drawn in the 3/4 view of
-scripts/sprite_drafts/README.md: the floor as a plan at --ppm pixels per
-metre, heights lifted up the picture at --tilt pixels per metre. A place
-with hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the
-place footprint's north-west corner in the art) is drawn from it, with
-the gods standing in it from their registry sprites; everything else is
-drawn from its position and dimensions, and the Towers from the code
-they stand for (--towers, a built infrastructure-tower page, measured by
-relere_towers.py). The page finds any entity by search or by
-#entity-id, pans and zooms to it and shows its registry description;
-tapping anything shows its description too. The latest encounter (an
-event with check-ins, such as a sparring bout) gets a time slider that
-replays its fighters' recorded positions from save_dir/world_history/.
+One slider at the top runs over every world time a history row was
+recorded at (save_dir/world_history/), squeezing long quiet gaps so busy
+stretches get the room, with the current event under it. Its tabs show,
+at the slider's time: the conversation as chat bubbles (spoken lines
+read from check-in outcomes by world_viewer_timeline.py, each as much as
+had been heard, cut-off lines as cut), every event begun so far, and the
+registry log (every history row grouped by world time, newest first,
+filterable by entity and component; rows with no time apart). The 3/4
+view draws every entity with a position on one map, looking down
+--angle degrees from straight down: floor depth foreshortened by
+cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
+hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the place
+footprint's north-west corner in the art) is drawn from it, with the
+gods standing in it from their registry sprites; everything else from
+its position and dimensions, and the Towers from the code they stand for
+(--towers, a built infrastructure-tower page, measured by
+relere_towers.py). The latest encounter's fighters move with the slider;
+the map's numbers sit in a legend under it, never on the drawing.
 
 Usage: uv run python scripts/build_world_viewer.py SAVE_DIR OUT.html \
-    [--art PLACE=PNG@X,Y ...] [--towers TOWER.html] [--ppm 16] [--tilt 11]
+    [--art PLACE=PNG@X,Y ...] [--towers TOWER.html] [--ppm 16] [--angle 40]
 
 Components
 ----------
-- how: How does a phone viewer find and show anything in the world?
+- how: How does a phone viewer show a save's world and its history over time?
 - how_parent: story_sim_world_viewer
 """
 
@@ -42,6 +46,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, sprite_image  # noqa: E402
+from world_viewer_timeline import registry_log, speech_lines  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 INK, GOLD = "#10141f", "#e8c170"
@@ -110,21 +115,26 @@ def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
 
 
 class Plan:
-    """Metres to map pixels in the 3/4 view: x east, y north, z up; heights lift by `tilt` px per metre.
+    """Metres to map pixels in the 3/4 view: x east, y north, z up.
+
+    The view looks down at `angle` degrees from straight down (never 0: a
+    plan alone reads as a flat map), so the floor's north-south depth is
+    foreshortened by cos(angle) and heights lift by ppm * sin(angle) px per metre.
 
     Components
     ----------
     - how: How do metres in the world become pixels in a 3/4 view?
     """
 
-    def __init__(self, west: float, north: float, ppm: int, tilt: float):
-        self.west, self.north, self.ppm, self.tilt = west, north, ppm, tilt
+    def __init__(self, west: float, north: float, ppm: int, angle: float):
+        self.west, self.north, self.ppm = west, north, ppm
+        self.k, self.tilt = math.cos(math.radians(angle)), ppm * math.sin(math.radians(angle))
 
     def X(self, x: float) -> float:
         return (x - self.west) * self.ppm
 
     def Y(self, y: float, z: float = 0.0) -> float:
-        return (self.north - y) * self.ppm - z * self.tilt
+        return (self.north - y) * self.ppm * self.k - z * self.tilt
 
     def rect(self, fp: tuple, z0: float = 0.0, h: float = 0.0) -> list[float]:
         """Picture rectangle covering a footprint's top and south face, from height z0 to z0 + h."""
@@ -184,8 +194,8 @@ def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, go
         for xx in range(img.width):
             if px[xx, yy][:3] == (255, 255, 255):
                 px[xx, yy] = (0, 0, 0, 0)
-    left, top = plan.X(fp[0]) - x0, plan.Y(fp[3]) - y0
-    out = [{"img": png_uri(img), "x": round(left, 1), "y": round(top, 1), "iw": img.width, "ih": img.height}]
+    left, top = plan.X(fp[0]) - x0, plan.Y(fp[3]) - y0 * plan.k  # the art's floor is drawn unforeshortened: squash it
+    out = [{"img": png_uri(img), "x": round(left, 1), "y": round(top, 1), "iw": img.width, "ih": img.height, "sy": round(plan.k, 4)}]
     for god in sorted((m for m in members if m in gods and "sprite" in world[m]), key=lambda m: -float(world[m]["position"]["y"])):
         out += shape_layer(plan, god, world[god], {})
     return out
@@ -408,8 +418,12 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             "hits": [hits[k] for k in sorted(hits)]}
 
 
-def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, tilt: float) -> dict:
-    """Return the whole map: drawables in drawing order, and every entity's tappable rectangle and description.
+def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
+    """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
+
+    The timeline is what the page's slider moves through: every world time
+    a history row was recorded at or a spoken line began, the conversation,
+    the events, and every history row itself (compressed).
 
     Components
     ----------
@@ -429,9 +443,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     fps = {a: footprint(c) for a, c in placed.items()}
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
     west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6
-    north = max(fps[a][3] + tops[a] * tilt / ppm for a in fps) + 6  # tall things rise up the picture past their north edge
+    plan = Plan(west, 0, ppm, angle)
+    north = max(fps[a][3] + tops[a] * plan.tilt / (ppm * plan.k) for a in fps) + 6  # tall things rise up the picture past their north edge
     south = min(f[1] for f in fps.values()) - 6
-    plan = Plan(west, north, ppm, tilt)
+    plan.north = north
     inside = {}  # each entity that a hand-drawn place already pictures, and that place
     for p in art:
         w, s, e, n = fps[p]
@@ -471,7 +486,44 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
-            "plan": {"west": west, "north": north, "tilt": tilt}, "encounter": enc}
+            "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
+            **timeline(save_dir, world, items0, enc)}
+
+
+def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:
+    """Return the slider's key times, the conversation by thread, the events, and the compressed history rows.
+
+    Every line is in one thread, the encounter's ground ("Sparring ground"),
+    until lines record their topic; a thread is just an id and a name, so
+    per-topic threads only need each line's `thread` set.
+
+    Components
+    ----------
+    - how: How does the viewer step through a save's history, its conversation and its events?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    history = raw_rows(save_dir / "world_history")
+    names = {i["id"]: i["name"] for i in items}
+    start = enc["start"] if enc else 0.0
+    ground = (enc or {}).get("ground") or "conversation"
+    speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in ("god", "player") and a in names}
+    chat = speech_lines(history, world, speakers, start)
+    for line in chat:
+        line["thread"] = ground
+    keys = {round(float(v["time"]), 4) for rs in history.values() for r in rs for v in r.values() if isinstance(v, dict) and v.get("time") is not None}
+    keys |= {round(c["t"], 4) for c in chat}
+    events = []
+    for a, rs in history.items():
+        ev = [r["event"] for r in rs if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        if ev:
+            m = re.match(r"(.+)_check_in_(\d+)$", a)
+            label = f"{names.get(m.group(1), m.group(1).capitalize())}'s check-in {m.group(2)}" if m else names.get(a, a.replace("_", " ").capitalize())
+            events.append({"id": a, "t": float(ev[-1]["start_time"]), "dur": float(ev[-1].get("duration") or 0), "label": label})
+    last = max(keys, default=0.0)  # a long event (a four-hour morning) shouldn't stretch the slider past the record
+    keys |= {round(e["t"] + e["dur"], 4) for e in events if e["t"] + e["dur"] <= last}
+    events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
+    return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
+            "events": events, "log": registry_log(history)}
 
 
 def main() -> None:
@@ -487,7 +539,7 @@ def main() -> None:
     parser.add_argument("--art", action="append", default=[], help="PLACE=PNG@X,Y")
     parser.add_argument("--towers", type=Path, help="a built infrastructure-tower page (emc2p apps/infra_tower/build.py)")
     parser.add_argument("--ppm", type=int, default=16, help="pixels per metre of floor")
-    parser.add_argument("--tilt", type=float, default=11, help="pixels per metre of height")
+    parser.add_argument("--angle", type=float, default=40, help="degrees the view tips from straight down (10-80)")
     args = parser.parse_args()
     art = {}
     for spec in args.art:
@@ -495,7 +547,9 @@ def main() -> None:
         path, xy = rest.rsplit("@", 1)
         x, y = xy.split(",")[:2]
         art[place] = (Path(path), int(x), int(y))
-    data = json.dumps(build(args.save_dir, art, args.towers, args.ppm, args.tilt), separators=(",", ":")).replace("</", "<\\/")
+    if not 10 <= args.angle <= 80:
+        parser.error("--angle must be 10-80 degrees: 0 is a flat plan, 90 a side view")
+    data = json.dumps(build(args.save_dir, art, args.towers, args.ppm, args.angle), separators=(",", ":")).replace("</", "<\\/")
     args.out.write_text(TEMPLATE.read_text().replace("/*DATA*/null", data))
     print(f"wrote {args.out} ({args.out.stat().st_size // 1024} KB)")
 

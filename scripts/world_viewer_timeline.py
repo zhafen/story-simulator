@@ -1,0 +1,194 @@
+"""Read a save's full history into what the world viewer's chat and registry-log views show.
+
+Spoken lines are not their own component yet: they are quoted inside
+check-in `outcome` prose, each planned line followed by its syllable
+count ("..." (21 syllables, ...)), the only reliable marker of a line
+actually started. The same line is retold in other fighters' check-ins,
+so its speaker is decided by a vote across every retelling, and what
+was really heard (a line cut off by the speaker's next line or a stop)
+comes from the fragments the outcomes quote with a dash ("Th—").
+Speech runs at about 4.5 syllables per second, as the outcomes assume.
+
+Components
+----------
+- how: How does the world viewer turn a save's history into a conversation and a change log?
+- how_parent: scripts.build_world_viewer.build
+"""
+
+from __future__ import annotations
+
+import base64
+import gzip
+import json
+import re
+from collections import Counter
+
+SYLLABLES_PER_S = 4.5
+LINE = re.compile(r'"([^"]{2,600}?)"\s*\((\d+) syllables?')
+FRAGMENT = re.compile(r'"([^"]{1,80}?)—"|stopped after "([^"]{1,40})"')
+
+
+def _patterns(people: list[str]) -> tuple[re.Pattern, re.Pattern, re.Pattern, re.Pattern]:
+    """The prose patterns for these speakers' names: a speaking verb's subject, who a passage is about, a bare name,
+    and the quote mark closing a first-person choice (followed by third-person narration)."""
+    who = "|".join(map(re.escape, sorted(people, key=len, reverse=True)))
+    subject = re.compile(rf"\b({who}|[Tt]he player|[Tt]he newcomer|[Hh]e|[Ss]he|[Tt]hey)\b"
+                         r"(?=(?:(?!\. |[\";]).){0,160}?\b(?:begins?|began|starts?|speaks?|says?|said|saying|stopped)\b)")
+    # Who a stretch of outcome prose is about: a person opening a sentence, or one whose choice it turns to.
+    topic = re.compile(rf"(?:^|[.:;!?] |\(simultaneous poll\): )(?:Then,? |After [^,]{{0,40}}, )?({who}|[Tt]he newcomer|[Tt]he player)\b(?!'s (?!own|choice))"
+                       rf"|\b({who}|newcomer|player)'s (?:own )?(?:t = [\d.]+ s )?choice")
+    own_end = re.compile(rf'"(?=\)|\s+(?:They|She|He|From|After|Her|His|Their|The|{who})\b)')
+    return subject, topic, re.compile(rf"\b({who})\b"), own_end
+
+
+def _final_outcome(rows: list[dict]) -> str:
+    """The outcome row that stands: one that says it supersedes the others, else the last."""
+    outs = [str(r["outcome"].get("value") or "") for r in rows if isinstance(r.get("outcome"), dict)]
+    return ([o for o in outs if "supersedes" in o[:200]] or outs or [""])[-1]
+
+
+def _mask_own_words(text: str, own_end: re.Pattern) -> str:
+    """Blank out each first-person choice quoted "in X's own words", so names inside it aren't read as narration.
+
+    The quote nests the spoken line in its own quotes, so it ends at the first
+    quote mark followed by third-person narration, not at the next quote mark.
+    """
+    out = text
+    for m in re.finditer(r'own words: "', text):
+        end = own_end.search(text, m.end())
+        if end:
+            out = out[:m.end()] + " " * (end.start() - m.end()) + out[end.start():]
+    return out
+
+
+def speech_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str], bout_start: float = 0.0) -> list[dict]:
+    """Return every spoken line found in check-in outcomes: speaker, world start time, words, what was heard.
+
+    `names` maps each possible speaker's id to the name the prose calls them
+    by (the player is also "the newcomer"); `bout_start` is the world time
+    of bout t = 0, which outcomes count their times from. A line with no
+    world time beside it starts at its speaker's own check-in.
+
+    Components
+    ----------
+    - how: How are spoken lines, with who said them, when, and how much was heard, read from check-in outcomes?
+    """
+    pron = {a: str((c.get("gender") or {}).get("pronouns") or "they/them").split("/")[0].lower() for a, c in world.items()}
+    ids = {n.lower(): a for a, n in names.items()} | {"newcomer": "player", "player": "player"}
+    SUBJECT, TOPIC, NAME, OWN_END = _patterns([n for a, n in names.items() if a != "player"])
+    checkins = []
+    for a, rows in history.items():
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict)]
+        owner = a.split("_check_in_")[0] if "_check_in_" in a else None
+        text = _final_outcome(rows)
+        if ev and text and owner in names:
+            checkins.append((float(ev[-1].get("start_time") or 0) + float(ev[-1].get("duration") or 0), a, owner, text))
+    checkins.sort()
+
+    def who_is(word: str) -> str | None:
+        return ids.get(word.lower().removeprefix("the "))
+
+    def resolve(text: str, at: int, owner: str) -> tuple[str | None, int]:
+        """Who speaks the line quoted at `at`, and how sure (3 named as the subject, 1 by pronoun)."""
+        before = text[:at]
+        subj = list(SUBJECT.finditer(before[-320:]))
+        if not subj:
+            return None, 0
+        word = subj[-1].group(1)
+        if who_is(word):
+            return who_is(word), 3
+        # A pronoun. Before the outcome first turns to someone else's choice, it is the check-in's own
+        # fighter's; after, the latest person it fits who opens a sentence or whose choice it turned to.
+        topics = [(m.start(), who_is(m.group(1) or m.group(2)), bool(m.group(2))) for m in TOPIC.finditer(_mask_own_words(before, OWN_END))]
+        cues = [p for p, _, cue in topics if cue]
+        fits = lambda a: a and pron.get(a) == word.lower()
+        if not cues and fits(owner):
+            return owner, 1
+        for p, a, _ in reversed(topics):
+            if p >= (cues[-1] if cues else 0) and fits(a):
+                return a, 1
+        return (owner, 1) if fits(owner) else (None, 0)
+
+    found: dict[str, dict] = {}
+    for t, cid, owner, text in checkins:
+        for m in LINE.finditer(text):
+            words, syl = m.group(1).strip(), int(m.group(2))
+            who, sure = resolve(text, m.start(), owner)
+            tail = text[max(0, m.start() - 200):m.start()]
+            world_t = re.findall(r"world ([\d.]+) s\)?[^\"]{0,120}$", tail)
+            rec = found.setdefault(words, {"words": words, "syllables": syl, "votes": Counter(), "times": [], "seen": []})
+            if who:
+                rec["votes"][who] += sure
+            if world_t:
+                rec["times"].append(float(world_t[-1]))
+            rec["seen"].append((t, owner))
+    out = []
+    for words, rec in found.items():
+        if not rec["votes"]:
+            continue
+        who = rec["votes"].most_common(1)[0][0]
+        own = [t for t, o in rec["seen"] if o == who]
+        start = Counter(round(v, 4) for v in rec["times"]).most_common(1)[0][0] if rec["times"] else min(own or [rec["seen"][0][0]])
+        out.append({"who": who, "name": names.get(who, who), "t": start, "words": words, "syllables": rec["syllables"],
+                    "dur": round(rec["syllables"] / SYLLABLES_PER_S, 3), "heard": None})
+    _mark_cutoffs(out, [(c[0], c[3]) for c in checkins], ids, NAME, bout_start)
+    out.sort(key=lambda r: (r["t"], r["name"]))
+    return out
+
+
+def _mark_cutoffs(lines: list[dict], texts: list[tuple[float, str]], ids: dict[str, str], name: re.Pattern, bout_start: float) -> None:
+    """Set each line's `heard` to the fragment the outcomes say was all that was heard, if it was cut off.
+
+    A fragment belongs to a line it opens that is quoted shortly before it
+    ('began to say "The first is paid." ... only "Th—" was heard') or, failing
+    that, to one whose speaker the same clause names ('Owzek stopped after
+    "I'll"'), among lines already started by the time of that check-in.
+    """
+    for when, text in texts:
+        for m in FRAGMENT.finditer(text):
+            frag = m.group(1) or m.group(2)
+            pre, post = text[max(0, m.start() - 40):m.start()], text[m.end():m.end() + 16]
+            cut = m.group(2) or re.search(r"only|stop|heard", pre + post)
+            if not cut or not frag.strip() or post.startswith(" (planned"):  # a line still under way, not cut
+                continue
+            cands = [r for r in lines if r["words"].startswith(frag) and len(frag) < len(r["words"]) and r["t"] <= when + 0.25]
+            near = text[max(0, m.start() - 700):m.start()]
+            quoted = sorted((near.rfind('"' + r["words"] + '"'), id(r), r) for r in cands)
+            quoted = [quoted[-1][2]] if quoted and quoted[-1][0] >= 0 else []
+            if not quoted:  # the line each named speaker had most recently begun
+                clause = re.split(r"[;:]|\. ", text[max(0, m.start() - 160):m.start()])[-1]
+                named = {ids.get(n.lower()) for n in name.findall(clause)}
+                said = re.findall(r"t = ([\d.]+) s", text[max(0, m.start() - 160):m.start()])  # when they stopped
+                by = float(said[-1]) + bout_start + 1e-3 if said else when + 0.25
+                latest = {}
+                for r in cands:
+                    if r["who"] in named and r["t"] <= by and r["t"] >= latest.get(r["who"], {"t": -1})["t"]:
+                        latest[r["who"]] = r
+                quoted = list(latest.values())
+            for r in quoted:
+                if r["heard"] is None or len(frag) < len(r["heard"]):
+                    r["heard"] = frag
+
+
+def registry_log(history: dict[str, list[dict]]) -> str:
+    """Return every history row as [entity, component, time or None, fields], gzipped and base64'd for the page.
+
+    The page inflates it with the browser's own DecompressionStream, which
+    keeps the page several times smaller than the rows as plain JSON.
+    Sprite pixel grids are replaced by their size, being unreadable as text.
+
+    Components
+    ----------
+    - how: How does the viewer carry every registry row, with its world time, in one page?
+    """
+    rows = []
+    for alias, rs in history.items():
+        for r in rs:
+            for comp, v in r.items():
+                if comp == "sprite" and isinstance(v, dict):
+                    v = {k: (f"{len(str(x).split())} rows of pixels" if k in ("pixels", "left", "side", "back") else x) for k, x in v.items()}
+                t = v.get("time") if isinstance(v, dict) else None
+                fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
+                rows.append([alias, comp, None if t is None else round(float(t), 6), fields])
+    data = json.dumps(rows, separators=(",", ":"), default=str).encode()
+    return base64.b64encode(gzip.compress(data, 9)).decode()

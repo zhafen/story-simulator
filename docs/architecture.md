@@ -131,6 +131,21 @@ when there was one. (A check-in given only one of start_time/duration still
 leaves its partial `event` row beside the completed one: the registry only
 appends, so filling it in place would mean rewriting the whole `event`
 table.)
+A check-in first asks its character's own choice (`story_simulator.character.choose`,
+step `"choose"`), handed to resolve to carry out as given. The player's
+check-in always pauses for the human's reply (responder `"human"`),
+whatever `STORY_SIM_RESPONDER` is. A model-driven character
+(`STORY_SIM_MODEL_CHARACTERS`, or advance_simulation's `model_characters`,
+e.g. the four gods) answers through `STORY_SIM_CHARACTER_MODEL` (default:
+the keyed_subagent model, DeepSeek) in one completion with no tools: it
+can't read or write the registry, the world soul records what it chose.
+Its prompt is rebuilt from the registry each time — persona rows
+(description, gender, form, memory, name_source, character_energy), its
+check-in's description, characters in sight, and speech heard within
+20 m strictly before now. `private_notes` (e.g. a secret number) go only
+into that character's prompt, held in process memory, never the registry.
+A `continue: <itself>` line in a choice keeps it polling. Anyone else is
+decided by the world soul inside resolve, as before.
 `story_simulator/mcp_server.py` only exposes all of this as the
 `advance_simulation` MCP tool, a thin wrapper around `core.advance_simulation`.
 `advance_until` (MCP tool and `core.advance_until`) is the same loop with

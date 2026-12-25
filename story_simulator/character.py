@@ -102,14 +102,18 @@ def _private_note(session, who: str) -> str:
 def _rows(registrar, component: str, who: str | None = None, current: bool = True) -> list[dict]:
     """Rows of `component` (for `who`, or all), as dicts keyed by bare field name.
 
+    Matches `who` exactly, not by the registry's substring entity match
+    ("ann" would otherwise also match "ann_check_in_1").
+
     Components
     ----------
     - how: How does a character's prompt read the registry?
     """
     view = registrar.safe_view_current if current else registrar.safe_view
-    df = (view(component, who) if who else view(component)).to_pandas()
     rows = []
-    for record in df.to_dict("records"):
+    for record in view(component).to_pandas().to_dict("records"):
+        if who is not None and record.get("entity_id.display_alias") != who:
+            continue
         row = {"alias": record.get("entity_id.display_alias")}
         for key, value in record.items():
             if key.startswith(f"{component}.") and value is not None and value == value:
@@ -125,7 +129,7 @@ def _object_type(registrar, who: str) -> str | None:
     ----------
     - how: How does a character's prompt read the registry?
     """
-    return registrar.safe_view_current("object.type", who).to_scalar()
+    return next((r.get("type") for r in _rows(registrar, "object", who)), None)
 
 
 def _positions(registrar) -> dict[str, tuple[float, ...]]:
@@ -203,12 +207,13 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     lines = [f"World time now: {now:g} s."]
     if here is not None:
         lines.append(f"You are at x {here[0]:g}, y {here[1]:g}, z {here[2]:g} (metres).")
-    moment = registrar.safe_view_current("description.value", alias).to_scalar()
+    moment = next((r.get("value") for r in _rows(registrar, "description", alias)), None)
     if moment:
         lines.append(f"This moment: {str(moment).strip()}")
+    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
     seen = []
     for other, pos in sorted(positions.items()):
-        if other == who or here is None or _object_type(registrar, other) not in _CHARACTER_TYPES:
+        if other == who or here is None or types.get(other) not in _CHARACTER_TYPES:
             continue
         distance = math.dist(here, pos)
         if distance <= SIGHT_RANGE_M:

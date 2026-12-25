@@ -754,3 +754,42 @@ On coming within 20 m of the council (at x -4.9010, y 14.5750): (text chat, thre
 Received by the player 19.9999 m, Dolris 15.29 m; not by Instes 25.56 m, Anhes 33.29 m, who are beyond 20 m.
 
 Dolris is back at x 7.5, y 40 at t = 193.9347 s, and Owzek at x 0, y 39.6977 at t = 202.1095 s. The player's decision is pending. Paused at t = 202.1095 s (world 203.1095 s) with all five check-ins pending: owzek_check_in_51, dolris_check_in_26, instes_check_in_23, anhes_check_in_22 and player_check_in_49.
+
+## Conversation event 27 (text chat, bout t = 202.1096–202.1097 s)
+
+### Narrator
+Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly those within 20 m of the sender when it is sent; anyone beyond 20 m (even 20.01 m) does not receive it. Messages stay instant, with no reaction delay.
+
+### Player
+To everyone (text chat, thread "naming what we built", sent at t = 202.1096 s): "with the topics and how tree set up, owzek and dolris please each designate a name for what you built. Then we'll all walk over to owzek's topics location so we can discuss the topics at hand."
+
+### Narrator
+All four others are within 20 m and receive it: Owzek 5.73 m, Instes 9.63 m, Anhes 13.53 m, Dolris 9.63 m.
+
+### Owzek
+(text chat, thread "naming what we built", sent at t = 202.1097 s): "I name it the Open Slate: every question we still owe an answer to hangs there in chalk, and none comes down until it is settled; come, it is on my hall's east wall."
+
+### Dolris
+At the same instant (text chat, thread "naming what we built", sent at t = 202.1097 s): "I name it the Why Tree: every branch is a reason a Tower stands, and a reason is what I need before I can write a worth on its tag."
+
+### Narrator
+Each reply reaches all four others. Owzek's: the player 5.73 m, Instes 7.51 m, Anhes 7.80 m, Dolris 7.51 m. Dolris's: the player 9.63 m, Owzek 7.51 m, Instes 15.00 m, Anhes 10.61 m. The schema has no naming component (name_source holds the source words a god's name was blended from), so each name is recorded by restating the entity's description with the name at the front: "The Open Slate (council_slate_wall): …" and "The Why Tree (how_tree): …". The description time is a whole-second ordering value, so it is set to 204, the first whole second not before the naming.
+
+## Walk to the Open Slate
+
+### Narrator
+Instes and Anhes follow the player's plan without being asked anything new. All five set off at t = 202.1098 s (world 203.1098 s) at 1.4 m/s, each to a spot 3 m east of the Open Slate's middle (x -6.975), spaced 1.2 m apart in y. From north to south the order is Owzek, the player, Anhes, Dolris, Instes.
+
+Owzek, Anhes and Instes come down the west side of the commons, between Anhes's room and the counting house. The player and Dolris go round the east side of Anhes's room and cross the commons north of the Why Tree and the table. No line crosses another, and nobody comes within 1.0 m of anyone else on the way.
+
+| Who | Spot | Route | Arrives |
+|---|---|---|---|
+| Owzek | x -6.975, y 2.4 | one bend, at x -4.55, y 20.0 (reached t = 216.5501 s), 37.983 m in all | 229.2403 s |
+| The player | x -6.975, y 1.2 | one bend, at x 7.6, y 11.0 (reached t = 219.3884 s), 41.753 m in all | 231.9336 s |
+| Anhes | x -6.975, y 0.0 | one bend, at x -8.6, y 1.0 (reached t = 235.8874 s), 49.197 m in all | 237.2503 s |
+| Dolris | x -6.975, y -1.2 | one bend, at x 9.0, y 10.5 (reached t = 223.2085 s), 49.339 m in all | 237.3523 s |
+| Instes | x -6.975, y -2.4 | one bend, at x -9.3, y -1.0 (reached t = 231.4237 s), 43.753 m in all | 233.3622 s |
+
+Clearances: Owzek passes 0.82 m from the north-west corner of Anhes's room. Instes passes 0.70 m from the hall's face at her bend. The player passes 3.22 m from the Why Tree's crown and Dolris 1.46 m. Each stops on arrival. Position and velocity rows are written at every start, bend and stop. Walking cost is negligible.
+
+From 3 m the five can read the chalk on every slate of the Open Slate. The Why Tree is about 7 m behind the row, in view across the commons. No messages are sent on the way. Paused at t = 237.3523 s (world 238.3523 s), when Dolris arrives last, with all five check-ins pending: dolris_check_in_29, owzek_check_in_55, player_check_in_52, anhes_check_in_25 and instes_check_in_26. The resume token is owzek_check_in_55.

@@ -774,6 +774,7 @@ async def _run_event_loop(
     resume_alias: str | None = None,
     replay: TurnReplay | None = None,
     scheduled: list[dict] | None = None,
+    stop_before=None,
 ) -> tuple[str | None, TurnReplay | None, str, str | None, bool, str | None]:
     """The Event-driven simulation subgraph itself: Pop event -> Valid? ->
     Process event, looping until it pauses or the queue empties.
@@ -821,6 +822,12 @@ async def _run_event_loop(
     emptied. `scheduled` collects every check-in code scheduled across
     the whole call (see `process_event`).
 
+    `stop_before` (`advance_until`'s condition), when given, is called
+    with each freshly popped alias (None if the queue emptied) before it
+    is processed; if it returns True the loop stops there, returning
+    that alias, no replay, and step "reached". A resumed turn is never
+    checked: an event already under way always finishes first.
+
     Components
     ----------
     - how: How does the loop keep going?
@@ -839,6 +846,9 @@ async def _run_event_loop(
     while True:
         if alias is None:
             alias = pop_event(registrar)
+            if stop_before is not None and stop_before(alias):
+                reached = f"Condition reached; next event {alias} not started." if alias else "Condition reached."
+                return alias, None, reached, None, False, "reached"
             if alias is None:
                 return None, None, "Nothing scheduled.", None, False, None
             if not is_event_valid(registrar, alias):
@@ -959,12 +969,18 @@ def _wrap_loop_result(
     `scheduled_check_ins` -- [{alias, who, start_time, duration}, ...],
     each check-in code scheduled during this call -- only when there is one.
 
+    A loop stopped by `advance_until`'s condition (step "reached") gives
+    ``{"status": "reached", "narration": ..., "next_event": <alias or
+    None>}`` instead, with nothing saved to resume.
+
     Components
     ----------
     - how: How does the host get a consistent result shape?
     - how_parent: story_sim_core_host_round_trip
     """
-    if alias is None:
+    if step == "reached":
+        result = {"status": "reached", "narration": prompt, "next_event": alias}
+    elif alias is None:
         result = {"status": "done", "narration": prompt}
     else:
         result = {
@@ -1109,6 +1125,105 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     scheduled: list[dict] = []
     alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
         registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled
+    )
+    return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
+
+
+def _involves(registrar: Registrar, alias: str, who: str) -> bool:
+    """Does event `alias` have an involved_entity link to `who`?
+
+    Components
+    ----------
+    - how: How does advance_until tell whose event is next?
+    - how_parent: story_sim_core_simulation
+    """
+    df = registrar.safe_view_current("involved_entity.value", alias).to_pandas()
+    if df.empty:
+        return False
+    return bool(df["involved_entity.value"].isin([who, registrar.get_entity_id(who)]).any())
+
+
+def _is_terminal(registrar: Registrar, alias: str) -> bool:
+    """Has event `alias` finished (event_state complete or interrupted)?
+
+    Components
+    ----------
+    - how: How does advance_until tell a named event has happened?
+    - how_parent: story_sim_core_simulation
+    """
+    return registrar.safe_view_current("event_state.value", alias).to_scalar() in _TERMINAL_EVENT_STATES
+
+
+def until_condition(
+    registrar: Registrar,
+    until_time: float | None = None,
+    until_event: str | None = None,
+    until_character: str | None = None,
+):
+    """`advance_until`'s stop check: a function of the next event's alias
+    (None when nothing is scheduled) that says whether to stop before it.
+
+    Exactly one condition must be given:
+    - `until_time`: stop before an event whose end_time is after it, so
+      the clock never passes that time;
+    - `until_event`: stop once that event has finished (event_state
+      complete or interrupted);
+    - `until_character`: stop before the next event involving that
+      character (involved_entity) -- its next check-in or decision.
+    A named event or character must exist. Raises ValueError otherwise.
+
+    Components
+    ----------
+    - how: How is advance_until's condition checked?
+    - how_parent: story_sim_core_simulation
+    """
+    given = [c for c in (until_time, until_event, until_character) if c is not None]
+    if len(given) != 1:
+        raise ValueError("advance_until needs exactly one of until_time, until_event, until_character.")
+    for name in (until_event, until_character):
+        if name is not None and registrar.get_entity_id(name) is None:
+            raise ValueError(f"advance_until: no entity {name!r} in this world.")
+    if until_time is not None:
+        return lambda alias: alias is not None and advance_clock(registrar, alias) > until_time
+    if until_event is not None:
+        return lambda alias: _is_terminal(registrar, until_event)
+    return lambda alias: alias is not None and _involves(registrar, alias, until_character)
+
+
+async def advance_until(
+    session,
+    until_time: float | None = None,
+    until_event: str | None = None,
+    until_character: str | None = None,
+    resume_token: str | None = None,
+    answer: str | None = None,
+) -> dict:
+    """`advance_simulation`, continuing until a condition holds.
+
+    The condition (see `until_condition`) is checked between events, before
+    each new one starts, so it never cuts an event short. Any resolve or
+    plan step that needs an answer still pauses with the normal
+    input_required result; answer it by calling advance_until again with
+    the same condition plus `resume_token` and `answer`, exactly as with
+    advance_simulation. Once the condition holds the result is
+    ``{"status": "reached", "narration": ..., "next_event": <alias or
+    None>}``, with the next event left unstarted and the clock unmoved;
+    an empty schedule gives the usual "done". With an in-process responder
+    (keyed_subagent) nothing pauses, so one call plays every event up to
+    the condition.
+
+    Components
+    ----------
+    - how: How does the host advance until something happens?
+    - how_parent: story_sim_core_host_round_trip
+    """
+    registrar = registrar_sessions.get_registrar(session)
+    stop_before = until_condition(registrar, until_time, until_event, until_character)
+    resume_alias, replay = _resolve_args(registrar, resume_token, answer)
+    scheduled: list[dict] = []
+    alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
+        registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled,
+        stop_before=stop_before,
     )
     return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
 

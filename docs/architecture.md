@@ -128,6 +128,16 @@ appends, so filling it in place would mean rewriting the whole `event`
 table.)
 `story_simulator/mcp_server.py` only exposes all of this as the
 `advance_simulation` MCP tool, a thin wrapper around `core.advance_simulation`.
+`advance_until` (MCP tool and `core.advance_until`) is the same loop with
+one stop condition — `until_time` (stop before an event that would end
+after it), `until_event` (stop once that event is complete or
+interrupted) or `until_character` (stop before that character's next
+event). The condition is checked only between events, so every resolve
+or plan step that needs an answer still pauses with the normal
+`input_required` result; once it holds the result is `{"status":
+"reached", "next_event": ...}`, the next event unstarted. With the
+in-process `keyed_subagent` responder nothing pauses, so one call plays
+everything up to the condition.
 A `_process_due_entity` seam used to sit between `_run_event_loop` and
 `process_event`, kept specifically for a character-aware branch to return
 to; once that branch moved to `shelved/` there was nothing left to

@@ -209,6 +209,40 @@ async def advance_simulation(ctx: Context, resume_token: str | None = None, answ
 
 
 @server.tool()
+async def advance_until(
+    ctx: Context,
+    until_time: float | None = None,
+    until_event: str | None = None,
+    until_character: str | None = None,
+    resume_token: str | None = None,
+    answer: str | None = None,
+) -> dict:
+    """advance_simulation, continuing until a condition holds -- give exactly one:
+
+    - until_time: stop before any event that would end after this world time;
+    - until_event: stop once this event has finished (complete or interrupted);
+    - until_character: stop before the next event involving this character
+      (its next check-in or decision).
+
+    The condition is checked between events, so it never cuts one short.
+    Every resolve or plan step that needs your answer still pauses with
+    advance_simulation's normal input_required result: record your decision
+    via update_registry, then call advance_until again with the same
+    condition plus that `resume_token` and your `answer`. Once the
+    condition holds the result is ``{"status": "reached", "narration": ...,
+    "next_event": <alias or None>}`` (the next event not started, the clock
+    not moved); an empty schedule gives ``{"status": "done", ...}``.
+    """
+    __iacs__ = {
+        "solution of": "story_simulator_mission.tool_catalog.advance_simulation",
+        "how": "How does the host advance until something happens?",
+    }
+    return await core.advance_until(
+        ctx.request_context.session, until_time, until_event, until_character, resume_token, answer
+    )
+
+
+@server.tool()
 def check_collisions(
     alias: str, ctx: Context, x: float | None = None, y: float | None = None, z: float | None = None
 ) -> dict:

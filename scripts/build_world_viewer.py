@@ -55,7 +55,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
-from world_viewer_timeline import current_value_types, registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import chat_lines, current_value_types, registry_log  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 INK, GOLD = "#10141f", "#e8c170"
@@ -572,7 +572,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
     speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in ("god", "player") and a in names}
-    chat = speech_lines(history, world, speakers, start)
+    chat = chat_lines(history, world, speakers, start)
     for line in chat:
         line["thread"] = ground
     keys = {round(float(v["time"]), 4) for rs in history.values() for r in rs for v in r.values() if isinstance(v, dict) and v.get("time") is not None}

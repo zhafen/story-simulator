@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from world_viewer_timeline import current_value_types, event_spans, owning_event, registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import chat_lines, current_value_types, event_spans, owning_event, registry_log, speech_lines  # noqa: E402
 
 WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns": "she/her"}}, "player": {}}
 NAMES = {"owzek": "Owzek", "dolris": "Dolris", "player": "Player"}
@@ -57,6 +57,35 @@ def test_text_chat_messages_are_read_with_sender_thread_and_no_duration():
     lines = speech_lines(history, WORLD, NAMES, bout_start=1.0)
     assert sorted((r["who"], r["t"], r["words"], r["dur"], r["topic"]) for r in lines) == [
         ("dolris", 6.1, "7", 0.0, "numbers"), ("owzek", 6.1, "7", 0.0, "numbers"), ("player", 6.1, "Go ahead.", 0.0, "numbers")]
+
+
+def test_speech_rows_are_read_directly_and_the_prose_is_not_scraped():
+    """A save with `speech` rows gives its chat from them: speaker, start, words, duration, what was heard, thread."""
+    history = {
+        "player": [{"speech": {"start_time": 39.3116, "text": "Hello. I'm the player.", "duration": 1.333}}],
+        "owzek": [{"speech": {"start_time": 80.2219, "text": "We should", "duration": 0.444, "heard": "We"}},
+                  {"speech": {"start_time": 120.5, "text": "7", "duration": None, "thread": "numbers"}}],
+        "dolris_check_in_1": checkin(10.0, 'Dolris says "Not this one." (3 syllables).'),
+    }
+    lines = chat_lines(history, WORLD, NAMES)
+    assert [(r["who"], r["t"], r["words"], r["dur"], r["heard"], r.get("topic")) for r in lines] == [
+        ("player", 39.3116, "Hello. I'm the player.", 1.333, None, None),
+        ("owzek", 80.2219, "We should", 0.444, "We", None),
+        ("owzek", 120.5, "7", 0.0, None, "numbers"),
+    ]
+    assert lines[2]["chat"] and "chat" not in lines[0]
+
+
+def test_a_save_without_speech_rows_falls_back_to_the_prose():
+    """With no `speech` rows at all, chat_lines is speech_lines' reading of the outcomes."""
+    history = {"dolris_check_in_1": checkin(10.0, 'Dolris says it, from t = 9.2 s (world 10.2 s): "Is it paid?" (4 syllables).')}
+    assert [r["words"] for r in chat_lines(history, WORLD, NAMES, 1.0)] == ["Is it paid?"]
+
+
+def test_registry_log_times_a_speech_row_by_its_start():
+    """A speech row has no `time`; its start_time places it on the slider and in its event."""
+    rows = json.loads(gzip.decompress(base64.b64decode(registry_log({"player": [{"speech": {"start_time": 3.5, "text": "Hi"}}]}))))
+    assert rows[0][:3] == ["player", "speech", 3.5]
 
 
 def test_registry_log_round_trips_rows_with_and_without_time():

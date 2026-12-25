@@ -1,6 +1,8 @@
 """Read a save's full history into what the world viewer's chat and event views show.
 
-Spoken lines are not their own component yet: they are quoted inside
+Spoken lines are `speech` rows on their speakers (`chat_lines` reads
+them directly). Saves from before that component, with no speech rows at
+all, fall back to `speech_lines`, which scrapes them from prose: they are quoted inside
 check-in `outcome` prose, each planned line followed by its syllable
 count ("..." (21 syllables, ...)), the only reliable marker of a line
 actually started. The same line is retold in other fighters' check-ins,
@@ -153,6 +155,37 @@ def speech_lines(history: dict[str, list[dict]], world: dict, names: dict[str, s
     return out
 
 
+def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str], bout_start: float = 0.0) -> list[dict]:
+    """Return the save's lines from its `speech` rows, in the shape speech_lines gives; with none, speech_lines' own reading.
+
+    A row's owner is its speaker; a row with no duration is a text-chat
+    message (`chat`, its thread as `topic`), lasting no time.
+
+    Components
+    ----------
+    - how: How does the viewer read spoken lines from the speech component, falling back to prose for older saves?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    out = []
+    for who, rows in history.items():
+        for r in rows:
+            sp = r.get("speech")
+            if not isinstance(sp, dict) or sp.get("start_time") is None:
+                continue
+            dur = sp.get("duration")
+            line = {"who": who, "name": names.get(who, who), "t": float(sp["start_time"]), "words": str(sp.get("text") or ""),
+                    "syllables": round(float(dur or 0) * SYLLABLES_PER_S), "dur": float(dur or 0), "heard": sp.get("heard")}
+            if dur is None:
+                line |= {"chat": True, "topic": sp.get("thread")}
+            elif sp.get("thread"):
+                line["topic"] = sp["thread"]
+            out.append(line)
+    if not out:
+        return speech_lines(history, world, names, bout_start)
+    out.sort(key=lambda r: (r["t"], r["name"]))
+    return out
+
+
 def _mark_cutoffs(lines: list[dict], texts: list[tuple[float, str]], ids: dict[str, str], name: re.Pattern, bout_start: float) -> None:
     """Set each line's `heard` to the fragment the outcomes say was all that was heard, if it was cut off.
 
@@ -298,7 +331,7 @@ def registry_log(history: dict[str, list[dict]]) -> str:
             for comp, v in r.items():
                 if comp == "sprite" and isinstance(v, dict):
                     v = {k: (f"{len(str(x).split())} rows of pixels" if k in ("pixels", "left", "side", "back") else x) for k, x in v.items()}
-                t = v.get("time") if isinstance(v, dict) else None
+                t = v.get("start_time" if comp == "speech" else "time") if isinstance(v, dict) else None
                 fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
                 t = None if t is None else round(float(t), 6)
                 rows.append([alias, comp, t, fields, owning_event(alias, t, spans)])

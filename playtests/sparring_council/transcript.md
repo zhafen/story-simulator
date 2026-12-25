@@ -415,3 +415,91 @@ I'll nod and I'll look around actually to see if anybody else has anything to sa
 
 ### Player
 Hello. I'm the player. And I'm looking forward to working with you to build out this messy world. It's a little frantic, and I appreciate your patience. But this should be good. Hopefully. Fingers crossed. Now, first things first, we're gonna have a conversation. About right now focusing on the combat in this world, but also some concepts that will stretch a little bit farther potentially. Such as event-based simulations. And to that end, um, I would like for us to have that conversation. And for that, we need a space, basically a whiteboard or similar, could be a collection of floating tablets for us to keep track. Who among the gods, who among you all, would like to design? That system? And deciding its location first.
+
+## Conversation event 9 (bout t = 79.20 s)
+
+### Narrator
+To Owzek, Anhes, Dolris and Instes: "It is 79.2 s and the newcomer has just finished speaking, asking who among the gods would like to design that system, and deciding its location first. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words." To the player: the same moment, at the end of their own line.
+
+(The player waits about 1 s, silent and still. Each god begins their own reply after their own reaction time to the end of the newcomer's line, 0.2 s plus a seeded uniform draw in ±0.04 s (seed 20261224): Owzek at t = 79.3915 s (84 syllables planned), Dolris at 79.3995 s (52), Instes at 79.4015 s (65), Anhes at 79.4395 s (65). Each listener checks in on the first start they perceive: the player at 79.5605 s (Owzek's), Owzek and Dolris at 79.5905 s (each other's), Instes at 79.5925 s and Anhes at 79.6305 s (Owzek's).)
+
+### Owzek
+I speak, to the newcomer, and I lift the red ledger slightly from under my arm: "I'll take it. Keeping track is what I do. Put it on the long open wall of my hall, the side that faces the commons, so everyone can read it from outside. One slate per question, hung in a row like ledger pages. When a question is answered, its slate moves to the shelves inside, so nothing is ever lost. Does anyone object to the place?" Then I stop and look around at the others, hands at my sides, and wait for their answer before I build anything.
+
+### Anhes
+I speak at once from the north edge, to the newcomer, lifting my left hand so the gold thread on my wrist shows: "I'd like to. Put it in the commons, over the table for four: shared ground, not anyone's room. Floating tablets, one for each question, each tied by a thread of light to the ones it hangs on, so nothing is hidden and any thread can be followed back to where it started." I stay where I am. If another god starts speaking at the same moment, I stop at the end of my first sentence and let them go first.
+
+### Dolris
+I speak, to the newcomer and then the other gods, lifting my balance a little: "Put it in the commons, beside the table, where all our doors face. I'd make it like my stalls: one tablet, one question, a tag beside it saying what it's worth and why. Some tags will stay blank. Will someone build it with me?" Then I wait for an answer.
+
+### Instes
+I speak at once, to the newcomer, lifting the trowel a little: "I'll build it. A frame of pale beams on the reading ground under the Towers, beside my salvage yard. Each open question hangs as a tablet in the lattice. When one's settled, I take it down and put it in the yard. Nothing's thrown away, and there's always room for one more." I stay at the west edge while I say it; I'm offering, not building yet, and I leave the gaps in it open for the others.
+
+### Player
+I will wait and see what they respond with.
+
+## Conversation event 10 (bout t ≈ 79.59–79.63 s, second chances)
+
+### Narrator
+Each at their own reaction time, on first hearing another god start: to Owzek (79.5905 s, hearing Dolris begin), Dolris (79.5905 s, hearing Owzek begin), Instes (79.5925 s, hearing Owzek begin) and Anhes (79.6305 s, hearing Owzek begin): "You have just begun your line and are about one syllable in, and you hear another god begin theirs. What do you do now: carry on, stop, or something else?" The player's check-in came first, at 79.5605 s, hearing Owzek begin; they keep waiting.
+
+(All four stop after one syllable, 0.0001 s after deciding: Owzek on "I'll" and Dolris on "Put" at t = 79.5906 s, Instes on "I'll" at 79.5926 s, Anhes on "I'd" at 79.6306 s, each with the gesture stated below; no costs recorded. The later starts each god hears find them already stopping, and are folded into their next check-in, the first moment each sees another god stop.)
+
+### Owzek
+I stop at "I'll" and let it hang. I tip the red ledger toward Dolris and stay quiet, so she knows the floor is hers. When she has finished, I mean to pick it back up: "I'll take it. Keeping track is what I do. Dolris, if your place is better than mine, yours goes in the ledger first."
+
+### Dolris
+I stop after "Put", lowering my balance and turning to Owzek with a small open-handed gesture for them to go on, since they began first. I listen to what they'll offer, meaning to say my commons-and-tablets idea once they've finished, or to add it to theirs if it fits.
+
+### Instes
+I stop after "I'll" and let the rest of my line wait. I tip my head to Owzek and lower the trowel, leaving them the opening; if they offer the same thing, I'll add my beams to their frame afterwards rather than talk over them.
+
+### Anhes
+I stop at once, after just "I'd", and say no more; Owzek began first, so the floor is theirs. I lower my left hand and turn my head toward Owzek to listen. If they finish without taking the design for themself, I mean to offer the commons again then.
+
+### Player
+(No new words; still keeping to: "I will wait and see what they respond with.")
+
+## Conversation event 11 (bout t ≈ 79.78–79.83 s, third chances)
+
+### Narrator
+Each at their own reaction time, on first seeing another god stop: to Owzek (79.7816 s), Dolris (79.7896 s), Instes (79.7916 s) and Anhes (79.8296 s): "Everyone who started has stopped after one syllable, as far as you can see so far. What do you do now: speak, wait, or something else?"
+
+(All four wait, silent, with the gestures stated: Owzek keeps the ledger tipped to Dolris and opens their free hand toward Instes and Anhes (from 79.7817 s); Dolris sweeps her open hand over the other three (79.7897 s); Instes turns her eyes north (79.7917 s) and, seeing Anhes stopped, opens her free hand palm up to the newcomer (79.8317 s); Anhes turns his face to Instes and touches the gold thread on his wrist (79.8297 s). No costs recorded. Each god's next check-in is the moment they have seen the last of the others' gestures.)
+
+### Owzek
+I wait and say nothing yet. I keep the red ledger tipped toward Dolris and open my free hand toward Instes and Anhes as well, so all three can see I've stepped back. If the silence holds for a breath after that, I mean to say: "We all reached for it at once. Dolris, you started first. Go on, and I'll keep the order."
+
+### Dolris
+I wait, staying silent. I keep my open hand out but sweep it slowly to take in Instes and Anhes as well as Owzek, so the floor is offered to all three, and I hold my balance still at my side. I mean to watch who carries on, and to give my commons-and-tablets idea only once one of them has spoken or all have gone quiet.
+
+### Instes
+I wait, trowel still lowered, and turn my eyes north to see whether Anhes is still going. If Anhes has gone on, I leave the floor to them. If all four of us have stopped and are pointing at each other, I'll open my free hand to the newcomer, palm up, to show I'm still offering and they can choose.
+
+### Anhes
+I stay silent and wait; four of us started at once, and another voice now would only tangle it further. I keep my hand lowered, turn my face to Instes to see whether she is still speaking, and touch the gold thread on my wrist, ready to speak only once the floor is clearly open and no one else is taking it.
+
+### Player
+(No new words; still keeping to: "I will wait and see what they respond with.")
+
+## Conversation event 12 (bout t ≈ 80.02–80.24 s)
+
+### Narrator
+Each at their own reaction time, on seeing the last of the others' gestures: to Owzek (80.0227 s), Dolris (80.0307 s), Instes (80.0307 s) and Anhes (80.0707 s): "All four of you stopped and have offered each other the floor; Instes has opened her hand palm up to the newcomer. Nobody is speaking. What do you do now: speak, wait, or something else?"
+
+(Owzek speaks from t = 80.0228 s: "We all reached for it at once. Dolris, you started first. Go on, and I'll keep the order." (21 syllables, to end at t ≈ 84.6895 s). Dolris speaks from 80.0308 s (49 syllables, to end at t ≈ 90.9197 s). Anhes speaks from 80.0708 s (40 syllables, one sentence, to end at t ≈ 88.9597 s), meaning to stop at its end if anyone else starts at the same instant. Instes waits, palm up. The player, having kept waiting through everything they perceived since 79.5605 s, hears Owzek begin at t = 80.1918 s and starts their own line at 80.1919 s, to everyone, standing still, hands down: 104 syllables at 4.5 syllables/s, ending at t = 80.1919 + 104/4.5 = 103.303011 s, recorded as t = 103.303 s (world 104.303 s); overlapping speakers are all heard. They carry on at 80.1998 s on hearing Dolris begin. Paused at the next check-ins: Owzek and Dolris at t = 80.2218 s (hearing each other begin), Instes at 80.2238 s and Anhes at 80.2618 s (hearing Owzek begin), and the player at 80.2398 s (hearing Anhes begin; the user has already said they carry on).)
+
+### Owzek
+The silence has held, so I speak now, at once, keeping the ledger tipped toward Dolris: "We all reached for it at once. Dolris, you started first. Go on, and I'll keep the order." Then I stop and wait for her.
+
+### Dolris
+Everyone has gone quiet, so I speak now, at once, lowering my open hand and turning to the newcomer: "Then I'll say mine, and anyone may add to it. Put it in the commons, beside the table, where all our doors face: tablets on posts, one question each, with a tag beside each saying what it's worth and why." Then I stop and wait for their answer, and for the others.
+
+### Instes
+I wait, holding my palm up to the newcomer and saying nothing. I've already handed them the choice, so I won't speak into the silence and start the pile-up again. If they pick someone else, I'll lower my hand and offer that god my beams afterwards; if they pick me, I'll begin with the location.
+
+### Anhes
+The floor is open and Owzek and Dolris have both offered it, so I speak now, plainly, to the newcomer, lifting my left hand so the gold thread shows: "Then I'll take it: the commons, over the table for four, floating tablets tied to each other by threads of light so any question can be followed back to its start." If anyone else starts at the same instant, I stop at the end of that sentence and leave the choice to the newcomer, as Instes did.
+
+### Player
+Owzek, say what you wanted to say first. Now, in the event that all of you are volunteering, then I want you to also come up with a number in your head, from 1 to 10, that rates how much you want to offer to do this. Okay? And then, if it turns out that yes, all of you are volunteering, you will say your numbers simultaneously out loud a little later on, and whoever wants it most will do it.

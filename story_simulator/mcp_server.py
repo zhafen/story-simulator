@@ -84,8 +84,9 @@ server = FastMCP(
         "Call start_world once, at the beginning, to open or seed a save. Then call "
         "advance_simulation with no arguments: it pauses on every such event, in two separate "
         "steps -- resolve, then plan -- each returning "
-        "{\"status\": \"input_required\", \"prompt\": ..., \"responder\": \"host\" or "
-        "\"subagent\", \"resume_token\": ...}. If responder is \"host\", decide what happens "
+        "{\"status\": \"input_required\", \"step\": \"resolve\" or \"plan\", \"event\": "
+        "<alias>, \"prompt\": ..., \"responder\": \"host\" or \"subagent\", \"resume_token\": "
+        "...}. If responder is \"host\", decide what happens "
         "yourself, from your own context. If it's \"subagent\", the prompt itself asks you to "
         "delegate to your own isolated subagent mechanism (e.g. an Agent/Task tool) instead of "
         "answering inline -- follow that instruction rather than answering directly. Either "
@@ -98,7 +99,11 @@ server = FastMCP(
         "about the entities it involves.\n"
         "- On a plan prompt: decide whether anything new needs to be scheduled as a result, "
         "and if so create it yourself via update_registry -- one or more new `event` entities, "
-        "each with its own start_time/duration/event_state/involved_entity. If nothing "
+        "each with its own start_time/duration/event_state/involved_entity. To keep a "
+        "character polling, just put a line `continue: <character>` (or `continue: <a>, <b>`) "
+        "in your answer: code creates its next check-in, timed from now with a drawn "
+        "duration, and the next result's `scheduled_check_ins` lists the alias, start_time "
+        "and duration it chose. If nothing "
         "follows from this event, just say so; \"nothing new\" is a normal answer, not a case "
         "to avoid.\n\n"
         "Either way, call advance_simulation again with that exact resume_token and a short "
@@ -172,8 +177,12 @@ async def advance_simulation(ctx: Context, resume_token: str | None = None, answ
     Call with neither argument to start (or continue after a prior call
     finished with nothing left scheduled). That, and every later call,
     returns either ``{"status": "done", "narration": ...}`` or
-    ``{"status": "input_required", "prompt": ..., "responder": "host" or
-    "subagent", "resume_token": ...}``. On the latter, decide what happens
+    ``{"status": "input_required", "step": "resolve" or "plan", "event":
+    <alias>, "prompt": ..., "responder": "host" or "subagent",
+    "resume_token": ...}``, plus ``"scheduled_check_ins": [{"alias", "who",
+    "start_time", "duration"}, ...]`` whenever code scheduled a check-in
+    during the call. A plan answer keeps a character polling with a
+    ``continue: <who>`` line. On the latter, decide what happens
     yourself if `responder` is "host", or follow `prompt`'s own instruction
     to delegate to an isolated subagent if it's "subagent" -- either way,
     record it yourself via update_registry (there's no structured return

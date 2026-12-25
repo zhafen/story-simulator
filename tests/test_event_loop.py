@@ -406,3 +406,65 @@ def test_plan_answer_can_leave_check_in_timing_to_code(tmp_path):
     assert timing["ann_check_in_3"] == pytest.approx((0.2 + d2, d3))
     assert timing["ann_check_in_4"] == (50.0, 1.0)
     assert 0.15 <= d2 <= 0.25 and 0.15 <= d3 <= 0.25
+
+
+def test_result_says_whether_the_pause_is_resolve_or_plan(tmp_path):
+    """Every input_required result names its step ("resolve" or "plan")
+    and the event it is about, so the host needn't parse the prompt.
+
+    Components
+    ----------
+    - tests:
+          value: core._wrap_loop_result
+    - how_parent: story_sim_loop_continuity_tests
+    """
+    ctx = _world(tmp_path)
+    _schedule_event(ctx, "gizmo_event", 0, 0)
+    result = asyncio.run(advance_simulation(ctx))
+    assert (result["step"], result["event"]) == ("resolve", "gizmo_event")
+    _mark_resolved(ctx, "gizmo_event")
+    result = asyncio.run(advance_simulation(ctx, resume_token=result["resume_token"], answer="Done."))
+    assert (result["step"], result["event"]) == ("plan", "gizmo_event")
+
+
+def test_continue_line_creates_the_next_check_in_and_reports_its_times(tmp_path):
+    """A plan answer saying `continue: ann` makes code create
+    ann_check_in_<n+1> (description, planned, involving ann) timed from now
+    with a drawn duration, and the result reports the times it drew.
+
+    Components
+    ----------
+    - tests:
+          value: core.process_event
+    - tests:
+          value: core.continue_characters
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    from story_simulator import core
+
+    ctx = _world(tmp_path)
+    update_registry(
+        "simulation_clock:\n    - random_seed:\n        value: 11\n"
+        "ann:\n    - object:\n        type: character\n",
+        ctx=ctx,
+    )
+    _schedule_event(ctx, "ann_check_in_1", 0, 0.2)
+    result = asyncio.run(advance_simulation(ctx))
+    assert "scheduled_check_ins" not in result
+    _mark_resolved(ctx, "ann_check_in_1")
+    result = asyncio.run(advance_simulation(ctx, resume_token=result["resume_token"], answer="Ann looks."))
+    assert result["step"] == "plan"
+    result = asyncio.run(
+        advance_simulation(ctx, resume_token=result["resume_token"], answer="Ann keeps watching.\ncontinue: ann")
+    )
+
+    registrar = core.registrar_sessions.get_registrar(ctx.request_context.session)
+    d2 = core.check_in_duration(registrar, "ann", 2)
+    assert (result["step"], result["event"]) == ("resolve", "ann_check_in_2")
+    assert result["scheduled_check_ins"] == [
+        {"alias": "ann_check_in_2", "who": "ann", "start_time": 0.2, "duration": d2}
+    ]
+    assert registrar.view_current("event_state.value", "ann_check_in_2").to_scalar() == "planned"
+    assert registrar.view_current("description.value", "ann_check_in_2").to_scalar()
+    involved = registrar.view_current("involved_entity.value", "ann_check_in_2").to_scalar()
+    assert involved in ("ann", registrar.get_entity_id("ann"))

@@ -202,3 +202,34 @@ def test_pop_event_tie_breaks_by_earlier_start_then_alias():
     assert core.pop_event(registrar) == "z_reading"
     registrar.update(yaml_strings={SOURCE_KEY: "z_reading:\n    - event_state:\n        value: complete\n"})
     assert core.pop_event(registrar) == "a_check_in_1"
+
+
+def test_continue_lines_name_the_characters_to_keep_polling():
+    """`continue: <who>[, <who>...]` lines, anywhere in a plan answer, case-insensitive.
+
+    Components
+    ----------
+    - how_parent: story_sim_check_in_draw_tests
+    """
+    answer = "Ann keeps watching.\ncontinue: ann\n  Continue: bob, cy \nNothing else continues: here."
+    assert core.continue_characters(answer) == ["ann", "bob", "cy"]
+    assert core.continue_characters("Nothing new needed.") == []
+    assert core.continue_characters("continue: ann\ncontinue: ann") == ["ann"]
+
+
+@pytest.mark.slow
+def test_schedule_next_check_in_writes_description_state_and_involved_entity():
+    """A code-created check-in is complete on its own: description,
+    planned state and its character as involved entity.
+
+    Components
+    ----------
+    - how_parent: story_sim_check_in_schedule_tests
+    """
+    registrar = _registrar_from_yaml("ann:\n    - object:\n        type: character\n")
+    alias = core.schedule_next_check_in(registrar, "ann", 1.0)
+    assert alias == "ann_check_in_1"
+    assert registrar.view_current("event_state.value", alias).to_scalar() == "planned"
+    involved = registrar.view_current("involved_entity.value", alias).to_scalar()
+    assert involved in ("ann", registrar.get_entity_id("ann"))
+    assert "ann" in registrar.view_current("description.value", alias).to_scalar()

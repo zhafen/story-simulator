@@ -490,7 +490,7 @@ story_sim_core_world_time:
     - how_parent: story_sim_core_simulation
 
 story_sim_core_check_ins:
-    - description: Timing each character's next poll by a seeded uniform draw, unless the plan step gave times.
+    - description: Creating each character's next poll when a plan answer says `continue: <who>`, and timing polls by a seeded uniform draw unless the plan step gave times.
     - how: How are characters' polls timed without the host choosing each time?
     - how_parent: story_sim_core_simulation
 

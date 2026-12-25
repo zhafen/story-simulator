@@ -102,11 +102,15 @@ resolve/plan's own `update_registry` calls are the only writes, nothing
 here re-derives or re-applies what the model already recorded.
 Two writes are code's own, not a responder's: `process_event` records
 the popped event's end_time as the new `world_clock` value, and, once plan
-has answered, `schedule_untimed_check_ins` times every check-in the plan
-step created without timing. A check-in is an event named
-`<character>_check_in_<n>`; to keep a character polling, the plan answer
-creates the next one with no `event` row, and code sets start_time to now
-and draws its duration from a uniform distribution, U[0.15, 0.25] s by
+has answered, it schedules check-ins. A check-in is an event named
+`<character>_check_in_<n>`. To keep a character polling, the plan answer
+just includes a line `continue: <character>` (or `continue: <a>, <b>`;
+`continue_characters` reads them): code creates
+`<character>_check_in_<n+1>` itself (`schedule_next_check_in`: a generic
+description, event_state planned, the character as involved_entity, n one
+past its highest). A check-in the answer created by hand with no `event`
+row is timed too (`schedule_untimed_check_ins`). Either way code sets
+start_time to now and draws its duration from a uniform distribution, U[0.15, 0.25] s by
 default or the character's own `check_in_interval` [min, max]. The draw is
 a hash of (`random_seed.value` on `simulation_clock`, character, n), so the
 same registry always gives the same times and nothing random lives in
@@ -114,6 +118,14 @@ process memory. Times the plan answer does give (start_time, duration or
 both) win over the default and the draw. When two events end at the same
 time, `pop_event` pops the one that started earlier, then the
 alphabetically first alias (a stable sort).
+Every `input_required` result names its `step` (`"resolve"` or `"plan"`)
+and its `event` (the paused alias), so the host needn't parse the prompt,
+and any result also carries `scheduled_check_ins` — `{alias, who,
+start_time, duration}` for each check-in code scheduled during that call —
+when there was one. (A check-in given only one of start_time/duration still
+leaves its partial `event` row beside the completed one: the registry only
+appends, so filling it in place would mean rewriting the whole `event`
+table.)
 `story_simulator/mcp_server.py` only exposes all of this as the
 `advance_simulation` MCP tool, a thin wrapper around `core.advance_simulation`.
 A `_process_due_entity` seam used to sit between `_run_event_loop` and
@@ -146,7 +158,7 @@ generated version and how the two were reconciled.
 flowchart TD
     subgraph Turn["process_event"]
         direction TB
-        ADV[Advance clock] --> RES[Resolve event] --> PLAN[Plan events] --> CHK[Time untimed check-ins]
+        ADV[Advance clock] --> RES[Resolve event] --> PLAN[Plan events] --> CHK[Create/time check-ins]
     end
 
     subgraph Event["Event-driven simulation (Sedgewick & Wayne)"]

@@ -267,7 +267,7 @@ def schedule_next_check_in(
 
     With no `alias`, creates `who`'s next check-in event,
     `<who>_check_in_<n+1>` after the highest n already in the registry
-    (planned, involving `who`). With `alias`, times that existing check-in
+    (a generic description, planned, involving `who`). With `alias`, times that existing check-in
     instead. `start_time`/`duration`, when given (a plan answer's own
     explicit times), win over `now` and the draw. Writes go through the
     registrar stamped at the world's current time. Returns the alias.
@@ -284,8 +284,14 @@ def schedule_next_check_in(
             for a in _event_aliases(registrar)
             if (m := _CHECK_IN_ALIAS.match(a)) and m["who"] == who
         ]
-        alias = f"{who}_check_in_{max(indices, default=0) + 1}"
-        rows += [{"object": {"type": "event"}}, {"event_state": {"value": "planned"}}, {"involved_entity": who}]
+        n = max(indices, default=0) + 1
+        alias = f"{who}_check_in_{n}"
+        rows += [
+            {"object": {"type": "event"}},
+            {"description": {"value": f"{who}'s check-in {n}: {who} takes in the surroundings and may act."}},
+            {"event_state": {"value": "planned"}},
+            {"involved_entity": who},
+        ]
     index = int(_CHECK_IN_ALIAS.match(alias)["index"])
     rows.insert(0, {
         "event": {
@@ -298,6 +304,48 @@ def schedule_next_check_in(
         time=_next_time_stamp(registrar),
     )
     return alias
+
+
+# A plan answer's request to keep characters polling: a line
+# `continue: <who>[, <who>...]`, anywhere in the answer, case-insensitive.
+_CONTINUE_LINE = re.compile(r"^\s*continue:\s*(?P<who>.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+
+
+def continue_characters(answer: str) -> list[str]:
+    """The characters a plan answer asks to keep polling, in order, deduplicated.
+
+    Read from `continue: <who>[, <who>...]` lines (see `_CONTINUE_LINE`);
+    `process_event` gives each one its next check-in through
+    `schedule_next_check_in`, so the answer needn't write that event itself.
+
+    Components
+    ----------
+    - how: How does a plan answer ask to keep a character polling?
+    - how_parent: story_sim_core_check_ins
+    """
+    names = [n.strip() for m in _CONTINUE_LINE.finditer(answer or "") for n in m["who"].split(",")]
+    return list(dict.fromkeys(n for n in names if n))
+
+
+def check_in_timing(registrar: Registrar, alias: str) -> dict:
+    """What code scheduled for check-in `alias`: who, start_time, duration.
+
+    Read back from `alias`'s fully timed event row, for
+    `advance_simulation`'s `scheduled_check_ins` result field.
+
+    Components
+    ----------
+    - how: How is the host told what times code drew?
+    - how_parent: story_sim_core_check_ins
+    """
+    df = registrar.view_current(["event.start_time", "event.duration"], alias).to_pandas()
+    row = df.dropna(subset=["event.start_time", "event.duration"]).iloc[-1]
+    return {
+        "alias": alias,
+        "who": _CHECK_IN_ALIAS.match(alias)["who"],
+        "start_time": float(row["event.start_time"]),
+        "duration": float(row["event.duration"]),
+    }
 
 
 def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
@@ -632,9 +680,11 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     follows from this" is this step's own answer to reach, not a case the
     loop skips based on `alias`'s outcome alone (see `process_event`).
 
-    The prompt tells the responder it may leave a check-in's timing out:
-    `process_event` fills it in afterward (see
-    `schedule_untimed_check_ins`), while explicit times still win.
+    The prompt tells the responder it can keep a character polling with
+    a `continue: <who>` line instead of writing the check-in itself
+    (see `continue_characters`), or leave a check-in's timing out:
+    `process_event` creates/times those afterward, while explicit times
+    still win.
 
     Components
     ----------
@@ -646,24 +696,26 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
             f"Given how {alias} just resolved, does anything new need to "
             f"happen as a result? If so, create it now: one or more new "
             f"event entities (their own start_time/duration/event_state/"
-            f"involved_entity) via update_registry. Check-ins are timed "
-            f"for you: to keep a character polling, create its next "
-            f"check-in, <character>_check_in_<n> (n one past its last), "
-            f"with its description, event_state planned and "
-            f"involved_entity rows but no event row -- code then sets "
-            f"start_time to now and draws its duration (default "
-            f"U[0.15, 0.25] s, or the character's own check_in_interval). "
-            f"Give start_time and/or duration in an event row only to "
-            f"override that (e.g. a check-in that starts after a longer "
-            f"action ends). If nothing follows from this, just say so -- "
-            f"no new events needed."
+            f"involved_entity) via update_registry. Check-ins are made "
+            f"for you: to keep a character polling, put a line "
+            f"'continue: <character>' (or 'continue: <a>, <b>') in your "
+            f"answer -- code then creates its next check-in, "
+            f"<character>_check_in_<n+1>, planned and involving it, with "
+            f"start_time now and a drawn duration (default U[0.15, 0.25] s, "
+            f"or the character's own check_in_interval). To time a "
+            f"check-in yourself instead (e.g. one that starts after a "
+            f"longer action ends), create it with its own event row. If "
+            f"nothing follows from this, just say so -- no new events "
+            f"needed."
         ),
         origin="plan_events",
     )
     return await replay.resolve(request, responder=event_responder(), session=session)
 
 
-async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, session) -> tuple[str, str]:
+async def process_event(
+    registrar: Registrar, alias: str, replay: TurnReplay, session, scheduled: list[dict] | None = None
+) -> tuple[str, str]:
     """Process event box: Advance clock -> Resolve event -> Plan events.
 
     Advance clock is the one exception to "resolve_event/plan_events
@@ -679,10 +731,15 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     needed a code-driven predict/push reschedule step because a plain
     float answer had nothing else able to act on it.
 
-    The other code-side write: once plan has answered, any check-in it
-    created without timing gets start_time `end_time` and a drawn duration
+    The other code-side writes: once plan has answered, each character
+    its answer names on a `continue:` line gets its next check-in
+    (`continue_characters` -> `schedule_next_check_in`; names that match
+    no entity are skipped), and any check-in it created without timing
+    gets start_time `end_time` and a drawn duration
     (`schedule_untimed_check_ins`) -- a seeded uniform draw, not a
-    judgment call, so it needs no responder either.
+    judgment call, so it needs no responder either. Each check-in code
+    scheduled is appended to `scheduled` (when given) as
+    `check_in_timing`'s dict, for the host to see.
 
     Components
     ----------
@@ -695,8 +752,19 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     )
     resolve_narration = await resolve_event(alias, replay, end_time, session)
     plan_narration = await plan_events(alias, replay, session)
-    schedule_untimed_check_ins(registrar, end_time)
+    created = [
+        schedule_next_check_in(registrar, who, end_time)
+        for who in continue_characters(plan_narration)
+        if registrar.get_entity_id(who) is not None
+    ]
+    timed = schedule_untimed_check_ins(registrar, end_time)
+    if scheduled is not None:
+        scheduled.extend(check_in_timing(registrar, a) for a in [*created, *timed])
     return resolve_narration, plan_narration
+
+
+# Which pause a NeedsExternalInput is, from its request's origin.
+_STEP_BY_ORIGIN = {"resolve_event": "resolve", "plan_events": "plan"}
 
 
 async def _run_event_loop(
@@ -705,7 +773,8 @@ async def _run_event_loop(
     *,
     resume_alias: str | None = None,
     replay: TurnReplay | None = None,
-) -> tuple[str | None, TurnReplay | None, str, str | None, bool]:
+    scheduled: list[dict] | None = None,
+) -> tuple[str | None, TurnReplay | None, str, str | None, bool, str | None]:
     """The Event-driven simulation subgraph itself: Pop event -> Valid? ->
     Process event, looping until it pauses or the queue empties.
 
@@ -747,6 +816,10 @@ async def _run_event_loop(
     never "human" -- see `resolve_event`) says who it's asking.
     `is_checkpoint` passes through `NeedsExternalInput.is_checkpoint`
     (False when the queue emptied) -- see that attribute's docstring.
+    `step` is "resolve" or "plan" -- which of `process_event`'s two calls
+    paused (from `NeedsExternalInput.origin`) -- or None when the queue
+    emptied. `scheduled` collects every check-in code scheduled across
+    the whole call (see `process_event`).
 
     Components
     ----------
@@ -767,15 +840,15 @@ async def _run_event_loop(
         if alias is None:
             alias = pop_event(registrar)
             if alias is None:
-                return None, None, "Nothing scheduled.", None, False
+                return None, None, "Nothing scheduled.", None, False, None
             if not is_event_valid(registrar, alias):
                 alias = None
                 continue
             replay = TurnReplay(answers=[], deadline=deadline)
         try:
-            await process_event(registrar, alias, replay, session)
+            await process_event(registrar, alias, replay, session, scheduled)
         except NeedsExternalInput as e:
-            return alias, replay, e.prompt, e.responder, e.is_checkpoint
+            return alias, replay, e.prompt, e.responder, e.is_checkpoint, _STEP_BY_ORIGIN.get(e.origin)
         # No exception: both resolve and plan answered fully -- reset alias
         # to force a fresh pop next iteration.
         alias = None
@@ -875,8 +948,16 @@ def _wrap_loop_result(
     prompt: str,
     responder: str | None,
     is_checkpoint: bool = False,
+    step: str | None = None,
+    scheduled: list[dict] | None = None,
 ) -> dict:
     """Shared result shape for `advance_simulation`.
+
+    An input_required result also carries `step` ("resolve" or "plan")
+    and `event` (the paused event's alias), so the host needn't parse the
+    prompt to tell them apart. Either result carries
+    `scheduled_check_ins` -- [{alias, who, start_time, duration}, ...],
+    each check-in code scheduled during this call -- only when there is one.
 
     Components
     ----------
@@ -884,13 +965,19 @@ def _wrap_loop_result(
     - how_parent: story_sim_core_host_round_trip
     """
     if alias is None:
-        return {"status": "done", "narration": prompt}
-    return {
-        "status": "input_required",
-        "prompt": prompt,
-        "responder": responder,
-        "resume_token": _save_pending(registrar, alias, replay.answers, is_checkpoint),
-    }
+        result = {"status": "done", "narration": prompt}
+    else:
+        result = {
+            "status": "input_required",
+            "step": step,
+            "event": alias,
+            "prompt": prompt,
+            "responder": responder,
+            "resume_token": _save_pending(registrar, alias, replay.answers, is_checkpoint),
+        }
+    if scheduled:
+        result["scheduled_check_ins"] = scheduled
+    return result
 
 
 # Tool implementations -- `mcp_server.py`'s `@server.tool()` functions unpack
@@ -985,8 +1072,13 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     Call with neither argument to start (or continue after a prior call
     finished with nothing left scheduled). That, and every later call,
     returns either ``{"status": "done", "narration": ...}`` or
-    ``{"status": "input_required", "prompt": ..., "responder": "host" or
-    "subagent", "resume_token": ...}``. On the latter, decide what happens
+    ``{"status": "input_required", "step": "resolve" or "plan", "event":
+    <alias>, "prompt": ..., "responder": "host" or "subagent",
+    "resume_token": ...}``, plus ``"scheduled_check_ins": [{"alias",
+    "who", "start_time", "duration"}, ...]`` whenever code scheduled a
+    check-in during the call (see `_wrap_loop_result`). A plan answer can
+    keep a character polling with a ``continue: <who>`` line (see
+    `continue_characters`). On the latter, decide what happens
     yourself if `responder` is "host", or follow `prompt`'s own instruction
     to delegate to an isolated subagent if it's "subagent" -- either way,
     record whatever you decide yourself via update_registry (there's no
@@ -1014,10 +1106,11 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     """
     registrar = registrar_sessions.get_registrar(session)
     resume_alias, replay = _resolve_args(registrar, resume_token, answer)
-    alias, replay, prompt, responder, is_checkpoint = await _run_event_loop(
-        registrar, session, resume_alias=resume_alias, replay=replay
+    scheduled: list[dict] = []
+    alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
+        registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled
     )
-    return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint)
+    return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
 
 
 def check_collisions(session, alias: str, x: float | None = None, y: float | None = None, z: float | None = None) -> dict:

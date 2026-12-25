@@ -377,6 +377,14 @@ anhes:
     start_time: 33.3337
     text: Instes first, then Owzek. One thread at a time.
 - speech:
+    heard_by: player owzek dolris instes
+    start_time: 264.3854
+    text: 'One question hangs on both: the How Tree asks how a Tower stands, the Open
+      Slate holds what we still owe. Let that question be the first thread between
+      them — what does a Tower owe the ground it stands on, and what does the ground
+      owe back?'
+    thread: main
+- speech:
     duration: 14.444
     heard: I'd
     heard_by: owzek dolris instes player
@@ -2286,14 +2294,43 @@ anhes_check_in_29:
 - event:
     duration: 0.2106
     start_time: 264.1747
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.3853 s (world 264.3853 s), Anhes''s check-in, standing
+      in the row 3 m east of the Open Slate''s middle (x -6.9750, y 0.0000, facing
+      west), having received the player''s main-thread message at t = 263.1748 s:
+      Anhes stays where he is, bare feet planted, and lets his eyes move from the
+      How Tree''s blank tags to Owzek''s empty chalk slate, following the line between
+      them; the gold loop on his left wrist turns once as he lifts that hand and draws
+      it taut, as if tying the two in place. At t = 263.3854 s (world 264.3854 s)
+      he sends, to everyone, a text-chat message in the main thread (instant proximity
+      text chat: no syllables, no duration): "One question hangs on both: the How
+      Tree asks how a Tower stands, the Open Slate holds what we still owe. Let that
+      question be the first thread between them — what does a Tower owe the ground
+      it stands on, and what does the ground owe back?" It is received by the player
+      (1.20 m), Dolris (1.20 m), Owzek (2.40 m) and Instes (2.40 m): everyone is within
+      the strict 20 m earshot. He does not answer the player''s question about the
+      next combatant. He keeps polling.'
+- pending_resolution:
+    answers: '["I stay where I am, bare feet planted, and let my eyes move from the
+      How Tree''s blank tags to Owzek''s empty chalk slate, following the line between
+      them. The gold loop on my left wrist turns once as I lift that hand and draw
+      it taut, as if tying the two in place.\n\n\"One question hangs on both: the
+      How Tree asks how a Tower stands, the Open Slate holds what we still owe. Let
+      that question be the first thread between them \u2014 what does a Tower owe
+      the ground it stands on, and what does the ground owe back?\"\n\ncontinue: anhes",
+      "anhes_check_in_29 resolved; outcome, event_state complete and any speech rows
+      written."]'
+    is_checkpoint: false
+    time: 264.3853
+- event_state:
+    time: 264.3853
+    value: complete
 - object:
     type: event
 - description:
     time: 264.1747
     value: 'anhes''s check-in 29: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 264.1747
-    value: planned
 - involved_entity: anhes
 anhes_check_in_3:
 - description:
@@ -2385,6 +2422,19 @@ anhes_check_in_3:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_30:
+- event:
+    duration: 0.219
+    start_time: 264.3853
+- object:
+    type: event
+- description:
+    time: 264.3853
+    value: 'anhes''s check-in 30: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 264.3853
+    value: planned
+- involved_entity: anhes
 anhes_check_in_4:
 - object:
     type: event
@@ -3209,6 +3259,14 @@ council_slate_wall:
       named it the Open Slate at bout t = 202.1097 s (world 203.1097 s), at the player''s
       request.'
 dolris:
+- speech:
+    heard_by: player anhes owzek instes
+    start_time: 264.4037
+    text: 'I take the thread. When we stand at the How Tree, I will hang one tag on
+      its lowest branch and write the question on it: what a Tower owes the ground
+      it stands on. The worth stays blank until someone can say how much that debt
+      is, and how they know.'
+    thread: main
 - speech:
     duration: 4.222
     heard_by: owzek instes anhes player
@@ -5449,7 +5507,8 @@ dolris_check_in_33:
 - pending_resolution:
     answers: '["I stand where I am, balance held steady in my right hand, and wait;
       the world soul''s talk with the newcomer is next, and there is nothing yet for
-      me to weigh.\n\ncontinue: dolris"]'
+      me to weigh.\n\ncontinue: dolris", "dolris_check_in_33 resolved; outcome, event_state
+      complete and any speech rows written."]'
     is_checkpoint: false
     time: 264.17470000000003
 - event_state:
@@ -5460,6 +5519,60 @@ dolris_check_in_33:
     start_time: 260.0267
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_34:
+- event:
+    duration: 0.2289
+    start_time: 264.17470000000003
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.4036 s (world 264.4036 s), Dolris''s check-in, standing
+      in the row 3 m east of the Open Slate''s middle (x -6.9750, y -1.2000), having
+      received the player''s main- thread message (t = 263.1748 s) and Anhes''s (t
+      = 263.3854 s): Dolris lifts the small balance from her right hand and lets it
+      settle level, then turns toward Anhes, since the thread he names begins at her
+      tree; she sets her feet toward the How Tree, staying where she is, and waits
+      for the others to move with her. At t = 263.4037 s (world 264.4037 s) she sends,
+      to everyone, a text-chat message in the main thread (instant proximity text
+      chat: no syllables, no duration): "I take the thread. When we stand at the How
+      Tree, I will hang one tag on its lowest branch and write the question on it:
+      what a Tower owes the ground it stands on. The worth stays blank until someone
+      can say how much that debt is, and how they know." It is received by Anhes (1.20
+      m), Instes (1.20 m), the player (2.40 m) and Owzek (3.60 m): everyone is within
+      the strict 20 m earshot. She does not answer the player''s question about the
+      next combatant. She keeps polling.'
+- pending_resolution:
+    answers: '["I lift the small balance from my right hand and let it settle level,
+      then turn toward Anhes, since the thread she names begins at my tree. I set
+      my feet toward the How Tree and wait for the others to move with me.\n\n\"I
+      take the thread. When we stand at the How Tree, I will hang one tag on its lowest
+      branch and write the question on it: what a Tower owes the ground it stands
+      on. The worth stays blank until someone can say how much that debt is, and how
+      they know.\"\n\ncontinue: dolris", "dolris_check_in_34 resolved; outcome, event_state
+      complete and any speech rows written."]'
+    is_checkpoint: false
+    time: 264.40360000000004
+- event_state:
+    time: 264.40360000000004
+    value: complete
+- object:
+    type: event
+- description:
+    time: 264.17470000000003
+    value: 'dolris''s check-in 34: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_35:
+- event:
+    duration: 0.2084
+    start_time: 264.40360000000004
+- object:
+    type: event
+- description:
+    time: 264.40360000000004
+    value: 'dolris''s check-in 35: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 264.40360000000004
+    value: planned
+- involved_entity: dolris
 dolris_check_in_4:
 - object:
     type: event
@@ -6411,6 +6524,14 @@ illacc:
     meaning: of accumulate
     word: acumul
 instes:
+- speech:
+    heard_by: player anhes dolris owzek
+    start_time: 264.416
+    text: 'The debt has a shape I know: a Tower owes the ground every beam the ground
+      will one day take back. My proposal stands ready — a new ring of beams widening
+      the oldest base, Owzek counting it as repayment, growth on top as new debt.
+      When the tag is hung, I will come and read it.'
+    thread: main
 - speech:
     duration: 6.889
     heard: Ni
@@ -8480,14 +8601,41 @@ instes_check_in_30:
 - event:
     duration: 0.2412
     start_time: 264.1747
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.4159 s (world 264.4159 s), Instes''s check-in, standing
+      in the row 3 m east of the Open Slate''s middle (x -6.9750, y -2.4000), having
+      received the player''s main- thread message (t = 263.1748 s), Anhes''s (t =
+      263.3854 s) and Dolris''s (t = 263.4037 s): Instes rests her hands on the trowel''s
+      flat, slides it once along the hem of her smock, and turns her body toward the
+      Open Slate and the How Tree''s direction without stepping out of the row. At
+      t = 263.4160 s (world 264.4160 s) she sends, to everyone, a text-chat message
+      in the main thread (instant proximity text chat: no syllables, no duration):
+      "The debt has a shape I know: a Tower owes the ground every beam the ground
+      will one day take back. My proposal stands ready — a new ring of beams widening
+      the oldest base, Owzek counting it as repayment, growth on top as new debt.
+      When the tag is hung, I will come and read it." It is received by Dolris (1.20
+      m), Anhes (2.40 m), the player (3.60 m) and Owzek (4.80 m): everyone is within
+      the strict 20 m earshot. She does not answer the player''s question about the
+      next combatant. She keeps polling.'
+- pending_resolution:
+    answers: '["My hands rest on the trowel''s flat, sliding it once along the hem
+      of my smock, and I turn my body toward the Open Slate and the How Tree''s direction
+      without stepping out of my room.\n\n\"The debt has a shape I know: a Tower owes
+      the ground every beam the ground will one day take back. My proposal stands
+      ready \u2014 a new ring of beams widening the oldest base, Owzek counting it
+      as repayment, growth on top as new debt. When the tag is hung, I will come and
+      read it.\"\n\ncontinue: instes"]'
+    is_checkpoint: false
+    time: 264.41589999999997
+- event_state:
+    time: 264.41589999999997
+    value: complete
 - object:
     type: event
 - description:
     time: 264.1747
     value: 'instes''s check-in 30: instes takes in the surroundings and may act.'
-- event_state:
-    time: 264.1747
-    value: planned
 - involved_entity: instes
 instes_check_in_4:
 - object:
@@ -18467,13 +18615,39 @@ player_check_in_55:
 - event:
     duration: 0.1832
     start_time: 264.1747
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.3579 s (world 264.3579 s), the player''s check-in, standing
+      in the row 3 m east of the Open Slate''s middle (x -6.9750, y 1.2000, facing
+      west), after sending their main-thread message at t = 263.1748 s: the player
+      waits, with no speech and no action. Since their last check-in they perceived
+      the four gods'' check-ins at t = 263.1747 s: each stayed in the row and waited,
+      and none spoke.'
+- pending_resolution:
+    answers: '["The player waits: no speech, no action.", "player_check_in_55 resolved;
+      outcome, event_state complete and any speech rows written."]'
+    is_checkpoint: false
+    time: 264.3579
+- event_state:
+    time: 264.3579
+    value: complete
 - object:
     type: event
 - description:
     time: 264.1747
     value: 'player''s check-in 55: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_56:
+- event:
+    duration: 0.1798
+    start_time: 264.3579
+- object:
+    type: event
+- description:
+    time: 264.3579
+    value: 'player''s check-in 56: player takes in the surroundings and may act.'
 - event_state:
-    time: 264.1747
+    time: 264.3579
     value: planned
 - involved_entity: player
 player_check_in_6:
@@ -18834,14 +19008,18 @@ relere_towers:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 203.1095
+- world_clock: 264.41589999999997
+- world_clock: 264.3853
+- world_clock: 261.0687
+- world_clock: 238.35250000000002
+- world_clock: 238.3525
+- world_clock: 257.2097
 - world_clock: 264.1747
 - world_clock: 264.17470000000003
-- world_clock: 238.35250000000002
-- world_clock: 261.0687
-- world_clock: 238.3525
+- world_clock: 264.40360000000004
+- world_clock: 264.3579
 - world_clock: 238.3526
 - world_clock: 260.0267
-- world_clock: 257.2097
 - world_clock: 28.7112
 - world_clock: 80.8296
 - world_clock: 18.5112

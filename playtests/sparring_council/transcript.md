@@ -654,3 +654,22 @@ To the player, on receiving Owzek's reply: "Owzek is heading off to build. What 
 
 ### Narrator
 (Everyone receives it at once at t = 123.7168 s, Owzek included, just setting off and still on the sparring ground. Paused at t = 123.7168 s (world 124.7168 s) with all five check-ins pending: owzek_check_in_44 (mid-walk, message received), dolris_check_in_17, instes_check_in_17, anhes_check_in_17 and player_check_in_45. Owzek's arrival and the build are not recorded yet.)
+
+## Conversation event 22 (text chat, bout t = 123.7169 s)
+
+### Narrator
+Earshot is now 20 m, strict (the user's rule): a text-chat message reaches exactly those within 20 m of the sender when it is sent, with no leeway; messages stay instant, with no speaking duration. Everyone is still within 20 m of everyone (widest gap 15.00 m, Dolris to Instes).
+
+To Dolris, Instes and Anhes, at t = 123.7168 s: "The newcomer asks: \"who would like to plant the how tree? This object is intrinsically linked to the tower(s) and carries the meaning behind the towers.\" What do you do?" All three send at once; the replies go out at t = 123.7169 s.
+
+### Instes
+She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7169 s): "I'd like to plant it. I'd set it in my yard beside the reading ground, at the foot of the Towers, and grow it from salvage: each beam that wears out of a Tower goes in as root, so the tree keeps the reason it was built. I'll keep pruning it and regrafting it so it changes as the Towers change, never finished, never lost."
+
+### Anhes
+He sends at once, in the thread: (text chat, thread "planting the how tree", sent at t = 123.7169 s): "I'd like to plant it, if no one wants it more. I'd plant it on the straight path between my Loom and the oldest Tower, so anyone walking north passes through why before they reach what. Its roots would be gold thread, running under the path to each Tower's base, and every branch would be a 'how' you can follow back down to the meaning it grew from."
+
+### Dolris
+She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7169 s): "I'd like to plant it. The Towers are what we built; the tree is why, and the why is what I'm here to learn. I'd plant it on the commons beside my weighing stone, between the Towers and the table, so anything taken from them is weighed in its shade. A plain trunk, one branch for each reason a Tower stands, and a tag on every branch, left blank until I can say what that reason is worth. My number's ready if others want it too."
+
+### Narrator
+Owzek keeps walking toward the counting house (velocity unchanged, no new physical rows). At t = 123.7169 s they are 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes, all within 20 m, so they receive all three replies. The player receives all three too; their decision is pending. (Paused at t = 123.7169 s (world 124.7169 s) with all five check-ins pending: owzek_check_in_45 (mid-walk), dolris_check_in_18, instes_check_in_18, anhes_check_in_18 and player_check_in_46. No one has been chosen to plant the how tree yet.)

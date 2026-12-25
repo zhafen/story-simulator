@@ -1828,8 +1828,54 @@ anhes_check_in_16:
 anhes_check_in_17:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 22 (text chat). At bout t = 123.7168 s (world 124.7168
+      s), Anhes''s check-in on receiving the newcomer''s message: Text-chat message
+      from the player (thread "planting the how tree"; instant proximity text chat,
+      not speech: no syllables, no duration; to Dolris, Instes and Anhes) sent at
+      t = 123.7168 s (world 124.7168 s): "who would like to plant the how tree? This
+      object is intrinsically linked to the tower(s) and carries the meaning behind
+      the towers." Anhes''s choice: he sends at once, in the thread: Text-chat message
+      from Anhes (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169 s):
+      "I''d like to plant it, if no one wants it more. I''d plant it on the straight
+      path between my Loom and the oldest Tower, so anyone walking north passes through
+      why before they reach what. Its roots would be gold thread, running under the
+      path to each Tower''s base, and every branch would be a ''how'' you can follow
+      back down to the meaning it grew from." No movement, no cost recorded. The others,
+      at the same instant: Dolris (she sends at once): Text-chat message from Dolris
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7169 s (world 124.7169 s): "I''d like
+      to plant it. The Towers are what we built; the tree is why, and the why is what
+      I''m here to learn. I''d plant it on the commons beside my weighing stone, between
+      the Towers and the table, so anything taken from them is weighed in its shade.
+      A plain trunk, one branch for each reason a Tower stands, and a tag on every
+      branch, left blank until I can say what that reason is worth. My number''s ready
+      if others want it too." Instes (she sends at once): Text-chat message from Instes
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7169 s (world 124.7169 s): "I''d like
+      to plant it. I''d set it in my yard beside the reading ground, at the foot of
+      the Towers, and grow it from salvage: each beam that wears out of a Tower goes
+      in as root, so the tree keeps the reason it was built. I''ll keep pruning it
+      and regrafting it so it changes as the Towers change, never finished, never
+      lost." All three replies are sent at t = 123.7169 s, at once. Earshot is now
+      20 m, strict (the user''s rule from this point on): a text-chat message reaches
+      exactly those within 20 m of the sender at the instant it is sent, with no leeway
+      (anyone beyond 20 m does not receive it); messages are still instant, with no
+      speaking duration and no reaction delay, land in time order, and are threaded
+      per topic. At t = 123.7169 s the widest gap between any two of the five is 15.00
+      m (Dolris to Instes across the sparring ground); Anhes is 13.53 m from the player;
+      Owzek, walking, is 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes;
+      so every message reaches all five. His next check-in is at t = 123.7169 s (world
+      124.7169 s), as the replies land.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 124.71679999999999
+- pending_resolution:
+    answers: '["anhes_check_in_17 resolved (bout t = 123.7168 s): sends a how-tree
+      reply at once. Rows written."]'
     is_checkpoint: false
     time: 124.71679999999999
 - description:
@@ -1866,11 +1912,60 @@ anhes_check_in_17:
       in earshot, so every message reaches all five. Anhes takes in his surroundings
       and may act (send a message, move, or wait). Bout time t = 123.7168 s (world
       time 124.7168 s).'
+- event_state:
+    time: 124.71640000000001
+    value: planned
 - event:
     duration: 0.0004
     start_time: 124.7164
 - event_state:
-    time: 124.71640000000001
+    time: 124.71679999999999
+    value: complete
+- involved_entity: anhes
+- involved_entity: sparring_bout
+anhes_check_in_18:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71690000000001
+- description:
+    time: 125.0
+    value: 'Anhes''s eighteenth check-in in the sparring bout: at the north edge of
+      the sparring ground (x 0, y 47.5). Perceived since his last check-in: the other
+      two gods'' replies, sent at the same instant: Dolris (she sends at once): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. The Towers are what we built; the tree is why, and
+      the why is what I''m here to learn. I''d plant it on the commons beside my weighing
+      stone, between the Towers and the table, so anything taken from them is weighed
+      in its shade. A plain trunk, one branch for each reason a Tower stands, and
+      a tag on every branch, left blank until I can say what that reason is worth.
+      My number''s ready if others want it too." Instes (she sends at once): Text-chat
+      message from Instes (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. I''d set it in my yard beside the reading ground,
+      at the foot of the Towers, and grow it from salvage: each beam that wears out
+      of a Tower goes in as root, so the tree keeps the reason it was built. I''ll
+      keep pruning it and regrafting it so it changes as the Towers change, never
+      finished, never lost.". Paused at t = 123.7169 s with all five check-ins pending
+      (Owzek''s arrival and the build are not yet recorded; no one has been chosen
+      to plant the how tree). Earshot is now 20 m, strict (the user''s rule from this
+      point on): a text-chat message reaches exactly those within 20 m of the sender
+      at the instant it is sent, with no leeway (anyone beyond 20 m does not receive
+      it); messages are still instant, with no speaking duration and no reaction delay,
+      land in time order, and are threaded per topic. At t = 123.7169 s the widest
+      gap between any two of the five is 15.00 m (Dolris to Instes across the sparring
+      ground); Anhes is 13.53 m from the player; Owzek, walking, is 7.51 m from Dolris,
+      7.51 m from Instes and 7.80 m from Anhes; so every message reaches all five.
+      Anhes takes in his surroundings and may act (send a message, move, or wait).
+      Bout time t = 123.7169 s (world time 124.7169 s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7168
+- event_state:
+    time: 124.71679999999999
     value: planned
 - involved_entity: anhes
 - involved_entity: sparring_bout
@@ -4565,8 +4660,54 @@ dolris_check_in_16:
 dolris_check_in_17:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 22 (text chat). At bout t = 123.7168 s (world 124.7168
+      s), Dolris''s check-in on receiving the newcomer''s message: Text-chat message
+      from the player (thread "planting the how tree"; instant proximity text chat,
+      not speech: no syllables, no duration; to Dolris, Instes and Anhes) sent at
+      t = 123.7168 s (world 124.7168 s): "who would like to plant the how tree? This
+      object is intrinsically linked to the tower(s) and carries the meaning behind
+      the towers." Dolris''s choice: she sends at once: Text-chat message from Dolris
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7169 s (world 124.7169 s): "I''d like
+      to plant it. The Towers are what we built; the tree is why, and the why is what
+      I''m here to learn. I''d plant it on the commons beside my weighing stone, between
+      the Towers and the table, so anything taken from them is weighed in its shade.
+      A plain trunk, one branch for each reason a Tower stands, and a tag on every
+      branch, left blank until I can say what that reason is worth. My number''s ready
+      if others want it too." No movement, no cost recorded. The others, at the same
+      instant: Instes (she sends at once): Text-chat message from Instes (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7169 s (world 124.7169 s): "I''d like to plant it. I''d set
+      it in my yard beside the reading ground, at the foot of the Towers, and grow
+      it from salvage: each beam that wears out of a Tower goes in as root, so the
+      tree keeps the reason it was built. I''ll keep pruning it and regrafting it
+      so it changes as the Towers change, never finished, never lost." Anhes (he sends
+      at once, in the thread): Text-chat message from Anhes (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7169 s (world 124.7169 s): "I''d like to plant it, if no one
+      wants it more. I''d plant it on the straight path between my Loom and the oldest
+      Tower, so anyone walking north passes through why before they reach what. Its
+      roots would be gold thread, running under the path to each Tower''s base, and
+      every branch would be a ''how'' you can follow back down to the meaning it grew
+      from." All three replies are sent at t = 123.7169 s, at once. Earshot is now
+      20 m, strict (the user''s rule from this point on): a text-chat message reaches
+      exactly those within 20 m of the sender at the instant it is sent, with no leeway
+      (anyone beyond 20 m does not receive it); messages are still instant, with no
+      speaking duration and no reaction delay, land in time order, and are threaded
+      per topic. At t = 123.7169 s the widest gap between any two of the five is 15.00
+      m (Dolris to Instes across the sparring ground); Anhes is 13.53 m from the player;
+      Owzek, walking, is 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes;
+      so every message reaches all five. Her next check-in is at t = 123.7169 s (world
+      124.7169 s), as the replies land.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 124.71679999999999
+- pending_resolution:
+    answers: '["dolris_check_in_17 resolved (bout t = 123.7168 s): sends a how-tree
+      reply at once. Rows written."]'
     is_checkpoint: false
     time: 124.71679999999999
 - description:
@@ -4603,11 +4744,60 @@ dolris_check_in_17:
       in earshot, so every message reaches all five. Dolris takes in her surroundings
       and may act (send a message, move, or wait). Bout time t = 123.7168 s (world
       time 124.7168 s).'
+- event_state:
+    time: 124.71640000000001
+    value: planned
 - event:
     duration: 0.0004
     start_time: 124.7164
 - event_state:
-    time: 124.71640000000001
+    time: 124.71679999999999
+    value: complete
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_18:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71690000000001
+- description:
+    time: 125.0
+    value: 'Dolris''s eighteenth check-in in the sparring bout: at the east edge of
+      the sparring ground (x 7.5, y 40). Perceived since her last check-in: the other
+      two gods'' replies, sent at the same instant: Instes (she sends at once): Text-chat
+      message from Instes (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. I''d set it in my yard beside the reading ground,
+      at the foot of the Towers, and grow it from salvage: each beam that wears out
+      of a Tower goes in as root, so the tree keeps the reason it was built. I''ll
+      keep pruning it and regrafting it so it changes as the Towers change, never
+      finished, never lost." Anhes (he sends at once, in the thread): Text-chat message
+      from Anhes (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169 s):
+      "I''d like to plant it, if no one wants it more. I''d plant it on the straight
+      path between my Loom and the oldest Tower, so anyone walking north passes through
+      why before they reach what. Its roots would be gold thread, running under the
+      path to each Tower''s base, and every branch would be a ''how'' you can follow
+      back down to the meaning it grew from.". Paused at t = 123.7169 s with all five
+      check-ins pending (Owzek''s arrival and the build are not yet recorded; no one
+      has been chosen to plant the how tree). Earshot is now 20 m, strict (the user''s
+      rule from this point on): a text-chat message reaches exactly those within 20
+      m of the sender at the instant it is sent, with no leeway (anyone beyond 20
+      m does not receive it); messages are still instant, with no speaking duration
+      and no reaction delay, land in time order, and are threaded per topic. At t
+      = 123.7169 s the widest gap between any two of the five is 15.00 m (Dolris to
+      Instes across the sparring ground); Anhes is 13.53 m from the player; Owzek,
+      walking, is 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes; so
+      every message reaches all five. Dolris takes in her surroundings and may act
+      (send a message, move, or wait). Bout time t = 123.7169 s (world time 124.7169
+      s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7168
+- event_state:
+    time: 124.71679999999999
     value: planned
 - involved_entity: dolris
 - involved_entity: sparring_bout
@@ -7319,8 +7509,54 @@ instes_check_in_16:
 instes_check_in_17:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 22 (text chat). At bout t = 123.7168 s (world 124.7168
+      s), Instes''s check-in on receiving the newcomer''s message: Text-chat message
+      from the player (thread "planting the how tree"; instant proximity text chat,
+      not speech: no syllables, no duration; to Dolris, Instes and Anhes) sent at
+      t = 123.7168 s (world 124.7168 s): "who would like to plant the how tree? This
+      object is intrinsically linked to the tower(s) and carries the meaning behind
+      the towers." Instes''s choice: she sends at once: Text-chat message from Instes
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7169 s (world 124.7169 s): "I''d like
+      to plant it. I''d set it in my yard beside the reading ground, at the foot of
+      the Towers, and grow it from salvage: each beam that wears out of a Tower goes
+      in as root, so the tree keeps the reason it was built. I''ll keep pruning it
+      and regrafting it so it changes as the Towers change, never finished, never
+      lost." No movement, no cost recorded. The others, at the same instant: Dolris
+      (she sends at once): Text-chat message from Dolris (thread "planting the how
+      tree"; instant proximity text chat, not speech: no syllables, no duration) sent
+      at t = 123.7169 s (world 124.7169 s): "I''d like to plant it. The Towers are
+      what we built; the tree is why, and the why is what I''m here to learn. I''d
+      plant it on the commons beside my weighing stone, between the Towers and the
+      table, so anything taken from them is weighed in its shade. A plain trunk, one
+      branch for each reason a Tower stands, and a tag on every branch, left blank
+      until I can say what that reason is worth. My number''s ready if others want
+      it too." Anhes (he sends at once, in the thread): Text-chat message from Anhes
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7169 s (world 124.7169 s): "I''d like
+      to plant it, if no one wants it more. I''d plant it on the straight path between
+      my Loom and the oldest Tower, so anyone walking north passes through why before
+      they reach what. Its roots would be gold thread, running under the path to each
+      Tower''s base, and every branch would be a ''how'' you can follow back down
+      to the meaning it grew from." All three replies are sent at t = 123.7169 s,
+      at once. Earshot is now 20 m, strict (the user''s rule from this point on):
+      a text-chat message reaches exactly those within 20 m of the sender at the instant
+      it is sent, with no leeway (anyone beyond 20 m does not receive it); messages
+      are still instant, with no speaking duration and no reaction delay, land in
+      time order, and are threaded per topic. At t = 123.7169 s the widest gap between
+      any two of the five is 15.00 m (Dolris to Instes across the sparring ground);
+      Anhes is 13.53 m from the player; Owzek, walking, is 7.51 m from Dolris, 7.51
+      m from Instes and 7.80 m from Anhes; so every message reaches all five. Her
+      next check-in is at t = 123.7169 s (world 124.7169 s), as the replies land.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 124.71679999999999
+- pending_resolution:
+    answers: '["instes_check_in_17 resolved (bout t = 123.7168 s): sends a how-tree
+      reply at once. Rows written."]'
     is_checkpoint: false
     time: 124.71679999999999
 - description:
@@ -7357,11 +7593,61 @@ instes_check_in_17:
       in earshot, so every message reaches all five. Instes takes in her surroundings
       and may act (send a message, move, or wait). Bout time t = 123.7168 s (world
       time 124.7168 s).'
+- event_state:
+    time: 124.71640000000001
+    value: planned
 - event:
     duration: 0.0004
     start_time: 124.7164
 - event_state:
-    time: 124.71640000000001
+    time: 124.71679999999999
+    value: complete
+- involved_entity: instes
+- involved_entity: sparring_bout
+instes_check_in_18:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71690000000001
+- description:
+    time: 125.0
+    value: 'Instes''s eighteenth check-in in the sparring bout: at the west edge of
+      the sparring ground (x -7.5, y 40). Perceived since her last check-in: the other
+      two gods'' replies, sent at the same instant: Dolris (she sends at once): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. The Towers are what we built; the tree is why, and
+      the why is what I''m here to learn. I''d plant it on the commons beside my weighing
+      stone, between the Towers and the table, so anything taken from them is weighed
+      in its shade. A plain trunk, one branch for each reason a Tower stands, and
+      a tag on every branch, left blank until I can say what that reason is worth.
+      My number''s ready if others want it too." Anhes (he sends at once, in the thread):
+      Text-chat message from Anhes (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world
+      124.7169 s): "I''d like to plant it, if no one wants it more. I''d plant it
+      on the straight path between my Loom and the oldest Tower, so anyone walking
+      north passes through why before they reach what. Its roots would be gold thread,
+      running under the path to each Tower''s base, and every branch would be a ''how''
+      you can follow back down to the meaning it grew from.". Paused at t = 123.7169
+      s with all five check-ins pending (Owzek''s arrival and the build are not yet
+      recorded; no one has been chosen to plant the how tree). Earshot is now 20 m,
+      strict (the user''s rule from this point on): a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, with no leeway (anyone
+      beyond 20 m does not receive it); messages are still instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      At t = 123.7169 s the widest gap between any two of the five is 15.00 m (Dolris
+      to Instes across the sparring ground); Anhes is 13.53 m from the player; Owzek,
+      walking, is 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes; so
+      every message reaches all five. Instes takes in her surroundings and may act
+      (send a message, move, or wait). Bout time t = 123.7169 s (world time 124.7169
+      s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7168
+- event_state:
+    time: 124.71679999999999
     value: planned
 - involved_entity: instes
 - involved_entity: sparring_bout
@@ -10039,25 +10325,6 @@ owzek_check_in_12:
     type: event
 - outcome:
     progress: complete
-    value: 'At bout t = 3.8 s (world 4.8 s), in the air on the low hop in toward the
-      newcomer (1.860 m/s toward -y, y ~ 39.695), store about 289.4 J, Owzek chose:
-      on landing, stop where they are, planted, and kick the newcomer''s shin. They
-      could not see the newcomer''s own t = 3.8 s choice (simultaneous poll): the
-      newcomer threw a full-store punch at their face, which landed at bout t = 3.8978
-      s (world 4.8978 s): 135.56 J off Owzek''s binding (1369.05 -> 1233.49 J), both
-      bodies slowed 0.531 m/s along y (Owzek -1.860 -> -1.329 m/s), still in the air;
-      store full (300 J). Owzek landed at bout t = 3.9 s (world 4.9 s) at y 39.510:
-      landing 20.3 J (300 -> 279.7), braked to a stop, 1/2 * 75 * 1.3287^2 = 66.2
-      J (-> 213.5), planted. Then, as planned, a 100 J kick at the newcomer''s shin
-      (4 kg limb, constant force from rest, 7.07 m/s at full extension 1.0 m out,
-      0.283 s): store 213.5 -> 113.5 J at t = 3.9001 s, refilling at 900 W. As it
-      went they said: "This is the first one." The newcomer had landed at the same
-      instant (y 38.872) and hopped straight on toward them at 1.329 m/s, gap 0.638
-      m centre to centre and closing. At t = 4.0 s (world 5.0 s) the foot is 0.125
-      m along its path (reach 0.175 m centre to centre against a gap of about 0.505
-      m), store ~ 203.5 J. Binding 1233.49 J. Energy is recorded in `energy` rows.'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -10080,6 +10347,25 @@ owzek_check_in_12:
       = 4.0 s (world 5.0 s) the foot is 0.125 m along its path (reach 0.175 m centre
       to centre against a gap of about 0.505 m), store ~ 203.5 J. Binding 1233.49
       J. Energy is recorded in `energy` rows.'
+- outcome:
+    progress: complete
+    value: 'At bout t = 3.8 s (world 4.8 s), in the air on the low hop in toward the
+      newcomer (1.860 m/s toward -y, y ~ 39.695), store about 289.4 J, Owzek chose:
+      on landing, stop where they are, planted, and kick the newcomer''s shin. They
+      could not see the newcomer''s own t = 3.8 s choice (simultaneous poll): the
+      newcomer threw a full-store punch at their face, which landed at bout t = 3.8978
+      s (world 4.8978 s): 135.56 J off Owzek''s binding (1369.05 -> 1233.49 J), both
+      bodies slowed 0.531 m/s along y (Owzek -1.860 -> -1.329 m/s), still in the air;
+      store full (300 J). Owzek landed at bout t = 3.9 s (world 4.9 s) at y 39.510:
+      landing 20.3 J (300 -> 279.7), braked to a stop, 1/2 * 75 * 1.3287^2 = 66.2
+      J (-> 213.5), planted. Then, as planned, a 100 J kick at the newcomer''s shin
+      (4 kg limb, constant force from rest, 7.07 m/s at full extension 1.0 m out,
+      0.283 s): store 213.5 -> 113.5 J at t = 3.9001 s, refilling at 900 W. As it
+      went they said: "This is the first one." The newcomer had landed at the same
+      instant (y 38.872) and hopped straight on toward them at 1.329 m/s, gap 0.638
+      m centre to centre and closing. At t = 4.0 s (world 5.0 s) the foot is 0.125
+      m along its path (reach 0.175 m centre to centre against a gap of about 0.505
+      m), store ~ 203.5 J. Binding 1233.49 J. Energy is recorded in `energy` rows.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -10116,32 +10402,6 @@ owzek_check_in_13:
     type: event
 - outcome:
     progress: complete
-    value: 'At bout t = 4.0 s (world 5.0 s), planted at y 39.510 with their 100 J
-      kick at the newcomer''s shin under way (0.125 m along its path) and the newcomer
-      in the air on a hop in (1.329 m/s toward +y, gap 0.505 m), store ~ 203.5 J,
-      Owzek let the kick finish unchanged, spending nothing more on it. They kept
-      the left forearm across the belly and brought the free hand up to the face:
-      15 J, store 203.5 -> 188.5 J at t = 4.0001 s. They count the newcomer''s punch
-      to the face as a third line owed. Owzek could not see the newcomer''s own t
-      = 4.0 s choice (simultaneous poll): the newcomer raised the right hand to guard,
-      landed at t = 4.05 s and braked to a stop at y 39.071, braced, gap 0.439 m.
-      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
-      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
-      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
-      The player was braced (planted on the stop), so the whole body (75 kg) took
-      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
-      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
-      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
-      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
-      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
-      the hit costs nothing (for now). The newcomer dug in and stopped (y 39.070).
-      Owzek said: "That''s the first one. I''ve written the second and the third down,
-      and I''ll pay them both." Store at contact ~ 257.3 J, full again (300 J) at
-      t ~ 4.124 s. At t = 4.2 s (world 5.2 s): planted at y 39.510, kick spent, forearm
-      across the belly, free hand at the face, store 300 J, binding 1219.65 J; gap
-      0.440 m. Energy is recorded in `energy` rows, the contact in `collision` rows.'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -10171,6 +10431,32 @@ owzek_check_in_13:
       5.2 s): planted at y 39.510, kick spent, forearm across the belly, free hand
       at the face, store 300 J, binding 1219.65 J; gap 0.440 m. Energy is recorded
       in `energy` rows, the contact in `collision` rows.'
+- outcome:
+    progress: complete
+    value: 'At bout t = 4.0 s (world 5.0 s), planted at y 39.510 with their 100 J
+      kick at the newcomer''s shin under way (0.125 m along its path) and the newcomer
+      in the air on a hop in (1.329 m/s toward +y, gap 0.505 m), store ~ 203.5 J,
+      Owzek let the kick finish unchanged, spending nothing more on it. They kept
+      the left forearm across the belly and brought the free hand up to the face:
+      15 J, store 203.5 -> 188.5 J at t = 4.0001 s. They count the newcomer''s punch
+      to the face as a third line owed. Owzek could not see the newcomer''s own t
+      = 4.0 s choice (simultaneous poll): the newcomer raised the right hand to guard,
+      landed at t = 4.05 s and braked to a stop at y 39.071, braced, gap 0.439 m.
+      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
+      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
+      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
+      The player was braced (planted on the stop), so the whole body (75 kg) took
+      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
+      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
+      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
+      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
+      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
+      the hit costs nothing (for now). The newcomer dug in and stopped (y 39.070).
+      Owzek said: "That''s the first one. I''ve written the second and the third down,
+      and I''ll pay them both." Store at contact ~ 257.3 J, full again (300 J) at
+      t ~ 4.124 s. At t = 4.2 s (world 5.2 s): planted at y 39.510, kick spent, forearm
+      across the belly, free hand at the face, store 300 J, binding 1219.65 J; gap
+      0.440 m. Energy is recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -11548,14 +11834,6 @@ owzek_check_in_3:
     type: event
 - outcome:
     progress: complete
-    value: 'At bout t = 2.0 s (world 3.0 s) Owzek saw the newcomer hopping in toward
-      them and chose not to kick as they land: they stay planted, shift their weight
-      onto the back foot, raise their hands between them, and keep their store full
-      (300 J). They begin saying "You''ve stepped in. I''m ready to answer." (about
-      2 s of speech, t = 2.0 to 4.0 s, world 3.0 to 5.0 s). They will answer a strike
-      in kind and no harder. No change of position (y = 40.062 m, standing).'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -11567,6 +11845,14 @@ owzek_check_in_3:
       s); they broke off at t = 2.4 s (see owzek_check_in_5), so only "You''ve step—"
       was heard. They will answer a strike in kind and no harder. No change of position
       (y = 40.062 m, standing).'
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.0 s (world 3.0 s) Owzek saw the newcomer hopping in toward
+      them and chose not to kick as they land: they stay planted, shift their weight
+      onto the back foot, raise their hands between them, and keep their store full
+      (300 J). They begin saying "You''ve stepped in. I''m ready to answer." (about
+      2 s of speech, t = 2.0 to 4.0 s, world 3.0 to 5.0 s). They will answer a strike
+      in kind and no harder. No change of position (y = 40.062 m, standing).'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12987,10 +13273,67 @@ owzek_check_in_43:
 owzek_check_in_44:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 22 (text chat). At bout t = 123.7168 s (world 124.7168
+      s), Owzek''s check-in, just setting off, on receiving the newcomer''s message:
+      Text-chat message from the player (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration; to Dolris, Instes and Anhes)
+      sent at t = 123.7168 s (world 124.7168 s): "who would like to plant the how
+      tree? This object is intrinsically linked to the tower(s) and carries the meaning
+      behind the towers." Owzek keeps walking toward the north end of the counting
+      house''s commons-facing wall (x -9.5, y 9) at 1.4 m/s, as already recorded (velocity
+      x -0.4139, y -1.3374 m/s, unchanged, so no new position or velocity rows), planned
+      arrival t = 146.6697 s; walking cost stays negligible (store full, binding unchanged).
+      The three replies are sent at t = 123.7169 s: Dolris (she sends at once): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. The Towers are what we built; the tree is why, and
+      the why is what I''m here to learn. I''d plant it on the commons beside my weighing
+      stone, between the Towers and the table, so anything taken from them is weighed
+      in its shade. A plain trunk, one branch for each reason a Tower stands, and
+      a tag on every branch, left blank until I can say what that reason is worth.
+      My number''s ready if others want it too." Instes (she sends at once): Text-chat
+      message from Instes (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169
+      s): "I''d like to plant it. I''d set it in my yard beside the reading ground,
+      at the foot of the Towers, and grow it from salvage: each beam that wears out
+      of a Tower goes in as root, so the tree keeps the reason it was built. I''ll
+      keep pruning it and regrafting it so it changes as the Towers change, never
+      finished, never lost." Anhes (he sends at once, in the thread): Text-chat message
+      from Anhes (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7169 s (world 124.7169 s):
+      "I''d like to plant it, if no one wants it more. I''d plant it on the straight
+      path between my Loom and the oldest Tower, so anyone walking north passes through
+      why before they reach what. Its roots would be gold thread, running under the
+      path to each Tower''s base, and every branch would be a ''how'' you can follow
+      back down to the meaning it grew from." Owzek, walking toward the counting house
+      since t = 123.7168 s from x 0, y 39.6977 at velocity x -0.4139, y -1.3374 m/s,
+      is at about x -0.00004, y 39.69757 at t = 123.7169 s: 7.51 m from Dolris, 7.51
+      m from Instes and 7.80 m from Anhes, all within the strict 20 m earshot, so
+      Owzek receives all three replies. Earshot is now 20 m, strict (the user''s rule
+      from this point on): a text-chat message reaches exactly those within 20 m of
+      the sender at the instant it is sent, with no leeway (anyone beyond 20 m does
+      not receive it); messages are still instant, with no speaking duration and no
+      reaction delay, land in time order, and are threaded per topic. At t = 123.7169
+      s the widest gap between any two of the five is 15.00 m (Dolris to Instes across
+      the sparring ground); Anhes is 13.53 m from the player; Owzek, walking, is 7.51
+      m from Dolris, 7.51 m from Instes and 7.80 m from Anhes; so every message reaches
+      all five. Owzek''s next check-in is at t = 123.7169 s (world 124.7169 s), mid-walk,
+      as the replies land.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 124.71679999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.7168
+- pending_resolution:
+    answers: '["owzek_check_in_44 resolved (bout t = 123.7168 s): keeps walking toward
+      the counting house. Rows written."]'
+    is_checkpoint: false
+    time: 124.7168
 - description:
     time: 125.0
     value: 'Owzek''s forty-fourth check-in in the sparring bout: mid-walk, just set
@@ -13018,11 +13361,72 @@ owzek_check_in_44:
       quiet open ground, it is treated as a single conversation in earshot, so every
       message reaches all five. Owzek takes in their surroundings and may act (send
       a message, move, or wait). Bout time t = 123.7168 s (world time 124.7168 s).'
+- event_state:
+    time: 124.7166
+    value: planned
 - event:
     duration: 0.0002
     start_time: 124.7166
 - event_state:
-    time: 124.7166
+    time: 124.7168
+    value: complete
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_45:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71690000000001
+- description:
+    time: 125.0
+    value: 'Owzek''s forty-fifth check-in in the sparring bout: mid-walk, just set
+      off from the sparring ground (x 0, y 39.6977) toward the north end of the counting
+      house''s commons-facing wall (x -9.5, y 9), walking at 1.4 m/s (velocity x -0.4139,
+      y -1.3374 m/s), at about x -0.00004, y 39.69757, planned arrival t = 146.6697
+      s and then about 20 s of building, ledger under their left arm. Perceived since
+      their last check-in: the three replies, received mid-walk within 20 m of each
+      sender (7.51 m from Dolris, 7.51 m from Instes, 7.80 m from Anhes): Dolris (she
+      sends at once): Text-chat message from Dolris (thread "planting the how tree";
+      instant proximity text chat, not speech: no syllables, no duration) sent at
+      t = 123.7169 s (world 124.7169 s): "I''d like to plant it. The Towers are what
+      we built; the tree is why, and the why is what I''m here to learn. I''d plant
+      it on the commons beside my weighing stone, between the Towers and the table,
+      so anything taken from them is weighed in its shade. A plain trunk, one branch
+      for each reason a Tower stands, and a tag on every branch, left blank until
+      I can say what that reason is worth. My number''s ready if others want it too."
+      Instes (she sends at once): Text-chat message from Instes (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7169 s (world 124.7169 s): "I''d like to plant it. I''d set
+      it in my yard beside the reading ground, at the foot of the Towers, and grow
+      it from salvage: each beam that wears out of a Tower goes in as root, so the
+      tree keeps the reason it was built. I''ll keep pruning it and regrafting it
+      so it changes as the Towers change, never finished, never lost." Anhes (he sends
+      at once, in the thread): Text-chat message from Anhes (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7169 s (world 124.7169 s): "I''d like to plant it, if no one
+      wants it more. I''d plant it on the straight path between my Loom and the oldest
+      Tower, so anyone walking north passes through why before they reach what. Its
+      roots would be gold thread, running under the path to each Tower''s base, and
+      every branch would be a ''how'' you can follow back down to the meaning it grew
+      from.". Paused at t = 123.7169 s with all five check-ins pending (Owzek''s arrival
+      and the build are not yet recorded; no one has been chosen to plant the how
+      tree). Earshot is now 20 m, strict (the user''s rule from this point on): a
+      text-chat message reaches exactly those within 20 m of the sender at the instant
+      it is sent, with no leeway (anyone beyond 20 m does not receive it); messages
+      are still instant, with no speaking duration and no reaction delay, land in
+      time order, and are threaded per topic. At t = 123.7169 s the widest gap between
+      any two of the five is 15.00 m (Dolris to Instes across the sparring ground);
+      Anhes is 13.53 m from the player; Owzek, walking, is 7.51 m from Dolris, 7.51
+      m from Instes and 7.80 m from Anhes; so every message reaches all five. Owzek
+      takes in their surroundings and may act (send a message, move, or wait). Bout
+      time t = 123.7169 s (world time 124.7169 s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7168
+- event_state:
+    time: 124.7168
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -13154,24 +13558,6 @@ owzek_check_in_7:
     type: event
 - outcome:
     progress: complete
-    value: 'At bout t = 2.8 s (world 3.8 s), just after the newcomer''s 200 J kick
-      landed in their stomach, Owzek let the 100 J kick they had started at t = 2.72
-      s run on at the energy already in it, spending nothing more on it (the answer
-      owed for the first blow). They dug the standing foot in against the 0.61 m/s
-      push: 15 J, stopped within ~0.02 s and under 1 cm (y ~ 40.067, at rest by world
-      ~ 3.817 s). They brought the left forearm down across the belly: 20 J. Store
-      272 -> 237 J at t = 2.8 s, full again at t ~ 2.87 s. They said: "That''s two
-      from you. I owe you one more, and I''ll pay it." Owzek could not see the newcomer''s
-      own t = 2.8 s choice start (simultaneous poll). Outcome at bout t ~ 3.0 s (world
-      ~ 4.0 s): Owzek''s 100 J kick at the newcomer''s standing shin, started at t
-      = 2.72 s, ran to full extension and reached nothing: the newcomer had jumped
-      back (2.633 m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding
-      back), so the gap centre to centre was about 1.28 m against the kick''s 1.05
-      m reach and the foot finished about 0.23 m short. No contact, no change of binding
-      energy (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy`
-      rows.'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -13192,6 +13578,24 @@ owzek_check_in_7:
       was about 1.28 m against the kick''s 1.05 m reach and the foot finished about
       0.23 m short. No contact, no change of binding energy (newcomer 1411.15 J, Owzek
       1369.05 J). Energy is recorded in `energy` rows.'
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.8 s (world 3.8 s), just after the newcomer''s 200 J kick
+      landed in their stomach, Owzek let the 100 J kick they had started at t = 2.72
+      s run on at the energy already in it, spending nothing more on it (the answer
+      owed for the first blow). They dug the standing foot in against the 0.61 m/s
+      push: 15 J, stopped within ~0.02 s and under 1 cm (y ~ 40.067, at rest by world
+      ~ 3.817 s). They brought the left forearm down across the belly: 20 J. Store
+      272 -> 237 J at t = 2.8 s, full again at t ~ 2.87 s. They said: "That''s two
+      from you. I owe you one more, and I''ll pay it." Owzek could not see the newcomer''s
+      own t = 2.8 s choice start (simultaneous poll). Outcome at bout t ~ 3.0 s (world
+      ~ 4.0 s): Owzek''s 100 J kick at the newcomer''s standing shin, started at t
+      = 2.72 s, ran to full extension and reached nothing: the newcomer had jumped
+      back (2.633 m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding
+      back), so the gap centre to centre was about 1.28 m against the kick''s 1.05
+      m reach and the foot finished about 0.23 m short. No contact, no change of binding
+      energy (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy`
+      rows.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -14675,6 +15079,10 @@ player:
     binding: 1500.0
     store: 300.0
     time: 3.465
+- energy:
+    binding: 1500.0
+    store: 300.0
+    time: 3.532
 - object:
     type: player
 - position:
@@ -14723,10 +15131,6 @@ player:
       about 1.8 m tall, no marks or tools (drawn as the base character). Always in
       conversation with the narrator (Claude), and acts in the world by talking to
       it.'
-- energy:
-    binding: 1500.0
-    store: 300.0
-    time: 3.532
 - energy:
     binding: 1481.25
     store: 300.0
@@ -14779,6 +15183,10 @@ player:
     binding: 1411.15
     store: 140.0
     time: 4.0
+- energy:
+    binding: 1411.15
+    store: 229.1
+    time: 4.099
 - position:
     time: 1.35
     x: 0.0
@@ -15039,10 +15447,6 @@ player:
     z: 0.736
 - energy:
     binding: 1411.15
-    store: 229.1
-    time: 4.099
-- energy:
-    binding: 1411.15
     store: 0.0
     time: 4.1
 - energy:
@@ -15089,6 +15493,10 @@ player:
     binding: 1326.43
     store: 87.9
     time: 4.8978
+- energy:
+    binding: 1326.43
+    store: 89.0
+    time: 4.899
 - form:
     shape: stick figure
 - position:
@@ -15121,10 +15529,6 @@ player:
     x: 0.0
     y: 1.4
     z: 0.736
-- energy:
-    binding: 1326.43
-    store: 89.0
-    time: 4.899
 - energy:
     binding: 1326.43
     store: 49.3
@@ -15165,6 +15569,10 @@ player:
     binding: 1312.59
     store: 299.1
     time: 5.2894
+- energy:
+    binding: 1312.59
+    store: 300.0
+    time: 5.2904
 - position:
     time: 2.4
     x: 0.0
@@ -15195,10 +15603,6 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- energy:
-    binding: 1312.59
-    store: 300.0
-    time: 5.2904
 - energy:
     binding: 1312.59
     store: 0.0
@@ -15235,6 +15639,10 @@ player:
     binding: 1237.97
     store: 64.7
     time: 5.4875
+- energy:
+    binding: 1237.97
+    store: 165.9
+    time: 5.6
 - position:
     time: 2.95
     x: 0.0
@@ -15266,10 +15674,6 @@ player:
     z: 1.65
 - energy:
     binding: 1237.97
-    store: 165.9
-    time: 5.6
-- energy:
-    binding: 1237.97
     store: 165.0
     time: 5.599
 - energy:
@@ -15284,6 +15688,10 @@ player:
     binding: 1237.97
     store: 0.0
     time: 5.7501
+- energy:
+    binding: 1237.97
+    store: 44.9
+    time: 5.8
 - position:
     time: 3.1
     x: 0.0
@@ -15321,10 +15729,6 @@ player:
     z: 0.736
 - energy:
     binding: 1237.97
-    store: 44.9
-    time: 5.8
-- energy:
-    binding: 1237.97
     store: 134.0
     time: 5.899
 - energy:
@@ -15335,6 +15739,10 @@ player:
     binding: 1237.97
     store: 89.9
     time: 6.0
+- energy:
+    binding: 1237.97
+    store: 134.0
+    time: 6.049
 - position:
     time: 4.6
     x: 0.0
@@ -15372,12 +15780,12 @@ player:
     z: 0.736
 - energy:
     binding: 1237.97
-    store: 134.0
-    time: 6.049
-- energy:
-    binding: 1237.97
     store: 0.0
     time: 6.0501
+- energy:
+    binding: 1237.97
+    store: 64.8
+    time: 6.1221
 - position:
     time: 4.8978
     x: 0.0
@@ -15425,12 +15833,12 @@ player:
     z: 0.736
 - energy:
     binding: 1237.97
-    store: 64.8
-    time: 6.1221
-- energy:
-    binding: 1237.97
     store: 54.8
     time: 6.1222
+- energy:
+    binding: 1237.97
+    store: 124.0
+    time: 6.199
 - position:
     time: 5.0864
     x: 0.0
@@ -15487,12 +15895,12 @@ player:
     z: 1.05
 - energy:
     binding: 1237.97
-    store: 124.0
-    time: 6.199
-- energy:
-    binding: 1237.97
     store: 124.9
     time: 6.2
+- energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.2001
 - position:
     time: 5.4974
     x: 0.0
@@ -15525,8 +15933,8 @@ player:
     z: 0.0
 - energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.2001
+    store: 134.0
+    time: 6.349
 - position:
     time: 6.0
     x: 0.0
@@ -15563,12 +15971,12 @@ player:
     z: 1.35
 - energy:
     binding: 1237.97
-    store: 134.0
-    time: 6.349
-- energy:
-    binding: 1237.97
     store: 134.9
     time: 6.35
+- energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.3501
 - position:
     time: 6.05
     x: 0.0
@@ -15581,8 +15989,8 @@ player:
     z: 1.0276
 - energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.3501
+    store: 134.0
+    time: 6.499
 - velocity:
     time: 5.75
     x: 0.0
@@ -15600,12 +16008,12 @@ player:
     z: 0.7358
 - energy:
     binding: 1237.97
-    store: 134.0
-    time: 6.499
-- energy:
-    binding: 1237.97
     store: 134.9
     time: 6.5
+- energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.5001
 - position:
     time: 6.2
     x: 0.0
@@ -15618,12 +16026,12 @@ player:
     z: 1.0001
 - energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.5001
-- energy:
-    binding: 1237.97
     store: 134.0
     time: 6.649
+- energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.65
 - velocity:
     time: 6.2
     x: 0.0
@@ -15645,8 +16053,8 @@ player:
     z: 0.45
 - energy:
     binding: 1237.97
-    store: 134.9
-    time: 6.65
+    store: 0.0
+    time: 6.6501
 - position:
     time: 6.35
     x: 0.0
@@ -15659,12 +16067,12 @@ player:
     z: 1.0
 - energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.6501
-- energy:
-    binding: 1237.97
     store: 134.0
     time: 6.799
+- energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.8
 - velocity:
     time: 6.35
     x: 0.0
@@ -15672,8 +16080,8 @@ player:
     z: 0.7358
 - energy:
     binding: 1237.97
-    store: 134.9
-    time: 6.8
+    store: 0.0
+    time: 6.8001
 - position:
     time: 6.65
     x: 0.0
@@ -15686,12 +16094,12 @@ player:
     z: 0.7358
 - energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.8001
-- energy:
-    binding: 1237.97
     store: 134.0
     time: 6.949
+- energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.95
 - velocity:
     time: 6.65
     x: 0.0
@@ -15699,12 +16107,12 @@ player:
     z: 0.7358
 - energy:
     binding: 1237.97
-    store: 134.9
-    time: 6.95
-- energy:
-    binding: 1237.97
     store: 0.0
     time: 6.9501
+- energy:
+    binding: 1237.97
+    store: 134.0
+    time: 7.099
 - position:
     time: 6.8
     x: 0.0
@@ -15712,8 +16120,8 @@ player:
     z: 1.0
 - energy:
     binding: 1237.97
-    store: 134.0
-    time: 7.099
+    store: 134.9
+    time: 7.1
 - position:
     time: 6.95
     x: 0.0
@@ -15726,25 +16134,21 @@ player:
     z: 0.7358
 - energy:
     binding: 1237.97
-    store: 134.9
-    time: 7.1
-- energy:
-    binding: 1237.97
     store: 0.0
     time: 7.1001
 - energy:
     binding: 1237.97
     store: 134.0
     time: 7.249
+- energy:
+    binding: 1237.97
+    store: 134.9
+    time: 7.25
 - velocity:
     time: 6.95
     x: 0.0
     y: -2.4761
     z: 0.7358
-- energy:
-    binding: 1237.97
-    store: 134.9
-    time: 7.25
 - energy:
     binding: 1237.97
     store: 0.0
@@ -15761,6 +16165,10 @@ player:
     binding: 1237.97
     store: 73.3
     time: 7.4001
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 7.652
 - position:
     time: 7.1
     x: 0.0
@@ -15769,24 +16177,20 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 7.652
-- energy:
-    binding: 1237.97
-    store: 300.0
     time: 9.1779
 - energy:
     binding: 1237.97
     store: 300.0
     time: 15.4001
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 17.6223
 - velocity:
     time: 7.1
     x: 0.0
     y: -1.9017
     z: 0.7358
-- energy:
-    binding: 1237.97
-    store: 300.0
-    time: 17.6223
 - energy:
     binding: 1237.97
     store: 300.0
@@ -15803,6 +16207,10 @@ player:
     binding: 1237.97
     store: 300.0
     time: 28.7112
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 32.9335
 - position:
     time: 7.25
     x: 0.0
@@ -15811,24 +16219,20 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 32.9335
-- energy:
-    binding: 1237.97
-    store: 300.0
     time: 33.1336
 - energy:
     binding: 1237.97
     store: 300.0
     time: 33.3336
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 33.5337
 - velocity:
     time: 7.25
     x: 0.0
     y: -1.0495
     z: 0.7358
-- energy:
-    binding: 1237.97
-    store: 300.0
-    time: 33.5337
 - energy:
     binding: 1237.97
     store: 300.0
@@ -15845,6 +16249,10 @@ player:
     binding: 1237.97
     store: 300.0
     time: 80.2005
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 80.5605
 - position:
     time: 7.4
     x: 0.0
@@ -15853,24 +16261,20 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 80.5605
-- energy:
-    binding: 1237.97
-    store: 300.0
     time: 81.1918
 - energy:
     binding: 1237.97
     store: 300.0
     time: 81.1998
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 81.2398
 - velocity:
     time: 7.4
     x: 0.0
     y: -1.0495
     z: 0.0
-- energy:
-    binding: 1237.97
-    store: 300.0
-    time: 81.2398
 - energy:
     binding: 1237.97
     store: 300.0
@@ -15887,6 +16291,10 @@ player:
     binding: 1237.97
     store: 300.0
     time: 124.7165
+- energy:
+    binding: 1237.97
+    store: 300.0
+    time: 124.7167
 - position:
     time: 7.4001
     x: 0.0
@@ -15895,7 +16303,7 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 124.7167
+    time: 124.7168
 - velocity:
     time: 7.4001
     x: 0.0
@@ -15904,7 +16312,7 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 124.7168
+    time: 124.7169
 player_check_in_1:
 - object:
     type: event
@@ -16086,39 +16494,6 @@ player_check_in_13:
     type: event
 - outcome:
     progress: complete
-    value: 'Since t = 3.8 s the player had landed at bout t = 3.9 s (world 4.9 s,
-      y 38.872) and, keeping to their standing intent to keep moving, hopped straight
-      on (landing 20.3 J, hop 20.3 J, v_z 0.736 m/s): store 89.9 -> 49.3 J, still
-      1.329 m/s toward +y, airborne until t = 4.05 s. Owzek had landed at the same
-      instant, stopped planted at y 39.510 and launched a 100 J kick at the player''s
-      shin, saying "This is the first one." At bout t = 4.0 s (world 5.0 s), in the
-      air at y ~ 39.005 with the foot coming (0.125 m along its path, gap 0.505 m),
-      store ~ 139.3 J, the player chose to take the shin hit, brought the right (punching)
-      hand back up to guard (10 J, store 139.3 -> 129.3 J at t = 4.0001 s), to skid
-      to a stop at the next ground contact, and to prepare a left punch, charging
-      it and releasing it when the store is full. The player could not see Owzek''s
-      own t = 4.0 s choice (simultaneous poll). Landed at bout t = 4.05 s (world 5.05
-      s) at y 39.071: store 129.3 + 45 refill = 174.3 J; landing 20.3 J, braked to
-      a stop 1/2 * 75 * 1.3287^2 = 66.2 J -> 87.8 J; stopped, braced, gap 0.439 m.
-      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
-      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
-      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
-      The player was braced (planted on the stop), so the whole body (75 kg) took
-      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
-      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
-      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
-      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
-      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
-      the hit costs nothing (for now). The player dug in against the push at the same
-      ground contact: 1/2 * 75 * 0.335^2 = 4.2 J (store 111.6 -> 107.4 J), stopped
-      within ~0.01 s and under 2 mm (y 39.070, at rest by world ~5.0864 s). Owzek
-      said: "That''s the first one. I''ve written the second and the third down, and
-      I''ll pay them both." At t = 4.2 s (world 5.2 s): standing at y 39.070, right
-      hand up in guard, the left punch charging, store ~ 218.6 J (full at t ~ 4.29
-      s, when the punch is to be released), binding 1312.59 J; gap 0.440 m. Energy
-      is recorded in `energy` rows, the contact in `collision` rows.'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken lines as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): since
@@ -16155,6 +16530,39 @@ player_check_in_13:
       left punch charging, store ~ 218.6 J (full at t ~ 4.29 s, when the punch is
       to be released), binding 1312.59 J; gap 0.440 m. Energy is recorded in `energy`
       rows, the contact in `collision` rows.'
+- outcome:
+    progress: complete
+    value: 'Since t = 3.8 s the player had landed at bout t = 3.9 s (world 4.9 s,
+      y 38.872) and, keeping to their standing intent to keep moving, hopped straight
+      on (landing 20.3 J, hop 20.3 J, v_z 0.736 m/s): store 89.9 -> 49.3 J, still
+      1.329 m/s toward +y, airborne until t = 4.05 s. Owzek had landed at the same
+      instant, stopped planted at y 39.510 and launched a 100 J kick at the player''s
+      shin, saying "This is the first one." At bout t = 4.0 s (world 5.0 s), in the
+      air at y ~ 39.005 with the foot coming (0.125 m along its path, gap 0.505 m),
+      store ~ 139.3 J, the player chose to take the shin hit, brought the right (punching)
+      hand back up to guard (10 J, store 139.3 -> 129.3 J at t = 4.0001 s), to skid
+      to a stop at the next ground contact, and to prepare a left punch, charging
+      it and releasing it when the store is full. The player could not see Owzek''s
+      own t = 4.0 s choice (simultaneous poll). Landed at bout t = 4.05 s (world 5.05
+      s) at y 39.071: store 129.3 + 45 refill = 174.3 J; landing 20.3 J, braked to
+      a stop 1/2 * 75 * 1.3287^2 = 66.2 J -> 87.8 J; stopped, braced, gap 0.439 m.
+      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
+      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
+      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
+      The player was braced (planted on the stop), so the whole body (75 kg) took
+      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
+      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
+      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
+      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
+      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
+      the hit costs nothing (for now). The player dug in against the push at the same
+      ground contact: 1/2 * 75 * 0.335^2 = 4.2 J (store 111.6 -> 107.4 J), stopped
+      within ~0.01 s and under 2 mm (y 39.070, at rest by world ~5.0864 s). Owzek
+      said: "That''s the first one. I''ve written the second and the third down, and
+      I''ll pay them both." At t = 4.2 s (world 5.2 s): standing at y 39.070, right
+      hand up in guard, the left punch charging, store ~ 218.6 J (full at t ~ 4.29
+      s, when the punch is to be released), binding 1312.59 J; gap 0.440 m. Energy
+      is recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -18965,10 +19373,63 @@ player_check_in_44:
 player_check_in_45:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 22 (text chat). At bout t = 123.7168 s (world 124.7168
+      s), the player''s check-in as their own message lands: Text-chat message from
+      the player (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration; to Dolris, Instes and Anhes) sent at t =
+      123.7168 s (world 124.7168 s): "who would like to plant the how tree? This object
+      is intrinsically linked to the tower(s) and carries the meaning behind the towers."
+      Owzek is setting off toward the counting house. The player waits for answers;
+      no movement, nothing spent. At t = 123.7169 s, all at once: Dolris (she sends
+      at once): Text-chat message from Dolris (thread "planting the how tree"; instant
+      proximity text chat, not speech: no syllables, no duration) sent at t = 123.7169
+      s (world 124.7169 s): "I''d like to plant it. The Towers are what we built;
+      the tree is why, and the why is what I''m here to learn. I''d plant it on the
+      commons beside my weighing stone, between the Towers and the table, so anything
+      taken from them is weighed in its shade. A plain trunk, one branch for each
+      reason a Tower stands, and a tag on every branch, left blank until I can say
+      what that reason is worth. My number''s ready if others want it too." Instes
+      (she sends at once): Text-chat message from Instes (thread "planting the how
+      tree"; instant proximity text chat, not speech: no syllables, no duration) sent
+      at t = 123.7169 s (world 124.7169 s): "I''d like to plant it. I''d set it in
+      my yard beside the reading ground, at the foot of the Towers, and grow it from
+      salvage: each beam that wears out of a Tower goes in as root, so the tree keeps
+      the reason it was built. I''ll keep pruning it and regrafting it so it changes
+      as the Towers change, never finished, never lost." Anhes (he sends at once,
+      in the thread): Text-chat message from Anhes (thread "planting the how tree";
+      instant proximity text chat, not speech: no syllables, no duration) sent at
+      t = 123.7169 s (world 124.7169 s): "I''d like to plant it, if no one wants it
+      more. I''d plant it on the straight path between my Loom and the oldest Tower,
+      so anyone walking north passes through why before they reach what. Its roots
+      would be gold thread, running under the path to each Tower''s base, and every
+      branch would be a ''how'' you can follow back down to the meaning it grew from."
+      The player (at x 0, y 33.9651) is 9.63 m from Dolris, 9.63 m from Instes and
+      13.53 m from Anhes, all within the strict 20 m earshot, so the player receives
+      all three replies. Earshot is now 20 m, strict (the user''s rule from this point
+      on): a text-chat message reaches exactly those within 20 m of the sender at
+      the instant it is sent, with no leeway (anyone beyond 20 m does not receive
+      it); messages are still instant, with no speaking duration and no reaction delay,
+      land in time order, and are threaded per topic. At t = 123.7169 s the widest
+      gap between any two of the five is 15.00 m (Dolris to Instes across the sparring
+      ground); Anhes is 13.53 m from the player; Owzek, walking, is 7.51 m from Dolris,
+      7.51 m from Instes and 7.80 m from Anhes; so every message reaches all five.
+      The player''s next check-in is at t = 123.7169 s (world 124.7169 s), on receiving
+      the replies; their decision is pending. Energy is recorded in `energy` rows.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 124.71679999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.7168
+- pending_resolution:
+    answers: '["player_check_in_45 resolved (bout t = 123.7168 s): waits for answers.
+      Rows written."]'
+    is_checkpoint: false
+    time: 124.7168
 - description:
     time: 125.0
     value: 'The player''s forty-fifth check-in in the sparring bout: standing still
@@ -18994,11 +19455,68 @@ player_check_in_45:
       so every message reaches all five. The player takes in their surroundings and
       may act (send a message, move, or wait). Bout time t = 123.7168 s (world time
       124.7168 s).'
+- event_state:
+    time: 124.7167
+    value: planned
 - event:
     duration: 0.0001
     start_time: 124.7167
 - event_state:
-    time: 124.7167
+    time: 124.7168
+    value: complete
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_46:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71690000000001
+- description:
+    time: 125.0
+    value: 'The player''s forty-sixth check-in in the sparring bout: standing still
+      at y 33.9651 on the sparring ground, feet down, arms down. Perceived since their
+      last check-in: the three replies, all at t = 123.7169 s: Dolris (she sends at
+      once): Text-chat message from Dolris (thread "planting the how tree"; instant
+      proximity text chat, not speech: no syllables, no duration) sent at t = 123.7169
+      s (world 124.7169 s): "I''d like to plant it. The Towers are what we built;
+      the tree is why, and the why is what I''m here to learn. I''d plant it on the
+      commons beside my weighing stone, between the Towers and the table, so anything
+      taken from them is weighed in its shade. A plain trunk, one branch for each
+      reason a Tower stands, and a tag on every branch, left blank until I can say
+      what that reason is worth. My number''s ready if others want it too." Instes
+      (she sends at once): Text-chat message from Instes (thread "planting the how
+      tree"; instant proximity text chat, not speech: no syllables, no duration) sent
+      at t = 123.7169 s (world 124.7169 s): "I''d like to plant it. I''d set it in
+      my yard beside the reading ground, at the foot of the Towers, and grow it from
+      salvage: each beam that wears out of a Tower goes in as root, so the tree keeps
+      the reason it was built. I''ll keep pruning it and regrafting it so it changes
+      as the Towers change, never finished, never lost." Anhes (he sends at once,
+      in the thread): Text-chat message from Anhes (thread "planting the how tree";
+      instant proximity text chat, not speech: no syllables, no duration) sent at
+      t = 123.7169 s (world 124.7169 s): "I''d like to plant it, if no one wants it
+      more. I''d plant it on the straight path between my Loom and the oldest Tower,
+      so anyone walking north passes through why before they reach what. Its roots
+      would be gold thread, running under the path to each Tower''s base, and every
+      branch would be a ''how'' you can follow back down to the meaning it grew from.".
+      Paused at t = 123.7169 s with all five check-ins pending (Owzek''s arrival and
+      the build are not yet recorded; no one has been chosen to plant the how tree).
+      Earshot is now 20 m, strict (the user''s rule from this point on): a text-chat
+      message reaches exactly those within 20 m of the sender at the instant it is
+      sent, with no leeway (anyone beyond 20 m does not receive it); messages are
+      still instant, with no speaking duration and no reaction delay, land in time
+      order, and are threaded per topic. At t = 123.7169 s the widest gap between
+      any two of the five is 15.00 m (Dolris to Instes across the sparring ground);
+      Anhes is 13.53 m from the player; Owzek, walking, is 7.51 m from Dolris, 7.51
+      m from Instes and 7.80 m from Anhes; so every message reaches all five. The
+      player takes in their surroundings and may act (send a message, move, or wait).
+      Bout time t = 123.7169 s (world time 124.7169 s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7168
+- event_state:
+    time: 124.7168
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -19506,6 +20024,7 @@ simulation_clock:
 - world_clock: 81.0707
 - world_clock: 3.8000000000000003
 - world_clock: 6.0
+- world_clock: 124.7168
 - world_clock: 39.3115
 - world_clock: 33.7327
 - world_clock: 124.7162
@@ -19539,6 +20058,7 @@ simulation_clock:
 - world_clock: 81.2218
 - world_clock: 17.6223
 - world_clock: 124.71679999999999
+- world_clock: 124.71690000000001
 - world_clock: 5.4
 - world_clock: 23.599999999999998
 - world_clock: 5.6000000000000005

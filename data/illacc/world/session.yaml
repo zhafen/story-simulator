@@ -8625,7 +8625,8 @@ instes_check_in_30:
       the ground every beam the ground will one day take back. My proposal stands
       ready \u2014 a new ring of beams widening the oldest base, Owzek counting it
       as repayment, growth on top as new debt. When the tag is hung, I will come and
-      read it.\"\n\ncontinue: instes"]'
+      read it.\"\n\ncontinue: instes", "instes_check_in_30 resolved; outcome, event_state
+      complete and any speech rows written."]'
     is_checkpoint: false
     time: 264.41589999999997
 - event_state:
@@ -8636,6 +8637,19 @@ instes_check_in_30:
 - description:
     time: 264.1747
     value: 'instes''s check-in 30: instes takes in the surroundings and may act.'
+- involved_entity: instes
+instes_check_in_31:
+- event:
+    duration: 0.2124
+    start_time: 264.41589999999997
+- object:
+    type: event
+- description:
+    time: 264.41589999999997
+    value: 'instes''s check-in 31: instes takes in the surroundings and may act.'
+- event_state:
+    time: 264.41589999999997
+    value: planned
 - involved_entity: instes
 instes_check_in_4:
 - object:
@@ -9397,11 +9411,23 @@ owzek:
     y: 39.91
     z: 0.45
 - speech:
+    heard_by: player anhes dolris instes
+    start_time: 264.4231
+    text: A break is owed me, then, and I will not pretend otherwise. The thread is
+      good — when the tag hangs, bring it to my desk and I will count the beams as
+      repayment against it.
+    thread: main
+- speech:
     duration: 2.0
     heard: You've step
     heard_by: dolris instes anhes player
     start_time: 3.0
     text: You've stepped in. I'm ready to answer.
+- position:
+    time: 264.4231
+    x: -6.975
+    y: 2.4
+    z: 1.0
 - speech:
     duration: 2.889
     heard: That
@@ -9421,6 +9447,11 @@ owzek:
     start_time: 4.0
     text: That one missed, so I still owe you both. Get your breath back. When you
       come in again, or I come to you, I'll pay them at full weight.
+- velocity:
+    time: 264.4231
+    x: 0.9899
+    y: 0.9899
+    z: 0.0
 - speech:
     duration: 1.111
     heard: The fi
@@ -9871,16 +9902,6 @@ owzek:
     x: 0.0
     y: 39.4363
     z: 1.35
-- position:
-    time: 230.2403
-    x: -6.975
-    y: 2.4
-    z: 1.0
-- velocity:
-    time: 230.2403
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
@@ -13679,14 +13700,47 @@ owzek_check_in_59:
 - event:
     duration: 0.2483
     start_time: 264.1747
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.4230 s (world 264.4230 s), Owzek''s check-in, standing
+      at the north end of the row 3 m east of the Open Slate''s middle (x -6.9750,
+      y 2.4000, facing west), having received the player''s main-thread message (t
+      = 263.1748 s) and Anhes''s, Dolris''s and Instes''s (t = 263.3854-263.4160 s):
+      Owzek closes the red ledger they hold (their ledger- desk is not here; it stands
+      in the counting-house about 6 m west, behind the Open Slate wall) and tucks
+      it under their arm, then turns toward the player and gives a small nod: their
+      place in the rotation is the player''s to give. At t = 263.4231 s (world 264.4231
+      s) they send, to everyone, a text-chat message in the main thread (instant proximity
+      text chat: no syllables, no duration): "A break is owed me, then, and I will
+      not pretend otherwise. The thread is good — when the tag hangs, bring it to
+      my desk and I will count the beams as repayment against it." It is received
+      by the player (1.20 m), Anhes (2.40 m), Dolris (3.60 m) and Instes (4.80 m):
+      everyone is within the strict 20 m earshot. Then, from t = 263.4231 s, brass
+      stylus tucked through the chain at their collar, they take one ordinary step
+      back out of the row toward the door side (north-east), 0.7 m at walking pace,
+      1.4 m/s (velocity x 0.9899, y 0.9899 m/s), 0.5 s, planned to end at x -6.4800,
+      y 2.8950 at t = 263.9231 s (only the start of the step is recorded so far).
+      No route around the wall is planned; they keep polling and may carry on toward
+      the stool by the counting- house door at a later check-in. Walking cost is negligible:
+      the store stays full (300 J).'
+- pending_resolution:
+    answers: '["I close my red ledger and set it under my arm, then turn toward the
+      player and give a small nod: my place in the rotation is theirs to take. \"A
+      break is owed me, then, and I will not pretend otherwise. The thread is good
+      \u2014 when the tag hangs, bring it to my desk and I will count the beams as
+      repayment against it.\"\n\nI step back from my ledger-desk toward the stool
+      by the door, brass stylus tucked through the chain at my collar.\n\ncontinue:
+      owzek"]'
+    is_checkpoint: false
+    time: 264.42299999999994
+- event_state:
+    time: 264.42299999999994
+    value: complete
 - object:
     type: event
 - description:
     time: 264.1747
     value: 'owzek''s check-in 59: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 264.1747
-    value: planned
 - involved_entity: owzek
 owzek_check_in_6:
 - object:
@@ -19010,10 +19064,11 @@ simulation_clock:
 - world_clock: 203.1095
 - world_clock: 264.41589999999997
 - world_clock: 264.3853
-- world_clock: 261.0687
 - world_clock: 238.35250000000002
+- world_clock: 261.0687
 - world_clock: 238.3525
 - world_clock: 257.2097
+- world_clock: 264.42299999999994
 - world_clock: 264.1747
 - world_clock: 264.17470000000003
 - world_clock: 264.40360000000004

@@ -11407,6 +11407,17 @@ instes_check_in_30:
       read it.\"\n\ncontinue: instes"]'
     is_checkpoint: false
     time: 264.41589999999997
+- pending_resolution:
+    answers: '["My hands rest on the trowel''s flat, sliding it once along the hem
+      of my smock, and I turn my body toward the Open Slate and the How Tree''s direction
+      without stepping out of my room.\n\n\"The debt has a shape I know: a Tower owes
+      the ground every beam the ground will one day take back. My proposal stands
+      ready \u2014 a new ring of beams widening the oldest base, Owzek counting it
+      as repayment, growth on top as new debt. When the tag is hung, I will come and
+      read it.\"\n\ncontinue: instes", "instes_check_in_30 resolved; outcome, event_state
+      complete and any speech rows written."]'
+    is_checkpoint: false
+    time: 264.41589999999997
 - event_state:
     time: 264.1747
     value: planned
@@ -11418,6 +11429,19 @@ instes_check_in_30:
 - event_state:
     time: 264.41589999999997
     value: complete
+- involved_entity: instes
+instes_check_in_31:
+- event:
+    duration: 0.2124
+    start_time: 264.41589999999997
+- object:
+    type: event
+- description:
+    time: 264.41589999999997
+    value: 'instes''s check-in 31: instes takes in the surroundings and may act.'
+- event_state:
+    time: 264.41589999999997
+    value: planned
 - involved_entity: instes
 instes_check_in_4:
 - object:
@@ -12336,6 +12360,13 @@ owzek:
     y: 39.91
     z: 0.45
 - speech:
+    heard_by: player anhes dolris instes
+    start_time: 264.4231
+    text: A break is owed me, then, and I will not pretend otherwise. The thread is
+      good — when the tag hangs, bring it to my desk and I will count the beams as
+      repayment against it.
+    thread: main
+- speech:
     duration: 2.0
     heard: You've step
     heard_by: dolris instes anhes player
@@ -12344,6 +12375,11 @@ owzek:
 - description: 'Owzek, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: owing and verzek
     (Dutch, "to insure").'
+- position:
+    time: 0.0
+    x: 9.0
+    y: 1.875
+    z: 0.0
 - speech:
     duration: 2.889
     heard: That
@@ -12363,6 +12399,11 @@ owzek:
     start_time: 4.0
     text: That one missed, so I still owe you both. Get your breath back. When you
       come in again, or I come to you, I'll pay them at full weight.
+- velocity:
+    time: 1.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -12651,11 +12692,6 @@ owzek:
     type: god
 - position:
     time: 0.0
-    x: 9.0
-    y: 1.875
-    z: 0.0
-- position:
-    time: 0.0
     x: -13.0
     y: 6.0
     z: 0.0
@@ -12693,6 +12729,11 @@ owzek:
     time: 1.8
     x: 0.0
     y: 41.862
+    z: 1.0
+- position:
+    time: 1.95
+    x: 0.0
+    y: 41.562
     z: 1.0
 - spatial_configuration:
     time: 1.0
@@ -13055,10 +13096,10 @@ owzek:
 
       .......sstssss......'
 - velocity:
-    time: 1.0
+    time: 1.2
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: -1.587
+    z: 0.736
 - collision:
     body_part: belly
     damage: 112.2
@@ -13149,14 +13190,14 @@ owzek:
       and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
       his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
 - position:
-    time: 1.95
-    x: 0.0
-    y: 41.562
-    z: 1.0
-- position:
     time: 2.1
     x: 0.0
     y: 41.262
+    z: 1.0
+- position:
+    time: 2.25
+    x: 0.0
+    y: 40.962
     z: 1.0
 - sexual_orientation:
     time: 0.0
@@ -13389,11 +13430,6 @@ owzek:
 
       ......sssss.........'
 - velocity:
-    time: 1.2
-    x: 0.0
-    y: -1.587
-    z: 0.736
-- velocity:
     time: 1.35
     x: 0.0
     y: -2.0
@@ -13415,6 +13451,11 @@ owzek:
     z: 0.736
 - velocity:
     time: 1.95
+    x: 0.0
+    y: -2.0
+    z: 0.736
+- velocity:
+    time: 2.1
     x: 0.0
     y: -2.0
     z: 0.736
@@ -13478,11 +13519,6 @@ owzek:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
 - position:
-    time: 2.25
-    x: 0.0
-    y: 40.962
-    z: 1.0
-- position:
     time: 2.4
     x: 0.0
     y: 40.662
@@ -13492,11 +13528,16 @@ owzek:
     x: 0.0
     y: 40.362
     z: 1.0
+- position:
+    time: 2.7
+    x: 0.0
+    y: 40.062
+    z: 1.0
 - sprite:
     palette: k=#111111
     pixels: ..k.. .kkk. k.k.k ..k.. .k.k.
 - velocity:
-    time: 2.1
+    time: 2.25
     x: 0.0
     y: -2.0
     z: 0.736
@@ -13539,20 +13580,15 @@ owzek:
 - memory:
     content: My name is Owzek, from owing and verzek.
 - position:
-    time: 2.7
-    x: 0.0
-    y: 40.062
-    z: 1.0
-- position:
     time: 2.889
     x: 0.0
     y: 40.062
     z: 1.0
-- velocity:
-    time: 2.25
+- position:
+    time: 3.817
     x: 0.0
-    y: -2.0
-    z: 0.736
+    y: 40.067
+    z: 1.0
 - velocity:
     time: 2.4
     x: 0.0
@@ -13563,6 +13599,11 @@ owzek:
     x: 0.0
     y: -2.0
     z: 0.736
+- velocity:
+    time: 2.7
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - collision:
     body_part: foot
     damage: 19.59
@@ -13598,11 +13639,6 @@ owzek:
 
       '
 - position:
-    time: 3.817
-    x: 0.0
-    y: 40.067
-    z: 1.0
-- position:
     time: 4.6
     x: 0.0
     y: 40.067
@@ -13612,15 +13648,20 @@ owzek:
     x: 0.0
     y: 39.788
     z: 1.0
-- velocity:
-    time: 2.7
+- position:
+    time: 4.8
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 39.695
+    z: 1.025
 - velocity:
     time: 2.889
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 3.8
+    x: 0.0
+    y: 0.61
     z: 0.0
 - collision:
     body_part: face
@@ -13656,15 +13697,10 @@ owzek:
     meaning: being in debt
     word: owing
 - position:
-    time: 4.8
+    time: 4.8978
     x: 0.0
-    y: 39.695
-    z: 1.025
-- velocity:
-    time: 3.8
-    x: 0.0
-    y: 0.61
-    z: 0.0
+    y: 39.513
+    z: 1.002
 - velocity:
     time: 3.817
     x: 0.0
@@ -13672,6 +13708,11 @@ owzek:
     z: 0.0
 - velocity:
     time: 4.6
+    x: 0.0
+    y: -1.86
+    z: 0.736
+- velocity:
+    time: 4.75
     x: 0.0
     y: -1.86
     z: 0.736
@@ -13701,20 +13742,20 @@ owzek:
     meaning: fragment of verzekeren, "to insure"
     word: verzek
 - position:
-    time: 4.8978
+    time: 4.9
     x: 0.0
-    y: 39.513
-    z: 1.002
-- velocity:
-    time: 4.75
-    x: 0.0
-    y: -1.86
-    z: 0.736
+    y: 39.51
+    z: 1.0
 - velocity:
     time: 4.8978
     x: 0.0
     y: -1.329
     z: -0.714
+- velocity:
+    time: 4.9
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
@@ -13724,31 +13765,12 @@ owzek:
     store: 295.0
     time: 5.8001
 - position:
-    time: 4.9
-    x: 0.0
-    y: 39.51
-    z: 1.0
-- position:
     time: 5.2
     x: 0.0
     y: 39.51
     z: 1.0
-- velocity:
-    time: 4.9
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 5.8057
 - position:
     time: 5.35
-    x: 0.0
-    y: 39.5863
-    z: 1.0
-- position:
-    time: 5.3731
     x: 0.0
     y: 39.5863
     z: 1.0
@@ -13757,25 +13779,25 @@ owzek:
     x: 0.0
     y: 0.5086
     z: 0.7358
-- velocity:
-    time: 5.35
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 6.0
+    time: 5.8057
+- position:
+    time: 5.3731
+    x: 0.0
+    y: 39.5863
+    z: 1.0
 - position:
     time: 5.3831
     x: 0.0
     y: 39.589
     z: 1.0
-- position:
-    time: 5.6001
+- velocity:
+    time: 5.35
     x: 0.0
-    y: 39.5891
-    z: 1.0001
+    y: 0.0
+    z: 0.0
 - velocity:
     time: 5.3731
     x: 0.0
@@ -13784,7 +13806,12 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 6.2
+    time: 6.0
+- position:
+    time: 5.6001
+    x: 0.0
+    y: 39.5891
+    z: 1.0001
 - position:
     time: 5.75
     x: 0.0
@@ -13795,20 +13822,20 @@ owzek:
     x: 0.0
     y: 0.0
     z: 0.0
-- velocity:
-    time: 5.6001
-    x: 0.0
-    y: 0.7248
-    z: 0.7358
 - character_energy:
     binding: 1112.02
-    store: 290.0
-    time: 6.2001
+    store: 300.0
+    time: 6.2
 - position:
     time: 124.7168
     x: 0.0
     y: 39.6977
     z: 1.0
+- velocity:
+    time: 5.6001
+    x: 0.0
+    y: 0.7248
+    z: 0.7358
 - velocity:
     time: 5.75
     x: 0.0
@@ -13816,8 +13843,8 @@ owzek:
     z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 300.0
-    time: 6.2112
+    store: 290.0
+    time: 6.2001
 - position:
     time: 147.6697
     x: -9.5
@@ -13831,7 +13858,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 7.4
+    time: 6.2112
 - position:
     time: 167.6697
     x: -9.5
@@ -13845,7 +13872,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 9.1779
+    time: 7.4
 - position:
     time: 203.1095
     x: 0.0
@@ -13859,7 +13886,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 15.4001
+    time: 9.1779
 - position:
     time: 203.1098
     x: 0.0
@@ -13869,6 +13896,20 @@ owzek:
     time: 203.1095
     x: 0.0
     y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 15.4001
+- position:
+    time: 217.5501
+    x: -4.55
+    y: 20.0
+    z: 1.0
+- velocity:
+    time: 203.1098
+    x: -0.3151
+    y: -1.3641
     z: 0.0
 - collision:
     body_part: chest
@@ -13884,24 +13925,6 @@ owzek:
     store: 300.0
     time: 17.6223
 - velocity:
-    time: 203.1098
-    x: -0.3151
-    y: -1.3641
-    z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 18.5112
-- position:
-    time: 217.5501
-    x: -4.55
-    y: 20.0
-    z: 1.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 23.4001
-- velocity:
     time: 217.5501
     x: -0.1911
     y: -1.3869
@@ -13909,9 +13932,27 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 23.6
+    time: 18.5112
 - position:
     time: 230.2403
+    x: -6.975
+    y: 2.4
+    z: 1.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 23.4001
+- velocity:
+    time: 230.2403
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 23.6
+- position:
+    time: 264.4231
     x: -6.975
     y: 2.4
     z: 1.0
@@ -13920,9 +13961,9 @@ owzek:
     store: 290.0
     time: 23.6001
 - velocity:
-    time: 230.2403
-    x: 0.0
-    y: 0.0
+    time: 264.4231
+    x: 0.9899
+    y: 0.9899
     z: 0.0
 - character_energy:
     binding: 1112.02
@@ -18429,14 +18470,50 @@ owzek_check_in_59:
 - event:
     duration: 0.2483
     start_time: 264.1747
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.4230 s (world 264.4230 s), Owzek''s check-in, standing
+      at the north end of the row 3 m east of the Open Slate''s middle (x -6.9750,
+      y 2.4000, facing west), having received the player''s main-thread message (t
+      = 263.1748 s) and Anhes''s, Dolris''s and Instes''s (t = 263.3854-263.4160 s):
+      Owzek closes the red ledger they hold (their ledger- desk is not here; it stands
+      in the counting-house about 6 m west, behind the Open Slate wall) and tucks
+      it under their arm, then turns toward the player and gives a small nod: their
+      place in the rotation is the player''s to give. At t = 263.4231 s (world 264.4231
+      s) they send, to everyone, a text-chat message in the main thread (instant proximity
+      text chat: no syllables, no duration): "A break is owed me, then, and I will
+      not pretend otherwise. The thread is good — when the tag hangs, bring it to
+      my desk and I will count the beams as repayment against it." It is received
+      by the player (1.20 m), Anhes (2.40 m), Dolris (3.60 m) and Instes (4.80 m):
+      everyone is within the strict 20 m earshot. Then, from t = 263.4231 s, brass
+      stylus tucked through the chain at their collar, they take one ordinary step
+      back out of the row toward the door side (north-east), 0.7 m at walking pace,
+      1.4 m/s (velocity x 0.9899, y 0.9899 m/s), 0.5 s, planned to end at x -6.4800,
+      y 2.8950 at t = 263.9231 s (only the start of the step is recorded so far).
+      No route around the wall is planned; they keep polling and may carry on toward
+      the stool by the counting- house door at a later check-in. Walking cost is negligible:
+      the store stays full (300 J).'
+- pending_resolution:
+    answers: '["I close my red ledger and set it under my arm, then turn toward the
+      player and give a small nod: my place in the rotation is theirs to take. \"A
+      break is owed me, then, and I will not pretend otherwise. The thread is good
+      \u2014 when the tag hangs, bring it to my desk and I will count the beams as
+      repayment against it.\"\n\nI step back from my ledger-desk toward the stool
+      by the door, brass stylus tucked through the chain at my collar.\n\ncontinue:
+      owzek"]'
+    is_checkpoint: false
+    time: 264.42299999999994
+- event_state:
+    time: 264.1747
+    value: planned
 - object:
     type: event
 - description:
     time: 264.1747
     value: 'owzek''s check-in 59: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 264.1747
-    value: planned
+    time: 264.42299999999994
+    value: complete
 - involved_entity: owzek
 owzek_check_in_6:
 - object:
@@ -25879,10 +25956,11 @@ simulation_clock:
 - world_clock: 203.1095
 - world_clock: 264.41589999999997
 - world_clock: 264.3853
-- world_clock: 261.0687
 - world_clock: 238.35250000000002
+- world_clock: 261.0687
 - world_clock: 238.3525
 - world_clock: 257.2097
+- world_clock: 264.42299999999994
 - world_clock: 264.1747
 - world_clock: 264.17470000000003
 - world_clock: 264.40360000000004

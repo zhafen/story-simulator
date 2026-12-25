@@ -1,4 +1,4 @@
-"""Read a save's full history into what the world viewer's chat and registry-log views show.
+"""Read a save's full history into what the world viewer's chat and event views show.
 
 Spoken lines are not their own component yet: they are quoted inside
 check-in `outcome` prose, each planned line followed by its syllable
@@ -187,17 +187,90 @@ def _mark_cutoffs(lines: list[dict], texts: list[tuple[float, str]], ids: dict[s
                     r["heard"] = frag
 
 
+EPS = 1e-4  # world times are written with float noise (104.30300000000001 vs 104.303)
+
+
+def event_spans(history: dict[str, list[dict]]) -> dict[str, tuple[float, float, set[str], set[str]]]:
+    """Return each event's world-time span (start, start + duration), the entities it involves, and those its rows name.
+
+    A check-in (`NAME_check_in_N`) also involves its owner, whose rows its
+    resolution writes, whether or not an `involved_entity` row names them.
+    Named entities are the other entity ids written in the event's own rows
+    (its description, outcome, resolution notes), such as a thing it made.
+
+    Components
+    ----------
+    - how: How does the viewer know when each event ran and which entities it touched?
+    - how_parent: scripts.world_viewer_timeline.registry_log
+    """
+    ids, spans = set(history), {}
+    for alias, rows in history.items():
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        if not ev:
+            continue
+        start = float(ev[-1]["start_time"])
+        involved = {r["involved_entity"] for r in rows if isinstance(r.get("involved_entity"), str)}
+        if "_check_in_" in alias:
+            involved.add(alias.split("_check_in_")[0])
+        named = (set(re.findall(r"[A-Za-z0-9_]+", json.dumps(rows, default=str))) & ids) - involved - {alias}
+        spans[alias] = (start, start + float(ev[-1].get("duration") or 0), involved, named)
+    return spans
+
+
+def owning_event(alias: str, t: float | None, spans: dict[str, tuple[float, float, set[str], set[str]]]) -> str | None:
+    """Return the event a row of `alias` at world time `t` belongs to, or None if none can be told.
+
+    The rule, best key first:
+    1. A row on an event entity is that event's own: the one explicit link
+       the save records (no other row names the event that wrote it).
+    2. Else an event that involves the row's entity and whose span holds its
+       time (to within EPS): the one ending at that time first (a check-in's
+       resolution writes its rows at its end, when the next only begins),
+       then the shortest (a check-in rather than the bout around it), then
+       by id.
+    3. Else the same among events whose own rows name the entity's id (a
+       thing a check-in made, which it doesn't list as involved).
+    4. Else, if the time falls in a gap between events involving the entity,
+       the last of them to end before it: its resolution laid out what
+       happens until the entity's next event (a hop's positions between
+       polls).
+    A row with no time, or none of these, is None (the Unplaced card).
+
+    Components
+    ----------
+    - how: How is each registry row matched to the event that wrote it?
+    - how_parent: scripts.world_viewer_timeline.registry_log
+    """
+    if alias in spans:
+        return alias
+    if t is None:
+        return None
+    for k in (2, 3):
+        hits = [(abs(end - t) > EPS, end - start, e) for e, (start, end, *sets) in spans.items()
+                if alias in sets[k - 2] and start - EPS <= t <= end + EPS]
+        if hits:
+            return min(hits)[2]
+    mine = [(start, end, e) for e, (start, end, inv, _) in spans.items() if alias in inv]
+    before = [(end, e) for start, end, e in mine if end < t]
+    if before and any(start > t for start, _, _ in mine):
+        return max(before)[1]
+    return None
+
+
 def registry_log(history: dict[str, list[dict]]) -> str:
-    """Return every history row as [entity, component, time or None, fields], gzipped and base64'd for the page.
+    """Return every history row as [entity, component, time or None, fields, event or None], gzipped and base64'd for the page.
 
     The page inflates it with the browser's own DecompressionStream, which
     keeps the page several times smaller than the rows as plain JSON.
     Sprite pixel grids are replaced by their size, being unreadable as text.
+    Each row's event is the one `owning_event` places it in, which the
+    Events tab shows it under.
 
     Components
     ----------
-    - how: How does the viewer carry every registry row, with its world time, in one page?
+    - how: How does the viewer carry every registry row, with its world time and its event, in one page?
     """
+    spans = event_spans(history)
     rows = []
     for alias, rs in history.items():
         for r in rs:
@@ -206,6 +279,7 @@ def registry_log(history: dict[str, list[dict]]) -> str:
                     v = {k: (f"{len(str(x).split())} rows of pixels" if k in ("pixels", "left", "side", "back") else x) for k, x in v.items()}
                 t = v.get("time") if isinstance(v, dict) else None
                 fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
-                rows.append([alias, comp, None if t is None else round(float(t), 6), fields])
+                t = None if t is None else round(float(t), 6)
+                rows.append([alias, comp, t, fields, owning_event(alias, t, spans)])
     data = json.dumps(rows, separators=(",", ":"), default=str).encode()
     return base64.b64encode(gzip.compress(data, 9, mtime=0)).decode()

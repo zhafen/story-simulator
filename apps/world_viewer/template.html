@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Relere viewer</title>
-<meta name="claude:search" content="A phone-first viewer for a story world's history: a time slider over everything recorded, the conversation as chat bubbles, every event, a log of every registry change by world time, and a pixel-art 3/4 view of the gods' home where the sparring bout replays. Retro RPG style in ink blue, cream and brass.">
+<meta name="claude:search" content="A phone-first viewer for a story world's history: a time slider over everything recorded, the conversation as chat bubbles, every event, each opening to the registry rows it wrote, and a pixel-art 3/4 scene of the gods' home where the sparring bout replays, centred on the player. Retro RPG style in ink blue, cream and brass.">
 <style>
 :root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f;--line:#3a5482;--px:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -17,18 +17,17 @@ h1{font:700 20px/1.1 var(--px);margin:0;letter-spacing:.5px;color:var(--brass)}
 #clock{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink)}
 .tlrow{display:flex;gap:6px;align-items:center;margin-top:4px}
 .tlrow>button{flex:none;width:44px;height:44px;border-radius:10px;border:2px solid var(--deep);background:var(--card);font-weight:700;font-size:16px;line-height:1}
-.tltrack{position:relative;flex:1;padding:12px 2px 10px}
-#tlr{display:block;width:100%;height:30px;margin:0;accent-color:var(--brass)}
-#tlticks{position:absolute;left:10px;right:10px;bottom:2px;height:8px;pointer-events:none}
-#tlticks i{position:absolute;top:0;width:2px;height:8px;background:var(--line)}
-#tlticks i.sp{background:var(--ink);height:6px;top:2px}
-#tlhits{position:absolute;left:10px;right:10px;top:-2px;height:16px}
-#tlhits button{position:absolute;top:0;transform:translateX(-50%);width:22px;height:18px;padding:0;border:0;background:transparent;color:var(--ink);font:700 14px/18px sans-serif}
+.tltrack{position:relative;flex:1;padding:6px 2px 0}
+#tlr{display:block;width:100%;height:44px;margin:0;accent-color:var(--brass)}
+/* The event timeline under the slider, display only: a tick where each event begins (tall) and ends (short). */
+#tlticks{position:relative;height:16px;margin:0 10px 4px;pointer-events:none}
+#tlticks i{position:absolute;width:2px;margin-left:-1px;background:#7fa3d9;top:0;height:14px}
+#tlticks i.end{background:var(--soft);top:6px;height:8px;opacity:.7}
 #now{display:block;width:100%;text-align:left;border:0;border-radius:10px;background:var(--deep);padding:6px 10px;margin:2px 0 6px;min-height:44px}
 #now b{color:var(--brass);font-weight:600}
 #now .l1,#now .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 #now .l2{color:var(--soft)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .tabs button{min-height:46px;border:0;border-radius:10px 10px 0 0;background:var(--card);font-weight:600;font-size:15px;color:var(--soft)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--deep)}
 section[role=tabpanel]{padding-top:10px}
@@ -51,7 +50,7 @@ section[hidden]{display:none}
 .bub .meant{font-size:13px;color:var(--soft);margin-top:4px}
 .bub .live{font-size:12px;color:var(--brass)}
 .bub.cut p.said::after{content:" ✂";color:var(--soft);font-size:12px}
-/* Events and the registry log: groups by world time, newest (at the slider's time) first. */
+/* Events: groups by start time, newest (at the slider's time) first; each card opens to the rows it wrote. */
 .grp{margin:0 0 12px}
 .grp h3{position:sticky;top:var(--toph,190px);z-index:2;margin:0 0 6px;padding:4px 8px;font:600 14px/1.4 system-ui,sans-serif;background:var(--deep);border-radius:8px;color:var(--brass);font-variant-numeric:tabular-nums}
 .grp h3 span{color:var(--soft);font-weight:400}
@@ -60,7 +59,7 @@ section[hidden]{display:none}
 .card .hd b{color:var(--ink)}
 .tag{display:inline-block;font-size:12px;line-height:1.6;padding:0 7px;border-radius:9px;background:var(--deep);color:var(--brass)}
 .tag.st{color:var(--soft)}
-.ent{border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-decoration:underline dotted var(--soft);text-underline-offset:3px;min-height:32px}
+.ent{border:0;background:none;padding:0;font-weight:600;color:var(--ink);text-decoration:underline dotted var(--soft);text-underline-offset:3px;min-height:44px}
 .fl{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}
 .fl div{margin:1px 0}
 .fl i{font-style:normal;color:var(--soft)}
@@ -69,21 +68,25 @@ section[hidden]{display:none}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
 .filters select,.filters input{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--card);background:var(--deep);padding:0 8px;font-size:15px}
 .filters input{grid-column:1/-1}
-details.un>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--brass)}
+details.ev>summary{cursor:pointer;list-style:none;min-height:44px;padding:2px 0}
+details.ev>summary::-webkit-details-marker{display:none}
+details.ev>summary .hd::before{content:"▸";color:var(--brass);font-size:14px;width:12px}
+details.ev[open]>summary .hd::before{content:"▾"}
+details.ev .pv{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}
+details.ev[open] .pv{display:none}
+details.ev .body{border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
+details.ev h4{margin:8px 0 4px;font:600 13px/1.4 system-ui,sans-serif;color:var(--brass);font-variant-numeric:tabular-nums}
+details.ev h4 span{color:var(--soft);font-weight:400}
+details.ev .row{background:var(--deep);border-radius:8px;padding:4px 8px;margin:0 0 4px}
+details.ev .row .hd::before{content:none}
+details.ev.un{border:2px dashed var(--line)}
+#recenter{margin:8px 0 0}
+#recenter[aria-pressed=true]{color:var(--soft);border-style:dashed}
 .wide{display:block;width:100%;min-height:44px;border-radius:10px;border:2px solid var(--card);background:transparent;font-weight:600;margin:6px 0}
 /* The 3/4 view. */
 details#mapbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:var(--brass)}
 details#mapbox>summary::after{content:"Hide ▲";font-size:13px;color:var(--soft);font-weight:600}
 details#mapbox:not([open])>summary::after{content:"Show ▼"}
-.find{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 8px}
-.search{position:relative}
-#jump{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);padding:0 14px;font-size:16px}
-#q{width:100%;min-height:46px;border-radius:23px;border:2px solid var(--card);background:var(--deep);font-size:16px;padding:0 18px}
-#hits{position:absolute;z-index:5;left:0;right:0;top:50px;margin:0;padding:6px;list-style:none;background:var(--card);border-radius:12px;box-shadow:0 8px 24px #0008;max-height:50vh;overflow:auto}
-#hits[hidden]{display:none}
-#hits button{display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-radius:8px;background:transparent;font-size:15px}
-#hits button:hover,#hits button[aria-selected=true]{background:var(--deep)}
-#hits small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
 #wrap{position:relative;height:min(62vh,640px);min-height:300px;border-radius:10px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #wrap.drag{cursor:grabbing}
 #map{display:block;width:100%;height:100%}
@@ -113,46 +116,42 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 #info p{margin:0}
 #iviews img{width:48px;height:68px;image-rendering:pixelated;margin:8px 8px 0 0}
 #info code{font-size:12px;color:var(--soft)}
-@media (min-width:700px){.find{grid-template-columns:2fr 1fr}h1{font-size:24px}#clock{font-size:15px}.filters{grid-template-columns:1fr 1fr 2fr}.filters input{grid-column:auto}}
+@media (min-width:700px){h1{font-size:24px}#clock{font-size:15px}.filters{grid-template-columns:1fr 1fr 2fr}.filters input{grid-column:auto}}
 </style></head><body><main>
 <header id="top">
  <div class="bar1"><h1>Relere</h1><span id="clock" aria-live="off"></span></div>
  <div class="tlrow"><button id="tlprev" aria-label="Previous recorded moment">⏮</button><button id="tlplay" aria-label="Play">▶</button><button id="tlnext" aria-label="Next recorded moment">⏭</button>
-  <div class="tltrack"><div id="tlhits"></div><input id="tlr" type="range" min="0" max="10000" step="1" aria-label="World time"><div id="tlticks" aria-hidden="true"></div></div></div>
+  <div class="tltrack"><input id="tlr" type="range" min="0" max="10000" step="1" aria-label="World time"><div id="tlticks" aria-hidden="true"></div></div></div>
  <button id="now" aria-label="Current event: open in the event list"><span class="l1"></span><span class="l2"></span></button>
  <nav class="tabs" role="tablist" aria-label="Views">
-  <button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="true">Chat</button><button role="tab" id="t-events" aria-controls="p-events" aria-selected="false">Events</button><button role="tab" id="t-log" aria-controls="p-log" aria-selected="false">Log</button><button role="tab" id="t-map" aria-controls="p-map" aria-selected="false">3/4 view</button>
+  <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true">Scene</button><button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false">Chat</button><button role="tab" id="t-events" aria-controls="p-events" aria-selected="false">Events</button>
  </nav>
 </header>
-<section id="p-chat" role="tabpanel" aria-labelledby="t-chat">
+<section id="p-chat" role="tabpanel" aria-labelledby="t-chat" hidden>
  <nav class="chips" id="threads" aria-label="Threads"></nav>
  <ol id="chat" aria-live="polite"></ol>
  <p class="muted" id="chatnote"></p>
 </section>
-<section id="p-events" role="tabpanel" aria-labelledby="t-events" hidden><div id="evlist"></div></section>
-<section id="p-log" role="tabpanel" aria-labelledby="t-log" hidden>
+<section id="p-events" role="tabpanel" aria-labelledby="t-events" hidden>
  <div class="filters"><select id="fent" aria-label="Entity"></select><select id="fcomp" aria-label="Component"></select><input id="ftext" type="search" placeholder="Find text in rows…" aria-label="Find text in rows"></div>
- <p class="muted" id="logsum"></p><div id="loglist"></div>
+ <p class="muted" id="evsum"></p><div id="evlist"></div>
 </section>
-<section id="p-map" role="tabpanel" aria-labelledby="t-map" hidden>
- <details id="mapbox" open><summary>3/4 view</summary>
+<section id="p-map" role="tabpanel" aria-labelledby="t-map">
+ <details id="mapbox" open><summary>Scene</summary>
  <div id="wrap"><canvas id="map" role="img" aria-label="Relere in a 3/4 view"></canvas>
   <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
   <div id="scale" aria-hidden="true"></div></div>
+ <button class="wide" id="recenter" type="button" aria-pressed="true">Following the player</button>
  <div id="legend" hidden></div>
  <div class="ens"><div class="en" id="en0" hidden role="group"></div><div class="en" id="en1" hidden role="group"></div></div>
  </details>
- <div class="find"><div class="search" role="search">
-  <input id="q" type="search" placeholder="Find: Towers, stool, Dolris…" autocomplete="off" aria-label="Find an entity" aria-controls="hits" aria-expanded="false">
-  <ul id="hits" role="listbox" hidden></ul>
- </div><select id="jump" aria-label="Jump to a place"></select></div>
  <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
 </section>
 </main>
 <script>
 {
 const D=/*DATA*/null;
-const $=i=>document.getElementById(i),wrap=$('wrap'),cv=$('map'),ctx=cv.getContext('2d'),q=$('q'),hits=$('hits');
+const $=i=>document.getElementById(i),wrap=$('wrap'),cv=$('map'),ctx=cv.getContext('2d');
 const byId=Object.fromEntries(D.items.map(i=>[i.id,i]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -172,8 +171,9 @@ let T=T1,play=null;const listeners=[];
 function setT(t,fromRange){T=Math.max(T0,Math.min(T1,t));if(!fromRange)rng.value=Math.round(tToU(T));
  $('clock').textContent=(E?bout(T)+' · ':'')+'world '+fmt(T)+' s';rng.setAttribute('aria-valuetext',$('clock').textContent);
  for(const f of listeners)f(T);render()}
-// Ticks: each spoken line's start (cream) and each event's end (blue).
-$('tlticks').replaceChildren(...[...(D.events||[]).map(e=>[e.t+e.dur,'']),...(D.chat||[]).map(c=>[c.t,'sp'])].map(([t,c])=>{const i=document.createElement('i');i.className=c;i.style.left=(tToU(t)/100)+'%';return i}));
+// The event timeline: each event's start (tall tick) and end (short), on the slider's squeezed scale.
+const TICKS=[...new Map((D.events||[]).flatMap(e=>[[+e.t.toFixed(4),''],[+(e.t+e.dur).toFixed(4),'end']]).filter(([t])=>t<=T1+1e-6).reverse()).entries()].sort((a,b)=>a[0]-b[0]);
+$('tlticks').replaceChildren(...TICKS.map(([t,c])=>{const i=document.createElement('i');if(c)i.className=c;i.style.left=(tToU(t)/100)+'%';return i}));
 const stop=()=>{cancelAnimationFrame(play);play=null;$('tlplay').textContent='▶';$('tlplay').setAttribute('aria-label','Play')};
 rng.addEventListener('input',()=>{stop();setT(uToT(+rng.value),true)});
 const keyStep=d=>{stop();const k=d<0?[...KEYS].reverse().find(v=>v<T-1e-4):KEYS.find(v=>v>T+1e-4);if(k!==undefined)setT(k)};
@@ -183,10 +183,10 @@ $('tlplay').onclick=()=>{if(play){stop();return}if(T>=T1-1e-6)setT(T0);$('tlplay
   if(T>=T1-1e-6){stop();return}play=requestAnimationFrame(step)};play=requestAnimationFrame(step)};
 document.addEventListener('keydown',e=>{if(e.target.matches('input[type=search],select'))return;if(e.key===','||e.key==='['){keyStep(-1)}else if(e.key==='.'||e.key===']'){keyStep(1)}});
 // ---------- Tabs.
-const tabs=['chat','events','log','map'];let tab='chat';
+const tabs=['map','chat','events'];let tab='map';
 function showTab(n,focus){tab=n;for(const k of tabs){$('t-'+k).setAttribute('aria-selected',k===n);$('p-'+k).hidden=k!==n}
  if(focus)$('t-'+n).focus();if(n==='map')resize();if(n==='chat')chatKey='';else window.scrollTo({top:0});render()}
-tabs.forEach((k,i)=>{const b=$('t-'+k);b.onclick=()=>showTab(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){showTab(tabs[(i+d+4)%4],true);e.preventDefault()}}});
+tabs.forEach((k,i)=>{const b=$('t-'+k);b.onclick=()=>showTab(k);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){showTab(tabs[(i+d+3)%3],true);e.preventDefault()}}});
 new ResizeObserver(()=>document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px')).observe($('top'));
 // ---------- The current event, at the top.
 const EV=(D.events||[]).map(e=>({...e,end:e.t+e.dur}));
@@ -214,56 +214,66 @@ function renderChat(){const lines=(D.chat||[]).filter(c=>c.thread===thread&&c.t<
    '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
  $('chatnote').textContent=lines.length?'':'Nothing said yet at this time. Move the slider later.';
  if(grew&&lines.length&&tab==='chat'&&!play)$('chat').lastElementChild.scrollIntoView({block:'nearest'})}
-// ---------- History rows: [entity, component, world time or null, fields], gzipped in the page.
-let ROWS=null,GROUPS=[],UNPLACED=[],EVROWS={};
+// ---------- History rows: [entity, component, world time or null, fields, event or null], gzipped in the page.
+// Each row's event was chosen by scripts/world_viewer_timeline.py (owning_event): the event's own rows, else an event
+// involving the row's entity whose span holds its time, else one naming it, else the entity's last event before a gap.
+let ROWS=null,TIMES=[],EVROWS={},EVR={},UNPL=[];
 async function inflate(){try{const bin=Uint8Array.from(atob(D.log),c=>c.charCodeAt(0));
   const txt=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text();ROWS=JSON.parse(txt)}
- catch(e){ROWS=[];$('logsum').textContent='This browser cannot unpack the registry rows (needs DecompressionStream).';return}
- const byT=new Map();for(const r of ROWS){if(r[2]===null){UNPLACED.push(r);continue}const k=+r[2].toFixed(4);if(!byT.has(k))byT.set(k,[]);byT.get(k).push(r)}
- GROUPS=[...byT.entries()].sort((a,b)=>a[0]-b[0]);
- for(const r of ROWS)(EVROWS[r[0]]=EVROWS[r[0]]||[]).push(r);
+ catch(e){ROWS=[];$('evsum').textContent='This browser cannot unpack the registry rows (needs DecompressionStream).';return}
+ TIMES=[...new Set(ROWS.filter(r=>r[2]!==null).map(r=>+r[2].toFixed(4)))].sort((a,b)=>a-b);
+ const tk=r=>r[2]===null?Infinity:r[2];
+ for(const r of ROWS){(EVROWS[r[0]]=EVROWS[r[0]]||[]).push(r);if(r[4])(EVR[r[4]]=EVR[r[4]]||[]).push(r);else UNPL.push(r)}
+ for(const k in EVR)EVR[k].sort((a,b)=>tk(a)-tk(b));UNPL.sort((a,b)=>(a[2]===null)-(b[2]===null)||tk(b)-tk(a));
  const ents=[...new Set(ROWS.map(r=>r[0]))].sort(),comps=[...new Set(ROWS.map(r=>r[1]))].sort();
  $('fent').innerHTML='<option value="">All entities ('+ents.length+')</option>'+ents.map(e=>'<option>'+esc(e)+'</option>').join('');
  $('fcomp').innerHTML='<option value="">All components ('+comps.length+')</option>'+comps.map(e=>'<option>'+esc(e)+'</option>').join('');
- logKey=evKey='';render()}
+ evKey='';render()}
 const LONG=220;
 function val(v){return typeof v==='string'?v:JSON.stringify(v)}
 function fieldsHtml(f){return '<div class="fl">'+Object.entries(f).map(([k,v])=>{const s=val(v);return '<div'+(s.length>LONG?' class="clamp" title="Tap to show all"':'')+'><i>'+esc(k)+':</i> '+esc(s)+'</div>'}).join('')+'</div>'}
 document.addEventListener('click',e=>{const c=e.target.closest('.clamp');if(c){c.classList.remove('clamp');c.removeAttribute('title')}});
-// ---------- Registry log view.
-let logKey='',logShown=40;
-const fEnt=$('fent'),fComp=$('fcomp'),fText=$('ftext');
+// ---------- Events view: every event begun by the slider's time, newest first; tapping one opens the rows it wrote.
+let evKey='',evShown=40;const OPEN=new Set();
+const fEnt=$('fent'),fComp=$('fcomp'),fText=$('ftext'),fOn=()=>!!(fEnt.value||fComp.value||fText.value);
 const keep=r=>(!fEnt.value||r[0]===fEnt.value)&&(!fComp.value||r[1]===fComp.value)&&(!fText.value||JSON.stringify(r[3]).toLowerCase().includes(fText.value.toLowerCase())||r[0].includes(fText.value.toLowerCase()));
-[fEnt,fComp].forEach(s=>s.onchange=()=>{logShown=40;logKey='';render()});fText.oninput=()=>{logShown=40;logKey='';render()};
-const rowHtml=(r,showT)=>'<div class="card"><div class="hd"><button class="ent" data-ent="'+esc(r[0])+'">'+esc(r[0])+'</button><span class="tag">'+esc(r[1])+'</span>'+(showT&&r[2]!==null?'<span class="tag st">'+esc(bout(r[2]))+'</span>':'')+'</div>'+fieldsHtml(r[3])+'</div>';
-$('loglist').addEventListener('click',e=>{const b=e.target.closest('[data-ent]');if(b){fEnt.value=b.dataset.ent;logShown=40;logKey='';render();$('p-log').scrollIntoView()}});
-function renderLog(){if(!ROWS){$('logsum').textContent='Unpacking the registry rows…';return}
- const n=GROUPS.findIndex(g=>g[0]>T+1e-6),upto=n<0?GROUPS.length:n,key=upto+'|'+logShown+'|'+fEnt.value+'|'+fComp.value+'|'+fText.value;if(key===logKey)return;logKey=key;
- const gs=[];for(let i=upto-1;i>=0&&gs.length<logShown;i--){const rs=GROUPS[i][1].filter(keep);if(rs.length)gs.push([GROUPS[i][0],rs])}
- let older=0;for(let i=upto-1;i>=0;i--)if(GROUPS[i][1].some(keep))older++;older-=gs.length;
- const later=GROUPS.slice(upto).reduce((a,g)=>a+g[1].filter(keep).length,0),un=UNPLACED.filter(keep);
- $('logsum').textContent=gs.reduce((a,g)=>a+g[1].length,0)+' rows shown at '+gs.length+' times up to world '+fmt(T)+' s'+(later?' · '+later+' later rows hidden':'')+'.';
- $('loglist').innerHTML=gs.map(([t,rs])=>'<div class="grp"><h3>world '+fmt(t)+' s'+(E?' <span>· '+esc(bout(t))+' · '+rs.length+' row'+(rs.length>1?'s':'')+'</span>':'')+'</h3>'+rs.map(r=>rowHtml(r,false)).join('')+'</div>').join('')+
-  (older>0?'<button class="wide" id="logmore">Show older ('+older+' more times)</button>':'')+
-  '<details class="un"><summary>Unplaced: rows with no time ('+un.length+')</summary><div id="unlist"></div></details>';
- const m=$('logmore');if(m)m.onclick=()=>{logShown+=60;render()};
- const d=$('loglist').querySelector('details.un');d.ontoggle=()=>{if(d.open&&!d.dataset.done){d.dataset.done=1;$('unlist').innerHTML=un.slice(0,400).map(r=>rowHtml(r,false)).join('')+(un.length>400?'<p class="muted">First 400 shown; filter by entity or component to see the rest.</p>':'')}}}
-// ---------- Events view: every event that has started by the slider's time, newest first, with its state then.
-let evKey='',evShown=40;
+[fEnt,fComp].forEach(el=>el.onchange=()=>{evShown=40;evKey='';render()});fText.oninput=()=>{evShown=40;evKey='';render()};
+const rowHtml=r=>'<div class="row"><div class="hd"><button class="ent" data-ent="'+esc(r[0])+'">'+esc(r[0])+'</button><span class="tag">'+esc(r[1])+'</span></div>'+fieldsHtml(r[3])+'</div>';
+// Rows by world time: one heading per time, the rows with no time last.
+function rowsHtml(rs,cap){const out=[];let last,n=0;for(const r of rs){if(cap&&n++>=cap)break;const k=r[2]===null?null:+r[2].toFixed(4);
+  if(k!==last){out.push('<h4>'+(k===null?'no world time':'world '+fmt(k)+' s'+(E?' <span>· '+esc(bout(k))+'</span>':''))+'</h4>');last=k}out.push(rowHtml(r))}
+ return out.join('')+(cap&&rs.length>cap?'<p class="muted">First '+cap+' of '+rs.length+' shown; filter by entity or component to see the rest.</p>':'')}
+const upTo=rs=>rs.filter(r=>r[2]===null||r[2]<=T+1e-6);
+function evRows(id){const all=EVR[id]||[],now=upTo(all),shown=fOn()?now.filter(keep):now;return {all,now,shown}}
+function unRows(){const now=upTo(UNPL);return {all:UNPL,now,shown:fOn()?now.filter(keep):now}}
+function bodyHtml(id){if(id==='#unplaced')return rowsHtml(unRows().shown,400);
+ const {all,now,shown}=evRows(id),hid=all.length-now.length;
+ return (shown.length?rowsHtml(shown):'<p class="muted">No rows yet at this time.</p>')+(hid?'<p class="muted">'+hid+' later row'+(hid>1?'s':'')+' hidden; move the slider on.</p>':'')}
+function countTag(x){return '<span class="tag st">'+(fOn()?x.shown.length+' of '+x.now.length+' rows match':x.now.length+' row'+(x.now.length===1?'':'s'))+'</span>'}
 function evState(id,t){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='event_state'&&r[2]!==null&&r[2]<=t+1e-6);return rs.length?rs[rs.length-1][3].value:null}
 function evDesc(id,t){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='description');const tr=rs.filter(r=>r[2]!==null&&r[2]<=t+1e-6);const r=(tr.length?tr:rs)[tr.length?tr.length-1:0];return r?val(r[3].value??r[3]):''}
 function evOutcome(id){const rs=(EVROWS[id]||[]).filter(r=>r[1]==='outcome').map(r=>val(r[3].value??''));return rs.find(o=>o.slice(0,200).includes('supersedes'))||rs[rs.length-1]||''}
+function card(e){const st=evState(e.id,T)||(e.end<=T+1e-6?'complete':'under way'),o=e.end<=T+1e-6?evOutcome(e.id):'',x=evRows(e.id),op=OPEN.has(e.id);
+ return '<details class="card ev" data-id="'+esc(e.id)+'"'+(op?' open':'')+'><summary><div class="hd"><b>'+esc(e.label)+'</b><span class="tag st">'+esc(st)+'</span><span class="tag">'+fmt(e.dur)+' s</span>'+countTag(x)+'</div>'+
+  '<div class="pv">'+esc(evDesc(e.id,T))+'</div></summary><div class="body"><div class="fl"><div class="clamp" title="Tap to show all">'+esc(evDesc(e.id,T))+'</div>'+(o?'<div class="clamp" title="Tap to show all"><i>outcome:</i> '+esc(o)+'</div>':'')+'</div>'+(op?bodyHtml(e.id):'')+'</div></details>'}
 function renderEvents(){if(!ROWS){$('evlist').innerHTML='<p class="muted">Unpacking the registry rows…</p>';return}
- const started=EV.filter(e=>e.t<=T+1e-6),key=started.length+'|'+EV.filter(e=>e.end<=T+1e-6).length+'|'+evShown;if(key===evKey)return;evKey=key;
+ const upto=TIMES.findIndex(v=>v>T+1e-6),key=[EV.filter(e=>e.t<=T+1e-6).length,EV.filter(e=>e.end<=T+1e-6).length,evShown,fEnt.value,fComp.value,fText.value,upto].join('|');
+ if(key===evKey)return;evKey=key;
+ const started=EV.filter(e=>e.t<=T+1e-6&&(!fOn()||evRows(e.id).shown.length));
  const by=new Map();for(const e of started){const k=+e.t.toFixed(4);if(!by.has(k))by.set(k,[]);by.get(k).push(e)}
- const gs=[...by.entries()].sort((a,b)=>b[0]-a[0]),shown=gs.slice(0,evShown);
- $('evlist').innerHTML=(gs.length?'':'<p class="muted">No event has started yet at this time.</p>')+shown.map(([t,es])=>'<div class="grp"><h3>'+esc(bout(t))+' <span>· world '+fmt(t)+' s · '+es.length+' event'+(es.length>1?'s':'')+'</span></h3>'+es.map(e=>{
-  const st=evState(e.id,T)||(e.end<=T+1e-6?'complete':'under way'),o=e.end<=T+1e-6?evOutcome(e.id):'';
-  return '<div class="card"><div class="hd"><b>'+esc(e.label)+'</b><span class="tag st">'+esc(st)+'</span><span class="tag">'+fmt(e.dur)+' s</span></div><div class="fl"><div class="clamp">'+esc(evDesc(e.id,T))+'</div>'+(o?'<div class="clamp"><i>outcome:</i> '+esc(o)+'</div>':'')+'</div></div>'}).join('')+'</div>').join('')+
-  (gs.length>evShown?'<button class="wide" id="evmore">Show older ('+(gs.length-evShown)+' more times)</button>':'');
+ const gs=[...by.entries()].sort((a,b)=>b[0]-a[0]),shown=gs.slice(0,evShown),un=unRows(),uop=OPEN.has('#unplaced');
+ $('evsum').textContent=started.length+' event'+(started.length===1?'':'s')+(fOn()?' with matching rows':'')+' begun by world '+fmt(T)+' s. Tap one to see the rows it wrote.';
+ $('evlist').innerHTML=(gs.length?'':'<p class="muted">'+(fOn()?'No event has rows matching the filter yet at this time.':'No event has started yet at this time.')+'</p>')+
+  shown.map(([t,es])=>'<div class="grp"><h3>'+esc(bout(t))+' <span>· world '+fmt(t)+' s · '+es.length+' event'+(es.length>1?'s':'')+'</span></h3>'+es.map(card).join('')+'</div>').join('')+
+  (gs.length>evShown?'<button class="wide" id="evmore">Show older ('+(gs.length-evShown)+' more times)</button>':'')+
+  (fOn()&&!un.shown.length?'':'<details class="card ev un" data-id="#unplaced"'+(uop?' open':'')+'><summary><div class="hd"><b>Unplaced</b>'+countTag(un)+'</div><div class="pv">Rows no event could be matched to: setup before any event, rows with no time, things no event involves or names.</div></summary><div class="body">'+(uop?bodyHtml('#unplaced'):'')+'</div></details>');
  const m=$('evmore');if(m)m.onclick=()=>{evShown+=60;render()}}
-function render(){if(tab==='chat')renderChat();else if(tab==='log')renderLog();else if(tab==='events')renderEvents();else draw()}
-// ---------- The 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
+// A card's rows are drawn when it opens, and kept open as the slider moves.
+$('evlist').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.ev'))return;const id=d.dataset.id;
+ if(d.open){OPEN.add(id);const b=d.querySelector('.body');const fl=b.querySelector(':scope>.fl');b.innerHTML=(fl?fl.outerHTML:'')+bodyHtml(id)}else OPEN.delete(id)},true);
+$('evlist').addEventListener('click',e=>{const b=e.target.closest('[data-ent]');if(b){fEnt.value=b.dataset.ent;evKey='';render();$('p-events').scrollIntoView()}});
+function render(){if(tab==='chat')renderChat();else if(tab==='events')renderEvents();else draw()}
+// ---------- The scene, a 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
 let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
 const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=d.img;d.el=im;d.sy=d.sy||1;return d});
 const MAXS=8,minS=()=>Math.min(W/D.w,H/D.h)*.9;
@@ -344,10 +354,6 @@ if(E){
   for(let i=0;i<10000;i++){if(v>0&&d+v*TAIR>=need)return t+(need-d)/v;d+=v*TAIR;t+=TAIR;
    e=Math.min(JCAP,e+JP*TAIR)-c;const sp=Math.max(0,e-c);v=Math.sqrt(v*v+2*sp/m);e=Math.max(0,e-sp-c)}
   return Infinity};
- const nm=id=>(E.fighters.find(f=>f.id===id)||{name:id}).name;
- $('tlhits').replaceChildren(...hitsL.map(h=>{const b=document.createElement('button');b.type='button';b.textContent='✸';b.style.left=(tToU(h.t)/100)+'%';
-  const d=Object.entries(h.dmg).map(([id,v])=>nm(id)+' −'+jf(v)+' J').join(', ');b.title='Hit at '+bout(h.t)+': '+jf(h.energy)+' J ('+d+')';
-  b.setAttribute('aria-label','Hit at '+bout(h.t)+': '+jf(h.energy)+' J strike; '+d);b.onclick=()=>{stop();setT(h.t)};return b}));
  const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
  listeners.push(T=>{
   const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
@@ -371,13 +377,19 @@ if(E){
    f.en.bi.style.width=Math.max(0,Math.min(100,v[1]/1500*100))+'%';f.en.sv.textContent=v[0].toFixed(1)+(rec>0.05?' (+'+rec.toFixed(0)+')':'')+' / 300 J';f.en.bv.textContent=jf(v[1])+' / 1500 J';
    f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')})});
 }
-// The view's home: the encounter's fighters, close enough to see them; else the commons; else everything.
+// Following the player: the view stays centred on them as the slider moves, until a pan or zoom; Recenter snaps back.
+let follow=true;
+const playerAt=()=>{const p=byId.player;if(!p||!p.rect)return null;const [x0,y0,x1,y1]=p.rect;return [(x0+x1)/2,(y0+y1)/2]};
+function setFollow(on){follow=on;const b=$('recenter');b.setAttribute('aria-pressed',on);b.textContent=on?'Following the player':'Recenter on player'}
+function centre(){const c=playerAt();if(c&&W){ox=c[0]-W/2/s;oy=c[1]-H/2/s}}
+// The view's home: on the player, close enough to see the encounter's fighters; else the commons; else everything.
 function fitRect(x0,y0,x1,y1,cap){s=Math.min(W/Math.max(x1-x0,1),H/Math.max(y1-y0,1),cap);ox=(x0+x1)/2-W/2/s;oy=(y0+y1)/2-H/2/s}
 function home(){if(E&&E.fighters[0].at){const pad=2.5*D.ppm,xs=E.fighters.flatMap(f=>[f.at.x-f.iw/2,f.at.x+f.iw/2]),ys=E.fighters.flatMap(f=>[f.at.y-f.ih/2,f.at.gy]);
-  fitRect(Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad,4.5);return}
+  fitRect(Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad,4.5);centre();return}
+ if(playerAt()){s=Math.min(4,MAXS);centre();return}
  const c=byId.relere_commons;if(c&&c.rect){const [x0,y0,x1,y1]=c.rect,w=x1-x0,h=y1-y0;fitRect(x0-w,y0-h,x1+w,y1+h,8);return}
  s=minS()/.9;ox=(D.w-W/s)/2;oy=(D.h-H/s)/2}
-function zoomAt(f,sx=W/2,sy=H/2){const mx=ox+sx/s,my=oy+sy/s;s=Math.max(minS(),Math.min(MAXS,s*f));ox=mx-sx/s;oy=my-sy/s;draw()}
+function zoomAt(f,sx=W/2,sy=H/2){setFollow(false);const mx=ox+sx/s,my=oy+sy/s;s=Math.max(minS(),Math.min(MAXS,s*f));ox=mx-sx/s;oy=my-sy/s;draw()}
 function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(MAXS,ts));
  const s0=s,cx0=ox+W/2/s,cy0=oy+H/2/s,t0=performance.now(),dur=reduce?0:550;
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?2*k*k:1-(-2*k+2)**2/2;
@@ -385,11 +397,11 @@ function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(
   if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
 function show(i){sel=i||null;$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
- $('itext').textContent=i?i.text:'Every placed thing in the save. Search for anything, or tap it on the map.';$('iid').textContent=i?'#'+i.id:'';
+ $('itext').textContent=i?i.text:'Every placed thing in the save. Tap anything on the map to read it.';$('iid').textContent=i?'#'+i.id:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
  if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);draw()}
-function focusOn(i){show(i);if(!i||!i.rect)return;if(tab!=='map')showTab('map');const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);
+function focusOn(i){show(i);if(!i||!i.rect)return;setFollow(false);if(tab!=='map')showTab('map');const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);
  flyTo(Math.min(W*.55/rw,H*.55/rh,4),(x0+x1)/2,(y0+y1)/2)}
 function pick(sx,sy){const x=ox+sx/s,y=oy+sy/s,reach=16/s;let best=null,bd=Infinity;
  for(const i of D.items){if(!i.rect)continue;const [x0,y0,x1,y1]=i.rect;const dx=Math.max(x0-x,0,x-x1),dy=Math.max(y0-y,0,y-y1);let d=Math.hypot(dx,dy);
@@ -402,49 +414,26 @@ wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;wrap
  if(pts.size===1)tap={x:e.clientX,y:e.clientY,t:performance.now()};else{tap=null;const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s}}
  wrap.classList.add('drag')});
 wrap.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const r=wrap.getBoundingClientRect();
- if(pts.size===1){ox-=(e.clientX-p.x)/s;oy-=(e.clientY-p.y)/s;if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8)tap=null;p.x=e.clientX;p.y=e.clientY;draw();return}
+ if(pts.size===1){if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8)return;tap=null;setFollow(false);ox-=(e.clientX-p.x)/s;oy-=(e.clientY-p.y)/s;p.x=e.clientX;p.y=e.clientY;draw();return}
  const [a0,b0]=[...pts.values()],mx0=(a0.x+b0.x)/2-r.left,my0=(a0.y+b0.y)/2-r.top;p.x=e.clientX;p.y=e.clientY;
  const [a,b]=[...pts.values()],mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top,d=Math.hypot(a.x-b.x,a.y-b.y);
- const cx=ox+mx0/s,cy=oy+my0/s;s=Math.max(minS(),Math.min(MAXS,pinch.s*d/pinch.d));ox=cx-mx/s;oy=cy-my/s;draw()});
+ setFollow(false);const cx=ox+mx0/s,cy=oy+my0/s;s=Math.max(minS(),Math.min(MAXS,pinch.s*d/pinch.d));ox=cx-mx/s;oy=cy-my/s;draw()});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
  if(tap&&pts.size===0&&performance.now()-tap.t<500){const r=wrap.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}
  if(pts.size<2)pinch=null;if(pts.size===1)tap=null;if(!pts.size)wrap.classList.remove('drag')}
 wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
 wrap.addEventListener('wheel',e=>{e.preventDefault();const r=wrap.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-$('zin').onclick=()=>zoomAt(2);$('zout').onclick=()=>zoomAt(.5);$('zall').onclick=()=>{show(null);overview()};
+$('zin').onclick=()=>zoomAt(2);$('zout').onclick=()=>zoomAt(.5);$('zall').onclick=()=>{show(null);setFollow(false);overview()};
+$('recenter').onclick=()=>{setFollow(true);const c=playerAt();if(c)flyTo(s,c[0],c[1])};
 wrap.tabIndex=0;wrap.addEventListener('keydown',e=>{const k={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];
- if(k){ox+=k[0]/s;oy+=k[1]/s;draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5);else if(e.key==='-')zoomAt(1/1.5)});
+ if(k){setFollow(false);ox+=k[0]/s;oy+=k[1]/s;draw();e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomAt(1.5);else if(e.key==='-')zoomAt(1/1.5)});
 $('mapbox').addEventListener('toggle',()=>{if($('mapbox').open)resize()});
 addEventListener('resize',()=>{if(tab==='map')resize()});
-// Search: any entity by id, name or description; places and gods first.
-const rank=i=>i.kind==='god'?0:/place|towers|tower|tablet|floor|stair/.test(i.kind||'')?1:2;
-let shown=[],cur=-1;
-function search(){const t=q.value.trim().toLowerCase();cur=-1;
- if(!t){hits.hidden=true;q.setAttribute('aria-expanded','false');return}
- shown=D.items.map(i=>{const n=i.name.toLowerCase(),id=i.id.toLowerCase(),x=i.text.toLowerCase();
-  const sc=n.startsWith(t)||id.startsWith(t)?0:n.includes(t)||id.includes(t)?1:x.includes(t)?2:9;return [sc,rank(i),i]})
-  .filter(r=>r[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2].name.localeCompare(b[2].name)).slice(0,10).map(r=>r[2]);
- hits.replaceChildren(...(shown.length?shown:[null]).map((i,k)=>{const li=document.createElement('li');
-  if(!i){li.innerHTML='<button disabled>Nothing by that name</button>';return li}
-  const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.id='hit'+k;b.dataset.id=i.id;
-  b.textContent=i.name;const sm=document.createElement('small');sm.textContent=i.meta+' · '+i.id;b.append(sm);li.append(b);return li}));
- hits.hidden=false;q.setAttribute('aria-expanded','true')}
-function choose(id){hits.hidden=true;q.setAttribute('aria-expanded','false');q.blur();focusOn(byId[id])}
-q.addEventListener('input',search);q.addEventListener('focus',search);
-q.addEventListener('keydown',e=>{const bs=[...hits.querySelectorAll('button[data-id]')];
- if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!bs.length)return;cur=(cur+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,k)=>b.setAttribute('aria-selected',k===cur));q.setAttribute('aria-activedescendant',bs[cur].id);e.preventDefault()}
- else if(e.key==='Enter'&&bs.length){choose(bs[Math.max(cur,0)].dataset.id);e.preventDefault()}else if(e.key==='Escape'){hits.hidden=true}});
-hits.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)choose(b.dataset.id)});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))hits.hidden=true});
-// Jump to: the fighters, everything, the places, then the Towers.
-const jumps=D.items.filter(i=>i.rect&&/^(place|towers|tablet)$/.test(i.kind||'')).sort((a,b)=>(a.kind==='towers')-(b.kind==='towers')||a.name.localeCompare(b.name));
-const J=[...(E?[{id:'#fighters',name:'The fighters'}]:[]),{id:'#all',name:'Everything'},...jumps];
-$('jump').innerHTML='<option value="">Jump to…</option>'+J.map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');
-$('jump').onchange=e=>{const v=e.target.value;e.target.value='';if(v==='#fighters'){show(null);home();draw()}else if(v==='#all'){show(null);overview()}else if(v)focusOn(byId[v]);$('mapbox').open=true;window.scrollTo({top:0})};
 function route(h=location.hash){const i=byId[decodeURIComponent(h.slice(1))];if(i){showTab('map');focusOn(i)}}
 addEventListener('hashchange',()=>route());
 window.viewer={setT:t=>{stop();setT(t)},showTab,get T(){return T},B0};
-show(null);setT(T1);inflate();
+listeners.push(()=>{if(follow&&tab==='map')centre()});
+show(null);setT(T1);resize();inflate();
 if(location.hash)route(location.hash);
 }
 </script></body></html>

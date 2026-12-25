@@ -1,14 +1,15 @@
-"""Build a phone-first world viewer page: a save's whole history on one time slider, as chat, events, a registry log and a 3/4 view.
+"""Build a phone-first world viewer page: a save's whole history on one time slider, as a scene, chat and events.
 
 One slider at the top runs over every world time a history row was
 recorded at (save_dir/world_history/), squeezing long quiet gaps so busy
-stretches get the room, with the current event under it. Its tabs show,
-at the slider's time: the conversation as chat bubbles (spoken lines
-read from check-in outcomes by world_viewer_timeline.py, each as much as
-had been heard, cut-off lines as cut), every event begun so far, and the
-registry log (every history row grouped by world time, newest first,
-filterable by entity and component; rows with no time apart). The 3/4
-view draws every entity with a position on one map, looking down
+stretches get the room, with the current event under it and a tick for
+each event's start and end. Its tabs show, at the slider's time: the
+Scene, the conversation as chat bubbles (spoken lines read from check-in
+outcomes by world_viewer_timeline.py, each as much as had been heard,
+cut-off lines as cut), and every event begun so far, each opening to the
+history rows it wrote (world_viewer_timeline.owning_event), filterable by
+entity, component and text, with rows no event can claim in one Unplaced
+card. The Scene, a 3/4 view, draws every entity with a position on one map, looking down
 --angle degrees from straight down: floor depth foreshortened by
 cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
 hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the place
@@ -16,8 +17,9 @@ footprint's north-west corner in the art) is drawn from it, with the
 gods standing in it from their registry sprites; everything else from
 its position and dimensions, and the Towers from the code they stand for
 (--towers, a built infrastructure-tower page, measured by
-relere_towers.py). The latest encounter's fighters move with the slider;
-the map's numbers sit in a legend under it, never on the drawing.
+relere_towers.py). The latest encounter's fighters move with the slider,
+the view following the player until panned or zoomed (Recenter on player
+snaps back); the map's numbers sit in a legend under it, never on the drawing.
 
 Usage: uv run python scripts/build_world_viewer.py SAVE_DIR OUT.html \
     [--art PLACE=PNG@X,Y ...] [--towers TOWER.html] [--ppm 16] [--angle 40]
@@ -619,11 +621,11 @@ def arg_parser() -> argparse.ArgumentParser:
 
 def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dict[str, tuple[Path, int, int]] | None = None,
                  ppm: int = 16, angle: float = 40) -> dict:
-    """Write the viewer page for save_dir to out, every tab (Chat, Events, Log, 3/4 view) at once; return what it shows.
+    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events) at once; return what it shows.
 
     The page is written to a temporary file beside `out` and moved into
     place, so a reader never sees half a page. Returns the latest world
-    time on the slider and the number of history rows in the Log, which is
+    time on the slider and the number of history rows the Events tab carries, which is
     how a caller can tell one build from the next without git.
 
     Components

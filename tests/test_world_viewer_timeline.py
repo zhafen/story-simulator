@@ -9,11 +9,12 @@ Components
 import base64
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from world_viewer_timeline import registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import event_spans, owning_event, registry_log, speech_lines  # noqa: E402
 
 WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns": "she/her"}}, "player": {}}
 NAMES = {"owzek": "Owzek", "dolris": "Dolris", "player": "Player"}
@@ -59,9 +60,81 @@ def test_text_chat_messages_are_read_with_sender_thread_and_no_duration():
 
 
 def test_registry_log_round_trips_rows_with_and_without_time():
-    """Every row comes back as [entity, component, time or None, fields], sprite pixels summed up."""
+    """Every row comes back as [entity, component, time or None, fields, event or None], sprite pixels summed up."""
     history = {"owzek": [{"position": {"time": 2.5, "x": 1, "y": 2}}, {"object": {"type": "god"}},
                          {"sprite": {"time": 0.0, "palette": "a=#fff", "pixels": "aa\naa"}}]}
     rows = json.loads(gzip.decompress(base64.b64decode(registry_log(history))))
-    assert rows == [["owzek", "position", 2.5, {"x": 1, "y": 2}], ["owzek", "object", None, {"type": "god"}],
-                    ["owzek", "sprite", 0.0, {"palette": "a=#fff", "pixels": "2 rows of pixels"}]]
+    assert rows == [["owzek", "position", 2.5, {"x": 1, "y": 2}, None], ["owzek", "object", None, {"type": "god"}, None],
+                    ["owzek", "sprite", 0.0, {"palette": "a=#fff", "pixels": "2 rows of pixels"}, None]]
+
+
+def event(start: float, dur: float, *involved: str) -> list[dict]:
+    """An event's rows: its span and the entities it involves."""
+    return [{"object": {"type": "event"}}, {"event": {"start_time": start, "duration": dur}},
+            *({"involved_entity": a} for a in involved)]
+
+
+BOUT = {"bout": event(1.0, 100.0, "owzek", "dolris", "ground"),
+        "owzek_check_in_1": [*event(1.0, 4.0, "bout"), {"outcome": {"progress": "complete", "value": "x"}}],
+        "owzek_check_in_2": event(5.0, 3.0, "owzek", "bout"),
+        "dolris_check_in_1": event(1.0, 2.0, "dolris", "bout")}
+
+
+def test_event_spans_read_start_end_and_involved_including_a_check_ins_owner():
+    """Each event's span is its start to start + duration; a check-in involves its owner even when no row names them."""
+    spans = event_spans(BOUT)
+    assert spans["owzek_check_in_1"][:3] == (1.0, 5.0, {"bout", "owzek"})
+    assert spans["bout"][:3] == (1.0, 101.0, {"owzek", "dolris", "ground"})
+
+
+def test_an_event_s_own_rows_belong_to_it_even_with_no_time():
+    """The explicit link: a row on the event entity itself (its outcome, state, involved entities) is that event's."""
+    spans = event_spans(BOUT)
+    assert owning_event("owzek_check_in_1", None, spans) == "owzek_check_in_1"
+    assert owning_event("owzek_check_in_1", 90.0, spans) == "owzek_check_in_1"
+
+
+def test_other_rows_go_to_the_event_that_involves_their_entity_and_spans_their_time():
+    """Among events spanning the row's time that involve its entity, the one ending then wins, then the shortest."""
+    spans = event_spans(BOUT)
+    assert owning_event("owzek", 3.0, spans) == "owzek_check_in_1"  # the bout spans it too, but is longer
+    assert owning_event("owzek", 5.0, spans) == "owzek_check_in_1"  # check-in 1 resolves at 5.0; check-in 2 only begins
+    assert owning_event("owzek", 5.00001, spans) == "owzek_check_in_1"  # float noise at the boundary
+    assert owning_event("dolris", 50.0, spans) == "bout"
+    assert owning_event("ground", 200.0, spans) is None  # after every span
+    assert owning_event("anhes", 3.0, spans) is None  # involved in nothing
+    assert owning_event("owzek", None, spans) is None  # no time to place it by
+
+
+def test_a_thing_an_event_names_but_does_not_involve_goes_to_it():
+    """A tree a check-in plants is named in its outcome, not involved: it goes to that check-in at its time."""
+    history = {"dolris_check_in_3": [*event(10.0, 5.0, "dolris"), {"outcome": {"value": "Dolris plants how_tree."}}],
+               "how_tree": [{"position": {"time": 15.0, "x": 0}}], "bout": event(0.0, 100.0, "dolris")}
+    spans = event_spans(history)
+    assert spans["dolris_check_in_3"][3] == {"how_tree"}
+    assert owning_event("how_tree", 15.0, spans) == "dolris_check_in_3"
+    assert owning_event("how_tree", 30.0, spans) is None
+
+
+def test_a_row_between_an_entity_s_events_goes_to_the_last_one_ended():
+    """Positions laid out between two polls belong to the earlier poll's resolution; none after the entity's last event."""
+    history = {"p_check_in_1": event(1.0, 0.2), "p_check_in_2": event(2.6, 0.2)}
+    spans = event_spans(history)
+    assert owning_event("p", 1.9, spans) == "p_check_in_1"
+    assert owning_event("p", 9.0, spans) is None
+
+
+def test_registry_log_carries_each_row_s_event():
+    """registry_log puts the owning event (or None) fifth in each row."""
+    history = {**BOUT, "owzek": [{"energy": {"time": 6.0, "store": 300}}, {"object": {"type": "god"}}]}
+    rows = json.loads(gzip.decompress(base64.b64decode(registry_log(history))))
+    assert [r[4] for r in rows if r[0] == "owzek"] == ["owzek_check_in_2", None]
+    assert {r[4] for r in rows if r[0] == "bout"} == {"bout"}
+
+
+def test_the_page_has_scene_chat_and_events_tabs_and_no_log_search_or_jump():
+    """The template's tabs are Scene (open first), Chat and Events; the Log tab, search box and Jump list are gone."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    tabs = re.findall(r'role="tab" id="t-(\w+)"[^>]*aria-selected="(\w+)">([^<]+)<', page)
+    assert tabs == [("map", "true", "Scene"), ("chat", "false", "Chat"), ("events", "false", "Events")]
+    assert 'id="recenter"' in page and 'id="p-log"' not in page and 'id="jump"' not in page and 'id="q"' not in page

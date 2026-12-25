@@ -9,9 +9,9 @@ Opt-in, by environment variable; unset, nothing here runs:
   Relative paths are read from the sim's working directory.
 
 After each export the page is rebuilt for the save just exported, every
-tab at once (Chat, Events, Log, 3/4 view), and a stamp is written beside
+tab at once (Scene, Chat, Events), and a stamp is written beside
 it (``<out>.stamp.json``): the latest world time on the slider, the
-number of history rows in the Log, a hash of the exported history, and
+number of history rows the Events tab carries, a hash of the exported history, and
 the build's time. The sim cannot publish a Claude artifact itself, so
 whoever orchestrates it publishes the page; the stamp says it is fresh.
 An export whose history and options match the stamp's is not rebuilt.

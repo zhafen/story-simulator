@@ -154,7 +154,7 @@ story_sim_sprite_drafts:
     - how_parent: story_sim_illacc_scenario
 
 story_sim_world_viewer:
-    - description: Page template and hand-drawn place art for the world viewer, a phone-first page over a save's whole history - one time slider, the conversation as chat, every event, a registry log by world time, and a 3/4-view map where search or tapping finds any entity and shows its registry description. With STORY_SIM_VIEWER_OUT set, the sim rebuilds the page after every save export (story_simulator/world_viewer_refresh.py) and stamps it fresh for the orchestrator to publish.
+    - description: Page template and hand-drawn place art for the world viewer, a phone-first page over a save's whole history - one time slider with a tick for each event's start and end; the Scene (first, a 3/4-view map that follows the player until panned or zoomed, with Recenter on player, where tapping an entity shows its registry description); the conversation as chat; and every event, each tapping open to the registry rows it wrote (its own rows, else rows of an entity it involves or names within its span), filterable by entity, component and text, with rows no event claims in one Unplaced card. With STORY_SIM_VIEWER_OUT set, the sim rebuilds the page after every save export (story_simulator/world_viewer_refresh.py) and stamps it fresh for the orchestrator to publish.
     - source_file: apps/world_viewer
     - how: How are a save's places shown on a phone?
     - how_parent: story_sim_illacc_scenario

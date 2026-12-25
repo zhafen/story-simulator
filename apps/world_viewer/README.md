@@ -7,10 +7,18 @@ works on a desktop; one self-contained file, no network.
 At the top, always in reach: the world and bout time, a slider over every
 moment the save's `world_history/` recorded (long quiet gaps are squeezed to
 1.2 s of slider so a fight or a pile-up of voices gets the room; ⏮ ⏭ step to
-the previous or next recorded moment, ▶ plays), ticks for each spoken line
-(cream) and event (blue), ✸ for each hit, and the current event with whoever
-is speaking. Under it four tabs, all following the slider:
+the previous or next recorded moment, ▶ plays), the event timeline under it
+(display only: a tall blue tick where each event begins, a short grey one
+where it ends; spoken lines and hits have no ticks for now), and the current
+event with whoever is speaking. Under it three tabs, all following the
+slider:
 
+- **Scene** (opens first; collapsible): the map below, centred on the player
+  and following them as the slider moves until you pan or zoom; "Recenter on
+  player" snaps back and follows again. Then its legend, the energy cards and
+  the tapped entity's card. The + and − buttons zoom; "All" shows the whole
+  map (it is a zoom control, so it stays; search and "Jump to…" are gone for
+  now).
 - **Chat**: the conversation as bubbles in time order (the player on the
   right), speaker, bout time, words. Lines are read from check-in `outcome`
   rows by `scripts/world_viewer_timeline.py` (a quoted line followed by its
@@ -19,24 +27,43 @@ is speaking. Under it four tabs, all following the slider:
   (4.5 syllables/s); a line cut off shows only what was heard ("Th—") with
   what was meant beneath. Lines sit in threads; for now one, the encounter's
   ground, and a line only needs a `thread` to go elsewhere (e.g. per topic).
-- **Events**: every event begun by then, newest first, its state then, its
-  description, and its outcome once complete.
-- **Log**: every `world_history/` row with a world time, grouped by time,
-  newest (at the slider) first, each as entity, component and fields; filter
-  by entity, component or text; rows with no time in an "Unplaced" group.
-  The rows ride in the page gzipped and are unpacked by the browser's
+- **Events**: every event begun by then, newest first, as a collapsed card:
+  its name, state then, duration, row count and the start of its
+  description. Tapping it opens the description, the outcome once complete,
+  and the `world_history/` rows the event wrote up to the slider's time,
+  grouped by world time, each as entity, component and fields (long text
+  clamped, tap to show all; tap an entity to filter by it). The entity,
+  component and text filter above the list keeps only the cards with
+  matching rows and shows only those rows. Rows no event can claim sit in
+  one "Unplaced" card at the end (world setup before any event, rows with
+  no time, things no event involves or names), so nothing is lost. The rows
+  ride in the page gzipped and are unpacked by the browser's
   DecompressionStream.
-- **3/4 view** (collapsible): the map below, then its legend, the energy
-  cards, search, "Jump to…" and the tapped entity's card.
 
-The 3/4 view draws all of a save's world as one continuous, pannable map,
+  Each row's event is chosen when the page is built
+  (`owning_event` in `scripts/world_viewer_timeline.py`), best key first:
+  (1) a row on an event entity is that event's own, the one explicit link
+  the save records; (2) else an event that involves the row's entity
+  (`involved_entity`, or a check-in's owner) and whose span holds the row's
+  time, preferring the one ending then (a check-in's resolution writes its
+  rows at its end, when the next only begins), then the shortest (a check-in
+  over the bout around it); (3) else the same among events whose own rows
+  name the entity's id (a tree a check-in planted); (4) else, in a gap
+  between the entity's events, the last one to end before it (a hop's
+  positions between polls). In the Illacc save that places about 78% of
+  rows; the rest are Unplaced.
+
+The Scene, a 3/4 view, draws all of a save's world as one continuous, pannable map,
 looking down 40° from straight down (`--angle`, never 0): floor at 16 px per
 metre east-west and 16·cos 40° north-south, heights lifted 16·sin 40° px per
 metre; the hand-drawn art is squashed to match and bodies stand upright, each
-with a shadow. It opens on the encounter's fighters. Search finds any entity
-by id, name or description and flies to it; `#entity_id` in the URL does the
-same; tapping anything shows its registry description. Drag or one finger
-pans; pinch, the wheel or the + and − buttons zoom.
+with a shadow. It opens centred on the player, zoomed to take in the
+encounter's fighters, and keeps the player centred as the slider moves; a
+drag, pinch, wheel, the + and − buttons, "All", the arrow keys or
+`#entity_id` in the URL (which flies to that entity) stop following until
+"Recenter on player" is tapped. Tapping anything shows its registry
+description. Drag or one finger pans; pinch, the wheel or the + and −
+buttons zoom.
 
 The latest encounter (an event other events name as involved, such as the
 sparring bout) is replayed by the slider. Its fighters
@@ -60,8 +87,7 @@ lines) at the point of contact, projected like the fighters (a sprite's height
 spans the body's 1.8 m, so the contact's height lifts it up the sprite), its
 area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
 200 J); and each fighter struck flashes white, stronger with the binding
-energy they lost (faint at about 19 J, near full at about 112 J). A ✸ above the
-slider marks each hit and jumps to it.
+energy they lost (faint at about 19 J, near full at about 112 J).
 Two thin rings on the ground around the player's feet (the fighter whose id
 is `player`) show their strike reach, centre to centre as the bout uses it:
 kick 1.05 m (brass, solid; 0.9 m leg travel plus the opponent's 0.15 m
@@ -94,7 +120,7 @@ stairs as switchback flights. The Towers themselves are carved spire by spire
 from the code they stand for, measured by `scripts/relere_towers.py` from a
 built infrastructure-tower page, and stand out of recesses in the great
 tablet's face. An entity whose current dimensions have no size (the dropped
-mountain and cliff) is left off the map but can still be searched for.
+mountain and cliff) is left off the map.
 
 Current build for the Illacc save (sibling checkouts of emc2p and iacs):
 
@@ -115,7 +141,7 @@ uv run python scripts/build_world_viewer.py data/illacc OUT.html --towers /tmp/t
 ## Rebuilt by the sim each turn
 
 The sim can rebuild the page itself after every export of the save, so the
-page always shows every tab (Chat, Events, Log, 3/4 view) as of the latest
+page always shows every tab (Scene, Chat, Events) as of the latest
 registry write. It is off unless `STORY_SIM_VIEWER_OUT` is set in the
 environment the sim (the `story-simulator-mcp` server, or any in-process
 driver) runs in:
@@ -130,7 +156,7 @@ export STORY_SIM_VIEWER_ARGS="--towers /abs/tower.html --art relere_commons=/abs
 `update_registry` write re-exports `world/` and `world_history/`) and calls
 `build_world_viewer.write_viewer` in-process. Beside the page it writes
 `<out>.stamp.json`: `world_time` (the slider's latest time), `rows` (history
-rows in the Log), `history_sha256` (of the exported yaml), `built_at` and
+rows the Events tab carries), `history_sha256` (of the exported yaml), `built_at` and
 `seconds`. An export that leaves the history, options and save unchanged is
 not rebuilt. The sim cannot publish a Claude artifact, so the orchestrating
 Claude publishes the page after each turn, using the stamp to see it is

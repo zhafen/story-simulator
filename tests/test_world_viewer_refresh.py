@@ -45,7 +45,7 @@ def test_set_writes_page_and_stamp_then_skips_an_unchanged_export(tmp_path, monk
     save = tiny_save(tmp_path)
     stamp = refresh_viewer(save)
     page = out.read_text()
-    for key in ('"chat":', '"events":', '"log":', '"scene":'):  # Chat, Events, Log, 3/4 view
+    for key in ('"chat":', '"events":', '"log":', '"scene":'):  # Chat, Events (with each event's rows), Scene
         assert key in page
     assert stamp == json.loads(stamp_path(out).read_text())
     assert stamp["world_time"] == 1.0 and stamp["rows"] == 3 and stamp["args"] == "--angle 45"

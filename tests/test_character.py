@@ -243,3 +243,47 @@ def test_model_characters_default_comes_from_config(monkeypatch):
     assert character.model_characters(session) == ["owzek", "anhes", "dolris", "instes"]
     character.configure(session, [])
     assert character.model_characters(session) == []
+
+
+def test_an_answer_that_gives_the_god_a_mouth_is_asked_again_once(monkeypatch):
+    """A reply mentioning a mouth is re-asked once; the clean rewrite is returned.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    replies = iter(["I keep my mouth shut and watch.", "I keep my eyes on the slate and wait."])
+    sent = []
+
+    async def acompletion(*, model, messages, **kwargs):
+        sent.append(messages)
+        message = SimpleNamespace(content=next(replies), tool_calls=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None, model=model)
+
+    monkeypatch.setattr("story_simulator.character.litellm.acompletion", acompletion)
+    answer = asyncio.run(character.call_character("prompt", "dolris"))
+    assert answer == "I keep my eyes on the slate and wait."
+    assert len(sent) == 2 and "mouth" not in sent[1][-1]["content"].lower()
+
+
+def test_prompt_never_names_a_mouth(registrar):
+    """The prompt itself never says "mouth", so the model has nothing to echo.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    prompt = character.build_prompt(registrar, MagicMock(), "owzek", "owzek_check_in_1", 1.0)
+    assert "mouth" not in prompt.lower()
+
+
+def test_how_a_character_is_drawn_never_reaches_its_prompt():
+    """Clauses about drawing, sprites or a mouth are dropped; the rest is kept.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    text = "Pale waxy cream skin, two tall dark eyes and no mouth drawn. Carries a trowel."
+    assert character._undrawn(text) == "Pale waxy cream skin, Carries a trowel."
+    assert character._undrawn("particle body, drawn as a flat chibi sprite") == "particle body,"

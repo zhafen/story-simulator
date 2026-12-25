@@ -39,6 +39,8 @@ import time as _time
 from pathlib import Path
 from typing import Any
 
+import re
+
 import litellm
 
 from story_simulator.config import character_model, model_driven_characters
@@ -145,6 +147,22 @@ def _positions(registrar) -> dict[str, tuple[float, ...]]:
     }
 
 
+# How a character is drawn is the viewer's business, never the character's: clauses that
+# mention it (or a mouth, which no character has) are left out of every prompt.
+_DRAWING_WORDS = re.compile(r"\b(drawn|draw\w*|sprite\w*|pixel\w*|chibi|mouth\w*)\b", re.I)
+
+
+def _undrawn(text: str) -> str:
+    """`text` without the clauses that say how a character is drawn.
+
+    Components
+    ----------
+    - how: How is a god's prompt kept free of how characters are drawn?
+    """
+    clauses = re.split(r"(?<=[.;,:!?])\s+", text)
+    return " ".join(c for c in clauses if not _DRAWING_WORDS.search(c)).strip()
+
+
 def persona_card(registrar, who: str) -> str:
     """`who`'s persona card: its own rows of the persona component types.
 
@@ -157,7 +175,7 @@ def persona_card(registrar, who: str) -> str:
         for row in _rows(registrar, component, who, current=component not in _LOG_COMPONENTS):
             fields = {k: v for k, v in row.items() if k not in ("alias", "time")}
             if fields:
-                text = "; ".join(f"{k}: {str(v).strip()}" for k, v in fields.items())
+                text = "; ".join(f"{k}: {_undrawn(str(v).strip())}" for k, v in fields.items())
                 lines.append(f"- {component}: {text}")
     return "\n".join(lines) or "- (nothing recorded)"
 
@@ -209,7 +227,7 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
         lines.append(f"You are at x {here[0]:g}, y {here[1]:g}, z {here[2]:g} (metres).")
     moment = next((r.get("value") for r in _rows(registrar, "description", alias)), None)
     if moment:
-        lines.append(f"This moment: {str(moment).strip()}")
+        lines.append(f"This moment: {_undrawn(str(moment).strip())}")
     types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
     seen = []
     for other, pos in sorted(positions.items()):
@@ -237,12 +255,13 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"You are {who}. Stay in character. Your persona:\n{persona_card(registrar, who)}"
         f"{private}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now)}\n\n"
-        "Rules: you have no mouth; you speak only through proximity text chat, which reaches "
+        "Rules: you never speak aloud; you communicate only through proximity text chat, which reaches "
         f"everyone within {EARSHOT_M:g} m (strictly) the instant you send it. Others' choices "
         "for this same instant are not visible to you yet.\n\n"
         "Decide what you do right now. Answer in a few short sentences, first person: what "
         "you visibly do (or that you wait), and any message you send, in quotes. Only what "
-        "others could see or read -- no private thoughts. If you want another chance to act "
+        "others could see or read -- no private thoughts. Describe only your eyes, hands, body "
+        "and what you hold; say nothing else about your face. If you want another chance to act "
         f"shortly, end with a line 'continue: {who}'."
     )
 
@@ -282,10 +301,25 @@ async def call_character(prompt: str, who: str) -> str:
     ----------
     - how: How is a god asked for its own choice?
     """
-    started = _time.monotonic()
-    response = await litellm.acompletion(model=character_model(), messages=[{"role": "user", "content": prompt}])
-    _log_usage(response, who, _time.monotonic() - started)
-    return (response.choices[0].message.content or "").strip()
+    messages = [{"role": "user", "content": prompt}]
+    answer = ""
+    for _ in range(2):
+        started = _time.monotonic()
+        response = await litellm.acompletion(model=character_model(), messages=messages)
+        _log_usage(response, who, _time.monotonic() - started)
+        answer = (response.choices[0].message.content or "").strip()
+        if not _MOUTH_WORDS.search(answer):
+            return answer
+        # No character has a mouth: ask once more, without naming the word back to the model.
+        messages = messages + [
+            {"role": "assistant", "content": answer},
+            {"role": "user", "content": "Rewrite that, describing only your eyes, hands, body and what you hold."},
+        ]
+    return answer
+
+
+# Words that would give a character a mouth (none has one).
+_MOUTH_WORDS = re.compile(r"\b(mouth|mouths|lips?|teeth|tongue|smil\w*|grin\w*|frown\w*|voice|aloud)\b", re.I)
 
 
 async def choose(registrar, session, who: str, alias: str, now: float, replay: TurnReplay) -> str | None:

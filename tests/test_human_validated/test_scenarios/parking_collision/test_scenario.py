@@ -113,8 +113,17 @@ class TestDeterministicWalkthrough:
             f"Given how {alias} just resolved, does anything new need to "
             f"happen as a result? If so, create it now: one or more new "
             f"event entities (their own start_time/duration/event_state/"
-            f"involved_entity) via update_registry. If nothing follows "
-            f"from this, just say so -- no new events needed."
+            f"involved_entity) via update_registry. Check-ins are timed "
+            f"for you: to keep a character polling, create its next "
+            f"check-in, <character>_check_in_<n> (n one past its last), "
+            f"with its description, event_state planned and "
+            f"involved_entity rows but no event row -- code then sets "
+            f"start_time to now and draws its duration (default "
+            f"U[0.15, 0.25] s, or the character's own check_in_interval). "
+            f"Give start_time and/or duration in an event row only to "
+            f"override that (e.g. a check-in that starts after a longer "
+            f"action ends). If nothing follows from this, just say so -- "
+            f"no new events needed."
         )
 
     def test_scenario_seeds_no_collisions(self, tmp_path):

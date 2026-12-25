@@ -467,6 +467,35 @@ event_components:
                     of the most recently popped event's own end_time.
                 type: float
                 units: seconds
+    random_seed:
+        - description: >
+            The world's seed for code-side random draws (e.g. a check-in's
+            duration -- see story_simulator.core.check_in_duration). Kept on
+            the world entity (story_simulator.core's WORLD_CLOCK_ALIAS,
+            simulation_clock), so every draw is a pure function of registry
+            data and nothing random lives in process memory. Missing means
+            seed 0.
+        - component_type
+        - field:
+            value:
+                description: The seed, an integer.
+                type: int
+    check_in_interval:
+        - description: >
+            A character's own range for how long one check-in lasts (the
+            gap between polls), overriding the default U[0.15, 0.25] s.
+            The duration of each check-in is drawn uniformly from
+            [min, max] (see story_simulator.core.check_in_duration).
+        - component_type
+        - field:
+            min:
+                description: Shortest check-in duration.
+                type: float
+                units: seconds
+            max:
+                description: Longest check-in duration.
+                type: float
+                units: seconds
     pending_resolution:
         - description: >
             Internal bookkeeping for a turn paused mid-resolution, keyed to

@@ -479,6 +479,31 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             "hits": [hits[k] for k in sorted(hits)]}
 
 
+def energy_rows(history: dict[str, list[dict]]) -> dict[str, list[list]]:
+    """Return each entity's `character_energy` rows as [time, store, binding, capacity], sorted on time.
+
+    A row with no time sorts first (it holds from the start); a missing
+    store or binding is None (a thing that only has binding energy), and
+    capacity is the row's own `capacity` field if it records one, else
+    None (the page then takes the highest store recorded so far as the cap).
+    Rows tied on time keep the export's write order, so the later
+    (corrected) one wins.
+
+    Components
+    ----------
+    - how: How does the scene show the player's and the selected target's energy at the slider's time?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    num = lambda v: None if v is None else float(v)
+    out = {}
+    for a, rs in history.items():
+        rows = [[num(c.get("time")), num(c.get("store")), num(c.get("binding")), num(c.get("capacity"))]
+                for r in rs if isinstance(c := r.get("character_energy"), dict)]
+        if rows:
+            out[a] = sorted(rows, key=lambda r: -1e18 if r[0] is None else r[0])
+    return out
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
     """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
 
@@ -552,7 +577,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items.sort(key=lambda i: i["name"])
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
-            **timeline(save_dir, world, items0, enc)}
+            "energy": energy_rows(raw_rows(save_dir / "world_history")), **timeline(save_dir, world, items0, enc)}
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:

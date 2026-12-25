@@ -18,8 +18,8 @@ clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
 
 - **Scene** (opens first; collapsible): the map below, centred on the player
   and following them as the slider moves until you pan or zoom; "Recenter on
-  player" snaps back and follows again. Then its legend, the energy cards and
-  the tapped entity's card. The + and − buttons zoom; "All" shows the whole
+  player" snaps back and follows again. Then its legend and the tapped entity's
+  card. The + and − buttons zoom; "All" shows the whole
   map (it is a zoom control, so it stays; search and "Jump to…" are gone for
   now). If the player is followed when ▶ starts, the view keeps following
   them through the whole play; only a pan or zoom stops it.
@@ -97,17 +97,21 @@ The latest encounter (an event other events name as involved, such as the
 sparring bout) is replayed by the slider. Its fighters
 are drawn at the slider's time from their position and velocity history in
 `world_history/`: straight between recorded contacts, with each hop's arc in
-height. The legend shows each fighter's speed. Each fighter's two energy pools
-are shown as cards under the map, labelled with their name (the
-fighter further south at the start on the left, the other on the right):
-"offense", the store (of 300 J), and "defense", the binding energy (of
-1500 J), each with its value in joules, read from the `character_energy` rows in
-`world_history/`. Between rows the store refills at 900 W (up to 300 J, not
-past the next row's value) and the binding holds, so a spend or a hit shows
-as an instant drop at its row rather than a ramp.
-A lighter segment after the offense bar shows how much the store will refill
-(at 900 W, up to 300 J) before that fighter's next poll (every 0.2 s from the
-bout's start), with the amount in brackets.
+height. The legend shows each fighter's speed. Energy panels sit over the scene's
+bottom corners at the slider's time: the player's bottom left, always, and
+the selected target's (whatever the selection box is on) bottom right, with
+its name. Each shows "Binding" (the binding energy, what the body can still
+absorb) and, for a character, "Offense" (the store every action is paid
+from), as current / maximum J, read from every entity's `character_energy`
+rows in `world_history/`. A thing with only binding shows only that; a
+target with neither, or no selection, hides the right panel. A maximum is
+the row's `capacity` field if it records one, else the highest value
+recorded so far (the store's cap, the binding's starting 1500 J). Between
+rows the store refills at 900 W (up to its cap, not past the next row's
+value) and the binding holds, so a spend or a hit shows as an instant drop
+at its row rather than a ramp. During the encounter a lighter segment after
+the offense bar shows how much the store will refill before that fighter's
+next poll (every 0.2 s from the bout's start), with the amount in brackets.
 Each contact between the fighters (their `collision` rows in `world_history/`,
 one per body, joined on time and point of contact) shows for 0.22 s of bout
 time from the contact, fading: a starburst (brass, cream, white core, speed

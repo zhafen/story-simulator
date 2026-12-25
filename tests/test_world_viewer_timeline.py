@@ -200,3 +200,20 @@ def test_current_value_types_are_those_the_collapsed_export_cut():
              "tree": [{"position": {"time": 3, "x": 5}}, {"object": {"type": "tree"}}]}
     assert current_value_types(world, history) == ["position"]
     assert current_value_types(history, history) == []
+
+
+def test_energy_rows_read_store_binding_and_capacity_in_time_order():
+    """Each entity's character_energy rows become [time, store, binding, capacity]; a missing field is None, untimed rows first."""
+    from build_world_viewer import energy_rows
+    history = {"player": [{"character_energy": {"time": 2.0, "store": 100, "binding": 1490}},
+                          {"character_energy": {"time": 1.0, "store": 300, "binding": 1500, "capacity": 600}}],
+               "door": [{"character_energy": {"time": None, "binding": 800}}], "tree": [{"object": {"type": "tree"}}]}
+    assert energy_rows(history) == {"player": [[1.0, 300.0, 1500.0, 600.0], [2.0, 100.0, 1490.0, None]],
+                                    "door": [[None, None, 800.0, None]]}
+
+
+def test_the_scene_shows_the_player_s_energy_bottom_left_and_the_target_s_bottom_right():
+    """The energy panels sit inside the scene, the player's on the left and the selected target's on the right."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    wrap = page[page.index('<div id="wrap">'):page.index('id="recenter"')]
+    assert 'class="en l" id="enme"' in wrap and 'class="en r" id="ensel"' in wrap

@@ -121,17 +121,20 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 #legend div{display:flex;align-items:center;gap:8px}
 #legend svg{flex:none}
 #legend span{font-variant-numeric:tabular-nums}
-.ens{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
-.en{background:var(--deep);border:2px solid var(--card);padding:6px 8px;font-size:12px;line-height:1.25}
+/* Energy over the scene at the slider's time: the player's bottom left, the selected target's bottom right (binding and,
+   for a character, offense), each current value over its maximum. Opaque, so they read the same over any part of the map. */
+.en{position:absolute;bottom:6px;width:min(172px,calc(50% - 10px));background:#10141feb;border:2px solid var(--card);box-shadow:0 0 0 1px var(--deep);border-radius:6px;padding:4px 7px 5px;pointer-events:none;font-size:12px;line-height:1.2;color:var(--ink)}
 .en[hidden]{display:none}
-.en b{display:block;font:700 15px/1.1 var(--px);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
-.en .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-variant-numeric:tabular-nums;margin-top:3px}
+.en.l{left:6px}.en.r{right:6px}
+.en b{display:block;font:700 13px/1.15 var(--px);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en .row{display:flex;justify-content:space-between;gap:4px;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
 .en .row span:first-child{color:var(--soft)}
-.en .bar{height:10px;background:#0a0d15;border:1px solid var(--line);position:relative}
+.en .bar{height:8px;background:#2b3247;border:1px solid var(--line);position:relative;overflow:hidden}
 .en .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
 .en .bar.d i{background:var(--ink)}
-.en .bar i.rc{opacity:.35}
-.en .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#0a0d15 9% 10%)}
+.en .bar i.rc{opacity:.4}
+.en .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#10141f99 9% 10%)}
+.en .o[hidden]{display:none}
 #info{background:var(--card);border-radius:10px;padding:12px 14px}
 #info h2{font:700 20px/1.15 var(--px);margin:0 0 4px;color:var(--brass)}
 #info .meta{color:var(--soft);font-size:14px;margin:0 0 6px}
@@ -208,10 +211,10 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
  <details id="mapbox" open><summary>Scene</summary>
  <div id="wrap"><canvas id="map" role="img" aria-label="Relere in a 3/4 view"></canvas>
   <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
-  <div id="scale" aria-hidden="true"></div><div id="bubbles"></div></div>
+  <div id="scale" aria-hidden="true"></div><div id="bubbles"></div>
+  <div class="en l" id="enme" hidden role="group"></div><div class="en r" id="ensel" hidden role="group"></div></div>
  <button class="wide" id="recenter" type="button" aria-pressed="true">Following the player</button>
  <div id="legend" hidden></div>
- <div class="ens"><div class="en" id="en0" hidden role="group"></div><div class="en" id="en1" hidden role="group"></div></div>
  </details>
  <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
 </section>
@@ -405,7 +408,7 @@ function draw(){
 const SAY=30,BUB={};
 function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={};
  for(const [i,c] of (D.chat||[]).entries())if(c.t<=T+1e-6&&byId[c.who]&&byId[c.who].rect)last[c.who]=i;
- const keep=new Set(),put=[],avoid=[$('scale'),...wrap.querySelectorAll('.zoom button')].map(el=>{const r=el.getBoundingClientRect();return [r.left-wr.left,r.top-wr.top,r.right-wr.left,r.bottom-wr.top]});
+ const keep=new Set(),put=[],avoid=[$('scale'),...wrap.querySelectorAll('.zoom button'),...wrap.querySelectorAll('.en:not([hidden])')].map(el=>{const r=el.getBoundingClientRect();return [r.left-wr.left,r.top-wr.top,r.right-wr.left,r.bottom-wr.top]});
  const todo=[];
  for(const [who,i] of Object.entries(last)){const c=D.chat[i],age=T-(c.t+heardDur(c)),op=age<SAY?1:Math.max(0,1-(age-SAY)/5);if(op<=0)continue;
   const r=byId[who].rect,ax=((r[0]+r[2])/2-ox)*s,ay=(r[1]-oy)*s;if(ax<0||ax>W||ay<0||ay>H+40)continue;
@@ -438,6 +441,35 @@ function burst(b,px){const {sx,sy,r,a,rot}=b,n=12;ctx.save();ctx.globalAlpha=a;c
  const star=(k,f)=>{ctx.beginPath();for(let i=0;i<n*2;i++){const t=i/(n*2)*Math.PI*2,q=i%2?.4:(i%4?.72:1);ctx.lineTo(Math.cos(t)*r*k*q,Math.sin(t)*r*k*q)}ctx.closePath();ctx.fillStyle=f;ctx.fill()};
  star(1,'#de9e41');ctx.strokeStyle='#10141f';ctx.lineWidth=Math.max(px,r*.05);ctx.stroke();star(.66,'#e7d5b3');
  ctx.beginPath();ctx.arc(0,0,r*.24,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
+// ---------- Energy (`character_energy` rows, D.energy): binding ("defense") and store ("offense") at time t. Between rows the
+// store refills at RATE W up to its cap (no higher than the next row) and the binding holds; a spend or a hit is a step at its
+// row. A maximum is the row's `capacity` if it records one, else the highest value recorded so far (a cap the store refills
+// to; the binding's starting value). Before an entity's first row, or with no rows, null.
+const RATE=900;
+function energyAt(id,t){const rows=(D.energy||{})[id];if(!rows||!rows.length)return null;let i=-1;
+ while(i<rows.length-1&&(rows[i+1][0]===null||rows[i+1][0]<=t+1e-9))i++;if(i<0)return null;
+ let sMax=null,bMax=null;for(let k=0;k<=i;k++){const r=rows[k];if(r[1]!==null)sMax=Math.max(sMax??0,r[1]);if(r[2]!==null)bMax=Math.max(bMax??0,r[2])}
+ const r=rows[i],n=rows[i+1];if(r[3]!==null)sMax=r[3];let st=r[1];
+ if(st!==null&&r[0]!==null&&t>r[0]){const s=Math.min(sMax,st+RATE*(t-r[0]));st=n&&n[1]!==null&&n[1]>=st?Math.min(s,n[1]):s}
+ return {store:st,sMax,binding:r[2],bMax}}
+const jf=v=>(+v.toFixed(2)).toString(),pct=(v,m)=>Math.max(0,Math.min(100,m>0?v/m*100:0))+'%';
+// One panel: a name, a binding bar and, when there is a store, an offense bar (rc: what refills before the next check-in).
+function enPanel(box,name,v,rec){if(!v||(v.binding===null&&v.store===null)){box.hidden=true;return}
+ if(!box.firstChild)box.innerHTML='<b></b><div class="row d"><span>Binding</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>'+
+  '<div class="row o"><span>Offense</span><span class="sv"></span></div><div class="bar o"><i class="st"></i><i class="rc"></i></div>';
+ const q=c=>box.querySelector(c),hasB=v.binding!==null,hasS=v.store!==null;q('b').textContent=name;
+ for(const e of box.querySelectorAll('.d'))e.hidden=!hasB;for(const e of box.querySelectorAll('.o'))e.hidden=!hasS;
+ const lab=[];
+ if(hasB){q('.bi').style.width=pct(v.binding,v.bMax);q('.bv').textContent=v.binding.toFixed(0)+' / '+v.bMax.toFixed(0)+' J';lab.push('binding '+jf(v.binding)+' of '+jf(v.bMax)+' J')}
+ if(hasS){const sp=pct(v.store,v.sMax);q('.st').style.width=sp;q('.rc').style.left=sp;q('.rc').style.width=rec>0?pct(Math.min(rec,v.sMax-v.store),v.sMax):'0%';
+  q('.sv').textContent=v.store.toFixed(0)+(rec>0.5?' (+'+rec.toFixed(0)+')':'')+' / '+v.sMax.toFixed(0)+' J';lab.push('offense '+jf(v.store)+' of '+jf(v.sMax)+' J')}
+ box.setAttribute('aria-label',name+': '+lab.join(', '));box.hidden=false}
+// During the encounter, what a fighter's store refills by before the next check-in (POLL s apart from the bout's start).
+const recAt=(id,v)=>{if(!E||!v||v.store===null||T<E.start||T>E.end||!E.fighters.some(f=>f.id===id))return 0;
+ const tn=E.start+.2*(Math.floor((T-E.start)/.2+1e-6)+1);return Math.max(0,Math.min(v.sMax-v.store,RATE*(tn-T)))};
+function energyPanels(){const me=byId.player,vm=energyAt('player',T);enPanel($('enme'),me?me.name:'You',vm,recAt('player',vm));
+ const vs=sel&&sel.id!=='player'?energyAt(sel.id,T):null;enPanel($('ensel'),sel?sel.name:'',vs,vs?recAt(sel.id,vs):0)}
+listeners.push(energyPanels);
 // The encounter's fighters at the slider's time: straight between recorded contacts in plan, a projectile hop
 // (g = 9.81 m/s²) in height after any contact that launched upward; energy bars; hits; the player's reach guides.
 if(E){
@@ -452,14 +484,7 @@ if(E){
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];
   let x=r[1],y=r[2],z=0;if(n&&t>r[0]){const u=(t-r[0])/(n[0]-r[0]),dt=t-r[0];x+=(n[1]-r[1])*u;y+=(n[2]-r[2])*u;if(r[5]>0)z=Math.max(0,r[5]*dt-g*dt*dt/2)}
   return {m:[x,y,z],v:[r[3],r[4]],speed:Math.hypot(r[3],r[4])}};
- const POLL=0.2,RATE=900;
- // Energy: store ("offense", of 300 J) and binding ("defense", of 1500 J). Between rows the store refills at RATE W
- // (up to 300 J, no higher than the next row) and the binding holds; a spend or a hit is a step at its row.
- const jf=v=>(+v.toFixed(2)).toString(),energyAt=(rows,t)=>{let i=0;while(i<rows.length-1&&rows[i+1][0]<=t)i++;const r=rows[i],n=rows[i+1];
-  if(!n||t<=r[0])return [r[1],r[2]];const s=Math.min(300,r[1]+RATE*(t-r[0]));return [n[1]>=r[1]?Math.min(s,n[1]):s,r[2]]};
- E.fighters.slice(0,2).forEach((f,k)=>{if(!f.energy||!f.energy.length)return;const box=$('en'+k);
-  box.innerHTML='<b></b><div class="row"><span>offense</span><span class="sv"></span></div><div class="bar"><i class="st"></i><i class="rc"></i></div><div class="row"><span>defense</span><span class="bv"></span></div><div class="bar d"><i class="bi"></i></div>';
-  box.querySelector('b').textContent=f.name;f.en={box,st:box.querySelector('.st'),rc:box.querySelector('.rc'),bi:box.querySelector('.bi'),sv:box.querySelector('.sv'),bv:box.querySelector('.bv')};box.hidden=false});
+ const POLL=0.2;
  const KICK=1.05,PUNCH=0.85;
  // Fastest close to kick range, the agreed jump model with the whole store forward (docs/combat/jumping_movement.md,
  // "Agreed model (2026-12-23)", explorer `airall`): every hop lasts TAIR with v_z = g·TAIR/2, whose ½ m v_z² is paid at
@@ -490,15 +515,12 @@ if(E){
    let gapTxt='';const ok=sel?E.fighters.findIndex((o,k)=>k!==pk&&o.id===sel.id):-1;
    const b=ok>=0?st[ok].m:sel&&sel.id!=='player'&&sel.pos?sel.pos:null;
    if(b){const dx=b[0]-a[0],dy=b[1]-a[1],gap=Math.hypot(dx,dy);
-    const v0=gap>0?Math.max(0,(st[pk].v[0]*dx+st[pk].v[1]*dy)/gap):0,e0=f.energy&&f.energy.length?energyAt(f.energy,T)[0]:0;
+    const v0=gap>0?Math.max(0,(st[pk].v[0]*dx+st[pk].v[1]*dy)/gap):0,ev=energyAt(f.id,T),e0=ev&&ev.store!==null?ev.store:0;
     const tc=closeTime(gap-KICK,e0,v0,f.mass||75);E.guide.line=ok>=0?{x:E.fighters[ok].at.gx,y:E.fighters[ok].at.gy}:{x:X(b[0]),y:Y(b[1],0)};
     gapTxt='gap to '+esc(sel.name)+' '+fmt(gap)+' m (centre to centre) · '+(gap<=KICK?'in kick range':isFinite(tc)?fmt(tc)+' s ('+(tc/POLL).toFixed(1)+' polls) to kick range':'out of reach')}
    $('legend').innerHTML='<div>'+sw('#de9e41','')+'<span>'+esc(f.name)+'’s kick reach '+KICK.toFixed(2)+' m</span></div><div>'+sw('#b59a64','5 4')+'<span>punch reach '+PUNCH.toFixed(2)+' m</span></div>'+
     (gapTxt?'<div>'+sw('#7f93b8','2 4')+'<span>'+gapTxt+'</span></div>':'')+'<div class="muted">'+leg+'</div>';$('legend').hidden=false}
-  E.fighters.slice(0,2).forEach(f=>{if(!f.en)return;const v=energyAt(f.energy,T);const sp=Math.max(0,Math.min(100,v[0]/300*100));f.en.st.style.width=sp+'%';
-   const tn=E.start+POLL*(Math.floor((T-E.start)/POLL+1e-6)+1),rec=T<=E.end?Math.max(0,Math.min(300-v[0],RATE*(tn-T))):0;f.en.rc.style.left=sp+'%';f.en.rc.style.width=Math.min(100-sp,rec/300*100)+'%';
-   f.en.bi.style.width=Math.max(0,Math.min(100,v[1]/1500*100))+'%';f.en.sv.textContent=v[0].toFixed(1)+(rec>0.05?' (+'+rec.toFixed(0)+')':'')+' / 300 J';f.en.bv.textContent=jf(v[1])+' / 1500 J';
-   f.en.box.setAttribute('aria-label',f.name+': offense '+v[0].toFixed(1)+' of 300 J, defense '+jf(v[1])+' of 1500 J')})};
+};
 }
 function guide(){if(E&&E.guideAt)E.guideAt()}
 // Following the player: the view stays centred on them as the slider moves, until a pan or zoom; Recenter snaps back.
@@ -520,7 +542,7 @@ function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(
   s=Math.exp(Math.log(s0)+(Math.log(ts)-Math.log(s0))*e);const cx=cx0+(tx-cx0)*e,cy=cy0+(ty-cy0)*e;ox=cx-W/2/s;oy=cy-H/2/s;draw();
   if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
-function show(i){sel=i||null;guide();$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
+function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
  $('itext').textContent=i?i.text:'Every placed thing in the save. Tap anything on the map to read it.';$('iid').textContent=i?'#'+i.id:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);

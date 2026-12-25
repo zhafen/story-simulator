@@ -529,6 +529,25 @@ class TestRegistryTools:
         world_text = (save_dir / "world" / "session.yaml").read_text()
         assert "Hello." in world_text and "Over here." in world_text
 
+    def test_update_registry_records_a_material_and_what_is_made_of_it(self, tmp_path):
+        """A material's restitution and stiffness live on its own entity
+        (`material`), and a body or weapon names it through `made_of`, both
+        declared in manifest/builtins.yaml.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_write_tests
+        """
+        ctx = _make_ctx()
+        save_dir = tmp_path / "save"
+        start_world(str(save_dir), ctx)
+        result = update_registry(
+            "steel:\n    - material:\n        restitution: 0.85\n        stiffness: 5.0e6\n"
+            "sword:\n    - made_of: steel\n", ctx=ctx)
+        assert "Merged" in result
+        world_text = (save_dir / "world" / "session.yaml").read_text()
+        assert "restitution: 0.85" in world_text and "made_of" in world_text
+
     def test_instructions_ask_for_a_speech_row_per_line(self):
         """The server's instructions tell the host to record each line said as a `speech` row.
 

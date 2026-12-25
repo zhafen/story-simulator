@@ -1161,6 +1161,12 @@ def _is_terminal(registrar: Registrar, alias: str) -> bool:
     return registrar.safe_view_current("event_state.value", alias).to_scalar() in _TERMINAL_EVENT_STATES
 
 
+# Slack for comparing a float end_time (start_time + duration) to a
+# boundary: 3.2 + 0.2 is 3.4000000000000004, which would otherwise count as
+# after until_time=3.4 and leave an event ending exactly then unplayed.
+TIME_TOLERANCE = 1e-9
+
+
 def until_condition(
     registrar: Registrar,
     until_time: float | None = None,
@@ -1171,8 +1177,10 @@ def until_condition(
     (None when nothing is scheduled) that says whether to stop before it.
 
     Exactly one condition must be given:
-    - `until_time`: stop before an event whose end_time is after it, so
-      the clock never passes that time;
+    - `until_time`: stop before an event whose end_time is after it (by
+      more than TIME_TOLERANCE, so float rounding in start_time + duration
+      doesn't skip an event ending exactly then), so the clock never
+      passes that time;
     - `until_event`: stop once that event has finished (event_state
       complete or interrupted);
     - `until_character`: stop before the next event involving that
@@ -1191,7 +1199,7 @@ def until_condition(
         if name is not None and registrar.get_entity_id(name) is None:
             raise ValueError(f"advance_until: no entity {name!r} in this world.")
     if until_time is not None:
-        return lambda alias: alias is not None and advance_clock(registrar, alias) > until_time
+        return lambda alias: alias is not None and advance_clock(registrar, alias) > until_time + TIME_TOLERANCE
     if until_event is not None:
         return lambda alias: _is_terminal(registrar, until_event)
     return lambda alias: alias is not None and _involves(registrar, alias, until_character)

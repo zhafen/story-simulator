@@ -311,6 +311,38 @@ physics_components:
             value:
                 description: The mass in kilograms.
                 type: float
+    material:
+        - description: >
+            The contact properties of a material (e.g. steel, the human
+            body), held on the material's own entity and shared by
+            everything made of it (see `made_of`). In a collision each
+            body is a contact spring: the energy at impact is stored in
+            proportion to each body's compliance 1/stiffness, and each body
+            returns restitution² of what it stored and absorbs the rest as
+            damage (docs/combat/rules.md). A property of the material, not
+            a current-value fact, so it carries no time field.
+        - component_type
+        - field:
+            restitution:
+                description: Energetic coefficient of restitution e, 0 to 1
+                    (1 is perfectly elastic). The body returns e² of the
+                    energy it stores in a contact.
+                type: float
+            stiffness:
+                description: Contact stiffness k, in newtons per metre.
+                type: float
+                units: N/m
+    made_of:
+        - description: >
+            The material (an entity carrying `material`) the owning body or
+            weapon is made of, referenced by value. A plain relation, not
+            parent: a weapon is not spatially bound to its material.
+        - parent: directed_relation
+        - component_type
+        - field:
+            value:
+                description: The material entity this entity is made of.
+                type: entity_ref
     character_energy:
         - description: A character's two energy pools in a fight (see
             docs/combat/rules.md and docs/combat/jumping_movement.md). `store`

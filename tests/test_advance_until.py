@@ -113,6 +113,24 @@ def test_until_event_stops_once_that_event_has_finished(tmp_path):
     assert (result["status"], result["next_event"]) == ("reached", "c_event")
 
 
+def test_until_time_includes_an_event_ending_on_it_despite_float_rounding(tmp_path):
+    """An event ending at 3.2 + 0.2 = 3.4000000000000004 still counts as
+    ending at until_time=3.4, so it plays rather than being left unstarted.
+
+    Components
+    ----------
+    - tests:
+          value: core.until_condition
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    ctx = _world(tmp_path)
+    _schedule_event(ctx, "a_event", 3.2, 0.2)
+    result = asyncio.run(advance_until(ctx, until_time=3.4))
+    assert (result["status"], result["event"]) == ("input_required", "a_event")
+    result = _answer_both_steps(ctx, result, until_time=3.4)
+    assert result["status"] == "done"
+
+
 def test_empty_schedule_is_done_and_bad_conditions_raise(tmp_path):
     """Nothing left to play returns "done"; exactly one condition is required,
     and a named event or character must exist.

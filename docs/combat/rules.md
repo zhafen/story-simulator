@@ -86,19 +86,37 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   the same strike rule with an estimated effective limb mass and travel D
   (2026-12-23; e.g. a shin check: 4 kg, D ≈ 0.3 m, plus lifting against gravity).
 - The character acting states the energy each movement uses (2026-12-23).
-- Collision restitution e depends on the body part struck (2026-12-23):
-  0.5 for shins, feet, hands, forearms, knees and elbows; 0.35 for thighs,
-  upper arms and shoulders; 0.2 everywhere else (head, throat, ribs, belly,
-  groin, joints struck from the side).
+- Collision restitution and stiffness are properties of each body's
+  material (the `material` component, named by `made_of`), not of the body
+  part struck (2026-12-25; replaces the per-part e table of 2026-12-23).
+  Damage is not tracked per part: the materials set how much energy each
+  body absorbs, and that comes off the body as a whole.
+  - Human body (uniform, every part): e = 0.3, k = 5×10⁴ N/m.
+  - Weapon materials (a property of the material, not of each weapon):
+
+    | Material | e | k (N/m) |
+    |---|---|---|
+    | steel | 0.85 | 5×10⁶ |
+    | bronze | 0.8 | 4×10⁶ |
+    | stone | 0.75 | 3×10⁶ |
+    | hardwood | 0.65 | 1×10⁶ |
+    | bone | 0.6 | 1×10⁶ |
+    | leather/rawhide | 0.4 | 2×10⁵ |
 - Collision target mass: the effective mass of the body part struck, when it
   isn't braced (e.g. a lifted leg, ⅓ of 12 kg = 4 kg), not the whole body
   (2026-12-23).
-- Collision damage is split between the two surfaces in proportion to each
-  one's 1 − e (equal parts when both have the same e) (2026-12-23).
+- Collision damage, spring model (2026-12-25; replaces the 2026-12-23 split
+  in proportion to 1 − e). Each body's contact is a spring of stiffness k_i
+  with its own energetic restitution e_i. At impact the energy
+  W_c = ½·μ·v_rel² is stored in proportion to compliance,
+  φ_i = (1/k_i) / (1/k_1 + 1/k_2). Body i returns e_i² of what it stored and
+  absorbs D_i = φ_i·(1 − e_i²)·W_c as damage. The collision's overall
+  restitution is e = √(φ_1·e_1² + φ_2·e_2²). E.g. steel on a body: the body
+  stores φ ≈ 0.99 of W_c and absorbs ≈ 0.90·W_c; the steel absorbs ≈ 0.003·W_c.
 - Braking happens only at a ground contact; a brake costing more than the store can spend there takes what it can (keeping enough for the next hop) and the body hops on and brakes again at the next contact (2026-12-23).
 - A parry (a limb moved to meet an incoming strike) raises the collision's
-  restitution by half: e_parry = min(0.9, 1.5·e), e.g. a forearm parry
-  0.5 → 0.75. Parry limb effective mass: a third of the whole arm (1.25 kg),
+  restitution by half: e_parry = min(0.9, 1.5·e). Since 2026-12-25 it applies
+  to the uniform body e: a bare-limb parry raises the body's 0.3 to 0.45. Parry limb effective mass: a third of the whole arm (1.25 kg),
   like the kick's swing correction (2026-12-24).
 - Speech takes time, about 4.5 syllables/s; a new line cuts off an unfinished
   one (provisional) (2026-12-24).

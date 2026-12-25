@@ -204,3 +204,35 @@ def keyed_subagent_time_budget_seconds() -> float:
             "STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS", DEFAULT_KEYED_SUBAGENT_TIME_BUDGET_SECONDS
         )
     )
+
+
+def model_driven_characters() -> list[str]:
+    """Which characters' own check-in choices come from `character_model()`
+    by default (see `story_simulator.character`).
+
+    Read from STORY_SIM_MODEL_CHARACTERS (comma-separated aliases, e.g.
+    "owzek,anhes,dolris,instes"); empty by default, so nothing changes
+    unless a deployment opts in. A session can override it through
+    advance_simulation's `model_characters`. The player is never
+    model-driven, whatever is listed.
+
+    Components
+    ----------
+    - how: How does the host choose which characters a model plays?
+    - how_parent: story_sim_config_keyed_subagent
+    """
+    return [c.strip() for c in os.environ.get("STORY_SIM_MODEL_CHARACTERS", "").split(",") if c.strip()]
+
+
+def character_model() -> str:
+    """Which LiteLLM model string answers a model-driven character's choice.
+
+    Read from STORY_SIM_CHARACTER_MODEL, else `keyed_subagent_model()`
+    (DeepSeek by default).
+
+    Components
+    ----------
+    - how: How is a god's LLM chosen?
+    - how_parent: story_sim_config_keyed_subagent
+    """
+    return os.environ.get("STORY_SIM_CHARACTER_MODEL") or keyed_subagent_model()

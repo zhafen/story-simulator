@@ -98,7 +98,11 @@ class TestDeterministicWalkthrough:
             f"component type's own name, e.g. view_entity('position'), shows "
             f"its field descriptions if you're unsure which one or how to "
             f"phrase it), not only described in {alias}'s own outcome text -- "
-            f"all via update_registry."
+            f"all via update_registry. If anyone speaks (or sends a text-chat "
+            f"message), record each line as a `speech` row on its speaker "
+            f"when it starts: start_time, text, duration (none for a "
+            f"text-chat message), heard (only if cut off), heard_by, "
+            f"thread -- see view_entity('speech')."
         )
 
     def _plan_prompt(self, alias: str) -> str:

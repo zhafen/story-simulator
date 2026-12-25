@@ -15,10 +15,12 @@ Same request shape (`JudgmentRequest`) at every call site, dispatched by
   `STORY_SIM_RESPONDER=subagent`. Nothing here verifies the connected
   agent actually delegated rather than just answering inline -- see the
   TODO in `_frame_for_responder`.
-- "human" (a real player's answer) still exists here as a responder value
-  `resolve()` accepts, kept for whichever character-facing code eventually
-  returns from `shelved/` (see docs/architecture.md) and needs it again,
-  but nothing currently calls this with "human".
+- "human" -- a real player's answer: `story_simulator.character.choose`
+  asks it at each of the player's own check-ins, whatever the world
+  soul's responder is.
+- "character" -- a model-driven character's own choice (the gods), one
+  tool-less completion via `story_simulator.character.call_character`,
+  answered inline and banked like "keyed_subagent".
 - "keyed_subagent" -- answered directly, in-process, via
   `story_simulator.keyed_subagent.call_keyed_subagent` and
   `config.keyed_subagent_model()` (LiteLLM, DeepSeek by default -- see
@@ -101,6 +103,9 @@ class JudgmentRequest:
     # call's own trace instead of being unrecoverable after the fact.
     # "" (the default) matches call sites/tests that don't care to set it.
     origin: str = ""
+    # The character answering, for responder "character" (see
+    # `story_simulator.character`); "" otherwise.
+    character: str = ""
 
     def render(self) -> str:
         """Flatten to plain text -- no separate system/user split for any
@@ -257,6 +262,18 @@ class TurnReplay:
             answer = await call_keyed_subagent(
                 _frame_for_responder(request, "host"), session, origin=request.origin
             )
+            self.answers.append(answer)
+            return answer
+        if responder == "character":
+            # A model-driven character's own choice: one tool-less call,
+            # answered inline and banked like keyed_subagent's.
+            i = self.call_index
+            self.call_index += 1
+            if i < len(self.answers):
+                return self.answers[i]
+            from story_simulator.character import call_character
+
+            answer = await call_character(request.prompt, request.character)
             self.answers.append(answer)
             return answer
         i, self.call_index = self.call_index, self.call_index + 1

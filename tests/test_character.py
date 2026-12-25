@@ -1,0 +1,245 @@
+"""Tests for story_simulator.character: a model-driven god's own check-in
+choice (LiteLLM mocked, no live call), its prompt built from the
+registry, and the player's check-in always pausing for input.
+
+Components
+----------
+- how: How are characters' own choices checked?
+- how_parent: story_sim_judgment_tests
+"""
+
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import MagicMock
+
+import pytest
+
+from emc2p.mcp_server import SOURCE_KEY
+from emc2p.registrar import Registrar
+
+from story_simulator import character, config, core
+from story_simulator.config import MANIFEST_DIR
+from story_simulator.resolve import NeedsExternalInput, TurnReplay
+
+pytestmark = pytest.mark.slow
+
+WORLD = """
+owzek:
+    - object:
+        type: god
+    - description:
+        value: Owzek, a god who keeps the debt shelf.
+    - memory:
+        content: I keep what is owed written down.
+    - position:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+anhes:
+    - object:
+        type: god
+    - position:
+        x: 5.0
+        y: 0.0
+        z: 0.0
+    - speech:
+        start_time: 9.0
+        text: Well paused.
+    - speech:
+        start_time: 10.0
+        text: Simultaneous line.
+dolris:
+    - object:
+        type: god
+    - position:
+        x: 30.0
+        y: 0.0
+        z: 0.0
+    - speech:
+        start_time: 9.5
+        text: Too far to hear.
+instes:
+    - object:
+        type: god
+    - position:
+        x: 3.0
+        y: 0.0
+        z: 0.0
+    - speech:
+        start_time: 9.2
+        text: Only for Anhes.
+        heard_by: anhes
+player:
+    - object:
+        type: player
+    - position:
+        x: 0.0
+        y: 4.0
+        z: 0.0
+owzek_check_in_1:
+    - object:
+        type: event
+    - description:
+        value: Owzek's check-in after Anhes spoke.
+    - event:
+        start_time: 9.8
+        duration: 0.2
+    - event_state:
+        value: planned
+    - involved_entity: owzek
+player_check_in_1:
+    - object:
+        type: event
+    - event:
+        start_time: 9.8
+        duration: 0.3
+    - event_state:
+        value: planned
+    - involved_entity: player
+"""
+
+
+@pytest.fixture
+def registrar():
+    """An in-memory registrar holding the world schema plus WORLD.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar = Registrar()
+    registrar.update(input_dirs=[str(MANIFEST_DIR)], yaml_strings={SOURCE_KEY: WORLD})
+    return registrar
+
+
+@pytest.fixture
+def fake_llm(monkeypatch):
+    """Mock litellm.acompletion; records every prompt it was sent.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    calls = []
+
+    async def acompletion(*, model, messages, **kwargs):
+        """Stand-in completion: always 'I wait.' plus a continue line, no tools offered."""
+        calls.append({"model": model, "prompt": messages[-1]["content"], "kwargs": kwargs})
+        message = SimpleNamespace(content="I wait and watch.\ncontinue: owzek", tool_calls=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None, model=model)
+
+    monkeypatch.setattr("story_simulator.character.litellm.acompletion", acompletion)
+    monkeypatch.setattr(character, "USAGE_LOG_PATH", MagicMock())
+    return calls
+
+
+def test_prompt_has_persona_perception_and_only_speech_heard_before_now(registrar):
+    """Persona and position come from the registry; speech counts only within
+    20 m (or by heard_by) and strictly before now; the note stays private.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"], {"owzek": "Your secret number is 7."})
+    prompt = character.build_prompt(registrar, session, "owzek", "owzek_check_in_1", 10.0)
+    assert "Owzek, a god who keeps the debt shelf." in prompt
+    assert "I keep what is owed written down." in prompt
+    assert "Owzek's check-in after Anhes spoke." in prompt
+    assert "anhes: 5.0 m away" in prompt and "player: 4.0 m away" in prompt
+    assert '"Well paused."' in prompt
+    assert "Simultaneous line" not in prompt  # same instant: not yet seen
+    assert "Too far to hear" not in prompt  # 30 m > 20 m earshot
+    assert "Only for Anhes" not in prompt  # heard_by excludes owzek
+    assert "Your secret number is 7." in prompt
+    assert "secret number" not in str(registrar.view_entities("owzek").to_pandas().to_dict())
+
+
+def test_model_driven_god_answers_with_one_tool_less_call_and_replays(registrar, fake_llm, monkeypatch):
+    """A configured god's choice comes from the character model, with no
+    tools, and a replay of the same turn reuses it without re-asking.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setenv("STORY_SIM_CHARACTER_MODEL", "deepseek/deepseek-chat")
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    replay = TurnReplay()
+    choice = asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, replay))
+    assert choice.startswith("I wait and watch.")
+    assert fake_llm[0]["model"] == "deepseek/deepseek-chat"
+    assert "tools" not in fake_llm[0]["kwargs"]
+    again = TurnReplay(answers=list(replay.answers))
+    assert asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, again)) == choice
+    assert len(fake_llm) == 1
+
+
+def test_unconfigured_character_gets_no_separate_step(registrar, fake_llm, monkeypatch):
+    """A character not listed is left to the world soul (None), as before.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.delenv("STORY_SIM_MODEL_CHARACTERS", raising=False)
+    session = MagicMock()
+    assert asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, TurnReplay())) is None
+    assert fake_llm == []
+
+
+@pytest.mark.parametrize("responder", ["host", "keyed_subagent"])
+def test_player_check_in_always_pauses_for_the_human(registrar, fake_llm, monkeypatch, responder):
+    """The player's check-in pauses with responder "human", even when the
+    player is listed as model-driven and the world soul is keyed_subagent.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setenv("STORY_SIM_RESPONDER", responder)
+    session = MagicMock()
+    character.configure(session, ["owzek", "player"])
+    with pytest.raises(NeedsExternalInput) as raised:
+        asyncio.run(character.choose(registrar, session, "player", "player_check_in_1", 10.1, TurnReplay()))
+    assert raised.value.responder == "human"
+    assert raised.value.origin == "choose_action"
+    assert fake_llm == []
+
+
+def test_process_event_hands_the_gods_choice_to_resolve_and_keeps_it_polling(registrar, fake_llm):
+    """The god's choice is quoted in the resolve prompt; its own continue:
+    line schedules its next check-in once plan has answered.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    replay = TurnReplay()
+    with pytest.raises(NeedsExternalInput) as raised:
+        asyncio.run(core.process_event(registrar, "owzek_check_in_1", replay, session))
+    assert raised.value.origin == "resolve_event"
+    assert "I wait and watch." in raised.value.prompt
+    resumed = TurnReplay(answers=[*replay.answers, "Owzek waits.", "Nothing new."])
+    asyncio.run(core.process_event(registrar, "owzek_check_in_1", resumed, session))
+    assert "owzek_check_in_2" in core._event_aliases(registrar)
+    assert len(fake_llm) == 1
+
+
+def test_model_characters_default_comes_from_config(monkeypatch):
+    """STORY_SIM_MODEL_CHARACTERS is the default; a session's own list wins.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setenv("STORY_SIM_MODEL_CHARACTERS", "owzek, anhes,dolris,instes")
+    assert config.model_driven_characters() == ["owzek", "anhes", "dolris", "instes"]
+    session = MagicMock()
+    assert character.model_characters(session) == ["owzek", "anhes", "dolris", "instes"]
+    character.configure(session, [])
+    assert character.model_characters(session) == []

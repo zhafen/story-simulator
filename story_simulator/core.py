@@ -51,7 +51,7 @@ from story_simulator.config import (
     resolve_database_dsn,
 )
 from story_simulator.world_viewer_refresh import ViewerRefreshingSessions
-from story_simulator import physics
+from story_simulator import character, physics
 from story_simulator.resolve import JudgmentRequest, NeedsExternalInput, TurnReplay
 
 # save_dir's two export subdirectories, each holding one EC yaml file per
@@ -578,7 +578,9 @@ def _ensure_postgres_schema(save_dir: Path) -> None:
 # Turn resolution
 
 
-async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session) -> str:
+async def resolve_event(
+    alias: str, replay: TurnReplay, end_time: float, session, choice: str | None = None
+) -> str:
     """Resolve box: ask a responder to interpret `alias` now that its
     end_time has been reached, and hand back whatever it says, for narration.
 
@@ -643,11 +645,22 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
     decides, defaulting to "host" so nothing changes unless a deployment
     opts in via STORY_SIM_RESPONDER.
 
+    `choice`, when given, is the check-in character's own choice (see
+    `character.choose`), appended for the responder to carry out as given.
+
     Components
     ----------
     - how: How is an event's outcome decided?
     - how_parent: story_sim_core_event_handling
     """
+    chosen = ""
+    if choice is not None:
+        who = _CHECK_IN_ALIAS.match(alias)["who"]
+        chosen = (
+            f" {who} decided their own choice for this check-in themselves; carry it out as "
+            f"given (you decide only what comes of it in the world, not a different choice): "
+            f"{choice}"
+        )
     request = JudgmentRequest(
         prompt=(
             f"{alias}'s end_time (world time {end_time:g}) has been "
@@ -673,6 +686,7 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
             f"when it starts: start_time, text, duration (none for a "
             f"text-chat message), heard (only if cut off), heard_by, "
             f"thread -- see view_entity('speech')."
+            f"{chosen}"
         ),
         origin="resolve_event",
     )
@@ -738,6 +752,11 @@ async def process_event(
     needed a code-driven predict/push reschedule step because a plain
     float answer had nothing else able to act on it.
 
+    A check-in first asks its character's own choice (`character.choose`:
+    the player pauses for input, a model-driven god answers through one
+    tool-less call), handed to resolve; a `continue: <itself>` line in
+    that choice keeps it polling like one in plan's answer.
+
     The other code-side writes: once plan has answered, each character
     its answer names on a `continue:` line gets its next check-in
     (`continue_characters` -> `schedule_next_check_in`; names that match
@@ -757,11 +776,16 @@ async def process_event(
     registrar.update(
         yaml_strings={SOURCE_KEY: f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n"},
     )
-    resolve_narration = await resolve_event(alias, replay, end_time, session)
+    choice = None
+    if m := _CHECK_IN_ALIAS.match(alias):
+        choice = await character.choose(registrar, session, m["who"], alias, end_time, replay)
+    resolve_narration = await resolve_event(alias, replay, end_time, session, choice)
     plan_narration = await plan_events(alias, replay, session)
+    # A chooser may keep only itself polling.
+    own = [w for w in continue_characters(choice or "") if m and w == m["who"]]
     created = [
         schedule_next_check_in(registrar, who, end_time)
-        for who in continue_characters(plan_narration)
+        for who in dict.fromkeys([*continue_characters(plan_narration), *own])
         if registrar.get_entity_id(who) is not None
     ]
     timed = schedule_untimed_check_ins(registrar, end_time)
@@ -771,7 +795,7 @@ async def process_event(
 
 
 # Which pause a NeedsExternalInput is, from its request's origin.
-_STEP_BY_ORIGIN = {"resolve_event": "resolve", "plan_events": "plan"}
+_STEP_BY_ORIGIN = {"choose_action": "choose", "resolve_event": "resolve", "plan_events": "plan"}
 
 
 async def _run_event_loop(

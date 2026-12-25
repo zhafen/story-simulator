@@ -108,6 +108,12 @@ server = FastMCP(
         "and duration it chose. If nothing "
         "follows from this event, just say so; \"nothing new\" is a normal answer, not a case "
         "to avoid.\n\n"
+        "A character's check-in (`<who>_check_in_<n>`) first asks that character's own "
+        "choice: the player's always pauses with step \"choose\" and responder \"human\" -- "
+        "relay the prompt to the player and answer with their reply. Characters named in "
+        "advance_simulation's `model_characters` (e.g. the gods) answer that step themselves "
+        "through the character model, with no tools; the resolve prompt that follows quotes "
+        "their choice for you to record.\n\n"
         "Either way, call advance_simulation again with that exact resume_token and a short "
         "answer describing what you just recorded. It will keep asking (a new resume_token "
         "each time -- always use the one from the latest result) until either it needs you "
@@ -162,7 +168,13 @@ def start_world(
 
 
 @server.tool()
-async def advance_simulation(ctx: Context, resume_token: str | None = None, answer: str | None = None) -> dict:
+async def advance_simulation(
+    ctx: Context,
+    resume_token: str | None = None,
+    answer: str | None = None,
+    model_characters: list[str] | None = None,
+    private_notes: dict[str, str] | None = None,
+) -> dict:
     """Fast-forward through any events whose end_time has been reached,
     and pause when a turn needs input story-simulator's own process can't supply.
 
@@ -202,12 +214,23 @@ async def advance_simulation(ctx: Context, resume_token: str | None = None, answ
             resolution was, or what (if anything) it schedules next,
             recorded via update_registry before you answer. Omit `answer`
             itself along with `resume_token` on a fresh call.
+        model_characters: Aliases whose own check-in choices come from
+            the character model (DeepSeek by default), one tool-less call
+            each, e.g. ["owzek", "anhes", "dolris", "instes"]. Kept for
+            the session once given; [] turns it off. The player is never
+            model-driven: their check-ins always pause (step "choose",
+            responder "human") for their own reply.
+        private_notes: {alias: text} given only to that character's own
+            prompt (e.g. a secret number), held in memory, never written
+            to the registry. Kept for the session once given.
     """
     __iacs__ = {
         "solution of": "story_simulator_mission.tool_catalog.advance_simulation",
         "how": "How does the host move the story forward in time?",
     }
-    return await core.advance_simulation(ctx.request_context.session, resume_token, answer)
+    session = ctx.request_context.session
+    core.character.configure(session, model_characters, private_notes)
+    return await core.advance_simulation(session, resume_token, answer)
 
 
 @server.tool()
@@ -218,6 +241,8 @@ async def advance_until(
     until_character: str | None = None,
     resume_token: str | None = None,
     answer: str | None = None,
+    model_characters: list[str] | None = None,
+    private_notes: dict[str, str] | None = None,
 ) -> dict:
     """advance_simulation, continuing until a condition holds -- give exactly one:
 
@@ -234,14 +259,15 @@ async def advance_until(
     condition holds the result is ``{"status": "reached", "narration": ...,
     "next_event": <alias or None>}`` (the next event not started, the clock
     not moved); an empty schedule gives ``{"status": "done", ...}``.
+    `model_characters`/`private_notes` are as in advance_simulation.
     """
     __iacs__ = {
         "solution of": "story_simulator_mission.tool_catalog.advance_simulation",
         "how": "How does the host advance until something happens?",
     }
-    return await core.advance_until(
-        ctx.request_context.session, until_time, until_event, until_character, resume_token, answer
-    )
+    session = ctx.request_context.session
+    core.character.configure(session, model_characters, private_notes)
+    return await core.advance_until(session, until_time, until_event, until_character, resume_token, answer)
 
 
 @server.tool()

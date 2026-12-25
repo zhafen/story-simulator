@@ -386,3 +386,32 @@ I wait. Instes's greeting is the one thread running now, and I let it run to its
 
 ### Player
 (No new words; still keeping to: "I'm going to keep waiting until the gods finish clearing up their misunderstandings.")
+
+## Conversation event 7 (bout t = 38.11 s)
+
+### Narrator
+To Owzek, Anhes, Dolris and the player: "It is 38.11 s and Instes has just finished her greeting, ending \"Go on.\" to the newcomer. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words." To Instes: "It is 38.11 s and you have just finished your greeting, ending \"Go on.\" to the newcomer. What do you do now: speak (what, to whom), move, or wait? If you speak, give the exact words."
+
+(Instes finished at t = 38.1115 s, heard in full by all. Nobody starts speaking: Owzek waits and gives the newcomer one small nod; Instes waits, tips her head to Owzek and turns back to the newcomer; Anhes and Dolris wait silently, watching the newcomer; no costs recorded for the gestures. The player nods and looks around, and checks in one poll time later, at t = 38.3115 s, seeing everyone silent and watching them. The gods react to nothing new before that, so their next check-in is the end of the player's line.)
+
+### Owzek
+I wait. Instes has handed the floor to the newcomer, so I add nothing. I give the newcomer one small nod, my hands still at my sides and the ledger under my left arm, and I listen.
+
+### Anhes
+I wait. Instes has handed the thread to the newcomer, so I say nothing over it; I stay still at the north edge, hands at my sides, and keep my eyes on the newcomer so they can see I'm listening when they choose to speak.
+
+### Dolris
+Instes has handed the floor to the newcomer, and the next weight belongs on their pan, not mine. I wait in silence at the east edge, my balance lowered, and watch the newcomer to hear what they came to say.
+
+### Instes
+I wait and say nothing more; the floor belongs to the newcomer now. I stay at the west edge with the trowel lowered, give Owzek the small tip of the head I owed them, then turn my eyes back to the newcomer and let the silence stand open, like a gap left in a wall.
+
+### Player
+I'll nod and I'll look around actually to see if anybody else has anything to say.
+
+## Conversation event 8 (bout t = 38.31 s)
+
+(The player's check-in at t = 38.3115 s: everyone is silent and watching them. The player speaks to everyone present, standing still with hands down, from t = 38.3116 s: 184 syllables at 4.5 syllables/s, 40.89 s, ending at t = 38.3116 + 184/4.5 = 79.20049 s, recorded as t = 79.2005 s (world 80.2005 s), heard in full by all. Nobody else starts speaking. All five check in at the end of the line, with no offset.)
+
+### Player
+Hello. I'm the player. And I'm looking forward to working with you to build out this messy world. It's a little frantic, and I appreciate your patience. But this should be good. Hopefully. Fingers crossed. Now, first things first, we're gonna have a conversation. About right now focusing on the combat in this world, but also some concepts that will stretch a little bit farther potentially. Such as event-based simulations. And to that end, um, I would like for us to have that conversation. And for that, we need a space, basically a whiteboard or similar, could be a collection of floating tablets for us to keep track. Who among the gods, who among you all, would like to design? That system? And deciding its location first.

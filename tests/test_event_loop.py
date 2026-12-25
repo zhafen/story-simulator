@@ -119,6 +119,22 @@ def test_responder_defaults_to_host(tmp_path):
     assert "gizmo_event's end_time" in result["prompt"]
 
 
+def test_resolve_prompt_asks_for_a_speech_row_per_line_said(tmp_path):
+    """A resolution that includes someone speaking records each line as a
+    `speech` row on its speaker, not only quoted in outcome prose.
+
+    Components
+    ----------
+    - tests:
+          value: core.resolve_event
+    - how_parent: story_sim_loop_responder_tests
+    """
+    ctx = _world(tmp_path)
+    _schedule_event(ctx, "gizmo_event", 0, 0)
+    result = asyncio.run(advance_simulation(ctx))
+    assert "`speech` row" in result["prompt"]
+
+
 def test_responder_can_be_configured_to_subagent(tmp_path, monkeypatch):
     """STORY_SIM_RESPONDER=subagent makes an event's resolve step ask via
     responder="subagent" instead.

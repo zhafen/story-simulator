@@ -606,7 +606,10 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
     `position`'s axes): a model resolving its first-ever write to an
     unfamiliar component type otherwise doesn't think to look up that
     component type's own schema, and improvises a reasonable-but-inconsistent
-    phrasing instead.
+    phrasing instead. Speech is the one type it names: a line said is
+    otherwise only quoted in outcome prose, where nothing can read it back
+    reliably (who said it, when, what was heard), so each line is a
+    `speech` row on its speaker, written when it starts.
 
     `end_time` (the same value `process_event` just fed to `advance_clock`
     -- `alias`'s own start_time + duration, plain arithmetic, not left for
@@ -665,7 +668,11 @@ async def resolve_event(alias: str, replay: TurnReplay, end_time: float, session
             f"e.g. view_entity('position'), shows its field descriptions "
             f"if you're unsure which one or how to phrase it), not only "
             f"described in {alias}'s own outcome text -- all via "
-            f"update_registry."
+            f"update_registry. If anyone speaks (or sends a text-chat "
+            f"message), record each line as a `speech` row on its speaker "
+            f"when it starts: start_time, text, duration (none for a "
+            f"text-chat message), heard (only if cut off), heard_by, "
+            f"thread -- see view_entity('speech')."
         ),
         origin="resolve_event",
     )

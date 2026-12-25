@@ -510,6 +510,34 @@ class TestRegistryTools:
         )
         assert "Merged" in result
 
+    def test_update_registry_records_a_speech_row_on_its_speaker(self, tmp_path):
+        """A spoken line is a `speech` row on its speaker, declared in
+        manifest/builtins.yaml, and every line stays in the collapsed export.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_write_tests
+        """
+        ctx = _make_ctx()
+        save_dir = tmp_path / "save"
+        start_world(str(save_dir), ctx)
+        for t, words in ((1.5, "Hello."), (2.5, "Over here.")):
+            result = update_registry(
+                f"player:\n    - speech:\n        start_time: {t}\n        text: {words}\n"
+                f"        duration: 0.5\n        heard_by: owzek dolris\n", ctx=ctx)
+            assert "Merged" in result
+        world_text = (save_dir / "world" / "session.yaml").read_text()
+        assert "Hello." in world_text and "Over here." in world_text
+
+    def test_instructions_ask_for_a_speech_row_per_line(self):
+        """The server's instructions tell the host to record each line said as a `speech` row.
+
+        Components
+        ----------
+        - how_parent: story_sim_registry_write_tests
+        """
+        assert "`speech` row" in server.instructions
+
     def test_update_registry_writes_collapsed_and_full_history_yaml(self, tmp_path):
         """Update registry writes collapsed and full history yaml.
 

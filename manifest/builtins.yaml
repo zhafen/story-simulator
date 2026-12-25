@@ -45,6 +45,47 @@ memory:
             nullable: true
             units: seconds
 
+speech:
+    - description: >
+        One line the owning entity (the speaker) said, recorded when it is
+        said: a spoken line, or a message in the instant proximity text
+        chat. An accumulating log like memory and collision, not a current
+        value -- a speaker carries one row per line and every row stays
+        current, so start_time is not flagged time_dimension. A message
+        reaches everyone within earshot (20 m, strict) at start_time.
+    - component_type
+    - field:
+        start_time:
+            description: World time (seconds since world creation) the line
+                starts, or the message is sent.
+            type: float
+            units: seconds
+        text:
+            description: The words, as said in full.
+            type: str
+        duration:
+            description: How long speaking the line takes (about 4.5
+                syllables per second). Empty for a text-chat message, which
+                takes no time.
+            type: float
+            nullable: true
+            units: seconds
+        heard:
+            description: The part actually heard when the line was cut off
+                (e.g. "Th"). Empty when it was heard in full.
+            type: str
+            nullable: true
+        heard_by:
+            description: Space-separated aliases of the entities within
+                earshot who heard it. Empty when not recorded.
+            type: str
+            nullable: true
+        thread:
+            description: The text-chat thread (its topic) the message is in.
+                Empty for a line not in a thread.
+            type: str
+            nullable: true
+
 name_source:
     - description: One of the original words an entity's name was blended
         from (see scripts/generate_god_names.py). An entity carries one

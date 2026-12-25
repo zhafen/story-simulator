@@ -793,3 +793,24 @@ Owzek, Anhes and Instes come down the west side of the commons, between Anhes's 
 Clearances: Owzek passes 0.82 m from the north-west corner of Anhes's room. Instes passes 0.70 m from the hall's face at her bend. The player passes 3.22 m from the Why Tree's crown and Dolris 1.46 m. Each stops on arrival. Position and velocity rows are written at every start, bend and stop. Walking cost is negligible.
 
 From 3 m the five can read the chalk on every slate of the Open Slate. The Why Tree is about 7 m behind the row, in view across the commons. No messages are sent on the way. Paused at t = 237.3523 s (world 238.3523 s), when Dolris arrives last, with all five check-ins pending: dolris_check_in_29, owzek_check_in_55, player_check_in_52, anhes_check_in_25 and instes_check_in_26. The resume token is owzek_check_in_55.
+
+## Conversation event 28 (text chat, bout t = 237.3524–237.3525 s)
+
+### Narrator
+All five stand in the row 3 m east of the Open Slate. Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly those within 20 m of the sender when it is sent; anyone beyond 20 m (even 20.01 m) does not receive it. Messages stay instant, with no reaction delay, and each is recorded at the time it was sent.
+
+### Player
+To everyone (text chat, thread "naming what we built", sent at t = 237.3524 s): "Sorry Dolris, but the name the 'Why Tree' will not work. An explicit and audited rule for the tree's construction is that questions can never start with 'Why'. That's my fault for phrasing it that way. Try another name."
+
+### Narrator
+All four others are within 20 m and receive it: Owzek 1.20 m, Anhes 1.20 m, Dolris 2.40 m, Instes 3.60 m.
+
+### Dolris
+(text chat, thread "naming what we built", sent at t = 237.3525 s): "Then I name it the How Tree: every branch is a how a Tower stands, and each blank tag waits until I can say how much that how is worth."
+
+### Narrator
+The reply reaches all four others: Owzek 3.60 m, the player 2.40 m, Anhes 1.20 m, Instes 1.20 m. Owzek, Anhes and Instes wait in the row and are folded in with nothing new asked of them. Nobody moves.
+
+The tree's description is restated at time 239 (the first whole second not before the renaming; the old one is at 204), with "The How Tree (how_tree): …" at the front. The why-framed wording now reads in terms of hows and the meaning they serve. Each main branch is "one how a Tower stands", the smaller branches are "the finer hows, each traceable back to the meaning it serves", and each tag waits "until Dolris can say how much that how is worth". Every other fact is kept. The description also records the renaming: first named the Why Tree at t = 202.1097 s, then renamed the How Tree at t = 237.3525 s at the newcomer's request, because questions in the tree may never start with "Why".
+
+Paused at t = 237.3525 s (world 238.3525 s) with all five check-ins pending: player_check_in_53, owzek_check_in_56, anhes_check_in_26, instes_check_in_27 and dolris_check_in_31. The resume token is dolris_check_in_31.

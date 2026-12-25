@@ -395,7 +395,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     tracks come from the save's full history (save_dir/world_history/),
     one point per recorded position with the velocity recorded with it,
     from the last position at or before the start to the latest recorded
-    time. Each fighter's `energy` rows (store and binding, J) come from the
+    time. Each fighter's `character_energy` rows (store and binding, J) come from the
     same history, for the energy bars; the latest of either kind of row
     sets the end. Fighters are ordered by y at the start, lowest first.
     Each check-in is marked at its end time (start_time + duration).
@@ -437,8 +437,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
-        energy = sorted(([float(r["energy"]["time"]), float(r["energy"]["store"]), float(r["energy"]["binding"])]
-                         for r in history.get(a, []) if "energy" in r and r["energy"].get("time") is not None),
+        energy = sorted(([float(r["character_energy"]["time"]), float(r["character_energy"]["store"]), float(r["character_energy"]["binding"])]
+                         for r in history.get(a, []) if "character_energy" in r and r["character_energy"].get("time") is not None),
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
         fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,

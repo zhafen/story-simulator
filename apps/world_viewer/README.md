@@ -73,7 +73,7 @@ height. The legend shows each fighter's speed. Each fighter's two energy pools
 are shown as cards under the map, labelled with their name (the
 fighter further south at the start on the left, the other on the right):
 "offense", the store (of 300 J), and "defense", the binding energy (of
-1500 J), each with its value in joules, read from the `energy` rows in
+1500 J), each with its value in joules, read from the `character_energy` rows in
 `world_history/`. Between rows the store refills at 900 W (up to 300 J, not
 past the next row's value) and the binding holds, so a spend or a hit shows
 as an instant drop at its row rather than a ramp.

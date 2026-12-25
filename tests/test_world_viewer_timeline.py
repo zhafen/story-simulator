@@ -126,7 +126,7 @@ def test_a_row_between_an_entity_s_events_goes_to_the_last_one_ended():
 
 def test_registry_log_carries_each_row_s_event():
     """registry_log puts the owning event (or None) fifth in each row."""
-    history = {**BOUT, "owzek": [{"energy": {"time": 6.0, "store": 300}}, {"object": {"type": "god"}}]}
+    history = {**BOUT, "owzek": [{"character_energy": {"time": 6.0, "store": 300}}, {"object": {"type": "god"}}]}
     rows = json.loads(gzip.decompress(base64.b64decode(registry_log(history))))
     assert [r[4] for r in rows if r[0] == "owzek"] == ["owzek_check_in_2", None]
     assert {r[4] for r in rows if r[0] == "bout"} == {"bout"}

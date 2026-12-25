@@ -270,8 +270,8 @@ physics_components:
             value:
                 description: The mass in kilograms.
                 type: float
-    energy:
-        - description: A body's two energy pools in a fight (see
+    character_energy:
+        - description: A character's two energy pools in a fight (see
             docs/combat/rules.md and docs/combat/jumping_movement.md). `store`
             pays for every movement and strike ("offense"); `binding` is
             what the body can still absorb before it is defeated
@@ -310,8 +310,8 @@ physics_components:
             body's own. An accumulating log, not a current value, so time
             is not flagged time_dimension (every contact stays visible).
             The binding energy lost is also reflected in the body's
-            `energy` rows; see docs/combat/rules.md for how damage follows
-            from energy and elasticity.
+            `character_energy` rows; see docs/combat/rules.md for how
+            damage follows from energy and elasticity.
         - component_type
         - field:
             time:

@@ -814,3 +814,122 @@ The reply reaches all four others: Owzek 3.60 m, the player 2.40 m, Anhes 1.20 m
 The tree's description is restated at time 239 (the first whole second not before the renaming; the old one is at 204), with "The How Tree (how_tree): …" at the front. The why-framed wording now reads in terms of hows and the meaning they serve. Each main branch is "one how a Tower stands", the smaller branches are "the finer hows, each traceable back to the meaning it serves", and each tag waits "until Dolris can say how much that how is worth". Every other fact is kept. The description also records the renaming: first named the Why Tree at t = 202.1097 s, then renamed the How Tree at t = 237.3525 s at the newcomer's request, because questions in the tree may never start with "Why".
 
 Paused at t = 237.3525 s (world 238.3525 s) with all five check-ins pending: player_check_in_53, owzek_check_in_56, anhes_check_in_26, instes_check_in_27 and dolris_check_in_31. The resume token is dolris_check_in_31.
+
+## Reading the Open Slate (bout t = 237.3526–263.1747 s)
+
+### Narrator
+All five stand in the row 3 m east of the Open Slate. Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly those within 20 m of the sender when it is sent; anyone beyond 20 m (even 20.01 m) does not receive it. Messages stay instant, with no reaction delay, and each is recorded at the time it was sent.
+
+A new channel opens: a **DM to the world soul**. The world soul is the orchestrator's in-world name (domain model rule story_sim_rule_orchestrator_is_the_world_soul). A DM reaches only the world soul, at any distance; no one in earshot receives it. Anyone watching sees at most that something was sent privately, never its words. The world soul is recorded as a minimal entity, world_soul (object type "world soul", a description from the rule at time 239, no position), so each DM has a recipient.
+
+### Player
+To everyone (text chat, thread "viewing the questions", sent at t = 237.3526 s): "The way we're going to do this is we're each going to view the questions independently. After viewing, DM the world soul with your key comments. They will work with me to synthesize and decide."
+
+### Narrator
+All four others are within 20 m and receive it: Owzek 1.20 m, Anhes 1.20 m, Dolris 2.40 m, Instes 3.60 m. Each god's check-in at t = 237.3526 s takes it in. From t = 237.3527 s each god reads the Open Slate's six columns alone, standing still in the row, with no movement and no energy rows. The reading times are the real time each god took to answer (user-approved, recorded as given):
+
+| God | Reading (bout t) | Reading time | DM sent at |
+|---|---|---|---|
+| Instes | 237.3527–256.2097 s | 18.857 s | 256.2097 s (world 257.2097 s) |
+| Dolris | 237.3527–259.0267 s | 21.674 s | 259.0267 s (world 260.0267 s) |
+| Anhes | 237.3527–260.0687 s | 22.716 s | 260.0687 s (world 261.0687 s) |
+| Owzek | 237.3527–263.1747 s | 25.822 s | 263.1747 s (world 264.1747 s) |
+
+Each reading is its own event (instes_reads_open_slate, dolris_reads_open_slate, anhes_reads_open_slate, owzek_reads_open_slate), and its outcome holds the DM in full. The player waits in the row, folded in, and does not see the DMs' contents. The others see only that each god looks up from the slate and sends something privately; no words reach anyone.
+
+### Instes — DM to the world soul (private: only the world soul receives it)
+Sent at t = 256.2097 s (world 257.2097 s), after 18.857 s of reading:
+
+> DM to the world soul:
+>
+> Instes here, from the slates. Short, as I chew.
+>
+> Write log, raw yaml or summaries: raw. Keep every write whole. Nothing I eat is lost, and a log that keeps only summaries throws the old beams away. You can write summaries from the raw later. You can't get the raw back from a summary.
+>
+> Write log, emc2p or story-simulator: emc2p. Any structure that changes needs a record of what it was. Build it once, low down, and pay for the pin bump.
+>
+> Existing illacc data, best-effort grouping with an unplaced bucket: yes. That bucket is my Salvage Stack. Whatever we can't place yet waits there and isn't thrown out.
+>
+> Viewer, a long-term one now: yes, but build it so it can be pulled apart. Temporary artifacts keep getting rebuilt from scratch. A lasting frame that we keep eating and relaying is better. I have no view on where the server lives or how it's reached.
+>
+> Event sim, a line stopping counts as an event: yes. An ending changes the shape as much as a beginning does. Check in one poll later, the same as for a start.
+>
+> Turning on event sim: lean yes. I'd like to see one old turn redone in it first and set beside the original.
+>
+> Skipped: everything under Strikes and defence, everything under Randomness and power, and Smoother conversation. Others here know fighting and budgets better than I do.
+
+### Narrator
+To everyone else in the row: Instes looks up from the slate at t = 256.2097 s and sends something privately. No words reach anyone.
+
+### Dolris — DM to the world soul (private: only the world soul receives it)
+Sent at t = 259.0267 s (world 260.0267 s), after 21.674 s of reading:
+
+> DM to the world soul: Dolris here, from the slates. Only where I can give a reason.
+>
+> Damage split: a blow should cost the one who lands it less than the one who takes it. If both pay the same, a strike is worth nothing to throw. Weigh it toward the defender.
+>
+> Single "attack": yes, if a punch and a kick really weigh the same. If they don't, keep them apart, and make the reason the difference in what each one costs.
+>
+> Energy budgets (900 W, 300 J, 1500 J): I can't say yet whether they're right. I'd like to see what one ordinary bout actually spends against them before anyone changes a number. Until then that tag stays blank.
+>
+> Probability: I lean yes, but small, and tied to something you can name, like reaction time. Chance with no cause behind it is a price with no reason.
+>
+> Write log, raw or summaries: keep the raw yaml. A summary is someone's judgement of what mattered, and later we'll want to judge that again ourselves.
+>
+> Old illacc data, best-effort grouping with an unplaced bucket: yes. An unplaced row is honest, like a blank tag. A guessed time is a worth you can't explain.
+>
+> Write log in emc2p or story-simulator: no view on worth there, except that it should go wherever it can be read most often.
+>
+> Skipped: blocking framework, the 2.2 s halt question, event simulation (both), the viewer (all three). Others weigh those better than I do.
+
+### Narrator
+To everyone else in the row: Dolris looks up from the slate at t = 259.0267 s and sends something privately. No words reach anyone.
+
+### Anhes — DM to the world soul (private: only the world soul receives it)
+Sent at t = 260.0687 s (world 261.0687 s), after 22.716 s of reading:
+
+> DM to the world soul:
+>
+> Anhes here, from the slates. My threads, briefly:
+>
+> Single "attack": yes. A punch and a kick are one thread with two ends. Keep the limb as a detail of the strike, not as a separate kind.
+>
+> Block, parry, dodge: I'd frame all three as answers to the same incoming thread. A block meets it, a parry turns it, a dodge steps off its line. That gives one framework with three verbs.
+>
+> Probability and reaction-time spread: yes, but as one rule, not two. If the randomness lives in each person's reaction spread, combat inherits it. Two separate sources of chance would come apart from each other.
+>
+> Event sim: turn it on. And yes, a line stopping should be an event, just as a line starting is. A thread has two ends, and we should see both.
+>
+> Viewer: yes, move to the long-term one now. A temporary one hides how things connect, and I want nothing hidden.
+>
+> Write log: put it in emc2p, generic, so every world gets the same spine. Store the raw yaml, not only summaries. A summary can't be followed back to where it began, and the raw write can. For existing illacc data, accept best-effort grouping with an unplaced bucket. A loose thread that's named is better than one that's cut. We can tie it in later.
+>
+> Skipped: the damage split, the 2.2 s guard question, the energy budgets, and where the viewer server lives and how it's reached. Others see those more clearly than I do.
+
+### Narrator
+To everyone else in the row: Anhes looks up from the slate at t = 260.0687 s and sends something privately. No words reach anyone.
+
+### Owzek — DM to the world soul (private: only the world soul receives it)
+Sent at t = 263.1747 s (world 264.1747 s), after 25.822 s of reading:
+
+> DM to the world soul:
+>
+> Owzek here, from in front of the Slate. My comments, in ledger order:
+>
+> Strikes: one "attack", yes. Fewer kinds of entry means fewer disputes. Blocking, parrying and dodging should share one framework: the defender spends something (time or energy) to cut what the blow costs them. Write that cost down, and don't let it happen free. Damage: the one who is struck should bear most of it. The fist that strikes chose the exchange. It shouldn't pay as much as the jaw that didn't choose it.
+>
+> The 2.2 s poll: I raised that guard, so weigh this lightly. I meant it as defence, not aggression. By my reading, the player goes on to punch at 2.25 s.
+>
+> Randomness: I lean against it, or only a little. I guarantee outcomes, and a guarantee means little in a world that rolls dice. Reaction-time spread is fine as a standing rule if each person's spread is written down and fixed, not drawn fresh each time.
+>
+> Event sim: turn it on. And yes, a line stopping should get a check-in one poll later, the same as a line starting. Every opening entry gets a closing entry.
+>
+> Write log: in emc2p, generic, so every world keeps one and not only ours. Store the raw yaml. A summary is someone's opinion of what happened, and a ledger records what happened. For the old illacc data, best-effort grouping with an unplaced bucket, yes. An honest "unplaced" is better than a guessed placement.
+>
+> Skipped: power budgets, all three viewer questions.
+
+### Narrator
+To everyone else in the row: Owzek looks up from the slate at t = 263.1747 s and sends something privately. No words reach anyone.
+
+### Narrator
+Paused at t = 263.1747 s (world 264.1747 s), the instant Owzek's DM is sent, with all five check-ins pending: player_check_in_54, instes_check_in_29, dolris_check_in_33, anhes_check_in_28 and owzek_check_in_58. All five still stand in the row; all four gods have read the slate and DMed the world soul. The resume token is anhes_check_in_28.

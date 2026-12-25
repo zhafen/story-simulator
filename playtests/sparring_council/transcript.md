@@ -698,3 +698,22 @@ She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7
 The numbers are public in the thread: Instes 8, Anhes 7, Dolris 8. Instes and Dolris tie at 8; Anhes has 7.
 
 Owzek keeps walking (velocity unchanged, no new physical rows). From the recorded position (x 0, y 39.6977 at t = 123.7168 s) and velocity (x -0.4139, y -1.3374 m/s), at t = 123.7171 s Owzek is at about x -0.00012, y 39.69730: 7.51 m from Instes, 7.80 m from Anhes and 7.51 m from Dolris, all within 20 m, so Owzek receives all three numbers. The player receives all three too; their decision on the tie is pending. (Paused at t = 123.7171 s (world 124.7171 s) with all five check-ins pending: owzek_check_in_46 (mid-walk), dolris_check_in_20, instes_check_in_20, anhes_check_in_20 and player_check_in_47. No one has been chosen to plant the how tree yet.)
+
+## Conversation event 24 (text chat, bout t = 123.7172–123.7173 s)
+
+### Narrator
+Earshot is 20 m, strict, with no leeway (the user's rule): a text-chat message reaches exactly those within 20 m of the sender when it is sent, and anyone beyond 20 m does not receive it; messages stay instant, with no speaking duration. Everyone is still within 20 m of everyone (widest gap 15.00 m, Dolris to Instes).
+
+### Player
+To Instes (text chat, thread "planting the how tree", sent at t = 123.7172 s): "Instes, it doesn't grow out of what the towers shed. Still want to plant it?"
+
+### Narrator
+All five receive it: Instes 9.63 m away, Dolris 9.63 m, Anhes 13.53 m, and Owzek, still walking toward the counting house, 5.73 m (from the recorded position x 0, y 39.6977 at t = 123.7168 s and velocity x -0.4139, y -1.3374 m/s, at about x -0.00017, y 39.69717). Dolris and Anhes wait and watch. To Instes: "The newcomer writes: \"Instes, it doesn't grow out of what the towers shed. Still want to plant it?\" What do you do?"
+
+### Instes
+Sends at once: (text chat, thread "planting the how tree", sent at t = 123.7173 s): "Then I was wrong about what it grows from, and that was most of my reason. I'd still gladly prune and regraft it as the Towers change, but Dolris came here for the why, so I'll step back to 5."
+
+### Narrator
+Instes's number is now 5 (public in the thread): Instes 5, Anhes 7, Dolris 8. Dolris's 8 is now the highest.
+
+Everyone receives Instes's reply: the player 9.63 m away, Anhes 10.61 m, Dolris 15.00 m, and Owzek, at about x -0.00021, y 39.69703 at t = 123.7173 s, 7.51 m (velocity unchanged, no new physical rows). The player's decision is pending. (Paused at t = 123.7173 s (world 124.7173 s) with all five check-ins pending: owzek_check_in_47 (mid-walk), dolris_check_in_21, instes_check_in_22, anhes_check_in_21 and player_check_in_48. No one has been chosen to plant the how tree yet.)

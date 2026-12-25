@@ -1699,8 +1699,35 @@ anhes_check_in_2:
 anhes_check_in_20:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7171 s (world 124.7171
+      s), Anhes''s check-in as the numbers land: Anhes waits and watches; no movement,
+      no cost recorded, no message sent. At t = 123.7172 s the newcomer''s message
+      to Instes arrives (13.53 m from the player, within the strict 20 m earshot):
+      Text-chat message from the player (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration; addressed to Instes) sent
+      at t = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow out of what
+      the towers shed. Still want to plant it?" At t = 123.7173 s Instes''s reply
+      arrives (10.61 m from Instes): Instes (sends at once): Text-chat message from
+      Instes (thread "planting the how tree"; instant proximity text chat, not speech:
+      no syllables, no duration) sent at t = 123.7173 s (world 124.7173 s): "Then
+      I was wrong about what it grows from, and that was most of my reason. I''d still
+      gladly prune and regraft it as the Towers change, but Dolris came here for the
+      why, so I''ll step back to 5." The numbers now stand, public in the thread:
+      Instes 5 (stepped back from 8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest.
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes;
+      Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73
+      m from the player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s;
+      so both messages reach all five. His next check-in is at t = 123.7173 s (world
+      124.7173 s), on receiving Instes''s reply.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["anhes_check_in_20 resolved (bout t = 123.7171 s): waits and watches;
+      receives both messages (folded). Rows written."]'
     is_checkpoint: false
     time: 124.7171
 - description:
@@ -1729,11 +1756,54 @@ anhes_check_in_20:
       and 7.51 m from Dolris; so every message reaches all five. Anhes takes in his
       surroundings and may act (send a message, move, or wait). Bout time t = 123.7171
       s (world time 124.7171 s).'
+- event_state:
+    time: 124.7171
+    value: complete
 - event:
     duration: 0.0001
     start_time: 124.717
+- involved_entity: anhes
+- involved_entity: sparring_bout
+anhes_check_in_21:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71730000000001
+- description:
+    time: 125.0
+    value: 'Anhes''s twenty-first check-in in the sparring bout: at the north edge
+      of the sparring ground (x 0, y 47.5). Perceived since his last check-in: the
+      newcomer''s message to Instes: Text-chat message from the player (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Instes) sent at t = 123.7172 s (world 124.7172 s): "Instes, it
+      doesn''t grow out of what the towers shed. Still want to plant it?" Then Instes''s
+      reply: Instes (sends at once): Text-chat message from Instes (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7173 s (world 124.7173 s): "Then I was wrong about what it grows
+      from, and that was most of my reason. I''d still gladly prune and regraft it
+      as the Towers change, but Dolris came here for the why, so I''ll step back to
+      5." The numbers now stand, public in the thread: Instes 5 (stepped back from
+      8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest. Paused at t = 123.7173
+      s with all five check-ins pending (Instes has stepped back to 5; Dolris 8 is
+      the highest, Anhes 7; the player''s decision is pending; Owzek''s arrival and
+      the build are not yet recorded; no one has been chosen to plant the how tree).
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes;
+      Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73
+      m from the player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s;
+      so both messages reach all five. Anhes takes in his surroundings and may act
+      (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
+      s).'
+- event:
+    duration: 0.0002
+    start_time: 124.7171
 - event_state:
-    time: 124.717
+    time: 124.7171
     value: planned
 - involved_entity: anhes
 - involved_entity: sparring_bout
@@ -3920,8 +3990,35 @@ dolris_check_in_2:
 dolris_check_in_20:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7171 s (world 124.7171
+      s), Dolris''s check-in as the numbers land: Dolris waits and watches; no movement,
+      no cost recorded, no message sent. At t = 123.7172 s the newcomer''s message
+      to Instes arrives (9.63 m from the player, within the strict 20 m earshot):
+      Text-chat message from the player (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration; addressed to Instes) sent
+      at t = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow out of what
+      the towers shed. Still want to plant it?" At t = 123.7173 s Instes''s reply
+      arrives (15.00 m from Instes): Instes (sends at once): Text-chat message from
+      Instes (thread "planting the how tree"; instant proximity text chat, not speech:
+      no syllables, no duration) sent at t = 123.7173 s (world 124.7173 s): "Then
+      I was wrong about what it grows from, and that was most of my reason. I''d still
+      gladly prune and regraft it as the Towers change, but Dolris came here for the
+      why, so I''ll step back to 5." The numbers now stand, public in the thread:
+      Instes 5 (stepped back from 8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest.
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes;
+      Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73
+      m from the player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s;
+      so both messages reach all five. Her next check-in is at t = 123.7173 s (world
+      124.7173 s), on receiving Instes''s reply.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["dolris_check_in_20 resolved (bout t = 123.7171 s): waits and watches;
+      receives both messages (folded). Rows written."]'
     is_checkpoint: false
     time: 124.7171
 - description:
@@ -3950,11 +4047,54 @@ dolris_check_in_20:
       7.80 m from Anhes and 7.51 m from Dolris; so every message reaches all five.
       Dolris takes in her surroundings and may act (send a message, move, or wait).
       Bout time t = 123.7171 s (world time 124.7171 s).'
+- event_state:
+    time: 124.7171
+    value: complete
 - event:
     duration: 0.0001
     start_time: 124.717
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_21:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71730000000001
+- description:
+    time: 125.0
+    value: 'Dolris''s twenty-first check-in in the sparring bout: at the east edge
+      of the sparring ground (x 7.5, y 40). Perceived since her last check-in: the
+      newcomer''s message to Instes: Text-chat message from the player (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Instes) sent at t = 123.7172 s (world 124.7172 s): "Instes, it
+      doesn''t grow out of what the towers shed. Still want to plant it?" Then Instes''s
+      reply: Instes (sends at once): Text-chat message from Instes (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7173 s (world 124.7173 s): "Then I was wrong about what it grows
+      from, and that was most of my reason. I''d still gladly prune and regraft it
+      as the Towers change, but Dolris came here for the why, so I''ll step back to
+      5." The numbers now stand, public in the thread: Instes 5 (stepped back from
+      8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest. Paused at t = 123.7173
+      s with all five check-ins pending (Instes has stepped back to 5; Dolris 8 is
+      the highest, Anhes 7; the player''s decision is pending; Owzek''s arrival and
+      the build are not yet recorded; no one has been chosen to plant the how tree).
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes;
+      Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73
+      m from the player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s;
+      so both messages reach all five. Dolris takes in her surroundings and may act
+      (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
+      s).'
+- event:
+    duration: 0.0002
+    start_time: 124.7171
 - event_state:
-    time: 124.717
+    time: 124.7171
     value: planned
 - involved_entity: dolris
 - involved_entity: sparring_bout
@@ -6284,8 +6424,20 @@ instes_check_in_2:
 instes_check_in_20:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7171 s (world 124.7171
+      s), Instes''s check-in as the numbers land (Instes 8, Anhes 7, Dolris 8): Instes
+      waits for the newcomer; no movement, no cost recorded. At t = 123.7172 s the
+      newcomer''s message arrives (9.63 m away, within the strict 20 m earshot): Text-chat
+      message from the player (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration; addressed to Instes) sent at t
+      = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow out of what the towers
+      shed. Still want to plant it?" Her next check-in is at t = 123.7172 s (world
+      124.7172 s), on receiving the newcomer''s message.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["instes_check_in_20 resolved (bout t = 123.7171 s): waits; receives
+      the newcomer''s message. Rows written."]'
     is_checkpoint: false
     time: 124.7171
 - description:
@@ -6314,11 +6466,106 @@ instes_check_in_20:
       7.80 m from Anhes and 7.51 m from Dolris; so every message reaches all five.
       Instes takes in her surroundings and may act (send a message, move, or wait).
       Bout time t = 123.7171 s (world time 124.7171 s).'
+- event_state:
+    time: 124.7171
+    value: complete
 - event:
     duration: 0.0001
     start_time: 124.717
+- involved_entity: instes
+- involved_entity: sparring_bout
+instes_check_in_21:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7172 s (world 124.7172
+      s), Instes''s check-in on receiving the newcomer''s message: Text-chat message
+      from the player (thread "planting the how tree"; instant proximity text chat,
+      not speech: no syllables, no duration; addressed to Instes) sent at t = 123.7172
+      s (world 124.7172 s): "Instes, it doesn''t grow out of what the towers shed.
+      Still want to plant it?" Instes''s choice: she replies at once: Text-chat message
+      from Instes (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7173 s (world 124.7173 s):
+      "Then I was wrong about what it grows from, and that was most of my reason.
+      I''d still gladly prune and regraft it as the Towers change, but Dolris came
+      here for the why, so I''ll step back to 5." Her number is now 5. No movement,
+      no cost recorded. The numbers now stand, public in the thread: Instes 5 (stepped
+      back from 8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest. Earshot is
+      20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. The player
+      is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes; Instes is
+      15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73 m from the
+      player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s; so both messages
+      reach all five. Her next check-in is at t = 123.7173 s (world 124.7173 s), as
+      her reply lands.'
+- pending_resolution:
+    answers: '["instes_check_in_21 resolved (bout t = 123.7172 s): replies; steps
+      back to 5. Rows written."]'
+    is_checkpoint: false
+    time: 124.7172
+- description:
+    time: 125.0
+    value: 'Instes''s twenty-first check-in in the sparring bout: at the west edge
+      of the sparring ground (x -7.5, y 40). Perceived since her last check-in: the
+      newcomer''s message: Text-chat message from the player (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Instes) sent at t = 123.7172 s (world 124.7172 s): "Instes, it
+      doesn''t grow out of what the towers shed. Still want to plant it?". Earshot
+      is 20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. The player
+      is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes; Instes is
+      15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73 m from the
+      player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s; so both messages
+      reach all five. Instes takes in her surroundings and may act (send a message,
+      move, or wait). Bout time t = 123.7172 s (world time 124.7172 s).'
 - event_state:
-    time: 124.717
+    time: 124.7172
+    value: complete
+- event:
+    duration: 0.0001
+    start_time: 124.7171
+- involved_entity: instes
+- involved_entity: sparring_bout
+instes_check_in_22:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71730000000001
+- description:
+    time: 125.0
+    value: 'Instes''s twenty-second check-in in the sparring bout: at the west edge
+      of the sparring ground (x -7.5, y 40). Perceived since her last check-in: her
+      own reply landing: Text-chat message from Instes (thread "planting the how tree";
+      instant proximity text chat, not speech: no syllables, no duration) sent at
+      t = 123.7173 s (world 124.7173 s): "Then I was wrong about what it grows from,
+      and that was most of my reason. I''d still gladly prune and regraft it as the
+      Towers change, but Dolris came here for the why, so I''ll step back to 5." The
+      numbers now stand, public in the thread: Instes 5 (stepped back from 8), Anhes
+      7, Dolris 8; Dolris''s 8 is now the highest. Paused at t = 123.7173 s with all
+      five check-ins pending (Instes has stepped back to 5; Dolris 8 is the highest,
+      Anhes 7; the player''s decision is pending; Owzek''s arrival and the build are
+      not yet recorded; no one has been chosen to plant the how tree). Earshot is
+      20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. The player
+      is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes; Instes is
+      15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73 m from the
+      player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s; so both messages
+      reach all five. Instes takes in her surroundings and may act (send a message,
+      move, or wait). Bout time t = 123.7173 s (world time 124.7173 s).'
+- event:
+    duration: 0.0001
+    start_time: 124.7172
+- event_state:
+    time: 124.7172
     value: planned
 - involved_entity: instes
 - involved_entity: sparring_bout
@@ -10523,8 +10770,41 @@ owzek_check_in_45:
 owzek_check_in_46:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7171 s (world 124.7171
+      s), Owzek''s check-in, mid-walk, as the numbers land: Owzek keeps walking toward
+      the north end of the counting house''s commons-facing wall (x -9.5, y 9) at
+      1.4 m/s, as already recorded (velocity x -0.4139, y -1.3374 m/s, unchanged,
+      so no new position or velocity rows), planned arrival t = 146.6697 s; walking
+      cost stays negligible (store full, binding unchanged). At t = 123.7172 s, 5.73
+      m from the player (within the strict 20 m earshot), Owzek receives the newcomer''s
+      message: Text-chat message from the player (thread "planting the how tree";
+      instant proximity text chat, not speech: no syllables, no duration; addressed
+      to Instes) sent at t = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow
+      out of what the towers shed. Still want to plant it?" Owzek is not part of this
+      round and sends nothing. At t = 123.7173 s: Instes (sends at once): Text-chat
+      message from Instes (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 123.7173 s (world 124.7173
+      s): "Then I was wrong about what it grows from, and that was most of my reason.
+      I''d still gladly prune and regraft it as the Towers change, but Dolris came
+      here for the why, so I''ll step back to 5." Owzek, walking toward the counting
+      house since t = 123.7168 s from x 0, y 39.6977 at the recorded velocity x -0.4139,
+      y -1.3374 m/s, is at about x -0.00021, y 39.69703 at t = 123.7173 s: 7.51 m
+      from Instes, within the strict 20 m earshot, so Owzek receives it. The numbers
+      now stand, public in the thread: Instes 5 (stepped back from 8), Anhes 7, Dolris
+      8; Dolris''s 8 is now the highest. Earshot is 20 m, strict, with no leeway:
+      a text-chat message reaches exactly those within 20 m of the sender at the instant
+      it is sent, and anyone beyond 20 m (even 20.01 m) does not receive it; messages
+      are instant, with no speaking duration and no reaction delay, land in time order,
+      and are threaded per topic. The player is 9.63 m from Instes, 9.63 m from Dolris
+      and 13.53 m from Anhes; Instes is 15.00 m from Dolris and 10.61 m from Anhes;
+      Owzek, walking, is 5.73 m from the player at t = 123.7172 s and 7.51 m from
+      Instes at t = 123.7173 s; so both messages reach all five. Owzek''s next check-in
+      is at t = 123.7173 s (world 124.7173 s), mid-walk, as Instes''s reply lands.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_46 resolved (bout t = 123.7171 s): keeps walking toward
+      the counting house; folded in. Rows written."]'
     is_checkpoint: false
     time: 124.7171
 - description:
@@ -10564,11 +10844,58 @@ owzek_check_in_46:
       and 7.51 m from Dolris; so every message reaches all five. Owzek takes in their
       surroundings and may act (send a message, move, or wait). Bout time t = 123.7171
       s (world time 124.7171 s).'
+- event_state:
+    time: 124.7171
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7169
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_47:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71730000000001
+- description:
+    time: 125.0
+    value: 'Owzek''s forty-seventh check-in in the sparring bout: mid-walk from the
+      sparring ground (x 0, y 39.6977) toward the north end of the counting house''s
+      commons-facing wall (x -9.5, y 9), walking at 1.4 m/s (velocity x -0.4139, y
+      -1.3374 m/s), at about x -0.00021, y 39.69703, planned arrival t = 146.6697
+      s and then about 20 s of building, ledger under their left arm. Perceived since
+      their last check-in: (5.73 m from the player, then 7.51 m from Instes) the newcomer''s
+      message to Instes: Text-chat message from the player (thread "planting the how
+      tree"; instant proximity text chat, not speech: no syllables, no duration; addressed
+      to Instes) sent at t = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow
+      out of what the towers shed. Still want to plant it?" Then Instes''s reply:
+      Instes (sends at once): Text-chat message from Instes (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7173 s (world 124.7173 s): "Then I was wrong about what it grows
+      from, and that was most of my reason. I''d still gladly prune and regraft it
+      as the Towers change, but Dolris came here for the why, so I''ll step back to
+      5." The numbers now stand, public in the thread: Instes 5 (stepped back from
+      8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest. Paused at t = 123.7173
+      s with all five check-ins pending (Instes has stepped back to 5; Dolris 8 is
+      the highest, Anhes 7; the player''s decision is pending; Owzek''s arrival and
+      the build are not yet recorded; no one has been chosen to plant the how tree).
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player is 9.63 m from Instes, 9.63 m from Dolris and 13.53 m from Anhes;
+      Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek, walking, is 5.73
+      m from the player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s;
+      so both messages reach all five. Owzek takes in their surroundings and may act
+      (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
+      s).'
+- event:
+    duration: 0.0002
+    start_time: 124.7171
 - event_state:
-    time: 124.71690000000001
+    time: 124.7171
     value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
@@ -11812,7 +12139,7 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 124.7171
+    time: 124.7173
 - object:
     type: player
 - spatial_configuration:
@@ -15063,8 +15390,37 @@ player_check_in_46:
 player_check_in_47:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 24 (text chat). At bout t = 123.7171 s (world 124.7171
+      s), the player''s check-in on receiving the numbers (Instes 8, Anhes 7, Dolris
+      8). The player''s choice: they send, at t = 123.7172 s, to Instes: Text-chat
+      message from the player (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration; addressed to Instes) sent at t
+      = 123.7172 s (world 124.7172 s): "Instes, it doesn''t grow out of what the towers
+      shed. Still want to plant it?" All five receive it: Dolris, Instes and Anhes
+      on the sparring ground, and Owzek, walking, 5.73 m away. No movement, nothing
+      spent. At t = 123.7173 s: Instes (sends at once): Text-chat message from Instes
+      (thread "planting the how tree"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 123.7173 s (world 124.7173 s): "Then I was
+      wrong about what it grows from, and that was most of my reason. I''d still gladly
+      prune and regraft it as the Towers change, but Dolris came here for the why,
+      so I''ll step back to 5." The player (at x 0, y 33.9651) is 9.63 m from Instes,
+      within the strict 20 m earshot, so the player receives it. The numbers now stand,
+      public in the thread: Instes 5 (stepped back from 8), Anhes 7, Dolris 8; Dolris''s
+      8 is now the highest. Earshot is 20 m, strict, with no leeway: a text-chat message
+      reaches exactly those within 20 m of the sender at the instant it is sent, and
+      anyone beyond 20 m (even 20.01 m) does not receive it; messages are instant,
+      with no speaking duration and no reaction delay, land in time order, and are
+      threaded per topic. The player is 9.63 m from Instes, 9.63 m from Dolris and
+      13.53 m from Anhes; Instes is 15.00 m from Dolris and 10.61 m from Anhes; Owzek,
+      walking, is 5.73 m from the player at t = 123.7172 s and 7.51 m from Instes
+      at t = 123.7173 s; so both messages reach all five. The player''s next check-in
+      is at t = 123.7173 s (world 124.7173 s), on receiving Instes''s reply; their
+      decision is pending. Energy is recorded in `energy` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_47 resolved (bout t = 123.7171 s): asks Instes whether
+      she still wants to plant it. Rows written."]'
     is_checkpoint: false
     time: 124.7171
 - description:
@@ -15096,11 +15452,50 @@ player_check_in_47:
       s, 7.51 m from Instes, 7.80 m from Anhes and 7.51 m from Dolris; so every message
       reaches all five. The player takes in their surroundings and may act (send a
       message, move, or wait). Bout time t = 123.7171 s (world time 124.7171 s).'
+- event_state:
+    time: 124.7171
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7169
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_48:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 124.71730000000001
+- description:
+    time: 125.0
+    value: 'The player''s forty-eighth check-in in the sparring bout: standing still
+      at y 33.9651 on the sparring ground, feet down, arms down. Perceived since their
+      last check-in: Instes''s reply: Instes (sends at once): Text-chat message from
+      Instes (thread "planting the how tree"; instant proximity text chat, not speech:
+      no syllables, no duration) sent at t = 123.7173 s (world 124.7173 s): "Then
+      I was wrong about what it grows from, and that was most of my reason. I''d still
+      gladly prune and regraft it as the Towers change, but Dolris came here for the
+      why, so I''ll step back to 5." The numbers now stand, public in the thread:
+      Instes 5 (stepped back from 8), Anhes 7, Dolris 8; Dolris''s 8 is now the highest.
+      Paused at t = 123.7173 s with all five check-ins pending (Instes has stepped
+      back to 5; Dolris 8 is the highest, Anhes 7; the player''s decision is pending;
+      Owzek''s arrival and the build are not yet recorded; no one has been chosen
+      to plant the how tree). Earshot is 20 m, strict, with no leeway: a text-chat
+      message reaches exactly those within 20 m of the sender at the instant it is
+      sent, and anyone beyond 20 m (even 20.01 m) does not receive it; messages are
+      instant, with no speaking duration and no reaction delay, land in time order,
+      and are threaded per topic. The player is 9.63 m from Instes, 9.63 m from Dolris
+      and 13.53 m from Anhes; Instes is 15.00 m from Dolris and 10.61 m from Anhes;
+      Owzek, walking, is 5.73 m from the player at t = 123.7172 s and 7.51 m from
+      Instes at t = 123.7173 s; so both messages reach all five. The player takes
+      in their surroundings and may act (send a message, move, or wait). Bout time
+      t = 123.7173 s (world time 124.7173 s).'
+- event:
+    duration: 0.0002
+    start_time: 124.7171
 - event_state:
-    time: 124.71690000000001
+    time: 124.7171
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -15500,6 +15895,7 @@ simulation_clock:
 - world_clock: 33.533699999999996
 - world_clock: 32.9335
 - world_clock: 81.0227
+- world_clock: 124.7172
 - world_clock: 5.0
 - world_clock: 5.2
 - world_clock: 4.2
@@ -15531,6 +15927,7 @@ simulation_clock:
 - world_clock: 3.2
 - world_clock: 124.7167
 - world_clock: 1.0
+- world_clock: 124.71730000000001
 - world_clock: 23.4001
 - world_clock: 80.5605
 - world_clock: 4.4

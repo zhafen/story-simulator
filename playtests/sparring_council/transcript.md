@@ -673,3 +673,28 @@ She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7
 
 ### Narrator
 Owzek keeps walking toward the counting house (velocity unchanged, no new physical rows). At t = 123.7169 s they are 7.51 m from Dolris, 7.51 m from Instes and 7.80 m from Anhes, all within 20 m, so they receive all three replies. The player receives all three too; their decision is pending. (Paused at t = 123.7169 s (world 124.7169 s) with all five check-ins pending: owzek_check_in_45 (mid-walk), dolris_check_in_18, instes_check_in_18, anhes_check_in_18 and player_check_in_46. No one has been chosen to plant the how tree yet.)
+
+## Conversation event 23 (text chat, bout t = 123.7170–123.7171 s)
+
+### Narrator
+Earshot is 20 m, strict, with no leeway (the user's rule): a text-chat message reaches exactly those within 20 m of the sender when it is sent, and anyone beyond 20 m does not receive it; messages stay instant, with no speaking duration. Everyone is still within 20 m of everyone (widest gap 15.00 m, Dolris to Instes).
+
+### Player
+(text chat, thread "planting the how tree", sent at t = 123.7170 s): "Please submit your numbers saying how much you want to plant the how tree"
+
+### Narrator
+All five receive it. Owzek, still walking toward the counting house, is 5.73 m from the player and about 7.5–7.8 m from the three gods, so they receive it too; Owzek is not part of this round. To Instes, Anhes and Dolris: "The newcomer asks: \"Please submit your numbers saying how much you want to plant the how tree\" What do you do?" All three send at once; the numbers go out at t = 123.7171 s.
+
+### Instes
+She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7171 s): "8. It grows from what the Towers shed."
+
+### Anhes
+He sends at once: (text chat, thread "planting the how tree", sent at t = 123.7171 s): "7. I want it, but the roots will reach every Tower whoever plants it."
+
+### Dolris
+She sends at once: (text chat, thread "planting the how tree", sent at t = 123.7171 s): "8. The why is what I came here to weigh."
+
+### Narrator
+The numbers are public in the thread: Instes 8, Anhes 7, Dolris 8. Instes and Dolris tie at 8; Anhes has 7.
+
+Owzek keeps walking (velocity unchanged, no new physical rows). From the recorded position (x 0, y 39.6977 at t = 123.7168 s) and velocity (x -0.4139, y -1.3374 m/s), at t = 123.7171 s Owzek is at about x -0.00012, y 39.69730: 7.51 m from Instes, 7.80 m from Anhes and 7.51 m from Dolris, all within 20 m, so Owzek receives all three numbers. The player receives all three too; their decision on the tie is pending. (Paused at t = 123.7171 s (world 124.7171 s) with all five check-ins pending: owzek_check_in_46 (mid-walk), dolris_check_in_20, instes_check_in_20, anhes_check_in_20 and player_check_in_47. No one has been chosen to plant the how tree yet.)

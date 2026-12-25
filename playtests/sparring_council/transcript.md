@@ -717,3 +717,40 @@ Sends at once: (text chat, thread "planting the how tree", sent at t = 123.7173 
 Instes's number is now 5 (public in the thread): Instes 5, Anhes 7, Dolris 8. Dolris's 8 is now the highest.
 
 Everyone receives Instes's reply: the player 9.63 m away, Anhes 10.61 m, Dolris 15.00 m, and Owzek, at about x -0.00021, y 39.69703 at t = 123.7173 s, 7.51 m (velocity unchanged, no new physical rows). The player's decision is pending. (Paused at t = 123.7173 s (world 124.7173 s) with all five check-ins pending: owzek_check_in_47 (mid-walk), dolris_check_in_21, instes_check_in_22, anhes_check_in_21 and player_check_in_48. No one has been chosen to plant the how tree yet.)
+
+## Conversation event 25 (text chat, bout t = 123.7174–123.7175 s)
+
+### Narrator
+Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly those within 20 m of the sender when it is sent; anyone beyond 20 m (even 20.01 m) does not receive it. Messages stay instant.
+
+### Player
+To Dolris (text chat, thread "planting the how tree", sent at t = 123.7174 s): "Dolris, please plant"
+
+### Narrator
+All five receive it: Dolris 9.63 m away, Instes 9.63 m, Anhes 13.53 m, and Owzek, still walking toward the counting house, 5.73 m (from the recorded position x 0, y 39.6977 at t = 123.7168 s and velocity x -0.4139, y -1.3374 m/s). Instes and Anhes wait. To Dolris: "The newcomer writes: \"Dolris, please plant\" What do you do?"
+
+### Dolris
+Sends at once: (text chat, thread "planting the how tree", sent at t = 123.7175 s): "Planting it now, beside my weighing stone. Anhes, I'm taking your gold roots. Instes, the pruning is yours whenever the Towers change."
+
+### Narrator
+Received by the player 9.63 m, Instes 15.00 m, Anhes 10.61 m, Owzek 7.51 m. Dolris's stated intention is to walk to her weighing stone and plant the how tree there; the user approved it.
+
+She sets off at t = 123.7175 s from x 7.5, y 40 in a straight line at 1.4 m/s (velocity x -0.2258, y -1.3817 m/s) to x 0.7, y -1.6, just south of the tree site: 42.152 m, 30.109 s. The tree site is 2 m north of her weighing stone's centre (x 0, y -3), at x 0, y -1, on the north-south line through the commons table and the Towers. Her line passes 0.26 m east of the commons table and crosses Anhes's room: she slips between two Thread Ring posts, ducks under its thread and steps across his sleeping mat. Owzek arrives at the north end of the hall's east wall (x -9.5, y 9) at t = 146.6697 s and builds the slate wall by will, walking the wall south at 0.9 m/s for 20 s. Dolris arrives at t = 153.8261 s and plants the how tree by will, roots to crown, over 10 s. It is finished at t = 163.8261 s and recorded as one entity, how_tree: at x 0, y -1, crown 5 m across, 4 m tall. Owzek finishes at the south end (x -9.5, y -9) at t = 166.6697 s; the wall is recorded as one entity, council_slate_wall. Energy is treated as negligible throughout.
+
+Both walk straight back at 1.4 m/s: Dolris from t = 163.8261 s (42.152 m, back at t = 193.9347 s), Owzek from t = 166.6697 s (49.616 m, back at t = 202.1095 s). The player, Instes and Anhes wait at the sparring ground. All three see the how tree, the player and Anhes seeing its crown over Anhes's Loom. The player and Anhes see the slate wall at a slant, too far off to read; Instes sees it almost edge-on. All three see both arrivals. The player waits until both are back or until twice the estimated time, whichever comes first: the estimate is 78.39 s (Owzek's), so the cap is t = 280.5016 s, which is not reached.
+
+## Conversation event 26 (text chat, bout t = 175.2887–183.8264 s)
+
+### Dolris
+On coming within 20 m of the council (at x 3.2888, y 14.2375): (text chat, thread "planting the how tree", sent at t = 175.2887 s): "The how tree is planted, 2 m north of my weighing stone, with a blank tag on every branch and Anhes's gold roots under every path; Instes, the pruning is yours now."
+
+### Narrator
+Received by the player 19.9999 m, Owzek 15.48 m; not by Instes 27.93 m, Anhes 33.42 m, who are beyond 20 m.
+
+### Owzek
+On coming within 20 m of the council (at x -4.9010, y 14.5750): (text chat, thread "who designs the tracking space", sent at t = 183.8264 s): "The slate wall is up: six columns, every open question on its slate, tags and threads in place. Settled ones go to Instes's yard, and copies to my shelves."
+
+### Narrator
+Received by the player 19.9999 m, Dolris 15.29 m; not by Instes 25.56 m, Anhes 33.29 m, who are beyond 20 m.
+
+Dolris is back at x 7.5, y 40 at t = 193.9347 s, and Owzek at x 0, y 39.6977 at t = 202.1095 s. The player's decision is pending. Paused at t = 202.1095 s (world 203.1095 s) with all five check-ins pending: owzek_check_in_51, dolris_check_in_26, instes_check_in_23, anhes_check_in_22 and player_check_in_49.

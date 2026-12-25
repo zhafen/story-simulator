@@ -1767,8 +1767,38 @@ anhes_check_in_20:
 anhes_check_in_21:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7173 s (world 124.7173
+      s), Anhes''s check-in as Instes''s reply lands: At t = 123.7174 s the newcomer''s
+      message arrives (13.53 m away): Text-chat message from the player (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant" At t = 123.7175 s Dolris''s reply arrives (10.61 m away): Text-chat message
+      from Dolris (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7175 s (world 124.7175 s):
+      "Planting it now, beside my weighing stone. Anhes, I''m taking your gold roots.
+      Instes, the pruning is yours whenever the Towers change." Anhes waits at the
+      sparring ground, folded: no movement, no message, no cost recorded. Seen while
+      waiting: Dolris walking south to the commons and stopping at the tree site at
+      t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s; the how tree,
+      about 48.5 m south: the crown and upper trunk over his own Loom (it hides roughly
+      the lowest 1.9 m of the trunk); Owzek arriving at the hall at t = 146.6697 s
+      and the build to t = 166.6697 s; the slate wall on the counting house''s east
+      face, about 39 to 58 m south-south-west, at a slant: a band of grey slates,
+      the chalk unreadable; Dolris walking back and arriving at her spot (x 7.5, y
+      40) at t = 193.9347 s; Owzek walking back and arriving at their spot (x 0, y
+      39.6977) at t = 202.1095 s. Messages: Dolris''s return message does not reach
+      Anhes (33.42 m away, beyond the strict 20 m earshot); Owzek''s return message
+      does not reach Anhes (33.29 m away, beyond the strict 20 m earshot). Earshot
+      is 20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. His next
+      check-in is at t = 202.1095 s (world 203.1095 s), as Owzek arrives back.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["anhes_check_in_21 resolved (bout t = 123.7173 s): waits, folded; watches
+      the planting, the build and the returns. Rows written."]'
     is_checkpoint: false
     time: 124.71730000000001
 - description:
@@ -1799,11 +1829,56 @@ anhes_check_in_21:
       so both messages reach all five. Anhes takes in his surroundings and may act
       (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
       s).'
+- event_state:
+    time: 124.71730000000001
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7171
+- involved_entity: anhes
+- involved_entity: sparring_bout
+anhes_check_in_22:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 203.1095
+- description:
+    time: 125.0
+    value: 'Anhes''s twenty-second check-in in the sparring bout: at the north edge
+      of the sparring ground (x 0, y 47.5). Perceived since his last check-in: the
+      newcomer''s message (Text-chat message from the player (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant"); Dolris''s reply (Text-chat message from Dolris (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7175 s (world 124.7175 s): "Planting it now, beside my weighing
+      stone. Anhes, I''m taking your gold roots. Instes, the pruning is yours whenever
+      the Towers change."); Dolris walking south to the commons and stopping at the
+      tree site at t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s;
+      the how tree, about 48.5 m south: the crown and upper trunk over his own Loom
+      (it hides roughly the lowest 1.9 m of the trunk); Owzek arriving at the hall
+      at t = 146.6697 s and the build to t = 166.6697 s; the slate wall on the counting
+      house''s east face, about 39 to 58 m south-south-west, at a slant: a band of
+      grey slates, the chalk unreadable; Dolris walking back and arriving at her spot
+      (x 7.5, y 40) at t = 193.9347 s; Owzek walking back and arriving at their spot
+      (x 0, y 39.6977) at t = 202.1095 s. Messages: Dolris''s return message does
+      not reach Anhes (33.42 m away, beyond the strict 20 m earshot); Owzek''s return
+      message does not reach Anhes (33.29 m away, beyond the strict 20 m earshot).
+      Paused at t = 202.1095 s with all five check-ins pending: Dolris and Owzek are
+      both back at their spots; the how tree and the council slate wall stand; the
+      player''s decision is pending. Earshot is 20 m, strict, with no leeway: a text-chat
+      message reaches exactly those within 20 m of the sender at the instant it is
+      sent, and anyone beyond 20 m (even 20.01 m) does not receive it; messages are
+      instant, with no speaking duration and no reaction delay, land in time order,
+      and are threaded per topic. Anhes takes in his surroundings and may act (send
+      a message, move, or wait). Bout time t = 202.1095 s (world time 203.1095 s).'
+- event:
+    duration: 78.3922
+    start_time: 124.7173
 - event_state:
-    time: 124.7171
+    time: 124.71730000000001
     value: planned
 - involved_entity: anhes
 - involved_entity: sparring_bout
@@ -2654,6 +2729,37 @@ commons_table:
     time: 0.0
     value: 'The commons table: a square white table for four, 1.2 m on a side and
       0.75 m high, at the exact centre of the commons, one side for each god.'
+council_slate_wall:
+- object:
+    type: object
+- position:
+    time: 167.6697
+    x: -9.975
+    y: 0.0
+    z: 1.0
+- dimensions:
+    time: 167.6697
+    x: 0.05
+    y: 18.0
+    z: 1.2
+- description:
+    time: 168.0
+    value: 'The council slate wall: Owzek''s tracking space for the council''s open
+      questions, on the commons-facing (east) wall of the counting house, from the
+      north door end to the south end, at eye height. Grey slates, 40 by 30 cm, with
+      white chalk lettering, in six columns, one per topic: Strikes and defence, Randomness
+      and power, Event simulation, Viewer, Write log, Smoother conversation. Each
+      slate carries its question in the agenda''s exact words; under each hangs Dolris''s
+      brass tag, blank until it is settled, then giving its worth and why; Anhes''s
+      gold thread runs from each slate''s top corner back to where its question began.
+      When a question is settled its slate comes off the wall and goes down to Instes''s
+      yard with the answer chalked under the question, a copy goes on Owzek''s shelf
+      inside so nothing is lost, and an empty brass peg stays where it hung; the three
+      settled conversation slates went straight to the yard. The slates are not tracked
+      individually; their state mirrors the council agenda topics in the "How Graph
+      & Conversation Topics" page. Owzek drew the slate up out of the hall''s own
+      stone, split it and hung it by will, and chalked each question with their stylus
+      from the ledger.'
 dolris:
 - gender:
     pronouns: she/her
@@ -2670,7 +2776,7 @@ dolris:
 - object:
     type: god
 - position:
-    time: 1.0
+    time: 194.9347
     x: 7.5
     y: 40.0
     z: 0.0
@@ -2920,6 +3026,11 @@ dolris:
 - sexual_orientation:
     time: 0.0
     value: straight
+- velocity:
+    time: 194.9347
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - memory:
     content: I give the green to Instes. I wear verdigris blue, the colour a copper
       coin turns as it ages, because worth changes with time and I want to wear that.
@@ -4058,8 +4169,23 @@ dolris_check_in_20:
 dolris_check_in_21:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7173 s (world 124.7173
+      s), Dolris''s check-in as Instes''s reply lands: Dolris waits; no movement,
+      no cost recorded. At t = 123.7174 s the newcomer''s message arrives (9.63 m
+      away, within the strict 20 m earshot): Text-chat message from the player (thread
+      "planting the how tree"; instant proximity text chat, not speech: no syllables,
+      no duration; addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s):
+      "Dolris, please plant" Earshot is 20 m, strict, with no leeway: a text-chat
+      message reaches exactly those within 20 m of the sender at the instant it is
+      sent, and anyone beyond 20 m (even 20.01 m) does not receive it; messages are
+      instant, with no speaking duration and no reaction delay, land in time order,
+      and are threaded per topic. Her next check-in is at t = 123.7174 s (world 124.7174
+      s), on receiving it.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["dolris_check_in_21 resolved (bout t = 123.7173 s): waits; receives
+      the newcomer''s message. Rows written."]'
     is_checkpoint: false
     time: 124.71730000000001
 - description:
@@ -4090,11 +4216,230 @@ dolris_check_in_21:
       so both messages reach all five. Dolris takes in her surroundings and may act
       (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
       s).'
+- event_state:
+    time: 124.71730000000001
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7171
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_22:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7174 s (world 124.7174
+      s), Dolris''s check-in on receiving the newcomer''s message: Text-chat message
+      from the player (thread "planting the how tree"; instant proximity text chat,
+      not speech: no syllables, no duration; addressed to Dolris) sent at t = 123.7174
+      s (world 124.7174 s): "Dolris, please plant" Dolris''s choice: she replies at
+      once: Text-chat message from Dolris (thread "planting the how tree"; instant
+      proximity text chat, not speech: no syllables, no duration) sent at t = 123.7175
+      s (world 124.7175 s): "Planting it now, beside my weighing stone. Anhes, I''m
+      taking your gold roots. Instes, the pruning is yours whenever the Towers change."
+      The player''s message is received by Instes 9.63 m, Anhes 13.53 m, Dolris 9.63
+      m, Owzek 5.73 m. Dolris''s reply is received by the player 9.63 m, Instes 15.00
+      m, Anhes 10.61 m, Owzek 7.51 m. Her stated intention: walk to her weighing stone
+      and plant the how tree there (approved by the user). Dolris sets off at t =
+      123.7175 s (world 124.7175 s) from her spot at the east edge of the sparring
+      ground (x 7.5, y 40) in a straight line at 1.4 m/s (velocity x -0.2258, y -1.3817
+      m/s) to stand just south (and a little east) of the tree site, at x 0.7, y -1.6:
+      42.152 m, 30.109 s, arriving t = 153.8261 s. The tree site is 2 m north of her
+      weighing stone''s centre (x 0, y -3), at x 0, y -1, on the north-south line
+      through the commons table and the Towers (x = 0). Her line passes 0.26 m clear
+      of the commons table''s east edge, crosses Anhes''s room (she slips between
+      two of the Thread Ring''s posts and ducks under its shoulder-height thread going
+      in and coming out, and steps across his 5 cm sleeping mat) and crosses the sparring
+      ground''s white plank edge (no exchange is under way). Walking cost is treated
+      as negligible, as before (no energy rows). Earshot is 20 m, strict, with no
+      leeway: a text-chat message reaches exactly those within 20 m of the sender
+      at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does not receive
+      it; messages are instant, with no speaking duration and no reaction delay, land
+      in time order, and are threaded per topic. Her next check-in is at t = 153.8261
+      s (world 154.8261 s), on arriving at the tree site.'
+- pending_resolution:
+    answers: '["dolris_check_in_22 resolved (bout t = 123.7174 s): replies and sets
+      off for the tree site. Rows written."]'
+    is_checkpoint: false
+    time: 124.7174
+- description:
+    time: 125.0
+    value: 'Dolris''s twenty-second check-in in the sparring bout: at the east edge
+      of the sparring ground (x 7.5, y 40). Perceived since her last check-in: the
+      newcomer''s message: Text-chat message from the player (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant". Earshot is 20 m, strict, with no leeway: a text-chat message reaches
+      exactly those within 20 m of the sender at the instant it is sent, and anyone
+      beyond 20 m (even 20.01 m) does not receive it; messages are instant, with no
+      speaking duration and no reaction delay, land in time order, and are threaded
+      per topic. Dolris takes in her surroundings and may act (send a message, move,
+      or wait). Bout time t = 123.7174 s (world time 124.7174 s).'
 - event_state:
-    time: 124.7171
+    time: 124.7174
+    value: complete
+- event:
+    duration: 0.0001
+    start_time: 124.7173
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_23:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 153.8261 s (world 154.8261
+      s), Dolris''s check-in on arriving at the tree site: At t = 153.8261 s she stops
+      at x 0.7, y -1.6 (velocity zero) and plants the how tree by will (a user-approved
+      power), roots to crown, over 10 s: first Anhes''s gold-thread roots, run under
+      each path to a Tower''s base, then the straight pale grey trunk, then one main
+      branch for each reason a Tower stands and the smaller branches of the hows,
+      each hung with a blank worth tag. It is finished at t = 163.8261 s (world 164.8261
+      s). No energy cost is recorded for it (negligible, as before). Seen meanwhile:
+      Owzek walking the hall''s east wall south, slates appearing column by column.
+      No messages arrive. Her next check-in is at t = 163.8261 s (world 164.8261 s),
+      as the tree is finished.'
+- pending_resolution:
+    answers: '["dolris_check_in_23 resolved (bout t = 153.8261 s): arrives; plants
+      the how tree by will. Rows written."]'
+    is_checkpoint: false
+    time: 154.8261
+- description:
+    time: 125.0
+    value: 'Dolris''s twenty-third check-in in the sparring bout: arriving just south
+      of the tree site (x 0.7, y -1.6). Perceived since her last check-in: her own
+      reply landing and her walk south across the commons. Earshot is 20 m, strict,
+      with no leeway: a text-chat message reaches exactly those within 20 m of the
+      sender at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does
+      not receive it; messages are instant, with no speaking duration and no reaction
+      delay, land in time order, and are threaded per topic. Dolris takes in her surroundings
+      and may act (send a message, move, or wait). Bout time t = 153.8261 s (world
+      time 154.8261 s).'
+- event_state:
+    time: 154.8261
+    value: complete
+- event:
+    duration: 30.1087
+    start_time: 124.7174
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_24:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 163.8261 s (world 164.8261
+      s), Dolris''s check-in as the tree is finished: The how tree is finished; one
+      entity, how_tree, is recorded. At t = 163.8261 s Dolris sets off back in a straight
+      line at 1.4 m/s (velocity x 0.2258, y 1.3817 m/s) to her spot at the east edge
+      of the sparring ground (x 7.5, y 40), the same line reversed: 42.152 m, 30.109
+      s, arriving t = 193.9347 s. Her next check-in is at t = 175.2887 s (world 176.2887
+      s), as she comes within 20 m of the council (the player, Instes and Anhes).'
+- pending_resolution:
+    answers: '["dolris_check_in_24 resolved (bout t = 163.8261 s): the tree is finished;
+      walks back. Rows written."]'
+    is_checkpoint: false
+    time: 164.8261
+- description:
+    time: 155.0
+    value: 'Dolris''s twenty-fourth check-in in the sparring bout: beside the finished
+      how tree (x 0.7, y -1.6). Perceived since her last check-in: the planting, roots
+      to crown, and Owzek building the slate wall. Earshot is 20 m, strict, with no
+      leeway: a text-chat message reaches exactly those within 20 m of the sender
+      at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does not receive
+      it; messages are instant, with no speaking duration and no reaction delay, land
+      in time order, and are threaded per topic. Dolris takes in her surroundings
+      and may act (send a message, move, or wait). Bout time t = 163.8261 s (world
+      time 164.8261 s).'
+- event_state:
+    time: 164.8261
+    value: complete
+- event:
+    duration: 10.0
+    start_time: 154.8261
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_25:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 26 (text chat). At bout t = 175.2887 s (world 176.2887
+      s), Dolris''s check-in as she comes within 20 m of the council: At x 3.2888,
+      y 14.2375, 19.9999 m from the player (the nearest of the council), Dolris sends:
+      Text-chat message from Dolris (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration) sent at t = 175.2887 s (world
+      176.2887 s): "The how tree is planted, 2 m north of my weighing stone, with
+      a blank tag on every branch and Anhes''s gold roots under every path; Instes,
+      the pruning is yours now." It is received by the player 19.9999 m, Owzek 15.48
+      m; not received by Instes 27.93 m, Anhes 33.42 m (beyond 20 m). Earshot is 20
+      m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. She walks
+      on and stops at her spot (x 7.5, y 40) at t = 193.9347 s (velocity zero), then
+      waits. Owzek''s return message: Owzek''s return message reaches Dolris (15.29
+      m away, within the strict 20 m earshot): Text-chat message from Owzek (thread
+      "who designs the tracking space"; instant proximity text chat, not speech: no
+      syllables, no duration) sent at t = 183.8264 s (world 184.8264 s): "The slate
+      wall is up: six columns, every open question on its slate, tags and threads
+      in place. Settled ones go to Instes''s yard, and copies to my shelves.". Her
+      next check-in is at t = 202.1095 s (world 203.1095 s), as Owzek arrives back.'
+- pending_resolution:
+    answers: '["dolris_check_in_25 resolved (bout t = 175.2887 s): sends her return
+      message; walks on and stops at her spot. Rows written."]'
+    is_checkpoint: false
+    time: 176.2887
+- description:
+    time: 165.0
+    value: 'Dolris''s twenty-fifth check-in in the sparring bout: walking back, at
+      x 3.2888, y 14.2375. Perceived since her last check-in: the walk back north.
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      Dolris takes in her surroundings and may act (send a message, move, or wait).
+      Bout time t = 175.2887 s (world time 176.2887 s).'
+- event_state:
+    time: 176.2887
+    value: complete
+- event:
+    duration: 11.4626
+    start_time: 164.8261
+- involved_entity: dolris
+- involved_entity: sparring_bout
+dolris_check_in_26:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 203.1095
+- description:
+    time: 176.0
+    value: 'Dolris''s twenty-sixth check-in in the sparring bout: at the east edge
+      of the sparring ground (x 7.5, y 40). Perceived since her last check-in: her
+      own message landing; her arrival back at t = 193.9347 s; Owzek''s return message
+      reaches Dolris (15.29 m away, within the strict 20 m earshot): Text-chat message
+      from Owzek (thread "who designs the tracking space"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 183.8264 s (world 184.8264
+      s): "The slate wall is up: six columns, every open question on its slate, tags
+      and threads in place. Settled ones go to Instes''s yard, and copies to my shelves.";
+      Owzek arriving back at t = 202.1095 s. Paused at t = 202.1095 s with all five
+      check-ins pending: Dolris and Owzek are both back at their spots; the how tree
+      and the council slate wall stand; the player''s decision is pending. Earshot
+      is 20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. Dolris takes
+      in her surroundings and may act (send a message, move, or wait). Bout time t
+      = 202.1095 s (world time 203.1095 s).'
+- event:
+    duration: 26.8208
+    start_time: 176.2887
+- event_state:
+    time: 176.2887
     value: planned
 - involved_entity: dolris
 - involved_entity: sparring_bout
@@ -5062,6 +5407,32 @@ hofon:
       sour in the cask. I owe the barley seller downriver more than I''ve told anyone.
 
       '
+how_tree:
+- object:
+    type: object
+- position:
+    time: 164.8261
+    x: 0.0
+    y: -1.0
+    z: 0.0
+- dimensions:
+    time: 164.8261
+    x: 5.0
+    y: 5.0
+    z: 4.0
+- description:
+    time: 165.0
+    value: Dolris's how tree on the commons, 2 m north of her weighing stone, on the
+      line from the table to the Towers, so the path to the Towers passes its trunk.
+      It has one straight pale grey trunk about 4 m tall; each main branch is one
+      reason a Tower stands; the smaller branches are the hows, each traceable back
+      to its why. A blank worth tag hangs on each branch until Dolris can say what
+      that reason is worth. Anhes's gold-thread roots run under each path to a Tower's
+      base, and Instes prunes and regrafts it as the Towers change. The branches are
+      not tracked individually; their state mirrors the how graph in the "How Graph
+      & Conversation Topics" page. It is intrinsically linked to the Towers and carries
+      their meaning, but it does not grow from what they shed. It was planted by Dolris's
+      will.
 illacc:
 - object:
     type: world
@@ -6534,8 +6905,38 @@ instes_check_in_21:
 instes_check_in_22:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7173 s (world 124.7173
+      s), Instes''s check-in as her reply lands: At t = 123.7174 s the newcomer''s
+      message arrives (9.63 m away): Text-chat message from the player (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant" At t = 123.7175 s Dolris''s reply arrives (15.00 m away): Text-chat message
+      from Dolris (thread "planting the how tree"; instant proximity text chat, not
+      speech: no syllables, no duration) sent at t = 123.7175 s (world 124.7175 s):
+      "Planting it now, beside my weighing stone. Anhes, I''m taking your gold roots.
+      Instes, the pruning is yours whenever the Towers change." Instes waits at the
+      sparring ground, folded: no movement, no message, no cost recorded. Seen while
+      waiting: Dolris walking south to the commons and stopping at the tree site at
+      t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s; the whole how
+      tree, about 41.7 m south-south-east, between the Thread Ring''s posts; Owzek
+      arriving at the hall at t = 146.6697 s and the build to t = 166.6697 s; the
+      slate wall only almost edge-on (she stands 2.5 m east of the wall''s plane,
+      so she sees it at about 3 to 5 degrees): a thin dark strip on the hall''s face;
+      Dolris walking back and arriving at her spot (x 7.5, y 40) at t = 193.9347 s;
+      Owzek walking back and arriving at their spot (x 0, y 39.6977) at t = 202.1095
+      s. Messages: Dolris''s return message does not reach Instes (27.93 m away, beyond
+      the strict 20 m earshot); Owzek''s return message does not reach Instes (25.56
+      m away, beyond the strict 20 m earshot). Earshot is 20 m, strict, with no leeway:
+      a text-chat message reaches exactly those within 20 m of the sender at the instant
+      it is sent, and anyone beyond 20 m (even 20.01 m) does not receive it; messages
+      are instant, with no speaking duration and no reaction delay, land in time order,
+      and are threaded per topic. Her next check-in is at t = 202.1095 s (world 203.1095
+      s), as Owzek arrives back.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["instes_check_in_22 resolved (bout t = 123.7173 s): waits, folded;
+      watches the planting, the build and the returns. Rows written."]'
     is_checkpoint: false
     time: 124.71730000000001
 - description:
@@ -6561,11 +6962,56 @@ instes_check_in_22:
       player at t = 123.7172 s and 7.51 m from Instes at t = 123.7173 s; so both messages
       reach all five. Instes takes in her surroundings and may act (send a message,
       move, or wait). Bout time t = 123.7173 s (world time 124.7173 s).'
+- event_state:
+    time: 124.71730000000001
+    value: complete
 - event:
     duration: 0.0001
     start_time: 124.7172
+- involved_entity: instes
+- involved_entity: sparring_bout
+instes_check_in_23:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 203.1095
+- description:
+    time: 125.0
+    value: 'Instes''s twenty-third check-in in the sparring bout: at the west edge
+      of the sparring ground (x -7.5, y 40). Perceived since her last check-in: the
+      newcomer''s message (Text-chat message from the player (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant"); Dolris''s reply (Text-chat message from Dolris (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7175 s (world 124.7175 s): "Planting it now, beside my weighing
+      stone. Anhes, I''m taking your gold roots. Instes, the pruning is yours whenever
+      the Towers change."); Dolris walking south to the commons and stopping at the
+      tree site at t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s;
+      the whole how tree, about 41.7 m south-south-east, between the Thread Ring''s
+      posts; Owzek arriving at the hall at t = 146.6697 s and the build to t = 166.6697
+      s; the slate wall only almost edge-on (she stands 2.5 m east of the wall''s
+      plane, so she sees it at about 3 to 5 degrees): a thin dark strip on the hall''s
+      face; Dolris walking back and arriving at her spot (x 7.5, y 40) at t = 193.9347
+      s; Owzek walking back and arriving at their spot (x 0, y 39.6977) at t = 202.1095
+      s. Messages: Dolris''s return message does not reach Instes (27.93 m away, beyond
+      the strict 20 m earshot); Owzek''s return message does not reach Instes (25.56
+      m away, beyond the strict 20 m earshot). Paused at t = 202.1095 s with all five
+      check-ins pending: Dolris and Owzek are both back at their spots; the how tree
+      and the council slate wall stand; the player''s decision is pending. Earshot
+      is 20 m, strict, with no leeway: a text-chat message reaches exactly those within
+      20 m of the sender at the instant it is sent, and anyone beyond 20 m (even 20.01
+      m) does not receive it; messages are instant, with no speaking duration and
+      no reaction delay, land in time order, and are threaded per topic. Instes takes
+      in her surroundings and may act (send a message, move, or wait). Bout time t
+      = 202.1095 s (world time 203.1095 s).'
+- event:
+    duration: 78.3922
+    start_time: 124.7173
 - event_state:
-    time: 124.7172
+    time: 124.71730000000001
     value: planned
 - involved_entity: instes
 - involved_entity: sparring_bout
@@ -7420,7 +7866,7 @@ owzek:
 - object:
     type: god
 - position:
-    time: 124.7168
+    time: 203.1095
     x: 0.0
     y: 39.6977
     z: 1.0
@@ -7689,9 +8135,9 @@ owzek:
     time: 0.0
     value: asexual
 - velocity:
-    time: 124.7168
-    x: -0.4139
-    y: -1.3374
+    time: 203.1095
+    x: 0.0
+    y: 0.0
     z: 0.0
 - energy:
     binding: 1112.02
@@ -7948,6 +8394,32 @@ owzek_check_in_13:
     type: event
 - outcome:
     progress: complete
+    value: 'At bout t = 4.0 s (world 5.0 s), planted at y 39.510 with their 100 J
+      kick at the newcomer''s shin under way (0.125 m along its path) and the newcomer
+      in the air on a hop in (1.329 m/s toward +y, gap 0.505 m), store ~ 203.5 J,
+      Owzek let the kick finish unchanged, spending nothing more on it. They kept
+      the left forearm across the belly and brought the free hand up to the face:
+      15 J, store 203.5 -> 188.5 J at t = 4.0001 s. They count the newcomer''s punch
+      to the face as a third line owed. Owzek could not see the newcomer''s own t
+      = 4.0 s choice (simultaneous poll): the newcomer raised the right hand to guard,
+      landed at t = 4.05 s and braked to a stop at y 39.071, braced, gap 0.439 m.
+      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
+      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
+      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
+      The player was braced (planted on the stop), so the whole body (75 kg) took
+      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
+      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
+      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
+      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
+      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
+      the hit costs nothing (for now). The newcomer dug in and stopped (y 39.070).
+      Owzek said: "That''s the first one. I''ve written the second and the third down,
+      and I''ll pay them both." Store at contact ~ 257.3 J, full again (300 J) at
+      t ~ 4.124 s. At t = 4.2 s (world 5.2 s): planted at y 39.510, kick spent, forearm
+      across the belly, free hand at the face, store 300 J, binding 1219.65 J; gap
+      0.440 m. Energy is recorded in `energy` rows, the contact in `collision` rows.'
+- outcome:
+    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -7977,32 +8449,6 @@ owzek_check_in_13:
       5.2 s): planted at y 39.510, kick spent, forearm across the belly, free hand
       at the face, store 300 J, binding 1219.65 J; gap 0.440 m. Energy is recorded
       in `energy` rows, the contact in `collision` rows.'
-- outcome:
-    progress: complete
-    value: 'At bout t = 4.0 s (world 5.0 s), planted at y 39.510 with their 100 J
-      kick at the newcomer''s shin under way (0.125 m along its path) and the newcomer
-      in the air on a hop in (1.329 m/s toward +y, gap 0.505 m), store ~ 203.5 J,
-      Owzek let the kick finish unchanged, spending nothing more on it. They kept
-      the left forearm across the belly and brought the free hand up to the face:
-      15 J, store 203.5 -> 188.5 J at t = 4.0001 s. They count the newcomer''s punch
-      to the face as a third line owed. Owzek could not see the newcomer''s own t
-      = 4.0 s choice (simultaneous poll): the newcomer raised the right hand to guard,
-      landed at t = 4.05 s and braked to a stop at y 39.071, braced, gap 0.439 m.
-      Contact at bout t = 4.0764 s (world 5.0764 s), where the kick''s reach (0.05
-      + 1.0 (tau/T)^2 m centre to centre, tau 0.1764 s of T 0.2828 s) met the 0.439
-      m gap: foot 0.389 m along its path at 4.409 m/s (38.88 J), both bodies at rest.
-      The player was braced (planted on the stop), so the whole body (75 kg) took
-      it: foot 4 kg, mu = 4*75/79 kg, e 0.5 (shin and foot); collision loss 1/2 mu
-      v^2 (1 - e^2) = 27.69 J, split by 1 - e in equal parts: 13.84 J off the player''s
-      shin (1326.43 -> 1312.59 J) and 13.84 J off Owzek''s foot (1233.49 -> 1219.65
-      J). The player''s body was pushed back (-y, away from Owzek) at 0.335 m/s; Owzek''s
-      foot rebounded at 1.87 m/s, Owzek''s body unmoved. Stopping the limbs after
-      the hit costs nothing (for now). The newcomer dug in and stopped (y 39.070).
-      Owzek said: "That''s the first one. I''ve written the second and the third down,
-      and I''ll pay them both." Store at contact ~ 257.3 J, full again (300 J) at
-      t ~ 4.124 s. At t = 4.2 s (world 5.2 s): planted at y 39.510, kick spent, forearm
-      across the belly, free hand at the face, store 300 J, binding 1219.65 J; gap
-      0.440 m. Energy is recorded in `energy` rows, the contact in `collision` rows.'
 - pending_resolution:
     answers: '["owzek_check_in_13 resolved: kick runs on unchanged, forearm on the
       belly, free hand to the face (15 J, store 188.5), the face punch counted as
@@ -9254,14 +9700,6 @@ owzek_check_in_3:
     type: event
 - outcome:
     progress: complete
-    value: 'At bout t = 2.0 s (world 3.0 s) Owzek saw the newcomer hopping in toward
-      them and chose not to kick as they land: they stay planted, shift their weight
-      onto the back foot, raise their hands between them, and keep their store full
-      (300 J). They begin saying "You''ve stepped in. I''m ready to answer." (about
-      2 s of speech, t = 2.0 to 4.0 s, world 3.0 to 5.0 s). They will answer a strike
-      in kind and no harder. No change of position (y = 40.062 m, standing).'
-- outcome:
-    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -9273,6 +9711,14 @@ owzek_check_in_3:
       s); they broke off at t = 2.4 s (see owzek_check_in_5), so only "You''ve step—"
       was heard. They will answer a strike in kind and no harder. No change of position
       (y = 40.062 m, standing).'
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.0 s (world 3.0 s) Owzek saw the newcomer hopping in toward
+      them and chose not to kick as they land: they stay planted, shift their weight
+      onto the back foot, raise their hands between them, and keep their store full
+      (300 J). They begin saying "You''ve stepped in. I''m ready to answer." (about
+      2 s of speech, t = 2.0 to 4.0 s, world 3.0 to 5.0 s). They will answer a strike
+      in kind and no harder. No change of position (y = 40.062 m, standing).'
 - pending_resolution:
     answers: '["owzek_check_in_3 resolved: Owzek stays planted, weight back, hands
       up, store full (300 J), begins \"You''ve stepped in. I''m ready to answer.\"
@@ -10855,8 +11301,30 @@ owzek_check_in_46:
 owzek_check_in_47:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7173 s (world 124.7173
+      s), Owzek''s check-in mid-walk, as Instes''s reply lands: Owzek keeps walking
+      toward the north end of the counting house''s commons-facing wall (x -9.5, y
+      9) at 1.4 m/s as recorded (velocity x -0.4139, y -1.3374 m/s; no new rows),
+      planned arrival t = 146.6697 s. At t = 123.7174 s, at about x -0.0002, y 39.6969,
+      5.73 m from the player, Owzek receives: Text-chat message from the player (thread
+      "planting the how tree"; instant proximity text chat, not speech: no syllables,
+      no duration; addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s):
+      "Dolris, please plant" At t = 123.7175 s, 7.51 m from Dolris, Owzek receives:
+      Text-chat message from Dolris (thread "planting the how tree"; instant proximity
+      text chat, not speech: no syllables, no duration) sent at t = 123.7175 s (world
+      124.7175 s): "Planting it now, beside my weighing stone. Anhes, I''m taking
+      your gold roots. Instes, the pruning is yours whenever the Towers change." Owzek
+      sends nothing. Earshot is 20 m, strict, with no leeway: a text-chat message
+      reaches exactly those within 20 m of the sender at the instant it is sent, and
+      anyone beyond 20 m (even 20.01 m) does not receive it; messages are instant,
+      with no speaking duration and no reaction delay, land in time order, and are
+      threaded per topic. Owzek''s next check-in is at t = 146.6697 s (world 147.6697
+      s), on arriving at the hall.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["owzek_check_in_47 resolved (bout t = 123.7173 s): keeps walking; receives
+      both messages. Rows written."]'
     is_checkpoint: false
     time: 124.71730000000001
 - description:
@@ -10891,35 +11359,103 @@ owzek_check_in_47:
       so both messages reach all five. Owzek takes in their surroundings and may act
       (send a message, move, or wait). Bout time t = 123.7173 s (world time 124.7173
       s).'
+- event_state:
+    time: 124.71730000000001
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7171
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_48:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 146.6697 s (world 147.6697
+      s), Owzek''s check-in on arriving at the hall: Owzek arrives at the north end
+      of the counting house''s commons-facing (east) wall, x -9.5, y 9, at t = 146.6697
+      s (world 147.6697 s), opens the ledger and turns south, walking the wall at
+      0.9 m/s (velocity x 0, y -0.9 m/s) one column at a time while drawing the slate
+      up out of the hall''s own stone, splitting it, hanging it by will (a user-approved
+      power) and chalking each question with the stylus from the ledger, as in their
+      build plan: 20 s, 18 m, finishing at the south end, x -9.5, y -9, at t = 166.6697
+      s (world 167.6697 s). Energy treated as negligible (no energy rows). Seen from
+      the wall: Dolris arriving at the tree site at t = 153.8261 s and planting the
+      how tree by will until t = 163.8261 s. No messages arrive. Owzek''s next check-in
+      is at t = 166.6697 s (world 167.6697 s), as the build finishes.'
+- pending_resolution:
+    answers: '["owzek_check_in_48 resolved (bout t = 146.6697 s): arrives; builds
+      the slate wall walking south. Rows written."]'
+    is_checkpoint: false
+    time: 147.6697
+- description:
+    time: 125.0
+    value: 'Owzek''s forty-eighth check-in in the sparring bout: arriving at the north
+      end of the counting house''s east wall (x -9.5, y 9). Perceived since their
+      last check-in: the newcomer''s message (Text-chat message from the player (thread
+      "planting the how tree"; instant proximity text chat, not speech: no syllables,
+      no duration; addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s):
+      "Dolris, please plant") and Dolris''s reply (Text-chat message from Dolris (thread
+      "planting the how tree"; instant proximity text chat, not speech: no syllables,
+      no duration) sent at t = 123.7175 s (world 124.7175 s): "Planting it now, beside
+      my weighing stone. Anhes, I''m taking your gold roots. Instes, the pruning is
+      yours whenever the Towers change."), both mid-walk. Earshot is 20 m, strict,
+      with no leeway: a text-chat message reaches exactly those within 20 m of the
+      sender at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does
+      not receive it; messages are instant, with no speaking duration and no reaction
+      delay, land in time order, and are threaded per topic. Owzek takes in their
+      surroundings and may act (send a message, move, or wait). Bout time t = 146.6697
+      s (world time 147.6697 s).'
 - event_state:
-    time: 124.7171
-    value: planned
+    time: 147.6697
+    value: complete
+- event:
+    duration: 22.9524
+    start_time: 124.7173
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_49:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 166.6697 s (world 167.6697
+      s), Owzek''s check-in as the build finishes: The slate wall is finished; one
+      entity, council_slate_wall, is recorded. At t = 166.6697 s Owzek closes the
+      ledger and walks back in a straight line at 1.4 m/s (velocity x 0.2681, y 1.3741
+      m/s) to their spot on the sparring ground (x 0, y 39.6977): 49.616 m, 35.440
+      s, arriving t = 202.1095 s; the line passes west of Anhes''s room (4.92 m from
+      its centre, outside the Thread Ring). Seen meanwhile: Dolris walking back north
+      from the how tree. Owzek''s next check-in is at t = 183.8264 s (world 184.8264
+      s), as they come within 20 m of the council.'
+- pending_resolution:
+    answers: '["owzek_check_in_49 resolved (bout t = 166.6697 s): the wall is finished;
+      walks back. Rows written."]'
+    is_checkpoint: false
+    time: 167.6697
+- description:
+    time: 148.0
+    value: 'Owzek''s forty-ninth check-in in the sparring bout: at the south end of
+      the counting house''s east wall (x -9.5, y -9), the build finished. Perceived
+      since their last check-in: the build, column by column, and Dolris planting
+      the how tree. Earshot is 20 m, strict, with no leeway: a text-chat message reaches
+      exactly those within 20 m of the sender at the instant it is sent, and anyone
+      beyond 20 m (even 20.01 m) does not receive it; messages are instant, with no
+      speaking duration and no reaction delay, land in time order, and are threaded
+      per topic. Owzek takes in their surroundings and may act (send a message, move,
+      or wait). Bout time t = 166.6697 s (world time 167.6697 s).'
+- event_state:
+    time: 167.6697
+    value: complete
+- event:
+    duration: 20.0
+    start_time: 147.6697
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_5:
 - object:
     type: event
-- outcome:
-    progress: complete
-    value: 'At bout t = 2.4 s (world 3.4 s) Owzek saw the newcomer''s kick coming
-      at their legs (foot about 0.28 m along its 1.0 m path, due at t ~ 2.53 s) and
-      stopped speaking where they were ("You''ve stepped in. I''m..."). With their
-      weight already on the back foot, they drew the front leg back, lifted it and
-      turned the shin outward to meet the foot: 60 J to move the shin (about 0.3 m,
-      4 kg, in place at t ~ 2.51 s) plus 18 J to lift the leg, 78 J in all, store
-      300 -> 222 J (full again at t = 2.487 s). They did not give ground (y = 40.062
-      m). Stated intention: once the foot is down again, answer in kind and no harder,
-      one kick of about 100 J at the newcomer''s legs, keeping the rest of the store
-      and the hands up. Contact at bout t = 2.533 s (world 3.533 s): the newcomer''s
-      100 J kick (foot 7.07 m/s, 4 kg) met Owzek''s raised, turned-out shin (lifted
-      leg, 4 kg), shin on foot, e = 0.5 (docs/combat/rules.md). Collision loss 37.5
-      J, split by 1 - e in equal parts: 18.75 J off each one''s binding energy (1500
-      -> 1481.25 J). Owzek''s leg was knocked back at 5.3 m/s; the newcomer''s foot
-      carried on at 1.8 m/s. Stopping the limbs after the hit costs nothing (for now).
-      Energy is recorded in `energy` rows.'
 - outcome:
     progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
@@ -10941,6 +11477,24 @@ owzek_check_in_5:
       energy (1500 -> 1481.25 J). Owzek''s leg was knocked back at 5.3 m/s; the newcomer''s
       foot carried on at 1.8 m/s. Stopping the limbs after the hit costs nothing (for
       now). Energy is recorded in `energy` rows.'
+- outcome:
+    progress: complete
+    value: 'At bout t = 2.4 s (world 3.4 s) Owzek saw the newcomer''s kick coming
+      at their legs (foot about 0.28 m along its 1.0 m path, due at t ~ 2.53 s) and
+      stopped speaking where they were ("You''ve stepped in. I''m..."). With their
+      weight already on the back foot, they drew the front leg back, lifted it and
+      turned the shin outward to meet the foot: 60 J to move the shin (about 0.3 m,
+      4 kg, in place at t ~ 2.51 s) plus 18 J to lift the leg, 78 J in all, store
+      300 -> 222 J (full again at t = 2.487 s). They did not give ground (y = 40.062
+      m). Stated intention: once the foot is down again, answer in kind and no harder,
+      one kick of about 100 J at the newcomer''s legs, keeping the rest of the store
+      and the hands up. Contact at bout t = 2.533 s (world 3.533 s): the newcomer''s
+      100 J kick (foot 7.07 m/s, 4 kg) met Owzek''s raised, turned-out shin (lifted
+      leg, 4 kg), shin on foot, e = 0.5 (docs/combat/rules.md). Collision loss 37.5
+      J, split by 1 - e in equal parts: 18.75 J off each one''s binding energy (1500
+      -> 1481.25 J). Owzek''s leg was knocked back at 5.3 m/s; the newcomer''s foot
+      carried on at 1.8 m/s. Stopping the limbs after the hit costs nothing (for now).
+      Energy is recorded in `energy` rows.'
 - pending_resolution:
     answers: '["owzek_check_in_5 resolved: stopped speaking; drew the front leg back,
       lifted it and turned the shin out to meet the kick (60 J + 18 J lift = 78 J,
@@ -10960,6 +11514,88 @@ owzek_check_in_5:
 - event:
     duration: 0.2
     start_time: 3.2
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_50:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 26 (text chat). At bout t = 183.8264 s (world 184.8264
+      s), Owzek''s check-in as they come within 20 m of the council: At x -4.9010,
+      y 14.5750, 19.9999 m from the player (the nearest of the council), Owzek sends:
+      Text-chat message from Owzek (thread "who designs the tracking space"; instant
+      proximity text chat, not speech: no syllables, no duration) sent at t = 183.8264
+      s (world 184.8264 s): "The slate wall is up: six columns, every open question
+      on its slate, tags and threads in place. Settled ones go to Instes''s yard,
+      and copies to my shelves." It is received by the player 19.9999 m, Dolris 15.29
+      m; not received by Instes 25.56 m, Anhes 33.29 m (beyond 20 m). Earlier, at
+      t = 175.2887 s: Dolris''s return message reaches Owzek (15.48 m away, within
+      the strict 20 m earshot): Text-chat message from Dolris (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 175.2887 s (world 176.2887 s): "The how tree is planted, 2 m north
+      of my weighing stone, with a blank tag on every branch and Anhes''s gold roots
+      under every path; Instes, the pruning is yours now.". Earshot is 20 m, strict,
+      with no leeway: a text-chat message reaches exactly those within 20 m of the
+      sender at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does
+      not receive it; messages are instant, with no speaking duration and no reaction
+      delay, land in time order, and are threaded per topic. Owzek walks on and stops
+      at their spot (x 0, y 39.6977) at t = 202.1095 s (velocity zero). Owzek''s next
+      check-in is at t = 202.1095 s (world 203.1095 s), on arriving back.'
+- pending_resolution:
+    answers: '["owzek_check_in_50 resolved (bout t = 183.8264 s): sends their return
+      message; walks on and stops at their spot. Rows written."]'
+    is_checkpoint: false
+    time: 184.8264
+- description:
+    time: 168.0
+    value: 'Owzek''s fiftieth check-in in the sparring bout: walking back, at x -4.9010,
+      y 14.5750. Perceived since their last check-in: the walk back; Dolris''s return
+      message reaches Owzek (15.48 m away, within the strict 20 m earshot): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 175.2887 s (world 176.2887
+      s): "The how tree is planted, 2 m north of my weighing stone, with a blank tag
+      on every branch and Anhes''s gold roots under every path; Instes, the pruning
+      is yours now.". Earshot is 20 m, strict, with no leeway: a text-chat message
+      reaches exactly those within 20 m of the sender at the instant it is sent, and
+      anyone beyond 20 m (even 20.01 m) does not receive it; messages are instant,
+      with no speaking duration and no reaction delay, land in time order, and are
+      threaded per topic. Owzek takes in their surroundings and may act (send a message,
+      move, or wait). Bout time t = 183.8264 s (world time 184.8264 s).'
+- event_state:
+    time: 184.8264
+    value: complete
+- event:
+    duration: 17.1567
+    start_time: 167.6697
+- involved_entity: owzek
+- involved_entity: sparring_bout
+owzek_check_in_51:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 203.1095
+- description:
+    time: 185.0
+    value: 'Owzek''s fifty-first check-in in the sparring bout: on the sparring ground
+      (x 0, y 39.6977), ledger closed under their left arm. Perceived since their
+      last check-in: their own message landing and their arrival back. Paused at t
+      = 202.1095 s with all five check-ins pending: Dolris and Owzek are both back
+      at their spots; the how tree and the council slate wall stand; the player''s
+      decision is pending. Earshot is 20 m, strict, with no leeway: a text-chat message
+      reaches exactly those within 20 m of the sender at the instant it is sent, and
+      anyone beyond 20 m (even 20.01 m) does not receive it; messages are instant,
+      with no speaking duration and no reaction delay, land in time order, and are
+      threaded per topic. Owzek takes in their surroundings and may act (send a message,
+      move, or wait). Bout time t = 202.1095 s (world time 203.1095 s).'
+- event:
+    duration: 18.2831
+    start_time: 184.8264
+- event_state:
+    time: 184.8264
+    value: planned
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_6:
@@ -11013,6 +11649,24 @@ owzek_check_in_7:
     type: event
 - outcome:
     progress: complete
+    value: 'At bout t = 2.8 s (world 3.8 s), just after the newcomer''s 200 J kick
+      landed in their stomach, Owzek let the 100 J kick they had started at t = 2.72
+      s run on at the energy already in it, spending nothing more on it (the answer
+      owed for the first blow). They dug the standing foot in against the 0.61 m/s
+      push: 15 J, stopped within ~0.02 s and under 1 cm (y ~ 40.067, at rest by world
+      ~ 3.817 s). They brought the left forearm down across the belly: 20 J. Store
+      272 -> 237 J at t = 2.8 s, full again at t ~ 2.87 s. They said: "That''s two
+      from you. I owe you one more, and I''ll pay it." Owzek could not see the newcomer''s
+      own t = 2.8 s choice start (simultaneous poll). Outcome at bout t ~ 3.0 s (world
+      ~ 4.0 s): Owzek''s 100 J kick at the newcomer''s standing shin, started at t
+      = 2.72 s, ran to full extension and reached nothing: the newcomer had jumped
+      back (2.633 m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding
+      back), so the gap centre to centre was about 1.28 m against the kick''s 1.05
+      m reach and the foot finished about 0.23 m short. No contact, no change of binding
+      energy (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy`
+      rows.'
+- outcome:
+    progress: complete
     value: 'Corrected outcome (2026-12-24; supersedes the earlier outcome row of this
       check-in, which stated Owzek''s spoken line as said in full; speech takes about
       4.5 syllables/s and a new line cuts off an unfinished one, provisional): at
@@ -11033,24 +11687,6 @@ owzek_check_in_7:
       was about 1.28 m against the kick''s 1.05 m reach and the foot finished about
       0.23 m short. No contact, no change of binding energy (newcomer 1411.15 J, Owzek
       1369.05 J). Energy is recorded in `energy` rows.'
-- outcome:
-    progress: complete
-    value: 'At bout t = 2.8 s (world 3.8 s), just after the newcomer''s 200 J kick
-      landed in their stomach, Owzek let the 100 J kick they had started at t = 2.72
-      s run on at the energy already in it, spending nothing more on it (the answer
-      owed for the first blow). They dug the standing foot in against the 0.61 m/s
-      push: 15 J, stopped within ~0.02 s and under 1 cm (y ~ 40.067, at rest by world
-      ~ 3.817 s). They brought the left forearm down across the belly: 20 J. Store
-      272 -> 237 J at t = 2.8 s, full again at t ~ 2.87 s. They said: "That''s two
-      from you. I owe you one more, and I''ll pay it." Owzek could not see the newcomer''s
-      own t = 2.8 s choice start (simultaneous poll). Outcome at bout t ~ 3.0 s (world
-      ~ 4.0 s): Owzek''s 100 J kick at the newcomer''s standing shin, started at t
-      = 2.72 s, ran to full extension and reached nothing: the newcomer had jumped
-      back (2.633 m/s toward -y from t = 2.8 s, landed at t = 2.95 s, still sliding
-      back), so the gap centre to centre was about 1.28 m against the kick''s 1.05
-      m reach and the foot finished about 0.23 m short. No contact, no change of binding
-      energy (newcomer 1411.15 J, Owzek 1369.05 J). Energy is recorded in `energy`
-      rows.'
 - pending_resolution:
     answers: '["owzek_check_in_7 resolved: kick runs on (no new energy), brace 15
       J (at rest ~3.817), forearm across the belly 20 J, spoken terms. The kick misses
@@ -12139,7 +12775,7 @@ player:
 - energy:
     binding: 1237.97
     store: 300.0
-    time: 124.7173
+    time: 203.1095
 - object:
     type: player
 - spatial_configuration:
@@ -15463,8 +16099,56 @@ player_check_in_47:
 player_check_in_48:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Conversation event 25 (text chat). At bout t = 123.7173 s (world 124.7173
+      s), the player''s check-in on receiving Instes''s reply: The player''s choice:
+      they send, at t = 123.7174 s, to Dolris: Text-chat message from the player (thread
+      "planting the how tree"; instant proximity text chat, not speech: no syllables,
+      no duration; addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s):
+      "Dolris, please plant" The player''s message is received by Instes 9.63 m, Anhes
+      13.53 m, Dolris 9.63 m, Owzek 5.73 m. Dolris''s reply is received by the player
+      9.63 m, Instes 15.00 m, Anhes 10.61 m, Owzek 7.51 m. At t = 123.7175 s Dolris''s
+      reply arrives (9.63 m away): Text-chat message from Dolris (thread "planting
+      the how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7175 s (world 124.7175 s): "Planting it now, beside my weighing
+      stone. Anhes, I''m taking your gold roots. Instes, the pruning is yours whenever
+      the Towers change." The player then waits until Dolris and Owzek have both finished
+      and come back to the sparring ground, or until twice the estimated time, whichever
+      comes first (estimate 78.39 s from t = 123.7174 s, Owzek''s, the longer: walk
+      to the hall, 20 s build, walk back; Dolris''s is 70.22 s; cap t = 280.5016 s;
+      both are back by t = 202.1095 s, so the cap is not reached). The player waits
+      at the sparring ground, folded: no movement, no message, no cost recorded. Seen
+      while waiting: Dolris walking south to the commons and stopping at the tree
+      site at t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s; the
+      how tree, about 35 m south: the crown and the upper trunk over Anhes''s Loom
+      (the Loom hides roughly the lowest 1.9 m of the trunk along this line); Owzek
+      arriving at the hall at t = 146.6697 s and the build to t = 166.6697 s; the
+      slate wall on the counting house''s east face, about 25 to 45 m south-west,
+      seen at a slant (about 13 to 22 degrees): six columns of grey slates, the chalk
+      too small to read at that distance; Dolris walking back and arriving at her
+      spot (x 7.5, y 40) at t = 193.9347 s; Owzek walking back and arriving at their
+      spot (x 0, y 39.6977) at t = 202.1095 s. Messages: Dolris''s return message
+      reaches the player (19.9999 m away, within the strict 20 m earshot): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 175.2887 s (world 176.2887
+      s): "The how tree is planted, 2 m north of my weighing stone, with a blank tag
+      on every branch and Anhes''s gold roots under every path; Instes, the pruning
+      is yours now."; Owzek''s return message reaches the player (19.9999 m away,
+      within the strict 20 m earshot): Text-chat message from Owzek (thread "who designs
+      the tracking space"; instant proximity text chat, not speech: no syllables,
+      no duration) sent at t = 183.8264 s (world 184.8264 s): "The slate wall is up:
+      six columns, every open question on its slate, tags and threads in place. Settled
+      ones go to Instes''s yard, and copies to my shelves.". Earshot is 20 m, strict,
+      with no leeway: a text-chat message reaches exactly those within 20 m of the
+      sender at the instant it is sent, and anyone beyond 20 m (even 20.01 m) does
+      not receive it; messages are instant, with no speaking duration and no reaction
+      delay, land in time order, and are threaded per topic. The player''s next check-in
+      is at t = 202.1095 s (world 203.1095 s), with both back; their decision is pending.
+      Energy is recorded in `energy` rows.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["player_check_in_48 resolved (bout t = 123.7173 s): sends to Dolris;
+      then waits, folded. Rows written."]'
     is_checkpoint: false
     time: 124.71730000000001
 - description:
@@ -15491,11 +16175,66 @@ player_check_in_48:
       Instes at t = 123.7173 s; so both messages reach all five. The player takes
       in their surroundings and may act (send a message, move, or wait). Bout time
       t = 123.7173 s (world time 124.7173 s).'
+- event_state:
+    time: 124.71730000000001
+    value: complete
 - event:
     duration: 0.0002
     start_time: 124.7171
+- involved_entity: player
+- involved_entity: sparring_bout
+player_check_in_49:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 203.1095
+- description:
+    time: 125.0
+    value: 'The player''s forty-ninth check-in in the sparring bout: standing still
+      at y 33.9651 on the sparring ground. Perceived since their last check-in: the
+      newcomer''s message (Text-chat message from the player (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration;
+      addressed to Dolris) sent at t = 123.7174 s (world 124.7174 s): "Dolris, please
+      plant"); Dolris''s reply (Text-chat message from Dolris (thread "planting the
+      how tree"; instant proximity text chat, not speech: no syllables, no duration)
+      sent at t = 123.7175 s (world 124.7175 s): "Planting it now, beside my weighing
+      stone. Anhes, I''m taking your gold roots. Instes, the pruning is yours whenever
+      the Towers change."); Dolris walking south to the commons and stopping at the
+      tree site at t = 153.8261 s; the planting, from t = 153.8261 s to 163.8261 s;
+      the how tree, about 35 m south: the crown and the upper trunk over Anhes''s
+      Loom (the Loom hides roughly the lowest 1.9 m of the trunk along this line);
+      Owzek arriving at the hall at t = 146.6697 s and the build to t = 166.6697 s;
+      the slate wall on the counting house''s east face, about 25 to 45 m south-west,
+      seen at a slant (about 13 to 22 degrees): six columns of grey slates, the chalk
+      too small to read at that distance; Dolris walking back and arriving at her
+      spot (x 7.5, y 40) at t = 193.9347 s; Owzek walking back and arriving at their
+      spot (x 0, y 39.6977) at t = 202.1095 s. Messages: Dolris''s return message
+      reaches the player (19.9999 m away, within the strict 20 m earshot): Text-chat
+      message from Dolris (thread "planting the how tree"; instant proximity text
+      chat, not speech: no syllables, no duration) sent at t = 175.2887 s (world 176.2887
+      s): "The how tree is planted, 2 m north of my weighing stone, with a blank tag
+      on every branch and Anhes''s gold roots under every path; Instes, the pruning
+      is yours now."; Owzek''s return message reaches the player (19.9999 m away,
+      within the strict 20 m earshot): Text-chat message from Owzek (thread "who designs
+      the tracking space"; instant proximity text chat, not speech: no syllables,
+      no duration) sent at t = 183.8264 s (world 184.8264 s): "The slate wall is up:
+      six columns, every open question on its slate, tags and threads in place. Settled
+      ones go to Instes''s yard, and copies to my shelves.". Paused at t = 202.1095
+      s with all five check-ins pending: Dolris and Owzek are both back at their spots;
+      the how tree and the council slate wall stand; the player''s decision is pending.
+      Earshot is 20 m, strict, with no leeway: a text-chat message reaches exactly
+      those within 20 m of the sender at the instant it is sent, and anyone beyond
+      20 m (even 20.01 m) does not receive it; messages are instant, with no speaking
+      duration and no reaction delay, land in time order, and are threaded per topic.
+      The player takes in their surroundings and may act (send a message, move, or
+      wait). Bout time t = 202.1095 s (world time 203.1095 s).'
+- event:
+    duration: 78.3922
+    start_time: 124.7173
 - event_state:
-    time: 124.7171
+    time: 124.71730000000001
     value: planned
 - involved_entity: player
 - involved_entity: sparring_bout
@@ -15887,12 +16626,15 @@ relere_towers:
       as all things in Relere may. The gods read them from the reading ground and
       from their floors.'
 simulation_clock:
+- world_clock: 203.1095
 - world_clock: 28.7112
 - world_clock: 80.8296
 - world_clock: 18.5112
 - world_clock: 39.1115
+- world_clock: 154.8261
 - world_clock: 33.734700000000004
 - world_clock: 33.533699999999996
+- world_clock: 176.2887
 - world_clock: 32.9335
 - world_clock: 81.0227
 - world_clock: 124.7172
@@ -15908,6 +16650,7 @@ simulation_clock:
 - world_clock: 124.7162
 - world_clock: 81.1918
 - world_clock: 81.3829
+- world_clock: 184.8264
 - world_clock: 104.303
 - world_clock: 104.30300000000001
 - world_clock: 80.5905
@@ -15918,11 +16661,14 @@ simulation_clock:
 - world_clock: 2.8000000000000003
 - world_clock: 124.717
 - world_clock: 124.7171
+- world_clock: 164.8261
 - world_clock: 1.2
 - world_clock: 15.400099999999998
 - world_clock: 9.177900000000001
 - world_clock: 81.2398
 - world_clock: 81.3909
+- world_clock: 124.7174
+- world_clock: 167.6697
 - world_clock: 124.7166
 - world_clock: 3.2
 - world_clock: 124.7167
@@ -15962,6 +16708,7 @@ simulation_clock:
 - world_clock: 124.71640000000001
 - world_clock: 124.71650000000001
 - world_clock: 33.724700000000006
+- world_clock: 147.6697
 - world_clock: 4.0
 - world_clock: 124.7163
 sparring_bout:

@@ -51,6 +51,7 @@ from world_viewer_timeline import registry_log, speech_lines  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 INK, GOLD = "#10141f", "#e8c170"
+SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
 
 
@@ -264,9 +265,60 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
             ring = [v for k in range(40) for v in (plan.X((w + e) / 2 + r * math.cos(k * .157)), plan.Y((s + n) / 2 + r * math.sin(k * .157)))]
             return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], STONE[2]), poly(ring, None, STONE[2], 2)]
         return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], None)]
+    if alias.endswith("_tree"):
+        return tree_layer(plan, fp, z0, h)
+    if "slate" in alias:
+        return slate_layer(plan, fp, z0, h)
     sprite = comps.get("sprite")
     top = sorted(sprite["palette"].split())[0].split("=")[1] if sprite else STONE[1]
     return plan.box(fp, z0, h, top, STONE[3])
+
+
+def placed_after(comps: dict, place: dict) -> bool:
+    """Whether an entity's position was recorded later than its place's, so the place's hand-drawn art can't show it.
+
+    Components
+    ----------
+    - how: How does the map tell what a place's hand-drawn art already pictures from what was put there later?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    return float(comps["position"].get("time") or 0) > float(place["position"].get("time") or 0)
+
+
+def tree_layer(plan: Plan, fp: tuple, z0: float, h: float) -> list[dict]:
+    """Draw a tree: a pale grey trunk up the middle of its footprint and a round green crown over its top part.
+
+    Components
+    ----------
+    - how: How is a tree drawn from its footprint (the crown's spread) and its height?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    w, s, e, n = fp
+    cx, cy, r = (w + e) / 2, (s + n) / 2, (e - w) / 2
+    out = plan.box((cx - .2, cy - .2, cx + .2, cy + .2), z0, h * .75, STONE[0], STONE[2])
+    zc = z0 + h - min(r, h / 2) * .6  # the crown's middle, below the top
+    ring = [v for k in range(32) for v in (plan.X(cx + r * math.cos(k * math.pi / 16)),
+                                           plan.Y(cy, zc) - r * plan.ppm * .75 * math.sin(k * math.pi / 16))]
+    return out + [poly(ring, LEAF, INK)]
+
+
+def slate_layer(plan: Plan, fp: tuple, z0: float, h: float) -> list[dict]:
+    """Draw slates hung on a wall: a dark band at least 0.25 m thick (a wall-face panel is otherwise a hairline seen from above), chalk lines between its columns.
+
+    Components
+    ----------
+    - how: How are slates hung on a wall face kept visible in a view that looks north from above?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    w, s, e, n = fp
+    if e - w < .25:
+        e = w + .25
+    out = plan.box((w, s, e, n), z0, h, SLATE, SLATE)
+    cols = 6 if n - s > e - w else 1
+    for k in range(1, cols):
+        y = s + (n - s) * k / cols
+        out.append(poly([plan.X(w), plan.Y(y, z0 + h), plan.X(e), plan.Y(y, z0 + h)], None, STONE[0], 1))
+    return out
 
 
 def floor_layer(plan: Plan, fp: tuple, z0: float, h: float) -> list[dict]:
@@ -453,13 +505,16 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         w, s, e, n = fps[p]
         for a, f in fps.items():
             if a != p and a not in art and w <= (f[0] + f[2]) / 2 <= e and s <= (f[1] + f[3]) / 2 <= n:
+                if a not in bodies and placed_after(placed[a], placed[p]):
+                    continue  # put there after the place was drawn, so not in its art: drawn from its shape
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions")
-    order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1]))  # flat grounds first, then north to south
+    z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
+    order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1], z0s[a]))  # flat grounds first, then north to south, hung things last
     scene = []
     for a in order:
         if a in art:

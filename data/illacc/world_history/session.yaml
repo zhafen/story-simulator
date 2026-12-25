@@ -7207,10 +7207,41 @@ dolris_check_in_33:
       world soul, move, or wait). Bout time t = 263.1747 s (world time 264.1747 s).'
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 263.1747 s (world 264.1747 s), Dolris''s check-in, standing
+      in the row 3 m east of the Open Slate''s middle (x -6.9750, y -1.2000, facing
+      west), having read the slate and DMed the world soul: Dolris''s choice, made
+      at the same instant as the player''s and so without having seen the player''s
+      message yet: she stands where she is, balance held steady in her right hand,
+      and waits; the world soul''s talk with the newcomer is next, and there is nothing
+      yet for her to weigh. At t = 263.1748 s (world 264.1748 s) the player''s main-
+      thread message reaches her (2.40 m, within the strict 20 m earshot): "Thanks
+      for your patience. We have decided on the rules for the next step. Who would
+      like to be the next combatant? Owzek, I think it''s time for you probably to
+      have a break." She perceives it after her choice; she keeps polling.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 264.1747
+- pending_resolution:
+    answers: '["I stand where I am, three metres east of the Open Slate''s middle,
+      the small balance loose in my right hand, and I wait. All four of us have read
+      it and sent our comments; none of the words reached me, and I will not guess
+      at another''s reading. I keep my eyes on the slate and my mouth shut until the
+      world soul''s talk with the newcomer is done.\n\ncontinue: dolris"]'
+    is_checkpoint: false
+    time: 264.17470000000003
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 264.17470000000003
+- pending_resolution:
+    answers: '["I stand where I am, balance held steady in my right hand, and wait;
+      the world soul''s talk with the newcomer is next, and there is nothing yet for
+      me to weigh.\n\ncontinue: dolris"]'
+    is_checkpoint: false
+    time: 264.17470000000003
 - description:
     time: 260.0267
     value: 'Dolris''s thirty-third check-in in the sparring bout: standing 3 m east
@@ -7234,12 +7265,15 @@ dolris_check_in_33:
       and anyone watching sees at most that something was sent privately, never its
       words. Dolris takes in her surroundings and may act (send a message, DM the
       world soul, move, or wait). Bout time t = 263.1747 s (world time 264.1747 s).'
+- event_state:
+    time: 260.0267
+    value: planned
 - event:
     duration: 4.148
     start_time: 260.0267
 - event_state:
-    time: 260.0267
-    value: planned
+    time: 264.17470000000003
+    value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
 dolris_check_in_4:
@@ -18165,6 +18199,15 @@ owzek_check_in_58:
       same: whoever is owed, I stand behind it.\ncontinue: owzek"]'
     is_checkpoint: false
     time: 264.1747
+- pending_resolution:
+    answers: '["I stand still in the row 3 m east of the Open Slate, red ledger open,
+      brass stylus resting on it, and wait for the world soul to open the talk with
+      the newcomer. My reading and my private comment are already sent, so I add nothing
+      to the air. If there is nothing owed in being silent here, my charge is the
+      same: whoever is owed, I stand behind it.\ncontinue: owzek", "owzek_check_in_58
+      resolved; outcome, event_state complete and any speech rows written."]'
+    is_checkpoint: false
+    time: 264.1747
 - description:
     time: 264.1747
     value: 'Owzek''s fifty-eighth check-in in the sparring bout: standing 3 m east
@@ -18199,6 +18242,19 @@ owzek_check_in_58:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_59:
+- event:
+    duration: 0.2483
+    start_time: 264.1747
+- object:
+    type: event
+- description:
+    time: 264.1747
+    value: 'owzek''s check-in 59: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 264.1747
+    value: planned
+- involved_entity: owzek
 owzek_check_in_6:
 - object:
     type: event
@@ -25602,6 +25658,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 203.1095
 - world_clock: 264.1747
+- world_clock: 264.17470000000003
 - world_clock: 238.35250000000002
 - world_clock: 261.0687
 - world_clock: 238.3525

@@ -66,7 +66,8 @@ but is not attached to, or needed by, an actual played session.
 > by `story_simulator/physics.py`'s `check_collisions` tool; `object` and
 > `description` for what an entity is; and the event machinery
 > (`event`/`event_state`/`involved_entity`/`outcome`, plus internal
-> `world_clock`/`pending_resolution`). Freeform `location`/`state`, and the
+> `world_clock`/`pending_resolution`, and check-in timing's
+> `random_seed`/`check_in_interval`). Freeform `location`/`state`, and the
 > shelved modules' `character`/`memory`/`agenda`/`active`/`origin`/`size`/
 > `appearance`/`agent`, were removed -- restore them alongside any shelved
 > code that needs them.
@@ -99,6 +100,20 @@ is set (see `story_simulator.config.event_responder`). Unlike the
 mechanism this replaced, there's no separate mechanical "apply" step:
 resolve/plan's own `update_registry` calls are the only writes, nothing
 here re-derives or re-applies what the model already recorded.
+Two writes are code's own, not a responder's: `process_event` records
+the popped event's end_time as the new `world_clock` value, and, once plan
+has answered, `schedule_untimed_check_ins` times every check-in the plan
+step created without timing. A check-in is an event named
+`<character>_check_in_<n>`; to keep a character polling, the plan answer
+creates the next one with no `event` row, and code sets start_time to now
+and draws its duration from a uniform distribution, U[0.15, 0.25] s by
+default or the character's own `check_in_interval` [min, max]. The draw is
+a hash of (`random_seed.value` on `simulation_clock`, character, n), so the
+same registry always gives the same times and nothing random lives in
+process memory. Times the plan answer does give (start_time, duration or
+both) win over the default and the draw. When two events end at the same
+time, `pop_event` pops the one that started earlier, then the
+alphabetically first alias (a stable sort).
 `story_simulator/mcp_server.py` only exposes all of this as the
 `advance_simulation` MCP tool, a thin wrapper around `core.advance_simulation`.
 A `_process_due_entity` seam used to sit between `_run_event_loop` and
@@ -131,7 +146,7 @@ generated version and how the two were reconciled.
 flowchart TD
     subgraph Turn["process_event"]
         direction TB
-        ADV[Advance clock] --> RES[Resolve event] --> PLAN[Plan events]
+        ADV[Advance clock] --> RES[Resolve event] --> PLAN[Plan events] --> CHK[Time untimed check-ins]
     end
 
     subgraph Event["Event-driven simulation (Sedgewick & Wayne)"]

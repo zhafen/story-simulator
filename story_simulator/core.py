@@ -26,7 +26,9 @@ __iacs__ = {
     "solution of": "story_simulator_mission.stateless_client",
 }
 
+import hashlib
 import json
+import re
 import shutil
 import subprocess
 import time
@@ -85,6 +87,12 @@ def pop_event(registrar: Registrar) -> str | None:
     replay-from-the-top mechanism depends on calling this again and again
     being safe.
 
+    Ties on end_time are broken deterministically: the event that started
+    earlier pops first (it was committed to first, e.g. a long reading
+    that ends at the same instant as a check-in started later), then by
+    alias, alphabetically. The sort is stable, so the result never depends
+    on the order rows come back from the database.
+
     Components
     ----------
     - how: How is the next thing to happen chosen?
@@ -103,7 +111,10 @@ def pop_event(registrar: Registrar) -> str | None:
     if events.empty:
         return None
     end_time = events["event.start_time"] + events["event.duration"]
-    return events.assign(_end_time=end_time).sort_values("_end_time").iloc[0]["entity_id.display_alias"]
+    ordered = events.assign(_end_time=end_time).sort_values(
+        ["_end_time", "event.start_time", "entity_id.display_alias"], kind="stable"
+    )
+    return ordered.iloc[0]["entity_id.display_alias"]
 
 
 def is_event_valid(registrar: Registrar, alias: str) -> bool:
@@ -141,6 +152,7 @@ def advance_clock(registrar: Registrar, alias: str) -> float:
     if entity_id is None:
         return 0.0
     events = registrar.view_current(["event.start_time", "event.duration"]).to_pandas()
+    events = events.dropna(subset=["event.start_time", "event.duration"])
     match = events[events["entity_id"] == entity_id]
     if match.empty:
         return 0.0
@@ -181,6 +193,152 @@ def _next_time_stamp(registrar: Registrar) -> float:
     if df.empty:
         return 0.0
     return float(df["world_clock.value"].max())
+
+
+# Check-in scheduling -- a character's polls ("check-ins") are timed by code,
+# not by the plan step's responder, unless the responder gives times itself.
+
+# The default range a check-in's duration is drawn from, uniformly, in
+# seconds; a character's own `check_in_interval` overrides it.
+DEFAULT_CHECK_IN_INTERVAL = (0.15, 0.25)
+
+# A check-in event's alias: `<who>_check_in_<index>`, index counting from 1.
+_CHECK_IN_ALIAS = re.compile(r"^(?P<who>.+)_check_in_(?P<index>\d+)$")
+
+
+def check_in_duration(registrar: Registrar, who: str, index: int) -> float:
+    """How long `who`'s check-in number `index` lasts: a draw from U[min, max].
+
+    [min, max] is `who`'s own `check_in_interval`, else
+    `DEFAULT_CHECK_IN_INTERVAL`. The draw is a hash of (seed, who, index),
+    with the seed read from `random_seed.value` on `WORLD_CLOCK_ALIAS`
+    (0 if there is none), so it is reproducible from registry data alone:
+    no RNG state lives in process memory, and redrawing the same check-in
+    (e.g. on a replayed turn) always gives the same value. Rounded to
+    0.1 ms, matching the precision saves record times at, and clamped back
+    into [min, max].
+
+    Components
+    ----------
+    - how: How long does a character wait before polling again?
+    - how_parent: story_sim_core_check_ins
+    """
+    seed = registrar.safe_view_current("random_seed.value", WORLD_CLOCK_ALIAS).to_scalar()
+    seed = 0 if seed is None else int(seed)
+    lo = registrar.safe_view_current("check_in_interval.min", who).to_scalar()
+    hi = registrar.safe_view_current("check_in_interval.max", who).to_scalar()
+    if lo is None or hi is None:
+        lo, hi = DEFAULT_CHECK_IN_INTERVAL
+    lo, hi = float(lo), float(hi)
+    digest = hashlib.sha256(f"{seed}:{who}:{index}".encode()).digest()
+    u = int.from_bytes(digest[:8], "big") / 2**64
+    return min(max(round(lo + u * (hi - lo), 4), lo), hi)
+
+
+def _event_aliases(registrar: Registrar) -> set[str]:
+    """Every entity that looks like an event: object.type event, or any
+    event/event_state row.
+
+    Components
+    ----------
+    - how: How are events found, timed or not?
+    - how_parent: story_sim_core_check_ins
+    """
+    aliases: set[str] = set()
+    for column in ("object.type", "event.start_time", "event_state.value"):
+        df = registrar.safe_view_current(column).to_pandas()
+        if df.empty:
+            continue
+        if column == "object.type":
+            df = df[df["object.type"] == "event"]
+        aliases.update(df["entity_id.display_alias"].dropna())
+    return aliases
+
+
+def schedule_next_check_in(
+    registrar: Registrar,
+    who: str,
+    now: float,
+    alias: str | None = None,
+    start_time: float | None = None,
+    duration: float | None = None,
+) -> str:
+    """Give `who` a timed check-in: start_time `now`, duration drawn from U[min, max].
+
+    With no `alias`, creates `who`'s next check-in event,
+    `<who>_check_in_<n+1>` after the highest n already in the registry
+    (planned, involving `who`). With `alias`, times that existing check-in
+    instead. `start_time`/`duration`, when given (a plan answer's own
+    explicit times), win over `now` and the draw. Writes go through the
+    registrar stamped at the world's current time. Returns the alias.
+
+    Components
+    ----------
+    - how: How is a character's next poll put on the schedule?
+    - how_parent: story_sim_core_check_ins
+    """
+    rows: list[dict] = []
+    if alias is None:
+        indices = [
+            int(m["index"])
+            for a in _event_aliases(registrar)
+            if (m := _CHECK_IN_ALIAS.match(a)) and m["who"] == who
+        ]
+        alias = f"{who}_check_in_{max(indices, default=0) + 1}"
+        rows += [{"object": {"type": "event"}}, {"event_state": {"value": "planned"}}, {"involved_entity": who}]
+    index = int(_CHECK_IN_ALIAS.match(alias)["index"])
+    rows.insert(0, {
+        "event": {
+            "start_time": float(now if start_time is None else start_time),
+            "duration": float(check_in_duration(registrar, who, index) if duration is None else duration),
+        }
+    })
+    registrar.update(
+        yaml_strings={SOURCE_KEY: yaml.safe_dump({alias: rows}, sort_keys=False)},
+        time=_next_time_stamp(registrar),
+    )
+    return alias
+
+
+def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
+    """Fill in timing for every check-in event the plan step left untimed.
+
+    A plan answer that keeps a character polling ("continue polling")
+    creates `<who>_check_in_<n>` with its description and involved_entity
+    but no `event` row (or one missing start_time and/or duration); this
+    gives each such non-terminal check-in whatever it lacks through
+    `schedule_next_check_in` -- start_time `now`, a drawn duration --
+    keeping any time the answer did give. Check-ins already fully timed
+    are left alone, so explicit plan timing always wins. Returns the
+    aliases it scheduled, in alias order.
+
+    Components
+    ----------
+    - how: How does a plan answer get its polls timed without saying when?
+    - how_parent: story_sim_core_check_ins
+    """
+    events = registrar.safe_view_current(["event.start_time", "event.duration"]).to_pandas()
+    timed = set(events.dropna(subset=["event.start_time", "event.duration"])["entity_id.display_alias"]) if not events.empty else set()
+    states = registrar.safe_view_current("event_state.value").to_pandas()
+    terminal = (
+        set(states[states["event_state.value"].isin(_TERMINAL_EVENT_STATES)]["entity_id.display_alias"])
+        if not states.empty else set()
+    )
+    scheduled = []
+    for alias in sorted(_event_aliases(registrar) - timed - terminal):
+        match = _CHECK_IN_ALIAS.match(alias)
+        if match is None:
+            continue
+        given = events[events["entity_id.display_alias"] == alias] if not events.empty else events
+        start = given["event.start_time"].dropna()
+        dur = given["event.duration"].dropna()
+        schedule_next_check_in(
+            registrar, match["who"], now, alias=alias,
+            start_time=float(start.iloc[0]) if len(start) else None,
+            duration=float(dur.iloc[0]) if len(dur) else None,
+        )
+        scheduled.append(alias)
+    return scheduled
 
 
 # Session state (which Registrar/save_dir a session is talking to) plus
@@ -474,6 +632,10 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     follows from this" is this step's own answer to reach, not a case the
     loop skips based on `alias`'s outcome alone (see `process_event`).
 
+    The prompt tells the responder it may leave a check-in's timing out:
+    `process_event` fills it in afterward (see
+    `schedule_untimed_check_ins`), while explicit times still win.
+
     Components
     ----------
     - how: How do consequences get scheduled?
@@ -484,8 +646,17 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
             f"Given how {alias} just resolved, does anything new need to "
             f"happen as a result? If so, create it now: one or more new "
             f"event entities (their own start_time/duration/event_state/"
-            f"involved_entity) via update_registry. If nothing follows "
-            f"from this, just say so -- no new events needed."
+            f"involved_entity) via update_registry. Check-ins are timed "
+            f"for you: to keep a character polling, create its next "
+            f"check-in, <character>_check_in_<n> (n one past its last), "
+            f"with its description, event_state planned and "
+            f"involved_entity rows but no event row -- code then sets "
+            f"start_time to now and draws its duration (default "
+            f"U[0.15, 0.25] s, or the character's own check_in_interval). "
+            f"Give start_time and/or duration in an event row only to "
+            f"override that (e.g. a check-in that starts after a longer "
+            f"action ends). If nothing follows from this, just say so -- "
+            f"no new events needed."
         ),
         origin="plan_events",
     )
@@ -508,6 +679,11 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     needed a code-driven predict/push reschedule step because a plain
     float answer had nothing else able to act on it.
 
+    The other code-side write: once plan has answered, any check-in it
+    created without timing gets start_time `end_time` and a drawn duration
+    (`schedule_untimed_check_ins`) -- a seeded uniform draw, not a
+    judgment call, so it needs no responder either.
+
     Components
     ----------
     - how: How is one event handled end to end?
@@ -519,6 +695,7 @@ async def process_event(registrar: Registrar, alias: str, replay: TurnReplay, se
     )
     resolve_narration = await resolve_event(alias, replay, end_time, session)
     plan_narration = await plan_events(alias, replay, session)
+    schedule_untimed_check_ins(registrar, end_time)
     return resolve_narration, plan_narration
 
 

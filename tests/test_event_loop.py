@@ -358,3 +358,51 @@ def test_multi_event_handoff_to_a_new_event_slots_in_by_end_time(tmp_path):
         ("resolve", "chain_b_ball_event"),
         ("plan", "chain_b_ball_event"),
     ]
+
+
+def test_plan_answer_can_leave_check_in_timing_to_code(tmp_path):
+    """Through advance_simulation alone: a plan answer that creates the
+    next check-in with no event row gets it timed by code (start_time =
+    now, duration drawn from the seed), while one with explicit times keeps them.
+
+    Components
+    ----------
+    - tests:
+          value: core.schedule_untimed_check_ins
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    from story_simulator import core
+
+    ctx = _world(tmp_path)
+    update_registry("simulation_clock:\n    - random_seed:\n        value: 11\n", ctx=ctx)
+    _schedule_event(ctx, "ann_check_in_1", 0, 0.2)
+
+    def on_plan(who):
+        """ann polls twice by code timing, then once with explicit timing."""
+        n = int(who.rsplit("_", 1)[-1])
+        if n < 3:
+            update_registry(
+                f"ann_check_in_{n + 1}:\n    - object:\n        type: event\n"
+                f"    - event_state:\n        value: planned\n    - involved_entity: ann\n",
+                ctx=ctx,
+            )
+        elif n == 3:
+            _schedule_event(ctx, "ann_check_in_4", 50.0, 1.0)
+        return "Continue polling."
+
+    result = asyncio.run(advance_simulation(ctx))
+    order = _drive_loop_recording_order(ctx, result, on_plan=on_plan)
+    assert [a for step, a in order if step == "resolve"] == [f"ann_check_in_{i}" for i in range(1, 5)]
+
+    registrar = core.registrar_sessions.get_registrar(ctx.request_context.session)
+    d2 = core.check_in_duration(registrar, "ann", 2)
+    d3 = core.check_in_duration(registrar, "ann", 3)
+    events = registrar.view_current(["event.start_time", "event.duration"]).to_pandas()
+    timing = {
+        r["entity_id.display_alias"]: (r["event.start_time"], r["event.duration"])
+        for _, r in events.dropna(subset=["event.start_time", "event.duration"]).iterrows()
+    }
+    assert timing["ann_check_in_2"] == pytest.approx((0.2, d2))
+    assert timing["ann_check_in_3"] == pytest.approx((0.2 + d2, d3))
+    assert timing["ann_check_in_4"] == (50.0, 1.0)
+    assert 0.15 <= d2 <= 0.25 and 0.15 <= d3 <= 0.25

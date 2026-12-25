@@ -18,6 +18,9 @@ Body__position:
 Body__solid:
 - description: '`solid: bool`'
 - source_file: story_simulator/physics.py::Body.solid
+Body__z_offset:
+- description: '`z_offset: float = 0.0`'
+- source_file: story_simulator/physics.py::Body.z_offset
 JudgmentRequest__origin:
 - description: Which function constructed this request (e.g. "resolve_event" vs. "plan_events") -- never
     folded into `prompt`/`render()`'s own text (a responder has no need to know this to answer), but carried
@@ -76,6 +79,24 @@ TurnReplay__deadline:
 - description: Absolute time.monotonic() value "keyed_subagent" must stop answering inline by, for *this*
     advance_simulation call.
 - source_file: story_simulator/resolve.py::TurnReplay.deadline
+build_world_viewer__GOLD:
+- description: '`INK, GOLD = "#10141f", "#e8c170"`'
+- source_file: scripts/build_world_viewer.py::GOLD
+build_world_viewer__INK:
+- description: '`INK, GOLD = "#10141f", "#e8c170"`'
+- source_file: scripts/build_world_viewer.py::INK
+build_world_viewer__LEAF:
+- description: '`SLATE, LEAF = "#4e5a63", "#6a9c5b"`'
+- source_file: scripts/build_world_viewer.py::LEAF
+build_world_viewer__SLATE:
+- description: '`SLATE, LEAF = "#4e5a63", "#6a9c5b"`'
+- source_file: scripts/build_world_viewer.py::SLATE
+build_world_viewer__STONE:
+- description: '`STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]`'
+- source_file: scripts/build_world_viewer.py::STONE
+build_world_viewer__TEMPLATE:
+- description: '`TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"`'
+- source_file: scripts/build_world_viewer.py::TEMPLATE
 config__DEFAULT_DATABASE_DSN:
 - description: 'Registry backend: any ibis.connect-resolvable URL works; Postgres is the default and verified
     one, matching GitHub Actions'' `postgres:` service container.'
@@ -134,6 +155,10 @@ conftest__responder:
 - description: The param > env var > default resolution is generic; only the env var name/default are
     story-simulator-specific.
 - source_file: tests/test_human_validated/conftest.py::responder
+core__DEFAULT_CHECK_IN_INTERVAL:
+- description: The default range a check-in's duration is drawn from, uniformly, in seconds; a character's
+    own `check_in_interval` overrides it.
+- source_file: story_simulator/core.py::DEFAULT_CHECK_IN_INTERVAL
 core__WORLD_CLOCK_ALIAS:
 - description: The single well-known entity `process_event` writes each popped event's end_time onto,
     as a `world_clock` component -- see `_next_time_stamp`.
@@ -148,16 +173,41 @@ core__WORLD_HISTORY_DIRNAME:
 - description: '`WORLD_HISTORY_DIRNAME = "world_history"`'
 - source_file: story_simulator/core.py::WORLD_HISTORY_DIRNAME
 - how_parent: story_sim_core_save_sources
+core___CHECK_IN_ALIAS:
+- description: 'A check-in event''s alias: `<who>_check_in_<index>`, index counting from 1.'
+- source_file: story_simulator/core.py::_CHECK_IN_ALIAS
 core___TERMINAL_EVENT_STATES:
 - description: '`_TERMINAL_EVENT_STATES = ("complete", "interrupted")`'
 - source_file: story_simulator/core.py::_TERMINAL_EVENT_STATES
 - how_parent: story_sim_core_event_choice
 core__registrar_sessions:
 - description: Session state (which Registrar/save_dir a session is talking to) plus view_registry/view_entity/update_registry/consolidate_review
-    themselves.
+    themselves. Each export of a save also rebuilds the world viewer page when STORY_SIM_VIEWER_OUT is
+    set (see story_simulator/world_viewer_refresh.py).
 - source_file: story_simulator/core.py::registrar_sessions
 - how_parent: story_sim_core_saves
 - how: How does each connected client keep a separate open world and re-export saves?
+extract_allsides__OUT:
+- description: '`OUT = Path(sys.argv[2])`'
+- source_file: scripts/extract_allsides.py::OUT
+extract_allsides__SRC:
+- description: '`SRC = Path(sys.argv[1]) / "world"`'
+- source_file: scripts/extract_allsides.py::SRC
+extract_allsides__energies:
+- description: magic.ipynb's characteristic energies (printed output) and physics.py's specific heats.
+- source_file: scripts/extract_allsides.py::energies
+extract_allsides__nodes:
+- description: '`nodes = table(SRC/"settings/nodes.xlsx", "node", "node")`'
+- source_file: scripts/extract_allsides.py::nodes
+extract_allsides__ref:
+- description: '`ref = {}`'
+- source_file: scripts/extract_allsides.py::ref
+extract_allsides__spells:
+- description: '`spells = {}`'
+- source_file: scripts/extract_allsides.py::spells
+extract_allsides__zones:
+- description: '`zones = table(SRC/"settings/Lightblood/zones.xlsx", "zone", "zone")`'
+- source_file: scripts/extract_allsides.py::zones
 generate_how_detail__CODE_DIRS:
 - description: '`CODE_DIRS = ["story_simulator", "tests", "scripts"]`'
 - source_file: scripts/generate_how_detail.py::CODE_DIRS
@@ -312,6 +362,40 @@ mcp_server__server:
     world: a text simulation whose " "state lives in a `'
 - source_file: story_simulator/mcp_server.py::server
 - how: How does the host learn the narrator's role and the rules for recording changes?
+owzek_theme__BAR_BEATS:
+- description: '`BAR_BEATS = 4`'
+- source_file: scripts/music_drafts/owzek_theme.py::BAR_BEATS
+owzek_theme__BEAT:
+- description: '`BEAT = 60.0 / BPM`'
+- source_file: scripts/music_drafts/owzek_theme.py::BEAT
+owzek_theme__BPM:
+- description: '`BPM = 96`'
+- source_file: scripts/music_drafts/owzek_theme.py::BPM
+owzek_theme__CHORDS:
+- description: 'Chord per bar: (root, chord tones as note names with octave for the bass).'
+- source_file: scripts/music_drafts/owzek_theme.py::CHORDS
+owzek_theme__FORM:
+- description: '`FORM = [SECTION_A1, SECTION_A2, SECTION_B, SECTION_A2]`'
+- source_file: scripts/music_drafts/owzek_theme.py::FORM
+owzek_theme__NOTE_INDEX:
+- description: '`NOTE_INDEX = {"C": 0, "C#": 1, "D": 2, "Eb": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#":
+    8, "A": 9, "Bb": 10, "B": 11}`'
+- source_file: scripts/music_drafts/owzek_theme.py::NOTE_INDEX
+owzek_theme__SECTION_A1:
+- description: '`SECTION_A1 = (["Dm", "Bb", "Gm", "A"], [ ("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1),
+    ("F5", 1.5), ("E5", 0.5), ("D5", 2), ("G4", 1), ("Bb4", 1), ("D5"`'
+- source_file: scripts/music_drafts/owzek_theme.py::SECTION_A1
+owzek_theme__SECTION_A2:
+- description: '`SECTION_A2 = (["Dm", "Bb", "Gm", "A"], [ ("A4", 1), ("D5", 1), ("E5", 1), ("F5", 1),
+    ("F5", 1.5), ("E5", 0.5), ("D5", 2), ("G5", 1), ("F5", 1), ("E5",`'
+- source_file: scripts/music_drafts/owzek_theme.py::SECTION_A2
+owzek_theme__SECTION_B:
+- description: '`SECTION_B = (["F", "C", "Bb", "A"], [ ("C5", 1), ("F5", 1), ("A5", 1.5), ("G5", 0.5),
+    ("G5", 1), ("E5", 1), ("C5", 2), ("D5", 1), ("F5", 1), ("Bb5", 1`'
+- source_file: scripts/music_drafts/owzek_theme.py::SECTION_B
+owzek_theme__SR:
+- description: '`SR = 44100`'
+- source_file: scripts/music_drafts/owzek_theme.py::SR
 parking_collision__test_scenario__SCENARIO_DIR:
 - description: '`SCENARIO_DIR = Path(__file__).parent`'
 - source_file: tests/test_human_validated/test_scenarios/parking_collision/test_scenario.py::SCENARIO_DIR
@@ -323,6 +407,18 @@ physics___FIELDS:
 race__test_scenario__SCENARIO_DIR:
 - description: '`SCENARIO_DIR = Path(__file__).parent`'
 - source_file: tests/test_human_validated/test_scenarios/race/test_scenario.py::SCENARIO_DIR
+relere_towers__CHAR:
+- description: '`CHAR, LINE = 0.025, 0.05`'
+- source_file: scripts/relere_towers.py::CHAR
+relere_towers__LINE:
+- description: '`CHAR, LINE = 0.025, 0.05`'
+- source_file: scripts/relere_towers.py::LINE
+relere_towers__SIDE_GAP:
+- description: '`SIDE_GAP = 2.0`'
+- source_file: scripts/relere_towers.py::SIDE_GAP
+render_top_down__YAML_LOADER:
+- description: '`YAML_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)`'
+- source_file: scripts/render_top_down.py::YAML_LOADER
 test_architecture_manifest__DEPENDENCIES_KEY:
 - description: '`DEPENDENCIES_KEY = "dependencies"`'
 - source_file: tests/test_architecture_manifest.py::DEPENDENCIES_KEY
@@ -384,3 +480,46 @@ test_scenario__EXPECTED_WRITE_ORDER:
     end_time, confirming it wasn''t recorded out of turn.'
 - source_file: tests/test_human_validated/test_scenarios/race/test_scenario.py::EXPECTED_WRITE_ORDER
 - how_parent: story_sim_race_expectations
+test_world_viewer_refresh__TABLET:
+- description: '`TABLET = "tablet:\n - object:\n type: tablet\n - position:\n x: 0.0\n y: 0.0\n z: 0.0\n
+    time: 1.0\n" \ " - dimensions:\n x: 2.0\n y: 1.0\n z: 1.0\n"`'
+- source_file: tests/test_world_viewer_refresh.py::TABLET
+test_world_viewer_timeline__BOUT:
+- description: '`BOUT = {"bout": event(1.0, 100.0, "owzek", "dolris", "ground"), "owzek_check_in_1": [*event(1.0,
+    4.0, "bout"), {"outcome": {"progress": "complete", "v`'
+- source_file: tests/test_world_viewer_timeline.py::BOUT
+test_world_viewer_timeline__NAMES:
+- description: '`NAMES = {"owzek": "Owzek", "dolris": "Dolris", "player": "Player"}`'
+- source_file: tests/test_world_viewer_timeline.py::NAMES
+test_world_viewer_timeline__WORLD:
+- description: '`WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns":
+    "she/her"}}, "player": {}}`'
+- source_file: tests/test_world_viewer_timeline.py::WORLD
+world_viewer_refresh__ARGS_ENV:
+- description: '`OUT_ENV, ARGS_ENV = "STORY_SIM_VIEWER_OUT", "STORY_SIM_VIEWER_ARGS"`'
+- source_file: story_simulator/world_viewer_refresh.py::ARGS_ENV
+world_viewer_refresh__OUT_ENV:
+- description: '`OUT_ENV, ARGS_ENV = "STORY_SIM_VIEWER_OUT", "STORY_SIM_VIEWER_ARGS"`'
+- source_file: story_simulator/world_viewer_refresh.py::OUT_ENV
+world_viewer_refresh__SCRIPTS_DIR:
+- description: '`SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"`'
+- source_file: story_simulator/world_viewer_refresh.py::SCRIPTS_DIR
+world_viewer_refresh__logger:
+- description: '`logger = logging.getLogger(__name__)`'
+- source_file: story_simulator/world_viewer_refresh.py::logger
+world_viewer_timeline__CHAT:
+- description: '`CHAT = re.compile(r''[Tt]ext-chat message from ((?:[Tt]he )?\w+) \(thread "([^"]+)"[^"]{0,200}?:
+    "([^"]{1,600}?)"'')`'
+- source_file: scripts/world_viewer_timeline.py::CHAT
+world_viewer_timeline__EPS:
+- description: '`EPS = 1e-4`'
+- source_file: scripts/world_viewer_timeline.py::EPS
+world_viewer_timeline__FRAGMENT:
+- description: '`FRAGMENT = re.compile(r''"([^"]{1,80}?)—"|stopped after "([^"]{1,40})"'')`'
+- source_file: scripts/world_viewer_timeline.py::FRAGMENT
+world_viewer_timeline__LINE:
+- description: '`LINE = re.compile(r''"([^"]{2,600}?)"\s*\((\d+) syllables?'')`'
+- source_file: scripts/world_viewer_timeline.py::LINE
+world_viewer_timeline__SYLLABLES_PER_S:
+- description: '`SYLLABLES_PER_S = 4.5`'
+- source_file: scripts/world_viewer_timeline.py::SYLLABLES_PER_S

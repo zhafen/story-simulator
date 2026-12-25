@@ -257,6 +257,27 @@ def owning_event(alias: str, t: float | None, spans: dict[str, tuple[float, floa
     return None
 
 
+def current_value_types(world: dict[str, list[dict]], history: dict[str, list[dict]]) -> list[str]:
+    """Return the component types the save's collapsed export cuts to one current row per entity, as the Data tab does.
+
+    A type is a current value (time_dimension'd) exactly when some entity
+    has more of its rows in world_history/ than in the collapsed world/;
+    any other type keeps every row in both, so cutting it would be wrong,
+    and a time_dimension'd type no entity has restated needs no cutting.
+    Read from the two exports rather than the schema, so it needs no
+    registry and always matches what world/ shows at the latest time.
+
+    Components
+    ----------
+    - how: How does the Data tab know which components show only their latest row?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    def counts(rows: dict[str, list[dict]]) -> Counter:
+        return Counter((alias, comp) for alias, rs in rows.items() for r in rs for comp in r)
+    now, ever = counts(world), counts(history)
+    return sorted({comp for (alias, comp), k in ever.items() if k > now.get((alias, comp), 0)})
+
+
 def registry_log(history: dict[str, list[dict]]) -> str:
     """Return every history row as [entity, component, time or None, fields, event or None], gzipped and base64'd for the page.
 

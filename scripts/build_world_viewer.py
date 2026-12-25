@@ -3,13 +3,18 @@
 One slider at the top runs over every world time a history row was
 recorded at (save_dir/world_history/), squeezing long quiet gaps so busy
 stretches get the room, with the current event under it and a tick for
-each event's start and end. Its tabs show, at the slider's time: the
-Scene, the conversation as chat bubbles (spoken lines read from check-in
-outcomes by world_viewer_timeline.py, each as much as had been heard,
-cut-off lines as cut), and every event begun so far, each opening to the
-history rows it wrote (world_viewer_timeline.owning_event), filterable by
-entity, component and text, with rows no event can claim in one Unplaced
-card. The Scene, a 3/4 view, draws every entity with a position on one map, looking down
+each event's start and end; play runs world time at 1x, 4x or 16x real
+time, and the step buttons jump between event starts and ends. Its tabs:
+the Scene; the whole conversation as chat bubbles (spoken lines read from
+check-in outcomes by world_viewer_timeline.py, cut-off lines as cut), and
+every event, each opening to the history rows it wrote
+(world_viewer_timeline.owning_event), filterable by entity, component and
+text, with rows no event can claim in one Unplaced card; both lists show
+everything, oldest first, and scroll to the slider's time; and Data, the
+registry as of the slider's time, drawn by emc2p's shared registry data
+viewer (emc2p.entity_graph.data_viewer_js, the same code as the topics
+page's World registry tab) under this page's style. The Scene, a 3/4 view,
+draws every entity with a position on one map, looking down
 --angle degrees from straight down: floor depth foreshortened by
 cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
 hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the place
@@ -44,12 +49,13 @@ import sys
 from pathlib import Path
 
 import yaml
+from emc2p.entity_graph import data_viewer_js
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
-from world_viewer_timeline import registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import current_value_types, registry_log, speech_lines  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 INK, GOLD = "#10141f", "#e8c170"
@@ -533,7 +539,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         else:
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
-        item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"), **describe(a, c, gods)}
+        item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"),
+                "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods)}
         if a in bodies and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
             sp = c["sprite"]
             item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
@@ -549,7 +556,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:
-    """Return the slider's key times, the conversation by thread, the events, and the compressed history rows.
+    """Return the slider's key times, the conversation by thread, the events, the compressed history rows and the current-value types.
 
     Every line is in one thread, the encounter's ground ("Sparring ground"),
     until lines record their topic; a thread is just an id and a name, so
@@ -581,7 +588,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     keys |= {round(e["t"] + e["dur"], 4) for e in events if e["t"] + e["dur"] <= last}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history)}
+            "events": events, "log": registry_log(history),
+            "collapse": current_value_types(raw_rows(save_dir / "world"), history)}
 
 
 def parse_art(specs: list[str]) -> dict[str, tuple[Path, int, int]]:
@@ -621,7 +629,7 @@ def arg_parser() -> argparse.ArgumentParser:
 
 def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dict[str, tuple[Path, int, int]] | None = None,
                  ppm: int = 16, angle: float = 40) -> dict:
-    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events) at once; return what it shows.
+    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events, Data) at once; return what it shows.
 
     The page is written to a temporary file beside `out` and moved into
     place, so a reader never sees half a page. Returns the latest world
@@ -639,7 +647,7 @@ def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dic
     page = build(Path(save_dir), art or {}, Path(towers) if towers else None, ppm, angle)
     data = json.dumps(page, separators=(",", ":")).replace("</", "<\\/")
     tmp = out.with_name(f".{out.name}.tmp")
-    tmp.write_text(TEMPLATE.read_text().replace("/*DATA*/null", data))
+    tmp.write_text(TEMPLATE.read_text().replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*DATA*/null", data))
     tmp.replace(out)
     rows = len(json.loads(gzip.decompress(base64.b64decode(page["log"]))))
     return {"world_time": max(page["keys"], default=0.0), "rows": rows, "bytes": out.stat().st_size}

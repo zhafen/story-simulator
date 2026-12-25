@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from world_viewer_timeline import event_spans, owning_event, registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import current_value_types, event_spans, owning_event, registry_log, speech_lines  # noqa: E402
 
 WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns": "she/her"}}, "player": {}}
 NAMES = {"owzek": "Owzek", "dolris": "Dolris", "player": "Player"}
@@ -132,9 +132,35 @@ def test_registry_log_carries_each_row_s_event():
     assert {r[4] for r in rows if r[0] == "bout"} == {"bout"}
 
 
-def test_the_page_has_scene_chat_and_events_tabs_and_no_log_search_or_jump():
-    """The template's tabs are Scene (open first), Chat and Events; the Log tab, search box and Jump list are gone."""
+def test_the_page_has_scene_chat_events_and_data_tabs_and_no_log_search_or_jump():
+    """The template's tabs are Scene (open first), Chat, Events and Data; the Log tab, search box and Jump list are gone."""
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     tabs = re.findall(r'role="tab" id="t-(\w+)"[^>]*aria-selected="(\w+)">([^<]+)<', page)
-    assert tabs == [("map", "true", "Scene"), ("chat", "false", "Chat"), ("events", "false", "Events")]
+    assert tabs == [("map", "true", "Scene"), ("chat", "false", "Chat"), ("events", "false", "Events"), ("data", "false", "Data")]
     assert 'id="recenter"' in page and 'id="p-log"' not in page and 'id="jump"' not in page and 'id="q"' not in page
+
+
+def test_the_time_controls_restart_step_between_event_boundaries_and_play_at_a_chosen_speed():
+    """⟲ restarts, ⏮ ⏭ step between event starts and ends (the ticks), and play runs world time at 1×, 4× or 16× real time."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    assert 'id="tlrestart" aria-label="Restart from the first moment"' in page
+    assert 'id="tlprev" aria-label="Previous event start or end"' in page and 'id="tlnext" aria-label="Next event start or end"' in page
+    assert "const BOUNDS=TICKS.length?TICKS.map(([t])=>t):KEYS;" in page
+    assert "setT(T+dt*speed)" in page and "const S=[1,4,16]" in page and "u+=(now-last)/1000/UMAX" not in page
+
+
+def test_the_data_tab_uses_emc2p_s_shared_registry_data_viewer():
+    """The Data tab mounts emc2p's data_viewer.js (inlined at build) on the history rows, following the slider."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    assert "<script>/*DATA_VIEWER*/</script>" in page
+    assert "DataViewer.mount($('dv'),DataViewer.treeFromRows(ROWS," in page and "DV.setTime(T)" in page
+
+
+def test_current_value_types_are_those_the_collapsed_export_cut():
+    """A type is a current value when some entity has more of its rows in world_history/ than in world/."""
+    history = {"rock": [{"position": {"time": 1, "x": 0}}, {"position": {"time": 2, "x": 1}}, {"hit": {"time": 1}}, {"hit": {"time": 2}}],
+               "tree": [{"position": {"time": 3, "x": 5}}, {"object": {"type": "tree"}}]}
+    world = {"rock": [{"position": {"time": 2, "x": 1}}, {"hit": {"time": 1}}, {"hit": {"time": 2}}],
+             "tree": [{"position": {"time": 3, "x": 5}}, {"object": {"type": "tree"}}]}
+    assert current_value_types(world, history) == ["position"]
+    assert current_value_types(history, history) == []

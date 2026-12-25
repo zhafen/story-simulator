@@ -6,36 +6,51 @@ works on a desktop; one self-contained file, no network.
 
 At the top, always in reach: the world and bout time, a slider over every
 moment the save's `world_history/` recorded (long quiet gaps are squeezed to
-1.2 s of slider so a fight or a pile-up of voices gets the room; ⏮ ⏭ step to
-the previous or next recorded moment, ▶ plays), the event timeline under it
-(display only: a tall blue tick where each event begins, a short grey one
-where it ends; spoken lines and hits have no ticks for now), and the current
-event with whoever is speaking. Under it three tabs, all following the
-slider:
+1.2 s of slider so a fight or a pile-up of voices gets the room), the event
+timeline under it (display only: a tall blue tick where each event begins, a
+short grey one where it ends; spoken lines and hits have no ticks for now),
+and the current event with whoever is speaking. ⟲ jumps back to the first
+moment (and stops play); ⏮ ⏭ jump to the previous or next event boundary,
+the start or end of an event (the ticks; the `,` `.` keys too); ▶ plays.
+Play runs world time at real time, or 4× or 16× (the speed button next to the
+clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
+1.4 m/s plays as a walk. Under it four tabs, all following the slider:
 
 - **Scene** (opens first; collapsible): the map below, centred on the player
   and following them as the slider moves until you pan or zoom; "Recenter on
   player" snaps back and follows again. Then its legend, the energy cards and
   the tapped entity's card. The + and − buttons zoom; "All" shows the whole
   map (it is a zoom control, so it stays; search and "Jump to…" are gone for
-  now).
-- **Chat**: the conversation as bubbles in time order (the player on the
-  right), speaker, bout time, words. Lines are read from check-in `outcome`
+  now). If the player is followed when ▶ starts, the view keeps following
+  them through the whole play; only a pan or zoom stops it.
+  Over each speaker a speech bubble shows the last line they began by the
+  slider's time (as much as had been heard while it is being said, clamped
+  to two lines), until it is 30 s of world time old, then fading out over
+  5 s. Bubbles are placed lowest first, each moved up clear of the others
+  and of the scale label and zoom buttons (losing its tail when moved);
+  tapping one opens Chat at that line.
+- **Chat**: the whole conversation as bubbles, oldest first (the player on
+  the right), speaker, bout time, words. Moving the slider (or opening the
+  tab) scrolls to the last line begun by then, marked with a brass ring;
+  later lines stay listed, dimmed. The list scrolls by itself only then,
+  never while you scroll it. Lines are read from check-in `outcome`
   rows by `scripts/world_viewer_timeline.py` (a quoted line followed by its
   syllable count is a line begun; its speaker is voted across every check-in
   that retells it). A line still being said shows as much as had been heard
   (4.5 syllables/s); a line cut off shows only what was heard ("Th—") with
   what was meant beneath. Lines sit in threads; for now one, the encounter's
   ground, and a line only needs a `thread` to go elsewhere (e.g. per topic).
-- **Events**: every event begun by then, newest first, as a collapsed card:
-  its name, state then, duration, row count and the start of its
-  description. Tapping it opens the description, the outcome once complete,
-  and the `world_history/` rows the event wrote up to the slider's time,
-  grouped by world time, each as entity, component and fields (long text
+- **Events**: every event, oldest first, grouped by start time, each as a
+  collapsed card: its name, state then, duration, row count and the start
+  of its description. Moving the slider (or opening the tab) scrolls to the
+  last group begun by then, its heading in brass; later groups stay listed,
+  dimmed. Tapping a card opens the description, the outcome once complete,
+  and every `world_history/` row the event wrote (those after the slider's
+  time dimmed), grouped by world time, each as entity, component and fields (long text
   clamped, tap to show all; tap an entity to filter by it). The entity,
   component and text filter above the list keeps only the cards with
   matching rows and shows only those rows. Rows no event can claim sit in
-  one "Unplaced" card at the end (world setup before any event, rows with
+  one "Unplaced" card at the top (world setup before any event, rows with
   no time, things no event involves or names), so nothing is lost. The rows
   ride in the page gzipped and are unpacked by the browser's
   DecompressionStream.
@@ -52,6 +67,19 @@ slider:
   between the entity's events, the last one to end before it (a hop's
   positions between polls). In the Illacc save that places about 78% of
   rows; the rest are Unplaced.
+- **Data**: the registry as of the slider's time, one card per entity, by
+  emc2p's shared registry data viewer (`emc2p/entity_graph/data_viewer.js`,
+  inlined at build by `emc2p.entity_graph.data_viewer_js()`): the same
+  logic and markup as the topics page's World registry tab, styled here.
+  Tap an entity to see its description and every component, each a
+  collapsible group of rows; filter by component (an entity must hold every
+  selected type) or find an entity by name or field. It is built in the
+  page from the same history rows as Events. By default each current-value
+  component (a position, a description: the types the save's collapsed
+  `world/` export cuts to one row, found by `current_value_types` comparing
+  `world/` with `world_history/`) shows its latest row by then, as `world/`
+  does; "Show all history" shows every row recorded by then. An entity
+  appears with its first timed row.
 
 The Scene, a 3/4 view, draws all of a save's world as one continuous, pannable map,
 looking down 40° from straight down (`--angle`, never 0): floor at 16 px per
@@ -92,10 +120,13 @@ Two thin rings on the ground around the player's feet (the fighter whose id
 is `player`) show their strike reach, centre to centre as the bout uses it:
 kick 1.05 m (brass, solid; 0.9 m leg travel plus the opponent's 0.15 m
 half-depth) and punch 0.85 m (cream, dashed; 0.7 m plus 0.15 m). A dotted line
-joins the two fighters' feet. The legend under the map, not the drawing,
+joins the player's feet to whatever the selection box is on (tap an entity
+on the map, or open `#entity_id`): a fighter's feet as they move, anything
+else at its position. With nothing selected (or the player) there is no
+line and no gap row in the legend. The legend under the map, not the drawing,
 carries their numbers, so no label ever overlaps another: the two reaches, the
 gap and how long the player would take to close to kick range moving forward
-as fast as possible, in seconds and in 0.2 s polls (e.g. "gap 1.75 m · 0.31 s
+as fast as possible, in seconds and in 0.2 s polls (e.g. "gap to Owzek 1.75 m · 0.31 s
 (1.6 polls) to kick range"), or "in kick range". When the sprites cover most
 of the line, it is drawn offset to the side (screen-left) with thin leaders
 back to each fighter's feet. Fastest forward is the agreed jump model with the
@@ -141,7 +172,7 @@ uv run python scripts/build_world_viewer.py data/illacc OUT.html --towers /tmp/t
 ## Rebuilt by the sim each turn
 
 The sim can rebuild the page itself after every export of the save, so the
-page always shows every tab (Scene, Chat, Events) as of the latest
+page always shows every tab (Scene, Chat, Events, Data) as of the latest
 registry write. It is off unless `STORY_SIM_VIEWER_OUT` is set in the
 environment the sim (the `story-simulator-mcp` server, or any in-process
 driver) runs in:

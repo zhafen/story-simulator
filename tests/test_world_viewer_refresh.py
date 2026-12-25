@@ -86,3 +86,25 @@ def test_an_update_registry_export_rebuilds_the_viewer_only_when_set(tmp_path, m
     assert stamp_path(out).exists() is enabled
     if enabled:
         assert json.loads(stamp_path(out).read_text())["rows"] > 0
+
+
+def test_the_built_page_carries_the_data_viewer_current_value_types_and_positions(tmp_path):
+    """write_viewer inlines emc2p's registry data viewer and gives the page what its Data tab and gap line read."""
+    import re
+    import sys
+
+    from emc2p.entity_graph import data_viewer_js
+
+    sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+    from build_world_viewer import write_viewer
+
+    save = tiny_save(tmp_path)
+    (save / "world_history" / "session.yaml").write_text(TABLET + "    - position:\n        x: 1.0\n        y: 0.0\n        z: 0.0\n        time: 2.0\n")
+    (save / "world" / "session.yaml").write_text(TABLET.replace("x: 0.0\n        y: 0.0\n        z: 0.0\n        time: 1.0", "x: 1.0\n        y: 0.0\n        z: 0.0\n        time: 2.0"))
+    out = tmp_path / "viewer.html"
+    write_viewer(save, out)
+    page = out.read_text()
+    assert data_viewer_js() in page and "/*DATA_VIEWER*/" not in page
+    data = json.loads(re.search(r"const D=(.*?);\nconst \$", page, re.S).group(1))
+    assert data["collapse"] == ["position"]
+    assert next(i for i in data["items"] if i["id"] == "tablet")["pos"] == [1.0, 0.0]

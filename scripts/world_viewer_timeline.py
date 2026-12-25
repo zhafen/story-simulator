@@ -8,6 +8,10 @@ so its speaker is decided by a vote across every retelling, and what
 was really heard (a line cut off by the speaker's next line or a stop)
 comes from the fragments the outcomes quote with a dash ("Th—").
 Speech runs at about 4.5 syllables per second, as the outcomes assume.
+Text-chat messages (instant proximity text chat, no speaking duration)
+are quoted as 'Text-chat message from NAME (thread "TOPIC"; ...) sent at
+... (world W s): "words"', naming their sender, so they need no vote; they
+are read with no syllables and no duration, and keep their thread topic.
 
 Components
 ----------
@@ -25,6 +29,7 @@ from collections import Counter
 
 SYLLABLES_PER_S = 4.5
 LINE = re.compile(r'"([^"]{2,600}?)"\s*\((\d+) syllables?')
+CHAT = re.compile(r'[Tt]ext-chat message from ((?:[Tt]he )?\w+) \(thread "([^"]+)"[^"]{0,200}?: "([^"]{1,600}?)"')
 FRAGMENT = re.compile(r'"([^"]{1,80}?)—"|stopped after "([^"]{1,40})"')
 
 
@@ -62,12 +67,14 @@ def _mask_own_words(text: str, own_end: re.Pattern) -> str:
 
 
 def speech_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str], bout_start: float = 0.0) -> list[dict]:
-    """Return every spoken line found in check-in outcomes: speaker, world start time, words, what was heard.
+    """Return every spoken line and text-chat message found in check-in outcomes: speaker, world start time, words, what was heard.
 
     `names` maps each possible speaker's id to the name the prose calls them
     by (the player is also "the newcomer"); `bout_start` is the world time
     of bout t = 0, which outcomes count their times from. A line with no
-    world time beside it starts at its speaker's own check-in.
+    world time beside it starts at its speaker's own check-in. A text-chat
+    message is marked `chat` with its thread `topic`, and lasts no time; two
+    senders' identical messages ("7") stay separate.
 
     Components
     ----------
@@ -122,15 +129,25 @@ def speech_lines(history: dict[str, list[dict]], world: dict, names: dict[str, s
             if world_t:
                 rec["times"].append(float(world_t[-1]))
             rec["seen"].append((t, owner))
+        for m in CHAT.finditer(text):
+            who, words = who_is(m.group(1)), m.group(3).strip()
+            world_t = re.findall(r"world ([\d.]+) s\)", m.group(0))
+            if who:
+                rec = found.setdefault(f"chat|{who}|{words}", {"words": words, "syllables": 0, "votes": Counter({who: 3}),
+                                                              "times": [], "seen": [], "topic": m.group(2)})
+                rec["times"] += [float(world_t[-1])] if world_t else []
+                rec["seen"].append((t, owner))
     out = []
     for words, rec in found.items():
+        words = rec["words"]
         if not rec["votes"]:
             continue
         who = rec["votes"].most_common(1)[0][0]
         own = [t for t, o in rec["seen"] if o == who]
         start = Counter(round(v, 4) for v in rec["times"]).most_common(1)[0][0] if rec["times"] else min(own or [rec["seen"][0][0]])
         out.append({"who": who, "name": names.get(who, who), "t": start, "words": words, "syllables": rec["syllables"],
-                    "dur": round(rec["syllables"] / SYLLABLES_PER_S, 3), "heard": None})
+                    "dur": round(rec["syllables"] / SYLLABLES_PER_S, 3), "heard": None,
+                    **({"chat": True, "topic": rec["topic"]} if "topic" in rec else {})})
     _mark_cutoffs(out, [(c[0], c[3]) for c in checkins], ids, NAME, bout_start)
     out.sort(key=lambda r: (r["t"], r["name"]))
     return out

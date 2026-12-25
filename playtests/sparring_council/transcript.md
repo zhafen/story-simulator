@@ -574,3 +574,83 @@ I wait for their answers.
 
 ### Narrator
 (Everyone hears Owzek begin after their own reaction time (the player at 103.663 s, Dolris 103.693 s, Instes 103.695 s, Anhes 103.733 s), along with the others' nods and turns; none of it changes anyone's choice to listen or wait, so it is folded in (fast forward). Paused at the end of Owzek's line, t = 123.7162 s (world 124.7162 s), with all five check-ins pending: owzek_check_in_41, dolris_check_in_15, instes_check_in_15, anhes_check_in_15 and player_check_in_41.)
+
+## Conversation event 17 (text chat, bout t = 123.7162 s)
+
+### Narrator
+From here on, speech is instant proximity text chat (the user's rule): a message reaches everyone in earshot the instant it is sent, with no speaking duration and no reaction delay; nothing is cut off; messages land in time order; threads are per topic. Earshot is taken as about 10 m, the range of an ordinary conversation; the whole open, quiet sparring ground is treated as one conversation in earshot (Owzek, in the middle, is within 7.8 m of everyone; the widest gaps are Anhes to the player, 13.5 m, and Dolris to Instes, 15 m). This thread: "who designs the tracking space".
+
+To all five, at the end of Owzek's line (t = 123.7162 s): "Owzek has finished. What do you do now?" All five messages are sent at t = 123.7163 s and arrive at once.
+
+### Owzek
+I send one message to the thread, then wait with my stylus still: "Instes, Dolris, Anhes: are any of you volunteering too? If so, my number is ready whenever the newcomer calls for them."
+
+### Dolris
+I send at once: "I volunteer too — I'd like each of your slates to carry a small tag giving its worth and why, so the wall shows what we've learned as well as what we've asked. My number's ready." Then I wait for the others, the balance still in my hand.
+
+### Instes
+I send one short message to the thread, trowel still low: "I'm still volunteering. I'd build it as an open frame that's never finished: open questions hang on the beams, and settled ones go down to my yard, kept, not lost. My number is ready when you call for them."
+
+### Anhes
+I send one message to the thread: "I volunteer too, and my number is ready. Owzek, if you build the slate wall, I'll tie a gold thread from each slate back to where its question began, so it can always be followed." Then I wait for the newcomer to call for numbers, and I keep my number to myself until then.
+
+### Player
+(text chat, thread "who designs the tracking space", sent at t = 123.7163 s): "Instes, you're next."
+
+## Conversation event 18 (text chat, bout t = 123.7163 s)
+
+### Narrator
+(The gods' messages fold into their waiting; each god's next check-in is the newcomer's next message.) To the player: "All four gods volunteer and say their numbers are ready. What do you do?"
+
+### Player
+(text chat, thread "who designs the tracking space", sent at t = 123.7164 s): "Alright, please submit your numbers."
+
+## Conversation event 19 (text chat, bout t = 123.7164 s)
+
+### Narrator
+To Owzek, Dolris, Instes and Anhes: "The newcomer asks: \"Alright, please submit your numbers.\" What do you send?" All four numbers are sent at t = 123.7165 s, at once, and are public now: Owzek wants it most.
+
+### Owzek
+(text chat, thread "who designs the tracking space", sent at t = 123.7165 s): "9"
+
+### Dolris
+(text chat, thread "who designs the tracking space", sent at t = 123.7165 s): "7"
+
+### Instes
+(text chat, thread "who designs the tracking space", sent at t = 123.7165 s): "8"
+
+### Anhes
+(text chat, thread "who designs the tracking space", sent at t = 123.7165 s): "7"
+
+## Conversation event 20 (text chat, bout t = 123.7165 s)
+
+### Narrator
+To the player: "The numbers: Owzek 9, Instes 8, Dolris 7, Anhes 7. What do you do?" (Dolris, Instes and Anhes now only watch; what follows up to the newcomer's next message to them is folded into their waiting, without new questions.)
+
+### Player
+(text chat, thread "who designs the tracking space", sent at t = 123.7166 s): "Owzek, go ahead and build it, include the others' ideas as appropriate."
+
+## Conversation event 21 (text chat, bout t = 123.7166–123.7168 s, paused)
+
+### Narrator
+To Owzek: "The newcomer says: \"Owzek, go ahead and build it, include the others' ideas as appropriate.\" What do you do?"
+
+### Owzek
+(a) To the thread: "Building now. Dolris's tags, Anhes's threads and Instes's yard are all in. Settled questions go to the yard; their copies go on my shelves."
+
+(b) It goes on the commons-facing wall, from the north door to the south end, at eye height. The slates are grey slate, 40 by 30 cm, with white chalk lettering. There is one column per topic, six columns: Strikes and defence, Randomness and power, Event simulation, Viewer, Write log, Smoother conversation. Each slate carries its question in the agenda's exact words. Under each one hangs Dolris's brass tag, blank until it's settled, then giving its worth and why. Anhes's gold thread runs from each slate's top corner back to where its question began. When a question is settled, its slate comes off the wall and goes down to Instes's yard, answer chalked under the question. A copy goes on my shelf inside so nothing is lost, and an empty brass peg stays where it hung. The three settled conversation slates go straight to the yard.
+
+(c) I draw the slate up out of the hall's own stone, split it and hang it by will. Then I chalk each question with my stylus, copied from my ledger. About 20 seconds.
+
+(d) I walk the wall north to south on the commons side, one column at a time, with the ledger open, and finish at the south end.
+
+### Narrator
+Owzek sends their reply at t = 123.7167 s and sets off at t = 123.7168 s from the sparring ground (x 0, y 39.6977) toward the north end of the counting house's commons-facing wall (x -9.5, y 9): 32.134 m in a straight line at 1.4 m/s, 22.95 s, planned arrival t = 146.6697 s, then about 20 s of building. Only the start of the walk is recorded so far; walking cost is treated as negligible (store stays full, binding unchanged).
+
+To the player, on receiving Owzek's reply: "Owzek is heading off to build. What do you do?"
+
+### Player
+(text chat, thread "planting the how tree", sent at t = 123.7168 s): "who would like to plant the how tree? This object is intrinsically linked to the tower(s) and carries the meaning behind the towers." (a new thread, to Dolris, Instes and Anhes)
+
+### Narrator
+(Everyone receives it at once at t = 123.7168 s, Owzek included, just setting off and still on the sparring ground. Paused at t = 123.7168 s (world 124.7168 s) with all five check-ins pending: owzek_check_in_44 (mid-walk, message received), dolris_check_in_17, instes_check_in_17, anhes_check_in_17 and player_check_in_45. Owzek's arrival and the build are not recorded yet.)

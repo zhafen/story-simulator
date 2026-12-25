@@ -47,6 +47,17 @@ def test_a_correction_supersedes_the_outcome_it_corrects():
     assert [r["words"] for r in speech_lines(history, WORLD, NAMES)] == ["Still owed."]
 
 
+def test_text_chat_messages_are_read_with_sender_thread_and_no_duration():
+    """Text-chat messages carry their named sender, world time and thread; equal words from two senders stay apart."""
+    msg = lambda who, w: (f'Text-chat message from {who} (thread "numbers"; instant proximity text chat, not speech: no '
+                          f'syllables, no duration) sent at t = 5.1 s (world 6.1 s): "{w}"')
+    history = {"owzek_check_in_3": checkin(6.0, f'Owzek\'s choice, in their own words: "I send "7"." {msg("Owzek", "7")} '
+                                                f'The others: {msg("Dolris", "7")} {msg("the player", "Go ahead.")}')}
+    lines = speech_lines(history, WORLD, NAMES, bout_start=1.0)
+    assert sorted((r["who"], r["t"], r["words"], r["dur"], r["topic"]) for r in lines) == [
+        ("dolris", 6.1, "7", 0.0, "numbers"), ("owzek", 6.1, "7", 0.0, "numbers"), ("player", 6.1, "Go ahead.", 0.0, "numbers")]
+
+
 def test_registry_log_round_trips_rows_with_and_without_time():
     """Every row comes back as [entity, component, time or None, fields], sprite pixels summed up."""
     history = {"owzek": [{"position": {"time": 2.5, "x": 1, "y": 2}}, {"object": {"type": "god"}},

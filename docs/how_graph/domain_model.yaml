@@ -28,8 +28,9 @@ story_sim_people_rules:
 story_sim_simulation_rules:
     - description: >
           Rules for how the world may change as time passes, under the
-          event-driven simulation (pop_event / plan / resolve check-ins)
-          that runs the world.
+          event-driven loop (pop_event / plan / resolve check-ins). The
+          orchestrator still decides each resolution and next check-in time
+          by hand; code-side scheduling is not built yet.
     - how: How are changes to the world constrained as time passes?
     - how_parent: story_sim_domain_model
 

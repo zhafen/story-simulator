@@ -113,6 +113,38 @@ story_sim_short_turns:
           Take 3 round 2 tried a stated limit in each player prompt (one
           action, at most two questions): all four players kept to it.
 
+story_sim_incentives:
+    - description: What the player gets for what they do. Open, no solution yet; raised ahead of the first adventure.
+    - how: How is the player rewarded?
+    - how_parent: story_sim_narrative
+    - question:
+          value: How do we reward the player?
+          status: open
+
+story_sim_power_progression:
+    - description: The player becoming more capable over time, one kind of reward. Open, no solution yet.
+    - how: How does the player grow stronger?
+    - how_parent: story_sim_incentives
+    - question:
+          value: How does the player grow stronger?
+          status: open
+
+story_sim_equipment_upgrades:
+    - description: Finding, earning or making better weapons and equipment, one way of growing stronger. Open, no solution yet.
+    - how: How does the player get better gear?
+    - how_parent: story_sim_power_progression
+    - question:
+          value: How does the player get better gear?
+          status: open
+
+story_sim_minor_foes:
+    - description: Minor opponents the player meets on an adventure, simpler than the gods. Open, no solution yet.
+    - how: How do small enemy NPCs work?
+    - how_parent: story_sim_agent_play
+    - question:
+          value: How do small enemy NPCs work?
+          status: open
+
 story_sim_ai_game_master_interface:
     - description: Characters (the player's included) act through an MCP-aware agent acting as game master; story-simulator gives it tools.
     - how: How do characters act in the story?

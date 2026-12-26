@@ -569,6 +569,41 @@ event_components:
                 description: Longest check-in duration.
                 type: float
                 units: seconds
+    check_in_attention:
+        - description: >
+            Whether a model-driven character's model is called at one of
+            its check-ins, kept on that check-in event (see
+            story_simulator.character.choose). The model is called only
+            when something new has reached the character since its last
+            choice, or at a wake check-in it or the plan step asked for
+            (`continue: <who> [in N s]`, e.g. the end of a walk). Two
+            kinds of rows, each leaving the other fields empty: one
+            written when the check-in is scheduled (wake), one written
+            when the model is called there (chose, in_sight). An
+            accumulating log, so not time_dimension'd. Code-side
+            bookkeeping, kept in the registry rather than in the MCP
+            server's memory so it survives a restart.
+        - component_type
+        - field:
+            wake:
+                description: True when this check-in was asked for (a
+                    continue line), so the model is called here even with
+                    nothing new, unless the character has already chosen
+                    again since it was scheduled.
+                type: bool
+                nullable: true
+            chose:
+                description: True once the character's model was called
+                    at this check-in; the latest such check-in's end time
+                    is the character's last choice.
+                type: bool
+                nullable: true
+            in_sight:
+                description: The characters in sight at that choice,
+                    space-separated aliases, so someone coming into or
+                    leaving sight later counts as new.
+                type: str
+                nullable: true
     pending_resolution:
         - description: >
             Internal bookkeeping for a turn paused mid-resolution, keyed to

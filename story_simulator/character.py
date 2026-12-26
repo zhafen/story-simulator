@@ -25,6 +25,16 @@ a god's secret number) come only from `configure`, are held in this
 process's memory, and go into that god's own prompt alone: nothing here
 writes them to the registry, so they become known only if the god says them.
 
+A god's model is not called at every check-in, only when something new
+has reached it since its last choice (`news`: speech it hears, a contact,
+a character coming into or leaving sight, an event involving it ending,
+e.g. arriving at a walk's destination), or at a wake check-in it or the
+plan step asked for with `continue: <who> [in N s]` (`wants_call`).
+Otherwise `choose` returns `CARRIES_ON` and the god carries on with what it
+was doing. Where it last chose, and who was in sight then, is kept on its
+check-ins as `check_in_attention` rows, in the registry, so a server
+restart forgets nothing.
+
 Components
 ----------
 - how: How does a character's own choice reach the world soul?
@@ -180,6 +190,24 @@ def persona_card(registrar, who: str) -> str:
     return "\n".join(lines) or "- (nothing recorded)"
 
 
+def _hears(row: dict, who: str, positions: dict) -> bool:
+    """Whether `who` hears speech `row`: its own, named in heard_by, or (no
+    heard_by recorded) its speaker within EARSHOT_M of `who` now.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    speaker = row["alias"]
+    if speaker == who:
+        return True
+    heard_by = str(row.get("heard_by") or "").split()
+    if heard_by:
+        return who in heard_by
+    here, pos = positions.get(who), positions.get(speaker)
+    return here is not None and pos is not None and math.dist(here, pos) <= EARSHOT_M
+
+
 def _heard(registrar, who: str, now: float, positions: dict) -> list[str]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`.
 
@@ -191,22 +219,15 @@ def _heard(registrar, who: str, now: float, positions: dict) -> list[str]:
     ----------
     - how: How is what a god perceives built from the registry?
     """
-    here = positions.get(who)
     heard = []
     rows = sorted(_rows(registrar, "speech", current=False), key=lambda r: float(r.get("start_time", 0.0)))
     for row in rows:
         start = row.get("start_time")
         if start is None or not (now - SPEECH_WINDOW_S <= float(start) < now):
             continue
+        if not _hears(row, who, positions):
+            continue
         speaker = row["alias"]
-        heard_by = str(row.get("heard_by") or "").split()
-        if speaker != who:
-            if heard_by and who not in heard_by:
-                continue
-            if not heard_by:
-                pos = positions.get(speaker)
-                if here is None or pos is None or math.dist(here, pos) > EARSHOT_M:
-                    continue
         text = row.get("heard") or row.get("text", "")
         cut = " (cut off)" if row.get("heard") else ""
         heard.append(f'- t {float(start):g} s, {speaker}: "{text}"{cut}')
@@ -230,6 +251,36 @@ def _story_so_far(registrar, now: float) -> list[str]:
         if text:
             events.append((float(start), f"- t {float(start):g} s: {_undrawn(str(text).strip())}"))
     return [line for _, line in sorted(events)]
+
+
+def _in_sight(registrar, who: str, positions: dict) -> list[str]:
+    """The characters within SIGHT_RANGE_M of `who`, sorted by alias.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    here = positions.get(who)
+    if here is None:
+        return []
+    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
+    return sorted(
+        other for other, pos in positions.items()
+        if other != who and types.get(other) in _CHARACTER_TYPES and math.dist(here, pos) <= SIGHT_RANGE_M
+    )
+
+
+def _contacts(registrar, who: str, since: float, now: float, inclusive: bool) -> list[dict]:
+    """`who`'s collision rows from `since` up to `now` (`now` itself only if `inclusive`).
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    return [
+        r for r in _rows(registrar, "collision", who, current=False)
+        if r.get("time") is not None and since <= float(r["time"]) and (float(r["time"]) <= now if inclusive else float(r["time"]) < now)
+    ]
 
 
 def perception(registrar, who: str, alias: str, now: float) -> str:
@@ -257,6 +308,14 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
             seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:g}, y {pos[1]:g}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
+    felt = [
+        f"- t {float(r['time']):g} s: contact with {r.get('other', '?')}"
+        + (f" on your {r['body_part']}" if r.get("body_part") else "")
+        + (f", {float(r['damage']):g} J lost" if r.get("damage") is not None else "")
+        for r in sorted(_contacts(registrar, who, now - SPEECH_WINDOW_S, now, False), key=lambda r: float(r["time"]))
+    ]
+    if felt:
+        lines.append("Contacts you felt recently:\n" + "\n".join(felt))
     heard = _heard(registrar, who, now, positions)
     lines.append("Speech you heard recently:\n" + ("\n".join(heard[:-1]) or "- none"))
     if heard:
@@ -284,8 +343,11 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         "everyone, respond to that directly before anything else. Answer in a few short sentences, first person: what "
         "you visibly do (or that you wait), and any message you send, in quotes. Only what "
         "others could see or read -- no private thoughts. Describe only your eyes, hands, body "
-        "and what you hold; say nothing else about your face. If you want another chance to act "
-        f"shortly, end with a line 'continue: {who}'."
+        "and what you hold; say nothing else about your face. You will be asked again whenever "
+        "something new reaches you (a message, a contact, someone coming into or leaving sight, "
+        "your own action finishing, e.g. arriving where you walked to); meanwhile you carry on "
+        "with what you are doing. To act again with nothing new, end with a line "
+        f"'continue: {who}', or 'continue: {who} in <seconds> s' to wait first."
     )
 
 
@@ -345,12 +407,154 @@ async def call_character(prompt: str, who: str) -> str:
 _MOUTH_WORDS = re.compile(r"\b(mouth|mouths|lips?|teeth|tongue|smil\w*|grin\w*|frown\w*|voice|aloud)\b", re.I)
 
 
-async def choose(registrar, session, who: str, alias: str, now: float, replay: TurnReplay) -> str | None:
+# `choose`'s answer when a model-driven character's model is not called: nothing new
+# has reached them, so they carry on with what they were doing.
+CARRIES_ON = "(nothing new has reached them: they carry on with what they were doing)"
+
+_TERMINAL_STATES = ("complete", "interrupted")
+
+
+def _event_ends(registrar) -> dict[str, tuple[float, float]]:
+    """(start_time, end_time) per fully timed event.
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    ends = {}
+    for row in _rows(registrar, "event"):
+        if row.get("start_time") is not None and row.get("duration") is not None:
+            start = float(row["start_time"])
+            ends[row["alias"]] = (start, start + float(row["duration"]))
+    return ends
+
+
+def _attention(registrar) -> dict[str, dict]:
+    """Every check-in's check_in_attention rows, merged per check-in.
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    merged: dict[str, dict] = {}
+    for row in _rows(registrar, "check_in_attention", current=False):
+        merged.setdefault(row["alias"], {}).update({k: v for k, v in row.items() if k != "alias"})
+    return merged
+
+
+def last_choice(registrar, who: str, exclude: str | None = None) -> tuple[float, set[str]] | None:
+    """When `who`'s model was last called, and who was in sight then; None if never.
+
+    The latest end time among `who`'s check-ins marked `chose` (other than
+    `exclude`), read from the registry, so it survives a server restart.
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    ends = _event_ends(registrar)
+    best = None
+    for alias, row in _attention(registrar).items():
+        if alias == exclude or not row.get("chose") or alias not in ends:
+            continue
+        if not alias.startswith(f"{who}_check_in_"):
+            continue
+        end = ends[alias][1]
+        if best is None or end > best[0]:
+            best = (end, set(str(row.get("in_sight") or "").split()))
+    return best
+
+
+def news(registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False) -> list[str]:
+    """What has newly reached `who` since its last choice, up to `now`: [] if nothing.
+
+    Counts speech it hears from others, contacts (collision rows), a
+    character coming into or leaving sight, and a non-check-in event
+    involving it ending (its own action finishing, e.g. a walk's arrival).
+    `now` itself counts only if `inclusive`: a check-in at `now` can't see
+    what started at that same instant, but code sweeping after an event
+    resolves at `now` must notice it. Never chosen yet: ["first check-in"].
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    last = last_choice(registrar, who, exclude)
+    if last is None:
+        return ["first check-in"]
+    since, seen_then = last
+
+    def within(t: float) -> bool:
+        return since <= t and (t <= now if inclusive else t < now)
+
+    positions = _positions(registrar)
+    found = [
+        f"{row['alias']} said something"
+        for row in _rows(registrar, "speech", current=False)
+        if row["alias"] != who and row.get("start_time") is not None
+        and within(float(row["start_time"])) and _hears(row, who, positions)
+    ]
+    found += [f"contact with {r.get('other', '?')}" for r in _contacts(registrar, who, since, now, inclusive)]
+    seen_now = set(_in_sight(registrar, who, positions))
+    found += [f"{c} came into sight" for c in sorted(seen_now - seen_then)]
+    found += [f"{c} left sight" for c in sorted(seen_then - seen_now)]
+    ends = _event_ends(registrar)
+    states = {r["alias"]: r.get("value") for r in _rows(registrar, "event_state")}
+    involved = {r["alias"] for r in _rows(registrar, "involved_entity", current=False) if r.get("value") == who}
+    found += [
+        f"{event} ended"
+        for event in sorted(involved)
+        if "_check_in_" not in event and states.get(event) in _TERMINAL_STATES
+        and event in ends and within(ends[event][1])
+    ]
+    return found
+
+
+def wants_call(registrar, who: str, alias: str, now: float) -> bool:
+    """Whether `who`'s model is called at its check-in `alias` (at `now`).
+
+    Yes if it was already called there (a replayed turn), if `alias` is a
+    wake check-in (asked for) with no choice of `who`'s since it was
+    scheduled, or if something new has reached `who` (`news`).
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    mine = _attention(registrar).get(alias, {})
+    if mine.get("chose"):
+        return True
+    if mine.get("wake"):
+        start = _event_ends(registrar).get(alias, (now, now))[0]
+        last = last_choice(registrar, who, exclude=alias)
+        if last is None or last[0] <= start:
+            return True
+    return bool(news(registrar, who, now, exclude=alias))
+
+
+def _write(registrar, yaml_text: str) -> None:
+    """Default registry write for `choose`: merge `yaml_text`.
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    from emc2p.mcp_server import SOURCE_KEY
+
+    registrar.update(yaml_strings={SOURCE_KEY: yaml_text})
+
+
+async def choose(
+    registrar, session, who: str, alias: str, now: float, replay: TurnReplay, write=None
+) -> str | None:
     """`who`'s own choice at check-in `alias`, or None if the world soul decides for them.
 
     The player pauses for input ("human"); a model-driven character
-    answers through `call_character` (responder "character"); either
-    answer is banked in `replay` like any judgment call.
+    answers through `call_character` (responder "character") only when
+    `wants_call` says so -- otherwise it returns `CARRIES_ON` without any
+    call. Before the call it marks `alias` `chose` (with who is in sight),
+    through `write` (a yaml-text writer; plain registrar.update by
+    default). Either answer is banked in `replay` like any judgment call.
 
     Components
     ----------
@@ -367,6 +571,13 @@ async def choose(registrar, session, who: str, alias: str, now: float, replay: T
         )
         return await replay.resolve(request, responder="human", session=session)
     if who in model_characters(session):
+        if not wants_call(registrar, who, alias, now):
+            return CARRIES_ON
+        if not _attention(registrar).get(alias, {}).get("chose"):
+            sight = " ".join(_in_sight(registrar, who, _positions(registrar)))
+            (write or (lambda text: _write(registrar, text)))(
+                f"{alias}:\n    - check_in_attention:\n        chose: true\n        in_sight: '{sight}'\n"
+            )
         request = JudgmentRequest(
             prompt=build_prompt(registrar, session, who, alias, now), origin="choose_action", character=who
         )

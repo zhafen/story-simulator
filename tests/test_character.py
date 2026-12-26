@@ -299,3 +299,136 @@ def test_latest_message_is_singled_out_and_the_story_so_far_leads(registrar):
     prompt = character.build_prompt(registrar, MagicMock(), "owzek", "owzek_check_in_1", 10.0)
     assert "The story so far:" in prompt
     assert "respond to that directly" in prompt
+
+
+# -- When a god's model is called: only when something new reaches them --------
+
+_ALL_IN_SIGHT = "anhes dolris instes player"
+
+
+def _chose(registrar, alias, start, duration, sight=_ALL_IN_SIGHT):
+    """Record `alias` as a past check-in of its character at which the model was called.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: f"""
+{alias}:
+    - object:
+        type: event
+    - event:
+        start_time: {start}
+        duration: {duration}
+    - event_state:
+        value: complete
+    - check_in_attention:
+        chose: true
+        in_sight: '{sight}'
+"""})
+
+
+def _check_in(registrar, alias, who, start, duration, wake=False):
+    """A planned check-in of `who`, optionally a wake (asked-for) one.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    extra = "\n    - check_in_attention:\n        wake: true" if wake else ""
+    registrar.update(yaml_strings={SOURCE_KEY: f"""
+{alias}:
+    - object:
+        type: event
+    - event:
+        start_time: {start}
+        duration: {duration}
+    - event_state:
+        value: planned
+    - involved_entity: {who}{extra}
+"""})
+
+
+def test_no_call_when_nothing_is_new(registrar, fake_llm):
+    """Nothing heard, felt or newly seen since the last choice: no model call,
+    the god carries on.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _check_in(registrar, "owzek_check_in_3", "owzek", 10.1, 0.2)
+    assert character.news(registrar, "owzek", 10.3, exclude="owzek_check_in_3") == []
+    choice = asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_3", 10.3, TurnReplay()))
+    assert choice == character.CARRIES_ON
+    assert fake_llm == []
+
+
+def test_a_call_when_speech_arrives(registrar, fake_llm):
+    """A line heard since the last choice calls the model once; the check-in is
+    marked chosen, so a replay of the turn reuses the answer.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _check_in(registrar, "owzek_check_in_3", "owzek", 10.1, 0.2)
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 10.2\n        text: Owzek, the ledger?\n"})
+    replay = TurnReplay()
+    choice = asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_3", 10.3, replay))
+    assert choice.startswith("I wait and watch.")
+    assert len(fake_llm) == 1 and "Owzek, the ledger?" in fake_llm[0]["prompt"]
+    assert character.last_choice(registrar, "owzek")[0] == pytest.approx(10.3)
+    again = TurnReplay(answers=list(replay.answers))
+    assert asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_3", 10.3, again)) == choice
+    assert len(fake_llm) == 1
+
+
+def test_sight_contact_and_a_finished_action_are_news(registrar):
+    """Someone leaving sight, a contact, or the god's own action ending all count.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1, sight="anhes instes player")
+    assert character.news(registrar, "owzek", 10.3) == ["dolris came into sight"]
+    _chose(registrar, "owzek_check_in_3", 10.3, 0.1)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+owzek:
+    - collision:
+        time: 10.5
+        other: anhes
+owzek_walk:
+    - object:
+        type: event
+    - event:
+        start_time: 10.0
+        duration: 0.8
+    - event_state:
+        value: complete
+    - involved_entity: owzek
+"""})
+    assert character.news(registrar, "owzek", 10.6) == ["contact with anhes"]
+    assert character.news(registrar, "owzek", 10.8, inclusive=True) == ["contact with anhes", "owzek_walk ended"]
+
+
+def test_a_wake_check_in_calls_with_nothing_new_unless_superseded(registrar, fake_llm):
+    """An asked-for check-in (continue) calls the model with nothing new, but not
+    once the god has chosen again since it was scheduled.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _check_in(registrar, "owzek_check_in_3", "owzek", 10.1, 28.0, wake=True)
+    assert character.wants_call(registrar, "owzek", "owzek_check_in_3", 38.1)
+    _chose(registrar, "owzek_check_in_4", 15.0, 0.2)
+    assert not character.wants_call(registrar, "owzek", "owzek_check_in_3", 38.1)

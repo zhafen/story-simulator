@@ -379,6 +379,13 @@ anhes:
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
 - speech:
+    heard_by: player owzek
+    start_time: 304.2656
+    text: Then I hold until the player moves. Owzek, keep your witness where it is
+      — I will not need you to step in.
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
     text: The end I hold is the knot end — the loop I have wound through itself, not
@@ -425,11 +432,6 @@ anhes:
       I cannot hide behind it.
     thread: main
     type: chat
-- position:
-    time: 295.6152
-    x: -1.5
-    y: 32.5
-    z: 0.0
 - speech:
     heard_by: player owzek
     start_time: 294.6366
@@ -457,10 +459,10 @@ anhes:
     heard_by: owzek dolris instes player
     start_time: 33.3337
     text: Instes first, then Owzek. One thread at a time.
-- velocity:
-    time: 295.6152
+- position:
+    time: 304.2656
     x: 0.0
-    y: 1.4
+    y: 43.0
     z: 0.0
 - speech:
     duration: 14.444
@@ -471,6 +473,11 @@ anhes:
       not anyone''s room. Floating tablets, one for each question, each tied by a
       thread of light to the ones it hangs on, so nothing is hidden and any thread
       can be followed back to where it started.'
+- velocity:
+    time: 304.2656
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.889
     heard: Then
@@ -2839,6 +2846,31 @@ anhes_check_in_38:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_39:
+- event:
+    duration: 0.2219
+    start_time: 296.41319999999996
+- outcome:
+    progress: complete
+    value: 'At world 296.6351 s, Anhes''s check-in, woken only by another god''s chat
+      line: Anhes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["anhes_check_in_39: Anhes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 296.63509999999997
+- event_state:
+    time: 296.63509999999997
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.41319999999996
+    value: 'anhes''s check-in 39: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 296.4132
+    wake: true
 anhes_check_in_4:
 - object:
     type: event
@@ -2935,6 +2967,153 @@ anhes_check_in_4:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_40:
+- event:
+    duration: 0.2198
+    start_time: 296.8035
+- outcome:
+    progress: complete
+    value: 'At world 297.0233 s, Anhes''s check-in, woken only by another god''s chat
+      line: Anhes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["anhes_check_in_40: Anhes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 297.0233
+- event_state:
+    time: 297.0233
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.8035
+    value: 'anhes''s check-in 40: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_41:
+- event:
+    duration: 0.164
+    start_time: 297.2092
+- outcome:
+    progress: complete
+    value: 'At world 297.3732 s, Anhes''s check-in, woken only by another god''s chat
+      line: Anhes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["anhes_check_in_41: Anhes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 297.3732
+- event_state:
+    time: 297.3732
+    value: complete
+- object:
+    type: event
+- description:
+    time: 297.2092
+    value: 'anhes''s check-in 41: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_42:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+- event:
+    duration: 6.8698
+    start_time: 297.39579999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 303.2656 s (world 304.2656 s), Anhes''s check-in, on reaching
+      the north mark of the sparring ground (x 0.0000, y 43.0000), facing south toward
+      the player at the south mark 6 m away: he plants his feet, left hand holding
+      the knot end low at his hip, right hand gathering the slack of the cord so the
+      loop hangs ready, his eyes on the player''s feet and weight rather than their
+      hands. In the main thread (proximity text chat, 20 m) he sends: "Then I hold
+      until the player moves. Owzek, keep your witness where it is — I will not need
+      you to step in." It is received by the player (6.0 m) and Owzek (about 11.9
+      m); Dolris and Instes, still walking up beside the Open Slate wall about 32
+      m away, are beyond the strict 20 m earshot. The bout has not started.'
+- pending_resolution:
+    answers: '["I plant my feet at three paces, left hand holding the knot end low
+      at my hip, right hand gathering the slack of the cord so the loop hangs ready.
+      My eyes stay on the player''s feet and weight rather than their hands.\n\n\"Then
+      I hold until the player moves. Owzek, keep your witness where it is \u2014 I
+      will not need you to step in.\"", "anhes_check_in_42 resolved; one chat row
+      heard by player and owzek; holds at the north mark."]'
+    is_checkpoint: false
+    time: 304.26559999999995
+- event_state:
+    time: 304.26559999999995
+    value: complete
+- object:
+    type: event
+- description:
+    time: 297.39579999999995
+    value: 'anhes''s check-in 42: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_43:
+- event:
+    duration: 0.2492
+    start_time: 297.39579999999995
+- outcome:
+    progress: complete
+    value: 'At world 297.6450 s, Anhes''s check-in, woken only by another god''s chat
+      line: Anhes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["anhes_check_in_43: Anhes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 297.6449999999999
+- event_state:
+    time: 297.6449999999999
+    value: complete
+- object:
+    type: event
+- description:
+    time: 297.39579999999995
+    value: 'anhes''s check-in 43: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_44:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+- event:
+    duration: 0.2257
+    start_time: 321.1454999999999
+- outcome:
+    progress: complete
+    value: 'At world 321.3712 s, Anhes''s check-in at the north mark, woken only by
+      Owzek''s chat line: Anhes carries on as before, holding his place with the cord
+      ready, and does not speak. (His model was called here by mistake; the world
+      soul resolves the check-in as carrying on, under the rule that a god woken only
+      by another god''s chat line carries on without a model call, and its answer
+      is not carried out.)'
+- pending_resolution:
+    answers: '["I stay where I am, three paces off, cord readied low at my hip with
+      the knot end curled in my fingers and the free loop hanging slack.\n\nI send:
+      \"The ledger is open and I am not moving until the player moves. Owzek, hold
+      your place; I will keep the loop in the air and the knot end in my hand. Player
+      \u2014 the cord is ready.\"", "anhes_check_in_44 resolved as carrying on; no
+      speech."]'
+    is_checkpoint: false
+    time: 321.37119999999993
+- event_state:
+    time: 321.37119999999993
+    value: complete
+- object:
+    type: event
+- description:
+    time: 321.1454999999999
+    value: 'anhes''s check-in 44: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 321.1455
+    wake: true
 anhes_check_in_5:
 - object:
     type: event
@@ -3688,6 +3867,11 @@ council_slate_wall:
       named it the Open Slate at bout t = 202.1097 s (world 203.1097 s), at the player''s
       request.'
 dolris:
+- position:
+    time: 320.9561
+    x: -2.5
+    y: 32.0
+    z: 0.0
 - speech:
     heard_by: instes
     start_time: 295.5552
@@ -3744,10 +3928,10 @@ dolris:
       I will want a count of them to weigh the power by.
     thread: main
     type: chat
-- position:
-    time: 295.5552
-    x: -6.975
-    y: -0.5
+- velocity:
+    time: 320.9561
+    x: 0.0
+    y: 0.0
     z: 0.0
 - speech:
     duration: 1.333
@@ -3755,11 +3939,6 @@ dolris:
     heard_by: owzek instes anhes player
     start_time: 33.3337
     text: Instes first, then Owzek.
-- velocity:
-    time: 295.5552
-    x: -0.1926
-    y: 1.3867
-    z: 0.0
 - gender:
     pronouns: she/her
     time: 0.0
@@ -6144,14 +6323,17 @@ dolris_check_in_38:
 - event:
     duration: 25.4009
     start_time: 295.55519999999996
+- event_state:
+    time: 320.95609999999994
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
 - description:
     time: 295.55519999999996
     value: 'dolris''s check-in 38: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 295.55519999999996
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -7218,6 +7400,11 @@ illacc:
     meaning: of accumulate
     word: acumul
 instes:
+- position:
+    time: 322.4671
+    x: -3.5
+    y: 32.0
+    z: 0.0
 - speech:
     heard_by: dolris
     start_time: 295.5948
@@ -7247,11 +7434,6 @@ instes:
       knot end — it's the loop, the thicker part, not the loose tail.
     thread: main
     type: chat
-- position:
-    time: 295.5948
-    x: -6.975
-    y: -2.4
-    z: 0.0
 - speech:
     heard_by: dolris
     start_time: 296.0376
@@ -7267,9 +7449,9 @@ instes:
     text: Nice to meet you too. I'm Instes, the west side's mine. Talking is good;
       nothing here is finished anyway. Say what you came to say.
 - velocity:
-    time: 295.5948
-    x: -0.3445
-    y: 1.3569
+    time: 322.4671
+    x: 0.0
+    y: 0.0
     z: 0.0
 - speech:
     duration: 5.778
@@ -9460,14 +9642,23 @@ instes_check_in_34:
 - event:
     duration: 26.8723
     start_time: 295.59479999999996
+- outcome:
+    progress: complete
+    value: 'At world 322.4671 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_34: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 322.46709999999996
+- event_state:
+    time: 322.46709999999996
+    value: complete
 - object:
     type: event
 - description:
     time: 295.59479999999996
     value: 'instes''s check-in 34: instes takes in the surroundings and may act.'
-- event_state:
-    time: 295.59479999999996
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -9532,14 +9723,71 @@ instes_check_in_37:
 - event:
     duration: 0.1638
     start_time: 296.2513
+- outcome:
+    progress: complete
+    value: 'At world 296.4151 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_37: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 296.4151
+- event_state:
+    time: 296.4151
+    value: complete
 - object:
     type: event
 - description:
     time: 296.2513
     value: 'instes''s check-in 37: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_38:
+- event:
+    duration: 0.1684
+    start_time: 296.63509999999997
+- outcome:
+    progress: complete
+    value: 'At world 296.8035 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_38: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 296.8035
 - event_state:
-    time: 296.2513
-    value: planned
+    time: 296.8035
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.63509999999997
+    value: 'instes''s check-in 38: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_39:
+- event:
+    duration: 0.1859
+    start_time: 297.0233
+- outcome:
+    progress: complete
+    value: 'At world 297.2092 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_39: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 297.2092
+- event_state:
+    time: 297.2092
+    value: complete
+- object:
+    type: event
+- description:
+    time: 297.0233
+    value: 'instes''s check-in 39: instes takes in the surroundings and may act.'
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -9638,6 +9886,55 @@ instes_check_in_4:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_40:
+- event:
+    duration: 0.1979
+    start_time: 297.3732
+- outcome:
+    progress: complete
+    value: 'At world 297.5711 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_40: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 297.5711
+- event_state:
+    time: 297.5711
+    value: complete
+- object:
+    type: event
+- description:
+    time: 297.3732
+    value: 'instes''s check-in 40: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_41:
+- event:
+    duration: 0.2345
+    start_time: 321.1454999999999
+- outcome:
+    progress: complete
+    value: 'At world 321.3800 s, Instes''s check-in, woken only by another god''s
+      chat line: Instes carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["instes_check_in_41: Instes carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 321.37999999999994
+- event_state:
+    time: 321.37999999999994
+    value: complete
+- object:
+    type: event
+- description:
+    time: 321.1454999999999
+    value: 'instes''s check-in 41: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    heard_through: 321.1455
+    wake: true
 instes_check_in_5:
 - object:
     type: event
@@ -10347,6 +10644,14 @@ owzek:
       is struck out, and I stand behind the cord as it stands. Ledger is closed on
       it: the bout is owed witness, and I am here to pay it. Whenever you say the
       word, Anhes throws.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player anhes dolris instes
+    start_time: 321.1455
+    text: 'Witness stays where it is. The ledger is open and the entry is waiting:
+      bout of Anhes, cord of nine feet, knot end held, reason to the How Tree, worn
+      stretches to Instes. I will not move until it is paid or struck.'
     thread: main
     type: chat
 - position:
@@ -14974,6 +15279,87 @@ owzek_check_in_66:
 - check_in_attention:
     heard_through: 296.2493
     wake: true
+owzek_check_in_67:
+- event:
+    duration: 0.247
+    start_time: 304.26559999999995
+- outcome:
+    progress: complete
+    value: 'At world 304.5126 s, Owzek''s check-in, woken only by another god''s chat
+      line: Owzek carries on as before and does not speak (the world soul resolves
+      it without a model call, to break the god-to-god chatter loop).'
+- pending_resolution:
+    answers: '["owzek_check_in_67: Owzek carries on; nothing written but the outcome."]'
+    is_checkpoint: false
+    time: 304.51259999999996
+- event_state:
+    time: 304.51259999999996
+    value: complete
+- object:
+    type: event
+- description:
+    time: 304.26559999999995
+    value: 'owzek''s check-in 67: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    heard_through: 304.2656
+    wake: true
+owzek_check_in_68:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+- event:
+    duration: 0.1894
+    start_time: 320.95609999999994
+- outcome:
+    progress: complete
+    value: 'At bout t = 320.1455 s (world 321.1455 s), Owzek''s check-in, standing
+      back from the bench (x 0.5000, y 31.1000), as Dolris arrives beside the bench
+      (x -2.5000, y 32.0000, at world 320.9561 s) and Instes comes up the last metres
+      behind her: Owzek stays where they stand, red ledger open against their left
+      forearm, brass stylus resting on the page, and sends in the main thread (proximity
+      text chat, 20 m): "Witness stays where it is. The ledger is open and the entry
+      is waiting: bout of Anhes, cord of nine feet, knot end held, reason to the How
+      Tree, worn stretches to Instes. I will not move until it is paid or struck."
+      It is received by Dolris (about 3.1 m), Instes (about 4.1 m), the player (about
+      5.9 m, at the south mark) and Anhes (about 11.9 m, at the north mark): everyone
+      is within the strict 20 m earshot.'
+- pending_resolution:
+    answers: '["I stay where I stand, red ledger open against my left forearm, brass
+      stylus resting on the page.\n\n\"Witness stays where it is. The ledger is open
+      and the entry is waiting: bout of Anhes, cord of nine feet, knot end held, reason
+      to the How Tree, worn stretches to Instes. I will not move until it is paid
+      or struck.\"\n\ncontinue: owzek", "owzek_check_in_68 resolved; rows written."]'
+    is_checkpoint: false
+    time: 321.1454999999999
+- event_state:
+    time: 321.1454999999999
+    value: complete
+- object:
+    type: event
+- description:
+    time: 320.95609999999994
+    value: 'owzek''s check-in 68: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_69:
+- event:
+    duration: 0.238
+    start_time: 321.1454999999999
+- event_state:
+    time: 321.1454999999999
+    value: interrupted
+- description:
+    time: 321.1454999999999
+    value: 'owzek_check_in_69: a 0.2 s poll scheduled by code from owzek''s own continue
+      line at owzek_check_in_68. Interrupted (dropped) before it ran: Owzek stays
+      put; new input will give them a check-in.'
+- object:
+    type: event
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
 owzek_check_in_7:
 - object:
     type: event
@@ -15937,11 +16323,6 @@ player:
     x: 0.0
     y: 39.91
     z: 0.45
-- position:
-    time: 290.3958
-    x: -0.5
-    y: 32.5
-    z: 1.0
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -15977,11 +16358,11 @@ player:
       a difference. Because of the way that the energy is distributed. So feel free
       just to choose whatever weapon you want.
     thread: main
-- velocity:
-    time: 290.3958
+- position:
+    time: 300.6299
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 37.0
+    z: 1.0
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.1748
@@ -15989,6 +16370,11 @@ player:
       Who would like to be the next combatant? Owzek, I think it's time for you probably
       to have a break.
     thread: main
+- velocity:
+    time: 300.6299
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 16.0
     heard_by: owzek dolris instes anhes
@@ -20122,13 +20508,52 @@ player_check_in_60:
 - event:
     duration: 2.0
     start_time: 295.39579999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 296.3958 s (world 297.3958 s), the player''s check-in, armed
+      and standing by the bench (x -0.5000, y 32.5000), having heard Owzek and Anhes
+      offer to begin on their word: the player''s choice, "Let''s wait for Dolris
+      and Instes to arrive, and let''s get Anhes and myself in place first", said
+      to no one aloud (no speech). The player walks, as one action, to the south mark
+      of the sparring ground, x 0.0000, y 37.0000, at walking pace, 1.4 m/s (velocity
+      x 0.1546, y 1.3914 m/s), 4.5277 m, arriving at t = 299.6299 s (world 300.6299
+      s), and faces north. At the player''s word the world soul places Anhes: he walks,
+      as one action, from just inside the south edge (x -1.5000, y 33.5000) to the
+      north mark, x 0.0000, y 43.0000, at walking pace (velocity x 0.2183, y 1.3826
+      m/s), 9.6177 m, arriving at t = 303.2656 s (world 304.2656 s), and faces south,
+      cord in hand: the two stand 6 m apart, facing each other. Owzek stays at the
+      bench. The player then waits for Dolris and Instes to arrive. The bout has not
+      started.'
+- pending_resolution:
+    answers: '["Let''s wait for Dolris and Instes to arrive, and let''s get Anhes
+      and myself in place first. (The player walks to the south mark (0, 37) and faces
+      north; Anhes is placed at the north mark (0, 43), facing south. No speech.)",
+      "player_check_in_60 resolved: player to (0, 37) facing north, Anhes to (0, 43)
+      facing south, both as one walk each; positions written."]'
+    is_checkpoint: false
+    time: 297.39579999999995
+- event_state:
+    time: 297.39579999999995
+    value: complete
 - object:
     type: event
 - description:
     time: 295.39579999999995
     value: 'player''s check-in 60: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+player_check_in_61:
+- event:
+    duration: 25.1
+    start_time: 297.39579999999995
+- object:
+    type: event
+- description:
+    time: 297.39579999999995
+    value: 'player''s check-in 61: player takes in the surroundings and may act.'
 - event_state:
-    time: 295.39579999999995
+    time: 297.39579999999995
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -20452,11 +20877,14 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 295.61519999999996
 - world_clock: 294.39579999999995
+- world_clock: 297.6449999999999
+- world_clock: 322.46709999999996
 - world_clock: 264.4036
 - world_clock: 295.55519999999996
 - world_clock: 289.5872
 - world_clock: 264.5377
 - world_clock: 264.41589999999997
+- world_clock: 296.8035
 - world_clock: 290.39579999999995
 - world_clock: 296.0376
 - world_clock: 296.41319999999996
@@ -20467,17 +20895,30 @@ simulation_clock:
 - world_clock: 296.24929999999995
 - world_clock: 295.39579999999995
 - world_clock: 295.8307
+- world_clock: 297.5711
+- world_clock: 304.26559999999995
 - world_clock: 264.3579
 - world_clock: 264.61199999999997
 - world_clock: 295.59479999999996
+- world_clock: 321.1454999999999
 - world_clock: 296.2513
 - world_clock: 295.62679999999995
 - world_clock: 295.86449999999996
+- world_clock: 297.39579999999995
 - world_clock: 296.04189999999994
+- world_clock: 320.95609999999994
 - world_clock: 264.7784
+- world_clock: 304.51259999999996
 - world_clock: 264.60429999999997
+- world_clock: 297.3732
+- world_clock: 296.63509999999997
 - world_clock: 294.6366
+- world_clock: 321.37999999999994
+- world_clock: 297.0233
+- world_clock: 296.4151
 - world_clock: 264.42299999999994
+- world_clock: 321.37119999999993
+- world_clock: 297.2092
 - world_clock: 203.1095
 - world_clock: 264.1747
 - world_clock: 264.17470000000003

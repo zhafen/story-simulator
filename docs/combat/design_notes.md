@@ -50,6 +50,24 @@ Exploratory design direction (not settled rules). Rules in force: `rules.md`.
   hand-to-hand will be able to reinforce their body's stiffness and
   restitution, so a bare body can meet a weapon on closer terms.
 
+## 6. Magic: an energy blast (future, not implemented; 2026-12-26)
+
+The first magic should reuse the physical rules rather than add new ones.
+Recommended approach, for later:
+
+- Release: the caster spends E from the store into a packet of fixed blast
+  mass m_b, launched at v = √(2E/m_b), the limb rule.
+- Travel: the packet crosses distance D in T = D/v. Distance sets time, as a
+  weapon's reach does.
+- Impact: an ordinary spring-model collision. "Blast energy" is a material
+  with its own e and k; a shield or weapon in the way takes the hit.
+- The risk is the gun problem: a light, fast packet at full energy beats melee
+  at every range. Candidate checks (pick at least one): a heavy m_b (1 kg
+  gives 24.5 m/s at 300 J, so 6 m in 0.24 s, about one cane swing); energy lost
+  per metre travelled; a casting time before release.
+- Suggested starting values: m_b = 1 kg, a soft material like the human body
+  (e 0.3, k 5×10⁴ N/m), so the blast isn't armour-piercing.
+
 ## Working decisions from the profile exploration
 - Strikes: power-law profile with n ≈ 5 (punch-calibrated) plus the leg
   swing correction (rigid rod pivoting at the hip: KE = ⅙·m·v_tip², i.e. ⅓ of leg mass).

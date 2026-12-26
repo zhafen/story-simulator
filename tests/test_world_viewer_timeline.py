@@ -6,6 +6,9 @@ Components
 - how_parent: story_sim_project_tooling_tests
 """
 
+import pytest
+import subprocess
+import shutil
 import base64
 import gzip
 import json
@@ -273,6 +276,27 @@ def test_the_scene_draws_one_attack_distance_ring_from_the_equipment_data():
     """No fixed kick and punch rings: the ring and the closing time both use the equipped weapon's distance."""
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     assert "weaponAt(" in page and "KICK" not in page and "PUNCH" not in page
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the page's own function")
+def test_closing_time_is_relative_to_the_moving_target():
+    """The same 100 J plan is slower against a target moving away, never arrives when outrun, and charges first if the store is short."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    code = page[page.index(" const TAIR="):page.index(" // What the reader set, or null")]
+    cases = [{}, {"u": [0, 1]}, {"u": [0, -1]}, {"u": [1, 0]}, {"u": [0, 5]}, {"store": 10}, {"cruise": 1}, {"E": 10}]
+    script = ("const g=9.81;" + code + "const b={r:[0,3],u:[0,0],v0:0,reach:1,E:100,cruise:9,store:600,cap:600,m:75};"
+              f"console.log(JSON.stringify({json.dumps(cases)}.map(c=>closePlan({{...b,...c}}))))")
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    still, away, toward, across, outrun, charge, slow, weak = out
+    v = still["v"]
+    assert v == pytest.approx((2 * (100 - still["c"]) / 75) ** 0.5) and still["used"] == pytest.approx(100)
+    assert still["t"] == pytest.approx(2 / v)
+    assert away["t"] == pytest.approx(2 / (v - 1)) and toward["t"] == pytest.approx(2 / (v + 1))
+    assert (across["t"] ** 2 + 9) ** 0.5 == pytest.approx(1 + v * across["t"])
+    assert outrun["t"] is None and outrun["need"] == pytest.approx(still["c"] + 75 * 25 / 2)
+    assert charge["wait"] == pytest.approx(0.1) and charge["t"] == pytest.approx(0.1 + 2 / v)
+    assert slow["v"] == pytest.approx(1) and slow["used"] == pytest.approx(still["c"] + 37.5)
+    assert weak["used"] == 0 and weak["t"] is None
 
 
 def test_the_scene_shows_the_player_s_energy_bottom_left_and_the_target_s_bottom_right():

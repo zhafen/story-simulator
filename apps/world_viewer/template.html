@@ -129,6 +129,13 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 #legend div{display:flex;align-items:center;gap:8px}
 #legend svg{flex:none}
 #legend span{font-variant-numeric:tabular-nums}
+#plan{margin:8px 0;padding:6px 12px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px;min-width:0}
+#plan[hidden]{display:none}
+#plan legend{padding:0 6px;font-weight:700}
+#plan label{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+#plan input{display:block;width:100%;height:36px;margin:0;accent-color:var(--brass)}
+#plout{font-variant-numeric:tabular-nums}
+#plout b{color:var(--brass);font-size:17px}
 /* Energy over the scene at the slider's time: the player's bottom left, the selected target's bottom right (binding and,
    for a character, offense), each current value over its maximum. Opaque, so they read the same over any part of the map. */
 .en{position:absolute;bottom:6px;width:min(172px,calc(50% - 10px));background:#10141feb;border:2px solid var(--card);box-shadow:0 0 0 1px var(--deep);border-radius:6px;padding:4px 7px 5px;pointer-events:none;font-size:12px;line-height:1.2;color:var(--ink)}
@@ -229,6 +236,10 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
   <div class="en l" id="enme" hidden role="group"></div><div class="en r" id="ensel" hidden role="group"></div></div>
  <button class="wide" id="recenter" type="button" aria-pressed="true">Following the player</button>
  <div id="legend" hidden></div>
+ <fieldset id="plan" hidden><legend id="planh"></legend>
+  <label for="plE">Energy into moving <output id="plEo"></output></label><input id="plE" type="range" min="0" step="5">
+  <label for="plV">Cruise speed, at most <output id="plVo"></output></label><input id="plV" type="range" min="0.5" step="0.1">
+  <div id="plout" aria-live="polite"></div></fieldset>
  </details>
  <section id="info" aria-live="polite"><h2 id="iname"></h2><p class="meta" id="imeta"></p><p id="itext"></p><p id="iviews"></p><p><code id="iid"></code></p></section>
 </section>
@@ -514,17 +525,35 @@ if(E){
    let r=null;for(const x of rows)if(x[0]===null||x[0]<=t+1e-9)r=x;
    if(r&&r[1]!==null&&(r[2]||'').split(' ').includes(id)&&(!held||r[1]>held.d))held={name:k.replace(/_/g,' '),d:r[1]}}
   return held};
- // Fastest close to attack distance, the agreed jump model with the whole store forward (docs/combat/jumping_movement.md,
- // "Agreed model (2026-12-23)", explorer `airall`): every hop lasts TAIR with v_z = g·TAIR/2, whose ½ m v_z² is paid at
- // each launch and again at each landing; the rest of the store goes into forward speed, v = √(v² + 2·spare/m),
- // and the store refills at JP W (capped at its capacity) in the air. Returns seconds until `need` metres are covered.
+ // A plan to close to attack distance `reach`, relative to a target that keeps its present velocity: r and u are the
+ // target's place and velocity from the player, [x,y]; v0 is the player's speed towards it now. The jump model
+ // (docs/combat/jumping_movement.md): hops of TAIR, each launch and each landing costing c = ½·m·v_z². The energy E is
+ // spent at once, c on the hop and the rest on speed up to `cruise` (changing speed costs the change in ½·m·v², in either
+ // direction); a store holding less than E first refills at JP W. The speed then holds, the player heading for where
+ // the target will be, and later hops are paid from the refill. Returns {wait, v, used, t, hops, need}: t is Infinity when
+ // the target stays out of reach, and need is then the energy that matches its speed.
  const TAIR=.15,VZ=g*TAIR/2,JP=900;
- const closeTime=(need,E0,v0,m,cap)=>{if(need<=0)return 0;const c=m*VZ*VZ/2;let t=0,e=E0,d=0;
-  if(e<c){t=(c-e)/JP;e=c}
-  let v=Math.sqrt(v0*v0+2*Math.max(0,e-c)/m);e=0;
-  for(let i=0;i<10000;i++){if(v>0&&d+v*TAIR>=need)return t+(need-d)/v;d+=v*TAIR;t+=TAIR;
-   e=Math.min(cap,e+JP*TAIR)-c;const sp=Math.max(0,e-c);v=Math.sqrt(v*v+2*sp/m);e=Math.max(0,e-sp-c)}
-  return Infinity};
+ const closePlan=({r,u,v0,reach,E,cruise,store,cap,m})=>{
+  const c=m*VZ*VZ/2,gap=Math.hypot(...r),n=[r[0]/gap,r[1]/gap],away=u[0]*n[0]+u[1]*n[1],k0=v0*Math.abs(v0);
+  const wait=Math.max(0,Math.min(E,cap)-store)/JP,most=Math.max(0,2*(E-c)/m),k=k0+Math.max(-most,Math.min(most,cruise*cruise-k0));
+  const v=E<c?0:Math.sign(k)*Math.sqrt(Math.abs(k)),used=E<c?0:c+m*Math.abs(k-k0)/2,need=c+m*Math.max(0,away*Math.abs(away)-k0)/2;
+  const q=[0,1].map(i=>r[i]+(u[i]-(wait?v0*n[i]:0))*wait),A=u[0]*u[0]+u[1]*u[1]-v*v,B=q[0]*u[0]+q[1]*u[1]-reach*v,C=q[0]*q[0]+q[1]*q[1]-reach*reach;
+  // |q + u·t| = reach + v·t
+  let t=Infinity;if(C<=0)t=0;else if(Math.abs(A)<1e-9){if(B<0)t=-C/(2*B)}else{const d=B*B-A*C;
+   if(d>=0)t=Math.min(...[(-B-Math.sqrt(d))/A,(-B+Math.sqrt(d))/A].filter(x=>x>=0&&reach+v*x>=0),Infinity)}
+  return {wait,v,used,t:wait+t,hops:isFinite(t)?Math.floor(t/TAIR+1e-9):0,need,c}};
+ // What the reader set, or null to follow the slider's moment: the whole store, and no limit on speed below what a full store gives.
+ let planE=null,planV=null;
+ $('plE').oninput=e=>{planE=+e.target.value;guide()};$('plV').oninput=e=>{planV=+e.target.value;guide()};
+ const showPlan=(name,p,cap,store)=>{$('plan').hidden=!p;if(!p)return;
+  const vmax=Math.ceil(10*Math.sqrt(Math.max(0,p.v0)**2+2*cap/p.m))/10,E=Math.min(cap,planE??Math.round(store/5)*5),cruise=Math.min(vmax,planV??vmax);
+  $('plE').max=cap;$('plE').value=E;$('plV').max=vmax;$('plV').value=cruise;$('plEo').textContent=E+' J';$('plVo').textContent=cruise.toFixed(1)+' m/s';
+  $('planh').textContent='Closing on '+name;
+  const q=closePlan({...p,E,cruise,store,cap}),hopJ=2*q.c,left=Math.min(cap,Math.max(0,store+(isFinite(q.t)?q.t:0)*JP-q.used-q.hops*hopJ));
+  $('plout').innerHTML='<div>'+(isFinite(q.t)?'<b>'+fmt(q.t)+' s</b> ('+(q.t/POLL).toFixed(1)+' polls) to attack distance'+(q.wait?', after waiting '+fmt(q.wait)+' s to charge':''):
+    '<b>Never</b> reaches attack distance'+(q.need>E?': matching '+esc(name)+'’s speed takes '+Math.ceil(q.need)+' J':': raise the speed'))+'</div>'+
+   '<div>'+(q.used?'Moves at '+fmt(q.v)+' m/s for '+Math.round(q.used)+' J ('+Math.round(q.used-q.c)+' speed, '+Math.round(q.c)+' first hop)':'Too little to hop: '+Math.ceil(q.c)+' J is the least')+'</div>'+
+   (q.used&&isFinite(q.t)?'<div>Later hops '+q.hops+' × '+Math.round(hopJ)+' J, store on arrival about '+Math.round(left)+' J</div>':'')};
  const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
  listeners.push(T=>{
   const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
@@ -540,12 +569,14 @@ if(E){
   const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>esc(f.name)+' '+fmt(st[k].speed)+' m/s').join(' · ');
   if(pk>=0){const f=E.fighters[pk],a=st[pk].m;
    const w=weaponAt(f.id,T);E.guide={x:f.at.gx,y:f.at.gy,ring:w?w.d*D.ppm:0};
-   let gapTxt='';const ok=sel?E.fighters.findIndex((o,k)=>k!==pk&&o.id===sel.id):-1;
+   let gapTxt='',plan=null;const ok=sel?E.fighters.findIndex((o,k)=>k!==pk&&o.id===sel.id):-1;
    const b=ok>=0?st[ok].m:sel&&sel.id!=='player'&&sel.pos?sel.pos:null;
    if(b){const dx=b[0]-a[0],dy=b[1]-a[1],gap=Math.hypot(dx,dy);
-    const v0=gap>0?Math.max(0,(st[pk].v[0]*dx+st[pk].v[1]*dy)/gap):0,ev=energyAt(f.id,T),e0=ev&&ev.store!==null?ev.store:0;
-    const tc=w?closeTime(gap-w.d,e0,v0,f.mass||75,ev&&ev.sMax||e0):Infinity;E.guide.line=ok>=0?{x:E.fighters[ok].at.gx,y:E.fighters[ok].at.gy}:{x:X(b[0]),y:Y(b[1],0)};
-    gapTxt='gap to '+esc(sel.name)+' '+fmt(gap)+' m (centre to centre) · '+(w&&gap<=w.d?'in attack distance':isFinite(tc)?fmt(tc)+' s ('+(tc/POLL).toFixed(1)+' polls) to attack distance':'out of reach')}
+    const u=ok>=0?st[ok].v:[0,0],toward=x=>gap>0?(x[0]*dx+x[1]*dy)/gap:0,v0=toward(st[pk].v),rel=toward(u)-v0,ev=energyAt(f.id,T),e0=ev&&ev.store!==null?ev.store:0;
+    E.guide.line=ok>=0?{x:E.fighters[ok].at.gx,y:E.fighters[ok].at.gy}:{x:X(b[0]),y:Y(b[1],0)};
+    gapTxt='gap to '+esc(sel.name)+' '+fmt(gap)+' m (centre to centre) · '+(Math.abs(rel)<.005?'holding steady':(rel>0?'opening':'closing')+' at '+fmt(Math.abs(rel))+' m/s')+(w&&gap<=w.d?' · in attack distance':'');
+    if(w&&gap>w.d)plan=[sel.name,{r:[dx,dy],u,v0,reach:w.d,m:f.mass||75},ev&&ev.sMax||e0,e0]}
+   showPlan(...(plan||[]));
    $('legend').innerHTML=(w?'<div>'+sw('#de9e41','')+'<span>'+esc(f.name)+'’s attack distance '+w.d+' m ('+esc(w.name)+')</span></div>':'')+
     (gapTxt?'<div>'+sw('#7f93b8','2 4')+'<span>'+gapTxt+'</span></div>':'')+'<div class="muted">'+leg+'</div>';$('legend').hidden=false}
 };
@@ -607,7 +638,7 @@ function route(h=location.hash){const i=byId[decodeURIComponent(h.slice(1))];if(
 addEventListener('hashchange',()=>route());
 window.viewer={setT:t=>{stop();setT(t)},showTab,get T(){return T},B0};
 listeners.push(()=>{if(follow&&tab==='map')centre()});
-show(null);setT(T1);resize();inflate();
-if(location.hash)route(location.hash);
+const h0=location.hash;show(null);setT(T1);resize();inflate();
+if(h0)route(h0);  // show(null) clears the address, so the link is read first
 }
 </script></body></html>

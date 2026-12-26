@@ -520,3 +520,108 @@ def test_god_prompt_shows_a_whisper_only_to_its_recipient(whisper_registrar):
     assert "You too, Dolris" not in dolris and "Meet me by the rack" not in dolris
     assert 'you whispered to owzek: "Meet me by the rack."' in anhes
     assert "whisper <alias>:" in owzek
+
+
+def _pending_check_ins(registrar, who, after=10.0):
+    """{alias: (start, end)} of `who`'s check-ins starting from `after`, not yet complete or interrupted.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
+    return {
+        alias: span for alias, span in character._event_ends(registrar).items()
+        if alias.startswith(f"{who}_check_in_") and states.get(alias) not in ("complete", "interrupted")
+        and span[0] >= after
+    }
+
+
+def test_process_event_skips_resolve_and_plan_when_nothing_is_new(registrar, fake_llm):
+    """A check-in with nothing new: no model, no resolve or plan pause, the
+    check-in completes, and no next check-in is scheduled on its account.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _check_in(registrar, "owzek_check_in_3", "owzek", 10.1, 0.2)
+    resolved, planned = asyncio.run(core.process_event(registrar, "owzek_check_in_3", TurnReplay(), session))
+    assert resolved == character.CARRIES_ON and planned == ""
+    assert fake_llm == []
+    assert _pending_check_ins(registrar, "owzek") == {}
+    assert registrar.safe_view_current("event_state.value", "owzek_check_in_3").to_scalar() == "complete"
+
+
+def test_a_walk_gives_one_check_in_at_arrival(registrar, fake_llm):
+    """Plan's 'continue: owzek in 28 s' gives a single wake check-in at the
+    arrival (the god's own bare continue is overridden); intermediate polls
+    with nothing new cost no call; the arrival calls the model once.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _check_in(registrar, "owzek_check_in_5", "owzek", 20.0, 0.2)
+    replay = TurnReplay(answers=[None, "Owzek sets off for the sparring ground.", "continue: owzek in 28 s"])
+    replay.answers[0] = asyncio.run(character.call_character("x", "owzek"))
+    asyncio.run(core.process_event(registrar, "owzek_check_in_5", replay, session))
+    pending = _pending_check_ins(registrar, "owzek", after=20.1)
+    assert list(pending.values()) == [pytest.approx((20.2, 48.2))]
+    (arrival,) = pending
+    assert core.schedule_news_check_ins(registrar, session, 30.0) == []
+    _check_in(registrar, "owzek_check_in_7", "owzek", 30.0, 0.2)  # a poll someone else asked for
+    assert not character.wants_call(registrar, "owzek", "owzek_check_in_7", 30.2)
+    calls_before = len(fake_llm)
+    assert character.wants_call(registrar, "owzek", arrival, 48.2)
+    with pytest.raises(NeedsExternalInput):
+        asyncio.run(core.process_event(registrar, arrival, TurnReplay(), session))
+    assert len(fake_llm) == calls_before + 1
+
+
+def test_speech_mid_walk_interrupts_it(registrar, fake_llm):
+    """A line heard mid-walk gives the god a check-in at once, which calls the model.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_5", 20.0, 0.2)
+    _check_in(registrar, "owzek_check_in_6", "owzek", 20.2, 28.0, wake=True)
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 25.0\n        text: Wait, Owzek.\n"})
+    (interrupt,) = core.schedule_news_check_ins(registrar, session, 25.0)
+    start, end = character._event_ends(registrar)[interrupt]
+    assert start == 25.0 and end <= 25.25
+    assert core.schedule_news_check_ins(registrar, session, 25.0) == []  # already due
+    with pytest.raises(NeedsExternalInput):
+        asyncio.run(core.process_event(registrar, interrupt, TurnReplay(), session))
+    assert len(fake_llm) == 1 and "Wait, Owzek." in fake_llm[0]["prompt"]
+    # Having chosen again, the old arrival check-in is no longer forced.
+    assert not character.wants_call(registrar, "owzek", "owzek_check_in_6", 48.2)
+
+
+def test_continue_in_n_seconds_wakes_the_god_then(registrar, fake_llm):
+    """The god's own 'continue: owzek in 5 s' gives a wake check-in ending 5 s on.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    assert core.continue_requests("continue: owzek in 5 s, anhes\ncontinue: dolris in 2.5 seconds") == {
+        "owzek": 5.0, "anhes": None, "dolris": 2.5,
+    }
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _check_in(registrar, "owzek_check_in_5", "owzek", 20.0, 0.2)
+    replay = TurnReplay(answers=["I sit on the bench.\ncontinue: owzek in 5 s", "Owzek sits.", "Nothing new."])
+    asyncio.run(core.process_event(registrar, "owzek_check_in_5", replay, session))
+    (alias, span), = _pending_check_ins(registrar, "owzek", after=20.1).items()
+    assert span == pytest.approx((20.2, 25.2))
+    assert character.wants_call(registrar, "owzek", alias, 25.2)

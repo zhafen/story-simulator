@@ -262,6 +262,7 @@ def schedule_next_check_in(
     alias: str | None = None,
     start_time: float | None = None,
     duration: float | None = None,
+    wake: bool = False,
 ) -> str:
     """Give `who` a timed check-in: start_time `now`, duration drawn from U[min, max].
 
@@ -269,7 +270,9 @@ def schedule_next_check_in(
     `<who>_check_in_<n+1>` after the highest n already in the registry
     (a generic description, planned, involving `who`). With `alias`, times that existing check-in
     instead. `start_time`/`duration`, when given (a plan answer's own
-    explicit times), win over `now` and the draw. Writes go through the
+    explicit times), win over `now` and the draw. `wake` marks it asked
+    for (a continue line): a god's model is called there even with nothing
+    new (see `character.wants_call`). Writes go through the
     registrar stamped at the world's current time. Returns the alias.
 
     Components
@@ -299,13 +302,37 @@ def schedule_next_check_in(
             "duration": float(check_in_duration(registrar, who, index) if duration is None else duration),
         }
     })
+    if wake:
+        rows.append({"check_in_attention": {"wake": True}})
     _update_and_export(registrar, yaml.safe_dump({alias: rows}, sort_keys=False), time=_next_time_stamp(registrar))
     return alias
 
 
-# A plan answer's request to keep characters polling: a line
-# `continue: <who>[, <who>...]`, anywhere in the answer, case-insensitive.
+# A request to give characters another check-in: a line
+# `continue: <who>[ in <N> s][, <who>...]`, anywhere in the answer, case-insensitive.
 _CONTINUE_LINE = re.compile(r"^\s*continue:\s*(?P<who>.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+_CONTINUE_ITEM = re.compile(r"^(?P<who>.+?)(?:\s+in\s+(?P<delay>\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?)?$", re.IGNORECASE)
+
+
+def continue_requests(answer: str) -> dict[str, float | None]:
+    """Who a continue line asks to check in again, and after how long (None: at once).
+
+    `continue: owzek in 5 s` gives owzek a check-in ending 5 s from now
+    (e.g. a walk's arrival); a bare `continue: owzek` one after a drawn
+    reaction time. The first request per character wins.
+
+    Components
+    ----------
+    - how: How does a plan answer ask to keep a character polling?
+    - how_parent: story_sim_core_check_ins
+    """
+    requests: dict[str, float | None] = {}
+    for m in _CONTINUE_LINE.finditer(answer or ""):
+        for item in m["who"].split(","):
+            if (parsed := _CONTINUE_ITEM.match(item.strip())) and parsed["who"].strip():
+                delay = parsed["delay"]
+                requests.setdefault(parsed["who"].strip(), float(delay) if delay else None)
+    return requests
 
 
 def continue_characters(answer: str) -> list[str]:
@@ -320,8 +347,7 @@ def continue_characters(answer: str) -> list[str]:
     - how: How does a plan answer ask to keep a character polling?
     - how_parent: story_sim_core_check_ins
     """
-    names = [n.strip() for m in _CONTINUE_LINE.finditer(answer or "") for n in m["who"].split(",")]
-    return list(dict.fromkeys(n for n in names if n))
+    return list(continue_requests(answer))
 
 
 def check_in_timing(registrar: Registrar, alias: str) -> dict:
@@ -384,6 +410,50 @@ def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
         )
         scheduled.append(alias)
     return scheduled
+
+
+def schedule_news_check_ins(registrar: Registrar, session, now: float, current: str | None = None) -> list[str]:
+    """Give each model-driven god something new has reached a check-in at `now`.
+
+    Something new (`character.news`, `now` itself included: speech heard,
+    a contact, someone coming into or leaving sight, an event involving it
+    ending) since its last choice gets it a check-in starting `now` with a
+    drawn reaction time -- so a god mid-walk can change course -- unless it
+    already has a pending check-in due by then (other than `current`, the
+    event being processed; past-due ones don't count). Players are left out: their
+    check-ins always pause and come only from continue lines. Gods that
+    have never chosen are left out too (no baseline to compare with).
+
+    Components
+    ----------
+    - how: How does something new reach an idle or busy god?
+    - how_parent: story_sim_core_check_ins
+    """
+    events = registrar.safe_view_current(["event.start_time", "event.duration"]).to_pandas()
+    states = registrar.safe_view_current("event_state.value").to_pandas()
+    terminal = (
+        set(states[states["event_state.value"].isin(_TERMINAL_EVENT_STATES)]["entity_id.display_alias"])
+        if not states.empty else set()
+    )
+    pending_ends: dict[str, list[float]] = {}
+    if not events.empty:
+        for row in events.dropna(subset=["event.start_time", "event.duration"]).to_dict("records"):
+            alias = row["entity_id.display_alias"]
+            if alias not in terminal and alias != current and (m := _CHECK_IN_ALIAS.match(alias)):
+                pending_ends.setdefault(m["who"], []).append(row["event.start_time"] + row["event.duration"])
+    created = []
+    for who in character.model_characters(session):
+        if registrar.get_entity_id(who) is None or character._object_type(registrar, who) == "player":
+            continue
+        if character.last_choice(registrar, who) is None:
+            continue
+        hi = registrar.safe_view_current("check_in_interval.max", who).to_scalar()
+        due_by = now + (DEFAULT_CHECK_IN_INTERVAL[1] if hi is None else float(hi))
+        if any(now - 1e-9 <= end <= due_by + 1e-9 for end in pending_ends.get(who, [])):
+            continue
+        if character.news(registrar, who, now, inclusive=True):
+            created.append(schedule_next_check_in(registrar, who, now))
+    return created
 
 
 # Session state (which Registrar/save_dir a session is talking to) plus
@@ -734,16 +804,19 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
             f"happen as a result? If so, create it now: one or more new "
             f"event entities (their own start_time/duration/event_state/"
             f"involved_entity) via update_registry. Check-ins are made "
-            f"for you: to keep a character polling, put a line "
-            f"'continue: <character>' (or 'continue: <a>, <b>') in your "
-            f"answer -- code then creates its next check-in, "
-            f"<character>_check_in_<n+1>, planned and involving it, with "
-            f"start_time now and a drawn duration (default U[0.15, 0.25] s, "
-            f"or the character's own check_in_interval). To time a "
-            f"check-in yourself instead (e.g. one that starts after a "
-            f"longer action ends), create it with its own event row. If "
-            f"nothing follows from this, just say so -- no new events "
-            f"needed."
+            f"for you, and a character needn't be kept polling: code gives "
+            f"a god a check-in whenever something new reaches them (speech "
+            f"they hear, a contact, someone coming into or leaving sight, "
+            f"an event involving them ending). When a character starts an "
+            f"action that takes time (e.g. walking somewhere), put a line "
+            f"'continue: <character> in <seconds> s' with how long it takes "
+            f"-- code then creates its next check-in, "
+            f"<character>_check_in_<n+1>, ending then (at the arrival), "
+            f"and it is not polled meanwhile. A bare 'continue: <character>' "
+            f"(or 'continue: <a>, <b>') gives a check-in after a drawn "
+            f"reaction time (default U[0.15, 0.25] s, or the character's "
+            f"own check_in_interval). If nothing follows from this, just "
+            f"say so -- no new events needed."
         ),
         origin="plan_events",
     )
@@ -770,13 +843,19 @@ async def process_event(
 
     A check-in first asks its character's own choice (`character.choose`:
     the player pauses for input, a model-driven god answers through one
-    tool-less call), handed to resolve; a `continue: <itself>` line in
-    that choice keeps it polling like one in plan's answer.
+    tool-less call, but only when something new has reached it or the
+    check-in was asked for -- otherwise `character.CARRIES_ON`, and the
+    check-in completes here with no resolve, no plan and no next check-in),
+    handed to resolve; a `continue: <itself>[ in N s]` line in that choice
+    asks for its next check-in like one in plan's answer.
 
     The other code-side writes: once plan has answered, each character
     its answer names on a `continue:` line gets its next check-in
-    (`continue_characters` -> `schedule_next_check_in`; names that match
-    no entity are skipped), and any check-in it created without timing
+    (`continue_requests` -> `schedule_next_check_in`, ending N s on for
+    `in N s`, e.g. at a walk's arrival, and marked wake when asked for by
+    the chooser itself or with a delay; names that match no entity are
+    skipped), each god something new has reached gets one at once
+    (`schedule_news_check_ins`), and any check-in it created without timing
     gets start_time `end_time` and a drawn duration
     (`schedule_untimed_check_ins`) -- a seeded uniform draw, not a
     judgment call, so it needs no responder either. Each check-in code
@@ -792,19 +871,37 @@ async def process_event(
     _update_and_export(registrar, f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n")
     choice = None
     if m := _CHECK_IN_ALIAS.match(alias):
-        choice = await character.choose(registrar, session, m["who"], alias, end_time, replay)
-    resolve_narration = await resolve_event(alias, replay, end_time, session, choice)
-    plan_narration = await plan_events(alias, replay, session)
-    # A chooser may keep only itself polling.
-    own = [w for w in continue_characters(choice or "") if m and w == m["who"]]
+        choice = await character.choose(
+            registrar, session, m["who"], alias, end_time, replay,
+            write=lambda text: _update_and_export(registrar, text, time=_next_time_stamp(registrar)),
+        )
+    if choice == character.CARRIES_ON:
+        # Nothing new reached this god: no resolve, no plan, no next check-in on its account.
+        _update_and_export(registrar, yaml.safe_dump({alias: [
+            {"event_state": {"value": "complete"}},
+            {"outcome": {"value": f"{m['who']} carries on; nothing new reached them."}},
+        ]}, sort_keys=False), time=_next_time_stamp(registrar))
+        resolve_narration, plan_narration = choice, ""
+        requests: dict[str, float | None] = {}
+        own: dict[str, float | None] = {}
+    else:
+        resolve_narration = await resolve_event(alias, replay, end_time, session, choice)
+        plan_narration = await plan_events(alias, replay, session)
+        requests = continue_requests(plan_narration)
+        # A chooser may keep only itself polling, and plan's timing for it wins.
+        own = {w: d for w, d in continue_requests(choice or "").items() if m and w == m["who"]}
+        for who, delay in own.items():
+            requests.setdefault(who, delay)
+    # Asked for (the chooser's own line, or a long action's end): the model is called there.
     created = [
-        schedule_next_check_in(registrar, who, end_time)
-        for who in dict.fromkeys([*continue_characters(plan_narration), *own])
+        schedule_next_check_in(registrar, who, end_time, duration=delay, wake=who in own or delay is not None)
+        for who, delay in requests.items()
         if registrar.get_entity_id(who) is not None
     ]
     timed = schedule_untimed_check_ins(registrar, end_time)
+    news = schedule_news_check_ins(registrar, session, end_time, current=alias)
     if scheduled is not None:
-        scheduled.extend(check_in_timing(registrar, a) for a in [*created, *timed])
+        scheduled.extend(check_in_timing(registrar, a) for a in [*created, *timed, *news])
     return resolve_narration, plan_narration
 
 

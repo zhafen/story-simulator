@@ -409,6 +409,36 @@ physics_components:
             value:
                 description: The material entity this entity is made of.
                 type: entity_ref
+    equipment:
+        - description: >
+            Marks the owning entity as something a character fights with: a
+            weapon, a shield, or the character's own body (unarmed). A
+            current-value fact, so taking it up or putting it down adds a
+            new row. A character's attack distance at a moment is that of
+            the held weapon equipped to them, else of their own body's row.
+        - component_type
+        - field:
+            distance:
+                description: Attack distance, in metres. A strike's travel
+                    and its reach are the same number, D in
+                    docs/combat/rules.md. Null for something not used to
+                    strike, such as a shield.
+                type: float
+                nullable: true
+                units: meters
+            equipped_to:
+                description: Alias of the character it is equipped to, or
+                    null when nobody has it equipped.
+                type: str
+                nullable: true
+            time:
+                description: World time (seconds since world creation) this
+                    row holds from. Flagged time_dimension so the row with
+                    the highest time is the current one.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     character_energy:
         - description: A character's two energy pools in a fight (see
             docs/combat/rules.md and docs/combat/jumping_movement.md). `store`

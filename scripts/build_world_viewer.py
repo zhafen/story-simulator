@@ -534,6 +534,27 @@ def energy_rows(history: dict[str, list[dict]]) -> dict[str, list[list]]:
     return out
 
 
+def equipment_rows(history: dict[str, list[dict]]) -> dict[str, list[list]]:
+    """Return each entity's `equipment` rows as [time, distance, equipped_to], sorted on time.
+
+    A row with no time sorts first (it holds from the start). Rows tied on
+    time keep the export's write order, so the later (corrected) one wins.
+
+    Components
+    ----------
+    - how: How does the scene show the attack distance of the weapon in hand at the slider's time?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    num = lambda v: None if v is None else float(v)
+    out = {}
+    for a, rs in history.items():
+        rows = [[num(c.get("time")), num(c.get("distance")), c.get("equipped_to")]
+                for r in rs if isinstance(c := r.get("equipment"), dict)]
+        if rows:
+            out[a] = sorted(rows, key=lambda r: -1e18 if r[0] is None else r[0])
+    return out
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
     """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
 
@@ -605,9 +626,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
+    kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
-            "energy": energy_rows(split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]), **timeline(save_dir, world, items0, enc)}
+            "energy": energy_rows(kept), "equipment": equipment_rows(kept), **timeline(save_dir, world, items0, enc)}
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:

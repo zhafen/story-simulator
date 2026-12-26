@@ -126,18 +126,19 @@ spans the body's 1.8 m, so the contact's height lifts it up the sprite), its
 area growing with the strike's energy (radius 10 map px at 100 J, about 14 at
 200 J); and each fighter struck flashes white, stronger with the binding
 energy they lost (faint at about 19 J, near full at about 112 J).
-Two thin rings on the ground around the player's feet (the fighter whose id
-is `player`) show their strike reach, centre to centre as the bout uses it:
-kick 1.05 m (brass, solid; 0.9 m leg travel plus the opponent's 0.15 m
-half-depth) and punch 0.85 m (cream, dashed; 0.7 m plus 0.15 m). A dotted line
+One thin ring on the ground around the player's feet (the fighter whose id
+is `player`) shows their attack distance at the slider's time, centre to
+centre, read from the save's `equipment` rows: the held weapon equipped to
+them (the longest, if several), else their own body's unarmed row. A dotted line
 joins the player's feet to whatever the selection box is on (tap an entity
 on the map, or open `#entity_id`): a fighter's feet as they move, anything
 else at its position. With nothing selected (or the player) there is no
 line and no gap row in the legend. The legend under the map, not the drawing,
-carries their numbers, so no label ever overlaps another: the two reaches, the
-gap and how long the player would take to close to kick range moving forward
+carries their numbers, so no label ever overlaps another: the attack distance
+and its weapon, the
+gap and how long the player would take to close to that distance moving forward
 as fast as possible, in seconds and in 0.2 s polls (e.g. "gap to Owzek 1.75 m · 0.31 s
-(1.6 polls) to kick range"), or "in kick range". When the sprites cover most
+(1.6 polls) to attack distance"), or "in attack distance". When the sprites cover most
 of the line, it is drawn offset to the side (screen-left) with thin leaders
 back to each fighter's feet. Fastest forward is the agreed jump model with the
 whole store going forward (docs/combat/jumping_movement.md, "Agreed model
@@ -146,7 +147,7 @@ whole store going forward (docs/combat/jumping_movement.md, "Agreed model
 again at every landing; everything else in the store goes into forward speed,
 v = √(v² + 2·spare/m), starting from the store at the slider's time and the
 player's current speed toward the opponent, with the store refilling at 900 W
-(capped at 300 J) in the air. From rest on a full store the first hop goes
+(capped at its capacity) in the air. From rest on a full store the first hop goes
 about 2.73 m/s. Both are drawn under the sprites.
 In this projection a ground circle is an ellipse on screen, cos 40° as deep
 as it is wide. The map's scale label (east-west) sits at the top left.

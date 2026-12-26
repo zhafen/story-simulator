@@ -3,18 +3,8 @@
 # and four player agents, each a separate `claude -p`/codex invocation, play
 # through an orchestrator and a single `glass` CLI over an embedded SQLite
 # store. Paths in descriptions are relative to that repository. Nothing here
-# is selected: these are candidates for the user to choose from.
-
-story_sim_aog_lessons:
-    - description: >
-          What agents-of-glass learned running five model players through
-          long campaigns: which state to make hard, how small to keep the
-          tool surface, how to hand turns between players, how to make
-          scenes end, and how to keep prose specific and in distinct
-          voices. Sources: README.md, docs/principles/, docs/design/, and
-          its root-level problem briefs and ledgers.
-    - how: How can a table of model players run a long campaign without drifting, stalling or bloating?
-    - how_parent: story_sim_agent_play
+# is selected: these are candidates for the user to choose from. Each group
+# sits under the question of ours it speaks to, not under one "lessons" node.
 
 # ---------------------------------------------------------------------------
 # Hard state vs prose
@@ -23,7 +13,7 @@ story_sim_aog_lessons:
 story_sim_aog_hard_state_choice:
     - description: Which facts are stored as structured state and which are left in narration.
     - how: How is the choice made between storing a fact and leaving the fact in narration?
-    - how_parent: story_sim_aog_lessons
+    - how_parent: story_sim_domain_model
 
 story_sim_aog_codify_only_what_drifts:
     - description: >
@@ -86,7 +76,7 @@ story_sim_aog_events_inlined:
 story_sim_aog_tool_surface:
     - description: How the commands offered to a model player are kept few enough to be used correctly.
     - how: How is the set of commands a model player sees kept usable?
-    - how_parent: story_sim_aog_lessons
+    - how_parent: story_sim_ai_game_master_interface
 
 story_sim_aog_single_cli_contract:
     - description: >
@@ -129,7 +119,7 @@ story_sim_aog_subtract_not_add:
 story_sim_aog_turn_handoff:
     - description: How a turn is bounded and when play passes to a different player.
     - how: How is a turn bounded, and when does play pass to someone else?
-    - how_parent: story_sim_aog_lessons
+    - how_parent: story_sim_agent_play
 
 story_sim_aog_minimize_actor_transitions:
     - description: >
@@ -187,7 +177,7 @@ story_sim_aog_scene_closure:
           continuing; prompting alone does not fix it
           (docs/design/scene-ending.md). We have no closure mechanism yet.
     - how: How is a scene made to land instead of gaining one more twist?
-    - how_parent: story_sim_aog_lessons
+    - how_parent: story_sim_event_driven_simulation
 
 story_sim_aog_declared_end_and_budget:
     - description: >
@@ -230,7 +220,7 @@ story_sim_aog_closer_vote:
 story_sim_aog_prose_and_voice:
     - description: How narration stays specific to the setting and each player keeps a distinct voice over many turns.
     - how: How does narration stay specific, and each player distinct, over hundreds of turns?
-    - how_parent: story_sim_aog_lessons
+    - how_parent: story_sim_ai_judgment
 
 story_sim_aog_resist_generic_drift:
     - description: >
@@ -265,6 +255,6 @@ story_sim_aog_guard_ledger:
           (relocate, keep, drop); a guard is dropped only when an upstream
           fix removes its cause, and a fresh campaign checks whether the
           failure returns (prompt-guard-ledger.md, PROMPT-OVERHAUL-PLAN.md).
-    - solution: story_sim_aog_prose_and_voice
+    - solution: story_sim_verification
     - how: How are prompt warnings tracked so a warning can be removed once the underlying cause is fixed?
-    - how_parent: story_sim_aog_prose_and_voice
+    - how_parent: story_sim_verification

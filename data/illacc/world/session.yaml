@@ -372,13 +372,6 @@ allsides_spell_water_sculptor_water_laser:
 anhes:
 - speech:
     heard_by: player owzek dolris instes
-    start_time: 264.3854
-    text: I will take the next bout. It sits well with what I am looking for — a strike
-      is a way of asking where a thing can break, and I would rather test that than
-      guess at it.
-    thread: main
-- speech:
-    heard_by: player owzek dolris instes
     start_time: 264.6044
     text: 'A thread, then — a cord, if the ground has sports to lend. It is the weapon
       I already carry, and it does what I look for: it joins two things, and the bout
@@ -391,17 +384,20 @@ anhes:
     text: The end I hold is the knot end — the loop I have wound through itself, not
       the free end. That is the end that bears the joining, so write that one.
     thread: main
-- position:
-    time: 264.6044
-    x: -6.975
-    y: 0.0
-    z: 0.0
 - speech:
-    duration: 2.444
-    heard: In
-    heard_by: owzek dolris instes player
-    start_time: 33.3337
-    text: Instes first, then Owzek. One thread at a time.
+    heard_by: player owzek
+    start_time: 291.4971
+    text: Then the debt is written and I'll hold you to it as I hold this — but I'll
+      ask the ground first, and only if it is bare will I hand my loop in as the cord.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek dolris instes
+    start_time: 264.3854
+    text: I will take the next bout. It sits well with what I am looking for — a strike
+      is a way of asking where a thing can break, and I would rather test that than
+      guess at it.
+    thread: main
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7786
@@ -409,10 +405,23 @@ anhes:
       nothing to spare, my own loop will serve as the tell, and I will ask after a
       cord on the way.
     thread: main
-- velocity:
-    time: 264.6044
-    x: -0.5269
-    y: 1.2971
+- speech:
+    heard_by: player owzek
+    start_time: 291.4972
+    text: Player — if the ground lends a cord, tell me its length before I set the
+      knot end; a cord too short tells nothing.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.444
+    heard: In
+    heard_by: owzek dolris instes player
+    start_time: 33.3337
+    text: Instes first, then Owzek. One thread at a time.
+- position:
+    time: 291.497
+    x: -1.5
+    y: 32.5
     z: 0.0
 - speech:
     duration: 14.444
@@ -423,6 +432,11 @@ anhes:
       not anyone''s room. Floating tablets, one for each question, each tied by a
       thread of light to the ones it hangs on, so nothing is hidden and any thread
       can be followed back to where it started.'
+- velocity:
+    time: 291.497
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.889
     heard: Then
@@ -2491,11 +2505,40 @@ anhes_check_in_30:
     value: 'anhes''s check-in 30: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_31:
-- event_state:
-    time: 264.7784
-    value: planned
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 290.4970 s (world 291.4970 s), Anhes''s check-in, on arriving
+      by the bench at the sparring ground''s south edge (x -1.5000, y 32.5000, north
+      of the bench, 1.0 m west of the player, who is taking up the steel cane and
+      strapping on the steel shield; Owzek 2.0 m east of him at the bench; the rawhide
+      cord lies on the bench), having received Owzek''s message on the way (t = 288.5873
+      s): Anhes turns his left wrist toward Owzek and lets the loop of gold thread
+      show against his palm. At t = 290.4971 s (world 291.4971 s) he sends, in the
+      main thread (instant proximity text chat: no syllables, no duration): "Then
+      the debt is written and I''ll hold you to it as I hold this — but I''ll ask
+      the ground first, and only if it is bare will I hand my loop in as the cord."
+      and at t = 290.4972 s, to the player: "Player — if the ground lends a cord,
+      tell me its length before I set the knot end; a cord too short tells nothing."
+      Both are received by the player (1.0 m) and Owzek (2.0 m); Dolris and Instes
+      (about 34-36 m away, by the row) are beyond the strict 20 m earshot. He stops
+      where he arrived, north of the bench, in the player''s sight. He has not yet
+      taken up the cord on the bench.'
+- pending_resolution:
+    answers: '["I turn my left wrist toward Owzek''s direction and let the loop of
+      gold thread show against my palm. \"Then the debt is written and I''ll hold
+      you to it as I hold this \u2014 but I''ll ask the ground first, and only if
+      it is bare will I hand my loop in as the cord.\" I am already walking, keeping
+      to the bench''s north side so I stay in the player''s sight. \"Player \u2014
+      if the ground lends a cord, tell me its length before I set the knot end; a
+      cord too short tells nothing.\"", "anhes_check_in_31 resolved: arrival, two
+      speech rows heard by player and owzek; cord not yet taken."]'
+    is_checkpoint: false
+    time: 291.497
 - description:
     time: 264.7784
     value: 'Anhes''s thirty-first check-in in the sparring bout: on arriving by the
@@ -2505,6 +2548,9 @@ anhes_check_in_31:
 - event:
     duration: 26.8927
     start_time: 264.6043
+- event_state:
+    time: 291.497
+    value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_32:
@@ -3133,10 +3179,10 @@ anhes_gold_thread:
     y: 262.5
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 0.01
     y: 511.0
     z: 0.01
-    time: 0.0
 - description:
     time: 0.0
     value: 'Anhes''s gold thread: one unbroken gold thread tied to the debt shelf
@@ -3351,10 +3397,10 @@ commons_table:
     y: 0.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 1.2
     y: 1.2
     z: 0.75
-    time: 0.0
 - description:
     time: 0.0
     value: 'The commons table: a square white table for four, 1.2 m on a side and
@@ -3369,10 +3415,10 @@ council_slate_wall:
     y: 0.0
     z: 1.0
 - dimensions:
+    time: 167.6697
     x: 0.05
     y: 18.0
     z: 1.2
-    time: 167.6697
 - description:
     time: 204.0
     value: 'The Open Slate (council_slate_wall): The council slate wall: Owzek''s
@@ -3409,17 +3455,17 @@ dolris:
       I have seen it break.
     thread: main
 - speech:
-    heard_by: player anhes owzek instes
-    start_time: 264.6122
-    text: Anhes, before you throw, tell me which end of the cord you mean to hold
-      — I want to write it on the tag before we see what it does.
-    thread: main
-- speech:
     duration: 4.222
     heard_by: owzek instes anhes player
     start_time: 28.7113
     text: Then I'll leave the tag on that debt blank until you've talked. I can't
       weigh it yet.
+- speech:
+    heard_by: player anhes owzek instes
+    start_time: 264.6122
+    text: Anhes, before you throw, tell me which end of the cord you mean to hold
+      — I want to write it on the tag before we see what it does.
+    thread: main
 - position:
     time: 264.6122
     x: -6.975
@@ -6324,10 +6370,10 @@ dolris_debt_tag:
     y: 7.02
     z: 0.9
 - dimensions:
+    time: 0.0
     x: 0.06
     y: 0.01
     z: 0.1
-    time: 0.0
 - description:
     time: 0.0
     value: Dolris's blank tag, hung on the front of the debt shelf in Owzek's counting-house.
@@ -6517,10 +6563,10 @@ dolris_weighing_stone:
     y: -3.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 2.0
     y: 2.0
     z: 0.4
-    time: 0.0
 - description:
     time: 0.0
     value: 'Dolris''s weighing stone: a flat round stone 2 m across and 0.4 m high,
@@ -6670,10 +6716,10 @@ how_tree:
     y: -1.0
     z: 0.0
 - dimensions:
+    time: 164.8261
     x: 5.0
     y: 5.0
     z: 4.0
-    time: 164.8261
 - description:
     time: 239.0
     value: 'The How Tree (how_tree): Dolris''s how tree on the commons, 2 m north
@@ -6719,17 +6765,17 @@ illacc:
 instes:
 - speech:
     heard_by: player anhes dolris owzek
-    start_time: 264.6284
-    text: Whatever the cord teaches, send me the worn stretches of it along with the
-      broken stances — a cord that fails leaves a better beam than one that holds.
-    thread: main
-- speech:
-    heard_by: player anhes dolris owzek
     start_time: 264.416
     text: Whoever spars next, I will want the old beams of the bout after it — the
       broken stances, the wasted strikes — sent to my salvage yard and not swept away.
       A strike's worth is what it teaches when it fails, and I can gnaw that into
       something new.
+    thread: main
+- speech:
+    heard_by: player anhes dolris owzek
+    start_time: 264.6284
+    text: Whatever the cord teaches, send me the worn stretches of it along with the
+      broken stances — a cord that fails leaves a better beam than one that holds.
     thread: main
 - speech:
     duration: 6.889
@@ -9425,10 +9471,10 @@ instes_mixing_trough:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.5
     y: 1.2
     z: 0.4
-    time: 0.0
 - description:
     time: 0.0
     value: 'The Mixing Trough: 1.2 by 0.5 m and 0.4 m high, beside the south-east
@@ -9447,10 +9493,10 @@ instes_mound:
     value: 'The Mound: a round earth spire in the centre of Instes''s room, 1.4 m
       wide and 2.2 m high, brown with dark tunnel holes. The structure she keeps alive.'
 - dimensions:
+    time: 0.0
     x: 1.4
     y: 1.4
     z: 2.2
-    time: 0.0
 - position:
     time: 0.0
     x: 13.0
@@ -9535,10 +9581,10 @@ instes_room:
 - object:
     type: place
 - dimensions:
+    time: 0.0
     x: 6.0
     y: 6.93
     z: 1.2
-    time: 0.0
 - description:
     time: 0.0
     value: 'Instes''s room in Relere: a hexagon 6 m across flat to flat (about 3.5
@@ -9556,10 +9602,10 @@ instes_salvage_stack:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 1.6
     y: 0.8
     z: 0.6
-    time: 0.0
 - description:
     time: 0.0
     value: 'The Salvage Stack: old beams laid flat against the north wall of Instes''s
@@ -9579,10 +9625,10 @@ instes_salvage_yard:
     y: 389.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 10.0
     y: 10.0
     z: 0.05
-    time: 0.0
 - description:
     time: 0.0
     value: 'Instes''s salvage yard: a square of bare earth 10 m across, just east
@@ -9592,10 +9638,10 @@ instes_scaffold:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.6
     y: 1.5
     z: 2.0
-    time: 0.0
 - description:
     time: 0.0
     value: 'The Scaffold: an open frame against the east wall of Instes''s room, 1.5
@@ -9615,10 +9661,10 @@ instes_sleeping_hollow:
       of Instes''s room, 1.9 by 0.9 m and 0.2 m high, with a green pillow. She rests
       inside the work.'
 - dimensions:
+    time: 0.0
     x: 1.9
     y: 0.9
     z: 0.2
-    time: 0.0
 - position:
     time: 0.0
     x: 12.5
@@ -9690,10 +9736,10 @@ owzek:
     start_time: 3.8
     text: That's two from you. I owe you one more, and I'll pay it.
 - dimensions:
+    time: 1.0
     x: 0.45
     y: 0.3
     z: 1.8
-    time: 1.0
     z_offset: -1.0
 - speech:
     duration: 6.667
@@ -14301,10 +14347,10 @@ owzek_counting_house:
 - object:
     type: place
 - dimensions:
+    time: 0.0
     x: 6.0
     y: 18.0
     z: 3.5
-    time: 0.0
 - position:
     time: 0.0
     x: -13.0
@@ -14523,10 +14569,10 @@ owzek_debt_shelf:
     y: 6.8
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 1.5
     y: 0.4
     z: 1.2
-    time: 0.0
 - description:
     time: 0.0
     value: 'The debt shelf: a plain white-plank shelf 1.5 m wide, 0.4 m deep and 1.2
@@ -14540,10 +14586,10 @@ owzek_ledger_desk:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 1.5
     y: 3.0
     z: 0.9
-    time: 0.0
 - position:
     time: 0.0
     x: -13.0
@@ -14665,10 +14711,10 @@ owzek_shelf_anhes:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 6.75
     z: 2.0
-    time: 0.0
 - position:
     time: 0.0
     x: -10.375
@@ -14756,10 +14802,10 @@ owzek_shelf_dolris:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 6.75
     z: 2.0
-    time: 0.0
 - position:
     time: 0.0
     x: -10.375
@@ -14847,10 +14893,10 @@ owzek_shelf_instes:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 6.75
     z: 2.0
-    time: 0.0
 - position:
     time: 0.0
     x: -15.625
@@ -14938,10 +14984,10 @@ owzek_shelf_owzek:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 6.75
     z: 2.0
-    time: 0.0
 - position:
     time: 0.0
     x: -15.625
@@ -15029,10 +15075,10 @@ owzek_sign:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 0.2
     z: 0.5
-    time: 0.0
 - position:
     time: 0.0
     x: -11.125
@@ -15050,10 +15096,10 @@ owzek_stool:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 0.75
     z: 0.5
-    time: 0.0
 - position:
     time: 0.0
     x: -14.125
@@ -15076,10 +15122,10 @@ owzek_strongbox:
 - object:
     type: object
 - dimensions:
+    time: 0.0
     x: 0.75
     y: 0.75
     z: 0.6
-    time: 0.0
 - position:
     time: 0.0
     x: -11.875
@@ -15109,6 +15155,11 @@ player:
     x: 0.0
     y: 39.91
     z: 0.45
+- position:
+    time: 290.3958
+    x: -0.5
+    y: 32.5
+    z: 1.0
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5378
@@ -15117,22 +15168,22 @@ player:
       bout will be with weapons.
     thread: main
 - speech:
+    duration: 0.444
+    heard_by: owzek dolris instes anhes
+    start_time: 6.1221
+    text: pause
+- speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5379
     text: And one thing that you should keep in mind is that sharp weapons don't make
       a difference. Because of the way that the energy is distributed. So feel free
       just to choose whatever weapon you want.
     thread: main
-- speech:
-    duration: 0.444
-    heard_by: owzek dolris instes anhes
-    start_time: 6.1221
-    text: pause
-- position:
-    time: 264.5379
-    x: -6.975
-    y: 1.2
-    z: 1.0
+- velocity:
+    time: 290.3958
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.1748
@@ -15140,11 +15191,6 @@ player:
       Who would like to be the next combatant? Owzek, I think it's time for you probably
       to have a break.
     thread: main
-- velocity:
-    time: 264.5379
-    x: -0.305
-    y: 1.3664
-    z: 0.0
 - speech:
     duration: 16.0
     heard_by: owzek dolris instes anhes
@@ -15154,10 +15200,10 @@ player:
       I'd like to stop and talk for a second. Is that okay? Owzek, if you'd like hit
       me a couple times to even things out before talking, you can.
 - dimensions:
+    time: 1.0
     x: 0.45
     y: 0.3
     z: 1.8
-    time: 1.0
     z_offset: -1.0
 - speech:
     duration: 40.889
@@ -19122,12 +19168,36 @@ player_check_in_56:
 player_check_in_57:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At bout t = 289.3958 s (world 290.3958 s), the player''s check-in, on
+      arriving by the bench at the sparring ground''s south edge (x -0.5000, y 32.5000,
+      facing north), Owzek waiting at the bench (x 0.5000) and Anhes about 1.1 s behind
+      on the path; Owzek''s message at t = 288.5873 s reached them on the way. The
+      player''s choice: a cane and a shield, "like sword and shield, but cane instead".
+      The world soul builds three things on the bench, lent by the sparring ground,
+      which Instes keeps: a solid steel cane (sparring_cane, 0.9 m long, 3.0 cm across,
+      5.0 kg); a round steel shield (sparring_shield, 0.6 m across, 1.5 mm thick,
+      3.3 kg, leather grip strap); and the rawhide cord Anhes asked for (sparring_cord,
+      1.5 m, 0.15 kg, a knotted loop at one end), left lying on the bench. From t
+      = 289.3958 s the player takes the cane in their right hand and slides the shield
+      onto their left arm, cinching the strap: about 4 s, done at t = 293.3958 s (world
+      294.3958 s), when their next check-in is. They say nothing aloud. They stay
+      where they arrived (x -0.5000, y 32.5000). The bout has not started.'
+- pending_resolution:
+    answers: '["The player chooses a cane and a shield, \"like sword and shield, but
+      cane instead\": they take a steel cane in the right hand and a round steel shield
+      on the left arm. They say nothing aloud.", "player_check_in_57 resolved: cane,
+      shield and cord built on the bench; the player arms (cane right hand, shield
+      left arm) over 4 s; arrival position written."]'
+    is_checkpoint: false
+    time: 290.39579999999995
 - event:
     duration: 25.8581
     start_time: 264.5377
 - event_state:
-    time: 264.5377
-    value: planned
+    time: 290.39579999999995
+    value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
 - description:
@@ -19137,6 +19207,25 @@ player_check_in_57:
       t = 289.3958 s (world 290.3958 s), after walking there from the row by the Open
       Slate. Folded into the walk: the player keeps walking and is asked again only
       on arrival, or earlier if someone addresses them on the way.'
+player_check_in_58:
+- event:
+    duration: 4.0
+    start_time: 290.39579999999995
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 294.39579999999995
+- object:
+    type: event
+- description:
+    time: 290.39579999999995
+    value: 'player''s check-in 58: player takes in the surroundings and may act.'
+- event_state:
+    time: 290.39579999999995
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
 player_check_in_6:
 - object:
     type: event
@@ -19354,10 +19443,10 @@ relere_commons:
     y: 0.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 20.0
     y: 20.0
     z: 0.0
-    time: 0.0
 - description:
     time: 265.0
     value: 'The commons: an open square of Relere''s white floor, 20 m on a side,
@@ -19377,10 +19466,10 @@ relere_great_tablet:
     y: 550.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 500.0
     y: 60.0
     z: 720.0
-    time: 0.0
 - description:
     time: 0.0
     value: 'The great tablet: one enormous upright slab of grey stone, 500 m wide,
@@ -19416,10 +19505,10 @@ relere_reading_ground:
     y: 389.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 30.0
     y: 30.0
     z: 0.05
-    time: 0.0
 - description:
     time: 0.0
     value: 'The reading ground: an open square of pale stone 30 m across on the path,
@@ -19443,10 +19532,10 @@ relere_sparring_ground:
     y: 40.0
     z: 0.0
 - dimensions:
+    time: 1.0
     x: 14.0
     y: 14.0
     z: 0.0
-    time: 1.0
 relere_tower_path:
 - object:
     type: place
@@ -19456,10 +19545,10 @@ relere_tower_path:
     y: 268.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 2.0
     y: 500.0
     z: 0.02
-    time: 0.0
 - description:
     time: 0.0
     value: 'The path to the Towers: a straight path of pale stone 2 m wide, running
@@ -19474,10 +19563,10 @@ relere_towers:
     y: 520.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 315.175
     y: 4.0
     z: 510.1
-    time: 0.0
 - description:
     time: 0.0
     value: 'The Towers: Relere''s major source of magic, three flat stone tablets
@@ -19494,6 +19583,7 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 294.39579999999995
 - world_clock: 264.41589999999997
 - world_clock: 264.63539999999995
 - world_clock: 264.3853
@@ -19503,7 +19593,9 @@ simulation_clock:
 - world_clock: 264.4036
 - world_clock: 289.5872
 - world_clock: 264.5377
+- world_clock: 290.39579999999995
 - world_clock: 264.62829999999997
+- world_clock: 291.497
 - world_clock: 264.3579
 - world_clock: 264.60429999999997
 - world_clock: 203.1095
@@ -19638,6 +19730,72 @@ sparring_bout:
 - involved_entity: anhes
 - involved_entity: dolris
 - involved_entity: instes
+sparring_cane:
+- mass: 1.83
+- object:
+    type: weapon
+- dimensions:
+    time: 294.39579999999995
+    x: 0.33
+    y: 0.03
+    z: 0.03
+- made_of: steel
+- description:
+    time: 294.39579999999995
+    value: A short cane, a baton of solid steel, 0.33 m long and 3.0 cm across (a
+      comfortable full grip), 1.83 kg; a full 300 J swing lands in about 0.199 s.
+      Lent by the sparring ground for the bout, which Instes keeps. Built by the world
+      soul at the bench by the sparring ground's south edge at world 290.3958 s (first
+      written as 0.9 m and 5.0 kg, corrected to its final size); taken up by the player
+      in their right hand.
+- mass: 5.0
+- position:
+    time: 294.3958
+    x: -0.2
+    y: 32.75
+    z: 0.85
+sparring_cord:
+- object:
+    type: weapon
+- made_of: leather
+- mass: 0.15
+- dimensions:
+    time: 290.39579999999995
+    x: 1.5
+    y: 0.01
+    z: 0.01
+- description:
+    time: 290.39579999999995
+    value: A rawhide cord, 1.5 m long, 0.15 kg, with a knotted loop at one end (the
+      knot end). Lent by the sparring ground for the bout, which Instes keeps, as
+      the cord Anhes asked the ground to lend. Built by the world soul at world 290.3958
+      s, lying on the bench by the sparring ground's south edge.
+- position:
+    time: 290.3958
+    x: 0.2
+    y: 32.2
+    z: 0.45
+sparring_shield:
+- object:
+    type: weapon
+- made_of: steel
+- mass: 3.3
+- dimensions:
+    time: 290.39579999999995
+    x: 0.0015
+    y: 0.6
+    z: 0.6
+- description:
+    time: 290.39579999999995
+    value: A round shield, a steel plate 0.6 m across and 1.5 mm thick, 3.3 kg, with
+      a leather grip strap across its back. Lent by the sparring ground for the bout,
+      which Instes keeps. Built by the world soul at the bench by the sparring ground's
+      south edge at world 290.3958 s; strapped onto the player's left arm.
+- position:
+    time: 294.3958
+    x: -0.8
+    y: 32.75
+    z: 0.7
 steel:
 - object:
     type: material
@@ -19667,10 +19825,10 @@ towers_emc2p:
     y: 520.0
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 4.0
     z: 305.35
-    time: 0.0
 - description:
     time: 0.0
     value: 'The oldest Tower (emc2p): the bottom tablet of the Towers, a flat slab
@@ -19694,10 +19852,10 @@ towers_emc2p_floor_1:
     y: 516.5
     z: -0.5
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 1 of the oldest Tower: its ground floor, a stone gallery along the
@@ -19717,10 +19875,10 @@ towers_emc2p_floor_2:
     y: 516.5
     z: 28.6
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 2 of the oldest Tower: its second floor, a stone gallery along the
@@ -19739,10 +19897,10 @@ towers_emc2p_floor_3:
     y: 516.5
     z: 94.15
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 3 of the oldest Tower: its third floor, a stone gallery along the
@@ -19761,10 +19919,10 @@ towers_emc2p_floor_4:
     y: 516.5
     z: 165.1
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 4 of the oldest Tower: its fourth floor, a stone gallery along the
@@ -19783,10 +19941,10 @@ towers_emc2p_floor_5:
     y: 516.5
     z: 213.85
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 5 of the oldest Tower: its fifth floor, a stone gallery along the
@@ -19805,10 +19963,10 @@ towers_emc2p_floor_6:
     y: 516.5
     z: 233.8
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 6 of the oldest Tower: its sixth floor, a stone gallery along the
@@ -19827,10 +19985,10 @@ towers_emc2p_floor_7:
     y: 516.5
     z: 272.3
 - dimensions:
+    time: 0.0
     x: 60.775
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 7 of the oldest Tower: its seventh floor, a stone gallery along
@@ -19849,10 +20007,10 @@ towers_emc2p_stair:
     y: 517.5
     z: 0.0
 - dimensions:
+    time: 0.0
     x: 7.5
     y: 5.0
     z: 305.35
-    time: 0.0
 - description:
     time: 0.0
     value: 'Stair of the oldest Tower: a switchback stair of stone cut against the
@@ -19872,10 +20030,10 @@ towers_iacs:
     y: 520.0
     z: 305.35
 - dimensions:
+    time: 0.0
     x: 132.075
     y: 4.0
     z: 204.75
-    time: 0.0
 - description:
     time: 0.0
     value: 'The iacs Tower (iacs): one of the two upper tablets, standing on the oldest
@@ -19899,10 +20057,10 @@ towers_iacs_floor_1:
     y: 516.5
     z: 304.85
 - dimensions:
+    time: 0.0
     x: 133.075
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 1 of the iacs Tower: its ground floor, a stone gallery along the
@@ -19922,10 +20080,10 @@ towers_iacs_floor_2:
     y: 516.5
     z: 344.1
 - dimensions:
+    time: 0.0
     x: 133.075
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 2 of the iacs Tower: its second floor, a stone gallery along the
@@ -19944,10 +20102,10 @@ towers_iacs_floor_3:
     y: 516.5
     z: 389.05
 - dimensions:
+    time: 0.0
     x: 133.075
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 3 of the iacs Tower: its third floor, a stone gallery along the
@@ -19966,10 +20124,10 @@ towers_iacs_floor_4:
     y: 516.5
     z: 430.6
 - dimensions:
+    time: 0.0
     x: 133.075
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 4 of the iacs Tower: its fourth floor, a stone gallery along the
@@ -19988,10 +20146,10 @@ towers_iacs_floor_5:
     y: 516.5
     z: 472.2
 - dimensions:
+    time: 0.0
     x: 133.075
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 5 of the iacs Tower: its fifth floor, a stone gallery along the
@@ -20010,10 +20168,10 @@ towers_iacs_stair:
     y: 517.5
     z: 305.35
 - dimensions:
+    time: 0.0
     x: 7.5
     y: 5.0
     z: 167.35
-    time: 0.0
 - description:
     time: 0.0
     value: 'Stair of the iacs Tower: a switchback stair of stone cut against the great
@@ -20032,10 +20190,10 @@ towers_story_simulator:
     y: 520.0
     z: 305.35
 - dimensions:
+    time: 0.0
     x: 181.1
     y: 4.0
     z: 112.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'The story-simulator Tower (story-simulator): one of the two upper tablets,
@@ -20060,10 +20218,10 @@ towers_story_simulator_floor_1:
     y: 516.5
     z: 304.85
 - dimensions:
+    time: 0.0
     x: 182.1
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 1 of the story-simulator Tower: its ground floor, a stone gallery
@@ -20083,10 +20241,10 @@ towers_story_simulator_floor_2:
     y: 516.5
     z: 326.0
 - dimensions:
+    time: 0.0
     x: 182.1
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 2 of the story-simulator Tower: its second floor, a stone gallery
@@ -20105,10 +20263,10 @@ towers_story_simulator_floor_3:
     y: 516.5
     z: 368.5
 - dimensions:
+    time: 0.0
     x: 182.1
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 3 of the story-simulator Tower: its third floor, a stone gallery
@@ -20127,10 +20285,10 @@ towers_story_simulator_floor_4:
     y: 516.5
     z: 388.9
 - dimensions:
+    time: 0.0
     x: 182.1
     y: 3.0
     z: 0.5
-    time: 0.0
 - description:
     time: 0.0
     value: 'Floor 4 of the story-simulator Tower: its fourth floor, a stone gallery
@@ -20150,10 +20308,10 @@ towers_story_simulator_stair:
     y: 517.5
     z: 305.35
 - dimensions:
+    time: 0.0
     x: 7.5
     y: 5.0
     z: 84.05
-    time: 0.0
 - description:
     time: 0.0
     value: 'Stair of the story-simulator Tower: a switchback stair of stone cut against

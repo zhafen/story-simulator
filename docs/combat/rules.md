@@ -114,10 +114,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   restitution is e = √(φ_1·e_1² + φ_2·e_2²). E.g. steel on a body: the body
   stores φ ≈ 0.99 of W_c and absorbs ≈ 0.90·W_c; the steel absorbs ≈ 0.003·W_c.
 - Weapon strikes use the same strike rule, with moving mass = whole arm (3.75 kg)
-  + weapon. Weapons are swung by default: the striking point travels D = 0.7 m +
-  the weapon's length. Thrusting weapons (spears, rapiers, not canes) keep
-  D = 0.7 m (2026-12-26). E.g. a solid steel cane 3 cm across, 0.33 m, 1.83 kg:
-  a 300 J swing lands in T ≈ 0.199 s, just under one poll.
+  + weapon. A strike's travel D is its reach: distance and reach are always the
+  same number, never separate (2026-12-26). For a held weapon, D = arm length
+  (0.75 m, shoulder to grip) + the weapon's length past the grip. E.g. a solid
+  steel cane 3 cm across, 0.33 m (0.285 m past a 4.5 cm grip), 1.83 kg: D =
+  1.035 m, and a 300 J swing lands in T ≈ 0.1996 s, just under one poll.
 - A weapon's shape doesn't matter: sharp, pointed or blunt weapons of the same
   material, mass and speed deal the same damage (2026-12-26). The spring model
   has no contact-area, edge or penetration term, and damage comes off the body

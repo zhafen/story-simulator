@@ -751,26 +751,11 @@ story_sim_core_simulation:
     - how: How are happenings run in order, one after another?
     - how_parent: story_simulator.core
 
-story_sim_core_event_choice:
-    - description: Picking the soonest pending happening and skipping finished or stale ones.
-    - how: How is the next happening picked and confirmed as still due?
-    - how_parent: story_sim_core_simulation
-
-story_sim_core_event_handling:
-    - description: Deciding one happening's outcome, then scheduling what follows from it.
-    - how: How is one happening decided and followed up?
-    - how_parent: story_sim_core_simulation
-
-story_sim_core_world_time:
-    - description: The world clock entity and the time stamped on each write.
-    - how: How does in-story time move forward and get stamped on writes?
-    - how_parent: story_sim_core_simulation
-
 story_sim_core_check_ins:
     - description: >
-          Creating each character's next poll when a plan answer says `continue: <who>`, and timing polls by a seeded uniform draw unless the plan step gave times.
+          Create/time check-ins box: creating each character's next poll when a plan answer says `continue: <who>`, and timing polls by a seeded uniform draw unless the plan step gave times. Ends Process event; Pop event comes next.
     - how: How are characters' polls timed without the host choosing each time?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.process_event
 
 story_sim_core_host_round_trip:
     - description: The pause/resume protocol with the host (stored pause state and resume-call checks), and advance_until, which keeps advancing until a time, a named event or a character's next event.

@@ -113,6 +113,10 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   absorbs D_i = φ_i·(1 − e_i²)·W_c as damage. The collision's overall
   restitution is e = √(φ_1·e_1² + φ_2·e_2²). E.g. steel on a body: the body
   stores φ ≈ 0.99 of W_c and absorbs ≈ 0.90·W_c; the steel absorbs ≈ 0.003·W_c.
+- A weapon's shape doesn't matter: sharp, pointed or blunt weapons of the same
+  material, mass and speed deal the same damage (2026-12-26). The spring model
+  has no contact-area, edge or penetration term, and damage comes off the body
+  as a whole, so only mass, speed and material count.
 - Braking happens only at a ground contact; a brake costing more than the store can spend there takes what it can (keeping enough for the next hop) and the body hops on and brakes again at the next contact (2026-12-23).
 - A parry (a limb moved to meet an incoming strike) raises the collision's
   restitution by half: e_parry = min(0.9, 1.5·e). Since 2026-12-25 it applies

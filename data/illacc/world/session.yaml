@@ -370,11 +370,10 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- position:
-    time: 326.1233
-    x: 0.0
-    y: 43.4592
-    z: 0.0
+- character_energy:
+    binding: 1052.2
+    store: 93.5
+    time: 326.7682
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.8708
@@ -386,6 +385,22 @@ anhes:
     heard_by: player owzek anhes dolris instes
     start_time: 324.5708
     text: Loop flies for the cane wrist — step left with it.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.2557
+    text: Aye, Instes — the forearm gave, and honestly; the cane asked the harder
+      question. The worn stretch is yours when the bout is done — nothing is cut loose
+      before then. I land, and then we see whether I brake or ask again.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.6191
+    text: Instes, the worn stretch stays yours and stays whole — I land, I hop, I
+      ask once more. Loop flies for the cane wrist — 560 J, starting now. Step left
+      with it.
     thread: main
     type: chat
 - speech:
@@ -411,6 +426,20 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 326.4819
+    text: Hopping — the cord holds its own momentum. One more touchdown, then the
+      loop flies.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.4719
+    text: Instes, I land and hop on rather than brake — the cord keeps its momentum
+      and I keep my store for the next question. One more touchdown, then I ask again.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 325.5181
     text: 'The loop asks again, then. It flies for the cane wrist at once: it starts
       now, and I put 460 J into it.'
@@ -432,10 +461,6 @@ anhes:
       than be found standing still — come, ask it again.
     thread: main
     type: chat
-- equipment:
-    distance: 1.0
-    equipped_to: anhes
-    time: 0.0
 - collision:
     body_part: forearm
     damage: 447.8
@@ -445,15 +470,11 @@ anhes:
     x: 0.0
     y: 43.309
     z: 1.1
-- velocity:
-    time: 326.1233
+- position:
+    time: 326.7681
     x: 0.0
-    y: 2.49
+    y: 45.0648
     z: 0.0
-- character_energy:
-    binding: 1052.2
-    store: 443.2
-    time: 326.1233
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -470,6 +491,11 @@ anhes:
       — I will not need you to step in.
     thread: main
     type: chat
+- velocity:
+    time: 326.7681
+    x: 0.0
+    y: 2.49
+    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
@@ -3674,22 +3700,279 @@ anhes_check_in_52:
     arrival: true
     wake: true
 anhes_check_in_53:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 326.2458
+    value: 'The steel cane struck Anhes''s right forearm at world 326.12 s: 448 J
+      off his binding, 1052 J left, and the blow drives him back north at 2.49 m/s.
+      He touched down once at 326.17 s and hopped on; he is now in the air 1.14 m
+      from the player, outside the cane''s 1.04 m reach, and next touches down at
+      world 326.318 s, about 1.3 m away. Only on the ground can he brake or change
+      his movement: a full stop there costs about 233 J plus 20 J for the landing.
+      The player has just stopped, standing still with the shield up over the cane
+      wrist, cane in the right hand. The loop is coiled in his left hand. What acting
+      in time needs: his store is about 521 J, refilling at 900 W up to 600 J. The
+      cord reaches 3.45 m: a swing takes 0.43 s at 521 J, 0.49 s at 400 J, 0.62 s
+      at 250 J, and can start in the air. The shield covers the cane wrist; to cover
+      another spot 0.3 m away in those times the player needs only 7 J, 5 J or 3 J
+      if they start at once. He may swing, move, wait or do anything else; if he swings,
+      he says where he aims, when it starts and how many J he puts in.'
 - event:
     duration: 0.1891
     start_time: 326.06659999999994
+- outcome:
+    progress: complete
+    value: 'World 326.2557 s, in the air at (0, 43.789), 1.14 m from the player: Anhes
+      keeps the loop slack in his left hand and starts nothing before he lands at
+      world 326.3181 s. His eyes stay on the cane and the shield. He sends in the
+      main thread (proximity text chat, 20 m): "Aye, Instes — the forearm gave, and
+      honestly; the cane asked the harder question. The worn stretch is yours when
+      the bout is done — nothing is cut loose before then. I land, and then we see
+      whether I brake or ask again." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["Anhes''s eyes stay fixed on the cane and the shield over it. In the
+      air, a metre and a bit from the player, he lets the loop hang slack in his left
+      hand and keeps it there; the ground comes up at 326.318 s. \"Aye, Instes \u2014
+      the forearm gave, and honestly; the cane asked the harder question. The worn
+      stretch is yours when the bout is done \u2014 nothing is cut loose before then.
+      I land, and then we see whether I brake or ask again.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.25569999999993
+- event_state:
+    time: 326.25569999999993
+    value: complete
 - object:
     type: event
-- description:
-    time: 326.06659999999994
-    value: 'anhes''s check-in 53: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 326.06659999999994
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 326.0666
     wake: true
     woken_by_speech: true
+anhes_check_in_54:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- description:
+    time: 326.2635
+    value: 'Anhes lands at world 326.318 s at (0, 43.944), 1.29 m from the player,
+      still moving north at 2.49 m/s from the cane''s blow; the landing itself has
+      cost 20 J. The edge of the sparring ground is 3.06 m behind him. The player
+      stands still with the shield up over the cane wrist, cane in the right hand;
+      the cane reaches 1.04 m. The loop is coiled in his left hand. His store is 557
+      J, refilling at 900 W up to 600 J. What acting in time needs: braking to a stop
+      here costs 233 J, leaving 324 J; hopping on at the same speed costs 20 J and
+      carries him 0.37 m further before the next touchdown at 326.468 s; a kick toward
+      the player has to undo the 2.49 m/s first. A cord swing (reach 3.45 m) takes
+      0.41 s at 557 J, 0.49 s at 400 J, 0.54 s at 324 J, 0.62 s at 250 J. The shield
+      covers the cane wrist; to cover another spot 0.3 m away in those times the player
+      needs less than 10 J if they start at once. He may brake, hop on, swing, move
+      or do anything else, and may combine them within his store; if he swings, he
+      says where he aims, when it starts and how many J he puts in.'
+- event:
+    duration: 0.2084
+    start_time: 326.26349999999996
+- outcome:
+    progress: complete
+    value: 'World 326.3181 s, touchdown at (0, 43.944), 1.29 m from the player: Anhes
+      lands and hops on rather than brake, keeping the 2.49 m/s north from the cane''s
+      blow (20 J for the landing, 20 J for the rise; store 577 -> 537 J), and readies
+      the loop in his left hand for a swing after the next touchdown. That comes at
+      world 326.4681 s, at (0, 44.318), 1.66 m from the player, with the store back
+      at 600 J and 580 J after the landing. He sends in the main thread (proximity
+      text chat, 20 m): "Instes, I land and hop on rather than brake — the cord keeps
+      its momentum and I keep my store for the next question. One more touchdown,
+      then I ask again." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I land and let the cord tell me: braking costs the most and leaves
+      the least for asking again. So I hop on, keeping the 2.49 m/s north, 20 J, and
+      ready the loop. \"Instes, I land and hop on rather than brake \u2014 the cord
+      keeps its momentum and I keep my store for the next question. One more touchdown,
+      then I ask again.\"\n\ncontinue: anhes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.47189999999995
+- event_state:
+    time: 326.47189999999995
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 326.2635
+    wake: true
+    woken_by_speech: true
+anhes_check_in_55:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 326.473
+    value: 'This is the touchdown Anhes was waiting for: he is on the ground at (0,
+      44.318), 1.66 m from the player, still moving north at 2.49 m/s from the cane''s
+      blow; the landing itself has cost 20 J. The edge of the sparring ground is 2.68
+      m behind him. The player stands still with the shield up over the cane wrist,
+      cane in the right hand; the cane reaches 1.04 m. The loop is ready in his left
+      hand. His store is 580 J, refilling at 900 W up to 600 J. What acting in time
+      needs: braking to a stop here costs 233 J, leaving 347 J; hopping on at the
+      same speed costs 20 J and carries him 0.37 m further before the next touchdown
+      0.15 s later. A cord swing (reach 3.45 m) takes 0.41 s at 580 J, 0.41 s at 560
+      J, 0.49 s at 400 J, 0.52 s at 347 J, 0.62 s at 250 J. To cover another spot
+      0.3 m from the cane wrist in those times, the player needs less than 10 J if
+      they start at once. He may brake, hop on, swing, move or do anything else, and
+      may combine them within his store; if he swings, he says where he aims, when
+      it starts and how many J he puts in.'
+- event:
+    duration: 0.01
+    start_time: 326.47189999999995
+- outcome:
+    progress: complete
+    value: 'World 326.4681 s, touchdown at (0, 44.318): Anhes hops on at once without
+      braking, 20 J into the rise (store 580 -> 559 J), keeping the 2.49 m/s north
+      and the loop moving in his left hand. The next touchdown comes at world 326.6181
+      s at (0, 44.691), 2.04 m from the player, with the store full again at 600 J
+      before the landing; there he means to swing. He sends in the main thread (proximity
+      text chat, 20 m): "Hopping — the cord holds its own momentum. One more touchdown,
+      then the loop flies." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I hop on at once \u2014 20 J, no braking \u2014 carrying my northward
+      drift 0.37 m further and keeping the loop moving with me. The cord stays alive
+      in my left hand; the next touchdown comes in a heartbeat, and there I will ask
+      again.\n\n\"Hopping \u2014 the cord holds its own momentum. One more touchdown,
+      then the loop flies.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.48189999999994
+- event_state:
+    time: 326.48189999999994
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_56:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 326.7
+    value: 'This is the touchdown Anhes was waiting for, after which he said the loop
+      flies: at world 326.618 s he is on the ground at (0, 44.691), 2.04 m from the
+      player, still moving north at 2.49 m/s; the landing itself has cost 20 J. The
+      edge of the sparring ground is 2.31 m behind him. The player stands still with
+      the shield up over the cane wrist, cane in the right hand; the cane reaches
+      1.04 m. The loop is ready in his left hand. His store is 580 J, refilling at
+      900 W up to 600 J. What acting in time needs: braking to a stop here costs 233
+      J, leaving 347 J; hopping on at the same speed costs 20 J and carries him 0.37
+      m further before the next touchdown 0.15 s later. A cord swing (reach 3.45 m)
+      takes 0.41 s at 580 J, 0.41 s at 560 J, 0.49 s at 400 J, 0.52 s at 347 J, 0.62
+      s at 250 J. If he keeps hopping on without braking he is 3.05 m from the player
+      after 0.41 s and 3.25 m after 0.49 s, still in reach, and past it after 0.57
+      s. To cover another spot 0.3 m from the cane wrist in those times, the player
+      needs less than 10 J if they start at once. He may brake, hop on, swing, move
+      or do anything else, and may combine them within his store; if he swings, he
+      says where he aims, when it starts and how many J he puts in.'
+- event:
+    duration: 0.1372
+    start_time: 326.48189999999994
+- outcome:
+    progress: complete
+    value: 'World 326.6181 s, touchdown at (0, 44.691), 2.04 m from the player: Anhes
+      hops on without braking (20 J) and in the same moment swings the loop at the
+      player''s cane wrist with everything left, 559 J (he called 560): moving mass
+      4.024 kg, travel 3.445 m, 16.7 m/s at the end, landing 0.4132 s later at world
+      327.0313 s, when he will be about 3.07 m from the player. Store 580 -> 0 J.
+      He keeps going north at 2.49 m/s. He sends in the main thread (proximity text
+      chat, 20 m): "Instes, the worn stretch stays yours and stays whole — I land,
+      I hop, I ask once more. Loop flies for the cane wrist — 560 J, starting now.
+      Step left with it." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I land, and I hop on without braking \u2014 the cord keeps its momentum
+      and I keep my store. One more touchdown, then the loop flies. \"Instes, the
+      worn stretch stays yours and stays whole \u2014 I land, I hop, I ask once more.\"\n\nI
+      am still moving north at about 2.5 m/s with the ground''s edge 2.31 m behind
+      me, so I hop again now rather than brake: 20 J off my store, carrying me another
+      0.37 m before the next touchdown at about 0.15 s. As I come down from that touchdown
+      I swing the loop for the player''s cane wrist, starting at once and putting
+      560 J into it \u2014 a 0.41 s swing, by which time I am still within reach at
+      about 3.05 m from the player, with the loop''s edge at 3.45 m. \"Loop flies
+      for the cane wrist \u2014 560 J, starting now. Step left with it.\"\n\ncontinue:
+      anhes in 0.15 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.61909999999995
+- event_state:
+    time: 326.61909999999995
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_57:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 326.8
+    value: 'World 326.768 s, touchdown at (0, 45.065), 2.41 m from the player, still
+      moving north at 2.49 m/s; the landing itself has cost 20 J. The edge of the
+      sparring ground is 1.94 m behind him, 0.78 s away at this speed. His swing is
+      in flight at the player''s cane wrist and lands at world 327.031 s. The player
+      still stands with the shield up over the cane wrist, cane in the right hand;
+      the cane reaches 1.04 m. His store is 114 J, refilling at 900 W up to 600 J.
+      What acting in time needs: a full stop costs 233 J, so here he can only slow
+      down, to about 1.9 m/s with 94 J, keeping 20 J for the next hop; hopping on
+      at the same speed costs 20 J and carries him 0.37 m further before the next
+      touchdown at 326.918 s. His cord arm is busy with this swing until it lands.
+      He may slow, hop on, move or do anything else within his store.'
+- event:
+    duration: 0.15
+    start_time: 326.61909999999995
+- outcome:
+    progress: complete
+    value: 'World 326.7681 s, touchdown at (0, 45.065), 2.41 m from the player: Anhes
+      hops straight on at 2.49 m/s north, 20 J into the rise (store 114 -> 94 J),
+      his cord arm still carrying the swing and his eyes on where it will land. The
+      next touchdown comes at world 326.9181 s at (0, 45.438).'
+- pending_resolution:
+    answers: '["I land and hop straight on, the cord''s momentum carried through the
+      next stride, and I watch the loop still flying for the cane wrist. My right
+      arm stays busy until it lands; I keep my eyes on where the joining decides.
+      Nothing is cut loose yet.\ncontinue: anhes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.7690999999999
+- event_state:
+    time: 326.7690999999999
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_58:
+- event:
+    duration: 0.149
+    start_time: 326.7690999999999
+- object:
+    type: event
+- description:
+    time: 326.7690999999999
+    value: 'anhes''s check-in 58: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 326.7690999999999
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_6:
 - object:
     type: event
@@ -4115,6 +4398,22 @@ anhes_cord_swing_2:
     time: 325.5181
     value: 'Anhes''s second cord swing: the loop comes at the player''s right (cane)
       wrist with 460 J, 15.12 m/s at the end, landing at world 325.9738 s.'
+- involved_entity: anhes
+- involved_entity: player
+- involved_entity: anhes_cord
+anhes_cord_swing_3:
+- object:
+    type: event
+- event:
+    duration: 0.4132
+    start_time: 326.6181
+- description:
+    time: 326.6191
+    value: Anhes's cord swing at the player's cane wrist with 559 J, 16.7 m/s at the
+      end, landing at world 327.0313 s.
+- event_state:
+    time: 326.6191
+    value: planned
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
@@ -7978,6 +8277,14 @@ illacc:
 instes:
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 326.5008
+    text: Then hop it is — one more touchdown and the loop flies. The worn stretches
+      stay where they are until you're done, Anhes; I'm not stepping in for a thread
+      before the bout ends.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 323.0059
     text: There — the loop, the thicker part, not the tail. Write it and we watch.
     thread: main
@@ -8018,6 +8325,14 @@ instes:
     start_time: 326.0666
     text: That's the way of it, Anhes — let the forearm and the cane decide. Whichever
       gives, the worn part's mine, and it won't be swept until after.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.2635
+    text: Then it's not long now, Anhes — land, brake or ask again, whichever the
+      cord decides. When it's done I'll take the loop and its worn stretches, not
+      a thread before.
     thread: main
     type: chat
 - speech:
@@ -10805,17 +11120,71 @@ instes_check_in_47:
 - check_in_attention:
     wake: true
 instes_check_in_48:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.1969
     start_time: 326.06659999999994
+- outcome:
+    progress: complete
+    value: 'World 326.2635 s: Instes stays where she stands, trowel loose in her hand,
+      watching the loop and Anhes come down. She sends in the main thread (proximity
+      text chat, 20 m): "Then it''s not long now, Anhes — land, brake or ask again,
+      whichever the cord decides. When it''s done I''ll take the loop and its worn
+      stretches, not a thread before." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I stay where I stand, trowel loose in my hand, and watch the loop
+      come down and Anhes with it.\n\n\"Then it''s not long now, Anhes \u2014 land,
+      brake or ask again, whichever the cord decides. When it''s done I''ll take the
+      loop and its worn stretches, not a thread before.\"\n\ncontinue: instes", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 326.26349999999996
+- event_state:
+    time: 326.26349999999996
+    value: complete
 - object:
     type: event
 - description:
     time: 326.06659999999994
     value: 'instes''s check-in 48: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_49:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 0.2373
+    start_time: 326.26349999999996
+- outcome:
+    progress: complete
+    value: 'World 326.5008 s: Instes shifts her weight onto her heels beside Dolris,
+      trowel hanging low and pointed at the ground, and watches the hop. She sends
+      in the main thread (proximity text chat, 20 m): "Then hop it is — one more touchdown
+      and the loop flies. The worn stretches stay where they are until you''re done,
+      Anhes; I''m not stepping in for a thread before the bout ends." It is received
+      by everyone at the ground.'
+- pending_resolution:
+    answers: '["I shift my weight onto my heels beside Dolris, trowel hanging low
+      and pointed at the ground, and watch the hop land before I answer.\n\n\"Then
+      hop it is \u2014 one more touchdown and the loop flies. The worn stretches stay
+      where they are until you''re done, Anhes; I''m not stepping in for a thread
+      before the bout ends.\"\n\ncontinue: instes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.50079999999997
 - event_state:
-    time: 326.06659999999994
-    value: planned
+    time: 326.50079999999997
+    value: complete
+- object:
+    type: event
+- description:
+    time: 326.26349999999996
+    value: 'instes''s check-in 49: instes takes in the surroundings and may act.'
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -10913,6 +11282,39 @@ instes_check_in_5:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_50:
+- event:
+    duration: 1.0
+    start_time: 326.50079999999997
+- object:
+    type: event
+- description:
+    time: 326.50079999999997
+    value: 'instes''s check-in 50: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.50079999999997
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_51:
+- event:
+    duration: 0.1957
+    start_time: 326.61909999999995
+- object:
+    type: event
+- description:
+    time: 326.61909999999995
+    value: 'instes''s check-in 51: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.61909999999995
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    heard_through: 326.6191
+    wake: true
+    woken_by_speech: true
 instes_check_in_6:
 - object:
     type: event
@@ -11488,10 +11890,6 @@ owzek:
     x: 0.5
     y: 31.1
     z: 1.0
-- equipment:
-    distance: 1.0
-    equipped_to: owzek
-    time: 0.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -17251,6 +17649,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 326.782
 - collision:
     body_part: foot
     damage: 18.75
@@ -17261,18 +17663,10 @@ player:
     y: 39.91
     z: 0.45
 - position:
-    time: 326.1233
+    time: 326.2458
     x: 0.0
-    y: 42.4994
+    y: 42.654
     z: 1.0
-- equipment:
-    distance: 1.0
-    equipped_to: player
-    time: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 87.0
-    time: 326.1233
 - collision:
     body_part: shield
     damage: 0.0
@@ -17283,9 +17677,9 @@ player:
     y: 40.889
     z: 1.05
 - velocity:
-    time: 325.9738
+    time: 326.2458
     x: 0.0
-    y: 1.261
+    y: 0.0
     z: 0.0
 - collision:
     body_part: shield
@@ -21865,17 +22259,46 @@ player_check_in_70:
 - event:
     duration: 0.15
     start_time: 325.9807
+- outcome:
+    progress: complete
+    value: 'World 326.1307 s, mid-hop at (0, 42.509): the player decides to stop and
+      stay in place until their store is full at 600 J, blocking anything they see
+      coming with 50 J. They can only brake on the ground: the stop comes at the next
+      touchdown, world 326.2458 s. Shield up on the left arm, over the cane wrist;
+      cane in the right hand.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I stay in place with the plan to charge my energy up to max before
+      acting again, blocking with 50 J anything I see incoming.", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 326.1307
+- event_state:
+    time: 326.1307
+    value: complete
 - object:
     type: event
 - description:
     time: 325.9807
     value: 'player''s check-in 70: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_71:
+- event:
+    duration: 0.1629
+    start_time: 326.61909999999995
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 326.7819999999999
+- object:
+    type: event
+- description:
+    time: 326.61909999999995
+    value: 'player''s check-in 71: player takes in the surroundings and may act.'
 - event_state:
-    time: 325.9807
+    time: 326.61909999999995
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -21974,6 +22397,31 @@ player_push_1:
     time: 325.0707
     value: The player's next touchdown, where they kick off forward with 150 J.
 - involved_entity: player
+player_stop_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 326.2458 s, touchdown at (0, 42.654): the player lands (20 J) and
+      brakes from 1.26 m/s to a stop (59.6 J). Store 197.3 -> 117.3 J, refilling at
+      900 W: full at about world 326.782 s if nothing else is spent. They stand with
+      the shield up, waiting.'
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.2458
+- event:
+    duration: 0.1151
+    start_time: 326.1307
+- event_state:
+    time: 326.2458
+    value: complete
+- description:
+    time: 326.1307
+    value: The player comes down from the hop and brakes to a stop, at world 326.2458
+      s.
+- involved_entity: player
+- involved_entity: sparring_bout
 relere:
 - object:
     type: place
@@ -22161,21 +22609,28 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 325.6207
 - world_clock: 326.0181
+- world_clock: 326.26349999999996
 - world_clock: 326.12330000000003
 - world_clock: 326.06659999999994
+- world_clock: 326.7690999999999
+- world_clock: 326.7819999999999
 - world_clock: 326.0958
 - world_clock: 324.2958
 - world_clock: 325.9058999999999
 - world_clock: 325.4207
 - world_clock: 322.6568
+- world_clock: 326.47189999999995
 - world_clock: 322.81719999999996
 - world_clock: 325.0595
 - world_clock: 325.9807
+- world_clock: 326.50079999999997
 - world_clock: 325.5181
 - world_clock: 324.4058999999999
+- world_clock: 326.48189999999994
 - world_clock: 324.5331
 - world_clock: 324.32079999999996
 - world_clock: 324.8708
+- world_clock: 326.61909999999995
 - world_clock: 325.0707
 - world_clock: 325.2181
 - world_clock: 326.1307
@@ -22183,9 +22638,11 @@ simulation_clock:
 - world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 324.57079999999996
+- world_clock: 326.25569999999993
 - world_clock: 325.19579999999996
 - world_clock: 322.6995
 - world_clock: 322.4958
+- world_clock: 326.2458
 - world_clock: 295.61519999999996
 - world_clock: 294.39579999999995
 - world_clock: 297.6449999999999
@@ -22363,13 +22820,13 @@ sparring_bout:
 - involved_entity: dolris
 - involved_entity: instes
 sparring_cane:
-- mass:
-    time: 294.3958
-    value: 1.83
 - equipment:
     distance: 1.035
     equipped_to: player
     time: 294.3958
+- mass:
+    time: 294.3958
+    value: 1.83
 - object:
     type: weapon
 - made_of: steel
@@ -22392,12 +22849,12 @@ sparring_cane:
     y: 32.75
     z: 0.85
 sparring_cord:
-- object:
-    type: weapon
 - equipment:
     distance: 2.205
     equipped_to: ''
     time: 290.3958
+- object:
+    type: weapon
 - made_of: leather
 - mass: 0.15
 - dimensions:
@@ -22417,11 +22874,11 @@ sparring_cord:
     y: 32.2
     z: 0.45
 sparring_shield:
-- object:
-    type: weapon
 - equipment:
     equipped_to: player
     time: 294.3958
+- object:
+    type: weapon
 - made_of: steel
 - mass: 3.3
 - dimensions:
@@ -22965,6 +23422,17 @@ towers_story_simulator_stair:
       flights of 16, 1.5 m wide, turning on a 1.5 m landing every 2.9 m of height,
       about 467 steps in all, inside a 7.5 by 5 m stairwell with a parapet: made for
       a person 1.8 m tall. As the Towers grow it grows with them.'
+unarmed:
+- object:
+    type: weapon
+- equipment:
+    distance: 1.0
+    equipped_to: ''
+    time: 0.0
+- description:
+    time: 326.782
+    value: 'Fighting with no weapon: how far a bare strike reaches, for anyone with
+      no weapon equipped. 1.0 m, a kick''s travel (docs/combat/rules.md).'
 world_soul:
 - object:
     type: world soul

@@ -370,10 +370,6 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- character_energy:
-    binding: 1500.0
-    store: 455.8
-    time: 325.0595
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.8708
@@ -410,8 +406,15 @@ anhes:
       until the player moves.
     thread: main
     type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 325.2181
+    text: The loop is back; the joining held its first question. I give ground rather
+      than be found standing still — come, ask it again.
+    thread: main
+    type: chat
 - position:
-    time: 324.8708
+    time: 325.2181
     x: 0.35
     y: 43.0
     z: 0.0
@@ -425,10 +428,14 @@ anhes:
     thread: main
     type: chat
 - velocity:
-    time: 324.8708
-    x: 0.0
-    y: 0.0
+    time: 325.2181
+    x: -1.18
+    y: 1.18
     z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 474.5
+    time: 325.2181
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -3501,19 +3508,66 @@ anhes_check_in_5:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_50:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 325.1958
+    value: 'Anhes''s cord struck the player''s shield at world 325.06 s and sprang
+      back. The player was slowed, then kicked off again and now comes at 2.1 m/s,
+      2.3 m away, the shield still over the cane wrist. What acting in time needs:
+      his store is about 598 J, refilling at 900 W up to 600 J. If he stays, the cane
+      reaches him (1.04 m) at about world 325.84 s. To land a swing before then it
+      needs at least about 250 J; at 400 J it takes 0.49 s, at 600 J 0.40 s. He may
+      swing, move, wait or do anything else; if he swings, he says where he aims,
+      when it starts and how many J he puts in.'
 - event:
     duration: 0.1586
     start_time: 325.0595
+- outcome:
+    progress: complete
+    value: 'World 325.2181 s: Anhes gathers the loop back into his palm with a turn
+      of the wrist and steps back and to his right, giving ground: 0.5 m from (0.35,
+      43) toward (0, 43.354) in two low hops, 0.30 s at 1.67 m/s, ending at world
+      325.5181 s. 104 J into the kick and 20 J into the rise, store 598.5 -> 474.5
+      J. He starts no swing; his eyes stay on the shield. He sends in the main thread
+      (proximity text chat, 20 m): "The loop is back; the joining held its first question.
+      I give ground rather than be found standing still — come, ask it again." It
+      is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I gather the loop back in with a quick turn of my wrist, letting it
+      coil loose and ready across my palm, and I don''t plant my feet \u2014 I step
+      right, giving ground rather than be reached, since the cane is near enough to
+      make staying a statement I haven''t earned yet. My eyes stay on the shield over
+      that wrist, on the distance between us. \"The loop is back; the joining held
+      its first question. I give ground rather than be found standing still \u2014
+      come, ask it again.\"\n\ncontinue: anhes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 325.2181
+- event_state:
+    time: 325.2181
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_51:
+- event:
+    duration: 0.3
+    start_time: 325.2181
 - object:
     type: event
 - description:
-    time: 325.0595
-    value: 'anhes''s check-in 50: anhes takes in the surroundings and may act.'
+    time: 325.2181
+    value: 'anhes''s check-in 51: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 325.0595
+    time: 325.2181
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_6:
 - object:
@@ -16972,19 +17026,19 @@ player:
     y: 39.91
     z: 0.45
 - position:
-    time: 325.0595
+    time: 325.1958
     x: 0.0
-    y: 40.5892
+    y: 40.6771
     z: 1.0
 - velocity:
-    time: 325.0595
+    time: 325.1958
     x: 0.0
-    y: 0.645
+    y: 2.1
     z: 0.0
 - character_energy:
     binding: 1237.97
-    store: 569.0
-    time: 325.0595
+    store: 407.0
+    time: 325.1958
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -21339,17 +21393,43 @@ player_check_in_66:
 - event:
     duration: 0.38
     start_time: 324.6907
+- outcome:
+    progress: complete
+    value: 'World 325.0707 s: the player keeps coming. At the next touchdown (world
+      325.1958 s) they kick off forward with 150 J, and they mean to meet the next
+      swing with the shield.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["Kick off forward with 150 J at the next touchdown, and be ready to
+      block the next swing with 50 J wherever it is aimed.", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.0707
+- event_state:
+    time: 325.0707
+    value: complete
 - object:
     type: event
 - description:
     time: 324.6907
     value: 'player''s check-in 66: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_67:
+- event:
+    duration: 0.35
+    start_time: 325.0707
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 325.4207
+- object:
+    type: event
+- description:
+    time: 325.0707
+    value: 'player''s check-in 67: player takes in the surroundings and may act.'
 - event_state:
-    time: 324.6907
+    time: 325.0707
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -21487,6 +21567,28 @@ player_check_in_9:
     value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
+player_push_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 325.1958 s, touchdown at (0, 40.677): the player puts 150 J into
+      the forward kick, 0.645 -> 2.10 m/s north (75 kg). Store 600 -> 407 J with the
+      hop.'
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 325.19579999999996
+- event:
+    duration: 0.1251
+    start_time: 325.0707
+- event_state:
+    time: 325.19579999999996
+    value: complete
+- description:
+    time: 325.0707
+    value: The player's next touchdown, where they kick off forward with 150 J.
+- involved_entity: player
 relere:
 - object:
     type: place
@@ -21673,6 +21775,7 @@ relere_towers:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 324.2958
+- world_clock: 325.4207
 - world_clock: 322.6568
 - world_clock: 322.81719999999996
 - world_clock: 325.0595
@@ -21681,10 +21784,12 @@ simulation_clock:
 - world_clock: 324.32079999999996
 - world_clock: 324.8708
 - world_clock: 325.0707
+- world_clock: 325.2181
 - world_clock: 324.6907
 - world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 324.57079999999996
+- world_clock: 325.19579999999996
 - world_clock: 322.6995
 - world_clock: 322.4958
 - world_clock: 295.61519999999996

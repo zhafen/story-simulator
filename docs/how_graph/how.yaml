@@ -258,6 +258,19 @@ story_sim_ranged_limits:
 # Quality
 # ---------------------------------------------------------------------------
 
+story_sim_general_rules:
+    - description: >
+          Rules and code that work on whatever a world holds, so a new
+          character, enemy or piece of gear is only new data. Open; the
+          starting point is that everything in a world is already an
+          entity with components, and a system can act on any entity that
+          has the components it needs.
+    - how: How are systems built agnostic to the specific data, such as characters, enemies and gear?
+    - how_parent: story_sim_quality
+    - question:
+          value: How do we build systems agnostic to the specific data, e.g. characters, enemies, gear?
+          status: open
+
 story_sim_verification:
     - description: Fast logic tests, slow database-backed tests, live-model tests, and human-validated scenarios.
     - how: How is story-simulator shown to work?

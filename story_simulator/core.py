@@ -28,6 +28,7 @@ __iacs__ = {
 
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -263,6 +264,8 @@ def schedule_next_check_in(
     start_time: float | None = None,
     duration: float | None = None,
     wake: bool = False,
+    stamp: float | None = None,
+    heard_through: float | None = None,
 ) -> str:
     """Give `who` a timed check-in: start_time `now`, duration drawn from U[min, max].
 
@@ -273,7 +276,10 @@ def schedule_next_check_in(
     explicit times), win over `now` and the draw. `wake` marks it asked
     for (a continue line): a god's model is called there even with nothing
     new (see `character.wants_call`). Writes go through the
-    registrar stamped at the world's current time. Returns the alias.
+    registrar stamped at `stamp`, else the world's current time;
+    `heard_through` (a news check-in for speech stamped after `now`) is
+    kept on its check_in_attention row so that speech is not news again
+    once `who` has chosen there. Returns the alias.
 
     Components
     ----------
@@ -303,8 +309,12 @@ def schedule_next_check_in(
         }
     })
     if wake:
-        rows.append({"check_in_attention": {"wake": True}})
-    _update_and_export(registrar, yaml.safe_dump({alias: rows}, sort_keys=False), time=_next_time_stamp(registrar))
+        attention = {"wake": True}
+        if heard_through is not None:
+            attention["heard_through"] = float(heard_through)
+        rows.append({"check_in_attention": attention})
+    stamp_at = _next_time_stamp(registrar) if stamp is None else float(stamp)
+    _update_and_export(registrar, yaml.safe_dump({alias: rows}, sort_keys=False), time=stamp_at)
     return alias
 
 
@@ -417,12 +427,17 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
 
     Something new (`character.news`, `now` itself included: speech heard,
     a contact, someone coming into or leaving sight, an event involving it
-    ending) since its last choice gets it a check-in starting `now` with a
-    drawn reaction time -- so a god mid-walk can change course -- unless it
-    already has a pending check-in due by then (other than `current`, the
-    event being processed; past-due ones don't count). Players are left out: their
-    check-ins always pause and come only from continue lines. Gods that
-    have never chosen are left out too (no baseline to compare with).
+    ending) since its last choice gets it a wake check-in starting `now`
+    with a drawn reaction time -- so a god mid-walk can change course --
+    unless it already has a pending check-in due by then (other than
+    `current`, the event being processed; past-due ones don't count). Its
+    rows are stamped `now`, the instant the input arrived, not the world
+    clock (which can already be further on). Speech counts whatever its
+    stamp past `now`: a line the resolve just recorded can carry a
+    slightly later start_time. Players are left out: their check-ins
+    always pause and come only from continue lines. A god with no
+    check_in_attention row has never chosen: anything new since its last
+    check-in reaches it.
 
     Components
     ----------
@@ -445,14 +460,16 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
     for who in character.model_characters(session):
         if registrar.get_entity_id(who) is None or character._object_type(registrar, who) == "player":
             continue
-        if character.last_choice(registrar, who) is None:
-            continue
         hi = registrar.safe_view_current("check_in_interval.max", who).to_scalar()
         due_by = now + (DEFAULT_CHECK_IN_INTERVAL[1] if hi is None else float(hi))
         if any(now - 1e-9 <= end <= due_by + 1e-9 for end in pending_ends.get(who, [])):
             continue
-        if character.news(registrar, who, now, inclusive=True):
-            created.append(schedule_next_check_in(registrar, who, now))
+        found = character.news(registrar, who, now, inclusive=True, first=False, speech_upto=math.inf)
+        if found:
+            heard = character.latest_heard(registrar, who)
+            created.append(schedule_next_check_in(
+                registrar, who, now, wake=True, stamp=now, heard_through=heard if heard > now else None,
+            ))
     return created
 
 

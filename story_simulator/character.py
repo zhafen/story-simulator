@@ -477,6 +477,8 @@ def last_choice(registrar, who: str, exclude: str | None = None) -> tuple[float,
 
     The latest end time among `who`'s check-ins marked `chose` (other than
     `exclude`), read from the registry, so it survives a server restart.
+    A check-in's `heard_through` (speech stamped past its end that it was
+    scheduled for) counts as its end, so that speech isn't news twice.
 
     Components
     ----------
@@ -489,13 +491,16 @@ def last_choice(registrar, who: str, exclude: str | None = None) -> tuple[float,
             continue
         if not alias.startswith(f"{who}_check_in_"):
             continue
-        end = ends[alias][1]
+        end = max(ends[alias][1], float(row.get("heard_through") or -math.inf))
         if best is None or end > best[0]:
             best = (end, set(str(row.get("in_sight") or "").split()))
     return best
 
 
-def news(registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False) -> list[str]:
+def news(
+    registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False,
+    first: bool = True, speech_upto: float | None = None,
+) -> list[str]:
     """What has newly reached `who` since its last choice, up to `now`: [] if nothing.
 
     Counts speech it hears from others, contacts (collision rows), a
@@ -503,32 +508,46 @@ def news(registrar, who: str, now: float, exclude: str | None = None, inclusive:
     involving it ending (its own action finishing, e.g. a walk's arrival).
     `now` itself counts only if `inclusive`: a check-in at `now` can't see
     what started at that same instant, but code sweeping after an event
-    resolves at `now` must notice it. Never chosen yet: ["first check-in"].
+    resolves at `now` must notice it. Speech counts up to `speech_upto`
+    instead when given (the sweep passes inf: a line its resolve recorded
+    may be stamped just after `now`). Never chosen yet (no
+    check_in_attention row): ["first check-in"] if `first`, else what
+    reached it since its latest check-in ended (sight changes need a
+    choice to compare with, so they don't count).
 
     Components
     ----------
     - how: When is a god's model called?
     """
     last = last_choice(registrar, who, exclude)
+    ends = _event_ends(registrar)
     if last is None:
-        return ["first check-in"]
-    since, seen_then = last
+        if first:
+            return ["first check-in"]
+        mine = [
+            end for alias, (_, end) in ends.items()
+            if alias.startswith(f"{who}_check_in_") and alias != exclude and end <= now
+        ]
+        since, seen_then = max(mine, default=-math.inf), None
+    else:
+        since, seen_then = last
 
-    def within(t: float) -> bool:
-        return since <= t and (t <= now if inclusive else t < now)
+    def within(t: float, upto: float = now) -> bool:
+        return since <= t and (t <= upto if inclusive else t < upto)
 
     positions = _positions(registrar)
     found = [
         f"{row['alias']} said something"
         for row in _rows(registrar, "speech", current=False)
         if row["alias"] != who and row.get("start_time") is not None
-        and within(float(row["start_time"])) and _hears(row, who, positions)
+        and within(float(row["start_time"]), now if speech_upto is None else speech_upto)
+        and _hears(row, who, positions)
     ]
     found += [f"contact with {r.get('other', '?')}" for r in _contacts(registrar, who, since, now, inclusive)]
-    seen_now = set(_in_sight(registrar, who, positions))
-    found += [f"{c} came into sight" for c in sorted(seen_now - seen_then)]
-    found += [f"{c} left sight" for c in sorted(seen_then - seen_now)]
-    ends = _event_ends(registrar)
+    if seen_then is not None:
+        seen_now = set(_in_sight(registrar, who, positions))
+        found += [f"{c} came into sight" for c in sorted(seen_now - seen_then)]
+        found += [f"{c} left sight" for c in sorted(seen_then - seen_now)]
     states = {r["alias"]: r.get("value") for r in _rows(registrar, "event_state")}
     involved = {r["alias"] for r in _rows(registrar, "involved_entity", current=False) if r.get("value") == who}
     found += [
@@ -538,6 +557,23 @@ def news(registrar, who: str, now: float, exclude: str | None = None, inclusive:
         and event in ends and within(ends[event][1])
     ]
     return found
+
+
+def latest_heard(registrar, who: str) -> float:
+    """The latest start_time of speech from others that `who` hears; -inf if none.
+
+    Components
+    ----------
+    - how: When is a god's model called?
+    """
+    positions = _positions(registrar)
+    return max(
+        (
+            float(row["start_time"]) for row in _rows(registrar, "speech", current=False)
+            if row["alias"] != who and row.get("start_time") is not None and _hears(row, who, positions)
+        ),
+        default=-math.inf,
+    )
 
 
 def wants_call(registrar, who: str, alias: str, now: float) -> bool:

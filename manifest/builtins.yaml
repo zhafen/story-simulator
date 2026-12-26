@@ -602,7 +602,7 @@ event_components:
             choice, or at a wake check-in it or the plan step asked for
             (`continue: <who> [in N s]`, e.g. the end of a walk). Two
             kinds of rows, each leaving the other fields empty: one
-            written when the check-in is scheduled (wake), one written
+            written when the check-in is scheduled (wake, heard_through), one written
             when the model is called there (chose, in_sight). An
             accumulating log, so not time_dimension'd. Code-side
             bookkeeping, kept in the registry rather than in the MCP
@@ -628,6 +628,16 @@ event_components:
                     leaving sight later counts as new.
                 type: str
                 nullable: true
+            heard_through:
+                description: On a check-in scheduled because new speech
+                    reached the character, the latest start_time of speech
+                    it hears, when stamped after the check-in starts (a
+                    line its resolve recorded a hair later). Counts as the
+                    check-in's end for the last choice, so that speech is
+                    not new again once the character has chosen there.
+                type: float
+                nullable: true
+                units: seconds
     pending_resolution:
         - description: >
             Internal bookkeeping for a turn paused mid-resolution, keyed to

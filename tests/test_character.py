@@ -625,3 +625,70 @@ def test_continue_in_n_seconds_wakes_the_god_then(registrar, fake_llm):
     (alias, span), = _pending_check_ins(registrar, "owzek", after=20.1).items()
     assert span == pytest.approx((20.2, 25.2))
     assert character.wants_call(registrar, "owzek", alias, 25.2)
+
+
+def test_speech_stamped_just_after_a_check_in_reaches_its_hearers(registrar, fake_llm):
+    """A line the resolve records a hair after the check-in's own instant still
+    gives each god who heard it a wake check-in, stamped at that instant even
+    when the world clock is already further on; once the god has chosen there,
+    the line is not news again.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 9.5, 0.1)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+simulation_clock:
+    - world_clock:
+        value: 11.0
+player:
+    - speech:
+        start_time: 10.1001
+        text: Choose the cord yourself.
+        heard_by: owzek
+"""})
+    replay = TurnReplay(answers=["I tell Owzek to choose.", "The player speaks.", "Nothing more."])
+    scheduled: list[dict] = []
+    asyncio.run(core.process_event(registrar, "player_check_in_1", replay, session, scheduled))
+    (alias, span), = _pending_check_ins(registrar, "owzek", after=10.0).items()
+    assert span[0] == pytest.approx(10.1)
+    assert [s["alias"] for s in scheduled] == [alias]
+    assert character._attention(registrar)[alias].get("wake")
+    stamps = registrar.safe_view("event_state.time", alias).to_pandas()["event_state.time"]
+    assert list(stamps) == [pytest.approx(10.1)]
+    assert character.wants_call(registrar, "owzek", alias, span[1])
+    with pytest.raises(NeedsExternalInput):
+        asyncio.run(core.process_event(registrar, alias, TurnReplay(), session))
+    assert "Choose the cord yourself." in fake_llm[-1]["prompt"]
+    assert character.news(registrar, "owzek", 10.5, inclusive=True) == []
+    assert core.schedule_news_check_ins(registrar, session, 10.5) == []
+
+
+def test_a_god_that_never_chose_still_gets_news_check_ins(registrar):
+    """No check_in_attention row means never chose: new input since its last
+    check-in reaches it, and nothing new gives it no check-in.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["dolris"])
+    registrar.update(yaml_strings={SOURCE_KEY: """
+dolris_check_in_1:
+    - object:
+        type: event
+    - event:
+        start_time: 20.0
+        duration: 0.2
+    - event_state:
+        value: complete
+    - involved_entity: dolris
+"""})
+    assert core.schedule_news_check_ins(registrar, session, 24.0) == []
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 25.0\n        text: Dolris!\n        heard_by: dolris\n"})
+    (alias,) = core.schedule_news_check_ins(registrar, session, 25.0)
+    assert character._event_ends(registrar)[alias][0] == 25.0

@@ -370,10 +370,12 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 322.4948
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 324.5708
+    text: Loop flies for the cane wrist — step left with it.
+    thread: main
+    type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.3208
@@ -397,6 +399,16 @@ anhes:
       until the player moves.
     thread: main
     type: chat
+- velocity:
+    time: 324.5708
+    x: 1.167
+    y: 0.0
+    z: 0.736
+- position:
+    time: 324.5708
+    x: 0.0
+    y: 43.0
+    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -413,6 +425,10 @@ anhes:
       — I will not need you to step in.
     thread: main
     type: chat
+- character_energy:
+    binding: 1500.0
+    store: 128.4
+    time: 324.5708
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
@@ -841,20 +857,10 @@ anhes:
       with me.
 
       '
-- position:
-    time: 304.2656
-    x: 0.0
-    y: 43.0
-    z: 0.0
 - name_source:
     language: Irish
     meaning: now
     word: anois
-- velocity:
-    time: 304.2656
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - name_source:
     language: English
     meaning: fragment of cohesion
@@ -3299,16 +3305,63 @@ anhes_check_in_47:
     arrival: true
     wake: true
 anhes_check_in_48:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 324.5331
+    value: 'The player has not stopped or answered: they are moving, already inside
+      the reach of Anhes''s cord (about 3.45 m) and still coming at walking pace,
+      shield raised in front, cane in the right hand. A full-strength swing of the
+      cord takes about 0.4 s to land; the player''s cane reaches about 1.04 m and
+      would reach Anhes in about 1.5 s if he stays. Anhes may swing, move, wait or
+      do anything else; if he swings, he says where he aims and how much of his 600
+      J he puts in.'
 - event:
     duration: 0.25
     start_time: 324.32079999999996
+- outcome:
+    progress: complete
+    value: 'World 324.5708 s: Anhes swings. At the north mark (x 0, y 43), the player
+      3.10 m away and coming on, he swings the loop of his cord at the player''s right
+      wrist, the one holding the cane, with 400 J: moving mass 4.024 kg (arm 3.75
+      + cord 0.274), travel 3.445 m, 14.1 m/s at the end, landing 0.4887 s later at
+      world 325.0595 s. With the swing he steps half a pace to his left (east), 0.35
+      m in two 0.15 s hops at 1.167 m/s, planned to end at x 0.35 at world 324.8708
+      s; the first kick costs 71.6 J. Store 600 -> 128.4 J. As he swings he sends
+      in the main thread (proximity text chat, 20 m): "Loop flies for the cane wrist
+      — step left with it." It is received by everyone at the ground. Only the start
+      of the swing and the step is recorded so far.'
+- pending_resolution:
+    answers: '["I keep my eyes on the shield and the cane, and my hand on the knot
+      end stays closed. The player is inside the cord''s reach now \u2014 a full swing
+      takes a breath, and a breath is all I have before the cane arrives.\n\nI swing
+      the loop at the player''s cane wrist, putting 400 J behind it, and step half
+      a pace to my left as the cord goes out, so the cane''s line passes where I stood.\n\n\"Loop
+      flies for the cane wrist \u2014 step left with it.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 324.57079999999996
+- event_state:
+    time: 324.57079999999996
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_49:
+- event:
+    duration: 0.3
+    start_time: 324.57079999999996
 - object:
     type: event
 - description:
-    time: 324.32079999999996
-    value: 'anhes''s check-in 48: anhes takes in the surroundings and may act.'
+    time: 324.57079999999996
+    value: 'anhes''s check-in 49: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 324.32079999999996
+    time: 324.57079999999996
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -3781,6 +3834,22 @@ anhes_cord:
     x: -1.3
     y: 33.6
     z: 0.85
+anhes_cord_swing_1:
+- object:
+    type: event
+- event:
+    duration: 0.4887
+    start_time: 324.5708
+- description:
+    time: 324.5708
+    value: 'Anhes''s cord swing: the loop comes at the player''s right (cane) wrist
+      with 400 J, 14.1 m/s at the end, landing at world 325.0595 s.'
+- event_state:
+    time: 324.5708
+    value: planned
+- involved_entity: anhes
+- involved_entity: player
+- involved_entity: anhes_cord
 anhes_gathering_bench:
 - object:
     type: object
@@ -16839,19 +16908,19 @@ player:
     y: 39.91
     z: 0.45
 - position:
-    time: 324.2958
+    time: 324.5331
     x: 0.0
-    y: 39.52
+    y: 39.852
     z: 1.0
 - velocity:
-    time: 324.2958
+    time: 324.5331
     x: 0.0
     y: 1.4
-    z: 0.736
+    z: 0.0
 - character_energy:
     binding: 1237.97
-    store: 556.6
-    time: 324.2958
+    store: 600.0
+    time: 324.5331
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -21157,17 +21226,41 @@ player_check_in_64:
 - event:
     duration: 0.2373
     start_time: 324.2958
+- outcome:
+    progress: complete
+    value: 'World 324.5331 s, mid-hop (x 0, y 39.852), 3.15 m from Anhes and inside
+      the reach of his cord: the player says nothing and keeps moving north at 1.4
+      m/s in the same 0.15 s hops, shield raised in front on the left arm, cane in
+      the right hand. Store full at 600 J.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I don''t say anything, I keep moving forward though.", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 324.5331
+- event_state:
+    time: 324.5331
+    value: complete
 - object:
     type: event
 - description:
     time: 324.2958
     value: 'player''s check-in 64: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_65:
+- event:
+    duration: 0.1576
+    start_time: 324.5331
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 324.6907
+- object:
+    type: event
+- description:
+    time: 324.5331
+    value: 'player''s check-in 65: player takes in the surroundings and may act.'
 - event_state:
-    time: 324.2958
+    time: 324.5331
     value: planned
 - involved_entity: player
 player_check_in_7:
@@ -21487,14 +21580,16 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 324.2958
+- world_clock: 322.6568
+- world_clock: 322.81719999999996
 - world_clock: 324.4058999999999
 - world_clock: 324.5331
 - world_clock: 324.32079999999996
-- world_clock: 324.2958
-- world_clock: 322.6568
+- world_clock: 324.6907
 - world_clock: 323.00589999999994
 - world_clock: 322.8995
-- world_clock: 322.81719999999996
+- world_clock: 324.57079999999996
 - world_clock: 322.6995
 - world_clock: 322.4958
 - world_clock: 295.61519999999996

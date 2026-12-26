@@ -399,12 +399,25 @@ anhes:
     thread: main
     type: chat
 - speech:
+    heard_by: player owzek
+    start_time: 295.8645
+    text: Let the ground be the slack, then — I'll hold the knot end at three paces
+      and let the loop fly when you move. Player, say when.
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek dolris instes
     start_time: 264.3854
     text: I will take the next bout. It sits well with what I am looking for — a strike
       is a way of asking where a thing can break, and I would rather test that than
       guess at it.
     thread: main
+- speech:
+    heard_by: player owzek
+    start_time: 296.2493
+    text: The cord is ready. Player — move, and I will throw.
+    thread: main
+    type: chat
 - speech:
     heard_by: player owzek
     start_time: 294.6366
@@ -2732,6 +2745,100 @@ anhes_check_in_35:
 - check_in_attention:
     heard_through: 295.3958
     wake: true
+anhes_check_in_36:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+- event:
+    duration: 0.2377
+    start_time: 295.62679999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 294.8645 s (world 295.8645 s), Anhes''s check-in, stepping
+      onto the sparring ground (about x -1.5000, y 32.8490), having heard Owzek''s
+      message (t = 294.6268 s): he coils the spare length of his cord loosely around
+      his left forearm, keeping the knot end bare in his right hand so the loop sits
+      free, sets his feet on the ground, one back, and turns the cord over once to
+      feel where it will run out. In the main thread (proximity text chat, 20 m) he
+      sends: "Let the ground be the slack, then — I''ll hold the knot end at three
+      paces and let the loop fly when you move. Player, say when." It is received
+      by the player (about 1.1 m) and Owzek (about 2.1 m); Dolris and Instes, about
+      33 m away, are beyond the strict 20 m earshot. The bout has not started.'
+- pending_resolution:
+    answers: '["I coil the spare length loosely around my left forearm, keeping the
+      knot end bare in my right hand so the loop sits free and ready to throw. I set
+      my feet on the sparring ground, one back, and turn the cord over once to feel
+      where it will run out.\n\n\"Let the ground be the slack, then \u2014 I''ll hold
+      the knot end at three paces and let the loop fly when you move. Player, say
+      when.\"", "anhes_check_in_36 resolved; rows written."]'
+    is_checkpoint: false
+    time: 295.86449999999996
+- event_state:
+    time: 295.86449999999996
+    value: complete
+- object:
+    type: event
+- description:
+    time: 295.62679999999995
+    value: 'anhes''s check-in 36: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 295.6268
+    wake: true
+anhes_check_in_37:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+- event:
+    duration: 0.2074
+    start_time: 296.04189999999994
+- outcome:
+    progress: complete
+    value: 'At bout t = 295.2493 s (world 296.2493 s), Anhes''s check-in, standing
+      on the sparring ground just inside its south edge (about x -1.5000, y 33.4),
+      having heard Owzek''s message (t = 295.0419 s): he stands with the knot end
+      now in his left hand, three paces of ground before him, and lets the nine feet
+      of cord hang loose between his hand and the loop. In the main thread (proximity
+      text chat, 20 m) he sends: "The cord is ready. Player — move, and I will throw."
+      It is received by the player (about 1.4 m) and Owzek (about 2.9 m); Dolris and
+      Instes, about 32 m away, are beyond the strict 20 m earshot. The bout has not
+      started.'
+- pending_resolution:
+    answers: '["I stand with the knot end in my left hand, three paces of ground before
+      me, and let the nine feet of cord hang loose between my hand and the loop.\n\nI
+      say: \"The cord is ready. Player \u2014 move, and I will throw.\"\n\ncontinue:
+      anhes", "anhes_check_in_37 resolved; rows written."]'
+    is_checkpoint: false
+    time: 296.24929999999995
+- event_state:
+    time: 296.24929999999995
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.04189999999994
+    value: 'anhes''s check-in 37: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 296.0419
+    wake: true
+anhes_check_in_38:
+- event:
+    duration: 0.2349
+    start_time: 296.24929999999995
+- event_state:
+    time: 296.24929999999995
+    value: interrupted
+- description:
+    time: 296.24929999999995
+    value: 'anhes_check_in_38: a 0.2 s poll scheduled by code from anhes''s own continue
+      line at anhes_check_in_37. Interrupted (dropped) before it ran: Anhes stays
+      put; new input will give him a check-in.'
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_4:
 - object:
     type: event
@@ -3271,6 +3378,14 @@ anhes_check_in_9:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_cord:
+- description:
+    time: 296.24929999999995
+    value: 'Anhes''s cord: a rawhide cord nine feet (2.74 m) long and about 1 cm thick,
+      0.274 kg (about 0.1 kg per metre), thin and pale, with a loop knotted at one
+      end and wound through itself (the knot end). Manifested by Anhes out of the
+      air above his right hand at world 294.6366 s, by the sparring ground''s south
+      edge; from world 296.2493 s he holds the knot end in his left hand, the spare
+      length hanging loose. Not the lent cord, which stays on the bench.'
 - object:
     type: weapon
 - position:
@@ -3287,14 +3402,6 @@ anhes_cord:
     x: 2.74
     y: 0.01
     z: 0.01
-- description:
-    time: 295.39579999999995
-    value: 'Anhes''s cord: a rawhide cord nine feet (2.74 m) long and about 1 cm thick,
-      0.274 kg (about 0.1 kg per metre), thin and pale, with a loop knotted at one
-      end and wound through itself (the knot end). Manifested by Anhes out of the
-      air above his right hand at world 294.6366 s, by the sparring ground''s south
-      edge; he holds the knot end fast in his right fist and lets the free end trail.
-      Not the lent cord, which stays on the bench.'
 anhes_gathering_bench:
 - object:
     type: object
@@ -3602,6 +3709,21 @@ dolris:
     text: A cord, and a joining tested to failure — that is a worth I can name once
       I have seen it break.
     thread: main
+- speech:
+    heard_by: instes
+    start_time: 296.2513
+    text: Then we walk. Point out the loop when the cord is in Anhes's hands and I
+      will write 'knot end' on the tag before the first throw.
+    thread: main
+    type: chat
+- speech:
+    heard_by: instes
+    start_time: 295.8307
+    text: Then we walk together, Instes. I have the tag; show me where the knot end
+      is when the cord is in Anhes's hands, and I will write that word before the
+      first throw.
+    thread: main
+    type: chat
 - speech:
     duration: 4.222
     heard_by: owzek instes anhes player
@@ -6034,17 +6156,42 @@ dolris_check_in_38:
 - check_in_attention:
     wake: true
 dolris_check_in_39:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
 - event:
     duration: 0.2359
     start_time: 295.59479999999996
+- outcome:
+    progress: complete
+    value: 'At bout t = 294.8307 s (world 295.8307 s), Dolris''s check-in, a few steps
+      into her walk north (about x -7.0160, y -0.2048), having heard Instes say she
+      will walk with her (t = 294.5948 s): Dolris lets Instes fall in beside her and
+      keeps on north toward the sparring ground, the balance in her right hand and
+      a blank tag pinched between the fingers of her left. In the main thread (proximity
+      text chat, 20 m) she sends: "Then we walk together, Instes. I have the tag;
+      show me where the knot end is when the cord is in Anhes''s hands, and I will
+      write that word before the first throw." It is received by Instes (about 2.0
+      m); the others, about 33 m away, are beyond the strict 20 m earshot. Her walk
+      goes on unchanged, to arrive at x -2.5000, y 32.0000 at world 320.9561 s, where
+      her next check-in is.'
+- pending_resolution:
+    answers: '["I fall in beside Instes and start north toward the sparring ground,
+      the balance in my right hand, a blank tag pinched between the fingers of my
+      left.\n\n\"Then we walk together, Instes. I have the tag; show me where the
+      knot end is when the cord is in Anhes''s hands, and I will write that word before
+      the first throw.\"\n\ncontinue: dolris", "dolris_check_in_39 resolved; one chat
+      row heard by instes; walk unchanged."]'
+    is_checkpoint: false
+    time: 295.8307
+- event_state:
+    time: 295.8307
+    value: complete
 - object:
     type: event
 - description:
     time: 295.59479999999996
     value: 'dolris''s check-in 39: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 295.59479999999996
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     heard_through: 295.5948
@@ -6142,6 +6289,77 @@ dolris_check_in_4:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_40:
+- event:
+    duration: 0.181
+    start_time: 295.8307
+- event_state:
+    time: 295.8307
+    value: interrupted
+- description:
+    time: 295.8307
+    value: 'dolris_check_in_40: a 0.2 s poll scheduled by code from Dolris''s own
+      continue line at check-in 39. Interrupted (dropped) before it ran: Dolris is
+      walking, and her next check-in is dolris_check_in_38 at arrival.'
+- object:
+    type: event
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_41:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+- event:
+    duration: 0.2137
+    start_time: 296.0376
+- outcome:
+    progress: complete
+    value: 'At bout t = 295.2513 s (world 296.2513 s), Dolris''s check-in, walking
+      north beside Instes (about x -7.0743, y 0.4141), having heard Instes''s two
+      messages (t = 295.0376 s): she keeps beside Instes, lifting the small balance
+      at her side, both pans empty and level, and sends in the main thread (proximity
+      text chat, 20 m): "Then we walk. Point out the loop when the cord is in Anhes''s
+      hands and I will write ''knot end'' on the tag before the first throw." It is
+      received by Instes (about 1.5 m); the others, about 32 m away, are beyond the
+      strict 20 m earshot. Her walk goes on unchanged, to arrive at world 320.9561
+      s, where her next check-in is.'
+- pending_resolution:
+    answers: '["I turn and fall in beside Instes, walking north toward the sparring
+      ground. My hand lifts the small balance at my side, both pans empty and level.
+      \"Then we walk. Point out the loop when the cord is in Anhes''s hands and I
+      will write ''knot end'' on the tag before the first throw.\"\n\ncontinue: dolris",
+      "dolris_check_in_41 resolved; rows written."]'
+    is_checkpoint: false
+    time: 296.2513
+- event_state:
+    time: 296.2513
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.0376
+    value: 'dolris''s check-in 41: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_42:
+- event:
+    duration: 0.1552
+    start_time: 296.2513
+- event_state:
+    time: 296.2513
+    value: interrupted
+- description:
+    time: 296.2513
+    value: 'dolris_check_in_42: a 0.2 s poll scheduled by code from dolris''s own
+      continue line at dolris_check_in_41. Interrupted (dropped) before it ran: Dolris
+      is walking, and her next check-in is dolris_check_in_38 at arrival.'
+- object:
+    type: event
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
 dolris_check_in_5:
 - object:
     type: event
@@ -7022,11 +7240,25 @@ instes:
     text: Whatever the cord teaches, send me the worn stretches of it along with the
       broken stances — a cord that fails leaves a better beam than one that holds.
     thread: main
+- speech:
+    heard_by: dolris
+    start_time: 296.0376
+    text: Then we walk together. When the cord's in Anhes's hands I'll point out the
+      knot end — it's the loop, the thicker part, not the loose tail.
+    thread: main
+    type: chat
 - position:
     time: 295.5948
     x: -6.975
     y: -2.4
     z: 0.0
+- speech:
+    heard_by: dolris
+    start_time: 296.0376
+    text: Come on, Dolris — the bout won't wait, and I want to be standing where the
+      cord fails.
+    thread: main
+    type: chat
 - speech:
     duration: 6.889
     heard: Ni
@@ -9239,6 +9471,78 @@ instes_check_in_34:
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_35:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+- event:
+    duration: 0.2069
+    start_time: 295.8307
+- outcome:
+    progress: complete
+    value: 'At bout t = 295.0376 s (world 296.0376 s), Instes''s check-in, walking
+      north beside Dolris (about x -7.1268, y -0.5970), having heard Dolris''s message
+      (t = 294.8307 s): she keeps beside Dolris, trowel ticking against her thigh,
+      and sends in the main thread (proximity text chat, 20 m): "Then we walk together.
+      When the cord''s in Anhes''s hands I''ll point out the knot end — it''s the
+      loop, the thicker part, not the loose tail." She glances ahead at the ground,
+      counting the distance, and sends: "Come on, Dolris — the bout won''t wait, and
+      I want to be standing where the cord fails." Both are received by Dolris (about
+      1.5 m); the others, about 33 m away, are beyond the strict 20 m earshot. Her
+      walk goes on unchanged, to arrive at x -3.5000, y 32.0000 at world 322.4671
+      s, where her next check-in is.'
+- pending_resolution:
+    answers: '["I fall in beside Dolris, trowel ticking against my thigh as we walk
+      north toward the sparring ground.\n\n\"Then we walk together. When the cord''s
+      in Anhes''s hands I''ll point out the knot end \u2014 it''s the loop, the thicker
+      part, not the loose tail.\"\n\nI glance ahead at the ground, counting the distance.\n\n\"Come
+      on, Dolris \u2014 the bout won''t wait, and I want to be standing where the
+      cord fails.\"\n\ncontinue: instes", "instes_check_in_35 resolved; rows written."]'
+    is_checkpoint: false
+    time: 296.0376
+- event_state:
+    time: 296.0376
+    value: complete
+- object:
+    type: event
+- description:
+    time: 295.8307
+    value: 'instes''s check-in 35: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_36:
+- event:
+    duration: 0.1731
+    start_time: 296.0376
+- event_state:
+    time: 296.0376
+    value: interrupted
+- description:
+    time: 296.0376
+    value: 'instes_check_in_36: a 0.2 s poll scheduled by code from instes''s own
+      continue line at instes_check_in_35. Interrupted (dropped) before it ran: Instes
+      is walking, and her next check-in is instes_check_in_34 at arrival.'
+- object:
+    type: event
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_37:
+- event:
+    duration: 0.1638
+    start_time: 296.2513
+- object:
+    type: event
+- description:
+    time: 296.2513
+    value: 'instes''s check-in 37: instes takes in the surroundings and may act.'
+- event_state:
+    time: 296.2513
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
 instes_check_in_4:
 - object:
     type: event
@@ -10007,6 +10311,21 @@ owzek:
       you and witness.'
     thread: main
 - speech:
+    heard_by: player anhes
+    start_time: 296.4132
+    text: 'Ledger stands as written: witness owed, witness paying. Anhes — the throw
+      is yours when the player moves; I will not step into it.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player anhes
+    start_time: 296.0419
+    text: 'Noted: Anhes holds the knot end at three paces, the ground''s slack itself,
+      and the loop flies when the player moves. The bout is owed a witness and I am
+      paying it — I will not step between the cord and its throw.'
+    thread: main
+    type: chat
+- speech:
     heard_by: player anhes dolris instes
     start_time: 264.4231
     text: 'Noted in the ledger: the old beams of Anhes''s bout go to Instes''s salvage
@@ -10021,10 +10340,19 @@ owzek:
       on the way. I have entered it as a promise the ground must keep — and if the
       ground cannot, the debt is mine to cover, and I will find the cord myself.'
     thread: main
+- speech:
+    heard_by: player anhes
+    start_time: 295.6268
+    text: 'Nine feet, knot end held, cord of Anhes''s own making — the ground''s debt
+      is struck out, and I stand behind the cord as it stands. Ledger is closed on
+      it: the bout is owed witness, and I am here to pay it. Whenever you say the
+      word, Anhes throws.'
+    thread: main
+    type: chat
 - position:
-    time: 289.5872
+    time: 296.0419
     x: 0.5
-    y: 32.5
+    y: 31.8
     z: 1.0
 - speech:
     duration: 2.0
@@ -10033,9 +10361,9 @@ owzek:
     start_time: 3.0
     text: You've stepped in. I'm ready to answer.
 - velocity:
-    time: 289.5872
+    time: 296.0419
     x: 0.0
-    y: 0.0
+    y: -1.4
     z: 0.0
 - speech:
     duration: 2.889
@@ -14501,20 +14829,150 @@ owzek_check_in_62:
     type: event
 - involved_entity: owzek
 owzek_check_in_63:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
 - event:
     duration: 0.231
     start_time: 295.39579999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 294.6268 s (world 295.6268 s), Owzek''s check-in, standing
+      at the bench (x 0.5000, y 32.5000), having heard the player''s shout (t = 294.3958
+      s), Anhes''s messages as he made his cord (t = 293.6366 s) and his offer to
+      begin (t = 294.6152 s): Owzek opens the red ledger flat against their left arm
+      and writes the cord down as Anhes named it — nine feet, knot end in hand, of
+      Anhes''s own making, so the ground''s debt to Anhes is cancelled and Owzek owes
+      no cord — adding the worn stretches to Instes''s line and the reason to the
+      How Tree''s. They close the ledger, tuck it under their arm, and from t = 294.6268
+      s take one barefoot step back (south) from the sparring ground to give room,
+      0.7 m at walking pace, to x 0.5000, y 31.8000 at t = 295.1268 s (only the start
+      is recorded). In the main thread (proximity text chat, 20 m) they send: "Nine
+      feet, knot end held, cord of Anhes''s own making — the ground''s debt is struck
+      out, and I stand behind the cord as it stands. Ledger is closed on it: the bout
+      is owed witness, and I am here to pay it. Whenever you say the word, Anhes throws."
+      It is received by the player (1.0 m) and Anhes (about 2.0 m); Dolris and Instes,
+      about 33-35 m away, are beyond the strict 20 m earshot.'
+- pending_resolution:
+    answers: '["Owzek opens the red ledger flat against the left arm, sets the brass
+      stylus to the page, and writes the cord down as Anhes named it \u2014 nine feet,
+      knot end in hand, made by their own word and not the ground''s, so the ground''s
+      debt is cancelled and I owe no cord after all. I add the worn stretches to Instes''s
+      line and the reason to the How Tree''s.\n\nThen I close the ledger, tuck it
+      back under my arm, and take one barefoot step back from the sparring ring to
+      give them room, chain shifting a link as the entry is made.\n\n\"Nine feet,
+      knot end held, cord of Anhes''s own making \u2014 the ground''s debt is struck
+      out, and I stand behind the cord as it stands. Ledger is closed on it: the bout
+      is owed witness, and I am here to pay it. Whenever you say the word, Anhes throws.\"\n\ncontinue:
+      owzek", "owzek_check_in_63 resolved; one chat row heard by player and anhes;
+      one step back."]'
+    is_checkpoint: false
+    time: 295.62679999999995
+- event_state:
+    time: 295.62679999999995
+    value: complete
 - object:
     type: event
 - description:
     time: 295.39579999999995
     value: 'owzek''s check-in 63: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 295.39579999999995
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     heard_through: 295.3958
+    wake: true
+owzek_check_in_64:
+- event:
+    duration: 0.1862
+    start_time: 295.62679999999995
+- event_state:
+    time: 295.62679999999995
+    value: interrupted
+- description:
+    time: 295.62679999999995
+    value: 'owzek_check_in_64: a 0.2 s poll scheduled by code from Owzek''s own continue
+      line at check-in 63. Interrupted (dropped) before it ran: Owzek stays put to
+      witness, and new input will give them a check-in.'
+- object:
+    type: event
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_65:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+- event:
+    duration: 0.1774
+    start_time: 295.86449999999996
+- outcome:
+    progress: complete
+    value: 'At bout t = 295.0419 s (world 296.0419 s), Owzek''s check-in, standing
+      just south of the bench (x 0.5000, y 31.8000), having heard Anhes''s message
+      (t = 294.8645 s): Owzek takes one more step back (south) from the pair, 0.7
+      m at walking pace, to x 0.5000, y 31.1000 at t = 295.5419 s (only the start
+      is recorded), and turns the red ledger open on their left arm to a clean line.
+      In the main thread (proximity text chat, 20 m) they send: "Noted: Anhes holds
+      the knot end at three paces, the ground''s slack itself, and the loop flies
+      when the player moves. The bout is owed a witness and I am paying it — I will
+      not step between the cord and its throw." It is received by the player (about
+      1.2 m) and Anhes (about 2.4 m); Dolris and Instes, about 32 m away, are beyond
+      the strict 20 m earshot.'
+- pending_resolution:
+    answers: '["I take one more step back from the pair of them, my bare feet settling,
+      and turn the red ledger open on my left arm to a clean line.\n\n\"Noted: Anhes
+      holds the knot end at three paces, the ground''s slack itself, and the loop
+      flies when the player moves. The bout is owed a witness and I am paying it \u2014
+      I will not step between the cord and its throw.\"", "owzek_check_in_65 resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 296.04189999999994
+- event_state:
+    time: 296.04189999999994
+    value: complete
+- object:
+    type: event
+- description:
+    time: 295.86449999999996
+    value: 'owzek''s check-in 65: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    heard_through: 295.8645
+    wake: true
+owzek_check_in_66:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+- event:
+    duration: 0.1639
+    start_time: 296.24929999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 295.4132 s (world 296.4132 s), Owzek''s check-in, standing
+      back from the bench (about x 0.5000, y 31.1000), having heard Anhes''s message
+      (t = 295.2493 s): Owzek stays where they are, stylus resting on the open red
+      ledger, watching the cord and the player both, and sends in the main thread
+      (proximity text chat, 20 m): "Ledger stands as written: witness owed, witness
+      paying. Anhes — the throw is yours when the player moves; I will not step into
+      it." It is received by the player (about 1.7 m) and Anhes (about 3.0 m); Dolris
+      and Instes, about 31 m away, are beyond the strict 20 m earshot.'
+- pending_resolution:
+    answers: '["I stay where I am, stylus resting on the open red ledger, and watch
+      the cord and the player both.\n\n\"Ledger stands as written: witness owed, witness
+      paying. Anhes \u2014 the throw is yours when the player moves; I will not step
+      into it.\"", "owzek_check_in_66 resolved; one chat row heard by player and anhes."]'
+    is_checkpoint: false
+    time: 296.41319999999996
+- event_state:
+    time: 296.41319999999996
+    value: complete
+- object:
+    type: event
+- description:
+    time: 296.24929999999995
+    value: 'owzek''s check-in 66: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    heard_through: 296.2493
     wake: true
 owzek_check_in_7:
 - object:
@@ -20000,14 +20458,22 @@ simulation_clock:
 - world_clock: 264.5377
 - world_clock: 264.41589999999997
 - world_clock: 290.39579999999995
+- world_clock: 296.0376
+- world_clock: 296.41319999999996
 - world_clock: 264.62829999999997
 - world_clock: 264.63539999999995
 - world_clock: 264.3853
 - world_clock: 291.497
+- world_clock: 296.24929999999995
 - world_clock: 295.39579999999995
+- world_clock: 295.8307
 - world_clock: 264.3579
 - world_clock: 264.61199999999997
 - world_clock: 295.59479999999996
+- world_clock: 296.2513
+- world_clock: 295.62679999999995
+- world_clock: 295.86449999999996
+- world_clock: 296.04189999999994
 - world_clock: 264.7784
 - world_clock: 264.60429999999997
 - world_clock: 294.6366

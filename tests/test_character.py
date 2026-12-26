@@ -156,6 +156,23 @@ def test_prompt_has_persona_perception_and_only_speech_heard_before_now(registra
     assert "secret number" not in str(registrar.view_entities("owzek").to_pandas().to_dict())
 
 
+def test_prompt_shows_a_moving_character_where_they_are_now(registrar):
+    """Only a move's start is recorded, so its position is carried forward to now.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: """
+anhes:
+    - position: {time: 9.0, x: 6.0, y: 0.0, z: 0.0}
+    - velocity: {time: 9.0, x: -1.5, y: 0.0, z: 0.7}
+"""})
+    seen = character.perception(registrar, "owzek", "owzek_check_in_1", 10.0)
+    assert "anhes: 4.5 m away, at x 4.50, y 0.00, moving at 1.5 m/s, toward you" in seen
+    assert "player: 4.0 m away" in seen and seen.count("moving at") == 1
+
+
 def test_model_driven_god_answers_with_one_tool_less_call_and_replays(registrar, fake_llm, monkeypatch):
     """A configured god's choice comes from the character model, with no
     tools, and a replay of the same turn reuses it without re-asking.

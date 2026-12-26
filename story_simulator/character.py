@@ -395,8 +395,28 @@ def _contacts(registrar, who: str, since: float, now: float, inclusive: bool) ->
     ]
 
 
+def _ground_motion(registrar, now: float) -> dict[str, tuple[float, float, float]]:
+    """(vx, vy, seconds since its position was recorded) per alias moving along the ground.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    recorded = {r["alias"]: r.get("time") for r in _rows(registrar, "position")}
+    motion = {}
+    for row in _rows(registrar, "velocity"):
+        vx, vy = (float(row.get(axis, 0.0) or 0.0) for axis in ("x", "y"))
+        since = recorded.get(row["alias"])
+        if math.hypot(vx, vy) > 0:
+            motion[row["alias"]] = (vx, vy, max(0.0, now - float(since)) if since is not None else 0.0)
+    return motion
+
+
 def perception(registrar, who: str, alias: str, now: float) -> str:
     """What `who` perceives at `now`: its check-in's description, characters in sight, speech heard.
+
+    Someone moving is shown where they are by `now`, with their speed and
+    whether they are coming closer: only a move's start is recorded.
 
     Components
     ----------
@@ -411,13 +431,21 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     if moment:
         lines.append(f"This moment: {_undrawn(str(moment).strip())}")
     types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
+    motion = _ground_motion(registrar, now)
     seen = []
     for other, pos in sorted(positions.items()):
         if other == who or here is None or types.get(other) not in _CHARACTER_TYPES:
             continue
+        moving = ""
+        if other in motion:
+            vx, vy, elapsed = motion[other]
+            pos = (pos[0] + vx * elapsed, pos[1] + vy * elapsed, *pos[2:])
+            closing = (here[0] - pos[0]) * vx + (here[1] - pos[1]) * vy
+            way = "toward" if closing > 0 else "away from"
+            moving = f", moving at {math.hypot(vx, vy):.1f} m/s, {way} you"
         distance = math.dist(here, pos)
         if distance <= SIGHT_RANGE_M:
-            seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:g}, y {pos[1]:g}")
+            seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
     felt = [

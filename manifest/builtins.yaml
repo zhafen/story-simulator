@@ -412,10 +412,11 @@ physics_components:
     equipment:
         - description: >
             Marks the owning entity as something a character fights with: a
-            weapon, a shield, or the character's own body (unarmed). A
-            current-value fact, so taking it up or putting it down adds a
-            new row. A character's attack distance at a moment is that of
-            the held weapon equipped to them, else of their own body's row.
+            weapon or a shield. A current-value fact, so taking it up or
+            putting it down adds a new row. A character's attack distance
+            at a moment is that of the weapon equipped to them, else that
+            of the world's one `unarmed` entity, which is equipped to
+            nobody and holds for everyone with no weapon.
         - component_type
         - field:
             distance:

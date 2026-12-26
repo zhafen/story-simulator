@@ -389,6 +389,10 @@ anhes:
 - description: 'Anhes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: anois (Irish,
     "now") and cohes (as in cohesion).'
+- equipment:
+    distance: 1.0
+    equipped_to: anhes
+    time: 0.0
 - position:
     time: 0.0
     x: 9.0
@@ -491,10 +495,6 @@ anhes:
       than be found standing still — come, ask it again.
     thread: main
     type: chat
-- equipment:
-    distance: 1.0
-    equipped_to: anhes
-    time: 0.0
 - character_energy:
     binding: 1500.0
     store: 455.8
@@ -15811,15 +15811,15 @@ owzek:
     x: 0.0
     y: 39.91
     z: 0.45
+- equipment:
+    distance: 1.0
+    equipped_to: owzek
+    time: 0.0
 - position:
     time: 0.0
     x: 9.0
     y: 1.875
     z: 0.0
-- equipment:
-    distance: 1.0
-    equipped_to: owzek
-    time: 0.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -23833,6 +23833,10 @@ player:
     x: 0.0
     y: 39.91
     z: 0.45
+- equipment:
+    distance: 1.0
+    equipped_to: player
+    time: 0.0
 - position:
     time: 1.0
     x: 0.0
@@ -23893,10 +23897,6 @@ player:
     x: 0.0
     y: 38.68
     z: 1.0
-- equipment:
-    distance: 1.0
-    equipped_to: player
-    time: 0.0
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -31307,13 +31307,13 @@ sparring_bout:
 - involved_entity: dolris
 - involved_entity: instes
 sparring_cane:
-- mass:
-    time: 294.3958
-    value: 1.83
 - equipment:
     distance: 1.035
     equipped_to: player
     time: 294.3958
+- mass:
+    time: 294.3958
+    value: 1.83
 - mass: 1.83
 - object:
     type: weapon
@@ -31354,12 +31354,12 @@ sparring_cane:
     y: 32.75
     z: 0.85
 sparring_cord:
-- object:
-    type: weapon
 - equipment:
     distance: 2.205
     equipped_to: ''
     time: 290.3958
+- object:
+    type: weapon
 - made_of: leather
 - mass: 0.15
 - dimensions:
@@ -31379,11 +31379,11 @@ sparring_cord:
     y: 32.2
     z: 0.45
 sparring_shield:
-- object:
-    type: weapon
 - equipment:
     equipped_to: player
     time: 294.3958
+- object:
+    type: weapon
 - made_of: steel
 - mass: 3.3
 - dimensions:
@@ -31997,6 +31997,17 @@ towers_story_simulator_stair:
       flights of 16, 1.5 m wide, turning on a 1.5 m landing every 2.9 m of height,
       about 467 steps in all, inside a 7.5 by 5 m stairwell with a parapet: made for
       a person 1.8 m tall. As the Towers grow it grows with them.'
+unarmed:
+- object:
+    type: weapon
+- equipment:
+    distance: 1.0
+    equipped_to: ''
+    time: 0.0
+- description:
+    time: 326.782
+    value: 'Fighting with no weapon: how far a bare strike reaches, for anyone with
+      no weapon equipped. 1.0 m, a kick''s travel (docs/combat/rules.md).'
 world_soul:
 - object:
     type: world soul

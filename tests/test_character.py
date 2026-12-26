@@ -432,3 +432,91 @@ def test_a_wake_check_in_calls_with_nothing_new_unless_superseded(registrar, fak
     assert character.wants_call(registrar, "owzek", "owzek_check_in_3", 38.1)
     _chose(registrar, "owzek_check_in_4", 15.0, 0.2)
     assert not character.wants_call(registrar, "owzek", "owzek_check_in_3", 38.1)
+
+
+WHISPER_WORLD = """
+anhes:
+    - object:
+        type: god
+    - position: {x: 0.0, y: 0.0, z: 0.0}
+    - speech:
+        start_time: 9.0
+        text: Meet me by the rack.
+        type: whisper
+        heard_by: anhes owzek
+    - speech:
+        start_time: 9.1
+        text: You too, Dolris.
+        type: whisper
+        heard_by: anhes dolris
+    - speech:
+        start_time: 9.2
+        text: Hello, everyone.
+owzek:
+    - object:
+        type: god
+    - position: {x: 10.0, y: 0.0, z: 0.0}
+instes:
+    - object:
+        type: god
+    - position: {x: 2.0, y: 0.0, z: 0.0}
+dolris:
+    - object:
+        type: god
+    - position: {x: 25.0, y: 0.0, z: 0.0}
+"""
+
+
+@pytest.fixture
+def whisper_registrar():
+    """An in-memory registrar holding the world schema plus WHISPER_WORLD.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar = Registrar()
+    registrar.update(input_dirs=[str(MANIFEST_DIR)], yaml_strings={SOURCE_KEY: WHISPER_WORLD})
+    return registrar
+
+
+@pytest.mark.parametrize(
+    ("row", "who", "expected"),
+    [
+        ({"alias": "anhes", "type": "whisper", "heard_by": "anhes owzek"}, "owzek", True),  # named, 10 m
+        ({"alias": "anhes", "type": "whisper", "heard_by": "anhes owzek"}, "instes", False),  # 2 m, not named
+        ({"alias": "anhes", "type": "whisper", "heard_by": "anhes dolris"}, "dolris", False),  # named, 25 m
+        ({"alias": "anhes", "type": "whisper", "heard_by": ""}, "instes", False),  # no recipients
+        ({"alias": "anhes", "type": "chat"}, "instes", True),  # chat: earshot
+        ({"alias": "anhes"}, "dolris", False),  # chat (default type): 25 m is out of earshot
+    ],
+)
+def test_a_whisper_reaches_only_its_named_recipients_within_earshot(row, who, expected):
+    """A whisper reaches who its heard_by names, within 20 m; never a bystander, however close.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    positions = {"anhes": (0.0, 0.0, 0.0), "owzek": (10.0, 0.0, 0.0), "instes": (2.0, 0.0, 0.0), "dolris": (25.0, 0.0, 0.0)}
+    assert character._hears(row, who, positions) is expected
+
+
+def test_god_prompt_shows_a_whisper_only_to_its_recipient(whisper_registrar):
+    """The recipient sees 'X whispered to you' in its own section; a bystander at 2 m and a
+    recipient at 25 m never see it; the sender sees its own; every god is told how to whisper.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    prompt = lambda who: character.build_prompt(whisper_registrar, session, who, f"{who}_check_in_1", 10.0)
+    owzek, instes, dolris, anhes = prompt("owzek"), prompt("instes"), prompt("dolris"), prompt("anhes")
+    assert "Whispers (private messages):" in owzek
+    assert 'anhes whispered to you: "Meet me by the rack."' in owzek
+    assert '"Hello, everyone."' in owzek and '"Hello, everyone."' in instes
+    assert "Meet me by the rack" not in instes and "You too, Dolris" not in instes
+    assert "You too, Dolris" not in dolris and "Meet me by the rack" not in dolris
+    assert 'you whispered to owzek: "Meet me by the rack."' in anhes
+    assert "whisper <alias>:" in owzek

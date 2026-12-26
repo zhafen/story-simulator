@@ -194,6 +194,10 @@ def _hears(row: dict, who: str, positions: dict) -> bool:
     """Whether `who` hears speech `row`: its own, named in heard_by, or (no
     heard_by recorded) its speaker within EARSHOT_M of `who` now.
 
+    A whisper (type whisper) never reaches anyone by earshot alone: only
+    a recipient its heard_by names, and only while within EARSHOT_M of
+    the speaker (or with no position recorded).
+
     Components
     ----------
     - how: How is what a god perceives built from the registry?
@@ -202,18 +206,31 @@ def _hears(row: dict, who: str, positions: dict) -> bool:
     if speaker == who:
         return True
     heard_by = str(row.get("heard_by") or "").split()
+    here, pos = positions.get(who), positions.get(speaker)
+    near = here is not None and pos is not None and math.dist(here, pos) <= EARSHOT_M
+    if _is_whisper(row):
+        return who in heard_by and (near or here is None or pos is None)
     if heard_by:
         return who in heard_by
-    here, pos = positions.get(who), positions.get(speaker)
-    return here is not None and pos is not None and math.dist(here, pos) <= EARSHOT_M
+    return near
 
 
-def _heard(registrar, who: str, now: float, positions: dict) -> list[str]:
-    """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`.
+def _is_whisper(row: dict) -> bool:
+    """Whether speech `row` is a whisper (type whisper; chat by default).
 
-    A line counts when it started strictly before `now` and either names
-    `who` in heard_by, is `who`'s own, or (no heard_by recorded) its
-    speaker is within EARSHOT_M of `who` now.
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    return str(row.get("type") or "chat").strip() == "whisper"
+
+
+def _heard(registrar, who: str, now: float, positions: dict) -> list[tuple[bool, str]]:
+    """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line).
+
+    A line counts when it started strictly before `now` and `_hears`
+    says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
+    'you whispered to Y: "..."' for `who`'s own).
 
     Components
     ----------
@@ -230,7 +247,13 @@ def _heard(registrar, who: str, now: float, positions: dict) -> list[str]:
         speaker = row["alias"]
         text = row.get("heard") or row.get("text", "")
         cut = " (cut off)" if row.get("heard") else ""
-        heard.append(f'- t {float(start):g} s, {speaker}: "{text}"{cut}')
+        if not _is_whisper(row):
+            heard.append((False, f'- t {float(start):g} s, {speaker}: "{text}"{cut}'))
+        elif speaker == who:
+            to = " ".join(a for a in str(row.get("heard_by") or "").split() if a != who) or "no one"
+            heard.append((True, f'- t {float(start):g} s, you whispered to {to}: "{text}"{cut}'))
+        else:
+            heard.append((True, f'- t {float(start):g} s, {speaker} whispered to you: "{text}"{cut}'))
     return heard
 
 
@@ -317,9 +340,14 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     if felt:
         lines.append("Contacts you felt recently:\n" + "\n".join(felt))
     heard = _heard(registrar, who, now, positions)
-    lines.append("Speech you heard recently:\n" + ("\n".join(heard[:-1]) or "- none"))
-    if heard:
-        lines.append("The latest message, not yet answered by you:\n" + heard[-1])
+    latest = heard[-1] if heard else None
+    lines.append("Speech you heard recently:\n" + ("\n".join(l for w, l in heard[:-1] if not w) or "- none"))
+    whispers = [l for w, l in heard[:-1] if w]
+    if whispers:
+        lines.append("Whispers (private messages):\n" + "\n".join(whispers))
+    if latest:
+        kind = " (a whisper)" if latest[0] else ""
+        lines.append(f"The latest message{kind}, not yet answered by you:\n" + latest[1])
     return "\n".join(lines)
 
 
@@ -337,7 +365,9 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"{private}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now)}\n\n"
         "Rules: you never speak aloud; you communicate only through proximity text chat, which reaches "
-        f"everyone within {EARSHOT_M:g} m (strictly) the instant you send it. Others' choices "
+        f"everyone within {EARSHOT_M:g} m (strictly) the instant you send it. To whisper "
+        "instead (a private message only the one you name gets, if within "
+        f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. Others' choices "
         "for this same instant are not visible to you yet.\n\n"
         "Decide what you do right now. If the latest message asks something of you or of "
         "everyone, respond to that directly before anything else. Answer in a few short sentences, first person: what "

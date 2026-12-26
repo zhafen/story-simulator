@@ -102,7 +102,10 @@ class TestDeterministicWalkthrough:
             f"message), record each line as a `speech` row on its speaker "
             f"when it starts: start_time, text, duration (none for a "
             f"text-chat message), heard (only if cut off), heard_by, "
-            f"thread -- see view_entity('speech')."
+            f"thread, type -- see view_entity('speech'). A whisper (a "
+            f"character's line 'whisper <alias>: \"...\"') is a speech row "
+            f"with type whisper and heard_by its speaker plus the named "
+            f"recipients within 20 m; no one else hears it."
         )
 
     def _plan_prompt(self, alias: str) -> str:

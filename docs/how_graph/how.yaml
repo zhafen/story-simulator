@@ -383,6 +383,32 @@ story_sim_effort_calculated:
           date: '2026-12-26'
     - how_parent: story_sim_effort_choice
 
+story_sim_block_success:
+    - description: >
+          Whether a shield or limb stops a strike. Open; so far the world soul
+          works each case out by hand.
+    - how: How is a block's success determined?
+    - how_parent: story_sim_combat_rules_drafts
+    - question:
+          value: How is a block's success determined?
+          suggestion: >
+              Keep what bout 2 uses, story_sim_block_in_time, and add a rule for
+              how far a guard has to move and what area a shield covers, both
+              judged by hand today.
+          status: open
+
+story_sim_block_in_time:
+    - description: >
+          No dice: a block succeeds when the guard covers the struck spot
+          before the strike lands. The guard's time is T = D * sqrt(2m/E),
+          from the moment the character reacts, with D the distance moved, m
+          the limb plus what is held, and E the energy spent. In use in bout 2,
+          not yet chosen by the user.
+    - solution:
+          value: story_sim_block_success
+          date: '2026-12-26'
+    - how_parent: story_sim_block_success
+
 # ---------------------------------------------------------------------------
 # Quality
 # ---------------------------------------------------------------------------

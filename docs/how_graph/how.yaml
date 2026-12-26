@@ -151,20 +151,98 @@ story_sim_minor_foes:
           status: open
 
 story_sim_character_drives:
-    - description: What NPCs want and why they act. Open, no solution yet.
+    - description: What NPCs want and why they act. They want to complete tasks.
     - how: How are NPCs motivated?
     - how_parent: story_sim_npcs
     - question:
           value: How are NPCs motivated?
-          status: open
+          answer: Completing tasks.
+          status: answered
 
 story_sim_builder_drives:
-    - description: Why anyone in the world puts up a house, a wall or a town. Open, no solution yet.
+    - description: Why anyone in the world puts up a house, a wall or a town. Structures show the infrastructure NPCs made to complete tasks.
     - how: How are NPCs motivated to build structures?
     - how_parent: story_sim_character_drives
     - question:
           value: How are NPCs motivated to build structures?
+          answer: Structures are the visualization of any infrastructure created to complete tasks.
+          status: answered
+
+story_sim_npc_tasks:
+    - description: NPCs are motivated by completing tasks.
+    - solution:
+          value: story_sim_character_drives
+          selected: true
+          date: '2026-12-26'
+          note: Given by the user.
+    - how_parent: story_sim_character_drives
+
+story_sim_agenda:
+    - description: Which work is worth giving to the people of the world. Open, three candidates.
+    - how: How are the tasks NPCs should complete decided?
+    - how_parent: story_sim_npc_tasks
+    - question:
+          value: How do we decide what tasks NPCs should complete?
           status: open
+
+story_sim_agenda_world:
+    - description: Tasks that build out the world.
+    - solution:
+          value: story_sim_agenda
+          date: '2026-12-26'
+    - how_parent: story_sim_agenda
+
+story_sim_agenda_engine:
+    - description: Tasks that build out the code engine behind the world.
+    - solution:
+          value: story_sim_agenda
+          date: '2026-12-26'
+    - how_parent: story_sim_agenda
+
+story_sim_agenda_objectives:
+    - description: Tasks that accomplish in-game objectives.
+    - solution:
+          value: story_sim_agenda
+          date: '2026-12-26'
+    - how_parent: story_sim_agenda
+
+story_sim_npc_support:
+    - description: What has to exist around the people of the world before they can get work done. Open, three candidates.
+    - how: How is the infrastructure NPCs need in order to complete tasks determined?
+    - how_parent: story_sim_npc_tasks
+    - question:
+          value: How do we determine what infrastructure NPCs need in order to complete tasks?
+          status: open
+
+story_sim_npc_support_memories:
+    - description: Structure for memories.
+    - solution:
+          value: story_sim_npc_support
+          date: '2026-12-26'
+    - how_parent: story_sim_npc_support
+
+story_sim_npc_support_assignment:
+    - description: Structure for task assignment.
+    - solution:
+          value: story_sim_npc_support
+          date: '2026-12-26'
+    - how_parent: story_sim_npc_support
+
+story_sim_npc_support_allocation:
+    - description: Structure for allocation.
+    - solution:
+          value: story_sim_npc_support
+          date: '2026-12-26'
+    - how_parent: story_sim_npc_support
+
+story_sim_visible_infrastructure:
+    - description: Any infrastructure NPCs create to complete tasks is visualized in the world as a structure.
+    - solution:
+          value: story_sim_builder_drives
+          selected: true
+          date: '2026-12-26'
+          note: Given by the user.
+    - how_parent: story_sim_builder_drives
 
 story_sim_crowds:
     - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.

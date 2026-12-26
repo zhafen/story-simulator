@@ -1312,8 +1312,8 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
 
     Components
     ----------
-    - how: How is a pause/resume round trip driven?
-    - how_parent: story_sim_core_host_round_trip
+    - how: How does a host start or resume the event loop?
+    - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
     resume_alias, replay = _resolve_args(registrar, resume_token, answer)
@@ -1330,7 +1330,7 @@ def _involves(registrar: Registrar, alias: str, who: str) -> bool:
     Components
     ----------
     - how: How does advance_until tell whose event is next?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.until_condition
     """
     df = registrar.safe_view_current("involved_entity.value", alias).to_pandas()
     if df.empty:
@@ -1344,7 +1344,7 @@ def _is_terminal(registrar: Registrar, alias: str) -> bool:
     Components
     ----------
     - how: How does advance_until tell a named event has happened?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.until_condition
     """
     return registrar.safe_view_current("event_state.value", alias).to_scalar() in _TERMINAL_EVENT_STATES
 
@@ -1378,7 +1378,7 @@ def until_condition(
     Components
     ----------
     - how: How is advance_until's condition checked?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.advance_until
     """
     given = [c for c in (until_time, until_event, until_character) if c is not None]
     if len(given) != 1:
@@ -1418,7 +1418,7 @@ async def advance_until(
     Components
     ----------
     - how: How does the host advance until something happens?
-    - how_parent: story_sim_core_host_round_trip
+    - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
     stop_before = until_condition(registrar, until_time, until_event, until_character)

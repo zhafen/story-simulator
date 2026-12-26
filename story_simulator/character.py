@@ -123,7 +123,7 @@ def _rows(registrar, component: str, who: str | None = None, current: bool = Tru
     ----------
     - how: How does a character's prompt read the registry?
     """
-    view = registrar.safe_view_current if current else registrar.safe_view
+    view = registrar.safe_view_current if current else registrar.safe_view_live
     rows = []
     for record in view(component).to_pandas().to_dict("records"):
         if who is not None and record.get("entity_id.display_alias") != who:

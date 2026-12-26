@@ -130,3 +130,24 @@ class ViewerRefreshingSessions(RegistrarSessions):
         """
         super()._export_registry(registrar, export_dir)
         refresh_viewer(export_dir)
+
+    def export_registrar(self, registrar) -> None:
+        """Re-export every save `registrar` is open as, the way update_registry does after its merge.
+
+        For registry writes code makes itself (the event loop's world clock,
+        check-in scheduling, paused-turn state), which hold the registrar
+        but not the session: without this they reach Postgres but not the
+        save's world/ and world_history/ until the next update_registry.
+
+        Components
+        ----------
+        - how: How do the event loop's own writes reach the exported save?
+        - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
+        """
+        dirs = {
+            self._export_dirs[session]
+            for session, open_registrar in list(self._registrars.items())
+            if open_registrar is registrar and session in self._export_dirs
+        }
+        for export_dir in sorted(dirs):
+            self._export_registry(registrar, export_dir)

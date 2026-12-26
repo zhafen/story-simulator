@@ -484,3 +484,44 @@ def test_continue_line_creates_the_next_check_in_and_reports_its_times(tmp_path)
     assert registrar.view_current("description.value", "ann_check_in_2").to_scalar()
     involved = registrar.view_current("involved_entity.value", "ann_check_in_2").to_scalar()
     assert involved in ("ann", registrar.get_entity_id("ann"))
+
+
+def test_plan_step_check_ins_reach_the_exported_save(tmp_path):
+    """A check-in the plan step creates in code is in the save's exported
+    world/ and world_history/ as soon as the call returns, not only after
+    the next update_registry write.
+
+    Components
+    ----------
+    - tests:
+          value: core.schedule_next_check_in
+    - tests:
+          value: core._update_and_export
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    from story_simulator.mcp_server import advance_until
+
+    ctx = _world(tmp_path)
+    update_registry(
+        "simulation_clock:\n    - random_seed:\n        value: 11\n"
+        "ann:\n    - object:\n        type: character\n",
+        ctx=ctx,
+    )
+    _schedule_event(ctx, "ann_check_in_1", 0, 0.2)
+    result = asyncio.run(advance_until(ctx, until_time=0.2))
+    _mark_resolved(ctx, "ann_check_in_1")
+    result = asyncio.run(
+        advance_until(ctx, until_time=0.2, resume_token=result["resume_token"], answer="Ann looks.")
+    )
+    assert result["step"] == "plan"
+    result = asyncio.run(
+        advance_until(
+            ctx, until_time=0.2, resume_token=result["resume_token"], answer="Ann keeps watching.\ncontinue: ann"
+        )
+    )
+    # Stopped before ann_check_in_2 started: the plan step's own writes
+    # were the last ones, with no update_registry after them.
+    assert (result["status"], result["next_event"]) == ("reached", "ann_check_in_2")
+    for sub in ("world", "world_history"):
+        text = "".join(f.read_text() for f in (tmp_path / "save" / sub).glob("*.yaml"))
+        assert "ann_check_in_2" in text, sub

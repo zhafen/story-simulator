@@ -299,10 +299,7 @@ def schedule_next_check_in(
             "duration": float(check_in_duration(registrar, who, index) if duration is None else duration),
         }
     })
-    registrar.update(
-        yaml_strings={SOURCE_KEY: yaml.safe_dump({alias: rows}, sort_keys=False)},
-        time=_next_time_stamp(registrar),
-    )
+    _update_and_export(registrar, yaml.safe_dump({alias: rows}, sort_keys=False), time=_next_time_stamp(registrar))
     return alias
 
 
@@ -399,6 +396,22 @@ registrar_sessions = ViewerRefreshingSessions(
     export_history_dirname=WORLD_HISTORY_DIRNAME,
     open_tool_name="start_world",
 )
+
+
+def _update_and_export(registrar: Registrar, yaml_text: str, time: float | None = None) -> None:
+    """Merge `yaml_text` (under SOURCE_KEY) and re-export the save, as update_registry does.
+
+    Every registry write the event loop makes itself goes through here, so
+    the save's world/ and world_history/ never lag Postgres (they did for
+    plan-step check-ins, which a restore from the export then lost).
+
+    Components
+    ----------
+    - how: How does a code-side registry write stay in the exported save?
+    - how_parent: story_sim_core_saves
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: yaml_text}, time=time)
+    registrar_sessions.export_registrar(registrar)
 
 
 def _yaml_files(directory: Path) -> list[Path]:
@@ -773,9 +786,7 @@ async def process_event(
     - how_parent: story_sim_core_event_handling
     """
     end_time = advance_clock(registrar, alias)
-    registrar.update(
-        yaml_strings={SOURCE_KEY: f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n"},
-    )
+    _update_and_export(registrar, f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n")
     choice = None
     if m := _CHECK_IN_ALIAS.match(alias):
         choice = await character.choose(registrar, session, m["who"], alias, end_time, replay)
@@ -928,10 +939,7 @@ def _save_pending(registrar: Registrar, alias: str, answers: list[str], is_check
     - how_parent: story_sim_core_host_round_trip
     """
     entity = {alias: [{"pending_resolution": {"answers": json.dumps(answers), "is_checkpoint": is_checkpoint}}]}
-    registrar.update(
-        yaml_strings={SOURCE_KEY: yaml.safe_dump(entity, sort_keys=False)},
-        time=_next_time_stamp(registrar),
-    )
+    _update_and_export(registrar, yaml.safe_dump(entity, sort_keys=False), time=_next_time_stamp(registrar))
     return alias
 
 

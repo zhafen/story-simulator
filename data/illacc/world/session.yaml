@@ -376,6 +376,13 @@ anhes:
     time: 322.4948
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 324.3208
+    text: 'Written true: the thicker part, the loop — that is the end I hold. Player,
+      I am ready; the loop flies when you move.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 322.8995
     text: Then it stays whole, Instes, and I'll let it fray honestly. Player — I am
       holding at three paces, waiting on you.
@@ -3249,16 +3256,59 @@ anhes_check_in_46:
 - check_in_attention:
     wake: true
 anhes_check_in_47:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 324.2958
+    value: The player is just coming inside the reach of Anhes's cord (about 3.45
+      m), still walking toward him, shield raised in front, cane in the right hand.
+      A full-strength swing of the cord takes about 0.4 s to land; the player's cane
+      reaches about 1.04 m. Anhes may swing, move, wait or do anything else; if he
+      swings, he says where he aims and how much of his 600 J he puts in.
 - event:
     duration: 1.4213
     start_time: 322.8995
+- outcome:
+    progress: complete
+    value: 'World 324.3208 s: Anhes, at the north mark, as the player comes inside
+      the reach of his cord: he keeps his feet planted, the loop in his left hand
+      at the knot, the free end trailing along the ground behind him, his eyes on
+      the player''s feet and shield, the cord slack. He does not swing. He sends in
+      the main thread (proximity text chat, 20 m): "Written true: the thicker part,
+      the loop — that is the end I hold. Player, I am ready; the loop flies when you
+      move." It is received by everyone at the ground. The player, already moving,
+      is about 3.45 m from him.'
+- pending_resolution:
+    answers: '["The loop is the thick part, as Instes says, and I have it in my left
+      hand at the knot; the free end trails behind me along the ground. I keep my
+      feet planted and my eyes on the player''s feet and shield, letting the cord
+      hang slack until they move.\n\n\"Written true: the thicker part, the loop \u2014
+      that is the end I hold. Player, I am ready; the loop flies when you move.\"",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 324.32079999999996
+- event_state:
+    time: 324.32079999999996
+    value: complete
+- object:
+    type: event
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_48:
+- event:
+    duration: 0.25
+    start_time: 324.32079999999996
 - object:
     type: event
 - description:
-    time: 322.8995
-    value: 'anhes''s check-in 47: anhes takes in the surroundings and may act.'
+    time: 324.32079999999996
+    value: 'anhes''s check-in 48: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 322.8995
+    time: 324.32079999999996
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -7612,6 +7662,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 324.4059
+    text: 'Then the entry''s whole: loop held, knot end written, worn stretches to
+      my yard when they fray. Nothing swept before it fails — I''m right here until
+      the player moves.'
+    thread: main
+    type: chat
+- speech:
     heard_by: dolris
     start_time: 295.5948
     text: Coming, Dolris — I'll walk with you. I want to see the cord fail up close,
@@ -10289,16 +10347,55 @@ instes_check_in_44:
 - check_in_attention:
     wake: true
 instes_check_in_45:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 1.4
     start_time: 323.00589999999994
+- outcome:
+    progress: complete
+    value: 'World 324.4059 s: Instes, beside Dolris at the edge of the ground, plants
+      her boots, settles the trowel in her right hand and turns it once, scraping
+      its edge with her thumb, her eyes on the thicker part of the cord. She sends
+      in the main thread (proximity text chat, 20 m): "Then the entry''s whole: loop
+      held, knot end written, worn stretches to my yard when they fray. Nothing swept
+      before it fails — I''m right here until the player moves." It is received by
+      everyone at the ground.'
+- pending_resolution:
+    answers: '["I plant my boots where I stand and settle the trowel in my right hand,
+      turning it once, scraping its edge with my thumb \u2014 the loop''s written
+      and the knot end''s in her grip, so the count is clean. I keep my eyes on the
+      thicker part of the cord, not the tail.\n\n\"Then the entry''s whole: loop held,
+      knot end written, worn stretches to my yard when they fray. Nothing swept before
+      it fails \u2014 I''m right here until the player moves.\"\n\ncontinue: instes",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 324.4058999999999
+- event_state:
+    time: 324.4058999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 323.00589999999994
     value: 'instes''s check-in 45: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_46:
+- event:
+    duration: 1.5
+    start_time: 324.4058999999999
+- object:
+    type: event
+- description:
+    time: 324.4058999999999
+    value: 'instes''s check-in 46: instes takes in the surroundings and may act.'
 - event_state:
-    time: 323.00589999999994
+    time: 324.4058999999999
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -16742,19 +16839,19 @@ player:
     y: 39.91
     z: 0.45
 - position:
-    time: 322.4958
+    time: 324.2958
     x: 0.0
-    y: 37.0
+    y: 39.52
     z: 1.0
 - velocity:
-    time: 322.4958
+    time: 324.2958
     x: 0.0
     y: 1.4
     z: 0.736
 - character_energy:
     binding: 1237.97
-    store: 499.8
-    time: 322.4958
+    store: 556.6
+    time: 324.2958
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -21043,19 +21140,45 @@ player_check_in_62:
 player_check_in_63:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 324.2958 s, at a touchdown (x 0, y 39.52), 3.48 m from Anhes: the
+      player keeps walking north at 1.4 m/s in the same 0.15 s hops, shield raised
+      and ready in front on the left arm, cane in the right hand. Store full at 600
+      J on landing; absorbing the landing and kicking on costs 43.4 J, leaving 556.6
+      J. The next hop carries the player inside the reach of Anhes''s cord (about
+      3.45 m).'
 - pending_resolution:
-    answers: '[]'
+    answers: '["Keep walking, shield ready. I want to see how well I can defend.",
+      "player_check_in_63 resolved; rows written."]'
     is_checkpoint: false
     time: 324.2958
 - event:
     duration: 1.3963
     start_time: 322.8995
+- event_state:
+    time: 324.2958
+    value: complete
 - description:
     time: 322.8995
     value: 'player''s check-in 63: the last touchdown before the player enters the
       reach of Anhes''s cord (3.48 m away; the cord reaches about 3.45 m).'
+- involved_entity: player
+player_check_in_64:
+- event:
+    duration: 0.2373
+    start_time: 324.2958
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 324.5331
+- object:
+    type: event
+- description:
+    time: 324.2958
+    value: 'player''s check-in 64: player takes in the surroundings and may act.'
 - event_state:
-    time: 322.8995
+    time: 324.2958
     value: planned
 - involved_entity: player
 player_check_in_7:
@@ -21378,6 +21501,9 @@ simulation_clock:
 - world_clock: 324.2958
 - world_clock: 322.6568
 - world_clock: 322.81719999999996
+- world_clock: 324.4058999999999
+- world_clock: 324.5331
+- world_clock: 324.32079999999996
 - world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 322.6995

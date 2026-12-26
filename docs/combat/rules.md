@@ -134,3 +134,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   starting full; P stays 900 W and H stays 1500 J (H is not rescaled to 5 E).
   A full 600 J release: the cane (D 1.035 m) lands in T ≈ 0.141 s, Anhes's
   cord (D ≈ 3.445 m) in T ≈ 0.399 s.
+- A character choosing how much energy to use is told what acting in time
+  needs: for each option at hand, the least energy that gets there before
+  the deadline (E = 2·m·D²/T² for a limb or weapon moved D in time T)
+  (2026-12-26). Not chosen: a best guess, or being encouraged to calculate.

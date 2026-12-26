@@ -254,6 +254,36 @@ story_sim_ranged_limits:
           value: How do we avoid projectiles becoming the optimal combat answer?
           status: open
 
+story_sim_effort_choice:
+    - description: >
+          Before a character spends from the store on a strike, block, dodge
+          or push, they are told what each option needs to act in time.
+    - how: How do characters decide how much energy to use?
+    - how_parent: story_sim_combat_rules_drafts
+
+story_sim_effort_told_needed:
+    - description: Characters are told how much energy acting in time needs, and pick an amount from there.
+    - solution:
+          value: story_sim_effort_choice
+          selected: true
+          date: '2026-12-26'
+          note: Chosen by the user in bout 2, after asking how much a block needed.
+    - how_parent: story_sim_effort_choice
+
+story_sim_effort_best_guess:
+    - description: Characters go by their best guess, with no figures given.
+    - solution:
+          value: story_sim_effort_choice
+          date: '2026-12-26'
+    - how_parent: story_sim_effort_choice
+
+story_sim_effort_calculated:
+    - description: Characters are encouraged to calculate the amount themselves from the rules.
+    - solution:
+          value: story_sim_effort_choice
+          date: '2026-12-26'
+    - how_parent: story_sim_effort_choice
+
 # ---------------------------------------------------------------------------
 # Quality
 # ---------------------------------------------------------------------------

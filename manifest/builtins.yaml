@@ -326,6 +326,15 @@ physics_components:
             value:
                 description: The mass in kilograms.
                 type: float
+            time:
+                description: World time this mass was recorded at.
+                    Flagged time_dimension so a corrected or changed mass
+                    supersedes the earlier row; null for an entity's
+                    starting mass.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     material:
         - description: >
             The contact properties of a material (e.g. steel, the human

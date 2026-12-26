@@ -169,7 +169,7 @@ def test_in_process_responder_plays_several_events_in_one_call(tmp_path, monkeyp
     monkeypatch.setenv("STORY_SIM_RESPONDER", "keyed_subagent")
     asked = []
 
-    async def fake_keyed_subagent(prompt, session, origin=None):
+    async def fake_keyed_subagent(prompt, session, origin=None, character=""):
         """Answer as a responder would, marking the event resolved."""
         alias = re.search(r"(\w+)'s end_time", prompt)
         if origin == "resolve_event":

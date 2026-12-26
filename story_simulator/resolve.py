@@ -18,9 +18,6 @@ Same request shape (`JudgmentRequest`) at every call site, dispatched by
 - "human" -- a real player's answer: `story_simulator.character.choose`
   asks it at each of the player's own check-ins, whatever the world
   soul's responder is.
-- "character" -- a model-driven character's own choice (the gods), one
-  tool-less completion via `story_simulator.character.call_character`,
-  answered inline and banked like "keyed_subagent".
 - "keyed_subagent" -- answered directly, in-process, via
   `story_simulator.keyed_subagent.call_keyed_subagent` and
   `config.keyed_subagent_model()` (LiteLLM, DeepSeek by default -- see
@@ -33,7 +30,9 @@ Same request shape (`JudgmentRequest`) at every call site, dispatched by
   the same way "host" would, so an unattended run periodically surfaces
   what it's doing instead of chaining silently -- see #76 for replacing
   this with MCP progress notifications instead, the protocol-native
-  mechanism for exactly this.
+  mechanism for exactly this. A request naming a `character` (a
+  model-driven one's own choice, see `story_simulator.character`) is
+  answered on `config.character_model()` with no tools and no host framing.
 
 "human"/"subagent"/"host" are reached by raising `NeedsExternalInput`, resumed
 through MRTR (Multi Round-Trip Requests, MCP spec 2026-07-28) rather than
@@ -103,8 +102,8 @@ class JudgmentRequest:
     # call's own trace instead of being unrecoverable after the fact.
     # "" (the default) matches call sites/tests that don't care to set it.
     origin: str = ""
-    # The character answering, for responder "character" (see
-    # `story_simulator.character`); "" otherwise.
+    # The character whose own choice this is (see `story_simulator.character`):
+    # "keyed_subagent" then answers as them, with no tools; "" otherwise.
     character: str = ""
 
     def render(self) -> str:
@@ -256,24 +255,14 @@ class TurnReplay:
                 )
             self.call_index += 1
             # No NeedsExternalInput here -- nothing external to wait on. Framed
-            # the same way "host" is, since that's about how the model should behave.
+            # the same way "host" is, since that's about how the model should behave --
+            # except a character's own choice, whose prompt is already addressed to them.
             from story_simulator.keyed_subagent import call_keyed_subagent
 
+            prompt = request.prompt if request.character else _frame_for_responder(request, "host")
             answer = await call_keyed_subagent(
-                _frame_for_responder(request, "host"), session, origin=request.origin
+                prompt, session, origin=request.origin, character=request.character
             )
-            self.answers.append(answer)
-            return answer
-        if responder == "character":
-            # A model-driven character's own choice: one tool-less call,
-            # answered inline and banked like keyed_subagent's.
-            i = self.call_index
-            self.call_index += 1
-            if i < len(self.answers):
-                return self.answers[i]
-            from story_simulator.character import call_character
-
-            answer = await call_character(request.prompt, request.character)
             self.answers.append(answer)
             return answer
         i, self.call_index = self.call_index, self.call_index + 1

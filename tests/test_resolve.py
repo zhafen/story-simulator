@@ -67,7 +67,7 @@ def test_keyed_subagent_answers_inline_without_raising(monkeypatch):
           value: TurnReplay.resolve
     - how_parent: story_sim_resolve_keyed_tests
     """
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         assert "what happened?" in prompt
         assert session == "sess-1"
@@ -97,7 +97,7 @@ def test_keyed_subagent_receives_the_requests_own_origin(monkeypatch):
     """
     captured = {}
 
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         captured["origin"] = origin
         return "the car parked."
@@ -130,7 +130,7 @@ def test_keyed_subagent_answer_is_cached_into_replay_answers(monkeypatch):
           value: TurnReplay.resolve
     - how_parent: story_sim_resolve_keyed_tests
     """
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         return "resolved via deepseek"
 
@@ -172,7 +172,7 @@ def test_keyed_subagent_checks_in_once_deadline_passes(monkeypatch):
     """
     called = False
 
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         nonlocal called
         called = True
@@ -216,7 +216,7 @@ def test_checkpoint_pause_leaves_call_index_untouched_for_resume(monkeypatch):
     """
     calls = []
 
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         calls.append(prompt)
         return "car_c parked in parking_spot_2."
@@ -259,7 +259,7 @@ def test_keyed_subagent_within_budget_still_answers_inline(monkeypatch):
           value: TurnReplay.resolve
     - how_parent: story_sim_resolve_keyed_tests
     """
-    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "") -> str:
+    async def fake_call_keyed_subagent(prompt: str, session, origin: str = "", character: str = "") -> str:
         """Stand-in for call_keyed_subagent returning a canned answer."""
         return "the car parked."
 

@@ -9,6 +9,8 @@ Components
 """
 
 import asyncio
+import json
+import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -17,7 +19,7 @@ import pytest
 from emc2p.mcp_server import SOURCE_KEY
 from emc2p.registrar import Registrar
 
-from story_simulator import character, config, core
+from story_simulator import character, config, core, keyed_subagent
 from story_simulator.config import MANIFEST_DIR
 from story_simulator.resolve import NeedsExternalInput, TurnReplay
 
@@ -128,8 +130,8 @@ def fake_llm(monkeypatch):
         message = SimpleNamespace(content="I wait and watch.\ncontinue: owzek", tool_calls=None)
         return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None, model=model)
 
-    monkeypatch.setattr("story_simulator.character.litellm.acompletion", acompletion)
-    monkeypatch.setattr(character, "USAGE_LOG_PATH", MagicMock())
+    monkeypatch.setattr("litellm.acompletion", acompletion)
+    monkeypatch.setattr(keyed_subagent, "USAGE_LOG_PATH", MagicMock())
     return calls
 
 
@@ -174,22 +176,24 @@ anhes:
 
 
 def test_model_driven_god_answers_with_one_tool_less_call_and_replays(registrar, fake_llm, monkeypatch):
-    """A configured god's choice comes from the character model, with no
-    tools, and a replay of the same turn reuses it without re-asking.
+    """A configured god's choice comes from the character model, with its own
+    prompt unframed and no tools, and a replay of the same turn reuses it without re-asking.
 
     Components
     ----------
     - how_parent: story_sim_judgment_tests
     """
-    monkeypatch.setenv("STORY_SIM_CHARACTER_MODEL", "deepseek/deepseek-chat")
+    monkeypatch.setenv("STORY_SIM_CHARACTER_MODEL", "some/character-model")
     session = MagicMock()
     character.configure(session, ["owzek"])
     replay = TurnReplay()
     choice = asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, replay))
     assert choice.startswith("I wait and watch.")
-    assert fake_llm[0]["model"] == "deepseek/deepseek-chat"
-    assert "tools" not in fake_llm[0]["kwargs"]
-    again = TurnReplay(answers=list(replay.answers))
+    assert fake_llm[0]["model"] == "some/character-model"
+    assert fake_llm[0]["kwargs"].get("tools") is None
+    assert fake_llm[0]["prompt"] == character.build_prompt(registrar, session, "owzek", "owzek_check_in_1", 10.0)
+    # A banked answer replays even once the time budget has run out.
+    again = TurnReplay(answers=list(replay.answers), deadline=time.monotonic() - 1)
     assert asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, again)) == choice
     assert len(fake_llm) == 1
 
@@ -262,25 +266,68 @@ def test_model_characters_default_comes_from_config(monkeypatch):
     assert character.model_characters(session) == []
 
 
-def test_an_answer_that_gives_the_god_a_mouth_is_asked_again_once(monkeypatch):
-    """A reply mentioning a mouth is re-asked once; the clean rewrite is returned.
+def test_time_budget_check_in_then_asks_the_god_once(registrar, fake_llm, monkeypatch):
+    """Past the time budget a god's choice pauses for the host's check-in;
+    resuming asks the god exactly once, though the check-in was already marked chose.
 
     Components
     ----------
     - how_parent: story_sim_judgment_tests
     """
-    replies = iter(["I keep my mouth shut and watch.", "I keep my eyes on the slate and wait."])
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+
+    def play(token=None, answer=None):
+        """One advance_simulation call, on the in-memory registrar."""
+        alias, replay = core._resolve_args(registrar, token, answer)
+        return core._wrap_loop_result(registrar, *asyncio.run(
+            core._run_event_loop(registrar, session, resume_alias=alias, replay=replay, scheduled=[])))
+
+    monkeypatch.setenv("STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS", "0")
+    paused = play()
+    assert (paused["event"], paused["step"], paused["responder"]) == ("owzek_check_in_1", "choose", "host")
+    assert "time budget" in paused["prompt"] and fake_llm == []
+    marked = character._attention(registrar)["owzek_check_in_1"]
+    assert marked["chose"]
+
+    monkeypatch.setenv("STORY_SIM_SUBAGENT_TIME_BUDGET_SECONDS", "300")
+    resumed = play(paused["resume_token"], "keep going")
+    assert resumed["step"] == "resolve" and "I wait and watch." in resumed["prompt"]
+    assert "keep going" not in resumed["prompt"]
+    assert play(resumed["resume_token"], "Owzek waits.")["step"] == "plan"
+    assert len(fake_llm) == 1
+    assert character._attention(registrar)["owzek_check_in_1"] == marked
+
+
+@pytest.mark.parametrize("second", ["I keep my eyes on the slate and wait.", "I smile and wait."])
+def test_an_answer_that_gives_the_god_a_mouth_is_asked_again_once(monkeypatch, tmp_path, second):
+    """A reply mentioning a mouth is re-asked once, with the first exchange
+    as context, and the second answer returned either way; both calls are logged as the god's.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    first = "I keep my mouth shut and watch."
+    replies = iter([first, second])
     sent = []
 
     async def acompletion(*, model, messages, **kwargs):
+        """Stand-in completion giving the next reply."""
         sent.append(messages)
         message = SimpleNamespace(content=next(replies), tool_calls=None)
         return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None, model=model)
 
-    monkeypatch.setattr("story_simulator.character.litellm.acompletion", acompletion)
-    answer = asyncio.run(character.call_character("prompt", "dolris"))
-    assert answer == "I keep my eyes on the slate and wait."
-    assert len(sent) == 2 and "mouth" not in sent[1][-1]["content"].lower()
+    monkeypatch.setattr("litellm.acompletion", acompletion)
+    monkeypatch.setattr(keyed_subagent, "USAGE_LOG_PATH", tmp_path / "usage.jsonl")
+    answer = asyncio.run(keyed_subagent.call_keyed_subagent("prompt", MagicMock(), character="dolris"))
+    assert answer == second
+    assert len(sent) == 2
+    asked, _, instruction = sent[1][-1]["content"].partition(first)
+    assert asked.startswith("prompt") and "Rewrite" in instruction and "mouth" not in instruction
+    logged = [json.loads(line) for line in (tmp_path / "usage.jsonl").read_text().splitlines()]
+    assert [r["actor"] for r in logged] == ["character:dolris"] * 2
+    assert all(r["latency_s"] >= 0 for r in logged)
 
 
 def test_prompt_never_names_a_mouth(registrar):
@@ -586,8 +633,8 @@ def test_a_walk_gives_one_check_in_at_arrival(registrar, fake_llm):
     session = MagicMock()
     character.configure(session, ["owzek"])
     _check_in(registrar, "owzek_check_in_5", "owzek", 20.0, 0.2)
-    replay = TurnReplay(answers=[None, "Owzek sets off for the sparring ground.", "continue: owzek in 28 s"])
-    replay.answers[0] = asyncio.run(character.call_character("x", "owzek"))
+    replay = TurnReplay(answers=[
+        "I walk off.\ncontinue: owzek", "Owzek sets off for the sparring ground.", "continue: owzek in 28 s"])
     asyncio.run(core.process_event(registrar, "owzek_check_in_5", replay, session))
     pending = _pending_check_ins(registrar, "owzek", after=20.1)
     assert list(pending.values()) == [pytest.approx((20.2, 48.2))]

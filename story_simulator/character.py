@@ -9,9 +9,10 @@ for what they do or say:
   human's own reply (responder "human"), whatever
   `config.event_responder()` is -- the world soul never answers for them;
 - a model-driven character (`model_characters`, the gods by
-  configuration) answers through `config.character_model()` (DeepSeek by
-  default), in one completion with no tools at all, so it can't read or
-  write the registry; the world soul then records what it chose;
+  configuration) answers through the "keyed_subagent" responder, on
+  `config.character_model()` (DeepSeek by default) with no tools at all,
+  so it can't read or write the registry; the world soul then records
+  what it chose;
 - anyone else gets no separate step: the world soul decides for them
   inside resolve, as before.
 
@@ -43,22 +44,12 @@ Components
 
 from __future__ import annotations
 
-import json
 import math
-import time as _time
-from pathlib import Path
+import re
 from typing import Any
 
-import re
-
-import litellm
-
-from story_simulator.config import character_model, model_driven_characters
+from story_simulator.config import model_driven_characters
 from story_simulator.resolve import JudgmentRequest, TurnReplay
-
-REPO_ROOT = Path(__file__).parent.parent
-# Shared with keyed_subagent's own usage log; gitignored.
-USAGE_LOG_PATH = REPO_ROOT / ".keyed_subagent_usage.jsonl"
 
 EARSHOT_M = 20.0
 # A shout (speech type shout) reaches everyone strictly within this range.
@@ -499,62 +490,6 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
     )
 
 
-def _log_usage(response: Any, who: str, latency_s: float) -> None:
-    """Append this call's tokens/cost/latency to USAGE_LOG_PATH; never raises.
-
-    Components
-    ----------
-    - how: How is a god's call's cost recorded?
-    """
-    try:
-        usage = getattr(response, "usage", None)
-        try:
-            cost = litellm.completion_cost(completion_response=response)
-        except Exception:  # noqa: BLE001 -- unknown pricing is fine
-            cost = None
-        record = {
-            "timestamp": _time.time(),
-            "actor": f"character:{who}",
-            "model": getattr(response, "model", None),
-            "prompt_tokens": getattr(usage, "prompt_tokens", None),
-            "completion_tokens": getattr(usage, "completion_tokens", None),
-            "cost_usd": cost,
-            "latency_s": round(latency_s, 3),
-        }
-        with USAGE_LOG_PATH.open("a") as f:
-            f.write(json.dumps(record) + "\n")
-    except Exception:  # noqa: BLE001 -- diagnostic only
-        pass
-
-
-async def call_character(prompt: str, who: str) -> str:
-    """One tool-less completion from `config.character_model()`: `who`'s answer.
-
-    Components
-    ----------
-    - how: How is a god asked for its own choice?
-    """
-    messages = [{"role": "user", "content": prompt}]
-    answer = ""
-    for _ in range(2):
-        started = _time.monotonic()
-        response = await litellm.acompletion(model=character_model(), messages=messages)
-        _log_usage(response, who, _time.monotonic() - started)
-        answer = (response.choices[0].message.content or "").strip()
-        if not _MOUTH_WORDS.search(answer):
-            return answer
-        # No character has a mouth: ask once more, without naming the word back to the model.
-        messages = messages + [
-            {"role": "assistant", "content": answer},
-            {"role": "user", "content": "Rewrite that, describing only your eyes, hands, body and what you hold."},
-        ]
-    return answer
-
-
-# Words that would give a character a mouth (none has one).
-_MOUTH_WORDS = re.compile(r"\b(mouth|mouths|lips?|teeth|tongue|smil\w*|grin\w*|frown\w*|voice|aloud)\b", re.I)
-
-
 # `choose`'s answer when a model-driven character's model is not called: nothing new
 # has reached them, so they carry on with what they were doing.
 CARRIES_ON = "(nothing new has reached them: they carry on with what they were doing)"
@@ -806,7 +741,7 @@ async def choose(
     """`who`'s own choice at check-in `alias`, or None if the world soul decides for them.
 
     The player pauses for input ("human"); a model-driven character
-    answers through `call_character` (responder "character") only when
+    answers through "keyed_subagent" (its own model, no tools) only when
     `wants_call` says so -- otherwise it returns `CARRIES_ON` without any
     call -- and, when woken only by other gods' speech, only while fewer
     than MAX_GOD_WAKES_PER_ADVANCE such calls were made since the latest
@@ -847,5 +782,5 @@ async def choose(
         request = JudgmentRequest(
             prompt=build_prompt(registrar, session, who, alias, now), origin="choose_action", character=who
         )
-        return await replay.resolve(request, responder="character", session=session)
+        return await replay.resolve(request, responder="keyed_subagent", session=session)
     return None

@@ -19,7 +19,7 @@ import psycopg
 import psycopg.sql
 import pytest
 
-from story_simulator import character, core
+from story_simulator import character, core, keyed_subagent
 from story_simulator.config import registry_schema_name, resolve_database_dsn
 
 pytestmark = [pytest.mark.live, pytest.mark.slow]
@@ -51,7 +51,7 @@ def test_one_god_answers_one_check_in(tmp_path):
         answer = asyncio.run(character.choose(registrar, session, "anhes", alias, now, core.TurnReplay()))
         latency = time.monotonic() - started
         print(f"\n{alias} at t {now:g}: {answer!r}\nlatency {latency:.2f} s")
-        usage = character.USAGE_LOG_PATH.read_text().splitlines()[-1]
+        usage = keyed_subagent.USAGE_LOG_PATH.read_text().splitlines()[-1]
         print("usage", json.loads(usage))
         assert answer.strip()
     finally:

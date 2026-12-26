@@ -136,9 +136,12 @@ step `"choose"`), handed to resolve to carry out as given. The player's
 check-in always pauses for the human's reply (responder `"human"`),
 whatever `STORY_SIM_RESPONDER` is. A model-driven character
 (`STORY_SIM_MODEL_CHARACTERS`, or advance_simulation's `model_characters`,
-e.g. the four gods) answers through `STORY_SIM_CHARACTER_MODEL` (default:
-the keyed_subagent model, DeepSeek) in one completion with no tools: it
-can't read or write the registry, the world soul records what it chose.
+e.g. the four gods) answers through the in-process `keyed_subagent`
+responder, whatever `STORY_SIM_RESPONDER` is, on `STORY_SIM_CHARACTER_MODEL`
+(default: the keyed_subagent model, DeepSeek) with no tools: it can't read
+or write the registry, the world soul records what it chose. Its calls
+count against the keyed_subagent time budget, so this step can pause for
+that check-in too (responder `"host"`).
 Its prompt is rebuilt from the registry each time — persona rows
 (description, gender, form, memory, name_source, character_energy), its
 check-in's description, characters in sight, and speech heard within

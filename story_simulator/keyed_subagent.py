@@ -27,6 +27,9 @@ exposed here: keyed_subagent only ever answers one judgment call, it has
 no business driving the simulation loop itself, and it has no reviewer of
 its own to make a two-round-trip preview/confirm flow meaningful.
 
+A character's own choice (`character` given) gets no tools at all: with
+registry access a god could read others' secrets or write its own outcomes.
+
 Components
 ----------
 - how: How can AI answer without a host round trip?
@@ -36,14 +39,16 @@ Components
 from __future__ import annotations
 
 import json
+import re
 import time as _time
 from pathlib import Path
 from typing import Any
 
+import litellm
 from emc2p.agents.tool_calling_loop import REGISTRAR_TOOL_SPECS, run_tool_calling_loop
 
 from story_simulator import core
-from story_simulator.config import keyed_subagent_model
+from story_simulator.config import character_model, keyed_subagent_model
 
 REPO_ROOT = Path(__file__).parent.parent
 
@@ -77,6 +82,9 @@ USAGE_LOG_PATH = REPO_ROOT / ".keyed_subagent_usage.jsonl"
 # call (prompt, prior state, args, result) for post-hoc misfire debugging.
 WRITE_TRACE_LOG_PATH = REPO_ROOT / ".write_call_trace.jsonl"
 
+# Words that would give a character a mouth (none has one).
+_MOUTH_WORDS = re.compile(r"\b(mouth|mouths|lips?|teeth|tongue|smil\w*|grin\w*|frown\w*|voice|aloud)\b", re.I)
+
 
 def _log_write_call(record: dict[str, Any]) -> None:
     """Append one record to the write-call trace; never raises.
@@ -93,7 +101,83 @@ def _log_write_call(record: dict[str, Any]) -> None:
         pass
 
 
-async def call_keyed_subagent(prompt: str, session: Any, origin: str = "") -> str:
+def _log_character_usage(response: Any, actor: str, latency_s: float) -> None:
+    """Append a character's call's tokens/cost/latency to USAGE_LOG_PATH; never raises.
+
+    The loop's own usage log can't say who a call was for.
+
+    Components
+    ----------
+    - how: How is a god's call's cost recorded?
+    - how_parent: story_sim_keyed_subagent_logs
+    """
+    try:
+        usage = getattr(response, "usage", None)
+        try:
+            cost = litellm.completion_cost(completion_response=response)
+        except Exception:  # noqa: BLE001 -- unknown pricing is fine
+            cost = None
+        record = {
+            "timestamp": _time.time(),
+            "actor": actor,
+            "model": getattr(response, "model", None),
+            "prompt_tokens": getattr(usage, "prompt_tokens", None),
+            "completion_tokens": getattr(usage, "completion_tokens", None),
+            "cost_usd": cost,
+            "latency_s": round(latency_s, 3),
+        }
+        with USAGE_LOG_PATH.open("a") as f:
+            f.write(json.dumps(record) + "\n")
+    except Exception:  # noqa: BLE001 -- diagnostic only
+        pass
+
+
+def _refuse_tools(name: str, arguments: dict[str, Any]) -> str:
+    """Dispatch for a character: every tool call is refused.
+
+    Components
+    ----------
+    - how: How is a god kept from reading or writing the registry?
+    """
+    raise PermissionError(f"a character has no tools (asked for {name})")
+
+
+async def _answer_as_character(prompt: str, session: Any, origin: str, who: str) -> str:
+    """`who`'s own answer to `prompt`: one tool-less completion from `character_model()`.
+
+    An answer that gives them a mouth is asked for once more.
+
+    Components
+    ----------
+    - how: How is a god asked for a choice?
+    """
+    actor = f"character:{who}"
+    answer = ""
+    for _ in range(2):
+        started = _time.monotonic()
+        answer = await run_tool_calling_loop(
+            prompt,
+            model=character_model(),
+            dispatch=_refuse_tools,
+            tools=None,  # omitted from the request; providers reject an empty list
+            max_iterations=0,  # one completion: a made-up tool call is never even dispatched
+            on_response=lambda response: _log_character_usage(response, actor, _time.monotonic() - started),
+            trace_path=core.registrar_sessions.get_trace_path(session),
+            trace_actor=actor,
+            trace_origin=origin or None,
+        )
+        answer = answer.strip()
+        if not _MOUTH_WORDS.search(answer):
+            break
+        # Ask once more, without naming the word back to the model in the instruction.
+        prompt = (
+            f"{prompt}\n\nYou answered:\n{answer}\n\n"
+            "Rewrite that, describing only your eyes, hands, body and what you hold."
+        )
+    return answer
+
+
+async def call_keyed_subagent(prompt: str, session: Any, origin: str = "", character: str = "") -> str:
     """Answer one already-framed judgment prompt via `keyed_subagent_model()`,
     with real registry access so it can actually persist what it decides.
 
@@ -112,10 +196,15 @@ async def call_keyed_subagent(prompt: str, session: Any, origin: str = "") -> st
     what actually happened, but a responder has no need to see it to
     answer the prompt.
 
+    `character`, if given, is who answers: on their own model, with no
+    tools (`_answer_as_character`).
+
     Components
     ----------
     - how: How does the keyed subagent answer and persist a decision?
     """
+    if character:
+        return await _answer_as_character(prompt, session, origin, character)
 
     def _dispatch(name: str, arguments: dict[str, Any]) -> str:
         """Route a tool call to this world's registrar, tracing update_registry calls."""

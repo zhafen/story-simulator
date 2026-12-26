@@ -125,3 +125,32 @@ class TestTracePathPlumbing:
         asyncio.run(call_keyed_subagent("what happened?", session))
 
         assert captured["trace_origin"] is None
+
+
+def test_a_character_gets_no_tools_and_is_named_in_the_trace(monkeypatch):
+    """A character's call sends no tools, dispatches none and refuses any,
+    so it can't read others' secrets; the trace names the character.
+
+    Components
+    ----------
+    - tests:
+          value: keyed_subagent.call_keyed_subagent
+    """
+    captured = {}
+
+    async def fake_run_tool_calling_loop(prompt, **kwargs):
+        """Stand-in for run_tool_calling_loop that records what it was passed."""
+        captured.update(kwargs, prompt=prompt)
+        return "I wait."
+
+    monkeypatch.setattr("story_simulator.keyed_subagent.run_tool_calling_loop", fake_run_tool_calling_loop)
+    monkeypatch.setenv("STORY_SIM_CHARACTER_MODEL", "some/character-model")
+    answer = asyncio.run(call_keyed_subagent("You are owzek.", MagicMock(), origin="choose_action", character="owzek"))
+    assert answer == "I wait."
+    assert captured["prompt"] == "You are owzek."
+    assert captured["model"] == "some/character-model"
+    assert captured["tools"] is None and captured["max_iterations"] == 0
+    for name in ("view_registry", "view_entity", "update_registry", "check_collisions"):
+        with pytest.raises(PermissionError):
+            captured["dispatch"](name, {})
+    assert (captured["trace_actor"], captured["trace_origin"]) == ("character:owzek", "choose_action")

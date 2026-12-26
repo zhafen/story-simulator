@@ -35,7 +35,7 @@ import sys
 import time
 from pathlib import Path
 
-from emc2p.mcp_server import RegistrarSessions
+from emc2p.mcp_server import RETRACTED_FILENAME, RegistrarSessions
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +55,7 @@ def stamp_path(out: Path) -> Path:
 
 
 def history_hash(save_dir: Path) -> str:
-    """Return a hash of the save's exported history, which every tab is built from.
+    """Return a hash of the save's exported history and which of its rows are retracted, which every tab is built from.
 
     Components
     ----------
@@ -67,6 +67,9 @@ def history_hash(save_dir: Path) -> str:
         for f in sorted((save_dir / sub).glob("*.yaml")):
             h.update(f.name.encode())
             h.update(f.read_bytes())
+    retracted = save_dir / RETRACTED_FILENAME
+    if retracted.is_file():
+        h.update(retracted.read_bytes())
     return h.hexdigest()
 
 

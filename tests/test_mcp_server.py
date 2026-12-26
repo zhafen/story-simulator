@@ -6,6 +6,8 @@ Components
 - how_parent: story_sim_tool_surface_tests
 """
 
+import shutil
+
 import pytest
 
 from conftest import _make_ctx, update_registry
@@ -614,3 +616,52 @@ class TestRegistryTools:
         start_world(str(tmp_path / "save"), ctx)
         registrar = _registrar_sessions.get_registrar(ctx.request_context.session)
         assert view_entity("player", ctx) == registrar.view_entity("player", format="markdown")
+
+
+# Write log, retract, rewind
+
+
+class TestTakingWritesBack:
+    """The write log's own tools, on a real Postgres-backed save.
+
+    Components
+    ----------
+    - how: How is taking a wrong write back checked, through to a reload of the save's files?
+    - how_parent: story_sim_tool_surface_tests
+    """
+
+    def test_the_write_log_tools_are_mounted(self):
+        """view_write_log, retract and rewind come from emc2p's sessions, and the instructions say when to use them."""
+        tools = {t.name: t.description for t in server._tool_manager.list_tools()}
+        for name in ("view_write_log", "retract", "rewind"):
+            assert tools[name] == getattr(_registrar_sessions, name).__doc__
+            assert name in server.instructions
+
+    @pytest.mark.slow
+    def test_a_rewind_winds_the_clock_back_and_survives_a_reload(self, tmp_path):
+        """A rewound write leaves the views and the clock; a fresh schema loaded from the save's files agrees."""
+        ctx = _make_ctx()
+        session = ctx.request_context.session
+        start_world(str(tmp_path / "save"), ctx)
+        update_registry(f"{core.WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: 5.0\n", ctx=ctx)
+        registrar = _registrar_sessions.get_registrar(session)
+        kept = int(registrar.write_log()["entry_id"].max())
+        update_registry(
+            f"{core.WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: 9.0\n"
+            "player:\n    - description: Turned to stone.\n    - mass:\n        value: null\n", ctx=ctx)
+        assert core._next_time_stamp(registrar) == 9.0
+        _registrar_sessions.rewind(session, kept, author="player")
+        assert core._next_time_stamp(registrar) == 5.0
+        assert "Turned to stone." not in view_entity("player", ctx)
+
+        shutil.copytree(tmp_path / "save", tmp_path / "copy")
+        fresh = _make_ctx()
+        start_world(str(tmp_path / "copy"), fresh)
+        reloaded = _registrar_sessions.get_registrar(fresh.request_context.session)
+        log = registrar.write_log()["active"].tolist()
+        assert reloaded.write_log()["active"].tolist() == [*log, True]  # start_world's own schema write follows
+        assert core._next_time_stamp(reloaded) == 5.0
+        assert "Turned to stone." not in view_entity("player", fresh)
+        _registrar_sessions.retract(fresh.request_context.session, entries=[kept + 2])
+        assert core._next_time_stamp(reloaded) == 9.0
+        assert "Turned to stone." in view_entity("player", fresh)

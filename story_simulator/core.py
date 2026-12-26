@@ -39,7 +39,7 @@ from pathlib import Path
 import psycopg
 import psycopg.sql
 import yaml
-from emc2p.mcp_server import SOURCE_KEY
+from emc2p.mcp_server import SOURCE_KEY, WRITE_LOG_FILENAME
 from emc2p.registrar import Registrar
 
 from story_simulator.config import (
@@ -179,7 +179,8 @@ def _next_time_stamp(registrar: Registrar) -> float:
     time, so there's no independent "when was this recorded" axis to
     backfill it against -- `Registry.view_current`'s time-dimension
     resolution has nothing to resolve against here. Takes the highest
-    recorded value across every accumulated row instead, relying on world
+    recorded value across every accumulated row not since retracted (so a
+    rewind winds the clock back too) instead, relying on world
     time only ever moving forward (each event pop's own end_time is at
     least as late as every previously resolved one) rather than on write
     order. Falls back to 0.0 if nothing has been popped yet (e.g. a stray
@@ -190,7 +191,7 @@ def _next_time_stamp(registrar: Registrar) -> float:
     - how: How do writes get the right world time?
     - how_parent: story_sim_core_world_time
     """
-    df = registrar.safe_view("world_clock.value").to_pandas()
+    df = registrar.safe_view_live("world_clock.value").to_pandas()
     if df.empty:
         return 0.0
     return float(df["world_clock.value"].max())
@@ -484,7 +485,8 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
 
 
 # Session state (which Registrar/save_dir a session is talking to) plus
-# view_registry/view_entity/update_registry/consolidate_review themselves.
+# view_registry/view_entity/update_registry/consolidate_review and the write
+# log's view_write_log/retract/rewind themselves.
 # Each export of a save also rebuilds the world viewer page when
 # STORY_SIM_VIEWER_OUT is set (see story_simulator/world_viewer_refresh.py).
 registrar_sessions = ViewerRefreshingSessions(
@@ -1186,7 +1188,8 @@ def start_world(
     no component types yet) — a resumed save's accumulated state already
     lives in the persisted registry, so reloading the seed YAML again on
     every start_world call would re-merge the same starting entities
-    repeatedly.
+    repeatedly. When that seed is the save's own full history, its write
+    log (and so its retractions) is taken up with it.
 
     Args:
         save_dir: Directory holding (or to hold) this world's save data.
@@ -1221,8 +1224,9 @@ def start_world(
         # own output; load exactly one, in that preference order (fullest first).
         history_dir = save_dir_path / WORLD_HISTORY_DIRNAME
         world_dir = save_dir_path / WORLD_DIRNAME
+        history = _yaml_files(history_dir) if history_dir.is_dir() else []
         found = (
-            (_yaml_files(history_dir) if history_dir.is_dir() else [])
+            history
             or (_yaml_files(world_dir) if world_dir.is_dir() else [])
             or _yaml_files(save_dir_path)
         )
@@ -1233,6 +1237,9 @@ def start_world(
             registrar.update(
                 input_dirs=[str(MANIFEST_DIR)], yaml_strings={SOURCE_KEY: seed_text}
             )
+            write_log = save_dir_path / WRITE_LOG_FILENAME
+            if history and write_log.is_file():
+                registrar.registry.restore_write_log(write_log.read_text())
 
     # Declares the manifest's own component-type schemas (position, event,
     # ...) regardless of whether this save was fresh, resumed, or already declared.

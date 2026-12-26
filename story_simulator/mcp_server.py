@@ -24,7 +24,8 @@ STORY_SIM_RESPONDER -- see `story_simulator.config.event_responder`) -- see
 dedicated tool. `view_registry`/`view_entity`/`update_registry` remain
 directly callable too, for anything outside that loop.
 
-`view_registry`/`view_entity`/`update_registry`/`consolidate_review` are
+`view_registry`/`view_entity`/`update_registry`/`consolidate_review` and
+the write log's `view_write_log`/`retract`/`rewind` are
 `core.registrar_sessions`'s own tools (a `RegistrarSessions` instance from
 `emc2p.mcp_server` -- see that class's own docstring), mounted directly
 onto this server (see the `.mount()` call near the bottom of this file)
@@ -133,6 +134,12 @@ server = FastMCP(
         "current one, both for view_entity and for the save's exported YAML (older writes "
         "stay recorded as history — view_entity still shows all of them). Write the whole "
         "updated description each time, not a diff.\n\n"
+        "Every write is logged and no row is ever deleted. To take a wrong write back, find it "
+        "with view_write_log, then retract its rows or the whole entry; rewind(to_entry) takes "
+        "back every write after that entry, the world clock included. Either is undone by "
+        "retracting the entry it returns. After a rewind, call advance_simulation with no "
+        "resume_token. Retract or rewind only to correct the record, never to narrate something "
+        "being undone in the world.\n\n"
         "For anything physical, use check_collisions (position/dimensions/mass) rather than "
         "eyeballing coordinates -- e.g. to test whether a spot is free before moving into it.\n\n"
         "Use view_registry/view_entity to look up what's already known before deciding — "
@@ -295,7 +302,8 @@ def check_collisions(
     return core.check_collisions(ctx.request_context.session, alias, x, y, z)
 
 
-# Mounts view_registry/view_entity/update_registry/consolidate_review --
+# Mounts view_registry/view_entity/update_registry/consolidate_review and
+# view_write_log/retract/rewind --
 # see this module's own docstring for why open_registry is excluded.
 core.registrar_sessions.mount(server, exclude={"open_registry"})
 

@@ -138,3 +138,6 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   needs: for each option at hand, the least energy that gets there before
   the deadline (E = 2·m·D²/T² for a limb or weapon moved D in time T)
   (2026-12-26). Not chosen: a best guess, or being encouraged to calculate.
+- Items are infinitely durable: what a weapon or shield absorbs in a hit is
+  not tracked, and nothing breaks (2026-12-26). Not chosen: a binding energy
+  for items.

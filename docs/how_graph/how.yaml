@@ -316,6 +316,27 @@ story_sim_physical_mechanics:
     - how: How are collisions, fits and blows between bodies decided?
     - how_parent: story_sim_function
 
+story_sim_item_wear:
+    - description: Weapons, shields and other items never wear out or break, whatever they absorb in a hit.
+    - how: How is item durability determined?
+    - how_parent: story_sim_physical_mechanics
+
+story_sim_item_wear_never:
+    - description: Items are infinitely durable.
+    - solution:
+          value: story_sim_item_wear
+          selected: true
+          date: '2026-12-26'
+          note: Chosen by the user in bout 2, after a steel shield met a rawhide cord.
+    - how_parent: story_sim_item_wear
+
+story_sim_item_wear_binding:
+    - description: Items have a binding energy, used up by what they absorb.
+    - solution:
+          value: story_sim_item_wear
+          date: '2026-12-26'
+    - how_parent: story_sim_item_wear
+
 story_sim_fair_fights:
     - description: Keeping many ways to fight worthwhile, with no single best one. Open; first notes are in docs/combat/design_notes.md, section 1.
     - how: How is combat balanced?

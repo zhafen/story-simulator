@@ -401,11 +401,25 @@ anhes:
       is a way of asking where a thing can break, and I would rather test that than
       guess at it.
     thread: main
+- speech:
+    heard_by: player owzek
+    start_time: 294.6366
+    text: Nine feet. Long enough to reach a thing and come back, short enough that
+      I cannot hide behind it.
+    thread: main
+    type: chat
 - position:
     time: 0.0
     x: 9.0
     y: 11.0
     z: 0.0
+- speech:
+    heard_by: player owzek
+    start_time: 294.6366
+    text: The knot end is in my hand. The ground has lent nothing; the cord is mine,
+      made here, and it will tell what it tells.
+    thread: main
+    type: chat
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7786
@@ -3412,6 +3426,73 @@ anhes_check_in_33:
     time: 264.7784
     value: interrupted
 - involved_entity: anhes
+anhes_check_in_34:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+- event:
+    duration: 0.2407
+    start_time: 294.3959
+- outcome:
+    progress: complete
+    value: 'At bout t = 293.6366 s (world 294.6366 s), Anhes''s check-in, standing
+      north of the bench at the sparring ground''s south edge (x -1.5000, y 32.5000),
+      having received the player''s message (t = 293.3959 s) that he may choose the
+      cord himself, manifesting it as a god: Anhes holds out his empty right hand,
+      and from the air above it a cord draws itself out, thin and pale as a thread
+      pulled taut, until it hangs between his two hands. He measures it off along
+      his arm, three long arm''s lengths, nine feet (2.74 m), and knots one end into
+      a loop wound through itself. The cord is recorded as anhes_cord (rawhide, as
+      he chose before, about 1 cm thick, 0.274 kg). In the main thread (instant proximity
+      text chat: no syllables, no duration) he sends: "Nine feet. Long enough to reach
+      a thing and come back, short enough that I cannot hide behind it." He makes
+      the loop end fast in his right fist and lets the free end trail, and sends:
+      "The knot end is in my hand. The ground has lent nothing; the cord is mine,
+      made here, and it will tell what it tells." Both are received by the player
+      (1.0 m) and Owzek (2.0 m); Dolris and Instes (about 34-36 m away) are beyond
+      the strict 20 m earshot. The lent cord stays on the bench, untouched. (This
+      check-in was added by hand: the player''s message at t = 293.3959 s fell just
+      after check-in 58''s instant, so code''s sweep for new input did not catch it.)'
+- pending_resolution:
+    answers: '["I stop on the ground and hold out my empty right hand, and from the
+      air above it a cord begins to draw itself out, thin and pale as a thread pulled
+      taut, until it hangs between my two hands. I measure it off along my arm \u2014
+      three long arm''s lengths, nine feet, no more \u2014 and knot one end into a
+      loop, the loop wound through itself the way I said. \"Nine feet. Long enough
+      to reach a thing and come back, short enough that I cannot hide behind it.\"
+      I make the loop end fast in my right fist and let the free end trail. \"The
+      knot end is in my hand. The ground has lent nothing; the cord is mine, made
+      here, and it will tell what it tells.\""]'
+    is_checkpoint: false
+    time: 295.39579999999995
+- pending_resolution:
+    answers: '["I stop on the ground and hold out my empty right hand, and from the
+      air above it a cord begins to draw itself out, thin and pale as a thread pulled
+      taut, until it hangs between my two hands. I measure it off along my arm \u2014
+      three long arm''s lengths, nine feet, no more \u2014 and knot one end into a
+      loop, the loop wound through itself the way I said. \"Nine feet. Long enough
+      to reach a thing and come back, short enough that I cannot hide behind it.\"
+      I make the loop end fast in my right fist and let the free end trail. \"The
+      knot end is in my hand. The ground has lent nothing; the cord is mine, made
+      here, and it will tell what it tells.\"", "anhes_check_in_34 resolved: anhes_cord
+      manifested and held (knot end in right fist); two speech rows heard by player
+      and owzek."]'
+    is_checkpoint: false
+    time: 295.39579999999995
+- event_state:
+    time: 295.39579999999995
+    value: planned
+- object:
+    type: event
+- description:
+    time: 295.39579999999995
+    value: 'anhes''s check-in 34: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 295.39579999999995
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_4:
 - object:
     type: event
@@ -4016,6 +4097,31 @@ anhes_check_in_9:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_cord:
+- object:
+    type: weapon
+- made_of: leather
+- mass:
+    time: 294.6366
+    value: 0.274
+- dimensions:
+    time: 295.39579999999995
+    x: 2.74
+    y: 0.01
+    z: 0.01
+- description:
+    time: 295.39579999999995
+    value: 'Anhes''s cord: a rawhide cord nine feet (2.74 m) long and about 1 cm thick,
+      0.274 kg (about 0.1 kg per metre), thin and pale, with a loop knotted at one
+      end and wound through itself (the knot end). Manifested by Anhes out of the
+      air above his right hand at world 294.6366 s, by the sparring ground''s south
+      edge; he holds the knot end fast in his right fist and lets the free end trail.
+      Not the lent cord, which stays on the bench.'
+- position:
+    time: 294.6366
+    x: -1.3
+    y: 32.6
+    z: 0.85
 anhes_gathering_bench:
 - object:
     type: object
@@ -20400,6 +20506,14 @@ player:
     y: 37.0
     z: 0.0
 - speech:
+    heard_by: anhes owzek
+    start_time: 294.3959
+    text: You get to choose exactly how long the cord is. So I'm not lending you a
+      cord or anything like that. You have manifested the cord out of midair, because
+      you are a god. Choose how you want it to be.
+    thread: main
+    type: chat
+- speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5378
     text: All right, Anhes, you're up. Let's go on over to the sparring ground. Now,
@@ -26262,17 +26376,67 @@ player_check_in_58:
 - event:
     duration: 4.0
     start_time: 290.39579999999995
+- outcome:
+    progress: complete
+    value: 'At bout t = 293.3958 s (world 294.3958 s), the player''s check-in, armed
+      (steel cane in the right hand, steel shield on the left arm) and standing by
+      the bench at the sparring ground''s south edge (x -0.5000, y 32.5000), having
+      received Anhes''s two messages (t = 290.4971-290.4972 s): at t = 293.3959 s
+      (world 294.3959 s) the player sends, in the main thread (instant proximity text
+      chat: no syllables, no duration): "You get to choose exactly how long the cord
+      is. So I''m not lending you a cord or anything like that. You have manifested
+      the cord out of midair, because you are a god. Choose how you want it to be."
+      It is received by Anhes (1.0 m) and Owzek (1.0 m); Dolris and Instes, about
+      34-36 m away by the row, are beyond the strict 20 m earshot. The lent cord stays
+      on the bench, untouched.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 294.39579999999995
+- pending_resolution:
+    answers: '["The player sends to everyone, in the main thread: \"You get to choose
+      exactly how long the cord is. So I''m not lending you a cord or anything like
+      that. You have manifested the cord out of midair, because you are a god. Choose
+      how you want it to be.\""]'
+    is_checkpoint: false
+    time: 294.39579999999995
+- pending_resolution:
+    answers: '["The player sends to everyone, in the main thread: \"You get to choose
+      exactly how long the cord is. So I''m not lending you a cord or anything like
+      that. You have manifested the cord out of midair, because you are a god. Choose
+      how you want it to be.\"", "player_check_in_58 resolved: one main-thread speech
+      row (294.3959), heard by anhes and owzek."]'
+    is_checkpoint: false
+    time: 294.39579999999995
+- event_state:
+    time: 290.39579999999995
+    value: planned
 - object:
     type: event
 - description:
     time: 290.39579999999995
     value: 'player''s check-in 58: player takes in the surroundings and may act.'
 - event_state:
-    time: 290.39579999999995
+    time: 294.39579999999995
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+player_check_in_59:
+- event:
+    duration: 1.0
+    start_time: 294.39579999999995
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 295.39579999999995
+- object:
+    type: event
+- description:
+    time: 294.39579999999995
+    value: 'player''s check-in 59: player takes in the surroundings and may act.'
+- event_state:
+    time: 294.39579999999995
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -26741,6 +26905,7 @@ simulation_clock:
 - world_clock: 264.41589999999997
 - world_clock: 264.63539999999995
 - world_clock: 264.3853
+- world_clock: 295.39579999999995
 - world_clock: 264.61199999999997
 - world_clock: 264.7784
 - world_clock: 264.42299999999994
@@ -26752,6 +26917,7 @@ simulation_clock:
 - world_clock: 291.497
 - world_clock: 264.3579
 - world_clock: 264.60429999999997
+- world_clock: 294.6366
 - world_clock: 203.1095
 - world_clock: 264.1747
 - world_clock: 264.17470000000003

@@ -63,9 +63,9 @@ USAGE_LOG_PATH = REPO_ROOT / ".keyed_subagent_usage.jsonl"
 EARSHOT_M = 20.0
 SIGHT_RANGE_M = 100.0
 SPEECH_WINDOW_S = 120.0
-_PERSONA_COMPONENTS = ("description", "gender", "form", "memory", "name_source", "character_energy")
+_PERSONA_COMPONENTS = ("description", "gender", "form", "memory", "name_source", "character_energy", "quirk")
 # Accumulating logs: every row stays current, so read them uncollapsed.
-_LOG_COMPONENTS = ("memory", "name_source")
+_LOG_COMPONENTS = ("memory", "name_source", "quirk")
 _CHARACTER_TYPES = ("god", "player", "character", "person", "npc")
 
 # Per-session settings from `configure`: never written to the registry.

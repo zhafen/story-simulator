@@ -45,6 +45,44 @@ memory:
             nullable: true
             units: seconds
 
+quirk:
+    - description: >
+        One personality quirk of the owning entity, such as a petty,
+        deeply held grudge against a piece of scenery, a phrase people say,
+        or a personality type, with the absurd reason it claims for it. An
+        accumulating log like memory, not a current-value fact -- an entity
+        carries one row per quirk and every row stays current, so time is
+        not flagged time_dimension.
+    - component_type
+    - field:
+        kind:
+            description: What sort of quirk this is, e.g. "grudge".
+            type: str
+        target_type:
+            description: What kind of thing the quirk is about.
+            type: str
+            range:
+                - scenery
+                - phrase
+                - personality
+                - thing
+        target:
+            description: What the quirk is against -- for scenery, the
+                entity's alias; for a phrase, the phrase itself; for a
+                personality, the type of person.
+            type: str
+        text:
+            description: The quirk in a sentence, with its claimed reason.
+            type: str
+        time:
+            description: World time (seconds since world creation) the
+                quirk was recorded at. Not time_dimension'd -- quirks
+                accumulate rather than replace each other. Nullable for
+                hand-authored rows.
+            type: float
+            nullable: true
+            units: seconds
+
 speech:
     - description: >
         One line the owning entity (the speaker) said, recorded when it is

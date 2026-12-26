@@ -692,3 +692,30 @@ dolris_check_in_1:
     registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 25.0\n        text: Dolris!\n        heard_by: dolris\n"})
     (alias,) = core.schedule_news_check_ins(registrar, session, 25.0)
     assert character._event_ends(registrar)[alias][0] == 25.0
+
+
+def test_persona_card_shows_every_quirk(registrar):
+    """Quirk rows are an accumulating log: each one appears on the card.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(
+        input_dirs=[str(MANIFEST_DIR)],
+        yaml_strings={
+            SOURCE_KEY: WORLD.replace(
+                "player:\n",
+                "player:\n"
+                "    - quirk:\n"
+                "        kind: grudge\n"
+                "        target_type: phrase\n"
+                "        target: don't worry about it\n"
+                "        text: Owzek distrusts anyone who says it.\n",
+                1,
+            )
+        },
+    )
+    card = character.persona_card(registrar, "player")
+    assert "- quirk: kind: grudge; target_type: phrase" in card
+    assert "Owzek distrusts anyone who says it." in card

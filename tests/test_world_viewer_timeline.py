@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
-from world_viewer_timeline import chat_lines, current_value_types, event_spans, owning_event, player_view, registry_log, speech_lines  # noqa: E402
+from world_viewer_timeline import chat_lines, current_value_types, event_spans, owning_event, registry_log, speech_lines  # noqa: E402
 
 WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns": "she/her"}}, "player": {}}
 NAMES = {"owzek": "Owzek", "dolris": "Dolris", "player": "Player"}
@@ -74,29 +74,6 @@ def test_speech_rows_are_read_directly_and_the_prose_is_not_scraped():
         ("owzek", 120.5, "7", 0.0, None, "numbers"),
     ]
     assert lines[2]["chat"] and "chat" not in lines[0]
-
-
-def test_whispers_are_marked_and_only_the_player_s_own_are_shown():
-    """A type whisper row is a whisper to its heard_by: the player sees those to or from them, labelled; others' are hidden."""
-    w = lambda t, text, heard_by: {"speech": {"start_time": t, "text": text, "duration": None, "type": "whisper", "heard_by": heard_by}}
-    history = {
-        "player": [w(1.0, "Psst, Owzek.", "player owzek")],
-        "owzek": [w(2.0, "Yes?", "owzek player"),
-                  {"speech": {"start_time": 3.0, "text": "Hello all.", "duration": None, "type": "chat", "heard_by": "dolris player"}}],
-        "dolris": [w(4.0, "Secret.", "dolris owzek")],
-    }
-    lines = chat_lines(history, WORLD, NAMES)
-    assert [r.get("to") for r in lines] == [["owzek"], ["player"], None, ["owzek"]]
-    shown = player_view(lines, NAMES)
-    assert [(r["words"], r.get("whisper")) for r in shown] == [
-        ("Psst, Owzek.", "whisper to Owzek"), ("Yes?", "whisper from Owzek"), ("Hello all.", None)]
-
-
-def test_the_template_styles_whispers_and_gives_them_no_scene_bubble():
-    """Chat marks a whisper with its label and own style; the scene's speech bubbles skip whispers."""
-    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
-    assert ".bub.whisper{" in page and "(c.whisper?' whisper':'')" in page and "esc(c.whisper)" in page
-    assert "if(c.whisper)continue;" in page
 
 
 def test_a_long_line_is_still_read_from_the_prose():

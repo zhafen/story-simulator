@@ -159,7 +159,8 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
     """Return the save's lines from its `speech` rows, in the shape speech_lines gives; with none, speech_lines' own reading.
 
     A row's owner is its speaker; a row with no duration is a text-chat
-    message (`chat`, its thread as `topic`), lasting no time.
+    message (`chat`, its thread as `topic`), lasting no time; a row of
+    type whisper gets its recipients (heard_by but the speaker) as `to`.
 
     Components
     ----------
@@ -179,10 +180,37 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
                 line |= {"chat": True, "topic": sp.get("thread")}
             elif sp.get("thread"):
                 line["topic"] = sp["thread"]
+            if sp.get("type") == "whisper":
+                line["to"] = [a for a in str(sp.get("heard_by") or "").split() if a != who]
             out.append(line)
     if not out:
         return speech_lines(history, world, names, bout_start)
     out.sort(key=lambda r: (r["t"], r["name"]))
+    return out
+
+
+def player_view(lines: list[dict], names: dict[str, str], player: str = "player") -> list[dict]:
+    """Return the lines the player may see: open ones, and whispers to or from them, labelled.
+
+    A whisper the player is party to gets `whisper` set to "whisper to X"
+    (their own) or "whisper from X"; whispers between others are dropped.
+
+    Components
+    ----------
+    - how: How does the viewer show only the player's own whispers?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    out = []
+    for line in lines:
+        to = line.get("to")
+        if to is not None:
+            if line["who"] == player:
+                line = line | {"whisper": "whisper to " + ", ".join(names.get(a, a) for a in to)}
+            elif player in to:
+                line = line | {"whisper": "whisper from " + line["name"]}
+            else:
+                continue
+        out.append(line)
     return out
 
 

@@ -51,6 +51,8 @@ section[hidden]{display:none}
 .bub p{margin:2px 0 0;overflow-wrap:anywhere}
 .bub .meant{font-size:13px;color:var(--soft);margin-top:4px}
 .bub .live{font-size:12px;color:var(--brass)}
+.bub.whisper{background:transparent;border:2px dashed var(--brass);font-style:italic}
+.bub .wl{font-size:12px;color:var(--brass);font-style:normal;text-transform:lowercase}
 .bub.cut p.said::after{content:" ✂";color:var(--soft);font-size:12px}
 /* Chat and Events list everything; the slider's time scrolls to its line (marked) and dims what comes after. */
 .msg{scroll-margin-top:calc(var(--toph,190px) + 8px)}
@@ -292,7 +294,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  const states=lines.map(([c],k)=>k<=at?spoken(c,T):spoken(c,Infinity));const key=thread+'|'+at+'|'+states.map(s=>s.text.length).join(',');
  if(key!==chatKey){chatKey=key;
   $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'');li.dataset.i=i;
-   li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+
+   li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+
     '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
   $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):'No lines in this thread.'}
  const to=chatFocus!==null?$('chat').querySelector('[data-i="'+chatFocus+'"]'):jump?($('chat').querySelector('.now')||$('chat').firstElementChild):null;
@@ -402,12 +404,12 @@ function draw(){
  const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px across`:`100 m = ${(m*100).toFixed(0)} px across`;
  bubbles();
 }
-// Speech bubbles: over each speaker, the last line they began by the slider's time (as heard so far while it is spoken),
+// Speech bubbles (never for a whisper): over each speaker, the last line they began by the slider's time (as heard so far while it is spoken),
 // until it is SAY s of world time old, then fading out over 5 s. Placed lowest first, each moved up clear of those placed
 // and of the map's scale and zoom buttons. Tapping one opens Chat at that line.
 const SAY=30,BUB={};
 function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={};
- for(const [i,c] of (D.chat||[]).entries())if(c.t<=T+1e-6&&byId[c.who]&&byId[c.who].rect)last[c.who]=i;
+ for(const [i,c] of (D.chat||[]).entries()){if(c.whisper)continue;if(c.t<=T+1e-6&&byId[c.who]&&byId[c.who].rect)last[c.who]=i}
  const keep=new Set(),put=[],avoid=[$('scale'),...wrap.querySelectorAll('.zoom button'),...wrap.querySelectorAll('.en:not([hidden])')].map(el=>{const r=el.getBoundingClientRect();return [r.left-wr.left,r.top-wr.top,r.right-wr.left,r.bottom-wr.top]});
  const todo=[];
  for(const [who,i] of Object.entries(last)){const c=D.chat[i],age=T-(c.t+heardDur(c)),op=age<SAY?1:Math.max(0,1-(age-SAY)/5);if(op<=0)continue;

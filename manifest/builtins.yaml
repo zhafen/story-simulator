@@ -51,8 +51,10 @@ speech:
         said: a spoken line, or a message in the instant proximity text
         chat. An accumulating log like memory and collision, not a current
         value -- a speaker carries one row per line and every row stays
-        current, so start_time is not flagged time_dimension. A message
-        reaches everyone within earshot (20 m, strict) at start_time.
+        current, so start_time is not flagged time_dimension. A chat line
+        reaches everyone within earshot (20 m, strict) at start_time; a
+        whisper (type whisper) reaches only the recipients its heard_by
+        names, each within earshot, and no one else, however close.
     - component_type
     - field:
         start_time:
@@ -77,9 +79,22 @@ speech:
             nullable: true
         heard_by:
             description: Space-separated aliases of the entities within
-                earshot who heard it. Empty when not recorded.
+                earshot who heard it. Empty when not recorded (a chat line
+                then reaches whoever is in earshot). For a whisper, its
+                recipients (each within earshot) plus the speaker; no one
+                else hears it.
             type: str
             nullable: true
+        type:
+            description: What kind of speech this is. "chat" (the default)
+                is the open proximity chat or a line said aloud, heard by
+                everyone in earshot; "whisper" is a direct message heard
+                only by those its heard_by names.
+            type: str
+            range:
+                - chat
+                - whisper
+            default: chat
         thread:
             description: The text-chat thread (its topic) the message is in.
                 Empty for a line not in a thread.

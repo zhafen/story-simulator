@@ -158,6 +158,14 @@ story_sim_character_drives:
           value: How are NPCs motivated?
           status: open
 
+story_sim_builder_drives:
+    - description: Why anyone in the world puts up a house, a wall or a town. Open, no solution yet.
+    - how: How are NPCs motivated to build structures?
+    - how_parent: story_sim_character_drives
+    - question:
+          value: How are NPCs motivated to build structures?
+          status: open
+
 story_sim_crowds:
     - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.
     - how: How are NPCs simulated en masse?
@@ -191,6 +199,22 @@ story_sim_setting_creation:
           value: How is the world built?
           status: open
 
+story_sim_terrain:
+    - description: Mountains, rivers, coasts and the rest of the land. Open, no solution yet.
+    - how: How are geographic features developed?
+    - how_parent: story_sim_setting_creation
+    - question:
+          value: How are geographic features developed?
+          status: open
+
+story_sim_construction:
+    - description: Houses, walls, roads and whole settlements. Open, no solution yet.
+    - how: How are structures built?
+    - how_parent: story_sim_setting_creation
+    - question:
+          value: How are structures built?
+          status: open
+
 story_sim_event_driven_simulation:
     - description: Pop the soonest event, resolve it, plan what follows; pause when only the host can answer.
     - how: How do events unfold over time?
@@ -201,10 +225,34 @@ story_sim_ai_judgment:
     - how: How does AI decide what happens?
     - how_parent: story_sim_narrative
 
+story_sim_spellcraft:
+    - description: Powers beyond ordinary bodies and weapons. Open; the only idea so far is an energy blast that reuses the physical rules (docs/combat/design_notes.md, section 6).
+    - how: How does magic work?
+    - how_parent: story_sim_function
+    - question:
+          value: How does magic work?
+          status: open
+
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.
     - how: How are collisions, fits and blows between bodies decided?
     - how_parent: story_sim_function
+
+story_sim_fair_fights:
+    - description: Keeping many ways to fight worthwhile, with no single best one. Open; first notes are in docs/combat/design_notes.md, section 1.
+    - how: How is combat balanced?
+    - how_parent: story_sim_physical_mechanics
+    - question:
+          value: How is combat balanced?
+          status: open
+
+story_sim_ranged_limits:
+    - description: Arrows, thrown weapons and blasts strike from out of reach, so nothing yet stops them beating every other choice. Open, no solution yet.
+    - how: How are projectiles kept from becoming the optimal combat answer?
+    - how_parent: story_sim_fair_fights
+    - question:
+          value: How do we avoid projectiles becoming the optimal combat answer?
+          status: open
 
 # ---------------------------------------------------------------------------
 # Quality

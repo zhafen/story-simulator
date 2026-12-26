@@ -415,14 +415,14 @@ function draw(){
  bubbles();
 }
 // Speech bubbles (never for a whisper): over each speaker, the last line they began by the slider's time (as heard so far while it is spoken),
-// until it is SAY s of world time old, then fading out over 5 s. Placed lowest first, each moved up clear of those placed
+// until it is SAY s of world time old, then fading out over FADE s. Placed lowest first, each moved up clear of those placed
 // and of the map's scale and zoom buttons. Tapping one opens Chat at that line.
-const SAY=30,BUB={};
+const SAY=5,FADE=1,BUB={};
 function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={};
  for(const [i,c] of (D.chat||[]).entries()){if(c.whisper)continue;if(c.retracted)continue;if(c.t<=T+1e-6&&byId[c.who]&&byId[c.who].rect)last[c.who]=i}
  const keep=new Set(),put=[],avoid=[$('scale'),...wrap.querySelectorAll('.zoom button'),...wrap.querySelectorAll('.en:not([hidden])')].map(el=>{const r=el.getBoundingClientRect();return [r.left-wr.left,r.top-wr.top,r.right-wr.left,r.bottom-wr.top]});
  const todo=[];
- for(const [who,i] of Object.entries(last)){const c=D.chat[i],age=T-(c.t+heardDur(c)),op=age<SAY?1:Math.max(0,1-(age-SAY)/5);if(op<=0)continue;
+ for(const [who,i] of Object.entries(last)){const c=D.chat[i],age=T-(c.t+heardDur(c)),op=age<SAY?1:Math.max(0,1-(age-SAY)/FADE);if(op<=0)continue;
   const r=byId[who].rect,ax=((r[0]+r[2])/2-ox)*s,ay=(r[1]-oy)*s;if(ax<0||ax>W||ay<0||ay>H+40)continue;
   let b=BUB[who];if(!b){b=BUB[who]=document.createElement('button');b.type='button';b.className='sb';b.innerHTML='<span></span>';box.appendChild(b)}
   const sp=spoken(c,T);b.dataset.i=i;b.classList.toggle('live',sp.live);b.classList.toggle('shout',!!c.shout);b.style.opacity=op;

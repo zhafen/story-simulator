@@ -6,7 +6,7 @@ Written 2026-12-26. Feeds three open questions in the how graph: "How is the wor
 
 ## Summary
 
-- **The relevant Chris Arsenault is very probably GitHub's [chris-arsenault](https://github.com/chris-arsenault?tab=repositories).** That account holds a detailed physical world generator and a lore-history generator, both close to this project. Nothing found links the account to the user, so the user should confirm.
+- **The relevant Chris Arsenault is GitHub's [chris-arsenault](https://github.com/chris-arsenault?tab=repositories)** (confirmed by the user, 2026-12-26). That account holds a detailed physical world generator and a lore-history generator, both close to this project.
 - **The most useful idea there** is to simulate the land in fine detail, turn it into a short list of named features (a peak, a river system, a lake), and give the simulation only those features plus a small summary per map cell.
 - **Classical methods still suit coherent land best.** They are seeded, cheap and inspectable. The LLM papers found mostly pair the model with a layout stage, checker or solver.
 - **Try first:** a small seeded region generator that treats recorded places as fixed, then writes its features out as entities. Let agents propose structures as relations ("beside the river, 12 m wide"), with code choosing and checking the coordinates.
@@ -19,7 +19,7 @@ Written 2026-12-26. Feeds three open questions in the how graph: "How is the wor
 GitHub's user search lists [several people with the name](https://github.com/search?q=Chris+Arsenault&type=users). Of the five profiles opened, only `chris-arsenault` shows world-generation work. The others show [web development and music](https://github.com/chrisstanarsenault?tab=repositories), [AI orchestration tools](https://github.com/chrisarseno?tab=repositories), [one student repository](https://github.com/carsenault595?tab=repositories) and [nothing public](https://github.com/wake5150?tab=repositories).
 
 - **High confidence:** this account did the work below.
-- **Good but unproven:** this is the person the user meant. The match rests on name and subject only.
+- **Confirmed by the user (2026-12-26):** this is the person they meant.
 - **False lead:** one search summary called Arsenault the developer of Cogmind. That is wrong: it is [Josh Ge](https://www.gamedeveloper.com/author/josh-ge) [s].
 
 ### The Canonry Game (C#, Godot)
@@ -147,6 +147,6 @@ An agent names what it wants built and its relations to existing things. Code fi
 
 ## What could not be checked
 
-- Whether the GitHub account belongs to the Chris Arsenault the user meant. Its linked site, ahara.io, could not be opened.
+- The GitHub account's linked site, ahara.io, could not be opened.
 - All arXiv papers beyond search results, so their claims are the authors' own.
 - Whether any of these tools run as described.

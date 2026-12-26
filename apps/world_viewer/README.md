@@ -25,8 +25,8 @@ clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
   them through the whole play; only a pan or zoom stops it.
   Over each speaker a speech bubble shows the last line they began by the
   slider's time (as much as had been heard while it is being said, clamped
-  to two lines), until it is 30 s of world time old, then fading out over
-  5 s. Bubbles are placed lowest first, each moved up clear of the others
+  to two lines), until it is 5 s of world time old, then fading out over
+  1 s. Bubbles are placed lowest first, each moved up clear of the others
   and of the scale label and zoom buttons (losing its tail when moved);
   tapping one opens Chat at that line.
 - **Chat**: the whole conversation as bubbles, oldest first (the player on

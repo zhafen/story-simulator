@@ -370,10 +370,11 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- character_energy:
-    binding: 1500.0
-    store: 426.1
-    time: 325.9738
+- position:
+    time: 326.1233
+    x: 0.0
+    y: 43.4592
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.8708
@@ -392,6 +393,13 @@ anhes:
     start_time: 324.3208
     text: 'Written true: the thicker part, the loop — that is the end I hold. Player,
       I am ready; the loop flies when you move.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.0181
+    text: Aye, Instes — it frays honest or it holds honest. The cane comes now; I
+      meet it with my forearm and 60 J, and we'll see which of the two joinings gives.
     thread: main
     type: chat
 - speech:
@@ -424,11 +432,15 @@ anhes:
       than be found standing still — come, ask it again.
     thread: main
     type: chat
-- position:
-    time: 325.5181
+- velocity:
+    time: 326.1233
     x: 0.0
-    y: 43.354
+    y: 2.49
     z: 0.0
+- character_energy:
+    binding: 1052.2
+    store: 443.2
+    time: 326.1233
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -438,11 +450,6 @@ anhes:
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
     type: chat
-- velocity:
-    time: 325.5181
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -3605,21 +3612,71 @@ anhes_check_in_51:
     arrival: true
     wake: true
 anhes_check_in_52:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- description:
+    time: 325.9807
+    value: 'Anhes''s second swing hit the player''s shield at world 325.97 s and sprang
+      back. The player is 1.0 m away, coming forward at 1.26 m/s, and at 325.98 s
+      began a full-strength cane swing at Anhes''s side: it lands at world 326.123
+      s, about 0.105 s from now, and would cost him about 500 J of his 1500 J binding.
+      His store is about 466 J, refilling at 900 W. What acting in time needs: a kick
+      back or away that clears the cane''s 1.04 m reach needs at least about 135 J
+      (1.75 m/s); a forearm brought down to parry at his side needs at least about
+      57 J, which only takes some of the blow. A cord swing now cannot land first
+      (0.45 s with all of it). He may dodge, parry, take it and swing, or do anything
+      else; he says how many J he puts in.'
 - event:
     duration: 0.5
     start_time: 325.5181
+- outcome:
+    progress: complete
+    value: 'World 326.0181 s: Anhes brings his right forearm down across his side
+      with 60 J (parry limb 1.25 kg, 0.5 m, 9.80 m/s, 0.102 s: in place at world 326.1201
+      s, 3 ms before the cane), his shoulder turned into it, and gives ground half
+      a step at 1.0 m/s (37.5 J into the kick, 20 J into the rise). The step doesn''t
+      clear the cane''s reach. Store 466 -> 348.5 J. The loop stays coiled in his
+      left hand. He sends in the main thread (proximity text chat, 20 m): "Aye, Instes
+      — it frays honest or it holds honest. The cane comes now; I meet it with my
+      forearm and 60 J, and we''ll see which of the two joinings gives." It is received
+      by everyone at the ground.'
+- pending_resolution:
+    answers: '["I bring my right forearm down hard across my side to meet the cane
+      \u2014 putting 60 J into it \u2014 and turn my shoulder into the parry, giving
+      ground a half step with the cord''s loop still coiled in my left hand.\n\n\"Aye,
+      Instes \u2014 it frays honest or it holds honest. The cane comes now; I meet
+      it with my forearm and 60 J, and we''ll see which of the two joinings gives.\"",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.0181
+- event_state:
+    time: 326.0181
+    value: complete
 - object:
     type: event
-- description:
-    time: 325.5181
-    value: 'anhes''s check-in 52: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 325.5181
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_53:
+- event:
+    duration: 0.1891
+    start_time: 326.06659999999994
+- object:
+    type: event
+- description:
+    time: 326.06659999999994
+    value: 'anhes''s check-in 53: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 326.06659999999994
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    heard_through: 326.0666
+    wake: true
+    woken_by_speech: true
 anhes_check_in_6:
 - object:
     type: event
@@ -7940,6 +7997,13 @@ instes:
     thread: main
     type: chat
 - speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.0666
+    text: That's the way of it, Anhes — let the forearm and the cane decide. Whichever
+      gives, the worn part's mine, and it won't be swept until after.
+    thread: main
+    type: chat
+- speech:
     heard_by: dolris
     start_time: 295.5948
     text: Coming, Dolris — I'll walk with you. I want to see the cord fail up close,
@@ -10691,16 +10755,49 @@ instes_check_in_46:
     arrival: true
     wake: true
 instes_check_in_47:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.1607
     start_time: 325.9058999999999
+- outcome:
+    progress: complete
+    value: 'World 326.0666 s: Instes stays where she is and lifts her trowel slightly,
+      tipping the blade toward the bout. She sends in the main thread (proximity text
+      chat, 20 m): "That''s the way of it, Anhes — let the forearm and the cane decide.
+      Whichever gives, the worn part''s mine, and it won''t be swept until after."
+      It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I stay right where I am and lift my trowel slightly, tipping the blade
+      toward the bout. \"That''s the way of it, Anhes \u2014 let the forearm and the
+      cane decide. Whichever gives, the worn part''s mine, and it won''t be swept
+      until after.\"\n\ncontinue: instes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.06659999999994
+- event_state:
+    time: 326.06659999999994
+    value: complete
 - object:
     type: event
 - description:
     time: 325.9058999999999
     value: 'instes''s check-in 47: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_48:
+- event:
+    duration: 0.1969
+    start_time: 326.06659999999994
+- object:
+    type: event
+- description:
+    time: 326.06659999999994
+    value: 'instes''s check-in 48: instes takes in the surroundings and may act.'
 - event_state:
-    time: 325.9058999999999
+    time: 326.06659999999994
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -17143,19 +17240,19 @@ player:
     y: 39.91
     z: 0.45
 - position:
-    time: 325.9738
+    time: 326.1233
     x: 0.0
-    y: 42.3109
+    y: 42.4994
     z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 87.0
+    time: 326.1233
 - velocity:
     time: 325.9738
     x: 0.0
     y: 1.261
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 582.0
-    time: 325.9738
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -17600,6 +17697,36 @@ player:
     x: 0.0
     y: 39.221
     z: 0.45
+player_cane_swing_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 326.1233 s: the steel cane meets Anhes''s right forearm, in place
+      3 ms earlier and braced against his body by the turned shoulder, 0.96 m from
+      the player. Closing speed 14.78 m/s (cane 14.52 + the player''s 1.26 - his 1.0),
+      moving mass 5.58 kg against his whole body (75 kg): W_c = 567.1 J. The parry
+      raises the body''s e from 0.3 to 0.45, collision e = 0.46. Anhes absorbs 447.8
+      J (binding 1500 -> 1052.2 J; about 511 J without the parry); the steel absorbs
+      1.6 J. The impulse, 111.7 N s, pushes him back 1.49 m/s, to 2.49 m/s north.
+      The cane rebounds off the forearm.'
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.12330000000003
+- event:
+    duration: 0.1426
+    start_time: 325.9807
+- event_state:
+    time: 326.12330000000003
+    value: complete
+- description:
+    time: 325.9807
+    value: The player's cane swing at Anhes's side with 588 J, 14.52 m/s at the end,
+      landing at world 326.1233 s.
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: sparring_cane
 player_check_in_1:
 - object:
     type: event
@@ -21418,14 +21545,22 @@ player_check_in_62:
 - event:
     duration: 3.6
     start_time: 322.4958
+- outcome:
+    progress: complete
+    value: 'World 326.0957 s: the player''s cane swing at Anhes''s side is still in
+      flight; they carry it through and keep coming.'
+- pending_resolution:
+    answers: '["Carry the swing through and keep coming.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 326.0958
+- event_state:
+    time: 326.0958
+    value: complete
 - object:
     type: event
 - description:
     time: 322.4958
     value: 'player''s check-in 62: player takes in the surroundings and may act.'
-- event_state:
-    time: 322.4958
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -21589,18 +21724,26 @@ player_check_in_69:
 - event:
     duration: 0.36
     start_time: 325.6207
+- outcome:
+    progress: complete
+    value: 'World 325.9807 s, at (0, 42.320), 1.034 m from Anhes, just inside cane
+      range: the player swings the cane at Anhes''s side with everything, 588 J (moving
+      mass 5.58 kg, arm 3.75 + cane 1.83): 14.52 m/s at the end, 1.035 m of travel,
+      landing 0.1426 s later at world 326.1233 s. Store 588 -> 0 J. They are still
+      coming forward at 1.26 m/s.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["Swing the cane at Anhes''s side with everything.", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 325.9807
+- event_state:
+    time: 325.9807
+    value: complete
 - object:
     type: event
 - description:
     time: 325.6207
     value: 'player''s check-in 69: player takes in the surroundings and may act.'
-- event_state:
-    time: 325.6207
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -21666,6 +21809,26 @@ player_check_in_7:
     value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
+player_check_in_70:
+- event:
+    duration: 0.15
+    start_time: 325.9807
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 326.1307
+- object:
+    type: event
+- description:
+    time: 325.9807
+    value: 'player''s check-in 70: player takes in the surroundings and may act.'
+- event_state:
+    time: 325.9807
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_8:
 - object:
     type: event
@@ -21945,6 +22108,10 @@ relere_towers:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 325.6207
+- world_clock: 326.0181
+- world_clock: 326.12330000000003
+- world_clock: 326.06659999999994
+- world_clock: 326.0958
 - world_clock: 324.2958
 - world_clock: 325.9058999999999
 - world_clock: 325.4207
@@ -21959,6 +22126,7 @@ simulation_clock:
 - world_clock: 324.8708
 - world_clock: 325.0707
 - world_clock: 325.2181
+- world_clock: 326.1307
 - world_clock: 324.6907
 - world_clock: 323.00589999999994
 - world_clock: 322.8995

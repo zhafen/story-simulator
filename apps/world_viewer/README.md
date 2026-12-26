@@ -67,6 +67,12 @@ clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
   between the entity's events, the last one to end before it (a hop's
   positions between polls). In the Illacc save that places about 78% of
   rows; the rest are Unplaced.
+  Retracted rows (taken back with `retract` or `rewind`; each export lists
+  them in the save's `retracted.json`) stay in the list, greyed out, struck
+  through and tagged "retracted", as does an event whose own rows all were,
+  and a retracted line in Chat. They count for nothing else: not the scene,
+  the slider, the current event or an energy bar. The Data tab shows them,
+  marked the same way, under Show all history.
 - **Data**: the registry as of the slider's time, one card per entity, by
   emc2p's shared registry data viewer (`emc2p/entity_graph/data_viewer.js`,
   inlined at build by `emc2p.entity_graph.data_viewer_js()`): the same

@@ -13,7 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+from build_world_viewer import split_retracted, timeline  # noqa: E402
 from world_viewer_timeline import chat_lines, current_value_types, event_spans, owning_event, player_view, registry_log, speech_lines  # noqa: E402
 
 WORLD = {"owzek": {"gender": {"pronouns": "they/them"}}, "dolris": {"gender": {"pronouns": "she/her"}}, "player": {}}
@@ -252,3 +255,46 @@ def test_the_scene_shows_the_player_s_energy_bottom_left_and_the_target_s_bottom
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     wrap = page[page.index('<div id="wrap">'):page.index('id="recenter"')]
     assert 'class="en l" id="enme"' in wrap and 'class="en r" id="ensel"' in wrap
+
+
+def test_retracted_rows_are_split_off_by_content_and_order(tmp_path):
+    """Of two rows reading the same, only the listed one is taken back; numbers match whether stored as 2 or 2.0."""
+    history = {"a": [{"position": {"time": 2.0, "x": 1}}, {"position": {"time": 2.0, "x": 1}}, {"description": "Old."}]}
+    assert split_retracted(history, tmp_path) == (history, {})
+    (tmp_path / "retracted.json").write_text(json.dumps([
+        {"alias": "a", "component": "position", "fields": {"time": 2, "x": 1.0}, "n": 0},
+        {"alias": "a", "component": "description", "fields": {"value": "Old."}, "n": 0}]))
+    live, gone = split_retracted(history, tmp_path)
+    assert live == {"a": [history["a"][1]]} and gone == {"a": [history["a"][0], history["a"][2]]}
+
+
+def test_registry_log_marks_retracted_rows_and_places_them_in_their_retracted_event():
+    """A rewound check-in keeps its rows, marked; rows still in force never go to it."""
+    gone = {"owzek_check_in_1": event(1.0, 4.0, "owzek"), "owzek": [{"position": {"time": 5.0, "x": 1}}]}
+    rows = json.loads(gzip.decompress(base64.b64decode(registry_log({"owzek": [{"position": {"time": 5.0, "x": 0}}]}, gone))))
+    assert rows[0] == ["owzek", "position", 5.0, {"x": 0}, None]
+    assert ["owzek", "position", 5.0, {"x": 1}, "owzek_check_in_1", 1] in rows and all(r[5] == 1 for r in rows[1:])
+
+
+def test_the_timeline_shows_a_retracted_line_and_event_but_takes_no_time_from_them(tmp_path):
+    """Both are carried marked; the slider ends at the last row still in force."""
+    history = {"player": [{"speech": {"start_time": 1.0, "text": "Hi"}}, {"speech": {"start_time": 9.0, "text": "Never"}}],
+               "player_check_in_1": event(8.0, 1.0, "player")}
+    for sub in ("world", "world_history"):
+        (tmp_path / sub).mkdir()
+        (tmp_path / sub / "session.yaml").write_text(yaml.safe_dump(history))
+    (tmp_path / "retracted.json").write_text(json.dumps(
+        [{"alias": "player", "component": "speech", "fields": {"start_time": 9.0, "text": "Never"}, "n": 0}]
+        + [{"alias": "player_check_in_1", "component": c, "fields": f if isinstance(f, dict) else {"value": f}, "n": 0}
+           for r in history["player_check_in_1"] for c, f in r.items()]))
+    page = timeline(tmp_path, {"player": {"object": {"type": "player"}}}, [{"id": "player", "name": "You"}], None)
+    assert [(c["words"], c.get("retracted", False)) for c in page["chat"]] == [("Hi", False), ("Never", True)]
+    assert [(e["id"], e["retracted"]) for e in page["events"]] == [("player_check_in_1", True)]
+    assert page["keys"] == [1.0]
+
+
+def test_the_page_greys_out_retracted_lines_events_and_rows():
+    """The template styles and tags what is retracted, in Chat, Events and Data."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    assert ".msg.retracted,details.ev.retracted,details.ev .row.retracted,.cbox.retracted{filter:grayscale(1)" in page
+    assert "c.retracted?GONE" in page and "e.retracted?GONE" in page and "r[5]?GONE" in page

@@ -54,6 +54,8 @@ def test_set_writes_page_and_stamp_then_skips_an_unchanged_export(tmp_path, monk
     assert out.stat().st_mtime_ns == before
     (save / "world_history" / "session.yaml").write_text(TABLET.replace("time: 1.0", "time: 2.5"))
     assert refresh_viewer(save)["world_time"] == 2.5
+    (save / "retracted.json").write_text("[]\n")
+    assert refresh_viewer(save)["history_sha256"] != stamp["history_sha256"]
 
 
 def test_a_failed_rebuild_is_a_warning_not_an_error(tmp_path, monkeypatch, caplog):

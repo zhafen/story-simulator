@@ -342,8 +342,11 @@ def current_value_types(world: dict[str, list[dict]], history: dict[str, list[di
     return sorted({comp for (alias, comp), k in ever.items() if k > now.get((alias, comp), 0)})
 
 
-def registry_log(history: dict[str, list[dict]]) -> str:
+def registry_log(history: dict[str, list[dict]], gone: dict[str, list[dict]] | None = None) -> str:
     """Return every history row as [entity, component, time or None, fields, event or None], gzipped and base64'd for the page.
+
+    The retracted rows, `gone`, follow with a sixth item, 1. They may
+    belong to an event itself retracted; the others never do.
 
     The page inflates it with the browser's own DecompressionStream, which
     keeps the page several times smaller than the rows as plain JSON.
@@ -356,8 +359,9 @@ def registry_log(history: dict[str, list[dict]]) -> str:
     - how: How does the viewer carry every registry row, with its world time and its event, in one page?
     """
     spans = event_spans(history)
+    gone_spans = {**event_spans(gone), **spans} if gone else {}
     rows = []
-    for alias, rs in history.items():
+    for alias, rs, own, mark in [*((a, rs, spans, []) for a, rs in history.items()), *((a, rs, gone_spans, [1]) for a, rs in (gone or {}).items())]:
         for r in rs:
             for comp, v in r.items():
                 if comp == "sprite" and isinstance(v, dict):
@@ -365,6 +369,6 @@ def registry_log(history: dict[str, list[dict]]) -> str:
                 t = v.get("start_time" if comp == "speech" else "time") if isinstance(v, dict) else None
                 fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
                 t = None if t is None else round(float(t), 6)
-                rows.append([alias, comp, t, fields, owning_event(alias, t, spans)])
+                rows.append([alias, comp, t, fields, owning_event(alias, t, own), *mark])
     data = json.dumps(rows, separators=(",", ":"), default=str).encode()
     return base64.b64encode(gzip.compress(data, 9, mtime=0)).decode()

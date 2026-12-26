@@ -46,6 +46,7 @@ import math
 import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 import yaml
@@ -392,6 +393,35 @@ def raw_rows(directory: Path) -> dict[str, list[dict]]:
     return out
 
 
+def split_retracted(history: dict[str, list[dict]], save_dir: Path) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
+    """Return the history rows still in force and those retracted, as save_dir/retracted.json (written by each export) lists them.
+
+    A row is matched on its entity, component and fields, and, among an
+    entity's rows that read the same, on which one it is in file order (`n`).
+
+    Components
+    ----------
+    - how: How does the viewer tell what was taken back from what still holds?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    listed = save_dir / "retracted.json"
+    entries = json.loads(listed.read_text()) if listed.is_file() else []
+    number = lambda v: int(v) if isinstance(v, float) and v.is_integer() else v
+    key = lambda alias, comp, fields: (alias, comp, json.dumps({k: number(v) for k, v in fields.items()}, sort_keys=True, default=str))
+    gone_keys = {(*key(e["alias"], e["component"], e["fields"]), e["n"]) for e in entries}
+    if not gone_keys:
+        return history, {}
+    live, gone, seen = {}, {}, Counter()
+    for alias, rows in history.items():
+        live[alias] = []
+        for row in rows:
+            (comp, v), *_ = row.items()
+            k = key(alias, comp, v if isinstance(v, dict) else {"value": v})
+            (gone.setdefault(alias, []) if (*k, seen[k]) in gone_keys else live[alias]).append(row)
+            seen[k] += 1
+    return live, gone
+
+
 def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
     """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
 
@@ -423,7 +453,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         return None
     host = max(hosts, key=lambda e: float(world[e]["event"]["start_time"]))
     start = float(world[host]["event"]["start_time"])
-    history = raw_rows(save_dir / "world_history")
+    history, _ = split_retracted(raw_rows(save_dir / "world_history"), save_dir)
     fighters = []
     for a in involved[host]:
         if a not in bodies or "sprite" not in world.get(a, {}):
@@ -577,7 +607,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items.sort(key=lambda i: i["name"])
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
-            "energy": energy_rows(raw_rows(save_dir / "world_history")), **timeline(save_dir, world, items0, enc)}
+            "energy": energy_rows(split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]), **timeline(save_dir, world, items0, enc)}
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:
@@ -586,35 +616,43 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     Every line is in one thread, the encounter's ground ("Sparring ground"),
     until lines record their topic; a thread is just an id and a name, so
     per-topic threads only need each line's `thread` set. Whispers show
-    only when the player sends or receives them (player_view).
+    only when the player sends or receives them (player_view). Retracted
+    lines, events and rows are carried too, marked, for the page to grey
+    out; they set no key time and are no part of the state at any time.
 
     Components
     ----------
     - how: How does the viewer step through a save's history, its conversation and its events?
     - how_parent: scripts.build_world_viewer.build
     """
-    history = raw_rows(save_dir / "world_history")
+    history, gone = split_retracted(raw_rows(save_dir / "world_history"), save_dir)
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
     speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in ("god", "player") and a in names}
     chat = player_view(chat_lines(history, world, speakers, start), speakers)
-    for line in chat:
-        line["thread"] = ground
+    said = {a: spoken for a, rs in gone.items() if (spoken := [r for r in rs if "speech" in r])}
+    taken_back = player_view(chat_lines(said, world, speakers, start), speakers) if said else []
     keys = {round(float(v["time"]), 4) for rs in history.values() for r in rs for v in r.values() if isinstance(v, dict) and v.get("time") is not None}
     keys |= {round(c["t"], 4) for c in chat}
+    chat = sorted(chat + [line | {"retracted": True} for line in taken_back], key=lambda c: c["t"])
+    for line in chat:
+        line["thread"] = ground
     events = []
-    for a, rs in history.items():
+    timed = lambda rs: any(isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None for r in rs)
+    dropped = {a: rs for a, rs in gone.items() if timed(rs) and not timed(history.get(a, []))}
+    for a, rs in [*history.items(), *dropped.items()]:
         ev = [r["event"] for r in rs if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
         if ev:
             m = re.match(r"(.+)_check_in_(\d+)$", a)
             label = f"{names.get(m.group(1), m.group(1).capitalize())}'s check-in {m.group(2)}" if m else names.get(a, a.replace("_", " ").capitalize())
-            events.append({"id": a, "t": float(ev[-1]["start_time"]), "dur": float(ev[-1].get("duration") or 0), "label": label})
+            events.append({"id": a, "t": float(ev[-1]["start_time"]), "dur": float(ev[-1].get("duration") or 0), "label": label,
+                           **({"retracted": True} if a in dropped else {})})
     last = max(keys, default=0.0)  # a long event (a four-hour morning) shouldn't stretch the slider past the record
-    keys |= {round(e["t"] + e["dur"], 4) for e in events if e["t"] + e["dur"] <= last}
+    keys |= {round(e["t"] + e["dur"], 4) for e in events if not e.get("retracted") and e["t"] + e["dur"] <= last}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history),
+            "events": events, "log": registry_log(history, gone),
             "collapse": current_value_types(raw_rows(save_dir / "world"), history)}
 
 

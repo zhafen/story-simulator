@@ -6,11 +6,14 @@
 #        scripts/build_how_graph.sh --at WHEN OUT.json   (the graph as it was at WHEN on each repo's origin/main)
 #        scripts/build_how_graph.sh --changes [OUT]      (the default change view: each repo's origin/main overlaid on the checkouts now)
 #        scripts/build_how_graph.sh --since WHEN [OUT]   (what changed since WHEN: the graph then overlaid on the checkouts now)
+#        scripts/build_how_graph.sh --branch NAME [OUT]  (what the branch NAME on origin itself changed: from where it left the
+#                                                        branch checked out here, or origin/main when that is later; a repo without it shows no change)
 # WHEN is "main" (each repo's origin/main) or anything `git rev-list --before`
 # takes, e.g. "2026-12-12 23:20" or "3 days ago".
 set -euo pipefail
 base=$(cd "$(dirname "$0")/../.." && pwd)
-for r in emc2p iacs story-simulator; do
+repos=(emc2p iacs story-simulator)
+for r in "${repos[@]}"; do
   [[ -d $base/$r ]] || { echo "missing sibling checkout: $r" >&2; exit 1; }
 done
 apps=$base/emc2p/apps/entity_graph
@@ -28,25 +31,42 @@ build() {
     py:story-simulator/tests py:story-simulator/scripts)
 }
 
-# build_at WHEN OUT.json: check each repo out as of WHEN into a scratch dir and build there.
-build_at() {
-  local when=$1 out=$2 tmp
+# fetch REPO REF...: from origin, trying once more, since builds run side by side can lock each other out.
+fetch() { git -C "$base/$1" fetch -q origin "${@:2}" 2>/dev/null || { sleep 2; git -C "$base/$1" fetch -q origin "${@:2}"; }; }
+
+# build_commits OUT.json EMC2P IACS STORY_SIMULATOR: check each repo out at its commit into a scratch dir and build there.
+build_commits() {
+  local out=$1 tmp r
+  shift
   tmp=$(mktemp -d)
-  for r in emc2p iacs story-simulator; do
-    git -C "$base/$r" fetch -q origin main
-    local c
+  for r in "${repos[@]}"; do git -C "$base/$r" worktree add -q --detach "$tmp/$r" "$1"; shift; done
+  build "$tmp" "$apps/build_how_tree.py" "$out" || true
+  for r in "${repos[@]}"; do git -C "$base/$r" worktree remove --force "$tmp/$r"; done
+  rm -rf "$tmp"
+  [[ -s $out ]] || { echo "build of $out failed" >&2; return 1; }
+}
+
+# build_at WHEN OUT.json: the graph as each repo's origin/main was at WHEN.
+build_at() {
+  local when=$1 c r commits=()
+  for r in "${repos[@]}"; do
+    fetch "$r" main
     if [[ $when == main ]]; then
       c=$(git -C "$base/$r" rev-parse origin/main)
     else
       c=$(git -C "$base/$r" rev-list -1 --before="$when" origin/main)
     fi
     [[ -n $c ]] || { echo "$r has no commit before $when" >&2; exit 1; }
-    git -C "$base/$r" worktree add -q --detach "$tmp/$r" "$c"
+    commits+=("$c")
   done
-  build "$tmp" "$apps/build_how_tree.py" "$out" || true
-  for r in emc2p iacs story-simulator; do git -C "$base/$r" worktree remove --force "$tmp/$r"; done
-  rm -rf "$tmp"
-  [[ -s $out ]] || { echo "build at $when failed" >&2; exit 1; }
+  build_commits "$2" "${commits[@]}"
+}
+
+# overlay OUT TITLE: $tmp/old.json and $tmp/new.json as one tree of changes. The inline diffs are between the
+# commits the two were built from.
+overlay() {
+  uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$1" "$tmp/old.json" "$tmp/new.json" "$2" \
+    --repo "$base/emc2p" --repo "$base/iacs" --repo "$base/story-simulator"
 }
 
 case ${1:-} in
@@ -58,10 +78,32 @@ case ${1:-} in
     if [[ $1 == --changes ]]; then when=main; out=${2:-}; else when=$2; out=${3:-}; fi
     out=$(realpath -m "${out:-how_graph_changes.html}")
     tmp=$(mktemp -d)
-    build_at "$when" "$tmp/old.json"
+    build_at "$when" "$tmp/old.json" & old=$!
     build "$base" "$apps/build_how_tree.py" "$tmp/new.json"
-    uv run --project "$base/emc2p" python "$apps/diff_trees.py" "$out" "$tmp/old.json" "$tmp/new.json" "How graph changes since $when" \
-      --repo "$base/emc2p" --repo "$base/iacs" --repo "$base/story-simulator"
+    wait $old
+    overlay "$out" "How graph changes since $when"
+    rm -rf "$tmp" ;;
+  --branch)
+    branch=$2 out=$(realpath -m "${3:-how_graph_changes.html}") from=() to=() found=
+    for r in "${repos[@]}"; do
+      head=$(git -C "$base/$r" rev-parse HEAD) start=$head
+      there=$(git -C "$base/$r" ls-remote origin "refs/heads/$branch")
+      if [[ -n $there ]]; then
+        found=1
+        fetch "$r" main "+refs/heads/$branch:refs/remotes/origin/$branch"
+        here=$head head=$(git -C "$base/$r" rev-parse "origin/$branch")
+        start=$(git -C "$base/$r" merge-base "$head" origin/main)
+        left=$(git -C "$base/$r" merge-base "$head" "$here")
+        if git -C "$base/$r" merge-base --is-ancestor "$start" "$left"; then start=$left; fi
+      fi
+      from+=("$start") to+=("$head")
+    done
+    [[ -n $found ]] || { echo "no repository has a branch $branch on origin" >&2; exit 1; }
+    tmp=$(mktemp -d)
+    build_commits "$tmp/old.json" "${from[@]}" & old=$!
+    build_commits "$tmp/new.json" "${to[@]}"
+    wait $old
+    overlay "$out" "How graph changes on $branch"
     rm -rf "$tmp" ;;
   *)
     build "$base" "$apps/build_how_tree.py" "$(realpath -m "${1:-how_graph.html}")" ;;

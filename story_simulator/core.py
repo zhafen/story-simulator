@@ -74,7 +74,7 @@ _TERMINAL_EVENT_STATES = ("complete", "interrupted")
 
 def pop_event(registrar: Registrar) -> str | None:
     """Pop event box: whichever `event` entity's end_time comes soonest, or
-    None if nothing is currently scheduled.
+    None if nothing is currently scheduled. Valid? comes next.
 
     An event only enters consideration once it has both start_time and
     duration set -- one not yet scheduled (event_state "not started", or
@@ -98,7 +98,7 @@ def pop_event(registrar: Registrar) -> str | None:
     Components
     ----------
     - how: How is the next thing to happen chosen?
-    - how_parent: story_sim_core_event_choice
+    - how_parent: story_simulator.core._run_event_loop
     """
     if "event" not in registrar.registry.component_types:
         return None
@@ -122,6 +122,8 @@ def pop_event(registrar: Registrar) -> str | None:
 def is_event_valid(registrar: Registrar, alias: str) -> bool:
     """Valid? box: is `alias` still a real, eligible entity.
 
+    If valid, Process event comes next; if stale, back to Pop event.
+
     Always true today by construction -- `pop_event` re-reads current
     state fresh rather than pre-computing events into a queue, so the
     staleness problem this check exists for doesn't arise yet. Seam for a
@@ -130,14 +132,14 @@ def is_event_valid(registrar: Registrar, alias: str) -> bool:
     Components
     ----------
     - how: How are stale events skipped?
-    - how_parent: story_sim_core_event_choice
+    - how_parent: story_simulator.core._run_event_loop
     """
     return registrar.get_entity_id(alias) is not None
 
 
 def advance_clock(registrar: Registrar, alias: str) -> float:
     """Advance clock box: the popped event's own start_time + duration
-    becomes "now" for this turn.
+    becomes "now" for this turn. Resolve event comes next.
 
     Its end_time, the moment it actually resolves, not when it started.
     Only computes the value -- `process_event` is what actually persists
@@ -148,7 +150,7 @@ def advance_clock(registrar: Registrar, alias: str) -> float:
     Components
     ----------
     - how: How does world time move?
-    - how_parent: story_sim_core_world_time
+    - how_parent: story_simulator.core.process_event
     """
     entity_id = registrar.get_entity_id(alias)
     if entity_id is None:
@@ -190,7 +192,7 @@ def _next_time_stamp(registrar: Registrar) -> float:
     Components
     ----------
     - how: How do writes get the right world time?
-    - how_parent: story_sim_core_world_time
+    - how_parent: story_simulator.core.advance_clock
     """
     df = registrar.safe_view_live("world_clock.value").to_pandas()
     if df.empty:
@@ -701,6 +703,7 @@ async def resolve_event(
 ) -> str:
     """Resolve box: ask a responder to interpret `alias` now that its
     end_time has been reached, and hand back whatever it says, for narration.
+    Plan events comes next.
 
     The responder is expected to record everything itself via
     update_registry -- this event's own `outcome`, this event's own
@@ -769,7 +772,7 @@ async def resolve_event(
     Components
     ----------
     - how: How is an event's outcome decided?
-    - how_parent: story_sim_core_event_handling
+    - how_parent: story_simulator.core.process_event
     """
     chosen = ""
     if choice is not None:
@@ -820,6 +823,7 @@ async def resolve_event(
 async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     """Plan box: ask a responder whether anything new needs to be
     scheduled as a result of `alias` resolving, creating new `event` entities if so.
+    Create/time check-ins comes next.
 
     Always asked, even when nothing ends up being scheduled -- "nothing
     follows from this" is this step's own answer to reach, not a case the
@@ -834,7 +838,7 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     Components
     ----------
     - how: How do consequences get scheduled?
-    - how_parent: story_sim_core_event_handling
+    - how_parent: story_simulator.core.process_event
     """
     request = JudgmentRequest(
         prompt=(
@@ -865,7 +869,8 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
 async def process_event(
     registrar: Registrar, alias: str, replay: TurnReplay, session, scheduled: list[dict] | None = None
 ) -> tuple[str, str]:
-    """Process event box: Advance clock -> Resolve event -> Plan events.
+    """Process event box: Advance clock -> Resolve event -> Plan events ->
+    Create/time check-ins, then back to Pop event.
 
     Advance clock is the one exception to "resolve_event/plan_events
     persist everything themselves": `end_time` itself is written here,
@@ -904,7 +909,7 @@ async def process_event(
     Components
     ----------
     - how: How is one event handled end to end?
-    - how_parent: story_sim_core_event_handling
+    - how_parent: story_simulator.core._run_event_loop
     """
     end_time = advance_clock(registrar, alias)
     Span.current().note(world_time=end_time)
@@ -1022,6 +1027,13 @@ async def _run_event_loop(
     ----------
     - how: How does the loop keep going?
     - how_parent: story_sim_core_simulation
+    - image:
+        value: docs/how_graph/event_loop.svg
+        alt: >-
+          Flowchart. Pop event leads to Valid?; stale goes back to Pop event, valid goes on to Process event,
+          which goes back to Pop event. Process event zooms into Advance clock, Resolve event, Plan events and
+          Create/time check-ins, in that order.
+        caption: Drawn from the diagram in docs/architecture.md by scripts/render_mermaid.sh.
     """
     if resume_alias is not None:
         assert replay is not None
@@ -1316,8 +1328,8 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
 
     Components
     ----------
-    - how: How is a pause/resume round trip driven?
-    - how_parent: story_sim_core_host_round_trip
+    - how: How does a host start or resume the event loop?
+    - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
     resume_alias, replay = _resolve_args(registrar, resume_token, answer)
@@ -1334,7 +1346,7 @@ def _involves(registrar: Registrar, alias: str, who: str) -> bool:
     Components
     ----------
     - how: How does advance_until tell whose event is next?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.until_condition
     """
     df = registrar.safe_view_current("involved_entity.value", alias).to_pandas()
     if df.empty:
@@ -1348,7 +1360,7 @@ def _is_terminal(registrar: Registrar, alias: str) -> bool:
     Components
     ----------
     - how: How does advance_until tell a named event has happened?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.until_condition
     """
     return registrar.safe_view_current("event_state.value", alias).to_scalar() in _TERMINAL_EVENT_STATES
 
@@ -1382,7 +1394,7 @@ def until_condition(
     Components
     ----------
     - how: How is advance_until's condition checked?
-    - how_parent: story_sim_core_simulation
+    - how_parent: story_simulator.core.advance_until
     """
     given = [c for c in (until_time, until_event, until_character) if c is not None]
     if len(given) != 1:
@@ -1423,7 +1435,7 @@ async def advance_until(
     Components
     ----------
     - how: How does the host advance until something happens?
-    - how_parent: story_sim_core_host_round_trip
+    - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
     stop_before = until_condition(registrar, until_time, until_event, until_character)
@@ -1442,6 +1454,6 @@ def check_collisions(session, alias: str, x: float | None = None, y: float | Non
     Components
     ----------
     - how: How are overlaps found in the session's world?
-    - how_parent: story_sim_core_event_handling
+    - how_parent: story_simulator.core.resolve_event
     """
     return physics.check_collisions(registrar_sessions.get_registrar(session), alias, x, y, z)

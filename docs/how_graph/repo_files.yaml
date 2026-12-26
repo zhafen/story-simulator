@@ -84,6 +84,7 @@ story_sim_project_records:
 story_sim_graph_tooling:
     - description: The joined how-graph build and audit script, and the graph's own data.
     - source_file: scripts/build_how_graph.sh
+    - source_file: scripts/render_mermaid.sh
     - source_file: docs/how_graph
     - source_file: docs/how_graph_joins
     - how: How are the three projects' needs drawn and checked as one tree?
@@ -156,8 +157,8 @@ story_sim_sprite_drafts:
 story_sim_world_viewer:
     - description: Page template and hand-drawn place art for the world viewer, a phone-first page over a save's whole history - one time slider with a tick for each event's start and end, restart, steps between event boundaries and play at 1x/4x/16x real time; the Scene (first, a 3/4-view map that follows the player until panned or zoomed, with Recenter on player, speech bubbles over speakers, and a gap line to the tapped entity, whose registry description it shows); the whole conversation as chat and every event, each tapping open to the registry rows it wrote (its own rows, else rows of an entity it involves or names within its span), filterable by entity, component and text, with rows no event claims in one Unplaced card, both scrolled to the slider's time; and Data, the registry as of that time through emc2p's shared registry data viewer. With STORY_SIM_VIEWER_OUT set, the sim rebuilds the page after every save export (story_simulator/world_viewer_refresh.py) and stamps it fresh for the orchestrator to publish.
     - source_file: apps/world_viewer
-    - how: How are a save's places shown on a phone?
-    - how_parent: story_sim_illacc_scenario
+    - how: How does a player look over any save's places, people and history?
+    - how_parent: story_sim_narrative
 
 story_sim_pixel_editor:
     - description: A phone-friendly page for editing a sprite by hand, starting from the base character's front view; tap a palette colour, then tap pixels.

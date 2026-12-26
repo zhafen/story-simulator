@@ -412,10 +412,11 @@ physics_components:
     equipment:
         - description: >
             Marks the owning entity as something a character fights with: a
-            weapon, a shield, or the character's own body (unarmed). A
-            current-value fact, so taking it up or putting it down adds a
-            new row. A character's attack distance at a moment is that of
-            the held weapon equipped to them, else of their own body's row.
+            weapon, a shield, or `unarmed`, the one entity shared by
+            everyone fighting with no weapon. A current-value fact, so
+            taking something up or putting it down adds a new row. A
+            character's attack distance at a moment is that of what is
+            equipped to them.
         - component_type
         - field:
             distance:
@@ -427,8 +428,9 @@ physics_components:
                 nullable: true
                 units: meters
             equipped_to:
-                description: Alias of the character it is equipped to, or
-                    null when nobody has it equipped.
+                description: Aliases of the characters it is equipped to,
+                    separated by spaces, or null when nobody has it
+                    equipped. Only `unarmed` can have more than one.
                 type: str
                 nullable: true
             time:
@@ -833,8 +835,10 @@ reference_data_components:
                 type: str
                 nullable: true
     citation:
-        - description: A source a reference_value comes from, as cited in
-            the report. An entity can carry several citation rows.
+        - description: A source the entity draws on, such as the one a
+            reference_value comes from (as cited in the report) or the
+            project an idea came from. An entity can carry several
+            citation rows.
         - component_type
         - field:
             title:

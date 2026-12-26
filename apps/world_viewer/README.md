@@ -152,26 +152,27 @@ energy they lost (faint at about 19 J, near full at about 112 J).
 One thin ring on the ground around the player's feet (the fighter whose id
 is `player`) shows their attack distance at the slider's time, centre to
 centre, read from the save's `equipment` rows: the held weapon equipped to
-them (the longest, if several), else their own body's unarmed row. A dotted line
+them (the longest, if several), where the one `unarmed` entity is equipped to
+everyone fighting with no weapon; with nothing equipped there is no ring. A dotted line
 joins the player's feet to whatever the selection box is on (tap an entity
 on the map, or open `#entity_id`): a fighter's feet as they move, anything
 else at its position. With nothing selected (or the player) there is no
 line and no gap row in the legend. The legend under the map, not the drawing,
 carries their numbers, so no label ever overlaps another: the attack distance
 and its weapon, the
-gap and how long the player would take to close to that distance moving forward
-as fast as possible, in seconds and in 0.2 s polls (e.g. "gap to Owzek 1.75 m · 0.31 s
-(1.6 polls) to attack distance"), or "in attack distance". When the sprites cover most
+gap and how fast it is opening or closing (both fighters' motion counted), or
+"in attack distance". Under it, "Closing on NAME" plans the approach: the
+player's energy into moving and top cruise speed go in, and the time to attack
+distance (seconds and 0.2 s polls), the speed, what it costs and the store on
+arrival come out (`closePlan`). The target is taken to keep its present
+velocity and the player to head for where it will be. When the sprites cover most
 of the line, it is drawn offset to the side (screen-left) with thin leaders
-back to each fighter's feet. Fastest forward is the agreed jump model with the
-whole store going forward (docs/combat/jumping_movement.md, "Agreed model
-(2026-12-23)", explorer option `airall`): 0.15 s hops with v_z = g·0.15/2, whose
-½·m·v_z² (≈ 20.3 J at the player's 75 kg `mass`) is paid at every launch and
-again at every landing; everything else in the store goes into forward speed,
-v = √(v² + 2·spare/m), starting from the store at the slider's time and the
-player's current speed toward the opponent, with the store refilling at 900 W
-(capped at its capacity) in the air. From rest on a full store the first hop goes
-about 2.73 m/s. Both are drawn under the sprites.
+back to each fighter's feet. The plan uses the agreed
+jump model (docs/combat/jumping_movement.md): 0.15 s hops with v_z = g·0.15/2,
+whose ½·m·v_z² (≈ 20.3 J at the player's 75 kg `mass`) is paid at every launch
+and every landing. The chosen energy is spent at once, that much on the first
+hop and the rest on speed; the speed then holds, with later hops paid from the
+900 W refill, not spent on going faster. Both are drawn under the sprites.
 In this projection a ground circle is an ellipse on screen, cos 40° as deep
 as it is wide. The map's scale label (east-west) sits at the top left.
 

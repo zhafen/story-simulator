@@ -163,7 +163,7 @@ core__WORLD_CLOCK_ALIAS:
 - description: The single well-known entity `process_event` writes each popped event's end_time onto,
     as a `world_clock` component -- see `_next_time_stamp`.
 - source_file: story_simulator/core.py::WORLD_CLOCK_ALIAS
-- how_parent: story_sim_core_world_time
+- how_parent: story_simulator.core.advance_clock
 core__WORLD_DIRNAME:
 - description: save_dir's two export subdirectories, each holding one EC yaml file per original source
     -- directories, not fixed filenames, so a save can be split.
@@ -179,7 +179,7 @@ core___CHECK_IN_ALIAS:
 core___TERMINAL_EVENT_STATES:
 - description: '`_TERMINAL_EVENT_STATES = ("complete", "interrupted")`'
 - source_file: story_simulator/core.py::_TERMINAL_EVENT_STATES
-- how_parent: story_sim_core_event_choice
+- how_parent: story_simulator.core.pop_event
 core__registrar_sessions:
 - description: Session state (which Registrar/save_dir a session is talking to) plus view_registry/view_entity/update_registry/consolidate_review
     themselves. Each export of a save also rebuilds the world viewer page when STORY_SIM_VIEWER_OUT is

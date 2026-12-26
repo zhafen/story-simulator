@@ -52,6 +52,7 @@ section[hidden]{display:none}
 .bub .meant{font-size:13px;color:var(--soft);margin-top:4px}
 .bub .live{font-size:12px;color:var(--brass)}
 .bub.whisper{background:transparent;border:2px dashed var(--brass);font-style:italic}
+.bub.shout{border:3px solid var(--brass);font-weight:700}
 .bub .wl{font-size:12px;color:var(--brass);font-style:normal}
 .bub.cut p.said::after{content:" ✂";color:var(--soft);font-size:12px}
 /* Chat and Events list everything; the slider's time scrolls to its line (marked) and dims what comes after. */
@@ -100,7 +101,7 @@ details.ev .row.later{opacity:.55}
 details#mapbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:var(--brass)}
 details#mapbox>summary::after{content:"Hide ▲";font-size:13px;color:var(--soft);font-weight:600}
 details#mapbox:not([open])>summary::after{content:"Show ▼"}
-#wrap{position:relative;height:min(62vh,640px);min-height:300px;border-radius:10px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#wrap{position:relative;height:max(88vh,560px);min-height:520px;border-radius:10px;overflow:hidden;background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #wrap.drag{cursor:grabbing}
 #map{display:block;width:100%;height:100%}
 .zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px}
@@ -114,6 +115,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 .sb span::-webkit-scrollbar{display:none}
 .sb b{font-weight:700}
 .sb.live{border-color:#de9e41}
+.sb.shout{border-width:4px;font-weight:700;font-size:14px}
 .sb::after{content:"";position:absolute;left:var(--tx,50%);bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:#10141f;border-bottom:0}
 .sb.live::after{border-top-color:#de9e41}
 .sb.off::after{display:none}
@@ -294,7 +296,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  const states=lines.map(([c],k)=>k<=at?spoken(c,T):spoken(c,Infinity));const key=thread+'|'+at+'|'+states.map(s=>s.text.length).join(',');
  if(key!==chatKey){chatKey=key;
   $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'');li.dataset.i=i;
-   li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+
+   li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+(c.shout?' shout':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+
     '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
   $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):'No lines in this thread.'}
  const to=chatFocus!==null?$('chat').querySelector('[data-i="'+chatFocus+'"]'):jump?($('chat').querySelector('.now')||$('chat').firstElementChild):null;
@@ -415,10 +417,10 @@ function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={
  for(const [who,i] of Object.entries(last)){const c=D.chat[i],age=T-(c.t+heardDur(c)),op=age<SAY?1:Math.max(0,1-(age-SAY)/5);if(op<=0)continue;
   const r=byId[who].rect,ax=((r[0]+r[2])/2-ox)*s,ay=(r[1]-oy)*s;if(ax<0||ax>W||ay<0||ay>H+40)continue;
   let b=BUB[who];if(!b){b=BUB[who]=document.createElement('button');b.type='button';b.className='sb';b.innerHTML='<span></span>';box.appendChild(b)}
-  const sp=spoken(c,T);b.dataset.i=i;b.classList.toggle('live',sp.live);b.style.opacity=op;
+  const sp=spoken(c,T);b.dataset.i=i;b.classList.toggle('live',sp.live);b.classList.toggle('shout',!!c.shout);b.style.opacity=op;
   const txt='<b>'+esc(c.name)+':</b> '+esc(sp.text);if(b.firstChild.innerHTML!==txt)b.firstChild.innerHTML=txt;
   if(b.dataset.pan!==String(i)){b.dataset.pan=i;b.pan0=performance.now();b.firstChild.scrollTop=0}if(b.live&&!sp.live)b.pan0=performance.now();b.live=sp.live;
-  b.setAttribute('aria-label',c.name+' said: '+sp.text+'. Open in Chat');b.hidden=false;keep.add(who);todo.push([b,ax,ay])}
+  b.setAttribute('aria-label',c.name+(c.shout?' shouted: ':' said: ')+sp.text+'. Open in Chat');b.hidden=false;keep.add(who);todo.push([b,ax,ay])}
  for(const [who,b] of Object.entries(BUB))if(!keep.has(who))b.hidden=true;
  todo.sort((p,q)=>q[2]-p[2]);
  for(const [b,ax,ay] of todo){const w=b.offsetWidth,h=b.offsetHeight;let x=Math.max(4,Math.min(W-w-4,ax-w/2)),y=ay-h-10;const y0=y;

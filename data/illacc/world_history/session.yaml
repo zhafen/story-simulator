@@ -447,6 +447,19 @@ anhes:
       than be found standing still — come, ask it again.
     thread: main
     type: chat
+- equipment:
+    distance: 1.0
+    equipped_to: anhes
+    time: 0.0
+- collision:
+    body_part: forearm
+    damage: 447.8
+    energy: 588.0
+    other: player
+    time: 326.1233
+    x: 0.0
+    y: 43.309
+    z: 1.1
 - position:
     time: 0.0
     x: 0.0
@@ -5232,6 +5245,10 @@ anhes_cord:
       air above his right hand at world 294.6366 s, by the sparring ground''s south
       edge; he holds the knot end fast in his right fist and lets the free end trail.
       Not the lent cord, which stays on the bench.'
+- equipment:
+    distance: 3.445
+    equipped_to: anhes
+    time: 294.6366
 - object:
     type: weapon
 - position:
@@ -15165,6 +15182,10 @@ owzek:
     x: 9.0
     y: 1.875
     z: 0.0
+- equipment:
+    distance: 1.0
+    equipped_to: owzek
+    time: 0.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -23229,6 +23250,10 @@ player:
     x: 0.0
     y: 38.68
     z: 1.0
+- equipment:
+    distance: 1.0
+    equipped_to: player
+    time: 0.0
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -23245,6 +23270,15 @@ player:
     binding: 1500.0
     store: 300.0
     time: 1.3042
+- collision:
+    body_part: shield
+    damage: 0.0
+    energy: 400.0
+    other: anhes
+    time: 325.0595
+    x: 0.0
+    y: 40.889
+    z: 1.05
 - position:
     time: 2.504
     x: 0.0
@@ -23317,6 +23351,15 @@ player:
     binding: 1500.0
     store: 259.7
     time: 1.65
+- collision:
+    body_part: shield
+    damage: 0.0
+    energy: 460.0
+    other: anhes
+    time: 325.9738
+    x: 0.0
+    y: 42.611
+    z: 1.05
 - position:
     time: 2.8
     x: 0.0
@@ -23342,6 +23385,15 @@ player:
     binding: 1500.0
     store: 300.0
     time: 1.949
+- collision:
+    body_part: cane
+    damage: 0.0
+    energy: 588.0
+    other: anhes
+    time: 326.1233
+    x: 0.0
+    y: 43.309
+    z: 1.1
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -30520,6 +30572,10 @@ sparring_cane:
 - mass:
     time: 294.3958
     value: 1.83
+- equipment:
+    distance: 1.035
+    equipped_to: player
+    time: 294.3958
 - mass: 1.83
 - object:
     type: weapon
@@ -30562,6 +30618,10 @@ sparring_cane:
 sparring_cord:
 - object:
     type: weapon
+- equipment:
+    distance: 2.205
+    equipped_to: ''
+    time: 290.3958
 - made_of: leather
 - mass: 0.15
 - dimensions:
@@ -30583,6 +30643,9 @@ sparring_cord:
 sparring_shield:
 - object:
     type: weapon
+- equipment:
+    equipped_to: player
+    time: 294.3958
 - made_of: steel
 - mass: 3.3
 - dimensions:

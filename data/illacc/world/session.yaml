@@ -432,6 +432,19 @@ anhes:
       than be found standing still — come, ask it again.
     thread: main
     type: chat
+- equipment:
+    distance: 1.0
+    equipped_to: anhes
+    time: 0.0
+- collision:
+    body_part: forearm
+    damage: 447.8
+    energy: 588.0
+    other: player
+    time: 326.1233
+    x: 0.0
+    y: 43.309
+    z: 1.1
 - velocity:
     time: 326.1233
     x: 0.0
@@ -4023,6 +4036,10 @@ anhes_check_in_9:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_cord:
+- equipment:
+    distance: 3.445
+    equipped_to: anhes
+    time: 294.6366
 - object:
     type: weapon
 - made_of: leather
@@ -11471,6 +11488,10 @@ owzek:
     x: 0.5
     y: 31.1
     z: 1.0
+- equipment:
+    distance: 1.0
+    equipped_to: owzek
+    time: 0.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -17244,15 +17265,46 @@ player:
     x: 0.0
     y: 42.4994
     z: 1.0
+- equipment:
+    distance: 1.0
+    equipped_to: player
+    time: 0.0
 - character_energy:
     binding: 1237.97
     store: 87.0
     time: 326.1233
+- collision:
+    body_part: shield
+    damage: 0.0
+    energy: 400.0
+    other: anhes
+    time: 325.0595
+    x: 0.0
+    y: 40.889
+    z: 1.05
 - velocity:
     time: 325.9738
     x: 0.0
     y: 1.261
     z: 0.0
+- collision:
+    body_part: shield
+    damage: 0.0
+    energy: 460.0
+    other: anhes
+    time: 325.9738
+    x: 0.0
+    y: 42.611
+    z: 1.05
+- collision:
+    body_part: cane
+    damage: 0.0
+    energy: 588.0
+    other: anhes
+    time: 326.1233
+    x: 0.0
+    y: 43.309
+    z: 1.1
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -22314,6 +22366,10 @@ sparring_cane:
 - mass:
     time: 294.3958
     value: 1.83
+- equipment:
+    distance: 1.035
+    equipped_to: player
+    time: 294.3958
 - object:
     type: weapon
 - made_of: steel
@@ -22338,6 +22394,10 @@ sparring_cane:
 sparring_cord:
 - object:
     type: weapon
+- equipment:
+    distance: 2.205
+    equipped_to: ''
+    time: 290.3958
 - made_of: leather
 - mass: 0.15
 - dimensions:
@@ -22359,6 +22419,9 @@ sparring_cord:
 sparring_shield:
 - object:
     type: weapon
+- equipment:
+    equipped_to: player
+    time: 294.3958
 - made_of: steel
 - mass: 3.3
 - dimensions:

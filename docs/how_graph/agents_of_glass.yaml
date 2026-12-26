@@ -10,12 +10,18 @@
 # Hard state vs prose
 # ---------------------------------------------------------------------------
 
-story_sim_aog_hard_state_choice:
+story_sim_hard_state_choice:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: Which facts are stored as structured state and which are left in narration.
     - how: How is the choice made between storing a fact and leaving the fact in narration?
     - how_parent: story_sim_domain_model
 
-story_sim_aog_codify_only_what_drifts:
+story_sim_codify_only_what_drifts:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Codify only what the model players drift on - dice, numeric
           character state, inventory, canonical names and relationships,
@@ -25,11 +31,14 @@ story_sim_aog_codify_only_what_drifts:
           (docs/principles/codify-only-what-drifts.md). Compares to our
           domain model and the CLAUDE.md rule to define a component type
           before improvising one; emc2p itself accepts any component name.
-    - solution: story_sim_aog_hard_state_choice
+    - solution: story_sim_hard_state_choice
     - how: How does one yes/no test about losing the session decide what gets a schema?
-    - how_parent: story_sim_aog_hard_state_choice
+    - how_parent: story_sim_hard_state_choice
 
-story_sim_aog_neutral_facts:
+story_sim_neutral_facts:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Load-bearing continuity is written as neutral
           `subject.predicate = value` facts (glass fact set / glass done
@@ -38,11 +47,14 @@ story_sim_aog_neutral_facts:
           (docs/design/context-packages.md, docs/design/persistence.md,
           src/cli/facts.py). Our `description` component carries both
           kinds of text at once.
-    - solution: story_sim_aog_hard_state_choice
+    - solution: story_sim_hard_state_choice
     - how: How is continuity kept as plain subject-predicate-value statements apart from the narration?
-    - how_parent: story_sim_aog_hard_state_choice
+    - how_parent: story_sim_hard_state_choice
 
-story_sim_aog_soften_lifecycle_state:
+story_sim_soften_lifecycle_state:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           State the players cannot reliably maintain is softened rather
           than given more commands: inventory becomes loadout (normal
@@ -52,11 +64,14 @@ story_sim_aog_soften_lifecycle_state:
           never encode status like -spent (clock-and-item-state-problem-brief.md).
           Seen after a sealed-away cane stayed on a sheet and came back
           into play.
-    - solution: story_sim_aog_hard_state_choice
+    - solution: story_sim_hard_state_choice
     - how: How are inventory and countdowns kept coarse enough for model players to keep up to date?
-    - how_parent: story_sim_aog_hard_state_choice
+    - how_parent: story_sim_hard_state_choice
 
-story_sim_aog_events_inlined:
+story_sim_events_inlined:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Every mutation is an event the tool records, not something the
           player restates: the orchestrator wraps each turn's prose with a
@@ -65,20 +80,26 @@ story_sim_aog_events_inlined:
           (docs/principles/transcripts-as-corpus.md). Our registry already
           keeps full history (world_history/), but turns' narration is not
           stored alongside it.
-    - solution: story_sim_aog_hard_state_choice
+    - solution: story_sim_hard_state_choice
     - how: How does the transcript carry each roll and HP change next to the narration behind the change?
-    - how_parent: story_sim_aog_hard_state_choice
+    - how_parent: story_sim_hard_state_choice
 
 # ---------------------------------------------------------------------------
 # Tool surface
 # ---------------------------------------------------------------------------
 
-story_sim_aog_tool_surface:
+story_sim_tool_surface:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: How the commands offered to a model player are kept few enough to be used correctly.
     - how: How is the set of commands a model player sees kept usable?
     - how_parent: story_sim_ai_game_master_interface
 
-story_sim_aog_single_cli_contract:
+story_sim_single_cli_contract:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Players touch the campaign only through one CLI: no file writes,
           no scratch files, no SQL, no direct API calls, and stdout is
@@ -86,64 +107,82 @@ story_sim_aog_single_cli_contract:
           workaround. Role permissions are enforced per command
           (docs/design/architecture.md, src/cli/role.py, src/cli/api_grants.py).
           Compares to our MCP tool surface (update_registry, view_entity).
-    - solution: story_sim_aog_tool_surface
+    - solution: story_sim_tool_surface
     - how: How is every read and write funneled through one command-line program?
-    - how_parent: story_sim_aog_tool_surface
+    - how_parent: story_sim_tool_surface
 
-story_sim_aog_situational_commands:
+story_sim_situational_commands:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Players are not expected to learn the whole CLI: each turn's
           prompt injects a core facade (check, done, find) plus only the
           commands this role, mode and turn type need, with a rule not to
           browse for others (glass-command-surface.md;
           ContextBuilder._turn_mcp_tool_surface in src/orchestrator/context.py; the doc names the older _turn_command_surface).
-    - solution: story_sim_aog_tool_surface
+    - solution: story_sim_tool_surface
     - how: How does a turn's prompt list only the few commands the current moment calls for?
-    - how_parent: story_sim_aog_tool_surface
+    - how_parent: story_sim_tool_surface
 
-story_sim_aog_subtract_not_add:
+story_sim_subtract_not_add:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           When players misuse state, the fix is subtractive: no new
           commands, no mini-language inside an existing command, no legacy
           path left alive beside a new one, no prose inference in
           deterministic code, and no extra LLM reconciliation call
           (rejected shapes in clock-and-item-state-problem-brief.md).
-    - solution: story_sim_aog_tool_surface
+    - solution: story_sim_tool_surface
     - how: How are misused state features fixed by removing paths instead of adding new ones?
-    - how_parent: story_sim_aog_tool_surface
+    - how_parent: story_sim_tool_surface
 
 # ---------------------------------------------------------------------------
 # Turns and handoffs
 # ---------------------------------------------------------------------------
 
-story_sim_aog_turn_handoff:
+story_sim_turn_handoff:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: How a turn is bounded and when play passes to a different player.
     - how: How is a turn bounded, and when does play pass to someone else?
     - how_parent: story_sim_agent_play
 
-story_sim_aog_minimize_actor_transitions:
+story_sim_minimize_actor_transitions:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Every switch of player costs a fresh prompt and a rebuilt scene,
           so work stays in the current turn when that player has authority:
           the DM rolls a PC's check itself instead of asking for it, DM
           turns answer several questions at once, and brief reactions go
           to rapid-response rounds (docs/principles/minimize-actor-transitions.md).
-    - solution: story_sim_aog_turn_handoff
+    - solution: story_sim_turn_handoff
     - how: How is play kept with the current player unless another player's judgment is needed?
-    - how_parent: story_sim_aog_turn_handoff
+    - how_parent: story_sim_turn_handoff
 
-story_sim_aog_verified_turn_boundary:
+story_sim_verified_turn_boundary:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           A turn is staged with `glass turn begin`, closed with `glass
           done`, and its public prose committed with `glass turn append
           --body`; the orchestrator advances only from that committed row
           and ignores stdout and files (docs/design/turn-loop.md,
           src/orchestrator/runner.py, src/cli/commands/turn.py).
-    - solution: story_sim_aog_turn_handoff
+    - solution: story_sim_turn_handoff
     - how: How does the orchestrator accept a turn only once the turn's closeout and prose are committed?
-    - how_parent: story_sim_aog_turn_handoff
+    - how_parent: story_sim_turn_handoff
 
-story_sim_aog_message_bus:
+story_sim_message_bus:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Out-of-turn talk goes over a typed message bus (`glass msg <type>
           <recipient> <body>`) with per-reader checkpoints, so players
@@ -151,11 +190,14 @@ story_sim_aog_message_bus:
           fail with the closest valid one (docs/design/messaging.md,
           src/cli/messages.py). Compares to our Cairn playtest relays,
           where a player never heard the answer to their own action.
-    - solution: story_sim_aog_turn_handoff
+    - solution: story_sim_turn_handoff
     - how: How do players pass notes to each other outside the public turn order?
-    - how_parent: story_sim_aog_turn_handoff
+    - how_parent: story_sim_turn_handoff
 
-story_sim_aog_atomic_action_turn:
+story_sim_atomic_action_turn:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           One action per turn, but kept whole: upkeep, movement, the
           action, any roll and its immediate outcome all in one
@@ -170,7 +212,10 @@ story_sim_aog_atomic_action_turn:
 # Scene closure
 # ---------------------------------------------------------------------------
 
-story_sim_aog_scene_closure:
+story_sim_scene_closure:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Scenes that never end: the DM keeps adding one more twist and
           players propose continuations, because helpfulness favours
@@ -179,17 +224,23 @@ story_sim_aog_scene_closure:
     - how: How is a scene made to land instead of gaining one more twist?
     - how_parent: story_sim_event_driven_simulation
 
-story_sim_aog_declared_end_and_budget:
+story_sim_declared_end_and_budget:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           On entering a mode the DM pre-declares resolution conditions,
           and the orchestrator (not the agents) counts turn and twist
           budgets: wrap pressure at 75%, forced mode end at 100%
           (docs/design/scene-ending.md, layers A-C).
-    - solution: story_sim_aog_scene_closure
+    - solution: story_sim_scene_closure
     - how: How do pre-declared endings plus orchestrator-counted budgets force a wrap-up?
-    - how_parent: story_sim_aog_scene_closure
+    - how_parent: story_sim_scene_closure
 
-story_sim_aog_scene_clock_and_beats:
+story_sim_scene_clock_and_beats:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Every active scene must declare a scene-specific clock and at
           least one beat; a beat lasts at most 10 non-pass turns, at most 3
@@ -198,31 +249,40 @@ story_sim_aog_scene_clock_and_beats:
           (scene-clock-beat-tracking-proposal.md, src/cli/scene_beats.py).
           Its verification run went from one 19-turn scene to three scenes
           of about 7 turns (prompt-guard-ledger.md, D8 and "cinderline").
-    - solution: story_sim_aog_scene_closure
+    - solution: story_sim_scene_closure
     - how: How do a per-scene clock and turn-capped beats show when a scene can close?
-    - how_parent: story_sim_aog_scene_closure
+    - how_parent: story_sim_scene_closure
 
-story_sim_aog_closer_vote:
+story_sim_closer_vote:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           A separate invocation, biased toward ending, reads only recent
           turns and the resolution conditions every K turns and votes
           should_close with a confidence; above a threshold the
           orchestrator forces the wrap (docs/design/scene-ending.md, layer
           D; deferred there as the most expensive layer).
-    - solution: story_sim_aog_scene_closure
+    - solution: story_sim_scene_closure
     - how: How does an independent reader biased toward ending vote to wrap a scene up?
-    - how_parent: story_sim_aog_scene_closure
+    - how_parent: story_sim_scene_closure
 
 # ---------------------------------------------------------------------------
 # Prose and voice
 # ---------------------------------------------------------------------------
 
-story_sim_aog_prose_and_voice:
+story_sim_prose_and_voice:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: How narration stays specific to the setting and each player keeps a distinct voice over many turns.
     - how: How does narration stay specific, and each player distinct, over hundreds of turns?
     - how_parent: story_sim_ai_judgment
 
-story_sim_aog_resist_generic_drift:
+story_sim_resist_generic_drift:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Treat generic fantasy as the failure state and defend in layers:
           inject specific facts, names and lore every prompt, give each
@@ -231,11 +291,14 @@ story_sim_aog_resist_generic_drift:
           (docs/principles/resist-generic-drift.md,
           docs/reviews/guidance.md, docs/reviews/fluent-non-compositional-prose.md).
           Compares to our personality-from-namesake rule.
-    - solution: story_sim_aog_prose_and_voice
+    - solution: story_sim_prose_and_voice
     - how: How is the pull toward stock fantasy names and tropes resisted turn after turn?
-    - how_parent: story_sim_aog_prose_and_voice
+    - how_parent: story_sim_prose_and_voice
 
-story_sim_aog_two_layer_prompt:
+story_sim_two_layer_prompt:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           A custom system prompt per player (role base + persona + prose
           style, all inlined, never referenced as files) replaces the
@@ -244,11 +307,14 @@ story_sim_aog_two_layer_prompt:
           (docs/design/prompt-writing.md, src/orchestrator/system_prompt.py,
           templates/prompts/, templates/styles/). After this, four distinct
           registers reached the page (prompt-guard-ledger.md, M4).
-    - solution: story_sim_aog_prose_and_voice
+    - solution: story_sim_prose_and_voice
     - how: How is identity kept in a fixed system prompt while each turn's message holds only the moment?
-    - how_parent: story_sim_aog_prose_and_voice
+    - how_parent: story_sim_prose_and_voice
 
-story_sim_aog_guard_ledger:
+story_sim_guard_ledger:
+    - link:
+          value: https://github.com/chris-arsenault/agents-of-glass
+          label: "From Agents of Glass, by Chris Arsenault"
     - description: >
           Every prompt guard is a regression fix recorded in a ledger with
           the failure it fixed, a cause hypothesis and a disposition

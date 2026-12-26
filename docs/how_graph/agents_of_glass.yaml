@@ -11,17 +11,17 @@
 # ---------------------------------------------------------------------------
 
 story_sim_hard_state_choice:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: Which facts are stored as structured state and which are left in narration.
     - how: How is the choice made between storing a fact and leaving the fact in narration?
     - how_parent: story_sim_domain_model
 
 story_sim_codify_only_what_drifts:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Codify only what the model players drift on - dice, numeric
           character state, inventory, canonical names and relationships,
@@ -36,9 +36,9 @@ story_sim_codify_only_what_drifts:
     - how_parent: story_sim_hard_state_choice
 
 story_sim_neutral_facts:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Load-bearing continuity is written as neutral
           `subject.predicate = value` facts (glass fact set / glass done
@@ -52,9 +52,9 @@ story_sim_neutral_facts:
     - how_parent: story_sim_hard_state_choice
 
 story_sim_soften_lifecycle_state:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           State the players cannot reliably maintain is softened rather
           than given more commands: inventory becomes loadout (normal
@@ -69,9 +69,9 @@ story_sim_soften_lifecycle_state:
     - how_parent: story_sim_hard_state_choice
 
 story_sim_events_inlined:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Every mutation is an event the tool records, not something the
           player restates: the orchestrator wraps each turn's prose with a
@@ -89,17 +89,17 @@ story_sim_events_inlined:
 # ---------------------------------------------------------------------------
 
 story_sim_tool_surface:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: How the commands offered to a model player are kept few enough to be used correctly.
     - how: How is the set of commands a model player sees kept usable?
     - how_parent: story_sim_ai_game_master_interface
 
 story_sim_single_cli_contract:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Players touch the campaign only through one CLI: no file writes,
           no scratch files, no SQL, no direct API calls, and stdout is
@@ -112,9 +112,9 @@ story_sim_single_cli_contract:
     - how_parent: story_sim_tool_surface
 
 story_sim_situational_commands:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Players are not expected to learn the whole CLI: each turn's
           prompt injects a core facade (check, done, find) plus only the
@@ -126,9 +126,9 @@ story_sim_situational_commands:
     - how_parent: story_sim_tool_surface
 
 story_sim_subtract_not_add:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           When players misuse state, the fix is subtractive: no new
           commands, no mini-language inside an existing command, no legacy
@@ -144,17 +144,17 @@ story_sim_subtract_not_add:
 # ---------------------------------------------------------------------------
 
 story_sim_turn_handoff:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: How a turn is bounded and when play passes to a different player.
     - how: How is a turn bounded, and when does play pass to someone else?
     - how_parent: story_sim_agent_play
 
 story_sim_minimize_actor_transitions:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Every switch of player costs a fresh prompt and a rebuilt scene,
           so work stays in the current turn when that player has authority:
@@ -166,9 +166,9 @@ story_sim_minimize_actor_transitions:
     - how_parent: story_sim_turn_handoff
 
 story_sim_verified_turn_boundary:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           A turn is staged with `glass turn begin`, closed with `glass
           done`, and its public prose committed with `glass turn append
@@ -180,9 +180,9 @@ story_sim_verified_turn_boundary:
     - how_parent: story_sim_turn_handoff
 
 story_sim_message_bus:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Out-of-turn talk goes over a typed message bus (`glass msg <type>
           <recipient> <body>`) with per-reader checkpoints, so players
@@ -195,9 +195,9 @@ story_sim_message_bus:
     - how_parent: story_sim_turn_handoff
 
 story_sim_atomic_action_turn:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           One action per turn, but kept whole: upkeep, movement, the
           action, any roll and its immediate outcome all in one
@@ -213,9 +213,9 @@ story_sim_atomic_action_turn:
 # ---------------------------------------------------------------------------
 
 story_sim_scene_closure:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Scenes that never end: the DM keeps adding one more twist and
           players propose continuations, because helpfulness favours
@@ -225,9 +225,9 @@ story_sim_scene_closure:
     - how_parent: story_sim_event_driven_simulation
 
 story_sim_planned_scene_limits:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           On entering a mode the DM pre-declares resolution conditions,
           and the orchestrator (not the agents) counts turn and twist
@@ -238,9 +238,9 @@ story_sim_planned_scene_limits:
     - how_parent: story_sim_scene_closure
 
 story_sim_scene_pacing:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Every active scene must declare a scene-specific clock and at
           least one beat; a beat lasts at most 10 non-pass turns, at most 3
@@ -254,9 +254,9 @@ story_sim_scene_pacing:
     - how_parent: story_sim_scene_closure
 
 story_sim_closer_vote:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           A separate invocation, biased toward ending, reads only recent
           turns and the resolution conditions every K turns and votes
@@ -272,17 +272,17 @@ story_sim_closer_vote:
 # ---------------------------------------------------------------------------
 
 story_sim_prose_and_voice:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: How narration stays specific to the setting and each player keeps a distinct voice over many turns.
     - how: How does narration stay specific, and each player distinct, over hundreds of turns?
     - how_parent: story_sim_ai_judgment
 
 story_sim_resist_generic_drift:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Treat generic fantasy as the failure state and defend in layers:
           inject specific facts, names and lore every prompt, give each
@@ -296,9 +296,9 @@ story_sim_resist_generic_drift:
     - how_parent: story_sim_prose_and_voice
 
 story_sim_two_layer_prompt:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           A custom system prompt per player (role base + persona + prose
           style, all inlined, never referenced as files) replaces the
@@ -312,9 +312,9 @@ story_sim_two_layer_prompt:
     - how_parent: story_sim_prose_and_voice
 
 story_sim_guard_ledger:
-    - link:
-          value: https://github.com/chris-arsenault/agents-of-glass
-          label: "From Agents of Glass, by Chris Arsenault"
+    - citation:
+          title: Agents of Glass, by Chris Arsenault
+          url: https://github.com/chris-arsenault/agents-of-glass
     - description: >
           Every prompt guard is a regression fix recorded in a ledger with
           the failure it fixed, a cause hypothesis and a disposition

@@ -213,6 +213,25 @@ def _heard(registrar, who: str, now: float, positions: dict) -> list[str]:
     return heard
 
 
+def _story_so_far(registrar, now: float) -> list[str]:
+    """The world's scene-level events (not check-ins) begun before `now`, in order.
+
+    Components
+    ----------
+    - how: How does a god know what has happened so far?
+    """
+    descriptions = {r["alias"]: r.get("value") for r in _rows(registrar, "description")}
+    events = []
+    for row in _rows(registrar, "event"):
+        start = row.get("start_time")
+        if "_check_in_" in row["alias"] or start is None or float(start) >= now:
+            continue
+        text = descriptions.get(row["alias"])
+        if text:
+            events.append((float(start), f"- t {float(start):g} s: {_undrawn(str(text).strip())}"))
+    return [line for _, line in sorted(events)]
+
+
 def perception(registrar, who: str, alias: str, now: float) -> str:
     """What `who` perceives at `now`: its check-in's description, characters in sight, speech heard.
 
@@ -237,8 +256,11 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
         if distance <= SIGHT_RANGE_M:
             seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:g}, y {pos[1]:g}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
+    lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
     heard = _heard(registrar, who, now, positions)
-    lines.append("Speech you heard recently:\n" + ("\n".join(heard) or "- none"))
+    lines.append("Speech you heard recently:\n" + ("\n".join(heard[:-1]) or "- none"))
+    if heard:
+        lines.append("The latest message, not yet answered by you:\n" + heard[-1])
     return "\n".join(lines)
 
 
@@ -258,7 +280,8 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         "Rules: you never speak aloud; you communicate only through proximity text chat, which reaches "
         f"everyone within {EARSHOT_M:g} m (strictly) the instant you send it. Others' choices "
         "for this same instant are not visible to you yet.\n\n"
-        "Decide what you do right now. Answer in a few short sentences, first person: what "
+        "Decide what you do right now. If the latest message asks something of you or of "
+        "everyone, respond to that directly before anything else. Answer in a few short sentences, first person: what "
         "you visibly do (or that you wait), and any message you send, in quotes. Only what "
         "others could see or read -- no private thoughts. Describe only your eyes, hands, body "
         "and what you hold; say nothing else about your face. If you want another chance to act "

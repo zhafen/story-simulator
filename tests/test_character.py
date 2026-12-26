@@ -287,3 +287,15 @@ def test_how_a_character_is_drawn_never_reaches_its_prompt():
     text = "Pale waxy cream skin, two tall dark eyes and no mouth drawn. Carries a trowel."
     assert character._undrawn(text) == "Pale waxy cream skin, Carries a trowel."
     assert character._undrawn("particle body, drawn as a flat chibi sprite") == "particle body,"
+
+
+def test_latest_message_is_singled_out_and_the_story_so_far_leads(registrar):
+    """The newest line heard gets its own section; scene-level events open the prompt.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    prompt = character.build_prompt(registrar, MagicMock(), "owzek", "owzek_check_in_1", 10.0)
+    assert "The story so far:" in prompt
+    assert "respond to that directly" in prompt

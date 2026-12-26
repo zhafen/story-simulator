@@ -15,7 +15,7 @@ Usage: uv run python scripts/relere_towers.py TOWER.html
 Components
 ----------
 - how: How are the Towers' sizes derived from the code?
-- how_parent: story_sim_world_viewer
+- how_parent: story_sim_illacc_scenario
 """
 
 from __future__ import annotations

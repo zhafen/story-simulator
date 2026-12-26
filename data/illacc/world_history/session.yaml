@@ -377,6 +377,22 @@ anhes:
 - description: 'Anhes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: anois (Irish,
     "now") and cohes (as in cohesion).'
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 322.8995
+    text: Then it stays whole, Instes, and I'll let it fray honestly. Player — I am
+      holding at three paces, waiting on you.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 322.6995
+    text: Then the worn stretches keep their meaning because nobody names them beforehand.
+      Instes, they are yours the moment they fray — I will not cut them loose early,
+      and I will not hide them. The cord stands as it is, my hand on the knot end,
+      until the player moves.
+    thread: main
+    type: chat
 - position:
     time: 0.0
     x: 9.0
@@ -489,12 +505,12 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.444
+    heard: In
     heard_by: owzek dolris instes player
     start_time: 33.3337
     text: Instes first, then Owzek. One thread at a time.
     type: chat
-    duration: 2.444
-    heard: In
 - velocity:
     time: 203.1098
     x: -0.2546
@@ -541,6 +557,8 @@ anhes:
       knot with scissors and then went for a walk.
     time: 322.4958
 - speech:
+    duration: 14.444
+    heard: I'd
     heard_by: owzek dolris instes player
     start_time: 80.4395
     text: 'I''d like to. Put it in the commons, over the table for four: shared ground,
@@ -548,8 +566,6 @@ anhes:
       thread of light to the ones it hangs on, so nothing is hidden and any thread
       can be followed back to where it started.'
     type: chat
-    duration: 14.444
-    heard: I'd
 - velocity:
     time: 264.6044
     x: -0.5269
@@ -565,14 +581,14 @@ anhes:
     time: 0.0
     value: nonbinary
 - speech:
+    duration: 8.889
+    heard: Then
     heard_by: owzek dolris instes player
     start_time: 81.0708
     text: 'Then I''ll take it: the commons, over the table for four, floating tablets
       tied to each other by threads of light so any question can be followed back
       to its start.'
     type: chat
-    duration: 8.889
-    heard: Then
 - gender:
     pronouns: he/him
     time: 0.0
@@ -3641,8 +3657,8 @@ anhes_check_in_35:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    wake: true
     heard_through: 295.3958
+    wake: true
 anhes_check_in_36:
 - check_in_attention:
     chose: true
@@ -3693,8 +3709,8 @@ anhes_check_in_36:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    wake: true
     heard_through: 295.6268
+    wake: true
 anhes_check_in_37:
 - check_in_attention:
     chose: true
@@ -3740,8 +3756,8 @@ anhes_check_in_37:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    wake: true
     heard_through: 296.0419
+    wake: true
 anhes_check_in_38:
 - event:
     duration: 0.2349
@@ -3795,8 +3811,8 @@ anhes_check_in_39:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    wake: true
     heard_through: 296.4132
+    wake: true
 anhes_check_in_4:
 - object:
     type: event
@@ -4088,8 +4104,126 @@ anhes_check_in_44:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    wake: true
     heard_through: 321.1455
+    wake: true
+anhes_check_in_45:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2037
+    start_time: 322.4958
+- outcome:
+    progress: complete
+    value: 'World 322.6995 s: Anhes, at the north mark (x 0, y 43), keeps the knot
+      end in his left hand, the loop hanging loose and still, the cord paying out
+      along the ground behind him. He does not throw. He sends in the main thread
+      (proximity text chat, 20 m): "Then the worn stretches keep their meaning because
+      nobody names them beforehand. Instes, they are yours the moment they fray —
+      I will not cut them loose early, and I will not hide them. The cord stands as
+      it is, my hand on the knot end, until the player moves." It is received by everyone
+      at the ground. He has not yet reacted to the player, who set off 0.2 s earlier.'
+- pending_resolution:
+    answers: '["The knot end stays in my left hand, the loop hanging loose and still,
+      the cord paying out along the white floor behind me. I do not throw.\n\n\"Then
+      the worn stretches keep their meaning because nobody names them beforehand.
+      Instes, they are yours the moment they fray \u2014 I will not cut them loose
+      early, and I will not hide them. The cord stands as it is, my hand on the knot
+      end, until the player moves.\""]'
+    is_checkpoint: false
+    time: 322.6995
+- pending_resolution:
+    answers: '["The knot end stays in my left hand, the loop hanging loose and still,
+      the cord paying out along the white floor behind me. I do not throw.\n\n\"Then
+      the worn stretches keep their meaning because nobody names them beforehand.
+      Instes, they are yours the moment they fray \u2014 I will not cut them loose
+      early, and I will not hide them. The cord stands as it is, my hand on the knot
+      end, until the player moves.\"", "anhes_check_in_45 resolved; rows written."]'
+    is_checkpoint: false
+    time: 322.6995
+- event_state:
+    time: 322.4958
+    value: planned
+- object:
+    type: event
+- description:
+    time: 322.4958
+    value: 'anhes''s check-in 45: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 322.6995
+    value: complete
+- involved_entity: anhes
+anhes_check_in_46:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 322.8995 s: Anhes, at the north mark, keeps his weight low and his
+      bare feet planted, the knot end wrapped twice around his left palm, the loop
+      hanging loose at his side and the cord slack along the ground, his eyes on the
+      player''s shield and cane as the hops come. He does not swing. He sends in the
+      main thread (proximity text chat, 20 m): "Then it stays whole, Instes, and I''ll
+      let it fray honestly. Player — I am holding at three paces, waiting on you."
+      It is received by everyone at the ground. The player is about 5.4 m from him,
+      still coming.'
+- pending_resolution:
+    answers: '["I keep my weight low and my bare feet planted, the knot end wrapped
+      twice around my left palm with the loop hanging loose at my side, letting the
+      cord rest as slack as the ground allows. My eyes stay on the player''s shield
+      and cane, and I watch the hops come.\n\n\"Then it stays whole, Instes, and I''ll
+      let it fray honestly. Player \u2014 I am holding at three paces, waiting on
+      you.\""]'
+    is_checkpoint: false
+    time: 322.8995
+- pending_resolution:
+    answers: '["I keep my weight low and my bare feet planted, the knot end wrapped
+      twice around my left palm with the loop hanging loose at my side, letting the
+      cord rest as slack as the ground allows. My eyes stay on the player''s shield
+      and cane, and I watch the hops come.\n\n\"Then it stays whole, Instes, and I''ll
+      let it fray honestly. Player \u2014 I am holding at three paces, waiting on
+      you.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 322.8995
+- event:
+    duration: 0.2
+    start_time: 322.6995
+- event_state:
+    time: 322.6995
+    value: planned
+- description:
+    time: 322.6995
+    value: 'The bout has begun: the player set off from the south mark at world 322.4958
+      s and is coming toward Anhes in low, quick hops at walking pace, shield raised,
+      cane at the ready. Anhes can act: his cord reaches about 3.45 m from him, a
+      full-strength swing takes about 0.4 s to land, and the player''s cane reaches
+      about 1.04 m.'
+- event_state:
+    time: 322.8995
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_47:
+- event:
+    duration: 1.4213
+    start_time: 322.8995
+- object:
+    type: event
+- description:
+    time: 322.8995
+    value: 'anhes''s check-in 47: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 322.8995
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_5:
 - object:
     type: event
@@ -5037,12 +5171,12 @@ dolris:
       path has never explained, refunded or even acknowledged the extra step.'
     time: 322.4958
 - speech:
+    duration: 4.222
     heard_by: owzek instes anhes player
     start_time: 28.7113
     text: Then I'll leave the tag on that debt blank until you've talked. I can't
       weigh it yet.
     type: chat
-    duration: 4.222
 - speech:
     heard_by: player anhes owzek instes
     start_time: 264.6122
@@ -5094,12 +5228,12 @@ dolris:
       years ago, and she has judged the whole temperament by that goat ever since.
     time: 322.4958
 - speech:
+    duration: 1.333
+    heard: In
     heard_by: owzek instes anhes player
     start_time: 33.3337
     text: Instes first, then Owzek.
     type: chat
-    duration: 1.333
-    heard: In
 - velocity:
     time: 154.8261
     x: 0.0
@@ -5115,26 +5249,26 @@ dolris:
     time: 0.0
     value: woman
 - speech:
+    duration: 11.556
+    heard: Put
     heard_by: owzek instes anhes player
     start_time: 80.3995
     text: 'Put it in the commons, beside the table, where all our doors face. I''d
       make it like my stalls: one tablet, one question, a tag beside it saying what
       it''s worth and why. Some tags will stay blank. Will someone build it with me?'
     type: chat
-    duration: 11.556
-    heard: Put
 - gender:
     pronouns: she/her
     value: woman
 - speech:
+    duration: 10.889
+    heard: Then
     heard_by: owzek instes anhes player
     start_time: 81.0308
     text: 'Then I''ll say mine, and anyone may add to it. Put it in the commons, beside
       the table, where all our doors face: tablets on posts, one question each, with
       a tag beside each saying what it''s worth and why.'
     type: chat
-    duration: 10.889
-    heard: Then
 - memory:
     content: 'Asked what I want my portion of Relere to look like, I want a market
       of small, quiet stalls on the white floor, each plain (a post, a crossbar, a
@@ -8546,8 +8680,8 @@ dolris_check_in_37:
     value: complete
 - involved_entity: dolris
 - check_in_attention:
-    wake: true
     heard_through: 295.3958
+    wake: true
 dolris_check_in_38:
 - event:
     duration: 25.4009
@@ -8619,8 +8753,8 @@ dolris_check_in_39:
     value: complete
 - involved_entity: dolris
 - check_in_attention:
-    wake: true
     heard_through: 295.5948
+    wake: true
 dolris_check_in_4:
 - object:
     type: event
@@ -9868,6 +10002,28 @@ instes:
 - description: 'Instes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: instituciones
     (Spanish, "institutions") and termites.'
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 323.0059
+    text: There — the loop, the thicker part, not the tail. Write it and we watch.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 322.6568
+    text: The worn stretches are mine once the bout is done, and I'll take them as
+      they come — no sweeping beforehand. Let the entry stand as written; I'm in no
+      hurry to see it paid before the cord has actually failed.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 322.8172
+    text: Good. Then the cord stays whole in your hand, Anhes, and I'll take it the
+      moment it frays — not before, not cut early. My salvage yard's swept and waiting,
+      and I'm standing right here until the player moves.
+    thread: main
+    type: chat
 - position:
     time: 0.0
     x: 22.7
@@ -9925,13 +10081,13 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 6.889
+    heard: Ni
     heard_by: owzek dolris anhes player
     start_time: 32.9336
     text: Nice to meet you too. I'm Instes, the west side's mine. Talking is good;
       nothing here is finished anyway. Say what you came to say.
     type: chat
-    duration: 6.889
-    heard: Ni
 - velocity:
     time: 203.1098
     x: -0.0614
@@ -9963,17 +10119,19 @@ instes:
       improving, a thousand years ago, and nothing has been done since.
     time: 322.4958
 - speech:
+    duration: 5.778
     heard_by: owzek dolris anhes player
     start_time: 33.3337
     text: Nice to meet you too. I'm Instes; the west side's mine. Talking's good.
       Nothing here is finished anyway. Go on.
     type: chat
-    duration: 5.778
 - gender:
     pronouns: she/her
     time: 0.0
     value: woman
 - speech:
+    duration: 14.444
+    heard: I'll
     heard_by: owzek dolris anhes player
     start_time: 80.4015
     text: I'll build it. A frame of pale beams on the reading ground under the Towers,
@@ -9981,8 +10139,6 @@ instes:
       When one's settled, I take it down and put it in the yard. Nothing's thrown
       away, and there's always room for one more.
     type: chat
-    duration: 14.444
-    heard: I'll
 - gender:
     pronouns: she/her
     value: woman
@@ -12934,8 +13090,8 @@ instes_check_in_33:
     value: complete
 - involved_entity: instes
 - check_in_attention:
-    wake: true
     heard_through: 295.3958
+    wake: true
 instes_check_in_34:
 - event:
     duration: 26.8723
@@ -13298,8 +13454,165 @@ instes_check_in_41:
     value: complete
 - involved_entity: instes
 - check_in_attention:
-    wake: true
     heard_through: 321.1455
+    wake: true
+instes_check_in_42:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
+- event:
+    duration: 0.161
+    start_time: 322.4958
+- outcome:
+    progress: complete
+    value: 'World 322.6568 s: Instes, by the bench (x -3.5, y 32), as the player sets
+      off: she shifts her trowel to her other hand, looks toward the sparring ground,
+      then back at Owzek, and sends in the main thread (proximity text chat, 20 m):
+      "The worn stretches are mine once the bout is done, and I''ll take them as they
+      come — no sweeping beforehand. Let the entry stand as written; I''m in no hurry
+      to see it paid before the cord has actually failed." It is received by everyone
+      at the ground.'
+- pending_resolution:
+    answers: '["I shift my trowel to my other hand and look toward the sparring ground,
+      then back at Owzek. \"The worn stretches are mine once the bout is done, and
+      I''ll take them as they come \u2014 no sweeping beforehand. Let the entry stand
+      as written; I''m in no hurry to see it paid before the cord has actually failed.\"\n\ncontinue:
+      instes"]'
+    is_checkpoint: false
+    time: 322.6568
+- pending_resolution:
+    answers: '["I shift my trowel to my other hand and look toward the sparring ground,
+      then back at Owzek. \"The worn stretches are mine once the bout is done, and
+      I''ll take them as they come \u2014 no sweeping beforehand. Let the entry stand
+      as written; I''m in no hurry to see it paid before the cord has actually failed.\"\n\ncontinue:
+      instes", "instes_check_in_42 resolved; rows written."]'
+    is_checkpoint: false
+    time: 322.6568
+- event_state:
+    time: 322.4958
+    value: planned
+- object:
+    type: event
+- description:
+    time: 322.4958
+    value: 'instes''s check-in 42: instes takes in the surroundings and may act.'
+- event_state:
+    time: 322.6568
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+instes_check_in_43:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 0.1604
+    start_time: 322.6568
+- outcome:
+    progress: complete
+    value: 'World 322.8172 s: Instes, by the bench, sets her boots a little wider
+      and rests the trowel flat against her hip, the blade still dusted with old lime.
+      She sends in the main thread (proximity text chat, 20 m): "Good. Then the cord
+      stays whole in your hand, Anhes, and I''ll take it the moment it frays — not
+      before, not cut early. My salvage yard''s swept and waiting, and I''m standing
+      right here until the player moves." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I set my boots a little wider on the ground and rest the trowel flat
+      against my hip, the blade still holding a pale dusting of old lime.\n\n\"Good.
+      Then the cord stays whole in your hand, Anhes, and I''ll take it the moment
+      it frays \u2014 not before, not cut early. My salvage yard''s swept and waiting,
+      and I''m standing right here until the player moves.\"\n\ncontinue: instes"]'
+    is_checkpoint: false
+    time: 322.81719999999996
+- pending_resolution:
+    answers: '["I set my boots a little wider on the ground and rest the trowel flat
+      against my hip, the blade still holding a pale dusting of old lime.\n\n\"Good.
+      Then the cord stays whole in your hand, Anhes, and I''ll take it the moment
+      it frays \u2014 not before, not cut early. My salvage yard''s swept and waiting,
+      and I''m standing right here until the player moves.\"\n\ncontinue: instes",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 322.81719999999996
+- event_state:
+    time: 322.6568
+    value: planned
+- object:
+    type: event
+- description:
+    time: 322.6568
+    value: 'instes''s check-in 43: instes takes in the surroundings and may act.'
+- event_state:
+    time: 322.81719999999996
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_44:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 0.1887
+    start_time: 322.81719999999996
+- outcome:
+    progress: complete
+    value: 'World 323.0059 s: Instes, beside Dolris at the edge of the ground, trowel
+      loose in her right hand, tips her chin toward the loop of Anhes''s cord and
+      sends in the main thread (proximity text chat, 20 m): "There — the loop, the
+      thicker part, not the tail. Write it and we watch." She shifts her weight back
+      onto her heels and goes still, waiting on the player. It is received by everyone
+      at the ground.'
+- pending_resolution:
+    answers: '["I settle into place beside Dolris at the edge of the ground, trowel
+      loose in my right hand, and tip my chin toward Anhes''s loop so Dolris can see
+      it. \"There \u2014 the loop, the thicker part, not the tail. Write it and we
+      watch.\" I shift my weight back onto my heels and go still, both hands visible
+      at my sides, waiting on the player.\n\ncontinue: instes"]'
+    is_checkpoint: false
+    time: 323.00589999999994
+- pending_resolution:
+    answers: '["I settle into place beside Dolris at the edge of the ground, trowel
+      loose in my right hand, and tip my chin toward Anhes''s loop so Dolris can see
+      it. \"There \u2014 the loop, the thicker part, not the tail. Write it and we
+      watch.\" I shift my weight back onto my heels and go still, both hands visible
+      at my sides, waiting on the player.\n\ncontinue: instes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 323.00589999999994
+- event_state:
+    time: 322.81719999999996
+    value: planned
+- object:
+    type: event
+- description:
+    time: 322.81719999999996
+    value: 'instes''s check-in 44: instes takes in the surroundings and may act.'
+- event_state:
+    time: 323.00589999999994
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_45:
+- event:
+    duration: 1.4
+    start_time: 323.00589999999994
+- object:
+    type: event
+- description:
+    time: 323.00589999999994
+    value: 'instes''s check-in 45: instes takes in the surroundings and may act.'
+- event_state:
+    time: 323.00589999999994
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_5:
 - object:
     type: event
@@ -14114,6 +14427,11 @@ owzek:
     x: 0.0
     y: 39.91
     z: 0.45
+- position:
+    time: 0.0
+    x: 9.0
+    y: 1.875
+    z: 0.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -14123,6 +14441,11 @@ owzek:
       you and witness.'
     thread: main
     type: chat
+- velocity:
+    time: 1.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: player anhes
     start_time: 296.4132
@@ -14183,11 +14506,6 @@ owzek:
     time: 322.4958
 - position:
     time: 0.0
-    x: 9.0
-    y: 1.875
-    z: 0.0
-- position:
-    time: 0.0
     x: -13.0
     y: 6.0
     z: 0.0
@@ -14206,13 +14524,18 @@ owzek:
     x: 0.0
     y: 43.0
     z: 1.0
+- position:
+    time: 1.35
+    x: 0.0
+    y: 42.762
+    z: 1.0
 - speech:
+    duration: 2.0
+    heard: You've step
     heard_by: dolris instes anhes player
     start_time: 3.0
     text: You've stepped in. I'm ready to answer.
     type: chat
-    duration: 2.0
-    heard: You've step
 - quirk:
     kind: grudge
     target_type: phrase
@@ -14224,11 +14547,6 @@ owzek:
 - description: 'Owzek, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: owing and verzek
     (Dutch, "to insure").'
-- velocity:
-    time: 1.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - velocity:
     time: 1.2
     x: 0.0
@@ -14249,6 +14567,11 @@ owzek:
     x: 0.0
     y: -2.0
     z: 0.736
+- velocity:
+    time: 1.8
+    x: 0.0
+    y: -2.0
+    z: 0.736
 - quirk:
     kind: grudge
     target_type: personality
@@ -14258,12 +14581,12 @@ owzek:
       a pebble owed to them since the first morning proves it.
     time: 322.4958
 - speech:
+    duration: 2.889
+    heard: That
     heard_by: dolris instes anhes player
     start_time: 3.8
     text: That's two from you. I owe you one more, and I'll pay it.
     type: chat
-    duration: 2.889
-    heard: That
 - dimensions:
     time: 1.0
     x: 0.45
@@ -14271,128 +14594,130 @@ owzek:
     z: 1.8
     z_offset: -1.0
 - speech:
+    duration: 6.667
+    heard: That one mi
     heard_by: dolris instes anhes player
     start_time: 4.0
     text: That one missed, so I still owe you both. Get your breath back. When you
       come in again, or I come to you, I'll pay them at full weight.
     type: chat
-    duration: 6.667
-    heard: That one mi
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.0
 - speech:
+    duration: 1.111
+    heard: The fi
     heard_by: dolris instes anhes player
     start_time: 4.6
     text: The first, at full weight.
     type: chat
-    duration: 1.111
-    heard: The fi
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.199
 - speech:
+    duration: 1.111
+    heard: Thi
     heard_by: dolris instes anhes player
     start_time: 4.8
     text: This is the first one.
     type: chat
-    duration: 1.111
-    heard: Thi
 - character_energy:
     binding: 1500.0
     store: 185.3
     time: 1.2
 - speech:
+    duration: 4.222
+    heard: Tha
     heard_by: dolris instes anhes player
     start_time: 5.0
     text: That's the first one. I've written the second and the third down, and I'll
       pay them both.
     type: chat
-    duration: 4.222
-    heard: Tha
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.3274
 - speech:
+    duration: 0.889
+    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.2
     text: The first is paid.
     type: chat
-    duration: 0.889
-    heard: Th
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.349
 - speech:
+    duration: 1.778
+    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.2
     text: This is the second, at full weight.
     type: chat
-    duration: 1.778
-    heard: Th
 - character_energy:
     binding: 1500.0
     store: 204.1
     time: 1.35
 - speech:
+    duration: 1.333
+    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.4
     text: The second. Paid in full.
     type: chat
-    duration: 1.333
-    heard: Th
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.4566
 - speech:
+    duration: 0.444
     heard_by: dolris instes anhes player
     start_time: 5.6
     text: Still owed.
     type: chat
-    duration: 0.444
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.499
 - speech:
+    duration: 5.111
     heard_by: dolris instes anhes player
     start_time: 23.6001
     text: Yes. Let's talk. I won't strike someone with their hands down. What's owed
       stays written; we'll settle it after.
     type: chat
-    duration: 5.111
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.5
 - speech:
+    duration: 2.667
+    heard: Fai
     heard_by: dolris instes anhes player
     start_time: 32.9336
     text: Fair, Dolris. Newcomer, go on. We're listening.
     type: chat
-    duration: 2.667
-    heard: Fai
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.5448
 - speech:
+    duration: 1.556
+    heard: In
     heard_by: dolris instes anhes player
     start_time: 33.3337
     text: Instes, you first. I'll follow.
     type: chat
-    duration: 1.556
-    heard: In
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.649
 - speech:
+    duration: 18.667
+    heard: I'll
     heard_by: dolris instes anhes player
     start_time: 80.3915
     text: I'll take it. Keeping track is what I do. Put it on the long open wall of
@@ -14401,25 +14726,24 @@ owzek:
       answered, its slate moves to the shelves inside, so nothing is ever lost. Does
       anyone object to the place?
     type: chat
-    duration: 18.667
-    heard: I'll
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.65
 - speech:
+    duration: 4.667
+    heard: We
     heard_by: dolris instes anhes player
     start_time: 81.0228
     text: We all reached for it at once. Dolris, you started first. Go on, and I'll
       keep the order.
     type: chat
-    duration: 4.667
-    heard: We
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.6948
 - speech:
+    duration: 20.222
     heard_by: dolris instes anhes player
     start_time: 104.494
     text: Thank you. I'll take it. Put it on the long open wall of my hall, the side
@@ -14428,7 +14752,6 @@ owzek:
       slate moves to the shelves inside, so nothing is lost. That's what I wanted
       to say. If the others volunteer too, I'll be ready with my number.
     type: chat
-    duration: 20.222
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -14583,11 +14906,6 @@ owzek:
 - object:
     type: god
 - position:
-    time: 1.35
-    x: 0.0
-    y: 42.762
-    z: 1.0
-- position:
     time: 1.5
     x: 0.0
     y: 42.462
@@ -14626,6 +14944,11 @@ owzek:
     time: 2.55
     x: 0.0
     y: 40.362
+    z: 1.0
+- position:
+    time: 2.7
+    x: 0.0
+    y: 40.062
     z: 1.0
 - spatial_configuration:
     time: '1.0'
@@ -14988,7 +15311,7 @@ owzek:
 
       .......sstssss......'
 - velocity:
-    time: 1.8
+    time: 1.95
     x: 0.0
     y: -2.0
     z: 0.736
@@ -15082,14 +15405,14 @@ owzek:
       and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
       his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
 - position:
-    time: 2.7
+    time: 2.889
     x: 0.0
     y: 40.062
     z: 1.0
 - position:
-    time: 2.889
+    time: 3.817
     x: 0.0
-    y: 40.062
+    y: 40.067
     z: 1.0
 - sexual_orientation:
     time: 0.0
@@ -15322,11 +15645,6 @@ owzek:
 
       ......sssss.........'
 - velocity:
-    time: 1.95
-    x: 0.0
-    y: -2.0
-    z: 0.736
-- velocity:
     time: 2.1
     x: 0.0
     y: -2.0
@@ -15348,6 +15666,11 @@ owzek:
     z: 0.736
 - velocity:
     time: 2.7
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2.889
     x: 0.0
     y: 0.0
     z: 0.0
@@ -15411,11 +15734,6 @@ owzek:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
 - position:
-    time: 3.817
-    x: 0.0
-    y: 40.067
-    z: 1.0
-- position:
     time: 4.6
     x: 0.0
     y: 40.067
@@ -15425,13 +15743,18 @@ owzek:
     x: 0.0
     y: 39.788
     z: 1.0
+- position:
+    time: 4.8
+    x: 0.0
+    y: 39.695
+    z: 1.025
 - sprite:
     palette: k=#111111
     pixels: ..k.. .kkk. k.k.k ..k.. .k.k.
 - velocity:
-    time: 2.889
+    time: 3.8
     x: 0.0
-    y: 0.0
+    y: 0.61
     z: 0.0
 - character_energy:
     binding: 1219.65
@@ -15472,20 +15795,15 @@ owzek:
 - memory:
     content: My name is Owzek, from owing and verzek.
 - position:
-    time: 4.8
-    x: 0.0
-    y: 39.695
-    z: 1.025
-- position:
     time: 4.8978
     x: 0.0
     y: 39.513
     z: 1.002
-- velocity:
-    time: 3.8
+- position:
+    time: 4.9
     x: 0.0
-    y: 0.61
-    z: 0.0
+    y: 39.51
+    z: 1.0
 - velocity:
     time: 3.817
     x: 0.0
@@ -15493,6 +15811,11 @@ owzek:
     z: 0.0
 - velocity:
     time: 4.6
+    x: 0.0
+    y: -1.86
+    z: 0.736
+- velocity:
+    time: 4.75
     x: 0.0
     y: -1.86
     z: 0.736
@@ -15531,11 +15854,6 @@ owzek:
 
       '
 - position:
-    time: 4.9
-    x: 0.0
-    y: 39.51
-    z: 1.0
-- position:
     time: 5.2
     x: 0.0
     y: 39.51
@@ -15545,16 +15863,21 @@ owzek:
     x: 0.0
     y: 39.5863
     z: 1.0
-- velocity:
-    time: 4.75
+- position:
+    time: 5.3731
     x: 0.0
-    y: -1.86
-    z: 0.736
+    y: 39.5863
+    z: 1.0
 - velocity:
     time: 4.8978
     x: 0.0
     y: -1.329
     z: -0.714
+- velocity:
+    time: 4.9
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - collision:
     body_part: face
     damage: 135.56
@@ -15589,15 +15912,10 @@ owzek:
     meaning: being in debt
     word: owing
 - position:
-    time: 5.3731
+    time: 5.3831
     x: 0.0
-    y: 39.5863
+    y: 39.589
     z: 1.0
-- velocity:
-    time: 4.9
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - velocity:
     time: 5.2
     x: 0.0
@@ -15607,6 +15925,11 @@ owzek:
     time: 5.35
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 5.3731
+    x: 0.0
+    y: 0.5383
     z: 0.0
 - collision:
     body_part: foot
@@ -15634,20 +15957,20 @@ owzek:
     meaning: fragment of verzekeren, "to insure"
     word: verzek
 - position:
-    time: 5.3831
+    time: 5.6001
     x: 0.0
-    y: 39.589
-    z: 1.0
-- velocity:
-    time: 5.3731
-    x: 0.0
-    y: 0.5383
-    z: 0.0
+    y: 39.5891
+    z: 1.0001
 - velocity:
     time: 5.3831
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 5.6001
+    x: 0.0
+    y: 0.7248
+    z: 0.7358
 - character_energy:
     binding: 1112.02
     store: 300.0
@@ -15657,58 +15980,39 @@ owzek:
     store: 295.0
     time: 5.8001
 - position:
-    time: 5.6001
-    x: 0.0
-    y: 39.5891
-    z: 1.0001
-- position:
     time: 5.75
     x: 0.0
     y: 39.6977
     z: 1.0
-- velocity:
-    time: 5.6001
-    x: 0.0
-    y: 0.7248
-    z: 0.7358
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 5.8057
 - position:
     time: 124.7168
     x: 0.0
     y: 39.6977
-    z: 1.0
-- position:
-    time: 147.6697
-    x: -9.5
-    y: 9.0
     z: 1.0
 - velocity:
     time: 5.75
     x: 0.0
     y: 0.0
     z: 0.0
-- velocity:
-    time: 124.7168
-    x: -0.4139
-    y: -1.3374
-    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 6.0
+    time: 5.8057
+- position:
+    time: 147.6697
+    x: -9.5
+    y: 9.0
+    z: 1.0
 - position:
     time: 167.6697
     x: -9.5
     y: -9.0
     z: 1.0
-- position:
-    time: 203.1095
-    x: 0.0
-    y: 39.6977
-    z: 1.0
+- velocity:
+    time: 124.7168
+    x: -0.4139
+    y: -1.3374
+    z: 0.0
 - velocity:
     time: 147.6697
     x: 0.0
@@ -15717,7 +16021,12 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 6.2
+    time: 6.0
+- position:
+    time: 203.1095
+    x: 0.0
+    y: 39.6977
+    z: 1.0
 - position:
     time: 203.1098
     x: 0.0
@@ -15728,20 +16037,20 @@ owzek:
     x: 0.2681
     y: 1.3741
     z: 0.0
-- velocity:
-    time: 203.1095
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 290.0
-    time: 6.2001
+    store: 300.0
+    time: 6.2
 - position:
     time: 217.5501
     x: -4.55
     y: 20.0
     z: 1.0
+- velocity:
+    time: 203.1095
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - velocity:
     time: 203.1098
     x: -0.3151
@@ -15749,8 +16058,8 @@ owzek:
     z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 300.0
-    time: 6.2112
+    store: 290.0
+    time: 6.2001
 - position:
     time: 230.2403
     x: -6.975
@@ -15764,7 +16073,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 7.4
+    time: 6.2112
 - position:
     time: 264.4231
     x: -6.975
@@ -15778,7 +16087,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 9.1779
+    time: 7.4
 - position:
     time: 264.6355
     x: -6.6778
@@ -15792,7 +16101,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 15.4001
+    time: 9.1779
 - position:
     time: 289.5872
     x: 0.5
@@ -15802,6 +16111,20 @@ owzek:
     time: 264.6355
     x: 0.0068
     y: 1.4
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 15.4001
+- position:
+    time: 295.6268
+    x: 0.5
+    y: 32.5
+    z: 1.0
+- velocity:
+    time: 289.5872
+    x: 0.0
+    y: 0.0
     z: 0.0
 - collision:
     body_part: chest
@@ -15817,25 +16140,25 @@ owzek:
     store: 300.0
     time: 17.6223
 - velocity:
-    time: 289.5872
+    time: 295.6268
     x: 0.0
-    y: 0.0
+    y: -1.4
     z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
     time: 18.5112
 - position:
-    time: 295.6268
+    time: 296.0419
     x: 0.5
-    y: 32.5
+    y: 31.8
     z: 1.0
 - character_energy:
     binding: 1112.02
     store: 300.0
     time: 23.4001
 - velocity:
-    time: 295.6268
+    time: 296.0419
     x: 0.0
     y: -1.4
     z: 0.0
@@ -15844,18 +16167,18 @@ owzek:
     store: 300.0
     time: 23.6
 - position:
-    time: 296.0419
+    time: 296.5419
     x: 0.5
-    y: 31.8
+    y: 31.1
     z: 1.0
 - character_energy:
     binding: 1112.02
     store: 290.0
     time: 23.6001
 - velocity:
-    time: 296.0419
+    time: 296.5419
     x: 0.0
-    y: -1.4
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1112.02
@@ -20678,8 +21001,8 @@ owzek_check_in_63:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    wake: true
     heard_through: 295.3958
+    wake: true
 owzek_check_in_64:
 - event:
     duration: 0.1862
@@ -20753,8 +21076,8 @@ owzek_check_in_65:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    wake: true
     heard_through: 295.8645
+    wake: true
 owzek_check_in_66:
 - check_in_attention:
     chose: true
@@ -20799,8 +21122,8 @@ owzek_check_in_66:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    wake: true
     heard_through: 296.2493
+    wake: true
 owzek_check_in_67:
 - event:
     duration: 0.247
@@ -20831,8 +21154,8 @@ owzek_check_in_67:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    wake: true
     heard_through: 304.2656
+    wake: true
 owzek_check_in_68:
 - check_in_attention:
     chose: true
@@ -22179,11 +22502,11 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 0.444
     heard_by: owzek dolris instes anhes
     start_time: 6.1221
     text: pause
     type: chat
-    duration: 0.444
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5379
@@ -22233,6 +22556,7 @@ player:
     y: 1.4
     z: 0.736
 - speech:
+    duration: 16.0
     heard_by: owzek dolris instes anhes
     start_time: 7.4
     text: Hi Owzek, all, nice to meet you. Thanks for your patience with this rapidly
@@ -22240,7 +22564,6 @@ player:
       I'd like to stop and talk for a second. Is that okay? Owzek, if you'd like hit
       me a couple times to even things out before talking, you can.
     type: chat
-    duration: 16.0
 - dimensions:
     time: 1.0
     x: 0.45
@@ -22248,6 +22571,7 @@ player:
     z: 1.8
     z_offset: -1.0
 - speech:
+    duration: 40.889
     heard_by: owzek dolris instes anhes
     start_time: 39.3116
     text: Hello. I'm the player. And I'm looking forward to working with you to build
@@ -22261,12 +22585,12 @@ player:
       Who among the gods, who among you all, would like to design? That system? And
       deciding its location first.
     type: chat
-    duration: 40.889
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.349
 - speech:
+    duration: 23.111
     heard_by: owzek dolris instes anhes
     start_time: 81.1919
     text: Owzek, say what you wanted to say first. Now, in the event that all of you
@@ -22276,7 +22600,6 @@ player:
       simultaneously out loud a little later on, and whoever wants it most will do
       it.
     type: chat
-    duration: 23.111
 - character_energy:
     binding: 1500.0
     store: 259.7
@@ -28321,6 +28644,40 @@ player_check_in_61:
 - involved_entity: player
 - check_in_attention:
     wake: true
+player_check_in_62:
+- event:
+    duration: 3.6
+    start_time: 322.4958
+- object:
+    type: event
+- description:
+    time: 322.4958
+    value: 'player''s check-in 62: player takes in the surroundings and may act.'
+- event_state:
+    time: 322.4958
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_63:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 324.2958
+- event:
+    duration: 1.3963
+    start_time: 322.8995
+- description:
+    time: 322.8995
+    value: 'player''s check-in 63: the last touchdown before the player enters the
+      reach of Anhes''s cord (3.48 m away; the cord reaches about 3.45 m).'
+- event_state:
+    time: 322.8995
+    value: planned
+- involved_entity: player
 player_check_in_7:
 - object:
     type: event
@@ -28734,6 +29091,12 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 324.2958
+- world_clock: 322.6568
+- world_clock: 322.81719999999996
+- world_clock: 323.00589999999994
+- world_clock: 322.8995
+- world_clock: 322.6995
 - world_clock: 322.4958
 - world_clock: 295.61519999999996
 - world_clock: 294.39579999999995

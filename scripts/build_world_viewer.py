@@ -49,6 +49,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import emc2p
 import yaml
 from emc2p.entity_graph import data_viewer_js
 from PIL import Image
@@ -59,6 +60,8 @@ from render_top_down import current_components, load_yaml, sprite_image  # noqa:
 from world_viewer_timeline import chat_lines, current_value_types, player_view, registry_log  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
+# Where component types are defined: emc2p's own, then this project's (which win).
+DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Path(__file__).parent.parent / "manifest" / "builtins.yaml"]
 INK, GOLD = "#10141f", "#e8c170"
 SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
@@ -555,6 +558,41 @@ def equipment_rows(history: dict[str, list[dict]]) -> dict[str, list[list]]:
     return out
 
 
+def component_definitions(files: list[Path]) -> dict[str, dict]:
+    """Return each component type's description and fields, by name, from component-definition files.
+
+    Later files win. A definition is a list of rows, possibly nested under
+    category keys (whose own rows sit under `data`); its name is its
+    `alias` if it has one, else its key. A type with no fields of its own
+    shows its parent type's.
+
+    Components
+    ----------
+    - how: How does the Data tab explain a selected component type?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    out: dict[str, dict] = {}
+
+    def read(key: str, node: object) -> None:
+        """Collect the definition at `node` and any nested under it."""
+        if isinstance(node, dict):
+            for k, v in node.items():
+                read(key if k == "data" else k, v)
+        elif isinstance(node, list):
+            row: dict = {}
+            for r in node:
+                row |= r if isinstance(r, dict) else {}
+            if "description" in row:
+                out[row.get("alias", key)] = {"description": row["description"], "parent": row.get("parent"), "fields": row.get("field") or {}}
+
+    for f in files:
+        read("", load_yaml(f))
+    for d in out.values():
+        up = out.get(d.pop("parent"))
+        d["fields"] = d["fields"] or (up or {}).get("fields", {})
+    return out
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
     """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
 
@@ -627,9 +665,11 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
     kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
+    used = {t for rs in kept.values() for r in rs for t in r}
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
-            "energy": energy_rows(kept), "equipment": equipment_rows(kept), **timeline(save_dir, world, items0, enc)}
+            "energy": energy_rows(kept), "equipment": equipment_rows(kept),
+            "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc)}
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:

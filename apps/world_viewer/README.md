@@ -79,8 +79,9 @@ clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
   logic and markup as the topics page's World registry tab, styled here.
   Tap an entity to see its description and every component, each a
   collapsible group of rows; filter by component (an entity must hold every
-  selected type) or find an entity by name or field. It is built in the
-  page from the same history rows as Events. By default each current-value
+  selected type), with each selected type's definition (its description and
+  fields) shown under the chips, or find an entity by name or field. It is
+  built in the page from the same history rows as Events. By default each current-value
   component (a position, a description: the types the save's collapsed
   `world/` export cuts to one row, found by `current_value_types` comparing
   `world/` with `world_history/`) shows its latest row by then, as `world/`

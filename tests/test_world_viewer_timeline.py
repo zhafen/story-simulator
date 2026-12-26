@@ -259,6 +259,16 @@ def test_equipment_rows_read_distance_and_holder_in_time_order():
     assert equipment_rows(history) == {"cane": [[2.0, 1.035, "player"], [5.0, 1.035, None]], "shield": [[2.0, None, "player"]]}
 
 
+def test_component_definitions_are_read_by_name_with_nested_and_inherited_fields(tmp_path):
+    """A nested type is found by its alias, and a type with no fields of its own takes its parent's."""
+    from build_world_viewer import component_definitions
+    f = tmp_path / "c.yaml"
+    f.write_text("rel:\n  data:\n    - alias: relation\n    - description: A link.\n    - field: {value: {type: entity_ref}}\n"
+                 "kinds:\n  data:\n    - description: A group.\n  made_of:\n    - description: Its material.\n    - parent: relation\n    - component_type\n")
+    defs = component_definitions([f])
+    assert defs["made_of"] == {"description": "Its material.", "fields": {"value": {"type": "entity_ref"}}} and "relation" in defs
+
+
 def test_the_scene_draws_one_attack_distance_ring_from_the_equipment_data():
     """No fixed kick and punch rings: the ring and the closing time both use the equipped weapon's distance."""
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()

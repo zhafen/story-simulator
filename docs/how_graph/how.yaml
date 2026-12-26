@@ -244,6 +244,41 @@ story_sim_visible_infrastructure:
           note: Given by the user.
     - how_parent: story_sim_builder_drives
 
+story_sim_petty_traits:
+    - description: >
+          Small oddities such as a petty grudge, each a `quirk` row on its
+          owner: what kinds there are, what sets one off, and how strongly it
+          colours what its owner does.
+    - how: How are personality quirks designed, triggered and weighed in a character's choices?
+    - how_parent: story_sim_npcs
+
+story_sim_traits_always_in_prompt:
+    - description: >
+          Every quirk a character has is listed on the persona card in every
+          prompt, whether or not its target is near, said or met. The model
+          decides when one matters and how much (story_simulator/character.py,
+          persona_card).
+    - solution:
+          value: story_sim_petty_traits
+          selected: true
+          date: '2026-12-26'
+          note: What the code does today, kept for now by the user.
+    - how_parent: story_sim_petty_traits
+
+story_sim_traits_by_relation:
+    - description: >
+          Partial. New relation components link a character to what a quirk is
+          about; when the character views an entity one of them points to, the
+          quirk is shown with that entity, and otherwise stays out of the
+          prompt. This settles when a quirk comes up for things that are
+          entities; a grudge against a phrase or a kind of person has no
+          entity to link to yet.
+    - solution:
+          value: story_sim_petty_traits
+          date: '2026-12-26'
+          note: Proposed by the user as a partial answer.
+    - how_parent: story_sim_petty_traits
+
 story_sim_crowds:
     - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.
     - how: How are NPCs simulated en masse?

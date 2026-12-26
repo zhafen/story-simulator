@@ -52,7 +52,8 @@ from story_simulator.config import (
     resolve_database_dsn,
 )
 from story_simulator.world_viewer_refresh import ViewerRefreshingSessions
-from story_simulator import character, physics
+from story_simulator import character, debug_log, physics
+from story_simulator.debug_log import Span, TimedRegistrar, timed
 from story_simulator.resolve import JudgmentRequest, NeedsExternalInput, TurnReplay
 
 # save_dir's two export subdirectories, each holding one EC yaml file per
@@ -257,6 +258,7 @@ def _event_aliases(registrar: Registrar) -> set[str]:
     return aliases
 
 
+@timed("step")
 def schedule_next_check_in(
     registrar: Registrar,
     who: str,
@@ -391,6 +393,7 @@ def check_in_timing(registrar: Registrar, alias: str) -> dict:
     }
 
 
+@timed("step")
 def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
     """Fill in timing for every check-in event the plan step left untimed.
 
@@ -432,6 +435,7 @@ def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
     return scheduled
 
 
+@timed("step")
 def schedule_news_check_ins(registrar: Registrar, session, now: float, current: str | None = None) -> list[str]:
     """Give each model-driven god something new has reached a check-in at `now`.
 
@@ -536,7 +540,8 @@ def _seed_save_dir(save_dir: Path, scenario_dir: Path) -> None:
         return
     if any(save_dir.iterdir()):
         return
-    shutil.copytree(scenario_dir, save_dir, dirs_exist_ok=True)
+    # The scenario's own timings are not this save's.
+    shutil.copytree(scenario_dir, save_dir, dirs_exist_ok=True, ignore=shutil.ignore_patterns(debug_log.LOG_FILENAME))
 
 
 # Postgres dev-convenience bootstrap -- the one Postgres-specific corner of
@@ -690,6 +695,7 @@ def _ensure_postgres_schema(save_dir: Path) -> None:
 # Turn resolution
 
 
+@timed("step")
 async def resolve_event(
     alias: str, replay: TurnReplay, end_time: float, session, choice: str | None = None
 ) -> str:
@@ -810,6 +816,7 @@ async def resolve_event(
     return await replay.resolve(request, responder=event_responder(), session=session)
 
 
+@timed("step")
 async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     """Plan box: ask a responder whether anything new needs to be
     scheduled as a result of `alias` resolving, creating new `event` entities if so.
@@ -854,6 +861,7 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
     return await replay.resolve(request, responder=event_responder(), session=session)
 
 
+@timed("step")
 async def process_event(
     registrar: Registrar, alias: str, replay: TurnReplay, session, scheduled: list[dict] | None = None
 ) -> tuple[str, str]:
@@ -899,6 +907,7 @@ async def process_event(
     - how_parent: story_sim_core_event_handling
     """
     end_time = advance_clock(registrar, alias)
+    Span.current().note(world_time=end_time)
     _update_and_export(registrar, f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n")
     choice = None
     if m := _CHECK_IN_ALIAS.match(alias):
@@ -1026,7 +1035,9 @@ async def _run_event_loop(
     alias = resume_alias
     while True:
         if alias is None:
-            alias = pop_event(registrar)
+            with Span("step", "pop_event") as span:
+                alias = pop_event(registrar)
+                span.note(event=alias)
             if stop_before is not None and stop_before(alias):
                 reached = f"Condition reached; next event {alias} not started." if alias else "Condition reached."
                 return alias, None, reached, None, False, "reached"
@@ -1045,6 +1056,7 @@ async def _run_event_loop(
         alias = None
 
 
+@timed("step")
 def _save_pending(registrar: Registrar, alias: str, answers: list[str], is_checkpoint: bool = False) -> str:
     """Persist a paused turn's resumption state into the registry, keyed to `alias`.
 
@@ -1121,6 +1133,7 @@ def _resolve_args(
         return None, None
     if answer is None:
         raise ValueError("resume_token given without an answer.")
+    debug_log.answered(resume_token)
     alias, prior_answers, is_checkpoint = _load_pending(registrar, resume_token)
     if is_checkpoint:
         # `answer` is the check-in's own reply, not game content -- discard
@@ -1169,6 +1182,7 @@ def _wrap_loop_result(
             "responder": responder,
             "resume_token": _save_pending(registrar, alias, replay.answers, is_checkpoint),
         }
+        debug_log.waiting(f"{responder} (time-budget check-in)" if is_checkpoint else responder, alias, step)
     if scheduled:
         result["scheduled_check_ins"] = scheduled
     return result
@@ -1178,6 +1192,7 @@ def _wrap_loop_result(
 # `Context` into `session` and call these directly.
 
 
+@timed("call", save_dir=lambda session, save_dir, *_, **__: save_dir)
 def start_world(
     session, save_dir: str, scenario_dir: str | None = None, client_trace_path: str | None = None
 ) -> str:
@@ -1218,7 +1233,7 @@ def start_world(
 
     _ensure_postgres_running()
     _ensure_postgres_schema(save_dir_path)
-    registrar = Registrar.load(registry_url(save_dir_path))
+    registrar = TimedRegistrar.load(registry_url(save_dir_path))
     if not registrar.registry.component_types:
         # WORLD_HISTORY_DIRNAME and WORLD_DIRNAME are both _export_world_yaml's
         # own output; load exactly one, in that preference order (fullest first).
@@ -1251,6 +1266,7 @@ def start_world(
     return f"World opened at {save_dir_path}. Call view_registry or view_entity to see what's there."
 
 
+@timed("call", save_dir=lambda session, *_, **__: registrar_sessions.export_dir(session))
 async def advance_simulation(session, resume_token: str | None = None, answer: str | None = None) -> dict:
     """Fast-forward through any events whose end_time has been reached,
     and pause when a turn needs input story-simulator's own process can't supply.
@@ -1381,6 +1397,7 @@ def until_condition(
     return lambda alias: alias is not None and _involves(registrar, alias, until_character)
 
 
+@timed("call", save_dir=lambda session, *_, **__: registrar_sessions.export_dir(session))
 async def advance_until(
     session,
     until_time: float | None = None,

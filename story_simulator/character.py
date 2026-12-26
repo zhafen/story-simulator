@@ -49,6 +49,7 @@ import re
 from typing import Any
 
 from story_simulator.config import model_driven_characters
+from story_simulator.debug_log import timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
 
 EARSHOT_M = 20.0
@@ -735,6 +736,7 @@ def _write(registrar, yaml_text: str) -> None:
     registrar.update(yaml_strings={SOURCE_KEY: yaml_text})
 
 
+@timed("step")
 async def choose(
     registrar, session, who: str, alias: str, now: float, replay: TurnReplay, write=None
 ) -> str | None:

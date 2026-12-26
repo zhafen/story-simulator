@@ -13,7 +13,9 @@ text, with rows no event can claim in one Unplaced card; both lists show
 everything, oldest first, and scroll to the slider's time; and Data, the
 registry as of the slider's time, drawn by emc2p's shared registry data
 viewer (emc2p.entity_graph.data_viewer_js, the same code as the topics
-page's World registry tab) under this page's style. The Scene, a 3/4 view,
+page's World registry tab) under this page's style; and Debug, how long
+each step, answer and function call of the simulation took
+(world_viewer_debug.py). The Scene, a 3/4 view,
 draws every entity with a position on one map, looking down
 --angle degrees from straight down: floor depth foreshortened by
 cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
@@ -57,6 +59,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
+from world_viewer_debug import debug_view  # noqa: E402
 from world_viewer_timeline import chat_lines, current_value_types, player_view, registry_log  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
@@ -673,7 +676,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:
-    """Return the slider's key times, the conversation by thread, the events, the compressed history rows and the current-value types.
+    """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the current-value types and the debug log.
 
     Every line is in one thread, the encounter's ground ("Sparring ground"),
     until lines record their topic; a thread is just an id and a name, so
@@ -687,7 +690,9 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     - how: How does the viewer step through a save's history, its conversation and its events?
     - how_parent: scripts.build_world_viewer.build
     """
-    history, gone = split_retracted(raw_rows(save_dir / "world_history"), save_dir)
+    raw = raw_rows(save_dir / "world_history")
+    history, gone = split_retracted(raw, save_dir)
+    places = {id(r): i for i, r in enumerate(r for part in (history, gone) for rs in part.values() for r in rs)}  # as registry_log lists them
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
@@ -714,7 +719,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     keys |= {round(e["t"] + e["dur"], 4) for e in events if not e.get("retracted") and e["t"] + e["dur"] <= last}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history, gone),
+            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, places),
             "collapse": current_value_types(raw_rows(save_dir / "world"), history)}
 
 
@@ -755,7 +760,7 @@ def arg_parser() -> argparse.ArgumentParser:
 
 def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dict[str, tuple[Path, int, int]] | None = None,
                  ppm: int = 16, angle: float = 40) -> dict:
-    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events, Data) at once; return what it shows.
+    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events, Data, Debug) at once; return what it shows.
 
     The page is written to a temporary file beside `out` and moved into
     place, so a reader never sees half a page. Returns the latest world

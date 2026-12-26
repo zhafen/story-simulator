@@ -51,7 +51,7 @@ class TestTracePathPlumbing:
         captured = {}
 
         async def fake_run_tool_calling_loop(
-            prompt, *, model, dispatch, tools, usage_log_path, trace_path, trace_actor, trace_origin
+            prompt, *, model, dispatch, tools, usage_log_path, on_response, trace_path, trace_actor, trace_origin
         ):
             """Stand-in for run_tool_calling_loop that records what it was passed."""
             captured["trace_path"] = trace_path
@@ -83,7 +83,7 @@ class TestTracePathPlumbing:
         captured = {}
 
         async def fake_run_tool_calling_loop(
-            prompt, *, model, dispatch, tools, usage_log_path, trace_path, trace_actor, trace_origin
+            prompt, *, model, dispatch, tools, usage_log_path, on_response, trace_path, trace_actor, trace_origin
         ):
             """Stand-in for run_tool_calling_loop that records what it was passed."""
             captured["trace_path"] = trace_path
@@ -112,7 +112,7 @@ class TestTracePathPlumbing:
         captured = {}
 
         async def fake_run_tool_calling_loop(
-            prompt, *, model, dispatch, tools, usage_log_path, trace_path, trace_actor, trace_origin
+            prompt, *, model, dispatch, tools, usage_log_path, on_response, trace_path, trace_actor, trace_origin
         ):
             """Stand-in for run_tool_calling_loop that records what it was passed."""
             captured["trace_origin"] = trace_origin

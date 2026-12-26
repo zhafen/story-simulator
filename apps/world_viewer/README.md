@@ -14,7 +14,8 @@ moment (and stops play); ⏮ ⏭ jump to the previous or next event boundary,
 the start or end of an event (the ticks; the `,` `.` keys too); ▶ plays.
 Play runs world time at real time, or 4× or 16× (the speed button next to the
 clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
-1.4 m/s plays as a walk. Under it four tabs, all following the slider:
+1.4 m/s plays as a walk. Under it five tabs, all following the slider
+except Debug, which moves it:
 
 - **Scene** (opens first; collapsible): the map below, centred on the player
   and following them as the slider moves until you pan or zoom; "Recenter on
@@ -87,6 +88,27 @@ clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
   `world/` with `world_history/`) shows its latest row by then, as `world/`
   does; "Show all history" shows every row recorded by then. An entity
   appears with its first timed row.
+- **Debug**: how long the simulation took, from the save's
+  `debug_log.jsonl`. On top, count, median, total and own time (leaving out
+  what was timed inside) by kind and name, slowest first. Then one row per
+  event the loop processed, newest first: its steps, with the answers and
+  function calls inside them indented, each with its duration and a bar.
+  Tapping an event moves the slider to its world time and lists the rows it
+  wrote; "All data at world …" opens the Data tab as of then, and an entity's
+  name opens it there. The page carries the latest 40 events and says when
+  it left some out; a save with no log says so.
+
+  The log is written by `story_simulator/debug_log.py` (its docstring says
+  how to time something new): one line per finished step, answer (a model's
+  in-process, or the wait from a pause to the call that resumes it, for the
+  host and the player apart) and function call. It holds names, aliases,
+  model names, sizes and times only, never prompts, answers, argument values
+  or error messages, since the player sees this page. Under an event the tab
+  also leaves out a paused turn's stored answers and whispers the player is
+  no party to. It is committed with the save, because a container can be
+  reclaimed between a pause and its answer and the wait would be lost with
+  it; past 1 MB (about 100 events) the older half is dropped. Rebuilt during
+  a turn, the page shows what had finished by then.
 
 The Scene, a 3/4 view, draws all of a save's world as one continuous, pannable map,
 looking down 40° from straight down (`--angle`, never 0): floor at 16 px per
@@ -184,7 +206,7 @@ uv run python scripts/build_world_viewer.py data/illacc OUT.html --towers /tmp/t
 ## Rebuilt by the sim each turn
 
 The sim can rebuild the page itself after every export of the save, so the
-page always shows every tab (Scene, Chat, Events, Data) as of the latest
+page always shows every tab (Scene, Chat, Events, Data, Debug) as of the latest
 registry write. It is off unless `STORY_SIM_VIEWER_OUT` is set in the
 environment the sim (the `story-simulator-mcp` server, or any in-process
 driver) runs in:

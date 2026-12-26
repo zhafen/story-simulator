@@ -37,6 +37,8 @@ from pathlib import Path
 
 from emc2p.mcp_server import RETRACTED_FILENAME, RegistrarSessions
 
+from story_simulator.debug_log import Span, timed
+
 logger = logging.getLogger(__name__)
 
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent / "scripts"
@@ -101,7 +103,8 @@ def refresh_viewer(save_dir: str | Path) -> dict | None:
             if old.get("history_sha256") == digest and old.get("args") == extra and old.get("save_dir") == str(save_dir):
                 return old
         began = time.monotonic()
-        shown = bwv.write_viewer(save_dir, out, args.towers, bwv.parse_art(args.art), args.ppm, args.angle)
+        with Span("call", "write_viewer"):
+            shown = bwv.write_viewer(save_dir, out, args.towers, bwv.parse_art(args.art), args.ppm, args.angle)
         stamp = {"out": str(out), "save_dir": str(save_dir), "args": extra, **shown, "history_sha256": digest,
                  "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                  "seconds": round(time.monotonic() - began, 3)}
@@ -123,6 +126,24 @@ class ViewerRefreshingSessions(RegistrarSessions):
     - how_parent: story_simulator.world_viewer_refresh
     """
 
+    # The tools a client (or an in-process agent) calls, timed; between a pause and its resume these are the host's own.
+    update_registry, view_registry, view_entity, retract, rewind = (
+        timed("call", save_dir=lambda self, session, *_, **__: self.export_dir(session))(tool)
+        for tool in (RegistrarSessions.update_registry, RegistrarSessions.view_registry, RegistrarSessions.view_entity,
+                     RegistrarSessions.retract, RegistrarSessions.rewind)
+    )
+
+    def export_dir(self, session) -> Path | None:
+        """Return the save directory `session` has open, or None.
+
+        Components
+        ----------
+        - how: How does a client's call find which save to time into?
+        - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
+        """
+        return self._export_dirs.get(session)
+
+    @timed("call")
     def _export_registry(self, registrar, export_dir: Path) -> None:
         """Export the save as emc2p does, then rebuild the viewer for it (if STORY_SIM_VIEWER_OUT is set).
 

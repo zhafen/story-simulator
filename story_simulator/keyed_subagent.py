@@ -47,7 +47,7 @@ from typing import Any
 import litellm
 from emc2p.agents.tool_calling_loop import REGISTRAR_TOOL_SPECS, run_tool_calling_loop
 
-from story_simulator import core
+from story_simulator import core, debug_log
 from story_simulator.config import character_model, keyed_subagent_model
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -132,6 +132,22 @@ def _log_character_usage(response: Any, actor: str, latency_s: float) -> None:
         pass
 
 
+def _note_reply(response: Any) -> None:
+    """Add one model reply's model name and token counts to the answer's debug-log span; never raises.
+
+    Components
+    ----------
+    - how: How is the size of an AI answer kept beside the time taken?
+    - how_parent: _log_character_usage
+    """
+    try:
+        usage, span = getattr(response, "usage", None), debug_log.Span.current()
+        span.note(model=getattr(response, "model", None))
+        span.note(add=True, tokens_in=getattr(usage, "prompt_tokens", None), tokens_out=getattr(usage, "completion_tokens", None))
+    except Exception:  # noqa: BLE001 -- diagnostic only
+        pass
+
+
 def _refuse_tools(name: str, arguments: dict[str, Any]) -> str:
     """Dispatch for a character: every tool call is refused.
 
@@ -153,6 +169,12 @@ async def _answer_as_character(prompt: str, session: Any, origin: str, who: str)
     """
     actor = f"character:{who}"
     answer = ""
+
+    def on_response(response: Any) -> None:
+        """Log the reply's cost and size."""
+        _log_character_usage(response, actor, _time.monotonic() - started)
+        _note_reply(response)
+
     for _ in range(2):
         started = _time.monotonic()
         answer = await run_tool_calling_loop(
@@ -161,7 +183,7 @@ async def _answer_as_character(prompt: str, session: Any, origin: str, who: str)
             dispatch=_refuse_tools,
             tools=None,  # omitted from the request; providers reject an empty list
             max_iterations=0,  # one completion: a made-up tool call is never even dispatched
-            on_response=lambda response: _log_character_usage(response, actor, _time.monotonic() - started),
+            on_response=on_response,
             trace_path=core.registrar_sessions.get_trace_path(session),
             trace_actor=actor,
             trace_origin=origin or None,
@@ -204,7 +226,8 @@ async def call_keyed_subagent(prompt: str, session: Any, origin: str = "", chara
     - how: How does the keyed subagent answer and persist a decision?
     """
     if character:
-        return await _answer_as_character(prompt, session, origin, character)
+        with debug_log.Span("agent", f"character:{character}"):
+            return await _answer_as_character(prompt, session, origin, character)
 
     def _dispatch(name: str, arguments: dict[str, Any]) -> str:
         """Route a tool call to this world's registrar, tracing update_registry calls."""
@@ -231,13 +254,15 @@ async def call_keyed_subagent(prompt: str, session: Any, origin: str = "", chara
         _log_write_call(record)
         return result
 
-    return await run_tool_calling_loop(
-        prompt,
-        model=keyed_subagent_model(),
-        dispatch=_dispatch,
-        tools=[*REGISTRAR_TOOL_SPECS, CHECK_COLLISIONS_SPEC],
-        usage_log_path=USAGE_LOG_PATH,
-        trace_path=core.registrar_sessions.get_trace_path(session),
-        trace_actor="keyed_subagent",
-        trace_origin=origin or None,
-    )
+    with debug_log.Span("agent", "keyed_subagent"):
+        return await run_tool_calling_loop(
+            prompt,
+            model=keyed_subagent_model(),
+            dispatch=_dispatch,
+            tools=[*REGISTRAR_TOOL_SPECS, CHECK_COLLISIONS_SPEC],
+            usage_log_path=USAGE_LOG_PATH,
+            on_response=_note_reply,
+            trace_path=core.registrar_sessions.get_trace_path(session),
+            trace_actor="keyed_subagent",
+            trace_origin=origin or None,
+        )

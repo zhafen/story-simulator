@@ -130,7 +130,8 @@ energy they lost (faint at about 19 J, near full at about 112 J).
 One thin ring on the ground around the player's feet (the fighter whose id
 is `player`) shows their attack distance at the slider's time, centre to
 centre, read from the save's `equipment` rows: the held weapon equipped to
-them (the longest, if several), else the world's `unarmed` entity. A dotted line
+them (the longest, if several), where the one `unarmed` entity is equipped to
+everyone fighting with no weapon; with nothing equipped there is no ring. A dotted line
 joins the player's feet to whatever the selection box is on (tap an entity
 on the map, or open `#entity_id`): a fighter's feet as they move, anything
 else at its position. With nothing selected (or the player) there is no

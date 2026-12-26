@@ -8,7 +8,7 @@ Reference data: `docs/research/aggregated_table.md`.
 | Symbol | Meaning | Default (professional, 75 kg) |
 |---|---|---|
 | P | Power supply: rate energy is gathered | 900 W (was 600 W, briefly 1100 W; set 2026-12-23 so hopping with the whole store forward reaches sprint speeds, see docs/combat/jumping_movement.md) |
-| E | Energy capacity: max stored energy (and so max single release) | 300 J |
+| E | Energy capacity: max stored energy (and so max single release) | 300 J; 600 J for the player and Anhes since their bout (2026-12-26) |
 | H | Binding energy: total absorbed impact energy that defeats the entity | 1500 J (= 5 × E) |
 | t_r | Reaction time = polling period | 0.20 s |
 | m | Body mass; body parts use actual segment masses | 75 kg |
@@ -130,3 +130,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   like the kick's swing correction (2026-12-24).
 - Speech takes time, about 4.5 syllables/s; a new line cuts off an unfinished
   one (provisional) (2026-12-24).
+- The player and Anhes each have a 600 J store in their bout (2026-12-26),
+  starting full; P stays 900 W and H stays 1500 J (H is not rescaled to 5 E).
+  A full 600 J release: the cane (D 1.035 m) lands in T ≈ 0.141 s, Anhes's
+  cord (D ≈ 3.445 m) in T ≈ 0.399 s.

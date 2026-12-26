@@ -370,6 +370,10 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 322.4948
 - description: 'Anhes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: anois (Irish,
     "now") and cohes (as in cohesion).'
@@ -386,6 +390,7 @@ anhes:
       will show me where that joining can be made to fail. Whatever it teaches, the
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
+    type: chat
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -399,6 +404,7 @@ anhes:
     text: The end I hold is the knot end — the loop I have wound through itself, not
       the free end. That is the end that bears the joining, so write that one.
     thread: main
+    type: chat
 - speech:
     heard_by: player owzek
     start_time: 295.6152
@@ -427,6 +433,7 @@ anhes:
       is a way of asking where a thing can break, and I would rather test that than
       guess at it.
     thread: main
+    type: chat
 - speech:
     heard_by: player owzek
     start_time: 296.2493
@@ -473,6 +480,7 @@ anhes:
       nothing to spare, my own loop will serve as the tell, and I will ask after a
       cord on the way.
     thread: main
+    type: chat
 - speech:
     heard_by: player owzek
     start_time: 291.4972
@@ -481,11 +489,12 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.444
-    heard: In
     heard_by: owzek dolris instes player
     start_time: 33.3337
     text: Instes first, then Owzek. One thread at a time.
+    type: chat
+    duration: 2.444
+    heard: In
 - velocity:
     time: 203.1098
     x: -0.2546
@@ -532,14 +541,15 @@ anhes:
       knot with scissors and then went for a walk.
     time: 322.4958
 - speech:
-    duration: 14.444
-    heard: I'd
     heard_by: owzek dolris instes player
     start_time: 80.4395
     text: 'I''d like to. Put it in the commons, over the table for four: shared ground,
       not anyone''s room. Floating tablets, one for each question, each tied by a
       thread of light to the ones it hangs on, so nothing is hidden and any thread
       can be followed back to where it started.'
+    type: chat
+    duration: 14.444
+    heard: I'd
 - velocity:
     time: 264.6044
     x: -0.5269
@@ -555,13 +565,14 @@ anhes:
     time: 0.0
     value: nonbinary
 - speech:
-    duration: 8.889
-    heard: Then
     heard_by: owzek dolris instes player
     start_time: 81.0708
     text: 'Then I''ll take it: the commons, over the table for four, floating tablets
       tied to each other by threads of light so any question can be followed back
       to its start.'
+    type: chat
+    duration: 8.889
+    heard: Then
 - gender:
     pronouns: he/him
     time: 0.0
@@ -573,6 +584,7 @@ anhes:
       I'll tie a gold thread from each slate back to where its question began, so
       it can always be followed.
     thread: who designs the tracking space
+    type: chat
 - gender:
     pronouns: he/him
     value: man
@@ -581,6 +593,7 @@ anhes:
     start_time: 124.7165
     text: '7'
     thread: who designs the tracking space
+    type: chat
 - memory:
     content: 'Asked what I want my portion of Relere to look like, I want a wide,
       open white floor crossed by fine threads of pale light, each joining one point
@@ -598,6 +611,7 @@ anhes:
       path to each Tower's base, and every branch would be a 'how' you can follow
       back down to the meaning it grew from.
     thread: planting the how tree
+    type: chat
 - object:
     type: god
 - speech:
@@ -605,6 +619,7 @@ anhes:
     start_time: 124.7171
     text: 7. I want it, but the roots will reach every Tower whoever plants it.
     thread: planting the how tree
+    type: chat
 - position:
     time: 238.2503
     x: -6.975
@@ -3626,8 +3641,8 @@ anhes_check_in_35:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    heard_through: 295.3958
     wake: true
+    heard_through: 295.3958
 anhes_check_in_36:
 - check_in_attention:
     chose: true
@@ -3678,8 +3693,8 @@ anhes_check_in_36:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    heard_through: 295.6268
     wake: true
+    heard_through: 295.6268
 anhes_check_in_37:
 - check_in_attention:
     chose: true
@@ -3725,8 +3740,8 @@ anhes_check_in_37:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    heard_through: 296.0419
     wake: true
+    heard_through: 296.0419
 anhes_check_in_38:
 - event:
     duration: 0.2349
@@ -3780,8 +3795,8 @@ anhes_check_in_39:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    heard_through: 296.4132
     wake: true
+    heard_through: 296.4132
 anhes_check_in_4:
 - object:
     type: event
@@ -4073,8 +4088,8 @@ anhes_check_in_44:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
-    heard_through: 321.1455
     wake: true
+    heard_through: 321.1455
 anhes_check_in_5:
 - object:
     type: event
@@ -4990,12 +5005,14 @@ dolris:
       I cannot say what the Slate's columns are worth in combat until we have seen
       one used.
     thread: main
+    type: chat
 - speech:
     heard_by: player anhes owzek instes
     start_time: 264.6121
     text: A cord, and a joining tested to failure — that is a worth I can name once
       I have seen it break.
     thread: main
+    type: chat
 - speech:
     heard_by: instes
     start_time: 296.2513
@@ -5020,17 +5037,19 @@ dolris:
       path has never explained, refunded or even acknowledged the extra step.'
     time: 322.4958
 - speech:
-    duration: 4.222
     heard_by: owzek instes anhes player
     start_time: 28.7113
     text: Then I'll leave the tag on that debt blank until you've talked. I can't
       weigh it yet.
+    type: chat
+    duration: 4.222
 - speech:
     heard_by: player anhes owzek instes
     start_time: 264.6122
     text: Anhes, before you throw, tell me which end of the cord you mean to hold
       — I want to write it on the tag before we see what it does.
     thread: main
+    type: chat
 - speech:
     heard_by: instes
     start_time: 295.5552
@@ -5075,11 +5094,12 @@ dolris:
       years ago, and she has judged the whole temperament by that goat ever since.
     time: 322.4958
 - speech:
-    duration: 1.333
-    heard: In
     heard_by: owzek instes anhes player
     start_time: 33.3337
     text: Instes first, then Owzek.
+    type: chat
+    duration: 1.333
+    heard: In
 - velocity:
     time: 154.8261
     x: 0.0
@@ -5095,24 +5115,26 @@ dolris:
     time: 0.0
     value: woman
 - speech:
-    duration: 11.556
-    heard: Put
     heard_by: owzek instes anhes player
     start_time: 80.3995
     text: 'Put it in the commons, beside the table, where all our doors face. I''d
       make it like my stalls: one tablet, one question, a tag beside it saying what
       it''s worth and why. Some tags will stay blank. Will someone build it with me?'
+    type: chat
+    duration: 11.556
+    heard: Put
 - gender:
     pronouns: she/her
     value: woman
 - speech:
-    duration: 10.889
-    heard: Then
     heard_by: owzek instes anhes player
     start_time: 81.0308
     text: 'Then I''ll say mine, and anyone may add to it. Put it in the commons, beside
       the table, where all our doors face: tablets on posts, one question each, with
       a tag beside each saying what it''s worth and why.'
+    type: chat
+    duration: 10.889
+    heard: Then
 - memory:
     content: 'Asked what I want my portion of Relere to look like, I want a market
       of small, quiet stalls on the white floor, each plain (a post, a crossbar, a
@@ -5128,6 +5150,7 @@ dolris:
       its worth and why, so the wall shows what we've learned as well as what we've
       asked. My number's ready.
     thread: who designs the tracking space
+    type: chat
 - object:
     type: god
 - speech:
@@ -5135,6 +5158,7 @@ dolris:
     start_time: 124.7165
     text: '7'
     thread: who designs the tracking space
+    type: chat
 - position:
     time: 124.7175
     x: 7.5
@@ -5150,6 +5174,7 @@ dolris:
       a tag on every branch, left blank until I can say what that reason is worth.
       My number's ready if others want it too.
     thread: planting the how tree
+    type: chat
 - position:
     time: 154.8261
     x: 0.7
@@ -5160,6 +5185,7 @@ dolris:
     start_time: 124.7171
     text: 8. The why is what I came here to weigh.
     thread: planting the how tree
+    type: chat
 - position:
     time: 164.8261
     x: 0.7
@@ -5171,6 +5197,7 @@ dolris:
     text: Planting it now, beside my weighing stone. Anhes, I'm taking your gold roots.
       Instes, the pruning is yours whenever the Towers change.
     thread: planting the how tree
+    type: chat
 - position:
     time: 194.9347
     x: 7.5
@@ -5183,6 +5210,7 @@ dolris:
       on every branch and Anhes's gold roots under every path; Instes, the pruning
       is yours now.
     thread: planting the how tree
+    type: chat
 - position:
     time: 203.1098
     x: 7.5
@@ -5194,6 +5222,7 @@ dolris:
     text: 'I name it the Why Tree: every branch is a reason a Tower stands, and a
       reason is what I need before I can write a worth on its tag.'
     thread: naming what we built
+    type: chat
 - position:
     time: 224.2085
     x: 9.0
@@ -5205,6 +5234,7 @@ dolris:
     text: 'Then I name it the How Tree: every branch is a how a Tower stands, and
       each blank tag waits until I can say how much that how is worth.'
     thread: naming what we built
+    type: chat
 - position:
     time: 238.3523
     x: -6.975
@@ -8516,8 +8546,8 @@ dolris_check_in_37:
     value: complete
 - involved_entity: dolris
 - check_in_attention:
-    heard_through: 295.3958
     wake: true
+    heard_through: 295.3958
 dolris_check_in_38:
 - event:
     duration: 25.4009
@@ -8589,8 +8619,8 @@ dolris_check_in_39:
     value: complete
 - involved_entity: dolris
 - check_in_attention:
-    heard_through: 295.5948
     wake: true
+    heard_through: 295.5948
 dolris_check_in_4:
 - object:
     type: event
@@ -9859,12 +9889,14 @@ instes:
       A strike's worth is what it teaches when it fails, and I can gnaw that into
       something new.
     thread: main
+    type: chat
 - speech:
     heard_by: player anhes dolris owzek
     start_time: 264.6284
     text: Whatever the cord teaches, send me the worn stretches of it along with the
       broken stances — a cord that fails leaves a better beam than one that holds.
     thread: main
+    type: chat
 - speech:
     heard_by: dolris
     start_time: 296.0376
@@ -9893,12 +9925,13 @@ instes:
     thread: main
     type: chat
 - speech:
-    duration: 6.889
-    heard: Ni
     heard_by: owzek dolris anhes player
     start_time: 32.9336
     text: Nice to meet you too. I'm Instes, the west side's mine. Talking is good;
       nothing here is finished anyway. Say what you came to say.
+    type: chat
+    duration: 6.889
+    heard: Ni
 - velocity:
     time: 203.1098
     x: -0.0614
@@ -9930,24 +9963,26 @@ instes:
       improving, a thousand years ago, and nothing has been done since.
     time: 322.4958
 - speech:
-    duration: 5.778
     heard_by: owzek dolris anhes player
     start_time: 33.3337
     text: Nice to meet you too. I'm Instes; the west side's mine. Talking's good.
       Nothing here is finished anyway. Go on.
+    type: chat
+    duration: 5.778
 - gender:
     pronouns: she/her
     time: 0.0
     value: woman
 - speech:
-    duration: 14.444
-    heard: I'll
     heard_by: owzek dolris anhes player
     start_time: 80.4015
     text: I'll build it. A frame of pale beams on the reading ground under the Towers,
       beside my salvage yard. Each open question hangs as a tablet in the lattice.
       When one's settled, I take it down and put it in the yard. Nothing's thrown
       away, and there's always room for one more.
+    type: chat
+    duration: 14.444
+    heard: I'll
 - gender:
     pronouns: she/her
     value: woman
@@ -9958,6 +9993,7 @@ instes:
       open questions hang on the beams, and settled ones go down to my yard, kept,
       not lost. My number is ready when you call for them.'
     thread: who designs the tracking space
+    type: chat
 - memory:
     content: 'I see myself drawn: the rust cap, the green smock and the cream skin
       are what I chose, and I keep my green and lime. My room is right, the Mound
@@ -9967,6 +10003,7 @@ instes:
     start_time: 124.7165
     text: '8'
     thread: who designs the tracking space
+    type: chat
 - memory:
     content: 'Asked what I want my portion of Relere to look like, I want a frame
       that is never finished: a lattice of pale beams, thin as sticks, mostly open.
@@ -9985,6 +10022,7 @@ instes:
       keep pruning it and regrafting it so it changes as the Towers change, never
       finished, never lost.'
     thread: planting the how tree
+    type: chat
 - object:
     type: god
 - speech:
@@ -9992,6 +10030,7 @@ instes:
     start_time: 124.7171
     text: 8. It grows from what the Towers shed.
     thread: planting the how tree
+    type: chat
 - position:
     time: 1.0
     x: -7.5
@@ -10004,6 +10043,7 @@ instes:
       I'd still gladly prune and regraft it as the Towers change, but Dolris came
       here for the why, so I'll step back to 5.
     thread: planting the how tree
+    type: chat
 - position:
     time: 203.1098
     x: -7.5
@@ -12894,8 +12934,8 @@ instes_check_in_33:
     value: complete
 - involved_entity: instes
 - check_in_attention:
-    heard_through: 295.3958
     wake: true
+    heard_through: 295.3958
 instes_check_in_34:
 - event:
     duration: 26.8723
@@ -13258,8 +13298,8 @@ instes_check_in_41:
     value: complete
 - involved_entity: instes
 - check_in_attention:
-    heard_through: 321.1455
     wake: true
+    heard_through: 321.1455
 instes_check_in_5:
 - object:
     type: event
@@ -14082,6 +14122,7 @@ owzek:
       end Anhes holds before the first throw. I am behind all of it. I will walk with
       you and witness.'
     thread: main
+    type: chat
 - speech:
     heard_by: player anhes
     start_time: 296.4132
@@ -14104,6 +14145,7 @@ owzek:
       yard, not the sweepings. I will stand behind that delivery, and behind Anhes''s
       bout, as I stood behind the last one.'
     thread: main
+    type: chat
 - speech:
     heard_by: player anhes
     start_time: 289.5873
@@ -14112,6 +14154,7 @@ owzek:
       on the way. I have entered it as a promise the ground must keep — and if the
       ground cannot, the debt is mine to cover, and I will find the cord myself.'
     thread: main
+    type: chat
 - speech:
     heard_by: player anhes
     start_time: 295.6268
@@ -14164,11 +14207,12 @@ owzek:
     y: 43.0
     z: 1.0
 - speech:
-    duration: 2.0
-    heard: You've step
     heard_by: dolris instes anhes player
     start_time: 3.0
     text: You've stepped in. I'm ready to answer.
+    type: chat
+    duration: 2.0
+    heard: You've step
 - quirk:
     kind: grudge
     target_type: phrase
@@ -14214,11 +14258,12 @@ owzek:
       a pebble owed to them since the first morning proves it.
     time: 322.4958
 - speech:
-    duration: 2.889
-    heard: That
     heard_by: dolris instes anhes player
     start_time: 3.8
     text: That's two from you. I owe you one more, and I'll pay it.
+    type: chat
+    duration: 2.889
+    heard: That
 - dimensions:
     time: 1.0
     x: 0.45
@@ -14226,119 +14271,128 @@ owzek:
     z: 1.8
     z_offset: -1.0
 - speech:
-    duration: 6.667
-    heard: That one mi
     heard_by: dolris instes anhes player
     start_time: 4.0
     text: That one missed, so I still owe you both. Get your breath back. When you
       come in again, or I come to you, I'll pay them at full weight.
+    type: chat
+    duration: 6.667
+    heard: That one mi
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.0
 - speech:
-    duration: 1.111
-    heard: The fi
     heard_by: dolris instes anhes player
     start_time: 4.6
     text: The first, at full weight.
+    type: chat
+    duration: 1.111
+    heard: The fi
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.199
 - speech:
-    duration: 1.111
-    heard: Thi
     heard_by: dolris instes anhes player
     start_time: 4.8
     text: This is the first one.
+    type: chat
+    duration: 1.111
+    heard: Thi
 - character_energy:
     binding: 1500.0
     store: 185.3
     time: 1.2
 - speech:
-    duration: 4.222
-    heard: Tha
     heard_by: dolris instes anhes player
     start_time: 5.0
     text: That's the first one. I've written the second and the third down, and I'll
       pay them both.
+    type: chat
+    duration: 4.222
+    heard: Tha
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.3274
 - speech:
-    duration: 0.889
-    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.2
     text: The first is paid.
+    type: chat
+    duration: 0.889
+    heard: Th
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.349
 - speech:
-    duration: 1.778
-    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.2
     text: This is the second, at full weight.
+    type: chat
+    duration: 1.778
+    heard: Th
 - character_energy:
     binding: 1500.0
     store: 204.1
     time: 1.35
 - speech:
-    duration: 1.333
-    heard: Th
     heard_by: dolris instes anhes player
     start_time: 5.4
     text: The second. Paid in full.
+    type: chat
+    duration: 1.333
+    heard: Th
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.4566
 - speech:
-    duration: 0.444
     heard_by: dolris instes anhes player
     start_time: 5.6
     text: Still owed.
+    type: chat
+    duration: 0.444
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.499
 - speech:
-    duration: 5.111
     heard_by: dolris instes anhes player
     start_time: 23.6001
     text: Yes. Let's talk. I won't strike someone with their hands down. What's owed
       stays written; we'll settle it after.
+    type: chat
+    duration: 5.111
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.5
 - speech:
-    duration: 2.667
-    heard: Fai
     heard_by: dolris instes anhes player
     start_time: 32.9336
     text: Fair, Dolris. Newcomer, go on. We're listening.
+    type: chat
+    duration: 2.667
+    heard: Fai
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.5448
 - speech:
-    duration: 1.556
-    heard: In
     heard_by: dolris instes anhes player
     start_time: 33.3337
     text: Instes, you first. I'll follow.
+    type: chat
+    duration: 1.556
+    heard: In
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.649
 - speech:
-    duration: 18.667
-    heard: I'll
     heard_by: dolris instes anhes player
     start_time: 80.3915
     text: I'll take it. Keeping track is what I do. Put it on the long open wall of
@@ -14346,23 +14400,26 @@ owzek:
       One slate per question, hung in a row like ledger pages. When a question is
       answered, its slate moves to the shelves inside, so nothing is ever lost. Does
       anyone object to the place?
+    type: chat
+    duration: 18.667
+    heard: I'll
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.65
 - speech:
-    duration: 4.667
-    heard: We
     heard_by: dolris instes anhes player
     start_time: 81.0228
     text: We all reached for it at once. Dolris, you started first. Go on, and I'll
       keep the order.
+    type: chat
+    duration: 4.667
+    heard: We
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.6948
 - speech:
-    duration: 20.222
     heard_by: dolris instes anhes player
     start_time: 104.494
     text: Thank you. I'll take it. Put it on the long open wall of my hall, the side
@@ -14370,6 +14427,8 @@ owzek:
       question, hung in a row like ledger pages. When a question is answered, its
       slate moves to the shelves inside, so nothing is lost. That's what I wanted
       to say. If the others volunteer too, I'll be ready with my number.
+    type: chat
+    duration: 20.222
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -14380,6 +14439,7 @@ owzek:
     text: 'Instes, Dolris, Anhes: are any of you volunteering too? If so, my number
       is ready whenever the newcomer calls for them.'
     thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 259.7
@@ -14389,6 +14449,7 @@ owzek:
     start_time: 124.7165
     text: '9'
     thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -14399,6 +14460,7 @@ owzek:
     text: Building now. Dolris's tags, Anhes's threads and Instes's yard are all in.
       Settled questions go to the yard; their copies go on my shelves.
     thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -14409,6 +14471,7 @@ owzek:
     text: 'The slate wall is up: six columns, every open question on its slate, tags
       and threads in place. Settled ones go to Instes''s yard, and copies to my shelves.'
     thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 259.7
@@ -14420,6 +14483,7 @@ owzek:
       there in chalk, and none comes down until it is settled; come, it is on my hall''s
       east wall.'
     thread: naming what we built
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -20614,8 +20678,8 @@ owzek_check_in_63:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    heard_through: 295.3958
     wake: true
+    heard_through: 295.3958
 owzek_check_in_64:
 - event:
     duration: 0.1862
@@ -20689,8 +20753,8 @@ owzek_check_in_65:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    heard_through: 295.8645
     wake: true
+    heard_through: 295.8645
 owzek_check_in_66:
 - check_in_attention:
     chose: true
@@ -20735,8 +20799,8 @@ owzek_check_in_66:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    heard_through: 296.2493
     wake: true
+    heard_through: 296.2493
 owzek_check_in_67:
 - event:
     duration: 0.247
@@ -20767,8 +20831,8 @@ owzek_check_in_67:
     value: complete
 - involved_entity: owzek
 - check_in_attention:
-    heard_through: 304.2656
     wake: true
+    heard_through: 304.2656
 owzek_check_in_68:
 - check_in_attention:
     chose: true
@@ -22064,6 +22128,32 @@ player:
     x: 0.0
     y: 37.0
     z: 1.0
+- velocity:
+    time: 1.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.0
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.199
+- position:
+    time: 1.2
+    x: 0.0
+    y: 37.0
+    z: 1.0
+- character_energy:
+    binding: 1500.0
+    store: 206.2
+    time: 1.2
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.3042
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -22087,11 +22177,13 @@ player:
       along the way, think about what weapon you would like to use. Because this new
       bout will be with weapons.
     thread: main
+    type: chat
 - speech:
-    duration: 0.444
     heard_by: owzek dolris instes anhes
     start_time: 6.1221
     text: pause
+    type: chat
+    duration: 0.444
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5379
@@ -22099,25 +22191,26 @@ player:
       a difference. Because of the way that the energy is distributed. So feel free
       just to choose whatever weapon you want.
     thread: main
-- velocity:
-    time: 1.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
+    type: chat
 - velocity:
     time: 1.2
     x: 0.0
     y: 1.4
     z: 0.736
-- position:
-    time: 1.2
+- velocity:
+    time: 1.35
     x: 0.0
-    y: 37.0
-    z: 1.0
+    y: 1.4
+    z: 0.736
 - position:
     time: 1.35
     x: 0.0
     y: 37.21
+    z: 1.0
+- position:
+    time: 1.5
+    x: 0.0
+    y: 37.42
     z: 1.0
 - speech:
     heard_by: owzek anhes dolris instes
@@ -22126,26 +22219,28 @@ player:
       Who would like to be the next combatant? Owzek, I think it's time for you probably
       to have a break.
     thread: main
+    type: chat
 - description: The human player. Always in conversation with the narrator (Claude),
     and acts in the world by talking to it.
-- velocity:
-    time: 1.35
-    x: 0.0
-    y: 1.4
-    z: 0.736
 - velocity:
     time: 1.5
     x: 0.0
     y: 1.4
     z: 0.736
+- velocity:
+    time: 1.65
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - speech:
-    duration: 16.0
     heard_by: owzek dolris instes anhes
     start_time: 7.4
     text: Hi Owzek, all, nice to meet you. Thanks for your patience with this rapidly
       changing world and with the first time you meet me being right into combat.
       I'd like to stop and talk for a second. Is that okay? Owzek, if you'd like hit
       me a couple times to even things out before talking, you can.
+    type: chat
+    duration: 16.0
 - dimensions:
     time: 1.0
     x: 0.45
@@ -22153,7 +22248,6 @@ player:
     z: 1.8
     z_offset: -1.0
 - speech:
-    duration: 40.889
     heard_by: owzek dolris instes anhes
     start_time: 39.3116
     text: Hello. I'm the player. And I'm looking forward to working with you to build
@@ -22166,12 +22260,13 @@ player:
       or similar, could be a collection of floating tablets for us to keep track.
       Who among the gods, who among you all, would like to design? That system? And
       deciding its location first.
+    type: chat
+    duration: 40.889
 - character_energy:
     binding: 1500.0
     store: 300.0
-    time: 1.0
+    time: 1.349
 - speech:
-    duration: 23.111
     heard_by: owzek dolris instes anhes
     start_time: 81.1919
     text: Owzek, say what you wanted to say first. Now, in the event that all of you
@@ -22180,75 +22275,84 @@ player:
       if it turns out that yes, all of you are volunteering, you will say your numbers
       simultaneously out loud a little later on, and whoever wants it most will do
       it.
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 1.199
-- speech:
-    heard_by: owzek dolris instes anhes
-    start_time: 124.7163
-    text: Instes, you're next.
-    thread: who designs the tracking space
-- character_energy:
-    binding: 1500.0
-    store: 206.2
-    time: 1.2
-- speech:
-    heard_by: owzek dolris instes anhes
-    start_time: 124.7164
-    text: Alright, please submit your numbers.
-    thread: who designs the tracking space
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 1.3042
-- speech:
-    heard_by: owzek dolris instes anhes
-    start_time: 124.7166
-    text: Owzek, go ahead and build it, include the others' ideas as appropriate.
-    thread: who designs the tracking space
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 1.349
-- speech:
-    heard_by: owzek dolris instes anhes
-    start_time: 124.7168
-    text: who would like to plant the how tree? This object is intrinsically linked
-      to the tower(s) and carries the meaning behind the towers.
-    thread: planting the how tree
+    type: chat
+    duration: 23.111
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.35
 - speech:
     heard_by: owzek dolris instes anhes
-    start_time: 124.717
-    text: Please submit your numbers saying how much you want to plant the how tree
-    thread: planting the how tree
+    start_time: 124.7163
+    text: Instes, you're next.
+    thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.3948
 - speech:
     heard_by: owzek dolris instes anhes
-    start_time: 124.7172
-    text: Instes, it doesn't grow out of what the towers shed. Still want to plant
-      it?
-    thread: planting the how tree
+    start_time: 124.7164
+    text: Alright, please submit your numbers.
+    thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
     time: 1.499
 - speech:
     heard_by: owzek dolris instes anhes
-    start_time: 124.7174
-    text: Dolris, please plant
-    thread: planting the how tree
+    start_time: 124.7166
+    text: Owzek, go ahead and build it, include the others' ideas as appropriate.
+    thread: who designs the tracking space
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 259.7
     time: 1.5
+- speech:
+    heard_by: owzek dolris instes anhes
+    start_time: 124.7168
+    text: who would like to plant the how tree? This object is intrinsically linked
+      to the tower(s) and carries the meaning behind the towers.
+    thread: planting the how tree
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.5448
+- speech:
+    heard_by: owzek dolris instes anhes
+    start_time: 124.717
+    text: Please submit your numbers saying how much you want to plant the how tree
+    thread: planting the how tree
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.649
+- speech:
+    heard_by: owzek dolris instes anhes
+    start_time: 124.7172
+    text: Instes, it doesn't grow out of what the towers shed. Still want to plant
+      it?
+    thread: planting the how tree
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 259.7
+    time: 1.65
+- speech:
+    heard_by: owzek dolris instes anhes
+    start_time: 124.7174
+    text: Dolris, please plant
+    thread: planting the how tree
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 1.6948
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 203.1096
@@ -22256,10 +22360,11 @@ player:
       a name for what you built. Then we'll all walk over to owzek's topics location
       so we can discuss the topics at hand.
     thread: naming what we built
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
-    time: 1.5448
+    time: 1.799
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 238.3524
@@ -22267,10 +22372,11 @@ player:
       audited rule for the tree's construction is that questions can never start with
       'Why'. That's my fault for phrasing it that way. Try another name.
     thread: naming what we built
+    type: chat
 - character_energy:
     binding: 1500.0
-    store: 300.0
-    time: 1.649
+    store: 259.7
+    time: 1.8
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 238.3526
@@ -22278,22 +22384,7 @@ player:
       independently. After viewing, DM the world soul with your key comments. They
       will work with me to synthesize and decide.
     thread: viewing the questions
-- character_energy:
-    binding: 1500.0
-    store: 259.7
-    time: 1.65
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 1.6948
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 1.799
-- character_energy:
-    binding: 1500.0
-    store: 259.7
-    time: 1.8
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -22410,13 +22501,24 @@ player:
     binding: 1481.25
     store: 100.0
     time: 3.6001
+- character_energy:
+    binding: 1481.25
+    store: 279.1
+    time: 3.799
+- character_energy:
+    binding: 1411.15
+    store: 280.0
+    time: 3.8
+- character_energy:
+    binding: 1411.15
+    store: 0.0
+    time: 3.8001
+- character_energy:
+    binding: 1411.15
+    store: 134.9
+    time: 3.949
 - object:
     type: player
-- position:
-    time: 1.5
-    x: 0.0
-    y: 37.42
-    z: 1.0
 - position:
     time: 1.65
     x: 0.0
@@ -22432,6 +22534,11 @@ player:
     x: 0.0
     y: 38.05
     z: 1.0
+- position:
+    time: 2.1
+    x: 0.0
+    y: 38.26
+    z: 1.0
 - spatial_configuration:
     time: '1.0'
     com_x: '0.0'
@@ -22444,7 +22551,7 @@ player:
     hitbox_min_z: '-1.0'
     hitbox_max_z: '0.8'
 - velocity:
-    time: 1.65
+    time: 1.8
     x: 0.0
     y: 1.4
     z: 0.736
@@ -22463,22 +22570,6 @@ player:
       about 1.8 m tall, no marks or tools (drawn as the base character). Always in
       conversation with the narrator (Claude), and acts in the world by talking to
       it.'
-- character_energy:
-    binding: 1481.25
-    store: 279.1
-    time: 3.799
-- character_energy:
-    binding: 1411.15
-    store: 280.0
-    time: 3.8
-- character_energy:
-    binding: 1411.15
-    store: 0.0
-    time: 3.8001
-- character_energy:
-    binding: 1411.15
-    store: 134.9
-    time: 3.949
 - character_energy:
     binding: 1411.15
     store: 115.0
@@ -22519,11 +22610,22 @@ player:
     binding: 1411.15
     store: 45.03
     time: 4.25
-- position:
-    time: 2.1
-    x: 0.0
-    y: 38.26
-    z: 1.0
+- character_energy:
+    binding: 1411.15
+    store: 300.0
+    time: 4.5333
+- character_energy:
+    binding: 1411.15
+    store: 300.0
+    time: 4.6
+- character_energy:
+    binding: 1411.15
+    store: 150.0
+    time: 4.6001
+- character_energy:
+    binding: 1411.15
+    store: 284.1
+    time: 4.749
 - position:
     time: 2.25
     x: 0.0
@@ -22536,6 +22638,11 @@ player:
     z: 1.0
 - position:
     time: 2.504
+    x: 0.0
+    y: 38.68
+    z: 1.0
+- position:
+    time: 2.8
     x: 0.0
     y: 38.68
     z: 1.0
@@ -22763,11 +22870,6 @@ player:
 
       ......kkkkk.........'
 - velocity:
-    time: 1.8
-    x: 0.0
-    y: 1.4
-    z: 0.736
-- velocity:
     time: 1.95
     x: 0.0
     y: 1.4
@@ -22782,22 +22884,11 @@ player:
     x: 0.0
     y: 1.4
     z: 0.736
-- character_energy:
-    binding: 1411.15
-    store: 300.0
-    time: 4.5333
-- character_energy:
-    binding: 1411.15
-    store: 300.0
-    time: 4.6
-- character_energy:
-    binding: 1411.15
-    store: 150.0
-    time: 4.6001
-- character_energy:
-    binding: 1411.15
-    store: 284.1
-    time: 4.749
+- velocity:
+    time: 2.4
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1411.15
     store: 244.4
@@ -22834,43 +22925,6 @@ player:
     binding: 1326.43
     store: 129.3
     time: 5.0001
-- form:
-    shape: stick figure
-- position:
-    time: 2.8
-    x: 0.0
-    y: 38.68
-    z: 1.0
-- position:
-    time: 2.95
-    x: 0.0
-    y: 38.89
-    z: 1.0
-- position:
-    time: 3.1
-    x: 0.0
-    y: 39.1
-    z: 1.0
-- position:
-    time: 3.25
-    x: 0.0
-    y: 39.31
-    z: 1.0
-- velocity:
-    time: 2.4
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2.504
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2.8
-    x: 0.0
-    y: 1.4
-    z: 0.736
 - character_energy:
     binding: 1326.43
     store: 173.4
@@ -22887,6 +22941,43 @@ player:
     binding: 1312.59
     store: 111.6
     time: 5.0764
+- form:
+    shape: stick figure
+- position:
+    time: 2.95
+    x: 0.0
+    y: 38.89
+    z: 1.0
+- position:
+    time: 3.1
+    x: 0.0
+    y: 39.1
+    z: 1.0
+- position:
+    time: 3.25
+    x: 0.0
+    y: 39.31
+    z: 1.0
+- position:
+    time: 3.8
+    x: 0.0
+    y: 39.31
+    z: 1.0
+- velocity:
+    time: 2.504
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2.8
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- velocity:
+    time: 2.95
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - character_energy:
     binding: 1312.59
     store: 107.4
@@ -22915,41 +23006,6 @@ player:
     binding: 1257.56
     store: 74.4
     time: 5.3731
-- position:
-    time: 3.8
-    x: 0.0
-    y: 39.31
-    z: 1.0
-- position:
-    time: 3.95
-    x: 0.0
-    y: 38.915
-    z: 1.0
-- position:
-    time: 4.1
-    x: 0.0
-    y: 38.52
-    z: 1.0
-- velocity:
-    time: 2.95
-    x: 0.0
-    y: 1.4
-    z: 0.736
-- velocity:
-    time: 3.1
-    x: 0.0
-    y: 1.4
-    z: 0.736
-- velocity:
-    time: 3.25
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 3.8
-    x: 0.0
-    y: -2.633
-    z: 0.736
 - character_energy:
     binding: 1257.56
     store: 63.6
@@ -22966,6 +23022,41 @@ player:
     binding: 1257.56
     store: 77.7
     time: 5.4864
+- position:
+    time: 3.95
+    x: 0.0
+    y: 38.915
+    z: 1.0
+- position:
+    time: 4.1
+    x: 0.0
+    y: 38.52
+    z: 1.0
+- position:
+    time: 4.25
+    x: 0.0
+    y: 38.315
+    z: 1.0
+- velocity:
+    time: 3.1
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- velocity:
+    time: 3.25
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 3.8
+    x: 0.0
+    y: -2.633
+    z: 0.736
+- velocity:
+    time: 3.95
+    x: 0.0
+    y: -2.633
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 78.6
@@ -22990,40 +23081,6 @@ player:
     binding: 1237.97
     store: 134.0
     time: 5.749
-- position:
-    time: 4.25
-    x: 0.0
-    y: 38.315
-    z: 1.0
-- position:
-    time: 4.6
-    x: 0.0
-    y: 38.315
-    z: 1.0
-- velocity:
-    time: 3.95
-    x: 0.0
-    y: -2.633
-    z: 0.0
-- velocity:
-    time: 3.95
-    x: 0.0
-    y: -2.633
-    z: 0.736
-- velocity:
-    time: 4.1
-    x: 0.0
-    y: -1.366
-    z: 0.736
-- collision:
-    body_part: hand
-    damage: 84.72
-    energy: 204.4
-    other: owzek
-    time: 4.8978
-    x: 0.0
-    y: 39.363
-    z: 1.65
 - character_energy:
     binding: 1237.97
     store: 0.0
@@ -23040,15 +23097,60 @@ player:
     binding: 1237.97
     store: 0.0
     time: 5.9001
-- character_energy:
-    binding: 1237.97
-    store: 89.9
-    time: 6.0
+- position:
+    time: 4.6
+    x: 0.0
+    y: 38.315
+    z: 1.0
 - position:
     time: 4.75
     x: 0.0
     y: 38.594
     z: 1.0
+- velocity:
+    time: 3.95
+    x: 0.0
+    y: -2.633
+    z: 0.736
+- velocity:
+    time: 4.1
+    x: 0.0
+    y: -1.366
+    z: 0.736
+- velocity:
+    time: 4.25
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- collision:
+    body_part: hand
+    damage: 84.72
+    energy: 204.4
+    other: owzek
+    time: 4.8978
+    x: 0.0
+    y: 39.363
+    z: 1.65
+- character_energy:
+    binding: 1237.97
+    store: 89.9
+    time: 6.0
+- character_energy:
+    binding: 1237.97
+    store: 134.0
+    time: 6.049
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.0501
+- character_energy:
+    binding: 1237.97
+    store: 64.8
+    time: 6.1221
+- character_energy:
+    binding: 1237.97
+    store: 54.8
+    time: 6.1222
 - position:
     time: 4.8
     x: 0.0
@@ -23074,37 +23176,37 @@ player:
     x: 0.0
     y: 39.071
     z: 1.0
-- velocity:
-    time: 4.25
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 4.6
-    x: 0.0
-    y: 1.86
-    z: 0.736
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 6.049
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 6.0501
-- character_energy:
-    binding: 1237.97
-    store: 64.8
-    time: 6.1221
-- character_energy:
-    binding: 1237.97
-    store: 54.8
-    time: 6.1222
 - position:
     time: 5.0764
     x: 0.0
     y: 39.071
     z: 1.0
+- velocity:
+    time: 4.6
+    x: 0.0
+    y: 1.86
+    z: 0.736
+- velocity:
+    time: 4.75
+    x: 0.0
+    y: 1.86
+    z: 0.736
+- character_energy:
+    binding: 1237.97
+    store: 124.0
+    time: 6.199
+- character_energy:
+    binding: 1237.97
+    store: 124.9
+    time: 6.2
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.2001
+- character_energy:
+    binding: 1237.97
+    store: 134.0
+    time: 6.349
 - position:
     time: 5.0864
     x: 0.0
@@ -23115,11 +23217,11 @@ player:
     x: 0.0
     y: 39.07
     z: 1.0
-- velocity:
-    time: 4.75
+- position:
+    time: 5.3831
     x: 0.0
-    y: 1.86
-    z: 0.736
+    y: 39.0673
+    z: 1.0
 - velocity:
     time: 4.8978
     x: 0.0
@@ -23135,19 +23237,19 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 124.0
-    time: 6.199
-- character_energy:
-    binding: 1237.97
-    store: 124.9
-    time: 6.2
-- position:
-    time: 5.3831
+- velocity:
+    time: 5.0764
     x: 0.0
-    y: 39.0673
-    z: 1.0
+    y: -0.335
+    z: 0.0
+- character_energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.35
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.3501
 - position:
     time: 5.4874
     x: 0.0
@@ -23168,11 +23270,11 @@ player:
     x: 0.0
     y: 38.7687
     z: 1.0
-- velocity:
-    time: 5.0764
+- position:
+    time: 5.8
     x: 0.0
-    y: -0.335
-    z: 0.0
+    y: 38.6423
+    z: 1.0245
 - velocity:
     time: 5.0864
     x: 0.0
@@ -23188,19 +23290,19 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 6.2001
+- velocity:
+    time: 5.4874
+    x: 0.0
+    y: -0.6086
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 134.0
-    time: 6.349
-- position:
-    time: 5.8
-    x: 0.0
-    y: 38.6423
-    z: 1.0245
+    time: 6.499
+- character_energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.5
 - position:
     time: 5.9
     x: 0.0
@@ -23216,11 +23318,11 @@ player:
     x: 0.0
     y: 37.9415
     z: 1.0
-- velocity:
-    time: 5.4874
+- position:
+    time: 6.1221
     x: 0.0
-    y: -0.6086
-    z: 0.0
+    y: 37.6977
+    z: 1.0276
 - velocity:
     time: 5.4974
     x: 0.0
@@ -23241,6 +23343,11 @@ player:
     x: 0.0
     y: -2.9854
     z: 0.7358
+- velocity:
+    time: 6.05
+    x: 0.0
+    y: -3.3805
+    z: 0.7358
 - collision:
     body_part: forearm
     damage: 19.59
@@ -23252,17 +23359,12 @@ player:
     z: 1.05
 - character_energy:
     binding: 1237.97
-    store: 134.9
-    time: 6.35
+    store: 0.0
+    time: 6.5001
 - character_energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.3501
-- position:
-    time: 6.1221
-    x: 0.0
-    y: 37.6977
-    z: 1.0276
+    store: 134.0
+    time: 6.649
 - position:
     time: 6.2
     x: 0.0
@@ -23283,15 +23385,6 @@ player:
     x: 0.0
     y: 36.2761
     z: 1.0
-- velocity:
-    time: 6.05
-    x: 0.0
-    y: -3.3805
-    z: 0.7358
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 6.499
 - position:
     time: 6.65
     x: 0.0
@@ -23302,6 +23395,15 @@ player:
     x: 0.0
     y: -3.3805
     z: 0.0
+- character_energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.65
+- position:
+    time: 6.8
+    x: 0.0
+    y: 35.2203
+    z: 1.0
 - velocity:
     time: 6.2001
     x: 0.0
@@ -23317,6 +23419,11 @@ player:
     x: 0.0
     y: -3.6981
     z: 0.7358
+- velocity:
+    time: 6.65
+    x: 0.0
+    y: -3.3408
+    z: 0.7358
 - collision:
     body_part: hand
     damage: 55.03
@@ -23328,31 +23435,26 @@ player:
     z: 1.35
 - character_energy:
     binding: 1237.97
-    store: 134.9
-    time: 6.5
+    store: 0.0
+    time: 6.6501
 - character_energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.5001
-- position:
-    time: 6.8
-    x: 0.0
-    y: 35.2203
-    z: 1.0
+    store: 134.0
+    time: 6.799
 - position:
     time: 6.95
     x: 0.0
     y: 34.7792
     z: 1.0
+- position:
+    time: 7.1
+    x: 0.0
+    y: 34.4078
+    z: 1.0
 - character_energy:
     binding: 1237.97
-    store: 134.0
-    time: 6.649
-- velocity:
-    time: 6.65
-    x: 0.0
-    y: -3.3408
-    z: 0.7358
+    store: 134.9
+    time: 6.8
 - velocity:
     time: 6.8
     x: 0.0
@@ -23363,42 +23465,47 @@ player:
     x: 0.0
     y: -2.4761
     z: 0.7358
-- character_energy:
-    binding: 1237.97
-    store: 134.9
-    time: 6.65
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 6.6501
-- position:
-    time: 7.1
-    x: 0.0
-    y: 34.4078
-    z: 1.0
-- position:
-    time: 7.25
-    x: 0.0
-    y: 34.1225
-    z: 1.0
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 6.799
-- character_energy:
-    binding: 1237.97
-    store: 134.9
-    time: 6.8
 - velocity:
     time: 7.1
     x: 0.0
     y: -1.9017
     z: 0.7358
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.8001
+- character_energy:
+    binding: 1237.97
+    store: 134.0
+    time: 6.949
+- position:
+    time: 7.25
+    x: 0.0
+    y: 34.1225
+    z: 1.0
+- position:
+    time: 7.4
+    x: 0.0
+    y: 33.9651
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 134.9
+    time: 6.95
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 6.9501
 - velocity:
     time: 7.25
     x: 0.0
     y: -1.0495
     z: 0.7358
+- velocity:
+    time: 7.4
+    x: 0.0
+    y: -1.0495
+    z: 0.0
 - collision:
     body_part: shin
     damage: 13.84
@@ -23410,62 +23517,31 @@ player:
     z: 0.45
 - character_energy:
     binding: 1237.97
-    store: 0.0
-    time: 6.8001
-- position:
-    time: 7.4
-    x: 0.0
-    y: 33.9651
-    z: 1.0
+    store: 134.0
+    time: 7.099
 - position:
     time: 7.4001
     x: 0.0
     y: 33.9651
     z: 1.0
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 6.949
-- character_energy:
-    binding: 1237.97
-    store: 134.9
-    time: 6.95
-- velocity:
-    time: 7.4
-    x: 0.0
-    y: -1.0495
-    z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 6.9501
 - position:
     time: 203.1098
     x: 0.0
     y: 33.9651
     z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 134.9
+    time: 7.1
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 7.1001
 - velocity:
     time: 7.4001
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 7.099
-- character_energy:
-    binding: 1237.97
-    store: 134.9
-    time: 7.1
-- velocity:
-    time: 203.1098
-    x: 0.4399
-    y: -1.3291
-    z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 7.1001
 - character_energy:
     binding: 1237.97
     store: 134.0
@@ -23475,24 +23551,24 @@ player:
     x: 7.6
     y: 11.0
     z: 1.0
+- velocity:
+    time: 203.1098
+    x: 0.4399
+    y: -1.3291
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 134.9
     time: 7.25
-- position:
-    time: 232.9336
-    x: -6.975
-    y: 1.2
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 7.2501
 - velocity:
     time: 220.3884
     x: -1.1618
     y: -0.7812
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 7.2501
 - character_energy:
     binding: 1237.97
     store: 134.0
@@ -23501,15 +23577,25 @@ player:
     binding: 1237.97
     store: 134.9
     time: 7.4
+- position:
+    time: 232.9336
+    x: -6.975
+    y: 1.2
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 73.3
+    time: 7.4001
+- position:
+    time: 264.5379
+    x: -6.975
+    y: 1.2
+    z: 1.0
 - velocity:
     time: 232.9336
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 73.3
-    time: 7.4001
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23522,15 +23608,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 15.4001
+- velocity:
+    time: 264.5379
+    x: -0.305
+    y: 1.3664
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 17.6223
-- position:
-    time: 264.5379
-    x: -6.975
-    y: 1.2
-    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23543,15 +23629,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 23.6
-- velocity:
-    time: 264.5379
-    x: -0.305
-    y: 1.3664
-    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 28.7112
+- position:
+    time: 290.3958
+    x: -0.5
+    y: 32.5
+    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23564,15 +23650,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 33.3336
+- velocity:
+    time: 290.3958
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 33.5337
-- position:
-    time: 290.3958
-    x: -0.5
-    y: 32.5
-    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23585,15 +23671,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 39.3115
-- velocity:
-    time: 290.3958
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 80.2005
+- position:
+    time: 297.3958
+    x: -0.5
+    y: 32.5
+    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23606,15 +23692,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 81.1998
+- velocity:
+    time: 297.3958
+    x: 0.1546
+    y: 1.3914
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 81.2398
-- position:
-    time: 297.3958
-    x: -0.5
-    y: 32.5
-    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23627,15 +23713,15 @@ player:
     binding: 1237.97
     store: 300.0
     time: 124.7163
-- velocity:
-    time: 297.3958
-    x: 0.1546
-    y: 1.3914
-    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
     time: 124.7165
+- position:
+    time: 300.6299
+    x: 0.0
+    y: 37.0
+    z: 1.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -23648,19 +23734,6 @@ player:
     binding: 1237.97
     store: 300.0
     time: 124.7169
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 124.7171
-- position:
-    time: 300.6299
-    x: 0.0
-    y: 37.0
-    z: 1.0
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 124.7173
 - velocity:
     time: 300.6299
     x: 0.0
@@ -23669,7 +23742,41 @@ player:
 - character_energy:
     binding: 1237.97
     store: 300.0
+    time: 124.7171
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 124.7173
+- character_energy:
+    binding: 1237.97
+    store: 300.0
     time: 203.1095
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 322.4948
+- character_energy:
+    binding: 1237.97
+    store: 199.8
+    time: 322.4958
+- position:
+    time: 322.4958
+    x: 0.0
+    y: 37.0
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 322.4948
+- velocity:
+    time: 322.4958
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- character_energy:
+    binding: 1237.97
+    store: 499.8
+    time: 322.4958
 player_check_in_1:
 - object:
     type: event
@@ -28158,14 +28265,59 @@ player_check_in_61:
 - event:
     duration: 25.1
     start_time: 297.39579999999995
+- outcome:
+    progress: complete
+    value: 'World 322.4958 s: the second bout begins. The player, at the south mark
+      (x 0, y 37.0000), sets off north toward Anhes, shield raised on the left arm,
+      cane at the ready in the right hand. Jump movement, cautious approach, low cruise
+      speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
+      Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
+      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
+      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
+      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
+- outcome:
+    progress: complete
+    value: 'World 322.4958 s: the second bout begins. The player, at the south mark
+      (x 0, y 37.0000), sets off north toward Anhes, shield raised on the left arm,
+      cane at the ready in the right hand. Jump movement, cautious approach, low cruise
+      speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
+      Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
+      have 600 J stores in this bout). While the player keeps on, each touchdown costs
+      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
+      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
+      mark, facing the player.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 322.4958
+- pending_resolution:
+    answers: '["I start walking towards Anhes, shield raised, cane at the ready. I
+      put in just enough energy to get to walking speed, using jump movement with
+      a low cruise speed (1.4 m/s). My plan is to walk up to him until in striking
+      distance for my cane."]'
+    is_checkpoint: false
+    time: 322.4958
+- pending_resolution:
+    answers: '["I start walking towards Anhes, shield raised, cane at the ready. I
+      put in just enough energy to get to walking speed, using jump movement with
+      a low cruise speed (1.4 m/s). My plan is to walk up to him until in striking
+      distance for my cane.", "player_check_in_61 resolved: the player sets off north
+      at 1.4 m/s in 0.15 s hops; rows written."]'
+    is_checkpoint: false
+    time: 322.4958
+- event_state:
+    time: 297.39579999999995
+    value: planned
 - object:
     type: event
 - description:
     time: 297.39579999999995
     value: 'player''s check-in 61: player takes in the surroundings and may act.'
 - event_state:
-    time: 297.39579999999995
-    value: planned
+    time: 322.4958
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -28582,6 +28734,7 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 322.4958
 - world_clock: 295.61519999999996
 - world_clock: 294.39579999999995
 - world_clock: 297.6449999999999

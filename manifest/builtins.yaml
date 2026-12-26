@@ -92,7 +92,8 @@ speech:
         current, so start_time is not flagged time_dimension. A chat line
         reaches everyone within earshot (20 m, strict) at start_time; a
         whisper (type whisper) reaches only the recipients its heard_by
-        names, each within earshot, and no one else, however close.
+        names, each within earshot, and no one else, however close; a
+        shout (type shout) reaches everyone strictly within 100 m.
     - component_type
     - field:
         start_time:
@@ -117,8 +118,9 @@ speech:
             nullable: true
         heard_by:
             description: Space-separated aliases of the entities within
-                earshot who heard it. Empty when not recorded (a chat line
-                then reaches whoever is in earshot). For a whisper, its
+                earshot (for a shout, within 100 m) who heard it. Empty
+                when not recorded (a chat line then reaches whoever is in
+                earshot, a shout whoever is within 100 m). For a whisper, its
                 recipients (each within earshot) plus the speaker; no one
                 else hears it.
             type: str
@@ -127,11 +129,13 @@ speech:
             description: What kind of speech this is. "chat" (the default)
                 is the open proximity chat or a line said aloud, heard by
                 everyone in earshot; "whisper" is a direct message heard
-                only by those its heard_by names.
+                only by those its heard_by names; "shout" is heard by
+                everyone strictly within 100 m.
             type: str
             range:
                 - chat
                 - whisper
+                - shout
             default: chat
         thread:
             description: The text-chat thread (its topic) the message is in.
@@ -676,6 +680,33 @@ event_components:
                 type: float
                 nullable: true
                 units: seconds
+            woken_by_speech:
+                description: On a check-in the news sweep scheduled, true
+                    when only other gods' speech reached the character.
+                type: bool
+                nullable: true
+            seen:
+                description: True when the check-in carried on with no
+                    model call; what had reached the character is still
+                    taken in (it counts as its last choice for news, not
+                    for superseding a wake check-in).
+                type: bool
+                nullable: true
+            arrival:
+                description: "True on a long action's end check-in
+                    (a continue line with a delay, e.g. a walk's arrival); the
+                    model is always called there, even if the character
+                    chose in between."
+                type: bool
+                nullable: true
+            speech_only:
+                description: On the chose row, true when the model was
+                    called only for other gods' speech. Such calls are
+                    capped at MAX_GOD_WAKES_PER_ADVANCE between player
+                    check-ins (story_simulator.character); past the cap
+                    the check-in carries on with no call.
+                type: bool
+                nullable: true
     pending_resolution:
         - description: >
             Internal bookkeeping for a turn paused mid-resolution, keyed to

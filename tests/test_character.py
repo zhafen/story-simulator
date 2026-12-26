@@ -328,14 +328,15 @@ def _chose(registrar, alias, start, duration, sight=_ALL_IN_SIGHT):
 """})
 
 
-def _check_in(registrar, alias, who, start, duration, wake=False):
-    """A planned check-in of `who`, optionally a wake (asked-for) one.
+def _check_in(registrar, alias, who, start, duration, wake=False, arrival=False):
+    """A planned check-in of `who`, optionally a wake (asked-for) one, or a long action's end.
 
     Components
     ----------
     - how_parent: story_sim_judgment_tests
     """
-    extra = "\n    - check_in_attention:\n        wake: true" if wake else ""
+    extra = "\n    - check_in_attention:\n        wake: true" if wake or arrival else ""
+    extra += "\n        arrival: true" if arrival else ""
     registrar.update(yaml_strings={SOURCE_KEY: f"""
 {alias}:
     - object:
@@ -603,7 +604,7 @@ def test_speech_mid_walk_interrupts_it(registrar, fake_llm):
     with pytest.raises(NeedsExternalInput):
         asyncio.run(core.process_event(registrar, interrupt, TurnReplay(), session))
     assert len(fake_llm) == 1 and "Wait, Owzek." in fake_llm[0]["prompt"]
-    # Having chosen again, the old arrival check-in is no longer forced.
+    # Having chosen again, a plain wake check-in is no longer forced.
     assert not character.wants_call(registrar, "owzek", "owzek_check_in_6", 48.2)
 
 
@@ -692,6 +693,201 @@ dolris_check_in_1:
     registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 25.0\n        text: Dolris!\n        heard_by: dolris\n"})
     (alias,) = core.schedule_news_check_ins(registrar, session, 25.0)
     assert character._event_ends(registrar)[alias][0] == 25.0
+
+
+@pytest.mark.parametrize(("x", "expected"), [(34.0, True), (120.0, False)])
+def test_a_shout_reaches_everyone_within_100_m(x, expected):
+    """A shout (type shout) reaches anyone strictly within SHOUT_RANGE_M, far past chat's earshot.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    positions = {"player": (0.0, 0.0, 0.0), "dolris": (x, 0.0, 0.0)}
+    assert character._hears({"alias": "player", "type": "shout"}, "dolris", positions) is expected
+    assert character._hears({"alias": "player", "type": "chat"}, "dolris", positions) is False
+
+
+def test_a_shout_is_news_and_marked_as_shouted_in_the_prompt(registrar):
+    """A god 34 m off gets a check-in for a shout, sees it marked shouted, and is told how to shout.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["dolris"])
+    _chose(registrar, "dolris_check_in_1", 20.0, 0.2)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+player:
+    - position: {x: 0.0, y: 0.0, z: 0.0}
+    - speech:
+        start_time: 25.0
+        text: Dolris, Instes, please come watch the bout.
+        type: shout
+dolris:
+    - position: {x: 34.0, y: 0.0, z: 0.0}
+"""})
+    assert "player said something" in character.news(registrar, "dolris", 25.0, inclusive=True)
+    (alias,) = core.schedule_news_check_ins(registrar, session, 25.0)
+    prompt = character.build_prompt(registrar, session, "dolris", alias, 25.2)
+    assert 'player shouted: "Dolris, Instes, please come watch the bout."' in prompt
+    assert "shout:" in prompt
+
+
+def _say(registrar, who, t, text, thread="main"):
+    """Record a chat line of `who` at `t` in `thread`.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: f"{who}:\n    - speech:\n        start_time: {t}\n        text: '{text}'\n        thread: {thread}\n"})
+
+
+def test_two_gods_chatting_stop_after_one_reply_each(registrar):
+    """A god that has already answered an exchange is not woken by the next
+    plain line in it; a question, its name, everyone, the player or a shout
+    still wake it.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _chose(registrar, "anhes_check_in_2", 10.0, 0.1, sight="dolris instes owzek player")
+    _say(registrar, "owzek", 10.2, "Say when.")
+    assert character.news(registrar, "anhes", 10.3) == ["owzek said something"]
+    _chose(registrar, "anhes_check_in_3", 10.3, 0.1, sight="dolris instes owzek player")
+    _say(registrar, "anhes", 10.4, "When the player is ready.")
+    assert character.news(registrar, "owzek", 10.5) == []  # owzek already answered
+    _chose(registrar, "owzek_check_in_3", 10.5, 0.1)
+    _say(registrar, "owzek", 10.6, "Fair enough.")
+    assert character.news(registrar, "anhes", 10.7) == []  # one reply each, then quiet
+    _say(registrar, "anhes", 10.8, "Are you ready?")
+    assert character.news(registrar, "owzek", 10.9) == ["anhes said something"]
+    _chose(registrar, "owzek_check_in_4", 10.9, 0.1)
+    _say(registrar, "owzek", 11.0, "Nearly.")
+    _say(registrar, "anhes", 11.1, "Good.")
+    assert character.news(registrar, "owzek", 11.2) == []
+    _say(registrar, "anhes", 11.3, "Owzek, hold the cord.")
+    assert character.news(registrar, "owzek", 11.4) == ["anhes said something"]
+    _chose(registrar, "owzek_check_in_5", 11.4, 0.1)
+    _say(registrar, "owzek", 11.5, "Held.")
+    _say(registrar, "anhes", 11.6, "Fine, everyone.")
+    assert character.news(registrar, "owzek", 11.7) == ["anhes said something"]
+    _chose(registrar, "owzek_check_in_6", 11.7, 0.1)
+    _say(registrar, "owzek", 11.8, "Yes.")
+    _say(registrar, "player", 11.9, "Begin when you like.")
+    assert character.news(registrar, "owzek", 12.0) == ["player said something"]
+    _chose(registrar, "owzek_check_in_7", 12.0, 0.1)
+    _say(registrar, "owzek", 12.1, "We begin.")
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 12.2\n        text: Now.\n        thread: main\n        type: shout\n"})
+    assert character.news(registrar, "owzek", 12.3) == ["anhes said something"]
+
+
+def test_god_speech_wakes_are_capped_between_player_check_ins(registrar, fake_llm, monkeypatch):
+    """After MAX_GOD_WAKES_PER_ADVANCE calls woken only by other gods' speech
+    since the last player check-in, another such check-in carries on with no
+    call and says so; a contact or the player's line is never capped.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setattr(character, "MAX_GOD_WAKES_PER_ADVANCE", 2)
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    choices = []
+    for n, t in enumerate((11.0, 12.0, 13.0), start=3):
+        _say(registrar, "anhes", t, f"Ready, round {n}?")
+        _check_in(registrar, f"owzek_check_in_{n}", "owzek", t, 0.2)
+        choices.append(asyncio.run(character.choose(
+            registrar, session, "owzek", f"owzek_check_in_{n}", t + 0.2, TurnReplay())))
+    assert len(fake_llm) == 2
+    assert choices[2] == character.CAPPED and "cap" in character.CAPPED
+    registrar.update(yaml_strings={SOURCE_KEY: "owzek:\n    - collision:\n        time: 14.0\n        other: anhes\n"})
+    _check_in(registrar, "owzek_check_in_6", "owzek", 14.0, 0.2)
+    asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_6", 14.2, TurnReplay()))
+    assert len(fake_llm) == 3
+    _say(registrar, "anhes", 15.0, "Again?")
+    _check_in(registrar, "owzek_check_in_7", "owzek", 15.0, 0.2)
+    assert asyncio.run(character.choose(
+        registrar, session, "owzek", "owzek_check_in_7", 15.2, TurnReplay())) == character.CAPPED
+    _say(registrar, "player", 16.0, "Begin.")
+    _check_in(registrar, "owzek_check_in_8", "owzek", 16.0, 0.2)
+    asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_8", 16.2, TurnReplay()))
+    assert len(fake_llm) == 4
+    # A completed player check-in starts a new count.
+    registrar.update(yaml_strings={SOURCE_KEY: """
+player_check_in_2:
+    - object:
+        type: event
+    - event:
+        start_time: 16.5
+        duration: 0.1
+    - event_state:
+        value: complete
+    - involved_entity: player
+"""})
+    _say(registrar, "anhes", 17.0, "Now?")
+    _check_in(registrar, "owzek_check_in_9", "owzek", 17.0, 0.2)
+    asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_9", 17.2, TurnReplay()))
+    assert len(fake_llm) == 5
+
+
+def test_an_arrival_always_wakes_the_god_even_after_a_choice_mid_walk(registrar, fake_llm):
+    """A long action's end check-in (continue in N s) calls the model at the
+    arrival even when the god chose again mid-walk; so does its walk event ending.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _check_in(registrar, "owzek_check_in_5", "owzek", 20.0, 0.2)
+    replay = TurnReplay(answers=["I walk to the ground.", "Owzek sets off.", "continue: owzek in 28 s"])
+    asyncio.run(core.process_event(registrar, "owzek_check_in_5", replay, session))
+    (arrival,) = _pending_check_ins(registrar, "owzek", after=20.1)
+    assert character._attention(registrar)[arrival].get("arrival")
+    _chose(registrar, "owzek_check_in_9", 25.0, 0.2)  # a choice mid-walk
+    assert character.wants_call(registrar, "owzek", arrival, 48.2)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+owzek_walk:
+    - object:
+        type: event
+    - event:
+        start_time: 20.2
+        duration: 28.0
+    - event_state:
+        value: in_progress
+    - involved_entity: owzek
+"""})
+    assert character.news(registrar, "owzek", 48.2, inclusive=True) == ["owzek_walk ended"]
+
+
+def test_a_no_call_check_in_marks_its_input_seen(registrar, fake_llm, monkeypatch):
+    """A check-in that carries on without a call (here, past the god-speech cap)
+    still marks what reached the god as seen, so it doesn't wake it again.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setattr(character, "MAX_GOD_WAKES_PER_ADVANCE", 0)
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 10.0, 0.1)
+    _say(registrar, "anhes", 11.0, "Ready?")
+    _check_in(registrar, "owzek_check_in_3", "owzek", 11.0, 0.2)
+    resolved, _ = asyncio.run(core.process_event(registrar, "owzek_check_in_3", TurnReplay(), session))
+    assert resolved == character.CAPPED and fake_llm == []
+    assert character.news(registrar, "owzek", 11.5, inclusive=True) == []
+    assert core.schedule_news_check_ins(registrar, session, 11.5) == []
+    _check_in(registrar, "owzek_check_in_4", "owzek", 12.0, 0.2, wake=True)  # a continue still wakes it
+    assert character.wants_call(registrar, "owzek", "owzek_check_in_4", 12.2)
 
 
 def test_persona_card_shows_every_quirk(registrar):

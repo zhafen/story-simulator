@@ -99,6 +99,18 @@ def test_the_template_styles_whispers_and_gives_them_no_scene_bubble():
     assert "if(c.whisper)continue;" in page
 
 
+def test_a_shout_is_marked_and_gets_a_bolder_bubble():
+    """A type shout row is marked shout; Chat and the scene's bubbles give it a bolder style."""
+    history = {"player": [{"speech": {"start_time": 1.0, "text": "Come watch!", "duration": None, "type": "shout",
+                                      "heard_by": "dolris instes"}}]}
+    (line,) = chat_lines(history, WORLD, NAMES)
+    assert line["shout"] is True and "to" not in line
+    assert player_view([line], NAMES) == [line]
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    assert ".bub.shout{" in page and "(c.shout?' shout':'')" in page
+    assert ".sb.shout{" in page and "b.classList.toggle('shout',!!c.shout)" in page
+
+
 def test_a_long_line_is_still_read_from_the_prose():
     """A line of hundreds of characters (the player's 184-syllable opening) is not dropped by the fallback scraper."""
     words = "Hello. " + "We need a space to keep track of it all, and a place for it. " * 12

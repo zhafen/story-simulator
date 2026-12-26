@@ -105,7 +105,9 @@ class TestDeterministicWalkthrough:
             f"thread, type -- see view_entity('speech'). A whisper (a "
             f"character's line 'whisper <alias>: \"...\"') is a speech row "
             f"with type whisper and heard_by its speaker plus the named "
-            f"recipients within 20 m; no one else hears it."
+            f"recipients within 20 m; no one else hears it. A shout (a "
+            f"character's line 'shout: \"...\"') is a speech row with "
+            f"type shout and heard_by everyone strictly within 100 m."
         )
 
     def _plan_prompt(self, alias: str) -> str:

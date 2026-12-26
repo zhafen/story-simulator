@@ -266,6 +266,8 @@ def schedule_next_check_in(
     wake: bool = False,
     stamp: float | None = None,
     heard_through: float | None = None,
+    woken_by_speech: bool = False,
+    arrival: bool = False,
 ) -> str:
     """Give `who` a timed check-in: start_time `now`, duration drawn from U[min, max].
 
@@ -279,7 +281,10 @@ def schedule_next_check_in(
     registrar stamped at `stamp`, else the world's current time;
     `heard_through` (a news check-in for speech stamped after `now`) is
     kept on its check_in_attention row so that speech is not news again
-    once `who` has chosen there. Returns the alias.
+    once `who` has chosen there; `woken_by_speech` marks a news check-in
+    made for other gods' speech alone (see `character.MAX_GOD_WAKES_PER_ADVANCE`).
+    `arrival` marks a long action's end (`continue: <who> in N s`): the
+    model is called there even if `who` chose in between. Returns the alias.
 
     Components
     ----------
@@ -312,6 +317,10 @@ def schedule_next_check_in(
         attention = {"wake": True}
         if heard_through is not None:
             attention["heard_through"] = float(heard_through)
+        if woken_by_speech:
+            attention["woken_by_speech"] = True
+        if arrival:
+            attention["arrival"] = True
         rows.append({"check_in_attention": attention})
     stamp_at = _next_time_stamp(registrar) if stamp is None else float(stamp)
     _update_and_export(registrar, yaml.safe_dump({alias: rows}, sort_keys=False), time=stamp_at)
@@ -469,6 +478,7 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
             heard = character.latest_heard(registrar, who)
             created.append(schedule_next_check_in(
                 registrar, who, now, wake=True, stamp=now, heard_through=heard if heard > now else None,
+                woken_by_speech=character._speech_only(registrar, "", found),
             ))
     return created
 
@@ -788,7 +798,9 @@ async def resolve_event(
             f"thread, type -- see view_entity('speech'). A whisper (a "
             f"character's line 'whisper <alias>: \"...\"') is a speech row "
             f"with type whisper and heard_by its speaker plus the named "
-            f"recipients within 20 m; no one else hears it."
+            f"recipients within 20 m; no one else hears it. A shout (a "
+            f"character's line 'shout: \"...\"') is a speech row with "
+            f"type shout and heard_by everyone strictly within 100 m."
             f"{chosen}"
         ),
         origin="resolve_event",
@@ -861,7 +873,7 @@ async def process_event(
     A check-in first asks its character's own choice (`character.choose`:
     the player pauses for input, a model-driven god answers through one
     tool-less call, but only when something new has reached it or the
-    check-in was asked for -- otherwise `character.CARRIES_ON`, and the
+    check-in was asked for -- otherwise `character.CARRIES_ON` (or `character.CAPPED`, past the cap on god-speech wakes, noted in its outcome), and the
     check-in completes here with no resolve, no plan and no next check-in),
     handed to resolve; a `continue: <itself>[ in N s]` line in that choice
     asks for its next check-in like one in plan's answer.
@@ -892,11 +904,17 @@ async def process_event(
             registrar, session, m["who"], alias, end_time, replay,
             write=lambda text: _update_and_export(registrar, text, time=_next_time_stamp(registrar)),
         )
-    if choice == character.CARRIES_ON:
-        # Nothing new reached this god: no resolve, no plan, no next check-in on its account.
+    if choice in (character.CARRIES_ON, character.CAPPED):
+        # Nothing new reached this god (or only god speech past the cap): no resolve,
+        # no plan, no next check-in on its account.
+        why = (
+            f"woken only by other gods' speech after {character.MAX_GOD_WAKES_PER_ADVANCE} such "
+            "wakes since the last player check-in (the cap), so no model call"
+            if choice == character.CAPPED else "nothing new reached them"
+        )
         _update_and_export(registrar, yaml.safe_dump({alias: [
             {"event_state": {"value": "complete"}},
-            {"outcome": {"value": f"{m['who']} carries on; nothing new reached them."}},
+            {"outcome": {"value": f"{m['who']} carries on; {why}."}},
         ]}, sort_keys=False), time=_next_time_stamp(registrar))
         resolve_narration, plan_narration = choice, ""
         requests: dict[str, float | None] = {}
@@ -911,7 +929,9 @@ async def process_event(
             requests.setdefault(who, delay)
     # Asked for (the chooser's own line, or a long action's end): the model is called there.
     created = [
-        schedule_next_check_in(registrar, who, end_time, duration=delay, wake=who in own or delay is not None)
+        schedule_next_check_in(
+            registrar, who, end_time, duration=delay, wake=who in own or delay is not None, arrival=delay is not None,
+        )
         for who, delay in requests.items()
         if registrar.get_entity_id(who) is not None
     ]

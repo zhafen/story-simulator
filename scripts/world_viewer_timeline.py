@@ -160,7 +160,8 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
 
     A row's owner is its speaker; a row with no duration is a text-chat
     message (`chat`, its thread as `topic`), lasting no time; a row of
-    type whisper gets its recipients (heard_by but the speaker) as `to`.
+    type whisper gets its recipients (heard_by but the speaker) as `to`;
+    one of type shout gets `shout` set.
 
     Components
     ----------
@@ -182,6 +183,8 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
                 line["topic"] = sp["thread"]
             if sp.get("type") == "whisper":
                 line["to"] = [a for a in str(sp.get("heard_by") or "").split() if a != who]
+            elif sp.get("type") == "shout":
+                line["shout"] = True
             out.append(line)
     if not out:
         return speech_lines(history, world, names, bout_start)

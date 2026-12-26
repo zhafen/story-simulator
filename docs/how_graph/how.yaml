@@ -137,12 +137,33 @@ story_sim_equipment_upgrades:
           value: How does the player get better gear?
           status: open
 
+story_sim_npcs:
+    - description: The people and creatures of the world that no human plays, from small enemies to whole populations.
+    - how: How do non-player characters work?
+    - how_parent: story_sim_agent_play
+
 story_sim_minor_foes:
     - description: Minor opponents the player meets on an adventure, simpler than the gods. Open, no solution yet.
     - how: How do small enemy NPCs work?
-    - how_parent: story_sim_agent_play
+    - how_parent: story_sim_npcs
     - question:
           value: How do small enemy NPCs work?
+          status: open
+
+story_sim_character_drives:
+    - description: What NPCs want and why they act. Open, no solution yet.
+    - how: How are NPCs motivated?
+    - how_parent: story_sim_npcs
+    - question:
+          value: How are NPCs motivated?
+          status: open
+
+story_sim_crowds:
+    - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.
+    - how: How are NPCs simulated en masse?
+    - how_parent: story_sim_npcs
+    - question:
+          value: How are NPCs simulated en masse?
           status: open
 
 story_sim_ai_game_master_interface:
@@ -161,6 +182,14 @@ story_sim_world_state:
     - description: A typed, Postgres-backed registry with full history, not the model's context.
     - how: How is the world remembered consistently?
     - how_parent: story_sim_function
+
+story_sim_setting_creation:
+    - description: Making the places, people and things an adventure happens in. Open, no solution yet.
+    - how: How is the world built?
+    - how_parent: story_sim_function
+    - question:
+          value: How is the world built?
+          status: open
 
 story_sim_event_driven_simulation:
     - description: Pop the soonest event, resolve it, plan what follows; pause when only the host can answer.

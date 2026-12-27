@@ -18968,9 +18968,18 @@ instes_check_in_105:
     arrival: true
     wake: true
 instes_check_in_106:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.1646
     start_time: 546.8601
+- pending_resolution:
+    answers: '["I stand at the frame''s edge, trowel loose in my right hand, and wait
+      out the last of my sentence.\n\ncontinue: instes in 8.0 s"]'
+    is_checkpoint: false
+    time: 547.0246999999999
 - object:
     type: event
 - description:
@@ -37856,17 +37865,50 @@ player_check_in_110:
 - event:
     duration: 20.4599
     start_time: 526.4002999999999
+- outcome:
+    progress: complete
+    value: 'World 546.8602 s: the player''s message to Instes has just gone out. They
+      stay on their mark at (0, 37), cane in the right hand and shield on the left
+      arm, and wait for her to answer it.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 546.8601999999998
+- pending_resolution:
+    answers: '["I wait at my mark until Instes answers my message."]'
+    is_checkpoint: false
+    time: 546.8601999999998
+- pending_resolution:
+    answers: '["I wait at my mark until Instes answers my message.", "resolved; rows
+      written."]'
+    is_checkpoint: false
+    time: 546.8601999999998
+- event_state:
+    time: 526.4002999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 526.4002999999999
     value: 'player''s check-in 110: player takes in the surroundings and may act.'
 - event_state:
-    time: 526.4002999999999
+    time: 546.8601999999998
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_111:
+- event:
+    duration: 30.0
+    start_time: 546.8601999999998
+- object:
+    type: event
+- description:
+    time: 546.8601999999998
+    value: 'player''s check-in 111: player takes in the surroundings and may act.'
+- event_state:
+    time: 546.8601999999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -44307,8 +44349,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -44318,8 +44360,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -44336,8 +44378,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -44385,6 +44427,7 @@ simulation_clock:
 - world_clock: 512.2174
 - world_clock: 481.3456
 - world_clock: 494.4396
+- world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
 - world_clock: 490.4595

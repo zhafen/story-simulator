@@ -5737,8 +5737,20 @@ anhes_check_in_90:
       stiffness k times energy, guard against strike; steel is far stiffer than a
       bare arm. You may act, wait or say something; name how much energy you use.'
 anhes_check_in_91:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - object:
     type: event
+- pending_resolution:
+    answers: '["I keep my eyes on the player''s cane wrist and shield arm, and my
+      fingers on the cord.\n\n\"Five links and the tally closed, Owzek \u2014 I have
+      tied nothing to it since the last knot, and I tie nothing now. Player, the sand
+      is between us and I am standing where my feet are; the cord is whole, and it
+      is still your move to make.\"\n\ncontinue: anhes in 1 s"]'
+    is_checkpoint: false
+    time: 479.6932
 - event:
     duration: 0.5
     start_time: 479.1932
@@ -27333,11 +27345,12 @@ simulation_clock:
 - world_clock: 330.839
 - world_clock: 326.47189999999995
 - world_clock: 437.0931999999998
+- world_clock: 479.6932
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 327.2266999999999
 - world_clock: 328.36209999999994
 - world_clock: 328.50079999999997
@@ -27360,8 +27373,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27390,8 +27403,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

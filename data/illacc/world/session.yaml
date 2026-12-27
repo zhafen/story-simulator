@@ -462,6 +462,13 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 328.3404
+    text: Noted, and nothing cut before the bout ends. The cord is whole in my hand;
+      when the bout is paid, the worn stretches go to you as they are.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 327.7736
     text: Instes — noted, the whole cord when the bout is done. Player — I'm braking,
       not swinging; give me your wrist or let us step apart and start clean.
@@ -534,6 +541,11 @@ anhes:
     x: 0.0
     y: 43.309
     z: 1.1
+- position:
+    time: 328.3404
+    x: 0.0
+    y: 46.9001
+    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -543,6 +555,15 @@ anhes:
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
     type: chat
+- velocity:
+    time: 328.3404
+    x: 0.0
+    y: 0.82
+    z: 0.0
+- character_energy:
+    binding: 510.3
+    store: 600.0
+    time: 328.3404
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -550,11 +571,6 @@ anhes:
       — I will not need you to step in.
     thread: main
     type: chat
-- position:
-    time: 328.2332
-    x: 0.0
-    y: 46.7764
-    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
@@ -569,15 +585,6 @@ anhes:
       so am I. Whenever you would have us begin, say the word and I will throw.
     thread: main
     type: chat
-- velocity:
-    time: 328.2332
-    x: 0.0
-    y: 1.49
-    z: 0.0
-- character_energy:
-    binding: 510.3
-    store: 522.5
-    time: 328.2332
 - speech:
     heard_by: player owzek
     start_time: 291.4971
@@ -4369,19 +4376,57 @@ anhes_check_in_62:
 - check_in_attention:
     wake: true
 anhes_check_in_63:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1577
     start_time: 328.18269999999995
+- outcome:
+    progress: complete
+    value: 'World 328.3404 s, at (0, 46.9001), still braking toward the lip at 0.82
+      m/s: Anhes follows the player with his eyes as they pull away. His right hand
+      keeps the loop of cord whole and still at his side; his left hand curls and
+      opens once. He holds his ground. He sends in the main thread (proximity text
+      chat, 20 m): "Noted, and nothing cut before the bout ends. The cord is whole
+      in my hand; when the bout is paid, the worn stretches go to you as they are."
+      It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["My eyes follow the player''s back as they pull away. My right hand
+      keeps the loop of cord whole and still at my side; my left hand curls and opens
+      once where the shield stung it. I hold my ground at the lip and send: \"Noted,
+      and nothing cut before the bout ends. The cord is whole in my hand; when the
+      bout is paid, the worn stretches go to you as they are.\"\n\ncontinue: anhes
+      in 1 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 328.34039999999993
+- event_state:
+    time: 328.34039999999993
+    value: complete
 - object:
     type: event
 - description:
     time: 328.18269999999995
     value: 'anhes''s check-in 63: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_64:
+- event:
+    duration: 1.0
+    start_time: 328.34039999999993
+- object:
+    type: event
+- description:
+    time: 328.34039999999993
+    value: 'anhes''s check-in 64: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 328.18269999999995
+    time: 328.34039999999993
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_7:
 - object:
@@ -11850,22 +11895,54 @@ instes_check_in_56:
     arrival: true
     wake: true
 instes_check_in_57:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.1794
     start_time: 328.18269999999995
+- outcome:
+    progress: complete
+    value: Instes stays where she is at the edge of the ground, trowel ready, and
+      watches the bout. She sends nothing.
+- pending_resolution:
+    answers: '["Held, and nothing cut \u2014 that is all I asked of it. I stay where
+      I am at the edge of the ground, trowel ready, and watch the bout to its end.
+      Whatever worn stretches come to me, I''ll carry them to the salvage yard and
+      gnaw them into the next ring of beams.\n\ncontinue: instes", "resolved; rows
+      written."]'
+    is_checkpoint: false
+    time: 328.36209999999994
+- event_state:
+    time: 328.36209999999994
+    value: complete
 - object:
     type: event
 - description:
     time: 328.18269999999995
     value: 'instes''s check-in 57: instes takes in the surroundings and may act.'
-- event_state:
-    time: 328.18269999999995
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     heard_through: 328.1827
     wake: true
     woken_by_speech: true
+instes_check_in_58:
+- event:
+    duration: 1.0
+    start_time: 328.36209999999994
+- object:
+    type: event
+- description:
+    time: 328.36209999999994
+    value: 'instes''s check-in 58: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.36209999999994
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_6:
 - object:
     type: event
@@ -18212,14 +18289,19 @@ player:
     y: 43.934
     z: 1.05
 - position:
-    time: 328.2332
+    time: 328.3832
     x: 0.0
-    y: 46.2302
+    y: 45.8717
     z: 1.0
+- velocity:
+    time: 328.2333
+    x: 0.0
+    y: -2.39
+    z: 0.0
 - character_energy:
     binding: 1237.97
-    store: 287.9
-    time: 328.2332
+    store: 114.7
+    time: 328.3832
 - collision:
     body_part: shield
     damage: 0.0
@@ -18238,11 +18320,6 @@ player:
     x: 0.0
     y: 42.611
     z: 1.05
-- velocity:
-    time: 327.6132
-    x: 0.0
-    y: 1.19
-    z: 0.0
 - collision:
     body_part: cane
     damage: 0.0
@@ -23128,18 +23205,26 @@ player_check_in_79:
 - event:
     duration: 0.15
     start_time: 328.08319999999986
+- outcome:
+    progress: complete
+    value: 'World 328.2332 s, at (0, 46.230): the player puts everything, 287.9 J,
+      into skidding to a stop and going back the other way. Stopping from 1.19 m/s
+      costs 53.1 J, the hop that carries them 20.3 J, and the remaining 214.5 J sends
+      them south at 2.39 m/s, still facing Anhes. They touch down next at world 328.383
+      s, near y = 45.87. Store 287.9 -> 0 J, refilling at 900 W.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I put everything I can into skidding to a stop and moving in the opposite
+      direction.", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.23319999999984
+- event_state:
+    time: 328.23319999999984
+    value: complete
 - object:
     type: event
 - description:
     time: 328.08319999999986
     value: 'player''s check-in 79: player takes in the surroundings and may act.'
-- event_state:
-    time: 328.08319999999986
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -23185,6 +23270,26 @@ player_check_in_8:
     value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
+player_check_in_80:
+- event:
+    duration: 0.15
+    start_time: 328.23319999999984
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 328.3831999999998
+- object:
+    type: event
+- description:
+    time: 328.23319999999984
+    value: 'player''s check-in 80: player takes in the surroundings and may act.'
+- event_state:
+    time: 328.23319999999984
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_9:
 - object:
     type: event
@@ -23451,6 +23556,7 @@ simulation_clock:
 - world_clock: 325.6207
 - world_clock: 327.6131999999999
 - world_clock: 327.4683999999999
+- world_clock: 328.3831999999998
 - world_clock: 326.0181
 - world_clock: 326.26349999999996
 - world_clock: 326.12330000000003
@@ -23463,6 +23569,7 @@ simulation_clock:
 - world_clock: 324.2958
 - world_clock: 325.9058999999999
 - world_clock: 328.08319999999986
+- world_clock: 328.34039999999993
 - world_clock: 325.4207
 - world_clock: 322.6568
 - world_clock: 327.7735999999999
@@ -23471,6 +23578,7 @@ simulation_clock:
 - world_clock: 322.81719999999996
 - world_clock: 325.0595
 - world_clock: 327.2266999999999
+- world_clock: 328.36209999999994
 - world_clock: 325.9807
 - world_clock: 326.50079999999997
 - world_clock: 327.91319999999985

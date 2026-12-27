@@ -26203,6 +26203,18 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 16.2222
+    heard_by: player owzek anhes dolris instes
+    start_time: 554.9544
+    text: 'Anhes, why would it matter if two were struck in the same breath?
+
+      Owzek, there is no limit—one body defeated means more copies.
+
+      Instes, I’m fighting you, not beams. When you get defeated, more copies appear.
+      Your copies are welcome to use the magic beams, but they are not the frame themselves.'
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 481.3455
@@ -27337,18 +27349,30 @@ player_check_in_112:
 - event:
     duration: 7.5125
     start_time: 547.4419
+- outcome:
+    progress: complete
+    value: 'World 554.9544 s: The player stays on their mark at (0, 37), cane in the
+      right hand and shield on the left arm, and answers. Says in the main thread
+      (proximity text chat, 20 m): "Anhes, why would it matter if two were struck
+      in the same breath?
+
+      Owzek, there is no limit—one body defeated means more copies.
+
+      Instes, I’m fighting you, not beams. When you get defeated, more copies appear.
+      Your copies are welcome to use the magic beams, but they are not the frame themselves."
+      Everyone nearby gets it at once.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written.", "continue: player in 16.2232 s"]'
     is_checkpoint: false
     time: 554.9544000000001
+- event_state:
+    time: 554.9544000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 547.4419
     value: 'player''s check-in 112: player takes in the surroundings and may act.'
-- event_state:
-    time: 547.4419
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true

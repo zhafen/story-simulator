@@ -5153,17 +5153,26 @@ anhes_check_in_152:
 - check_in_attention:
     wake: true
 anhes_check_in_153:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
 - event:
     duration: 0.2433
     start_time: 616.0317
+- event_state:
+    time: 615.7963000000001
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
 - description:
     time: 615.7963000000001
     value: 'anhes''s check-in 153: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 615.7963000000001
-    value: planned
+    time: 616.275
+    value: complete
 - involved_entity: anhes
 anhes_check_in_154:
 - check_in_attention:
@@ -17817,17 +17826,26 @@ dolris_check_in_95:
 - check_in_attention:
     wake: true
 dolris_check_in_96:
+- check_in_attention:
+    in_sight: anhes instes owzek player
+    seen: true
 - event:
     duration: 0.2007
     start_time: 616.0317
+- event_state:
+    time: 615.7963000000001
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
 - description:
     time: 615.7963000000001
     value: 'dolris''s check-in 96: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 615.7963000000001
-    value: planned
+    time: 616.2324
+    value: complete
 - involved_entity: dolris
 dolris_check_in_97:
 - check_in_attention:
@@ -19801,6 +19819,10 @@ instes:
 instes_beam_1_rise:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 616.4945
 - event:
     duration: 0.6228
     start_time: 615.8717
@@ -21614,11 +21636,23 @@ instes_check_in_139:
 - event:
     duration: 0.2353
     start_time: 615.8717000000001
+- outcome:
+    progress: complete
+    value: 'World 616.107 s: Instes keeps the trowel lifted and her eyes on the south
+      point of the lime ring.'
 - pending_resolution:
     answers: '["I keep the trowel lifted and my eyes on the south point of the lime
       ring, at (0, 33.5).\n\nI wait for the beam to come up."]'
     is_checkpoint: false
     time: 616.1070000000002
+- pending_resolution:
+    answers: '["I keep the trowel lifted and my eyes on the south point of the lime
+      ring, at (0, 33.5).\n\nI wait for the beam to come up.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 616.1070000000002
+- event_state:
+    time: 615.8717000000001
+    value: planned
 - object:
     type: event
 - description:
@@ -21644,8 +21678,8 @@ instes_check_in_139:
       edge at once, and the drained body lies where it fell for 5 s, solid but doing
       nothing, before it vanishes.'
 - event_state:
-    time: 615.8717000000001
-    value: planned
+    time: 616.1070000000002
+    value: complete
 - involved_entity: instes
 instes_check_in_14:
 - description:
@@ -21792,6 +21826,28 @@ instes_check_in_14:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_140:
+- check_in_attention:
+    in_sight: anhes dolris owzek player
+    seen: true
+- event:
+    duration: 0.2304
+    start_time: 616.1070000000002
+- event_state:
+    time: 616.1070000000002
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: instes carries on; nothing new reached them.
+- description:
+    time: 616.1070000000002
+    value: 'instes''s check-in 140: instes takes in the surroundings and may act.'
+- event_state:
+    time: 616.3374000000002
+    value: complete
+- involved_entity: instes
 instes_check_in_15:
 - description:
     time: 104.0
@@ -47588,6 +47644,7 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
+- world_clock: 616.4945
 - world_clock: 503.48490000000004
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -47612,6 +47669,7 @@ simulation_clock:
 - world_clock: 485.47799999999995
 - world_clock: 579.8970000000002
 - world_clock: 495.2836
+- world_clock: 616.2324
 - world_clock: 490.72299999999996
 - world_clock: 498.9157
 - world_clock: 486.78970000000004
@@ -47640,6 +47698,7 @@ simulation_clock:
 - world_clock: 494.4396
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
+- world_clock: 616.275
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
@@ -47657,6 +47716,7 @@ simulation_clock:
 - world_clock: 547.0808
 - world_clock: 522.277
 - world_clock: 585.8085000000002
+- world_clock: 616.3374000000002
 - world_clock: 558.1663
 - world_clock: 579.1218000000001
 - world_clock: 494.07059999999996

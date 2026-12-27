@@ -4560,9 +4560,22 @@ anhes_check_in_140:
     wake: true
     woken_by_speech: true
 anhes_check_in_141:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 7.4
     start_time: 558.1663
+- pending_resolution:
+    answers: '["I stay where I am at the edge, cord looped loose on my wrist, and
+      let the ledger questions pass to the ones who keep them.\n\n\"The player has
+      named the count; my question is answered in kind \u2014 one mind in two bodies
+      feels one blow twice, and that is Instes''s to weigh, not mine. I hold no stake
+      in the book. Dolris, write ''unbounded''; Instes, the cost of a copy is yours
+      to tag.\"\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 565.5663
 - object:
     type: event
 - description:
@@ -28541,22 +28554,53 @@ owzek_check_in_125:
 - event:
     duration: 0.2256
     start_time: 557.9996
+- outcome:
+    progress: complete
+    value: 'World 558.2252 s: Owzek keeps to the south edge, the red ledger under
+      the left arm, the brass stylus against its cover, looking from Instes to the
+      player and back.'
 - pending_resolution:
     answers: '["I keep my place at the south edge, the red ledger under my left arm,
       brass stylus resting against its cover. My eyes go from Instes to the player
       and back across the sand between them.\n\ncontinue: owzek in 27.6 s"]'
     is_checkpoint: false
     time: 558.2252
+- pending_resolution:
+    answers: '["I keep my place at the south edge, the red ledger under my left arm,
+      brass stylus resting against its cover. My eyes go from Instes to the player
+      and back across the sand between them.\n\ncontinue: owzek in 27.6 s", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 558.2252
+- event_state:
+    time: 557.9996
+    value: planned
 - object:
     type: event
 - description:
     time: 557.9996
     value: 'owzek''s check-in 125: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 557.9996
+    time: 558.2252
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_126:
+- event:
+    duration: 27.6
+    start_time: 558.2252
+- object:
+    type: event
+- description:
+    time: 558.2252
+    value: 'owzek''s check-in 126: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 558.2252
     value: planned
 - involved_entity: owzek
 - check_in_attention:
+    arrival: true
     wake: true
 owzek_check_in_13:
 - object:
@@ -45502,8 +45546,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -45514,8 +45558,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -45536,8 +45580,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -45595,8 +45639,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063
@@ -45611,6 +45655,7 @@ simulation_clock:
 - world_clock: 495.30710000000005
 - world_clock: 558.1647
 - world_clock: 493.68989999999997
+- world_clock: 565.5663
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 332.34039999999993

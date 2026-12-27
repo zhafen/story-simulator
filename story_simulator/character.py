@@ -20,8 +20,9 @@ The god's prompt is rebuilt from the registry every time (`build_prompt`):
 its persona card (description, gender, form, memory, name sources,
 energy), what it perceives now (its own check-in's description,
 characters in sight with their positions) and the recent speech it heard
--- lines within earshot before this instant, never one started at this
-same instant, since simultaneous choices stay unseen. Private notes (e.g.
+-- lines within earshot that ended (or were cut off) before this instant,
+since talking takes time (see `story_simulator.speech`); of one still
+being said, only that its speaker is speaking. Private notes (e.g.
 a god's secret number) come only from `configure`, are held in this
 process's memory, and go into that god's own prompt alone: nothing here
 writes them to the registry, so they become known only if the god says them.
@@ -51,6 +52,7 @@ from typing import Any
 from story_simulator.config import model_driven_characters
 from story_simulator.debug_log import timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
+from story_simulator.speech import WORDS_PER_S, Spoken, spoken
 
 EARSHOT_M = 20.0
 # A shout (speech type shout) reaches everyone strictly within this range.
@@ -232,11 +234,36 @@ def _is_whisper(row: dict) -> bool:
     return _speech_type(row) == "whisper"
 
 
+def _spoken_rows(registrar) -> list[tuple[dict, Spoken]]:
+    """Every speech row with a start_time, with how it came out, in the order the lines ended.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    collisions = _rows(registrar, "collision", current=False)
+    rows = [r for r in _rows(registrar, "speech", current=False) if r.get("start_time") is not None]
+    return sorted(((r, spoken(r, collisions)) for r in rows), key=lambda x: x[1].end)
+
+
+def speaking_until(registrar, who: str, now: float) -> float | None:
+    """When the line `who` is saying at `now` ends; None if `who` isn't speaking.
+
+    Components
+    ----------
+    - how: How is a speaker kept to one line at a time?
+    """
+    return max(
+        (s.end for row, s in _spoken_rows(registrar) if row["alias"] == who and float(row["start_time"]) <= now < s.end),
+        default=None,
+    )
+
+
 def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) -> list[tuple[bool, str]]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line).
 
-    A line counts when it started strictly before `now` and `_hears`
-    says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
+    A line counts when it ended strictly before `now` (`who`'s own: when
+    it started before `now`) and `_hears` says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
     'you whispered to Y: "..."' for `who`'s own); a shout 'X shouted: "..."'
     ('you shouted: "..."').
 
@@ -245,18 +272,18 @@ def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) 
     - how: How is what a god perceives built from the registry?
     """
     heard = []
-    rows = sorted(_rows(registrar, "speech", current=False), key=lambda r: float(r.get("start_time", 0.0)))
-    for row in rows:
-        start = row.get("start_time")
-        if start is None or not (now - SPEECH_WINDOW_S <= float(start) < now):
+    for row, said in _spoken_rows(registrar):
+        start = row["start_time"]
+        if not (now - SPEECH_WINDOW_S <= float(start) < now and (own or said.end < now)):
             continue
         if not _hears(row, who, positions):
             continue
         speaker = row["alias"]
         if (speaker == who) != own:
             continue
-        text = row.get("heard") or row.get("text", "")
-        cut = " (cut off)" if row.get("heard") else ""
+        still = said.end > now  # only ever `who`'s own
+        text = row.get("text", "") if still else said.text
+        cut = " (you are still saying this)" if still else " (cut off)" if said.cut else ""
         if _speech_type(row) == "shout":
             who_shouted = "you shouted" if speaker == who else f"{speaker} shouted"
             heard.append((False, f'- t {float(start):g} s, {who_shouted}: "{text}"{cut}'))
@@ -303,17 +330,20 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
     when `who` has spoken, in the same thread (or, unthreaded, to the
     same speaker), since the last line there that woke it -- unless the
     line calls for its answer anyway (`_calls_for`). Worked out from the
-    speech log alone, oldest first, so it needs no state of its own.
+    speech log alone, oldest first, so it needs no state of its own. Each
+    row returned has its `end`, when the line reached its hearers.
 
     Components
     ----------
     - how: When is a god's model called?
     """
     types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
-    rows = sorted(
-        (r for r in _rows(registrar, "speech", current=False) if r.get("start_time") is not None),
-        key=lambda r: float(r["start_time"]),
+    # `who`'s own lines count from their start, others' from their end, when they are heard.
+    timed = sorted(
+        ((float(r["start_time"]) if r["alias"] == who else s.end, {**r, "end": s.end}) for r, s in _spoken_rows(registrar)),
+        key=lambda x: x[0],
     )
+
     def exchange(row: dict, speaker: str) -> tuple:
         thread = row.get("thread")
         return ("thread", str(thread)) if thread else ("speaker", speaker)
@@ -321,8 +351,7 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
     last_spoke: dict[tuple, float] = {}  # exchange -> when `who` last spoke in it
     last_woke: dict[tuple, float] = {}  # exchange -> the last line there that woke `who`
     waking = []
-    for row in rows:
-        t = float(row["start_time"])
+    for t, row in timed:
         if row["alias"] == who:
             # Unthreaded with no heard_by: it answers whoever was near, so any speaker.
             listeners = [a for a in str(row.get("heard_by") or "").split() if a != who] or ["*"]
@@ -474,6 +503,12 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
         if distance <= SIGHT_RANGE_M:
             seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
+    talking = sorted({
+        row["alias"] for row, s in _spoken_rows(registrar)
+        if row["alias"] != who and float(row["start_time"]) < now <= s.end and _hears(row, who, positions)
+    })
+    if talking:
+        lines.append(f"Speaking right now, not finished (you get the words when they are): {', '.join(talking)}")
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
     felt = _contact_lines(registrar, who, now)
     if felt:
@@ -497,6 +532,19 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     return "\n".join(lines)
 
 
+def _room_to_talk(registrar, who: str, now: float) -> str:
+    """The sentence telling `who` it is still speaking, and until when; "" if it isn't.
+
+    Components
+    ----------
+    - how: How is a speaker kept to one line at a time?
+    """
+    until = speaking_until(registrar, who, now)
+    return "" if until is None else (
+        f"You are still saying your last line, for {until - now:.1f} s more: send no message now. "
+    )
+
+
 def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
     """The whole prompt for model-driven `who` at check-in `alias`.
 
@@ -510,8 +558,10 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"You are {who}. Stay in character. Your persona:\n{persona_card(registrar, who)}"
         f"{private}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now)}\n\n"
-        "Rules: you never speak aloud; you communicate only through proximity text chat, which reaches "
-        f"everyone within {EARSHOT_M:g} m (strictly) the instant you send it. To whisper "
+        "Rules: you communicate only through proximity text chat, which reaches everyone within "
+        f"{EARSHOT_M:g} m (strictly). Talking takes time, about {WORDS_PER_S:g} words a second, and the others get your "
+        "words only when the line is done. You stay free to move and act meanwhile, but can't start another "
+        "line until then, and a hit on you cuts it off. " + _room_to_talk(registrar, who, now) + "To whisper "
         "instead (a private message only the one you name gets, if within "
         f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. To shout "
         f"(heard by everyone within {SHOUT_RANGE_M:g} m, strictly), write a line 'shout: \"...\"'. Others' choices "
@@ -519,8 +569,9 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         "If you are in a fight or a contest, try to win it, in your own way: aim where it will tell, and if what "
         "you tried did nothing, try something else.\n\n"
         "Decide what you do right now. If the latest message asks something of you or of "
-        "everyone, respond to that directly before anything else. Answer in a few short sentences, first person: what "
-        "you visibly do (or that you wait), and any message you send, in quotes. Only what "
+        "everyone, respond to that directly before anything else. Silence is normal: say something only when it "
+        "matters, in as few words as the moment has time for (a word or two in a fight, more at a table). "
+        "Answer briefly, first person: what you visibly do (or that you wait), and any message you send, in quotes. Only what "
         "others could see or read -- no private thoughts. Describe only your eyes, hands, body "
         "and what you hold; say nothing else about your face. You will be asked again whenever "
         "something new reaches you (a message, a contact, someone coming into or leaving sight, "
@@ -604,7 +655,7 @@ def last_choice(
 
 def news(
     registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False,
-    first: bool = True, speech_upto: float | None = None,
+    first: bool = True,
 ) -> list[str]:
     """What has newly reached `who` since its last choice, up to `now`: [] if nothing.
 
@@ -614,9 +665,8 @@ def news(
     involving it ending (its own action finishing, e.g. a walk's arrival).
     `now` itself counts only if `inclusive`: a check-in at `now` can't see
     what started at that same instant, but code sweeping after an event
-    resolves at `now` must notice it. Speech counts up to `speech_upto`
-    instead when given (the sweep passes inf: a line its resolve recorded
-    may be stamped just after `now`). Never chosen yet (no
+    resolves at `now` must notice it. Speech counts from when the line
+    ends or is cut off. Never chosen yet (no
     check_in_attention row): ["first check-in"] if `first`, else what
     reached it since its latest check-in ended (sight changes need a
     choice to compare with, so they don't count).
@@ -645,7 +695,7 @@ def news(
     found = [
         f"{row['alias']} said something"
         for row in _waking_speech(registrar, who, positions)
-        if within(float(row["start_time"]), now if speech_upto is None else speech_upto)
+        if within(row["end"])
     ]
     found += [f"contact with {r.get('other', '?')}" for r in _contacts(registrar, who, since, now, inclusive)]
     if seen_then is not None:
@@ -663,17 +713,15 @@ def news(
     return found
 
 
-def latest_heard(registrar, who: str) -> float:
-    """The latest start_time of speech from others that wakes `who`; -inf if none.
+def next_heard(registrar, who: str, now: float) -> float | None:
+    """When the first line still being said at `now` that will wake `who` ends; None if there is none.
 
     Components
     ----------
-    - how: When is a god's model called?
+    - how: How is the end of an unfinished line foreseen?
     """
-    return max(
-        (float(row["start_time"]) for row in _waking_speech(registrar, who, _positions(registrar))),
-        default=-math.inf,
-    )
+    ends = (row["end"] for row in _waking_speech(registrar, who, _positions(registrar)))
+    return min((end for end in ends if end > now), default=None)
 
 
 def _call_reasons(registrar, who: str, alias: str, now: float) -> list[str]:
@@ -796,9 +844,11 @@ async def choose(
     - how: How does a character's own choice reach the world soul?
     """
     if _object_type(registrar, who) == "player":
+        until = speaking_until(registrar, who, now)
+        still = "" if until is None else f"({who} is still speaking until {until:g} s: no new line before then.) "
         request = JudgmentRequest(
             prompt=(
-                f"{who}'s check-in at world time {now:g} s: what does {who} do or say now? "
+                f"{who}'s check-in at world time {now:g} s: what does {who} do or say now? {still}"
                 "Answer with their own choice only; the resolve step that follows records "
                 "what comes of it."
             ),

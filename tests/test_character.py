@@ -724,10 +724,9 @@ def test_continue_in_n_seconds_wakes_the_god_then(registrar, fake_llm):
 
 
 def test_speech_stamped_just_after_a_check_in_reaches_its_hearers(registrar, fake_llm):
-    """A line the resolve records a hair after the check-in's own instant still
-    gives each god who heard it a wake check-in, stamped at that instant even
-    when the world clock is already further on; once the god has chosen there,
-    the line is not news again.
+    """A line the resolve records gives each god who hears it a check-in when the
+    line ends, stamped at the resolve's own instant even when the world clock
+    is already further on; once the god has chosen there, the line is not news again.
 
     Components
     ----------
@@ -744,23 +743,54 @@ player:
     - speech:
         start_time: 10.1001
         text: Choose the cord yourself.
+        duration: 1.5
         heard_by: owzek
 """})
     replay = TurnReplay(answers=["I tell Owzek to choose.", "The player speaks.", "Nothing more."])
     scheduled: list[dict] = []
     asyncio.run(core.process_event(registrar, "player_check_in_1", replay, session, scheduled))
     (alias, span), = _pending_check_ins(registrar, "owzek", after=10.0).items()
-    assert span[0] == pytest.approx(10.1)
+    assert span[0] == pytest.approx(11.6001)
     assert [s["alias"] for s in scheduled] == [alias]
-    assert character._attention(registrar)[alias].get("wake")
+    assert core.schedule_news_check_ins(registrar, session, 10.2) == []  # already due when the line ends
     stamps = registrar.safe_view("event_state.time", alias).to_pandas()["event_state.time"]
     assert list(stamps) == [pytest.approx(10.1)]
     assert character.wants_call(registrar, "owzek", alias, span[1])
     with pytest.raises(NeedsExternalInput):
         asyncio.run(core.process_event(registrar, alias, TurnReplay(), session))
     assert "Choose the cord yourself." in fake_llm[-1]["prompt"]
-    assert character.news(registrar, "owzek", 10.5, inclusive=True) == []
-    assert core.schedule_news_check_ins(registrar, session, 10.5) == []
+    assert character.news(registrar, "owzek", 12.5, inclusive=True) == []
+    assert core.schedule_news_check_ins(registrar, session, 12.5) == []
+
+
+def test_a_line_is_heard_when_it_ends_or_is_cut_off(registrar):
+    """While a line is being said its hearers know only that its speaker is
+    speaking; the speaker is told to send nothing; a hit on the speaker makes
+    what was said by then news at once.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    session = MagicMock()
+    character.configure(session, ["owzek"])
+    _chose(registrar, "owzek_check_in_2", 11.5, 0.1)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+anhes:
+    - speech:
+        start_time: 12.0
+        text: One two three four.
+        duration: 2.0
+"""})
+    during = character.perception(registrar, "owzek", "owzek_check_in_1", 13.0)
+    assert "One two" not in during
+    assert "Speaking right now, not finished (you get the words when they are): anhes" in during
+    assert "for 1.0 s more: send no message now" in character.build_prompt(registrar, session, "anhes", "x", 13.0)
+    assert "still saying your last line" not in character.build_prompt(registrar, session, "owzek", "x", 13.0)
+    assert character.next_heard(registrar, "owzek", 13.0) == pytest.approx(14.0)
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - collision:\n        time: 13.0\n        other: player\n        damage: 40.0\n"})
+    assert character.news(registrar, "owzek", 13.0, inclusive=True) == ["anhes said something"]
+    assert 'anhes: "One two" (cut off)' in character.perception(registrar, "owzek", "owzek_check_in_1", 13.2)
 
 
 def test_a_god_that_never_chose_still_gets_news_check_ins(registrar):

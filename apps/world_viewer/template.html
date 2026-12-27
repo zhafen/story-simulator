@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>World Viewer</title>
-<meta name="claude:search" content="A phone-first viewer for a story world's history: a time slider over everything recorded, the conversation as chat bubbles, every event, each opening to the registry rows it wrote, the registry itself as of the slider's time, and a pixel-art 3/4 scene of the gods' home where the sparring bout replays, centred on the player. Retro RPG style in ink blue, cream and brass.">
+<meta name="claude:search" content="A phone-first viewer for a story world's history: a time slider over everything recorded, the conversation as chat bubbles with a box for the player to say something, every event, each opening to the registry rows it wrote, the registry itself as of the slider's time, and a pixel-art 3/4 scene of the gods' home where the sparring bout replays, centred on the player. Retro RPG style in ink blue, cream and brass.">
 <style>
 :root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f;--line:#3a5482;--px:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -55,6 +55,15 @@ section[hidden]{display:none}
 .bub.shout{border:3px solid var(--brass);font-weight:700}
 .bub .wl{font-size:12px;color:var(--brass);font-style:normal}
 .bub.cut p.said::after{content:" ✂";color:var(--soft);font-size:12px}
+/* The player's own chat box, kept at the bottom of the screen while the lines scroll. */
+#say{position:sticky;bottom:0;background:var(--deep);border-top:2px solid var(--card);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-top:12px}
+#say .row{display:flex;gap:6px;align-items:flex-end}
+#say select,#say textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--card);border-radius:10px;padding:8px 10px}
+#say select{max-width:100%;min-height:44px;margin-bottom:6px}
+#say textarea{flex:1;min-width:0;min-height:48px;max-height:30vh;resize:vertical}
+#say button{flex:none;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--brass);color:var(--deep);font-weight:700}
+#say button:disabled{opacity:.45}
+#saynote{margin:6px 0 0;overflow-wrap:anywhere}
 /* Chat and Events list everything; the slider's time scrolls to its line (marked) and dims what comes after. */
 .msg{scroll-margin-top:calc(var(--toph,190px) + 8px)}
 .msg.later{opacity:.45}
@@ -233,6 +242,11 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
  <nav class="chips" id="threads" aria-label="Threads"></nav>
  <ol id="chat" aria-live="polite"></ol>
  <p class="muted" id="chatnote"></p>
+ <form id="say">
+  <select id="sayto" aria-label="Who hears it"></select>
+  <div class="row"><textarea id="saytext" rows="1" maxlength="600" placeholder="Say something…" aria-label="What you say"></textarea><button id="saysend" disabled>Send</button></div>
+  <p class="muted" id="saynote" aria-live="polite"></p>
+ </form>
 </section>
 <section id="p-events" role="tabpanel" aria-labelledby="t-events" hidden>
  <div class="filters"><select id="fent" aria-label="Entity"></select><select id="fcomp" aria-label="Component"></select><input id="ftext" type="search" placeholder="Find text in rows…" aria-label="Find text in rows"></div>
@@ -338,6 +352,31 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
   $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):'No lines in this thread.'}
  const to=chatFocus!==null?$('chat').querySelector('[data-i="'+chatFocus+'"]'):jump?($('chat').querySelector('.now')||$('chat').firstElementChild):null;
  chatFocus=null;if(to)to.scrollIntoView({block:'center'})}
+// ---------- The chat box: a line goes to the orchestrator's Claude session as a comment on this page (how: story_sim_player_chat_box_relayed).
+// It writes the line into the world, so the line shows above only once the page is updated.
+(()=>{const box=$('say'),to=$('sayto'),text=$('saytext'),send=$('saysend'),note=$('saynote');let comments=null,threadId=null,busy=false,state='Connecting…';
+ const people=[...new Map((D.chat||[]).filter(c=>c.who!=='player').map(c=>[c.who,c.name]))];
+ for(const [v,l] of [['chat','Everyone within 20 m'],['shout','Shout (100 m)'],...people.map(([id,n])=>['whisper '+id,'Whisper to '+n])]){const o=document.createElement('option');o.value=v;o.textContent=l;to.append(o)}
+ // The same count as story_simulator/speech.py's syllables, 4.5 a second.
+ const syl=s=>(s.toLowerCase().match(/[a-z]+(?:'[a-z]+)?|\d/g)||[]).reduce((n,w)=>{let g=(w.match(/[aeiouy]+/g)||[]).length;if(g>1&&/[^aeiouyl]e$/.test(w))g--;return n+Math.max(1,g)},0);
+ const show=msg=>{const s=text.value.trim();send.disabled=busy||!comments||!s;note.textContent=msg||(s&&comments?'Takes '+(syl(s)/4.5).toFixed(1)+' s to say.':state)};
+ // The draft outlives the reload that every update of the page brings.
+ const KEY='world-viewer-say';const keep=()=>{try{localStorage.setItem(KEY,text.value)}catch(_){}};try{text.value=localStorage.getItem(KEY)||''}catch(_){}
+ text.oninput=()=>{keep();show()};
+ const WHY={writers_only:'Only an editor of this page can chat here.',no_session:'No Claude session is there to pass a line on right now.',off:'Chatting from the page is not offered in this view.'};
+ const check=async()=>{const can=await comments.canSendToClaude();return can==='available'?null:WHY[can]||WHY.off};
+ box.onsubmit=async e=>{e.preventDefault();const s=text.value.trim();if(!s||busy||!comments)return;busy=true;show('Sending…');let msg;
+  try{const why=await check();if(why)msg=why+' Your line is still here.';
+   else{const body='The player says in the world ('+to.value+'): "'+s+'"';
+    const r=await comments.sendToClaude(threadId?{threadId,text:body}:{anchor:await comments.anchorFor(box),text:body});threadId=r.threadId;text.value='';keep();
+    msg='Sent: “'+s+'” It shows above once it is in the world and the page is updated.'}}
+  catch(err){const c=err&&err.code;if(c==='reply_limit'||c==='not_found')threadId=null;
+   msg=(c==='consent_required'?'Not sent: this page needs your permission to comment for you.':c==='claude_unavailable'?WHY.no_session:c==='rate_limited'?'Not sent: too many at once, wait a little.':
+    c==='upstream_error'||c==='unavailable'?'It may not have been sent: look in the comments before trying again.':'Not sent ('+(c||'error')+').')+' Your line is still here.'}
+  busy=false;show(msg)};
+ const off='Chat from here works when the page is open on claude.ai. You can always tell the orchestrator instead.';
+ if(!window.claude||!claude.use){state=off;show();return}
+ show();claude.use('comments').then(async c=>{if(!c){state=off;return show()}comments=c;state=await check().catch(()=>null)||'Goes to the orchestrator, who puts it into the world.';show()}).catch(()=>{state=off;show()})})();
 // ---------- History rows: [entity, component, world time or null, fields, event or null, 1 if retracted], gzipped in the page.
 // Each row's event was chosen by scripts/world_viewer_timeline.py (owning_event): the event's own rows, else an event
 // involving the row's entity whose span holds its time, else one naming it, else the entity's last event before a gap.

@@ -280,6 +280,99 @@ story_sim_traits_by_relation:
           note: Proposed by the user as a partial answer.
     - how_parent: story_sim_petty_traits
 
+story_sim_talk_length:
+    - description: >
+          Left alone, the gods type far more than anybody could say: 3,586
+          words, 16 minutes of talk, in 128 s of world time in part one of
+          the sparring bout.
+    - how: How is the wordiness of NPCs kept in check?
+    - how_parent: story_sim_npcs
+
+story_sim_talk_takes_time:
+    - description: >
+          A line lasts as long as saying it out loud would, nobody starts
+          another until theirs is done, the body stays free to act, and a hit
+          cuts the line off. Hearers get the words when it ends. The player
+          follows the same rule. Terse in a fight and talkative at a table,
+          with no arbitrary number.
+    - solution:
+          value: story_sim_talk_length
+          selected: true
+          date: '2026-12-27'
+          note: Picked by the user, together with asking for less.
+    - how_parent: story_sim_talk_length
+
+story_sim_talk_ask_for_less:
+    - description: >
+          The prompt says that silence is normal, how fast people talk, and
+          that a fight has time for a word or two (story_simulator/character.py,
+          build_prompt). Weak alone, since nothing enforces it.
+    - solution:
+          value: story_sim_talk_length
+          selected: true
+          date: '2026-12-27'
+          note: Picked by the user, on top of talk taking time.
+    - how_parent: story_sim_talk_length
+
+story_sim_talk_word_cap:
+    - description: A fixed cap on the words in a line. One number can't suit both a duel and a council, and it does nothing about how often anyone talks.
+    - solution:
+          value: story_sim_talk_length
+          date: '2026-12-27'
+    - how_parent: story_sim_talk_length
+
+story_sim_talk_folded:
+    - description: Keep the full text and fold all but the first sentence in the viewer. It treats only what the reader sees.
+    - solution:
+          value: story_sim_talk_length
+          date: '2026-12-27'
+    - how_parent: story_sim_talk_length
+
+story_sim_player_chat:
+    - description: What carries the player's own words to the people of the world. Two ways side by side, one through the conversation and one through the World Viewer.
+    - how: How does the player chat with the NPCs?
+    - how_parent: story_sim_agent_play
+
+story_sim_player_chat_orchestrator:
+    - description: The player tells the orchestrator what they say, and the orchestrator writes it into the world as a speech row.
+    - solution:
+          value: story_sim_player_chat
+          selected: true
+          date: '2026-12-27'
+          note: Kept by the user, whatever else is added.
+    - how_parent: story_sim_player_chat
+
+story_sim_player_chat_box_relayed:
+    - description: >
+          A chat box in the World Viewer's Chat tab. Sending posts the line as
+          a comment to Claude on the page, which wakes the orchestrator's
+          session; the orchestrator writes it into the world as the player's
+          line, moves the world on, and updates the page
+          (apps/world_viewer/template.html). It needs that session to be
+          there, and the answer takes as long as a step of the world does.
+    - solution:
+          value: story_sim_player_chat
+          selected: true
+          date: '2026-12-27'
+          note: Chosen over writing to the world automatically, which can't be done as things are.
+    - how_parent: story_sim_player_chat
+
+story_sim_player_chat_box_automatic:
+    - description: >
+          A chat box whose lines go into the world data with nobody in between.
+          Not feasible as things are: a published page can't reach the registry
+          (Postgres inside the session's container, which takes no connections
+          from outside), and no program there can read what the page stores;
+          only Claude's own tools can. It would need the simulation hosted as a
+          public server that the page may call. Even then, writing the row
+          is the small part: the world still has to be moved on for anybody to
+          answer.
+    - solution:
+          value: story_sim_player_chat
+          date: '2026-12-27'
+          note: Not feasible without hosting the simulation; look again if that ever happens.
+    - how_parent: story_sim_player_chat
+
 story_sim_crowds:
     - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.
     - how: How are NPCs simulated en masse?

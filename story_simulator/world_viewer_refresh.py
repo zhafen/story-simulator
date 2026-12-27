@@ -39,6 +39,7 @@ from pathlib import Path
 from emc2p.mcp_server import RETRACTED_FILENAME, RegistrarSessions
 
 from story_simulator.debug_log import Span, timed
+from story_simulator.speech import time_speech
 
 logger = logging.getLogger(__name__)
 
@@ -127,10 +128,26 @@ class ViewerRefreshingSessions(RegistrarSessions):
     - how_parent: story_simulator.world_viewer_refresh
     """
 
+    def update_registry(self, session, yaml_string: str | None = None, *args, **kwargs) -> str:
+        """Write `yaml_string` as emc2p does, each new line in it given the time saying it takes (`speech.time_speech`).
+
+        Components
+        ----------
+        - how: How does every spoken line get a length?
+        - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
+        """
+        registrar = self._registrars.get(session)
+        if registrar is not None and "speech" in (yaml_string or ""):
+            from story_simulator.character import _rows
+
+            said, hits = (_rows(registrar, c, current=False) for c in ("speech", "collision"))
+            yaml_string = time_speech(yaml_string, said, hits)
+        return super().update_registry(session, yaml_string, *args, **kwargs)
+
     # The tools a client (or an in-process agent) calls, timed; between a pause and its resume these are the host's own.
     update_registry, view_registry, view_entity, retract, rewind = (
         timed("call", save_dir=lambda self, session, *_, **__: self.export_dir(session))(tool)
-        for tool in (RegistrarSessions.update_registry, RegistrarSessions.view_registry, RegistrarSessions.view_entity,
+        for tool in (update_registry, RegistrarSessions.view_registry, RegistrarSessions.view_entity,
                      RegistrarSessions.retract, RegistrarSessions.rewind)
     )
 

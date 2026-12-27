@@ -69,7 +69,9 @@ but is not attached to, or needed by, an actual played session.
 > `world_clock`/`pending_resolution`, and check-in timing's
 > `random_seed`/`check_in_interval`), and `speech`: each line a person
 > says or text-chats, one row on its speaker written when it starts
-> (start_time, text, duration, heard, heard_by, thread). The resolve
+> (start_time, text, duration, heard, heard_by, thread). Talking takes time
+> (`story_simulator/speech.py`): hearers get a line when it ends, and its
+> speaker can't start another before then. The resolve
 > prompt and server instructions ask for it; the world viewer's Chat reads
 > it, falling back to scraping outcome prose only for saves with no
 > speech rows. Freeform `location`/`state`, and the
@@ -145,7 +147,7 @@ that check-in too (responder `"host"`).
 Its prompt is rebuilt from the registry each time — persona rows
 (description, gender, form, memory, name_source, character_energy), its
 check-in's description, characters in sight, and speech heard within
-20 m strictly before now. `private_notes` (e.g. a secret number) go only
+20 m that ended strictly before now. `private_notes` (e.g. a secret number) go only
 into that character's prompt, held in process memory, never the registry.
 A `continue: <itself>` line in a choice keeps it polling. Anyone else is
 decided by the world soul inside resolve, as before.

@@ -270,7 +270,6 @@ def schedule_next_check_in(
     duration: float | None = None,
     wake: bool = False,
     stamp: float | None = None,
-    heard_through: float | None = None,
     woken_by_speech: bool = False,
     arrival: bool = False,
 ) -> str:
@@ -284,9 +283,7 @@ def schedule_next_check_in(
     for (a continue line): a god's model is called there even with nothing
     new (see `character.wants_call`). Writes go through the
     registrar stamped at `stamp`, else the world's current time;
-    `heard_through` (a news check-in for speech stamped after `now`) is
-    kept on its check_in_attention row so that speech is not news again
-    once `who` has chosen there; `woken_by_speech` marks a news check-in
+    `woken_by_speech` marks a news check-in
     made for other gods' speech alone (see `character.MAX_GOD_WAKES_PER_ADVANCE`).
     `arrival` marks a long action's end (`continue: <who> in N s`): the
     model is called there even if `who` chose in between. Returns the alias.
@@ -320,8 +317,6 @@ def schedule_next_check_in(
     })
     if wake:
         attention = {"wake": True}
-        if heard_through is not None:
-            attention["heard_through"] = float(heard_through)
         if woken_by_speech:
             attention["woken_by_speech"] = True
         if arrival:
@@ -448,9 +443,11 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
     unless it already has a pending check-in due by then (other than
     `current`, the event being processed; past-due ones don't count). Its
     rows are stamped `now`, the instant the input arrived, not the world
-    clock (which can already be further on). Speech counts whatever its
-    stamp past `now`: a line the resolve just recorded can carry a
-    slightly later start_time. Players are left out: their check-ins
+    clock (which can already be further on). A line still being said
+    reaches its hearers when it ends: each god it will wake gets a check-in
+    starting then, unless one is due just after; if the line is cut off
+    first, that is news at once and the later check-in finds nothing new.
+    Players are left out: their check-ins
     always pause and come only from continue lines. A god with no
     check_in_attention row has never chosen: anything new since its last
     check-in reaches it.
@@ -478,15 +475,17 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
             continue
         hi = registrar.safe_view_current("check_in_interval.max", who).to_scalar()
         due_by = now + (DEFAULT_CHECK_IN_INTERVAL[1] if hi is None else float(hi))
-        if any(now - 1e-9 <= end <= due_by + 1e-9 for end in pending_ends.get(who, [])):
-            continue
-        found = character.news(registrar, who, now, inclusive=True, first=False, speech_upto=math.inf)
-        if found:
-            heard = character.latest_heard(registrar, who)
-            created.append(schedule_next_check_in(
-                registrar, who, now, wake=True, stamp=now, heard_through=heard if heard > now else None,
-                woken_by_speech=character._speech_only(registrar, "", found),
-            ))
+        reaction, pending = due_by - now, pending_ends.get(who, [])
+        if not any(now - 1e-9 <= end <= due_by + 1e-9 for end in pending):
+            found = character.news(registrar, who, now, inclusive=True, first=False)
+            if found:
+                created.append(schedule_next_check_in(
+                    registrar, who, now, wake=True, stamp=now,
+                    woken_by_speech=character._speech_only(registrar, "", found),
+                ))
+        heard = character.next_heard(registrar, who, now)
+        if heard is not None and not any(heard < end <= heard + reaction + 1e-9 for end in pending):
+            created.append(schedule_next_check_in(registrar, who, heard, stamp=now))
     return created
 
 
@@ -804,9 +803,10 @@ async def resolve_event(
             f"described in {alias}'s own outcome text -- all via "
             f"update_registry. If anyone speaks (or sends a text-chat "
             f"message), record each line as a `speech` row on its speaker "
-            f"when it starts: start_time, text, duration (none for a "
-            f"text-chat message), heard (only if cut off), heard_by, "
-            f"thread, type -- see view_entity('speech'). A whisper (a "
+            f"when it starts: start_time, text, heard_by, thread, type (its "
+            f"duration, the time saying it takes, is filled in for you, a hit "
+            f"on the speaker cuts it off by itself, and nobody can start a "
+            f"line while still saying another) -- see view_entity('speech'). A whisper (a "
             f"character's line 'whisper <alias>: \"...\"') is a speech row "
             f"with type whisper and heard_by its speaker plus the named "
             f"recipients within 20 m; no one else hears it. A shout (a "

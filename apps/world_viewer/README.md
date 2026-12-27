@@ -30,6 +30,12 @@ except Debug, which moves it:
   1 s. Bubbles are placed lowest first, each moved up clear of the others
   and of the scale label and zoom buttons (losing its tail when moved);
   tapping one opens Chat at that line.
+- **Chat box** (bottom of Chat): the player writes a line (to everyone
+  near, a shout or a whisper) and sees how long saying it takes. Sending
+  posts it as a comment to Claude, which wakes the orchestrator's session;
+  the orchestrator writes it into the world and updates the page. Needs the
+  published page to declare the `comments` capability and that session to be
+  there; elsewhere it says so. An unsent draft survives the page's updates.
 - **Chat**: the whole conversation as bubbles, oldest first (the player on
   the right), speaker, bout time, words. Moving the slider (or opening the
   tab) scrolls to the last line begun by then, marked with a brass ring;

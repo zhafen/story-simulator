@@ -128,8 +128,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   restitution by half: e_parry = min(0.9, 1.5·e). Since 2026-12-25 it applies
   to the uniform body e: a bare-limb parry raises the body's 0.3 to 0.45. Parry limb effective mass: a third of the whole arm (1.25 kg),
   like the kick's swing correction (2026-12-24).
-- Speech takes time, about 4.5 syllables/s; a new line cuts off an unfinished
-  one (provisional) (2026-12-24).
+- Speech takes time, about 4.5 syllables/s, text chat included (2026-12-27).
+  Nobody starts a line while still saying another; the body stays free to act.
+  Hearers get the words when the line ends; a hit that damages the speaker cuts
+  it off, and they get the whole words said by then. The player follows the
+  same rule. In code: story_simulator/speech.py.
 - The player and Anhes each have a 600 J store in their bout (2026-12-26),
   starting full; P stays 900 W and H stays 1500 J (H is not rescaled to 5 E).
   A full 600 J release: the cane (D 1.035 m) lands in T ≈ 0.141 s, Anhes's

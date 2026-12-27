@@ -2769,6 +2769,19 @@ anhes_check_in_107:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_108:
+- event:
+    duration: 0.2395
+    start_time: 498.6732
+- object:
+    type: event
+- description:
+    time: 493.1022
+    value: 'anhes''s check-in 108: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 493.1022
+    value: planned
+- involved_entity: anhes
 anhes_check_in_11:
 - description:
     time: 81.0
@@ -9542,6 +9555,16 @@ dolris:
     assigned yet. The name is a blend of two random tokenizer words: dollars and appris
     (French, "learned").'
 - speech:
+    duration: 15.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 493.1022
+    text: 'The player names it: no holds barred. Then the book on this bout is not
+      closed — it is reopened, and the old entry struck through, not torn out. Anhes,
+      the player asked you to end it or come round; the player has now answered for
+      the bout itself. I would hear your answer to that, not to me.'
+    thread: main
+    type: chat
+- speech:
     duration: 11.5556
     heard_by: player owzek anhes dolris instes
     start_time: 481.5449
@@ -14281,9 +14304,21 @@ dolris_check_in_57:
     value: complete
 - involved_entity: dolris
 dolris_check_in_58:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 6.3
     start_time: 486.838
+- pending_resolution:
+    answers: '["My eyes go from Anhes planted on the sand to the player behind him,
+      then back. My right hand keeps the little slate balance level at my side; my
+      left stays loose at my hip. I hold my words until the line I am still speaking
+      is finished, and wait for Anhes''s answer to it.\n\ncontinue: dolris in 15.6
+      s"]'
+    is_checkpoint: false
+    time: 493.13800000000003
 - object:
     type: event
 - description:
@@ -14403,6 +14438,15 @@ dolris_check_in_60:
 - event:
     duration: 2.7
     start_time: 490.4022
+- outcome:
+    progress: complete
+    value: 'World 493.1022 s: Dolris shifts the balance to her other hand and lifts
+      her eyes to the sand. Starts saying in the main thread (proximity text chat,
+      20 m): "The player names it: no holds barred. Then the book on this bout is
+      not closed — it is reopened, and the old entry struck through, not torn out.
+      Anhes, the player asked you to end it or come round; the player has now answered
+      for the bout itself. I would hear your answer to that, not to me." Everyone
+      nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I shift the balance to my other hand and lift my eyes to the sand.
       \"The player names it: no holds barred. Then the book on this bout is not closed
@@ -14411,14 +14455,26 @@ dolris_check_in_60:
       the bout itself. I would hear your answer to that, not to me.\""]'
     is_checkpoint: false
     time: 493.1022
+- pending_resolution:
+    answers: '["I shift the balance to my other hand and lift my eyes to the sand.
+      \"The player names it: no holds barred. Then the book on this bout is not closed
+      \u2014 it is reopened, and the old entry struck through, not torn out. Anhes,
+      the player asked you to end it or come round; the player has now answered for
+      the bout itself. I would hear your answer to that, not to me.\"", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 493.1022
+- event_state:
+    time: 490.4022
+    value: planned
 - object:
     type: event
 - description:
     time: 490.4022
     value: 'dolris''s check-in 60: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 490.4022
-    value: planned
+    time: 493.1022
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -21596,6 +21652,19 @@ instes_check_in_92:
     value: 'instes''s check-in 92: instes takes in the surroundings and may act.'
 - event_state:
     time: 490.23449999999997
+    value: planned
+- involved_entity: instes
+instes_check_in_93:
+- event:
+    duration: 0.1736
+    start_time: 493.4564
+- object:
+    type: event
+- description:
+    time: 493.1022
+    value: 'instes''s check-in 93: instes takes in the surroundings and may act.'
+- event_state:
+    time: 493.1022
     value: planned
 - involved_entity: instes
 instes_mixing_trough:
@@ -30207,6 +30276,19 @@ owzek_check_in_95:
     value: 'owzek''s check-in 95: owzek takes in the surroundings and may act.'
 - event_state:
     time: 490.23449999999997
+    value: planned
+- involved_entity: owzek
+owzek_check_in_96:
+- event:
+    duration: 0.2497
+    start_time: 493.4564
+- object:
+    type: event
+- description:
+    time: 493.1022
+    value: 'owzek''s check-in 96: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 493.1022
     value: planned
 - involved_entity: owzek
 owzek_counting_house:
@@ -39950,6 +40032,7 @@ simulation_clock:
 - world_clock: 493.1022
 - world_clock: 490.451
 - world_clock: 490.3343
+- world_clock: 493.13800000000003
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 486.83739999999995

@@ -370,10 +370,15 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- character_energy:
-    binding: 996.8
-    store: 600.0
-    time: 494.0856
+- collision:
+    body_part: back
+    damage: 503.2
+    energy: 600.0
+    other: player
+    time: 494.2119
+    x: 0.0
+    y: 42.42
+    z: 1.2
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -389,6 +394,20 @@ anhes:
     text: Ready. No holds barred, then — so no more standing still for either of us.
     thread: main
     type: chat
+- character_energy:
+    binding: 493.6
+    store: 600.0
+    time: 494.2119
+- position:
+    time: 494.2119
+    x: 0.0
+    y: 42.422
+    z: 0.0
+- velocity:
+    time: 494.2119
+    x: 0.0
+    y: 1.33
+    z: 0.0
 - collision:
     body_part: back
     damage: 503.2
@@ -1180,20 +1199,10 @@ anhes:
       with me.
 
       '
-- position:
-    time: 480.9456
-    x: 0.0
-    y: 42.422
-    z: 0.0
 - name_source:
     language: Irish
     meaning: now
     word: anois
-- velocity:
-    time: 480.9456
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - name_source:
     language: English
     meaning: fragment of cohesion
@@ -1808,14 +1817,46 @@ anhes_check_in_108:
     value: planned
 - involved_entity: anhes
 anhes_check_in_109:
+- description:
+    time: 494.2119
+    value: 'Your cord swing hit nothing: the player teleported from in front of you
+      to right behind you just before it landed. Then, at 494.2119 s, their cane hit
+      you across the middle of the back and took 503.2 J: you have 493.6 of 1500 J
+      binding energy left, and at 0 J you are beaten. You were at (0, 42.42) and are
+      now sliding north at 1.33 m/s, away from them; stopping dead takes 66 J. You
+      still hold the cord by its end in your right hand; it lies out along the sand
+      to the north and has to be swung round to reach anything behind you. Your store
+      is full, 600 J. The player stands at (0, 42.0), behind you, south of you, facing
+      your back, the cane in the right hand (reach about 1 m) and the round shield
+      on the left arm in front of the torso. You face north, away from them, so you
+      can''t see what they do until you turn. The bout is on and no holds are barred.
+      The rules of magic: a specialty does ten times the work of the energy spent
+      on it, except that freezing another person, or something they hold, does five.
+      You are the preserver: you freeze one thing as it is, unharmed and in place,
+      starting at once. You have to touch it, directly or through something you hold,
+      such as the cord. Your own body stays frozen 0.53 s for 100 J, 0.91 s for 300
+      J, 1.29 s for 600 J; the player with their gear 0.36, 0.62, 0.88 s; the player''s
+      shield 1.77, 3.07, 4.35 s. Anything that would change a frozen thing (a hit,
+      a push, a teleport, its own effort to move) faces a contest that the freeze
+      wins with chance E/(E + the energy against it), counting only the energy spent.
+      If the freeze wins there is no harm and no movement. It can''t undo what has
+      happened, and it can''t push a strike through a guard. While your own body is
+      frozen you can''t act. The player is a teleporter: they, with all they hold,
+      or one thing they touch, can go to any empty spot they can see, there at once
+      with nothing crossed in between, after a charge during which they stand where
+      they are and can be hit: at 600 J, 0.33 s for 2 m, 0.98 s for 6 m, 1.63 s for
+      10 m. A charge doesn''t show, so you can''t tell whether one is under way. What
+      acting in time needs, for you: a cord throw, or a swing with it, at full 600
+      J lands 0.40 s after it starts, at 300 J 0.56 s, and only within 3.4 m; a 300
+      J hop moves you at about 2.8 m/s, a 600 J one at 4 m/s. A blow on the shield
+      does no harm. A guard in time holds with chance k_g*E_g/(k_g*E_g + k_s*E_s),
+      stiffness k times energy, guard against strike; steel is far stiffer than a
+      bare arm. You may act, wait or say something; name how much energy you use.'
 - event:
     duration: 0.1645
     start_time: 494.0856
 - object:
     type: event
-- description:
-    time: 494.0856
-    value: 'anhes''s check-in 109: anhes takes in the surroundings and may act.'
 - event_state:
     time: 494.0856
     value: planned
@@ -23626,10 +23667,15 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1500.0
-    store: 0.0
-    time: 494.0707
+- collision:
+    body_part: cane
+    damage: 0.0
+    energy: 600.0
+    other: anhes
+    time: 494.2119
+    x: 0.0
+    y: 42.42
+    z: 1.2
 - position:
     time: 494.0706
     x: 0.0
@@ -23650,6 +23696,10 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
+- character_energy:
+    binding: 1500.0
+    store: 127.1
+    time: 494.2119
 - velocity:
     time: 494.0706
     x: 0.0
@@ -24309,22 +24359,31 @@ player_cane_swing_5:
 - involved_entity: sparring_cane
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 494.2119 s: the cane lands across the middle of Anhes''s back. He
+      was planted, facing the other way and had not yet reacted, so there is no guard
+      and no contest. Speed 14.66 m/s, moving mass 5.58 kg against 75 kg: W_c = 558.5
+      J. Anhes absorbs 503.2 J (binding 996.8 -> 493.6 J); the steel absorbs 1.5 J.
+      The impulse, 99.8 N s, sends him north at 1.33 m/s, away from the player. He
+      keeps hold of the cord; the cane rebounds.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 494.2119
 - event:
     duration: 0.1412
     start_time: 494.0707
 - event_state:
-    time: 494.0707
-    value: planned
+    time: 494.2119
+    value: complete
+- description:
+    time: 494.2119
+    value: The player's cane hit Anhes across the middle of his back and sent him
+      sliding north.
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: player_cane
-- description:
-    time: 494.0707
-    value: The player's cane swing at Anhes's back from right behind him.
 player_check_in_1:
 - object:
     type: event
@@ -29224,6 +29283,10 @@ player_check_in_97:
 - event:
     duration: 0.1413
     start_time: 494.0707
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.212
 - object:
     type: event
 - description:
@@ -29546,16 +29609,17 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
+- world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003

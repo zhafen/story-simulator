@@ -291,6 +291,19 @@ story_sim_light_placed:
     - description: All is dark until characters place lights.
     - solution:
           value: story_sim_light
+          selected: false
+          date: '2026-12-27'
+          note: Not selected for now, by the user.
+    - how_parent: story_sim_light
+
+story_sim_light_from_spots:
+    - description: >
+          Light comes from glowing spots at random places on the ground,
+          bare or under water. The pattern can go from a few very bright
+          spots to many broad, dim ones, with the same total light in each
+          and as much as the voids give, so that only the pattern differs.
+    - solution:
+          value: story_sim_light
     - how_parent: story_sim_light
 
 story_sim_render:

@@ -192,6 +192,30 @@ story_sim_agenda_world:
           date: '2026-12-26'
     - how_parent: story_sim_agenda
 
+story_sim_build_ground:
+    - description: The land the builders start from and shape, before anything stands on it. Making the features themselves is story_sim_terrain. Starting point is docs/research/map_generation_review.md.
+    - how: How is the underlying geography determined?
+    - how_parent: story_sim_agenda_world
+    - question:
+          value: How do we determine the underlying geography that they are building?
+          status: open
+
+story_sim_build_choice:
+    - description: What the builders put on top of the land, and where.
+    - how: How is what gets built on top of the geography determined?
+    - how_parent: story_sim_agenda_world
+    - question:
+          value: How do we determine what they build on top of it?
+          status: open
+
+story_sim_work_as_infrastructure:
+    - description: What the builders' work looks like in the world. Related is story_sim_visible_infrastructure, where any infrastructure made to complete tasks shows as a structure.
+    - how: How is the builders' work represented as infrastructure?
+    - how_parent: story_sim_agenda_world
+    - question:
+          value: How do we represent their work as infrastructure?
+          status: open
+
 story_sim_agenda_engine:
     - description: Tasks that build out the code engine behind the world.
     - solution:

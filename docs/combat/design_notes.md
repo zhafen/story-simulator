@@ -73,3 +73,42 @@ Recommended approach, for later:
   swing correction (rigid rod pivoting at the hip: KE = ⅙·m·v_tip², i.e. ⅓ of leg mass).
 - Whole-body movement: constant power (n = 1.5); one n does not carry over
   from strikes to steps.
+
+## 7. Teleporter and preserver (draft, awaiting approval; 2026-12-27)
+
+Both reuse the existing time, contest and hold rules, so neither adds a new
+constant. Both are paid from the store, one action at a time, like any action.
+
+**Teleporter: vanish something and have it appear elsewhere.**
+
+- Time: T = D·√(2m/E), the strike rule, with m everything that goes. Until T is
+  up it stays where it is and can be hit; then it is at the destination at once,
+  crossing nothing in between. The caster with cane and shield (80 kg) goes 1 m
+  in 0.52 s and 2 m in 1.03 s at 600 J; the cane alone (1.83 kg) goes 3 m in
+  0.33 s at 300 J.
+- What: the caster with all they hold, or one whole object they touch. Never
+  part of a body or of an object.
+- Another's body, or something another holds: a pure-energy contest,
+  E / (E + E_opposing).
+- Where: a spot the caster can see. If it is occupied on arrival, nothing moves
+  and the energy is lost.
+- Velocity is kept, in speed and direction. Going up also costs m·g·h.
+- Hit while still leaving: a pure-energy contest against that hit's energy
+  decides whether the teleport goes through.
+- Balance: from rest a 600 J hop covers twice the distance in the same time, so
+  teleporting is the poorer dodge; its worth is passing what is in the way.
+
+**Preserver: keep something as it is.**
+
+- What: the caster's own body, or one thing they touch, directly or through
+  something they hold (such as a cord). It is kept unharmed, whole and in place.
+- How long: t = √(2E/m)/g, the hold rule. A 75 kg body is kept 0.17 s with
+  100 J, 0.29 s with 300 J and 0.41 s with 600 J.
+- Whatever would change it in that time (a hit, a push, a teleport) faces a
+  pure-energy contest, E / (E + E_change), without materials. If the keeping
+  wins, there is no damage and no movement; if not, the change happens in full.
+  300 J against a 600 J hit holds 33% of the time, and against 300 J 50%.
+- Used on an opponent, it holds them in place: their energy spent on moving is
+  E_change.
+- It can't undo what has already happened, and it doesn't help a strike through
+  a guard: 100 J on the cord would beat a 50 J shield 67% of the time.

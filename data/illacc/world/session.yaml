@@ -6945,6 +6945,15 @@ council_slate_wall:
       and world itself.'
 dolris:
 - speech:
+    duration: 11.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.5449
+    text: He has asked it plainly twice now. Player, if the bout is done, name it;
+      if not, turn the page and go round. A ledger left open by the one who owes the
+      entry is the one thing I will not write a worth beside.
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek anhes dolris instes
     start_time: 335.2815
     text: 'The pause is written on my side too — the bout''s entry stays open, and
@@ -10182,22 +10191,30 @@ dolris_check_in_52:
 - event:
     duration: 0.1993
     start_time: 481.3456
+- outcome:
+    progress: complete
+    value: 'World 481.5449 s: Dolris shifts the balance in her right hand once; her
+      eyes go from the two on the sand to the cord in Anhes''s grip, and back. Starts
+      saying in the main thread (proximity text chat, 20 m): "He has asked it plainly
+      twice now. Player, if the bout is done, name it; if not, turn the page and go
+      round. A ledger left open by the one who owes the entry is the one thing I will
+      not write a worth beside." Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I shift the balance in my right hand once, and my eyes go from the
       two on the sand to the cord in Anhes''s grip, then back.\n\n\"He has asked it
       plainly twice now. Player, if the bout is done, name it; if not, turn the page
       and go round. A ledger left open by the one who owes the entry is the one thing
-      I will not write a worth beside.\""]'
+      I will not write a worth beside.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 481.5449
+- event_state:
+    time: 481.5449
+    value: complete
 - object:
     type: event
 - description:
     time: 481.3456
     value: 'dolris''s check-in 52: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 481.3456
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -10229,9 +10246,20 @@ dolris_check_in_54:
     value: planned
 - involved_entity: dolris
 dolris_check_in_55:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
 - event:
     duration: 0.1695
     start_time: 485.2975
+- pending_resolution:
+    answers: '["I stay where I am, my balance held still at my side, and watch the
+      two of them on the sand. Nothing in my hands yet, so nothing to set down. I
+      let the question stand where it was asked, and add nothing to it.\n\ncontinue:
+      dolris in 7.7 s"]'
+    is_checkpoint: false
+    time: 485.46700000000004
 - object:
     type: event
 - description:
@@ -28382,6 +28410,7 @@ simulation_clock:
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 481.5072
+- world_clock: 485.46700000000004
 - world_clock: 481.3456
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

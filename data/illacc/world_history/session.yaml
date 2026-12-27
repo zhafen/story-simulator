@@ -4166,14 +4166,17 @@ anhes_check_in_132:
 - event:
     duration: 30.0
     start_time: 547.0468
+- event_state:
+    time: 547.0468
+    value: planned
 - object:
     type: event
 - description:
     time: 547.0468
     value: 'anhes''s check-in 132: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 547.0468
-    value: planned
+    time: 547.2659
+    value: interrupted
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4205,6 +4208,11 @@ anhes_check_in_134:
 - event:
     duration: 0.1851
     start_time: 547.0808
+- outcome:
+    progress: complete
+    value: 'World 547.2659 s: Anhes stands at the edge of the sand, the cord loose
+      in his right hand, touches the gold loop at his wrist and watches the player
+      and Instes.'
 - pending_resolution:
     answers: '["I stand at the edge of the sand, the cord loose in my right hand,
       and watch the player and Instes across the ground. My left hand lifts to the
@@ -4212,18 +4220,44 @@ anhes_check_in_134:
       it is written.\n\ncontinue: anhes in 18.3 s"]'
     is_checkpoint: false
     time: 547.2659
+- pending_resolution:
+    answers: '["I stand at the edge of the sand, the cord loose in my right hand,
+      and watch the player and Instes across the ground. My left hand lifts to the
+      gold loop at my wrist, and I count the threads that bind this next bout before
+      it is written.\n\ncontinue: anhes in 18.3 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 547.2659
+- event_state:
+    time: 547.0808
+    value: planned
 - object:
     type: event
 - description:
     time: 547.0808
     value: 'anhes''s check-in 134: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 547.0808
-    value: planned
+    time: 547.2659
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+anhes_check_in_135:
+- event:
+    duration: 18.3
+    start_time: 547.2659
+- object:
+    type: event
+- description:
+    time: 547.2659
+    value: 'anhes''s check-in 135: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 547.2659
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_14:
 - description:
     time: 81.0
@@ -19471,13 +19505,45 @@ instes_check_in_116:
 - event:
     duration: 0.2233
     start_time: 547.0808
+- event_state:
+    time: 547.0808
+    value: planned
 - object:
     type: event
 - description:
     time: 547.0808
     value: 'instes''s check-in 116: instes takes in the surroundings and may act.'
 - event_state:
-    time: 547.0808
+    time: 547.2659
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+instes_check_in_117:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
+- event:
+    duration: 0.176
+    start_time: 547.2659
+- pending_resolution:
+    answers: '["I stay where I stand at the south edge, my head turned toward the
+      player''s voice, the trowel resting loose in my right hand.\n\n\"Immediately,
+      then \u2014 no poll, no waiting on a turn. The count of copies is the player''s
+      to name, and I''ll not rise a beam past the number they give. And no, the trowel
+      is not a weapon \u2014 it scrapes down and lays up, and that is all it does.
+      The frame fights; I only keep it moving.\"\n\ncontinue: instes in 7.6 s"]'
+    is_checkpoint: false
+    time: 547.4419
+- object:
+    type: event
+- description:
+    time: 547.2659
+    value: 'instes''s check-in 117: instes takes in the surroundings and may act.'
+- event_state:
+    time: 547.2659
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -44656,8 +44722,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -44667,8 +44733,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -44685,8 +44751,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -44705,6 +44771,7 @@ simulation_clock:
 - world_clock: 503.48490000000004
 - world_clock: 533.3423
 - world_clock: 481.5449
+- world_clock: 547.4419
 - world_clock: 509.7781
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -44739,8 +44806,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

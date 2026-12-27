@@ -12187,6 +12187,22 @@ dolris_check_in_83:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_84:
+- event:
+    duration: 0.2412
+    start_time: 522.2981
+- object:
+    type: event
+- description:
+    time: 522.2981
+    value: 'dolris''s check-in 84: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 522.2981
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 dolris_check_in_9:
 - object:
     type: event
@@ -18167,6 +18183,14 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 522.2981
+    text: The cord's entry is struck through and signed, Anhes — closed by the player's
+      word and your hand both. Noted clean.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player owzek anhes dolris instes
     start_time: 481.478
@@ -19164,6 +19188,13 @@ owzek_check_in_109:
 - event:
     duration: 0.2351
     start_time: 522.063
+- outcome:
+    progress: complete
+    value: 'World 522.2981 s: Owzek opens the red ledger across the arm and sets the
+      stylus to the page, weighing what Anhes said. Says in the main thread (proximity
+      text chat, 20 m): "The cord''s entry is struck through and signed, Anhes — closed
+      by the player''s word and your hand both. Noted clean." Everyone nearby gets
+      it at once.'
 - pending_resolution:
     answers: '["I open the red ledger across my arm and set my brass stylus against
       the page, weighing what Anhes said and where it now belongs.\n\n\"The cord''s
@@ -19172,14 +19203,14 @@ owzek_check_in_109:
       30 s"]'
     is_checkpoint: false
     time: 522.2981
+- event_state:
+    time: 522.2981
+    value: complete
 - object:
     type: event
 - description:
     time: 522.063
     value: 'owzek''s check-in 109: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 522.063
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -19269,6 +19300,47 @@ owzek_check_in_111:
     time: 522.277
     value: planned
 - involved_entity: owzek
+owzek_check_in_112:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
+- event:
+    duration: 0.1676
+    start_time: 522.2981
+- pending_resolution:
+    answers: '["I stay at the edge, ledger open across my forearm, stylus resting
+      on the page, and watch the terms settle between Instes and the player. My eyes
+      go from the sand to the slate and back again.\n\ncontinue: owzek in 5.4 s"]'
+    is_checkpoint: false
+    time: 522.4657
+- object:
+    type: event
+- description:
+    time: 522.2981
+    value: 'owzek''s check-in 112: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 522.2981
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_113:
+- event:
+    duration: 30.0
+    start_time: 522.2981
+- object:
+    type: event
+- description:
+    time: 522.4657
+    value: 'owzek''s check-in 113: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 522.4657
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_12:
 - object:
     type: event
@@ -25409,6 +25481,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 546.8601
+    text: Instes, the duplicates come back in immediately. Also, is your weapon your
+      trowel?
+    thread: main
+    type: chat
+- speech:
     duration: 2.0
     heard_by: player owzek anhes dolris instes
     start_time: 495.1223
@@ -25433,13 +25513,6 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- speech:
-    duration: 1.3333
-    heard_by: player owzek anhes dolris instes
-    start_time: 546.8601
-    text: All right, let's get to it.
-    thread: main
-    type: chat
 - collision:
     body_part: cane
     damage: 0.0
@@ -26431,8 +26504,8 @@ player_check_in_108:
     value: 'World 522.2217 s: the player turns south and walks at 1.4 m/s from (0,
       42.85) to their starting mark at (0, 37), cane in the right hand and shield
       on the left arm, arriving at 526.4003 s. They are still busy with their last
-      message until 546.86 s, so their next goes out then in the main thread, to Instes:
-      "All right, let''s get to it."'
+      message until 546.86 s, so their next goes out then in the main thread: "Instes,
+      the duplicates come back in immediately. Also, is your weapon your trowel?"'
 - pending_resolution:
     answers: '["I walk to my starting spot at (0, 37), and say to Instes in chat:
       All right, let''s get to it.", "resolved; rows written."]'
@@ -31675,8 +31748,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31686,8 +31759,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -31702,8 +31775,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -31711,6 +31784,7 @@ simulation_clock:
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
 - world_clock: 506.1178
+- world_clock: 522.4657
 - world_clock: 522.2981
 - world_clock: 522.2216999999999
 - world_clock: 494.0707

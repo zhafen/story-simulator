@@ -56,8 +56,9 @@ def success_chance(
     The weights are unnormalized probabilities: how likely each outcome is
     at equal energies. Only their ratio counts. For a guard against a
     strike they are the materials' stiffness k in N/m (the `material`
-    component); for an outcome with no rule they are judged, and left out
-    when nothing favours either side. With equal weights, equal energies give
+    component); for an outcome with no rule they are the world
+    soul's to set, before the draw, and left out when nothing favours
+    either side. With equal weights, equal energies give
     0.5, twice the opposing energy 0.67, no resistance 1.
 
     Components

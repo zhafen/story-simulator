@@ -154,7 +154,9 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   weight, an unnormalized probability: how likely it is at equal energies. Only
   the ratio of the weights counts. In a strike the weight is the material's
   stiffness; where nothing favours either side (a grab, a push, a magic contest)
-  both are 1. An outcome with no rule yet gets weights judged for the case.
+  both are 1. For any other event the weights are at the world soul's
+  discretion, so that the odds reflect what is likely and not only the energies.
+  They are set before the draw and written in the event's outcome.
 - Grabbing a limb that is already swinging: E_opposing is the energy the
   swing has built up when the hand arrives, E·(t/T)²; if the grab wins, the
   swing stops, otherwise it goes on.

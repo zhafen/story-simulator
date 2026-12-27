@@ -25251,6 +25251,22 @@ owzek_check_in_101:
     time: 497.5396
     value: planned
 - involved_entity: owzek
+owzek_check_in_102:
+- event:
+    duration: 5.5
+    start_time: 497.7705
+- object:
+    type: event
+- description:
+    time: 497.7705
+    value: 'owzek''s check-in 102: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 497.7705
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_11:
 - object:
     type: event
@@ -31575,6 +31591,11 @@ owzek_check_in_99:
 - event:
     duration: 0.2491
     start_time: 497.5214
+- outcome:
+    progress: complete
+    value: 'World 497.7705 s: Owzek stands at the south edge, red ledger under the
+      left arm, stylus still between the fingers, and watches the sand. Nothing is
+      sent.'
 - pending_resolution:
     answers: '["I stay standing at the south edge with the red ledger tucked under
       my left arm, my brass stylus stilled between my fingers, and watch the sand
@@ -31582,14 +31603,25 @@ owzek_check_in_99:
       closed clean where it was written.\n\ncontinue: owzek in 5.5 s"]'
     is_checkpoint: false
     time: 497.7705
+- pending_resolution:
+    answers: '["I stay standing at the south edge with the red ledger tucked under
+      my left arm, my brass stylus stilled between my fingers, and watch the sand
+      between the two of them. Nothing in my book needs mending \u2014 the bout is
+      closed clean where it was written.\n\ncontinue: owzek in 5.5 s", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 497.7705
+- event_state:
+    time: 495.30710000000005
+    value: planned
 - object:
     type: event
 - description:
     time: 495.30710000000005
     value: 'owzek''s check-in 99: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 495.30710000000005
-    value: planned
+    time: 497.7705
+    value: complete
 - involved_entity: owzek
 owzek_counting_house:
 - object:
@@ -35455,6 +35487,10 @@ player_check_in_105:
 - event:
     duration: 0.2087
     start_time: 497.5694
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 497.7781
 - object:
     type: event
 - description:
@@ -41945,8 +41981,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -41955,8 +41991,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -41971,6 +42007,7 @@ simulation_clock:
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
 - world_clock: 494.0707
+- world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
 - world_clock: 481.5449

@@ -12803,11 +12803,6 @@ instes:
     text: The frame waits with the others — the player's word settles it, not mine.
     thread: main
     type: chat
-- position:
-    time: 524.063
-    x: -1.5
-    y: 34.0
-    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 326.5008
@@ -12824,11 +12819,6 @@ instes:
       what they were made of.
     thread: main
     type: chat
-- velocity:
-    time: 524.063
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -13023,6 +13013,11 @@ instes:
       before it frays; send me the worn stretches when it wears.
     thread: main
     type: chat
+- position:
+    time: 541.6964
+    x: -1.565
+    y: 33.87
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 329.0212
@@ -13040,6 +13035,11 @@ instes:
       next beam.
     thread: main
     type: chat
+- velocity:
+    time: 541.6964
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 400.0
@@ -13773,6 +13773,15 @@ instes_check_in_105:
 - event:
     duration: 4.0
     start_time: 522.063
+- outcome:
+    progress: complete
+    value: 'World 526.063 s: Instes, still busy with her last message, says nothing.
+      She lifts the trowel and walks a lime ring 7 m across (ten paces) around the
+      player''s mark at (0, 37), cutting it in six with her boot heel as she goes,
+      one part for each copy, until 541.70 s. Then she stands on the ring south of
+      the mark and scrapes a low straight line in the sand toward the player, done
+      by 543.70 s: where she means to raise the first beam. No beam is raised and
+      no energy is spent.'
 - pending_resolution:
     answers: '["I can''t send another message yet \u2014 I''m still finishing the
       terms. So while I speak, I show the terms rather than repeat them: I lift the
@@ -13780,17 +13789,18 @@ instes_check_in_105:
       around the spot where they stand, then cut it in six with my boot heel, so the
       ring reads as six faces of a cell, one for each copy. I step to the middle between
       them and scrape the trowel flat, a low straight line across the sand pointing
-      at the player: the beam I will raise first.\n\ncontinue: instes in 28.9 s"]'
+      at the player: the beam I will raise first.\n\ncontinue: instes in 28.9 s",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 526.063
+- event_state:
+    time: 526.063
+    value: complete
 - object:
     type: event
 - description:
     time: 522.063
     value: 'instes''s check-in 105: instes takes in the surroundings and may act.'
-- event_state:
-    time: 522.063
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -13812,13 +13822,42 @@ instes_check_in_107:
 - event:
     duration: 0.2448
     start_time: 532.882
+- event_state:
+    time: 526.063
+    value: interrupted
 - object:
     type: event
 - description:
     time: 522.277
     value: 'instes''s check-in 107: instes takes in the surroundings and may act.'
+- involved_entity: instes
+instes_check_in_108:
+- event:
+    duration: 28.9
+    start_time: 526.063
+- object:
+    type: event
+- description:
+    time: 526.063
+    value: 'instes''s check-in 108: instes takes in the surroundings and may act.'
 - event_state:
-    time: 522.277
+    time: 526.063
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_109:
+- event:
+    duration: 0.191
+    start_time: 532.882
+- object:
+    type: event
+- description:
+    time: 526.063
+    value: 'instes''s check-in 109: instes takes in the surroundings and may act.'
+- event_state:
+    time: 526.063
     value: planned
 - involved_entity: instes
 instes_check_in_11:
@@ -26688,6 +26727,10 @@ player_check_in_109:
 - event:
     duration: 4.1786
     start_time: 522.2216999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 526.4002999999999
 - object:
     type: event
 - description:
@@ -31912,8 +31955,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31923,8 +31966,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -31939,8 +31982,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -31986,6 +32029,7 @@ simulation_clock:
 - world_clock: 512.2174
 - world_clock: 481.3456
 - world_clock: 494.4396
+- world_clock: 526.4002999999999
 - world_clock: 490.4157
 - world_clock: 490.4595
 - world_clock: 497.5223

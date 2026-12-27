@@ -721,7 +721,7 @@ story_sim_spellcraft:
           value: How does magic work?
           status: open
 
-story_sim_mover_magic:
+story_sim_push_at_a_distance:
     - description: >
           Movers push loose things through the air at a distance, with the
           energy they spend counting ten times (docs/combat/rules.md, Magic).
@@ -735,23 +735,23 @@ story_sim_mover_flies_on:
           the same speed, until it hits something or energy is spent on
           stopping it.
     - solution:
-          value: story_sim_mover_magic
+          value: story_sim_push_at_a_distance
           selected: true
           date: '2026-12-27'
           note: Chosen by the user, as projectile motion would probably complicate things.
     - pro: Where a thing is at any time takes one line of arithmetic, and a fighter can judge it by eye.
     - con: Things that miss never come down.
-    - how_parent: story_sim_mover_magic
+    - how_parent: story_sim_push_at_a_distance
 
 story_sim_mover_projectile:
     - description: >
           Once the push is over, gravity takes hold and the thing flies as a
           projectile, on a falling arc, until it lands.
     - solution:
-          value: story_sim_mover_magic
+          value: story_sim_push_at_a_distance
     - pro: It moves as any thrown thing does.
     - con: Every shot needs its drop aimed for, and landing, bouncing and rolling need rules of their own.
-    - how_parent: story_sim_mover_magic
+    - how_parent: story_sim_push_at_a_distance
 
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.

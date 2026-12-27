@@ -10722,19 +10722,24 @@ dolris_check_in_59:
 - event:
     duration: 0.2335
     start_time: 493.4564
+- outcome:
+    progress: complete
+    value: 'World 493.6899 s: Dolris stays at the south edge, the balance in her hand,
+      watching the sand between the two of them. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, balance in my hand, and keep
-      my eyes on the sand between the two of them.\n\ncontinue: dolris in 15.0 s"]'
+      my eyes on the sand between the two of them.\n\ncontinue: dolris in 15.0 s",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 493.68989999999997
+- event_state:
+    time: 493.68989999999997
+    value: complete
 - object:
     type: event
 - description:
     time: 490.23449999999997
     value: 'dolris''s check-in 59: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 490.23449999999997
-    value: planned
 - involved_entity: dolris
 dolris_check_in_6:
 - object:
@@ -10880,6 +10885,22 @@ dolris_check_in_62:
     value: 'dolris''s check-in 62: dolris takes in the surroundings and may act.'
 - event_state:
     time: 493.16700000000003
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_63:
+- event:
+    duration: 15.0
+    start_time: 493.68989999999997
+- object:
+    type: event
+- description:
+    time: 493.68989999999997
+    value: 'dolris''s check-in 63: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 493.68989999999997
     value: planned
 - involved_entity: dolris
 - check_in_attention:
@@ -29070,6 +29091,10 @@ player_check_in_95:
 - event:
     duration: 0.231
     start_time: 493.4745
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 493.7055
 - object:
     type: event
 - description:
@@ -29366,16 +29391,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29391,6 +29416,7 @@ simulation_clock:
 - world_clock: 486.78970000000004
 - world_clock: 493.4745
 - world_clock: 489.7281
+- world_clock: 493.7055
 - world_clock: 481.5072
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004

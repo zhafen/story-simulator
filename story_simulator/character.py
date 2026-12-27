@@ -591,8 +591,14 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         "for this same instant are not visible to you yet.\n\n"
         "If you are in a fight or a contest, try to win it, in your own way: aim where it will tell, and if what "
         "you tried did nothing, try something else.\n\n"
-        "Decide what you do right now. If the latest message asks something of you or of "
-        "everyone, respond to that directly before anything else. Silence is normal: say something only when it "
+        # After Agents of Glass (github.com/chris-arsenault/agents-of-glass, prompt-guard-ledger.md, A1): its agents
+        # took the system's record-keeping for what a scene is about until told otherwise.
+        "The world itself keeps the rules, the counts and the records: nothing needs to be defined, priced or written "
+        "down before anyone acts, and none of that is what this moment is about. What the player has said is settled: "
+        "react to it as a person would, with what you want, like or dislike. Ask only if you can't act without the answer, and "
+        "never what someone has already asked.\n\n"
+        "Decide what you do right now. If the latest message asks you something, answer it, plainly and once. "
+        "Silence is normal: say something only when it "
         "matters, in as few words as the moment has time for (a word or two in a fight, more at a table). "
         "Answer briefly, first person: what you visibly do (or that you wait), and any message you send, in quotes. Only what "
         "others could see or read -- no private thoughts. Describe only your eyes, hands, body "

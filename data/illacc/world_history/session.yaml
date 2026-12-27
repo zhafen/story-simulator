@@ -2609,6 +2609,19 @@ anhes_check_in_104:
     time: 486.67799999999994
     value: planned
 - involved_entity: anhes
+anhes_check_in_105:
+- event:
+    duration: 0.1618
+    start_time: 490.1595
+- object:
+    type: event
+- description:
+    time: 489.72299999999996
+    value: 'anhes''s check-in 105: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 489.72299999999996
+    value: planned
+- involved_entity: anhes
 anhes_check_in_11:
 - description:
     time: 81.0
@@ -14062,9 +14075,19 @@ dolris_check_in_56:
     arrival: true
     wake: true
 dolris_check_in_57:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
 - event:
     duration: 0.1612
     start_time: 489.5669
+- pending_resolution:
+    answers: '["I stand at the south edge with my balance in my right hand, watching
+      the sand. Nothing on it is mine to weigh yet, so I wait with the rest of the
+      frame."]'
+    is_checkpoint: false
+    time: 489.7281
 - object:
     type: event
 - description:
@@ -21232,21 +21255,51 @@ instes_check_in_90:
 - event:
     duration: 0.1561
     start_time: 489.5669
+- outcome:
+    progress: complete
+    value: 'World 489.723 s: Instes stays at the south edge, the trowel resting against
+      her hip, her eyes on the sand between the player and Anhes. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay at the south edge of the sparring ground, trowel resting against
       my hip, and keep my eyes on the sand between the player and Anhes. Nothing of
       mine waits on it, so I hold my tongue.\n\ncontinue: instes in 1 s"]'
     is_checkpoint: false
     time: 489.72299999999996
+- pending_resolution:
+    answers: '["I stay at the south edge of the sparring ground, trowel resting against
+      my hip, and keep my eyes on the sand between the player and Anhes. Nothing of
+      mine waits on it, so I hold my tongue.\n\ncontinue: instes in 1 s", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 489.72299999999996
+- event_state:
+    time: 486.67799999999994
+    value: planned
 - object:
     type: event
 - description:
     time: 486.67799999999994
     value: 'instes''s check-in 90: instes takes in the surroundings and may act.'
 - event_state:
-    time: 486.67799999999994
+    time: 489.72299999999996
+    value: complete
+- involved_entity: instes
+instes_check_in_91:
+- event:
+    duration: 1.0
+    start_time: 489.72299999999996
+- object:
+    type: event
+- description:
+    time: 489.72299999999996
+    value: 'instes''s check-in 91: instes takes in the surroundings and may act.'
+- event_state:
+    time: 489.72299999999996
     value: planned
 - involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_mixing_trough:
 - object:
     type: object
@@ -39500,6 +39553,7 @@ simulation_clock:
 - world_clock: 481.5449
 - world_clock: 485.47799999999995
 - world_clock: 486.78970000000004
+- world_clock: 489.7281
 - world_clock: 481.5072
 - world_clock: 485.46700000000004
 - world_clock: 481.3456

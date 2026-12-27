@@ -401,18 +401,19 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
-    start_time: 326.2557
-    text: Aye, Instes — the forearm gave, and honestly; the cane asked the harder
-      question. The worn stretch is yours when the bout is done — nothing is cut loose
-      before then. I land, and then we see whether I brake or ask again.
+    start_time: 327.4683
+    text: 'Instes — the whole cord, frayed and all, the moment this is done; I''ve
+      not cut a thread. Player — easy, I''m not swinging. Your momentum has to go
+      somewhere: I''ll take it on open palms if you let me, or we both step aside
+      and start again clean.'
     thread: main
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
-    start_time: 326.6191
-    text: Instes, the worn stretch stays yours and stays whole — I land, I hop, I
-      ask once more. Loop flies for the cane wrist — 560 J, starting now. Step left
-      with it.
+    start_time: 326.2557
+    text: Aye, Instes — the forearm gave, and honestly; the cane asked the harder
+      question. The worn stretch is yours when the bout is done — nothing is cut loose
+      before then. I land, and then we see whether I brake or ask again.
     thread: main
     type: chat
 - speech:
@@ -461,18 +462,26 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
-    start_time: 325.5181
-    text: 'The loop asks again, then. It flies for the cane wrist at once: it starts
-      now, and I put 460 J into it.'
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
     start_time: 322.6995
     text: Then the worn stretches keep their meaning because nobody names them beforehand.
       Instes, they are yours the moment they fray — I will not cut them loose early,
       and I will not hide them. The cord stands as it is, my hand on the knot end,
       until the player moves.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 326.6191
+    text: Instes, the worn stretch stays yours and stays whole — I land, I hop, I
+      ask once more. Loop flies for the cane wrist — 560 J, starting now. Step left
+      with it.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 325.5181
+    text: 'The loop asks again, then. It flies for the cane wrist at once: it starts
+      now, and I put 460 J into it.'
     thread: main
     type: chat
 - speech:
@@ -492,9 +501,9 @@ anhes:
     y: 43.309
     z: 1.1
 - position:
-    time: 327.4631
+    time: 327.4683
     x: 0.0
-    y: 45.6875
+    y: 45.693
     z: 0.0
 - speech:
     heard_by: player owzek dolris instes
@@ -506,14 +515,10 @@ anhes:
     thread: main
     type: chat
 - velocity:
-    time: 327.4631
+    time: 327.4683
     x: 0.0
-    y: 1.1
+    y: 0.0
     z: 0.0
-- character_energy:
-    binding: 705.5
-    store: 455.6
-    time: 327.4631
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -521,6 +526,10 @@ anhes:
       — I will not need you to step in.
     thread: main
     type: chat
+- character_energy:
+    binding: 705.5
+    store: 488.6
+    time: 327.6131
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
@@ -4150,35 +4159,66 @@ anhes_check_in_6:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_60:
-- event:
-    duration: 0.2363
-    start_time: 327.2320999999999
-- object:
-    type: event
-- event_state:
-    time: 327.2320999999999
-    value: planned
-- involved_entity: anhes
 - check_in_attention:
-    wake: true
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - description:
-    time: 327.232
+    time: 327.4632
     value: 'World 327.468 s: at 327.463 s the player''s cane struck Anhes''s planted
       feet, too quick to answer: 347 J off his binding, 706 J left, and he slides
       back north at 1.10 m/s. He is on the ground at (0, 45.69); the edge of the sparring
       ground is 1.31 m behind him. The player is 0.67 m in front of him, crouched
       low in a hop and still coming at 3.22 m/s, so their bodies meet within about
       0.15 s unless one of them turns or stops. Their cane has just rebounded and
-      their store is low, about 170 J. Their shield covers only the cane wrist and
-      forearm: the head, shoulders, both sides, hips and legs are open, and a blow
-      on the shield does no harm. Anhes''s left forearm is up; the loop hangs slack
-      in his hand. He had said he would answer with open hands. What acting in time
-      needs: his store is 460 J, refilling at 900 W up to 600 J. A blow or push with
-      one arm takes 0.10 s with 400 J, 0.14 s with 200 J, 0.19 s with 100 J; with
-      both arms 0.14 s with 400 J, 0.19 s with 200 J; a full-length cord swing takes
-      0.46 s with all of it. Stopping his slide costs 45 J; a hop aside at 2 m/s costs
-      170 J. He may push, strike, grab, dodge or do anything else within his store;
-      if he strikes or pushes, he says where he aims and how many J he puts in.'
+      their store is low, about 170 J. They aren''t braking. Their shield is coming
+      up in front of them, ready to be moved to meet whatever comes, with about 50
+      J behind it; their hips and legs are open for now, and a blow on the shield
+      does no harm. Anhes''s left forearm is up; the loop hangs slack in his hand.
+      He had said he would answer with open hands. What acting in time needs: his
+      store is 460 J, refilling at 900 W up to 600 J. A blow or push with one arm
+      takes 0.10 s with 400 J, 0.14 s with 200 J, 0.19 s with 100 J; with both arms
+      0.14 s with 400 J, 0.19 s with 200 J; a full-length cord swing takes 0.46 s
+      with all of it. Stopping his slide costs 45 J; a hop aside at 2 m/s costs 170
+      J. How it is settled: anything too late fails. A strike the shield reaches in
+      time is almost surely stopped by its steel. A grab or a push is a contest of
+      energy, his against what the player puts into resisting: 200 J against 50 J
+      works 4 times in 5. He may push, strike, grab, dodge or do anything else within
+      his store; if he strikes or pushes, he says where he aims and how many J he
+      puts in.'
+- event:
+    duration: 0.2363
+    start_time: 327.2320999999999
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 327.4683 s: Anhes stops his slide with 45 J, feet under him at (0,
+      45.693), 1.31 m from the edge, and brings his left arm across low with 57 J,
+      palm open, to meet the shield squarely and take the player''s charging weight
+      on it; it is in place at about world 327.613 s, as the shield gets there. Store
+      460.3 -> 358.3 J, refilling at 900 W. The loop stays slack in his hand. He sends
+      in the main thread (proximity text chat, 20 m): "Instes — the whole cord, frayed
+      and all, the moment this is done; I''ve not cut a thread. Player — easy, I''m
+      not swinging. Your momentum has to go somewhere: I''ll take it on open palms
+      if you let me, or we both step aside and start again clean." It is received
+      by everyone at the ground.'
+- pending_resolution:
+    answers: '["I give up the slide instead of fighting it \u2014 45 J to be still,
+      feet under me \u2014 and bring my left arm across low, open palm, not to strike
+      but to meet the shield squarely at the player''s front and take the charging
+      weight on it. \"Instes \u2014 the whole cord, frayed and all, the moment this
+      is done; I''ve not cut a thread. Player \u2014 easy, I''m not swinging. Your
+      momentum has to go somewhere: I''ll take it on open palms if you let me, or
+      we both step aside and start again clean.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 327.4683999999999
+- event_state:
+    time: 327.4683999999999
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_7:
 - object:
     type: event
@@ -8397,6 +8437,14 @@ instes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 327.5008
+    text: No thread cut before the bout ends — that is the whole of it. Once it's
+      paid, I'll gnaw the frayed stretches first, and the beams from them will remember
+      what they were made of.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 323.0059
     text: There — the loop, the thicker part, not the tail. Write it and we watch.
     thread: main
@@ -8418,26 +8466,10 @@ instes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
-    start_time: 327.4566
-    text: Good, Anhes — the cord gives its answer, and the worn stretch keeps its
-      place. When the bout is done, hand me the whole cord, frayed and all; I'll gnaw
-      the worn part first, and the beam that comes of it will know what it was made
-      from.
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
     start_time: 322.8172
     text: Good. Then the cord stays whole in your hand, Anhes, and I'll take it the
       moment it frays — not before, not cut early. My salvage yard's swept and waiting,
       and I'm standing right here until the player moves.
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 325.9059
-    text: Second question flying, 460 J — let it land. I'm still not sweeping a thread
-      before it frays; send me the worn stretches when it wears.
     thread: main
     type: chat
 - speech:
@@ -8457,18 +8489,34 @@ instes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
-    start_time: 327.0212
-    text: Let it decide, Anhes — the cord's answer is the one I'll take. Whatever
-      it gives, the worn stretch comes to my stack whole, and I'll gnaw it into the
-      next beam.
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
     start_time: 326.2635
     text: Then it's not long now, Anhes — land, brake or ask again, whichever the
       cord decides. When it's done I'll take the loop and its worn stretches, not
       a thread before.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 327.4566
+    text: Good, Anhes — the cord gives its answer, and the worn stretch keeps its
+      place. When the bout is done, hand me the whole cord, frayed and all; I'll gnaw
+      the worn part first, and the beam that comes of it will know what it was made
+      from.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 325.9059
+    text: Second question flying, 460 J — let it land. I'm still not sweeping a thread
+      before it frays; send me the worn stretches when it wears.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 327.0212
+    text: Let it decide, Anhes — the cord's answer is the one I'll take. Whatever
+      it gives, the worn stretch comes to my stack whole, and I'll gnaw it into the
+      next beam.
     thread: main
     type: chat
 - speech:
@@ -11395,17 +11443,35 @@ instes_check_in_5:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_50:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 1.0
     start_time: 326.50079999999997
+- outcome:
+    progress: complete
+    value: 'World 327.5008 s: Instes keeps her trowel low and her eyes on the cord
+      in Anhes''s hands. She sends in the main thread (proximity text chat, 20 m):
+      "No thread cut before the bout ends — that is the whole of it. Once it''s paid,
+      I''ll gnaw the frayed stretches first, and the beams from them will remember
+      what they were made of." It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I keep my trowel low and my eyes on the cord in Anhes''s hands. \"No
+      thread cut before the bout ends \u2014 that is the whole of it,\" I say. \"Once
+      it''s paid, I''ll gnaw the frayed stretches first, and the beams from them will
+      remember what they were made of.\"\n\ncontinue: instes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 327.50079999999997
+- event_state:
+    time: 327.50079999999997
+    value: complete
 - object:
     type: event
 - description:
     time: 326.50079999999997
     value: 'instes''s check-in 50: instes takes in the surroundings and may act.'
-- event_state:
-    time: 326.50079999999997
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -11532,6 +11598,22 @@ instes_check_in_54:
     heard_through: 327.2267
     wake: true
     woken_by_speech: true
+instes_check_in_55:
+- event:
+    duration: 1.0
+    start_time: 327.50079999999997
+- object:
+    type: event
+- description:
+    time: 327.50079999999997
+    value: 'instes''s check-in 55: instes takes in the surroundings and may act.'
+- event_state:
+    time: 327.50079999999997
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_6:
 - object:
     type: event
@@ -17882,6 +17964,15 @@ player:
     x: 0.0
     y: 42.611
     z: 1.05
+- position:
+    time: 327.6131
+    x: 0.0
+    y: 45.4924
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 211.8
+    time: 327.6131
 - collision:
     body_part: cane
     damage: 0.0
@@ -17908,11 +17999,6 @@ player:
       you are a god. Choose how you want it to be.
     thread: main
     type: chat
-- position:
-    time: 327.4631
-    x: 0.0
-    y: 45.01
-    z: 1.0
 - speech:
     heard_by: anhes owzek dolris instes
     start_time: 295.3958
@@ -17921,10 +18007,6 @@ player:
       individual creatures or people, which are not going to be that strong and which
       will be involved in a combat demo.
     type: shout
-- character_energy:
-    binding: 1237.97
-    store: 167.4
-    time: 327.4631
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5378
@@ -22607,17 +22689,44 @@ player_check_in_74:
 - event:
     duration: 0.2311
     start_time: 327.2320999999999
+- outcome:
+    progress: complete
+    value: 'World 327.4631 s, mid-hop at (0, 45.010), 0.68 m from Anhes: the player
+      puts nothing into stopping and keeps coming at 3.22 m/s. They raise the shield
+      in front of them with 50 J, ready to bring it to the right spot against whatever
+      comes. Store 167.4 -> 117.4 J, refilling at 900 W.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I put no energy into stopping. I raise my shield with 50 J and get
+      it to the right spot, ready for whatever comes.", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.4631999999999
+- event_state:
+    time: 327.4631999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 327.2320999999999
     value: 'player''s check-in 74: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_75:
+- event:
+    duration: 0.15
+    start_time: 327.4631999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 327.6131999999999
+- object:
+    type: event
+- description:
+    time: 327.4631999999999
+    value: 'player''s check-in 75: player takes in the surroundings and may act.'
 - event_state:
-    time: 327.2320999999999
+    time: 327.4631999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -22928,6 +23037,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
+- world_clock: 327.6131999999999
+- world_clock: 327.4683999999999
 - world_clock: 326.0181
 - world_clock: 326.26349999999996
 - world_clock: 326.12330000000003
@@ -22956,6 +23067,7 @@ simulation_clock:
 - world_clock: 324.8708
 - world_clock: 327.0313999999999
 - world_clock: 326.61909999999995
+- world_clock: 327.50079999999997
 - world_clock: 325.0707
 - world_clock: 325.2181
 - world_clock: 326.1307

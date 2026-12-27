@@ -228,19 +228,23 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     damage and no movement; if not, the change happens in full.
   - It can't undo what has already happened, and it doesn't help a strike
     through a guard.
-- **Constructor: a beam rises out of the ground** (timing set by the player,
-  2026-12-27: distances and times are borrowed from movement).
+- **Constructor: a beam rises out of the ground** (set by the player,
+  2026-12-27).
   - Time until it appears: as for a teleport of the caster to that spot,
     T = D·√(2m/(10·E)), m the caster's mass and D the distance to the spot. A
     75 kg caster at 600 J: 1 m in 0.16 s, 3.5 m in 0.55 s, 7 m in 1.11 s.
-  - Then it grows. Its tip speeds up steadily from rest for as long again, T,
-    to its greatest speed, v = √(2·(10·E)/m) (12.6 m/s at 600 J), and keeps that
-    speed. By then it is D long. There is no longest length. Its length t after
-    appearing is v·t²/(2T) up to T, then D + v·(t − T).
+  - Then it grows to at most 2 m, for now. It moves as one body with its own
+    mass, pushed evenly from rest: T = L·√(2m/(10·E)), L its full length. Its
+    mass comes from its material: hardwood, 700 kg/m³, 5 cm by 5 cm, so 3.5 kg
+    at 2 m (the density and thickness are the world soul's estimates). At 600 J: 0.068 s, ending at 58.6 m/s.
+  - It hits with the energy it is moving with: 10·E·x/L once it is x long, by
+    the spring model, with hardwood's e and k and its own mass. A free 75 kg
+    body absorbs about 4970 J from a 600 J beam at its full 2 m, and 2480 J at
+    1 m. Fully grown, it stands still and hits nobody.
   - E is spent once, at the start, and covers both parts.
-  - Provisional, taken from the teleport: the spot is one the caster can see,
-    the wait doesn't show, and the caster does nothing else until it appears.
-  - Open: how hard a beam hits, and how long it stays.
+  - Provisional: the spot is one the caster can see, the wait doesn't show, and
+    the caster does nothing else until it appears (all from the teleport). It
+    stays, solid, until the caster takes it down.
 
 ## The bout of many (player and Instes, set by the player 2026-12-27)
 

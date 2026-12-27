@@ -523,15 +523,16 @@ story_sim_in_time_then_energy:
     - description: >
           Time first: the action takes T = D * sqrt(2m/E), and if that is past
           its deadline it fails, with no wiggle room. If it is in time, it
-          succeeds with chance E / (E + E_opposing), the energy put into it
+          succeeds with chance w1 E1 / (w1 E1 + w2 E2), the energy put into it
           against the energy put into resisting it, drawn from the world's
-          seed. Pure energy, with no weighing by material: a grab is no
-          collision.
+          seed. The weights are unnormalized probabilities, how likely each
+          outcome is at equal energies: the material's stiffness in a
+          strike, both 1 in a grab, judged for the case otherwise.
     - solution:
           value: story_sim_uncoded_action_outcome
           selected: true
           date: '2026-12-27'
-          note: The user's rule; the exact energy formula is a first try.
+          note: The user's rule, the general formula with weights included.
     - how_parent: story_sim_uncoded_action_outcome
 
 story_sim_defense_outcome:

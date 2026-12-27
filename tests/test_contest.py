@@ -42,6 +42,12 @@ def test_materials_weigh_the_energies_by_stiffness():
     assert contest.success_chance(0.3, 0.2, 600, 1, steel, body) == 0.0
 
 
+def test_weights_are_the_odds_at_equal_energies():
+    """With equal energies the chance is the weight's share, and only the ratio of the weights counts."""
+    assert contest.success_chance(0.1, 0.2, 100, 100, 3, 1) == 0.75
+    assert contest.success_chance(0.1, 0.2, 50, 300, 0.6, 0.2) == pytest.approx(contest.success_chance(0.1, 0.2, 50, 300, 3, 1))
+
+
 def test_attempts_replay_the_same_and_match_their_chance():
     """The same event draws the same number; over many events the share that succeeds is the chance."""
     r = _seeded(7)

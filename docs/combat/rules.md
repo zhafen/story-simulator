@@ -147,17 +147,22 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - An action with no rule of its own (a grab, a push, a trip) is settled in two
   parts (2026-12-27, story_simulator/contest.py). Time: T = D·√(2m/E); past its
   deadline it fails, a sharp cutoff. Energy: in time, it succeeds with chance
-  E / (E + E_opposing), where E_opposing is what the other side spends on
-  resisting it; unresisted, it succeeds. Only the energies count here, not
-  materials: a grab is no collision.
-  Grabbing a limb that is already swinging: E_opposing is the energy the
+  w·E / (w·E + w_opposing·E_opposing), where E_opposing is what the other side
+  spends on resisting it; unresisted, it succeeds.
+- **The general formula for any uncertain outcome** is that one (2026-12-27):
+  P(1) = w_1·E_1 / (w_1·E_1 + w_2·E_2), E_i the energy behind outcome i and w_i its
+  weight, an unnormalized probability: how likely it is at equal energies. Only
+  the ratio of the weights counts. In a strike the weight is the material's
+  stiffness; where nothing favours either side (a grab, a push, a magic contest)
+  both are 1. An outcome with no rule yet gets weights judged for the case.
+- Grabbing a limb that is already swinging: E_opposing is the energy the
   swing has built up when the hand arrives, E·(t/T)²; if the grab wins, the
   swing stops, otherwise it goes on.
 - Blocks, parries and dodges use that same rule (2026-12-27; before, a guard in
   time always held). E is the energy put into the guard and E_opposing the
   strike's. Block and parry are one act: much energy makes it a block, little a
   parry. A dodge is the time check alone, since it is really moving out of the
-  way. Each energy is weighted by its material's stiffness k (N/m, the table
+  way. Each energy's weight is its material's stiffness k (N/m, the table
   above): chance = k_g·E_g / (k_g·E_g + k_s·E_s), g the guard and s the strike.
   A steel shield with 50 J stops a 400 J rawhide cord 76% of the time; a bare
   forearm almost never stops steel.

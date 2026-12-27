@@ -3,8 +3,9 @@
 Two parts. Time: an action not finished by its deadline fails, always.
 Energy: one that is in time succeeds with a chance that compares the
 energy put into it with the energy put into resisting it (a guard's
-with the strike's), each weighted by its material's stiffness; a grab is no collision, so there
-only the energies count. A dodge is the time part alone: nothing opposes it.
+with the strike's), each times a weight: how likely that outcome is at
+equal energies. In a strike the weight is the material's stiffness; where
+nothing sets them apart, as in a grab, both are 1. A dodge is the time part alone: nothing opposes it.
 
 Components
 ----------
@@ -48,13 +49,15 @@ def hold_time(mass: float, energy: float) -> float:
 
 def success_chance(
     time: float, deadline: float, energy: float, opposing: float = 0.0,
-    stiffness: float = 1.0, opposing_stiffness: float = 1.0,
+    weight: float = 1.0, opposing_weight: float = 1.0,
 ) -> float:
-    """The chance an action taking `time` s succeeds: 0 past `deadline`, else k E / (k E + k_opposing E_opposing).
+    """The chance an action taking `time` s succeeds: 0 past `deadline`, else w E / (w E + w_opposing E_opposing).
 
-    `stiffness` is the material's k in N/m (the `material` component), a
-    guard's against a weapon's; only the ratio counts, so two bodies
-    without weapons can leave both out. With equal k, equal energies give
+    The weights are unnormalized probabilities: how likely each outcome is
+    at equal energies. Only their ratio counts. For a guard against a
+    strike they are the materials' stiffness k in N/m (the `material`
+    component); for an outcome with no rule they are judged, and left out
+    when nothing favours either side. With equal weights, equal energies give
     0.5, twice the opposing energy 0.67, no resistance 1.
 
     Components
@@ -63,7 +66,7 @@ def success_chance(
     """
     if time > deadline or energy <= 0:
         return 0.0
-    own, other = stiffness * energy, opposing_stiffness * max(opposing, 0.0)
+    own, other = weight * energy, opposing_weight * max(opposing, 0.0)
     return own / (own + other)
 
 
@@ -81,7 +84,7 @@ def draw(registrar: Registrar, event: str) -> float:
 
 def attempt(
     registrar: Registrar, event: str, time: float, deadline: float, energy: float, opposing: float = 0.0,
-    stiffness: float = 1.0, opposing_stiffness: float = 1.0,
+    weight: float = 1.0, opposing_weight: float = 1.0,
 ) -> dict:
     """Settle the action `event`: its `chance`, the number drawn (`draw`) and whether it `succeeds`.
 
@@ -89,7 +92,7 @@ def attempt(
     ----------
     - how: How is a single action settled?
     """
-    chance = success_chance(time, deadline, energy, opposing, stiffness, opposing_stiffness)
+    chance = success_chance(time, deadline, energy, opposing, weight, opposing_weight)
     drawn = draw(registrar, event)
     return {"chance": chance, "draw": drawn, "succeeds": drawn < chance}
 

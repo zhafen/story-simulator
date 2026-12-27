@@ -196,6 +196,7 @@ def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int
             continue
         content = row_key({"entity": dhash(f"{SOURCE_KEY}:{alias}"), "modifier": modifier or None, "fields": fields})
         if entry := written.get((table, f"{content}#{seen[table, content]}")):
-            out[entry].append(index[id(row)])
+            if id(row) in index:  # not a row still ahead of the world, which the page leaves out
+                out[entry].append(index[id(row)])
         seen[table, content] += 1
     return out

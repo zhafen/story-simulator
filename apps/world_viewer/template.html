@@ -284,7 +284,7 @@ const fmt=v=>v.toFixed(2),E=D.encounter,P=D.plan,B0=E?E.start:0;
 const bout=t=>E?'bout '+fmt(t-B0)+' s':'world '+fmt(t)+' s';
 // ---------- Time: one slider over every recorded moment. Long quiet gaps are squeezed to GAP s of slider
 // so the busy stretches (a fight, a pile-up of voices) get the room; play still runs at real time in busy parts.
-const KEYS=[...new Set([...(D.keys||[]),...(E?[E.start,E.end]:[])].map(v=>+(+v).toFixed(4)))].sort((a,b)=>a-b);
+const KEYS=[...new Set([...(D.keys||[]),...(E&&!(D.keys||[]).length?[E.start,E.end]:[])].map(v=>+(+v).toFixed(4)))].sort((a,b)=>a-b);
 const T0=KEYS[0]??0,T1=KEYS[KEYS.length-1]??0,GAP=1.2;
 const CUM=[0];for(let i=1;i<KEYS.length;i++)CUM.push(CUM[i-1]+Math.min(KEYS[i]-KEYS[i-1],GAP));
 const UMAX=CUM[CUM.length-1]||1,rng=$('tlr');

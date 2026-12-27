@@ -408,3 +408,21 @@ def test_a_teleport_is_a_jump_not_a_glide():
     walk, start, there = [470.0, 0.0, 30.0, 0, 0, 0], [479.0, 0.0, 37.0, 0, 0, 0], [480.7455, 0.0, 43.5, 0, 0, 0]
     track = hold_until_teleports([walk, start, there], [480.7455])
     assert track == [walk, start, [480.7455 - 1e-6, 0.0, 37.0, 0, 0, 0], there]
+
+
+def test_the_page_leaves_out_what_is_still_ahead_of_the_world():
+    from build_world_viewer import happened, world_now
+
+    event = lambda t, d: {"event": {"start_time": t, "duration": d}}
+    history = {
+        "player_check_in_2": [event(9.0, 1.0), {"pending_resolution": {"time": 10.0}}, {"involved_entity": "player"}],
+        "ann": [{"speech": {"start_time": 9.5, "text": "said"}}, {"speech": {"start_time": 12.0, "text": "not yet"}},
+                {"position": {"time": 9.0, "x": 1}}, {"position": {"time": 11.0, "x": 2}}],
+        "ann_magic": [event(9.8, 3.0), {"involved_entity": "ann"}],
+        "ann_step": [event(8.0, 1.0), {"involved_entity": "ann"}],
+    }
+    now = world_now(history)
+    seen = happened(history, now)
+    assert now == 10.0
+    assert set(seen) == {"player_check_in_2", "ann", "ann_step"}
+    assert [r for r in seen["ann"]] == [history["ann"][0], history["ann"][2]]

@@ -622,6 +622,41 @@ def component_definitions(files: list[Path]) -> dict[str, dict]:
     return out
 
 
+def world_now(history: dict[str, list[dict]]) -> float | None:
+    """Return the time the world has reached: the latest event it paused on for an answer, or None if it never has.
+
+    Components
+    ----------
+    - how: How does the viewer tell what has happened from what is only planned?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    return max((float(r["pending_resolution"]["time"]) for rs in history.values() for r in rs
+                if isinstance(r.get("pending_resolution"), dict) and r["pending_resolution"].get("time") is not None), default=None)
+
+
+def happened(history: dict[str, list[dict]], now: float | None) -> dict[str, list[dict]]:
+    """Return the history without what lies ahead of `now`: rows stamped later, lines not begun and events not over.
+
+    The player's own events stay, so the check-in being waited on shows.
+
+    Components
+    ----------
+    - how: How does the viewer keep lines not yet said and moves not yet made off the page?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    if now is None:
+        return history
+    ahead = lambda v: isinstance(v, dict) and any(isinstance(v.get(f), (int, float)) and v[f] > now + 1e-3 for f in ("time", "start_time"))
+    out = {}
+    for alias, rows in history.items():
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        begins, ends = (float(ev[-1]["start_time"]), float(ev[-1]["start_time"]) + float(ev[-1].get("duration") or 0)) if ev else (now, now)
+        mine = any(r.get("involved_entity") == "player" for r in rows)
+        if begins <= now + 1e-3 and (mine or ends <= now + 1e-3):
+            out[alias] = [r for r in rows if not any(ahead(v) for v in r.values())]
+    return out
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
     """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
 
@@ -717,7 +752,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     - how_parent: scripts.build_world_viewer.build
     """
     raw = raw_rows(save_dir / "world_history")
-    history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in part.items()}
+    now = world_now(raw)
+    history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in happened(part, now).items()}
                      for part in split_retracted(raw, save_dir))
     places = {id(r): i for i, r in enumerate(r for part in (history, gone) for rs in part.values() for r in rs)}  # as registry_log lists them
     names = {i["id"]: i["name"] for i in items}
@@ -744,6 +780,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
                            **({"retracted": True} if a in dropped else {})})
     last = max(keys, default=0.0)  # a long event (a four-hour morning) shouldn't stretch the slider past the record
     keys |= {round(e["t"] + e["dur"], 4) for e in events if not e.get("retracted") and e["t"] + e["dur"] <= last}
+    if now is not None:  # the slider ends where the world has got to
+        keys = {k for k in keys if k < now} | {round(now, 4)}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
             "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, places),

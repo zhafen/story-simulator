@@ -1,21 +1,20 @@
 /* Water dropped through the whole repeating box: drops fall along gravity, stop dead against the ground and each other, and roll until they find a level.
  *
- *   flood IN OUT GRID COUNT SECONDS SIZE BOX
+ *   flood IN OUT GRID COUNT SECONDS SIZE BOX [START]
  *
  * IN holds, for each cell of the box, four floats: the logarithm of density over that of the surface (above 0 is ground), then gravity.
  * Lengths are in Mpc/h, gravity in Mpc/h per second squared of sped-up time. OUT gets four floats a drop: its place, and its speed.
+ * START, if given, holds four floats a drop: where it starts, and 1 if it is held there.
  * Each step moves every drop, then pushes apart whatever overlaps a few times over; a drop's speed is how far it really got, so nothing bounces. */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define PASSES 5
 #define DRAG 2.0f         /* per second, for drops touching something */
 #define ROLL (5.0f / 7)   /* share of gravity that speeds up a rolling ball */
 #define SLOT(cell) (((unsigned)(cell) * 2654435761u) & (slots - 1))
-#define MOST 24           /* neighbours kept for a drop */
-#define RATE 30           /* steps per second */
+#define MOST 48           /* neighbours kept for a drop */
 
 static int G; static float L, *field;
 
@@ -34,22 +33,30 @@ static inline float near(float d) { return d > L / 2 ? d - L : d < -L / 2 ? d + 
 
 int main(int argc, char **argv) {
     G = atoi(argv[3]); int n = atoi(argv[4]); float seconds = atof(argv[5]), size = atof(argv[6]); L = atof(argv[7]);
+    /* Smaller drops lie more drops deep, and fall further in their own widths: without shorter steps and more passes they sink into each other. */
+    float finer = sqrtf(fmaxf(1, 0.05f / size)); int rate = lroundf(30 * finer), passes = lroundf(5 * finer);
     size_t cells4 = 4 * (size_t)G * G * G; field = malloc(cells4 * sizeof(float));
     FILE *f = fopen(argv[1], "rb"); if (!f || fread(field, sizeof(float), cells4, f) != cells4) return 1; fclose(f);
-    float *P = malloc(12L * n), *Q = malloc(12L * n), *B = malloc(12L * n), *V = calloc(3L * n, 4), *plane = malloc(16L * n); char *touch = calloc(n, 1);
+    float *P = malloc(12L * n), *Q = malloc(12L * n), *B = malloc(12L * n), *V = calloc(3L * n, 4), *plane = malloc(16L * n); char *touch = calloc(n, 1), *held = calloc(n, 1);
     srand48(11);
-    for (int i = 0; i < n;) {  /* evenly through the open space, piece by piece, so that neighbours lie close in memory too */
+    if (argc > 8) {
+        f = fopen(argv[8], "rb"); float d[4]; if (!f) return 1;
+        for (int i = 0; i < n; i++) { if (fread(d, 4, 4, f) != 4) return 1; memcpy(P + 3 * i, d, 12); held[i] = d[3] > 0; }
+        fclose(f);
+    } else for (int i = 0; i < n;) {  /* evenly through the open space, piece by piece, so that neighbours lie close in memory too */
         int c = (long)i * 4096 / n; float o, *p = P + 3 * i; int at3[3] = {c >> 8, c >> 4 & 15, c & 15};
         for (int k = 0; k < 3; k++) p[k] = (at3[k] + drand48()) / 16 * L;
         at(p, &o, 1); if (o < 0) i++;
     }
     int C = (int)(L / (size * 1.15f)); unsigned slots = 1; while (slots < 2u * n) slots *= 2;  /* cells no smaller than a drop, in a hash table, as most are empty */
     int *start = malloc((slots + 2) * 4), *order = malloc(4L * n), *home = malloc(4L * n); unsigned *slot = malloc(4L * n); int *beside = malloc(4L * MOST * n), *count = malloc(4L * n);
-    float dt = 1.0f / RATE, slow = expf(-DRAG * dt), e = 0.75f * L / G, r = size / 2, cap = 0.8f * size / dt;
-    for (int step = 0; step < seconds * RATE; step++) {
+    float dt = 1.0f / rate, slow = expf(-DRAG * dt), e = 0.75f * L / G, r = size / 2, cap = 0.8f * size / dt;
+    for (int step = 0; step < seconds * rate; step++) {
         #pragma omp parallel for schedule(static, 4096)
         for (int i = 0; i < n; i++) {
-            float *p = P + 3 * i, *v = V + 3 * i, *o = plane + 4 * i, a[4], speed = 0; at(p, a, 4);
+            float *p = P + 3 * i, *v = V + 3 * i, *o = plane + 4 * i, a[4], speed = 0;
+            if (held[i]) { memcpy(B + 3 * i, p, 12); o[3] = INFINITY; continue; }
+            at(p, a, 4);
             for (int k = 0; k < 3; k++) { v[k] += a[k + 1] * (touch[i] ? ROLL : 1) * dt; speed += v[k] * v[k]; }
             speed = sqrtf(speed); float most = speed > cap ? cap / speed : 1;  /* never so fast that it could pass through another */
             for (int k = 0; k < 3; k++) { B[3 * i + k] = p[k]; p[k] += v[k] * most * dt; }
@@ -80,10 +87,11 @@ int main(int argc, char **argv) {
             }
             count[i] = m;
         }
-        for (int pass = 0; pass < PASSES; pass++) {
+        for (int pass = 0; pass < passes; pass++) {
             #pragma omp parallel for schedule(dynamic, 4096)
             for (int i = 0; i < n; i++) {
                 const float *p = P + 3 * i, *o = plane + 4 * i; float *q = Q + 3 * i, push[3] = {0, 0, 0}; int met = 0;
+                if (held[i]) { memcpy(q, p, 12); continue; }
                 for (int s = 0; s < count[i]; s++) {
                     int j = beside[(size_t)MOST * i + s]; float d[3], len = 0;
                     for (int k = 0; k < 3; k++) { d[k] = near(p[k] - P[3 * j + k]); len += d[k] * d[k]; }

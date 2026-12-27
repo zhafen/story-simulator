@@ -1,6 +1,6 @@
 """Build the page that shows surfaces of constant density in the simulated dark matter.
 
-    uv run --with h5py --with scipy --with matplotlib python apps/cosmic_web/build.py SNAPSHOT_DIR OUT.html [WATER.npy]
+    uv run --with h5py --with scipy --with matplotlib python apps/cosmic_web/build.py SNAPSHOT_DIR OUT.html [WATER.npz]
 
 Components
 ----------
@@ -34,6 +34,7 @@ HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
 POOL_REACH, CLOSE_RISE = 0.25, 0.2  # Mpc/h: drops this close count as one place; widths of the view: how far its middle is above the water in close views
 CITY_VIEW = 0.3  # Mpc/h across the close view of a city
 DETAIL, MOUNTAIN = 0.25, 10.0  # Mpc/h across the finest bumps of the ground, and km across an average mountain, which they are taken to be
+SPLIT, FINER_SECONDS = 4, 8  # how many times narrower drops are near the cities, and how long those run
 DROPS, DROP, SECONDS = 200_000, 0.05, 60  # drops of water let go in the whole box, how wide each is in Mpc/h, and for how long
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
@@ -194,9 +195,11 @@ def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray |
     return centre[list(best)], float(total[best])
 
 
-def flood(field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float) -> np.ndarray:
-    """Where drops of water let go evenly through all the open space of the box end up (Mpc/h), one row a drop.
+def flood(field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float, size: float, seconds: float, start: np.ndarray | None = None) -> np.ndarray:
+    """Where drops of water `size` wide end up after `seconds` (Mpc/h), one row a drop.
 
+    Without `start`, `DROPS` of them are let go evenly through all the open
+    space. With it, they start from its rows: a place, and 1 if held there.
     Run by `flood.c`, over the whole box, which repeats: no water is lost at
     an edge. Time is sped up, so that the usual gravity on the ground is
     1 Mpc/h per second squared.
@@ -210,8 +213,54 @@ def flood(field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float) -> 
     with tempfile.TemporaryDirectory() as made:
         np.stack([np.log(np.maximum(field, 1e-6) / SURFACE), *(pull / usual)], axis=-1).astype("f4").tofile(f"{made}/in")
         subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fno-finite-math-only", "-fopenmp", "-o", f"{made}/flood", HERE / "flood.c", "-lm"], check=True)
-        subprocess.run([f"{made}/flood", f"{made}/in", f"{made}/out", *map(str, (len(field), DROPS, SECONDS, DROP, box))], check=True)
+        begin = []
+        if start is not None:
+            start.astype("f4").tofile(f"{made}/start")
+            begin = [f"{made}/start"]
+        count = DROPS if start is None else len(start)
+        subprocess.run([f"{made}/flood", f"{made}/in", f"{made}/out", *map(str, (len(field), count, seconds, size, box)), *begin], check=True)
         return np.fromfile(f"{made}/out", "f4").reshape(-1, 4)[:, :3].astype(float) % box
+
+
+def finer(drops: np.ndarray, field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float, spot: np.ndarray, turn: np.ndarray) -> np.ndarray:
+    """The water around `spot` run again in drops `SPLIT` times narrower, from where the whole box's water came to rest.
+
+    Each drop is split into SPLIT^3, which hold as much water. Those just
+    outside the cube are held still, so that it stays as full as the whole
+    box made it.
+
+    Components
+    ----------
+    - how: How is water seen in more detail near the cities?
+    """
+    half, wall = ZOOMS[1] / 2 + 0.1, 0.1
+    out = np.abs(((drops - spot + box / 2) % box - box / 2) @ turn.T).max(axis=1)
+    near = drops[out < half + wall]
+    small = DROP / SPLIT
+    offs = (np.stack(np.meshgrid(*[np.arange(SPLIT)] * 3, indexing="ij"), axis=-1).reshape(-1, 3) - (SPLIT - 1) / 2) * small
+    many = (near[:, None] + offs).reshape(-1, 3) + np.random.default_rng(2).normal(0, small / 20, (len(near) * SPLIT**3, 3))
+    held = np.repeat(out[out < half + wall] > half, SPLIT**3)
+    order = np.lexsort((many // 0.1).T)  # near in space, near in memory
+    print("finer water:", len(many), "drops", small, "wide,", held.sum(), "held")
+    return flood(field, pull, area, box, small, FINER_SECONDS, np.column_stack([many % box, held])[order])
+
+
+def sea(drops: np.ndarray, size: float, box: float, spot: np.ndarray, across: float, turn: np.ndarray) -> str:
+    """How full of water each cell of a view is, one byte a cell, compressed: drops blurred over about their own width.
+
+    Components
+    ----------
+    - how: How do drops become a sea with a surface?
+    """
+    cell = across / ZOOM_GRID
+    blur = max(0.8 * size / cell, 0.8)
+    pad = int(3 * blur) + 1
+    grid = ZOOM_GRID + 2 * pad
+    here = (((drops - spot + box / 2) % box - box / 2) @ turn.T / cell + grid / 2).astype(int)
+    here = here[((here >= 0) & (here < grid)).all(axis=1)]
+    counts = np.bincount(np.ravel_multi_index(here.T, (grid,) * 3), minlength=grid**3).reshape((grid,) * 3).astype("f4")
+    full = gaussian_filter(counts, blur, mode="constant")[pad:-pad, pad:-pad, pad:-pad] * np.pi / 6 * (size / cell) ** 3 / 0.6  # drops at rest fill 0.6 of space
+    return base64.b64encode(gzip.compress(np.round(full.clip(0, 1) * 255).astype(np.uint8).transpose(2, 1, 0).tobytes(), mtime=0)).decode()
 
 
 def deepest(drops: np.ndarray, box: float, place: np.ndarray, within: float) -> np.ndarray:
@@ -280,7 +329,7 @@ def cities(field: np.ndarray, area: np.ndarray, aligned: np.ndarray, pull: np.nd
         above = ((places + up * far) / box * grid).astype(int) % grid
         fit &= ~(area[tuple(above.T)] > 0)
     chosen: list[tuple[str, np.ndarray]] = []
-    for name, able, worth in (("Shore city", (shore > 0.1) & (shore < 0.22) & (sea > 150), share),
+    for name, able, worth in (("Shore city", (shore > 0.1) & (shore < 0.22) & (sea > 150 * SPLIT**3), share),
                               ("Plain city", shore > 0.3, level),
                               ("Heights city", (shore > 0.3) & (share > 0.6), seen[:, 2])):
         free = fit & able & np.all([np.linalg.norm((places - c + box / 2) % box - box / 2, axis=1) > 0.5 for _, c in chosen] or [fit], axis=0)
@@ -346,7 +395,7 @@ def packed(field: np.ndarray, span: tuple[float, float] = LOG_RANGE) -> str:
 def main(directory: str, out: str, kept: str | None = None) -> None:
     """Measure the density, how each surface holds together, where water collects, and write the page.
 
-    The water takes about 4 minutes. With `kept`, a .npy file, it is saved
+    The water takes about 7 minutes. With `kept`, a .npz file, it is saved
     there, and read from there the next time.
 
     Components
@@ -368,26 +417,27 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
     good = np.where(aligned > LEVEL, area, 0)
     place, _ = best_place(good, box, ZOOMS[1])
     print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
-    if kept and Path(kept).exists():
-        drops = np.load(kept)
-    else:
-        drops = flood(fine, pull, area, box)
-        if kept:
-            np.save(kept, drops)
+    saved = dict(np.load(kept)) if kept and Path(kept).exists() else {}
+    drops = saved["drops"] if "drops" in saved else flood(fine, pull, area, box, DROP, SECONDS)
     water = deepest(drops, box, place, ZOOMS[1])
     turn = upright(pull, box, water, HALF)
     print("water", water.round(2), "is", np.linalg.norm((water - place + box / 2) % box - box / 2).round(2), "Mpc/h from the most level ground; up", turn[2].round(2))
+    small = saved["small"] if "small" in saved else finer(drops, fine, pull, area, box, water, turn)
+    if kept:
+        np.savez(kept, drops=drops, small=small)
     # Every zoom is centred on the water. The two closest keep it low in the view, so they show its ground and the sky, not the far side.
     boxes = [(across, (water + rise * across * turn[2]) % box, turn, name) for across, rise, name in
              ((ZOOMS[0], 0, ""), (ZOOMS[1], 0, ""), (HALF, CLOSE_RISE, "One side"), (ZOOMS[2], CLOSE_RISE, "1 Mpc/h"))]
-    towns = cities(fine, area, aligned, pull, drops, box, water, turn)
+    towns = cities(fine, area, aligned, pull, small, box, water, turn)
     ways = [upright(pull, box, spot, 0.1) for _, spot in towns]
     for n, ((name, spot), way) in enumerate(zip(towns, ways)):  # onto the finer ground the page shows
         column = zoomed(points, reach, box, spot, CITY_VIEW, way)[ZOOM_GRID // 2, ZOOM_GRID // 2] > SURFACE
         tops = np.flatnonzero(column[:-1] & ~column[1:]) + 1 - ZOOM_GRID / 2
         towns[n] = (name, (spot + tops[np.abs(tops).argmin()] * CITY_VIEW / ZOOM_GRID * way[2]) % box)
-        print(name, "moved", (tops[np.abs(tops).argmin()] * CITY_VIEW / ZOOM_GRID).round(3), "up; nearest water", round(float(cKDTree(drops, boxsize=box).query(towns[n][1])[0]), 3), "Mpc/h")
+        print(name, "moved", (tops[np.abs(tops).argmin()] * CITY_VIEW / ZOOM_GRID).round(3), "up; nearest water", round(float(cKDTree(small, boxsize=box).query(towns[n][1])[0]), 3), "Mpc/h")
     boxes += [(CITY_VIEW, (spot + 0.03 * CITY_VIEW * way[2]) % box, way, name) for (name, spot), way in zip(towns, ways)]
+    if kept:  # for render.py
+        np.savez(kept, drops=drops, small=small, towns=np.array([spot for _, spot in towns]), ways=np.array(ways))
     built = lambda spot, across, axes: [{"name": name, **{k: v for k, v in outline(spot, across, axes, (0, town, axes), box).items() if k == "middle"}, "way": (way @ axes.T).round(4).tolist()} for (name, town), way in zip(towns, ways)]
     shift = GRID // 2 - np.round(water / box * GRID).astype(int)
     views = [{"across": box, "grid": GRID, "next": outline(water, box, np.eye(3), boxes[0][:3], box), "water": [0, 0, 0], "drops": wet(drops, box, water, box, np.eye(3), 12000), "cities": built(water, box, np.eye(3)), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
@@ -396,7 +446,7 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
         span = LOG_RANGE if across > CITY_VIEW else CITY_RANGE  # finer steps up close, where coarse ones would show as ripples
         views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part, span), "range": span, "pull": pull_around(pull, box, centre, across, axes), "name": name,
                       "next": outline(centre, across, axes, boxes[n + 1][:3], box) if n < 3 else None,
-                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"], "drops": wet(drops, box, centre, across, axes), "cities": built(centre, across, axes),
+                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"], "sea": sea(*((small, DROP / SPLIT) if across <= ZOOMS[1] else (drops, DROP)), box, centre, across, axes), "cities": built(centre, across, axes),
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
             "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "surface": SURFACE, "drop": DROP, "detail": DETAIL, "scale": MOUNTAIN / DETAIL, "views": views}

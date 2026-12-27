@@ -301,6 +301,42 @@ story_sim_render:
     - how: How are the worlds rendered?
     - how_parent: story_sim_density_surfaces
 
+story_sim_render_mitsuba:
+    - description: >
+          Mitsuba 3, a path tracer that runs without a screen from Python.
+          Tried in apps/cosmic_web/render.py, on meshes cut from the density.
+    - solution:
+          value: story_sim_render
+    - pro: Light behaves as it does in reality, from any source, so ways of lighting can be compared fairly.
+    - pro: It runs here, and gravity is no concern, as a picture only needs its own up.
+    - con: Stills only; nobody can walk around in it.
+    - how_parent: story_sim_render
+
+story_sim_render_godot:
+    - description: Godot 4 with the Voxel Tools module, which meshes smooth ground from a distance field.
+    - solution:
+          value: story_sim_render
+    - pro: Free and open source, and the ground can have caves and overhangs and be dug while playing.
+    - pro: Areas can each have a gravity of their own, and a character can be told which way is up.
+    - con: Light is approximate, and the module's own planet demo warns of physics bugs on planets.
+    - how_parent: story_sim_render
+
+story_sim_render_unreal:
+    - description: Unreal Engine 5 with Voxel Plugin 2, using its built-in Lumen lighting.
+    - solution:
+          value: story_sim_render
+    - pro: Likely the best looking in real time, and since 5.4 a character can have gravity in any direction.
+    - con: Heavy, the plugin costs money, and a user reports custom gravity works for walking but not for flying.
+    - how_parent: story_sim_render
+
+story_sim_render_browser:
+    - description: Our own page, or three.js with three-gpu-pathtracer for light.
+    - solution:
+          value: story_sim_render
+    - pro: Opens from a link on any device, and the World Viewer is already a page.
+    - con: Ground in levels of detail, gravity and walking would all be ours to build.
+    - how_parent: story_sim_render
+
 story_sim_length_scale:
     - description: >
           How many metres in play a Mpc/h of the simulation becomes. The box

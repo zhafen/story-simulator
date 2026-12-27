@@ -29012,10 +29012,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 15000.0
-    store: 3000.0
-    time: 622.5026
 - collision:
     body_part: shield
     damage: 0.0
@@ -29043,6 +29039,11 @@ player:
     x: 0.0
     y: 42.5
     z: 1.2
+- position:
+    time: 622.8408
+    x: -2.4541
+    y: 33.0728
+    z: 1.0
 - speech:
     duration: 34.8889
     heard_by: player owzek anhes dolris instes
@@ -29130,16 +29131,15 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- position:
-    time: 526.4003
-    x: 0.0
-    y: 37.0
-    z: 1.0
 - velocity:
-    time: 526.4003
+    time: 622.8408
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 15000.0
+    store: 6000.0
+    time: 622.8408
 - collision:
     body_part: cane
     damage: 0.0
@@ -30429,6 +30429,10 @@ player_check_in_119:
 - event:
     duration: 0.3387
     start_time: 622.5026
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 622.8413
 - object:
     type: event
 - description:
@@ -35410,20 +35414,25 @@ player_teleport_3:
 player_teleport_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 622.8408 s: the player, with cane and shield, vanishes from (0,
+      37) and is at (-2.45, 33.07) at once, 1.035 m behind Instes, facing her back,
+      standing still. Nothing touched them during the charge, and the spot was empty.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 622.8408000000001
 - event:
     duration: 0.3382
     start_time: 622.5026
 - event_state:
-    time: 622.5026
-    value: planned
-- involved_entity: player
+    time: 622.8408
+    value: complete
 - description:
-    time: 622.5026
-    value: The player stands still on their mark at (0, 37), cane and shield ready.
+    time: 622.8408
+    value: The player teleported from (0, 37) to (-2.45, 33.07), behind Instes.
+- involved_entity: player
 relere:
 - object:
     type: place
@@ -35636,8 +35645,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -35652,10 +35661,11 @@ simulation_clock:
 - world_clock: 589.7559000000002
 - world_clock: 615.8453000000002
 - world_clock: 486.82620000000003
+- world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -35676,8 +35686,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -35687,13 +35697,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -35714,8 +35724,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -35724,8 +35734,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -35783,8 +35793,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

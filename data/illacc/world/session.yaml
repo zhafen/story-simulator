@@ -6688,16 +6688,20 @@ anhes_wait_1:
 anhes_wait_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 481.2956 s: Anhes still stands at (0, 42.42) with his back to the
+      player.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 481.3456
 - event:
     duration: 0.15
     start_time: 481.1456
 - event_state:
-    time: 481.1456
-    value: planned
+    time: 481.3456
+    value: complete
 - involved_entity: anhes
 - description:
     time: 481.1456
@@ -15428,6 +15432,22 @@ instes_check_in_86:
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_87:
+- event:
+    duration: 0.2241
+    start_time: 481.2956
+- object:
+    type: event
+- description:
+    time: 481.2956
+    value: 'instes''s check-in 87: instes takes in the surroundings and may act.'
+- event_state:
+    time: 481.2956
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_9:
 - object:
     type: event
@@ -21456,6 +21476,22 @@ owzek_check_in_88:
     value: 'owzek''s check-in 88: owzek takes in the surroundings and may act.'
 - event_state:
     time: 481.3456
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+owzek_check_in_89:
+- event:
+    duration: 0.1824
+    start_time: 481.2956
+- object:
+    type: event
+- description:
+    time: 481.2956
+    value: 'owzek''s check-in 89: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 481.2956
     value: planned
 - involved_entity: owzek
 - check_in_attention:
@@ -27723,6 +27759,10 @@ player_check_in_92:
 - event:
     duration: 0.2
     start_time: 481.14549999999997
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 481.3456
 - object:
     type: event
 - description:
@@ -28006,6 +28046,7 @@ simulation_clock:
 - world_clock: 332.34039999999993
 - world_clock: 335.2814999999998
 - world_clock: 327.6131999999999
+- world_clock: 481.34549999999996
 - world_clock: 327.4683999999999
 - world_clock: 400.0
 - world_clock: 335.43519999999984
@@ -28051,8 +28092,8 @@ simulation_clock:
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
 - world_clock: 481.2956
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 480.9455
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
@@ -28078,8 +28119,8 @@ simulation_clock:
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
 - world_clock: 480.9456
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -28111,8 +28152,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

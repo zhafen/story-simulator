@@ -147,6 +147,9 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   E / (E + E_opposing), where E_opposing is what the other side spends on
   resisting it; unresisted, it succeeds. Only the energies count here, not
   materials: a grab is no collision.
+  Grabbing a limb that is already swinging: E_opposing is the energy the
+  swing has built up when the hand arrives, E·(t/T)²; if the grab wins, the
+  swing stops, otherwise it goes on.
 - Blocks, parries and dodges use that same rule (2026-12-27; before, a guard in
   time always held). E is the energy put into the guard and E_opposing the
   strike's. Block and parry are one act: much energy makes it a block, little a

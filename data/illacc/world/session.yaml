@@ -380,6 +380,15 @@ anhes:
     y: 45.6
     z: 1.1
 - collision:
+    body_part: right hand
+    damage: 71.4
+    energy: 461.5
+    other: player
+    time: 328.0741
+    x: 0.0
+    y: 46.4
+    z: 1.1
+- collision:
     body_part: feet
     damage: 346.7
     energy: 223.8
@@ -517,9 +526,9 @@ anhes:
     y: 43.309
     z: 1.1
 - position:
-    time: 327.7736
+    time: 328.0741
     x: 0.0
-    y: 46.0186
+    y: 46.4964
     z: 0.0
 - speech:
     heard_by: player owzek dolris instes
@@ -531,14 +540,14 @@ anhes:
     thread: main
     type: chat
 - velocity:
-    time: 327.7736
+    time: 328.0741
     x: 0.0
-    y: 1.59
+    y: 1.81
     z: 0.0
 - character_energy:
-    binding: 581.7
-    store: 520.0
-    time: 327.7736
+    binding: 510.3
+    store: 600.0
+    time: 328.0741
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -4291,6 +4300,40 @@ anhes_check_in_61:
       it: equal energies work half the time, twice theirs 2 times in 3. You may brake,
       push, strike, grab, trip, dodge, or anything else you can think of; say how
       much energy goes into each, and what you say, if anything.'
+anhes_check_in_62:
+- description:
+    time: 328.0741
+    value: 'It is world 328.183 s. Your 20 J reach for the player''s cane wrist slipped
+      off: the wrist was already swinging with far more. At world 328.074 s the cane,
+      swung with 462 J, struck your right hand, the one that holds the loop, too quick
+      to answer: 71 J off your binding, 510 J left. You still hold the loop, slack.
+      You slide north at 1.81 m/s; you are at about y = 46.71 and the ground ends
+      at y = 47, so you go over the edge in about 0.16 s unless you brake (stopping
+      dead costs 123 J, with your feet on the ground). Your store is full, 600 J,
+      refilling at 900 W. The player is about 0.54 m in front of you, sliding after
+      you at 1.19 m/s with their feet on the ground. They put everything into that
+      swing: their store is about 240 J, and the cane has rebounded from your hand.
+      Their shield is up near the chest, covering the chest and belly; their head,
+      shoulders, cane arm, hips and legs are open. A blow on the shield does no harm.
+      What acting in time needs: a blow or push with one arm takes 0.10 s with 400
+      J, 0.14 s with 200 J, 0.19 s with 100 J; a full-length cord swing takes 0.40
+      s with everything. How it is settled: anything too late fails. A strike the
+      shield reaches in time is almost surely stopped by its steel. A grab or a push
+      is a contest of energy, yours against what they put into resisting it, or against
+      what the grabbed limb is moving with. You may brake, push, strike, grab, trip,
+      dodge, or anything else you can think of; say how much energy goes into each,
+      where you aim, and what you say, if anything.'
+- event:
+    duration: 0.1948
+    start_time: 327.98789999999997
+- object:
+    type: event
+- event_state:
+    time: 327.98789999999997
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_7:
 - object:
     type: event
@@ -4883,16 +4926,27 @@ anhes_thread_ring:
 anhes_wrist_grab_1:
 - object:
     type: event
+- outcome:
+    progress: failed
+    value: 'World 327.988 s: Anhes''s right hand reaches the player''s cane wrist,
+      already swinging. A grab, so energy against energy: his 20 J against the 99
+      J the swing has built up by then (461.5 J, 0.075 of its 0.161 s) works with
+      chance 0.17; the draw is 0.91. His fingers slip off the wrist, the loop stays
+      in his hand, and the swing goes on.'
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 327.98789999999997
 - event:
     duration: 0.2143
     start_time: 327.7736
+- event_state:
+    time: 327.9879
+    value: complete
 - description:
     time: 327.7736
     value: Anhes's right hand, holding the loop of cord, reaches for the player's
       cane wrist with 20 J, arriving at world 327.988 s.
-- event_state:
-    time: 327.7736
-    value: planned
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
@@ -8601,6 +8655,14 @@ instes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 328.0212
+    text: 'Anhes, the cord is noted and stays whole — and I''ll take it the moment
+      the bout is done, nothing cut before. A clean end to the bout serves the salvage
+      as well as a frayed one: whatever the cord, it''s mine to gnaw and rebuild.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 326.2635
     text: Then it's not long now, Anhes — land, brake or ask again, whichever the
       cord decides. When it's done I'll take the loop and its worn stretches, not
@@ -11633,17 +11695,37 @@ instes_check_in_52:
 - check_in_attention:
     wake: true
 instes_check_in_53:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 1.0
     start_time: 327.0211999999999
+- outcome:
+    progress: complete
+    value: 'World 328.0212 s: Instes stays where she stands, trowel in her right hand,
+      eyes on the bout. She sends in the main thread (proximity text chat, 20 m):
+      "Anhes, the cord is noted and stays whole — and I''ll take it the moment the
+      bout is done, nothing cut before. A clean end to the bout serves the salvage
+      as well as a frayed one: whatever the cord, it''s mine to gnaw and rebuild."
+      It is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["I stay where I stand, trowel in my right hand, eyes on the bout. \"Anhes,
+      the cord is noted and stays whole \u2014 and I''ll take it the moment the bout
+      is done, nothing cut before. A clean end to the bout serves the salvage as well
+      as a frayed one: whatever the cord, it''s mine to gnaw and rebuild.\"\n\ncontinue:
+      instes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 328.0211999999999
+- event_state:
+    time: 328.0211999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 327.0211999999999
     value: 'instes''s check-in 53: instes takes in the surroundings and may act.'
-- event_state:
-    time: 327.0211999999999
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -11697,6 +11779,22 @@ instes_check_in_55:
     value: 'instes''s check-in 55: instes takes in the surroundings and may act.'
 - event_state:
     time: 327.50079999999997
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_56:
+- event:
+    duration: 1.0
+    start_time: 328.0211999999999
+- object:
+    type: event
+- description:
+    time: 328.0211999999999
+    value: 'instes''s check-in 56: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.0211999999999
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -18021,6 +18119,15 @@ player:
     y: 45.6
     z: 1.1
 - collision:
+    body_part: cane
+    damage: 0.0
+    energy: 461.5
+    other: anhes
+    time: 328.0741
+    x: 0.0
+    y: 46.4
+    z: 1.1
+- collision:
     body_part: foot
     damage: 18.75
     energy: 100.0
@@ -18047,6 +18154,15 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
+- position:
+    time: 328.0741
+    x: 0.0
+    y: 46.0409
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 144.8
+    time: 328.0741
 - collision:
     body_part: shield
     damage: 0.0
@@ -18056,20 +18172,11 @@ player:
     x: 0.0
     y: 42.611
     z: 1.05
-- position:
-    time: 327.7632
-    x: 0.0
-    y: 45.6709
-    z: 1.0
 - velocity:
     time: 327.6132
     x: 0.0
     y: 1.19
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 326.5
-    time: 327.7632
 - collision:
     body_part: cane
     damage: 0.0
@@ -18583,6 +18690,34 @@ player_cane_swing_2:
       (75 kg), since his feet are planted: W_c = 384.8 J, e = 0.31. Anhes absorbs
       346.7 J (binding 1052.2 -> 705.5 J); the steel absorbs 1.1 J. The impulse, 82.8
       N s, pushes him back north at 1.10 m/s. The cane rebounds.'
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: sparring_cane
+player_cane_swing_3:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 328.0741 s: the cane meets Anhes''s outstretched right hand, too
+      soon for him to answer. Closing speed 12.46 m/s (cane 12.86 + the player''s
+      1.19 - his 1.59), moving mass 5.58 kg against his arm''s 1.25 kg, since the
+      hand isn''t braced: W_c = 79.3 J. Anhes absorbs 71.4 J (binding 581.7 -> 510.3
+      J); the steel absorbs 0.2 J. The impulse, 16.7 N s, speeds his slide north from
+      1.59 to 1.81 m/s. He keeps hold of the loop; the cane rebounds.'
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 328.07410000000004
+- event:
+    duration: 0.1609
+    start_time: 327.9132
+- event_state:
+    time: 328.0741
+    value: complete
+- description:
+    time: 327.9132
+    value: The player's cane swing at Anhes's reaching right hand with 461.5 J, landing
+      at world 328.0741 s.
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: sparring_cane
@@ -22873,17 +23008,45 @@ player_check_in_77:
 - event:
     duration: 0.15
     start_time: 327.76319999999987
+- outcome:
+    progress: complete
+    value: 'World 327.9132 s, at (0, 45.849), 0.39 m from Anhes: the player swings
+      the cane at Anhes''s reaching right hand with everything, 461.5 J (moving mass
+      5.58 kg, 1.035 m of travel), landing 0.161 s later at world 328.0741 s if nothing
+      stops it. Anhes''s hand reaches their cane wrist first, at world 327.988 s.
+      Store 461.5 -> 0 J, refilling at 900 W. They slide on north at 1.19 m/s.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I strike at his reaching hand with my cane, with all my energy.",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 327.91319999999985
+- event_state:
+    time: 327.91319999999985
+    value: complete
 - object:
     type: event
 - description:
     time: 327.76319999999987
     value: 'player''s check-in 77: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_78:
+- event:
+    duration: 0.17
+    start_time: 327.91319999999985
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 328.08319999999986
+- object:
+    type: event
+- description:
+    time: 327.91319999999985
+    value: 'player''s check-in 78: player takes in the surroundings and may act.'
 - event_state:
-    time: 327.76319999999987
+    time: 327.91319999999985
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -23201,11 +23364,13 @@ simulation_clock:
 - world_clock: 326.12330000000003
 - world_clock: 326.06659999999994
 - world_clock: 327.45659999999987
+- world_clock: 327.98789999999997
 - world_clock: 326.7690999999999
 - world_clock: 326.7819999999999
 - world_clock: 326.0958
 - world_clock: 324.2958
 - world_clock: 325.9058999999999
+- world_clock: 328.08319999999986
 - world_clock: 325.4207
 - world_clock: 322.6568
 - world_clock: 327.7735999999999
@@ -23231,7 +23396,9 @@ simulation_clock:
 - world_clock: 325.0707
 - world_clock: 325.2181
 - world_clock: 326.1307
+- world_clock: 328.0211999999999
 - world_clock: 324.6907
+- world_clock: 328.07410000000004
 - world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999

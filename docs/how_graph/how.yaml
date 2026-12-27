@@ -364,12 +364,12 @@ story_sim_light_spots_many:
           value: docs/images/city_light/many_near.jpg
           alt: Shore city from the ground, lit by many broad, dim spots
           caption: >
-              Shore city, close up. An earlier render, still grainy.
+              Shore city, close up. An earlier, grainy render; the final one is still being made.
     - image:
           value: docs/images/city_light/many_wide.jpg
           alt: Shore city from far off, lit by many broad, dim spots
           caption: >
-              The same place from far off. An earlier render, still grainy.
+              The same place from far off. An earlier, grainy render; the final one is still being made.
     - how_parent: story_sim_light_spot_pattern
 
 story_sim_render:
@@ -386,6 +386,9 @@ story_sim_render_mitsuba:
           Tried in apps/cosmic_web/render.py, on meshes cut from the density.
     - solution:
           value: story_sim_render
+          selected: true
+          date: '2026-12-27'
+          note: Approved by the user, for stills now.
     - pro: Light behaves as it does in reality, from any source, so ways of lighting can be compared fairly.
     - pro: It runs here, and gravity is no concern, as a picture only needs its own up.
     - con: Stills only; nobody can walk around in it.
@@ -395,6 +398,9 @@ story_sim_render_godot:
     - description: Godot 4 with the Voxel Tools module, which meshes smooth ground from a distance field.
     - solution:
           value: story_sim_render
+          selected: true
+          date: '2026-12-27'
+          note: Approved by the user, for when the worlds are to be walked in.
     - pro: Free and open source, and the ground can have caves and overhangs and be dug while playing.
     - pro: Areas can each have a gravity of their own, and a character can be told which way is up.
     - con: Light is approximate, and the module's own planet demo warns of physics bugs on planets.
@@ -504,6 +510,9 @@ story_sim_water_condenses:
           push each other apart.
     - solution:
           value: story_sim_water
+          selected: true
+          date: '2026-12-27'
+          note: Chosen by the user.
     - how_parent: story_sim_water
 
 story_sim_valley_with_water:

@@ -13897,6 +13897,10 @@ dolris_check_in_55:
 - event:
     duration: 0.1695
     start_time: 485.2975
+- outcome:
+    progress: complete
+    value: 'World 485.467 s: Dolris stays where she is, the balance still at her side,
+      watching the player and Anhes. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am, my balance held still at my side, and watch the
       two of them on the sand. Nothing in my hands yet, so nothing to set down. I
@@ -13904,15 +13908,41 @@ dolris_check_in_55:
       dolris in 7.7 s"]'
     is_checkpoint: false
     time: 485.46700000000004
+- pending_resolution:
+    answers: '["I stay where I am, my balance held still at my side, and watch the
+      two of them on the sand. Nothing in my hands yet, so nothing to set down. I
+      let the question stand where it was asked, and add nothing to it.\n\ncontinue:
+      dolris in 7.7 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 485.46700000000004
+- event_state:
+    time: 481.5197
+    value: planned
 - object:
     type: event
 - description:
     time: 481.5197
     value: 'dolris''s check-in 55: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 481.5197
+    time: 485.46700000000004
+    value: complete
+- involved_entity: dolris
+dolris_check_in_56:
+- event:
+    duration: 7.7
+    start_time: 485.46700000000004
+- object:
+    type: event
+- description:
+    time: 485.46700000000004
+    value: 'dolris''s check-in 56: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 485.46700000000004
     value: planned
 - involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_6:
 - object:
     type: event
@@ -29429,9 +29459,18 @@ owzek_check_in_90:
     value: planned
 - involved_entity: owzek
 owzek_check_in_91:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 4.0
     start_time: 481.47799999999995
+- pending_resolution:
+    answers: '["I hold my place at the south edge and watch the sand, stylus still
+      against the ledger.\n\ncontinue: owzek in 1.2 s"]'
+    is_checkpoint: false
+    time: 485.47799999999995
 - object:
     type: event
 - description:
@@ -39140,6 +39179,7 @@ simulation_clock:
 - world_clock: 481.5197
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
+- world_clock: 485.47799999999995
 - world_clock: 481.5072
 - world_clock: 485.46700000000004
 - world_clock: 481.3456

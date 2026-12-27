@@ -3793,17 +3793,23 @@ anhes_check_in_160:
     wake: true
     woken_by_speech: true
 anhes_check_in_161:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
 - event:
     duration: 0.1569
     start_time: 621.4235000000001
+- event_state:
+    time: 621.5804
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
 - description:
     time: 621.4235000000001
     value: 'anhes''s check-in 161: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 621.4235000000001
-    value: planned
 - involved_entity: anhes
 anhes_check_in_17:
 - object:
@@ -8780,6 +8786,13 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 621.4557
+    text: The beam's up, and the ground kept its grain. I'll weigh what comes of it.
+    thread: main
+    type: chat
+- speech:
     duration: 24.2222
     heard_by: player owzek anhes dolris instes
     start_time: 508.6588
@@ -9513,20 +9526,42 @@ dolris_check_in_100:
 - event:
     duration: 3.8
     start_time: 617.6557000000001
+- outcome:
+    progress: complete
+    value: 'World 621.4557 s: Dolris shifts her weight and lets the little balance
+      settle level in her right hand, eyes on the beam at the south point. Says in
+      the main thread (proximity text chat, 20 m): "The beam''s up, and the ground
+      kept its grain. I''ll weigh what comes of it." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I shift my weight and let the little balance settle level in my right
       hand, eyes on the beam standing at the south point of the ring.\n\n\"The beam''s
       up, and the ground kept its grain. I''ll weigh what comes of it.\"\n\ncontinue:
-      dolris in 20 s"]'
+      dolris in 20 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 621.4557000000001
+- event_state:
+    time: 621.4557000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 617.6557000000001
     value: 'dolris''s check-in 100: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_101:
+- event:
+    duration: 20.0
+    start_time: 621.4557000000001
+- object:
+    type: event
+- description:
+    time: 621.4557000000001
+    value: 'dolris''s check-in 101: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 617.6557000000001
+    time: 621.4557000000001
     value: planned
 - involved_entity: dolris
 - check_in_attention:
@@ -16588,14 +16623,45 @@ instes_check_in_146:
     arrival: true
     wake: true
 instes_check_in_147:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
+- description:
+    time: 621.4236
+    value: 'instes''s check-in 147. The beam Instes raised stands full grown, 2 m
+      tall, at the south point of the lime ring, (0, 33.5), and touched nobody. A
+      second one, started at 621.393 s with 100 J, comes up at (0.5, 33.5) at 622.341
+      s and is full grown at 622.508 s; until 622.341 s Instes can do nothing else,
+      and nobody sees it coming. Her message "Raised. It holds." did not go out: she
+      is still saying her summary until 651.844 s, then "Then it holds, and so do
+      I. Come at me when you''re ready — the frame is already standing." goes out,
+      and any new message waits until after that. Her store is 600 J when full, refilling
+      at 900 J a second, and her binding is 1500 J. She stands at (-1.91, 33.95);
+      the player is on their mark at (0, 37), 3.6 m away, with cane and shield, and
+      has just said "Confirmed." to her summary. How her beams work, as the player
+      set it: a beam can rise at any spot she can see. It appears after the time a
+      teleport of her own body to that spot would take: with 600 J, 0.16 s for a spot
+      1 m away, 0.55 s for one 3.5 m away, 1.11 s for 7 m; with 150 J, twice as long.
+      Then it grows, in the direction she names, to at most 2 m: with 600 J in 0.07
+      s. A full beam is 3.5 kg of hardwood, 5 cm thick. It hits only while it is growing,
+      with the energy it is moving with, so harder the longer it has already grown:
+      a free body takes about 2480 J from a 600 J beam at 1 m and about 4970 J at
+      the full 2 m. Fully grown it stands still, solid, and hits nobody; it stays
+      until she takes it down. The energy is spent once, at the start. When a copy''s
+      binding is drained, two new copies come in at the edge at once, and the drained
+      body lies where it fell for 5 s, solid but doing nothing, before it vanishes.'
 - event:
     duration: 0.2397
     start_time: 621.4235000000001
+- pending_resolution:
+    answers: '["I stand with my feet set, trowel lifted, and wait \u2014 the second
+      beam is already on its way up and I can do nothing else until it''s grown.\n\ncontinue:
+      instes in 30.2 s"]'
+    is_checkpoint: false
+    time: 621.6632000000001
 - object:
     type: event
-- description:
-    time: 621.4235000000001
-    value: 'instes''s check-in 147: instes takes in the surroundings and may act.'
 - event_state:
     time: 621.4235000000001
     value: planned
@@ -22926,17 +22992,23 @@ owzek_check_in_143:
     arrival: true
     wake: true
 owzek_check_in_144:
+- check_in_attention:
+    in_sight: anhes dolris instes player
+    seen: true
 - event:
     duration: 0.2459
     start_time: 621.2417000000002
+- event_state:
+    time: 621.4876000000002
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: owzek carries on; nothing new reached them.
 - description:
     time: 621.2417000000002
     value: 'owzek''s check-in 144: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 621.2417000000002
-    value: planned
 - involved_entity: owzek
 owzek_check_in_15:
 - object:
@@ -35321,12 +35393,13 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213
+- world_clock: 621.4876000000002
 - world_clock: 490.4022
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -35342,8 +35415,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -35364,8 +35437,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -35376,11 +35449,11 @@ simulation_clock:
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -35401,8 +35474,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -35410,8 +35483,9 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
+- world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -35464,9 +35538,10 @@ simulation_clock:
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
+- world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

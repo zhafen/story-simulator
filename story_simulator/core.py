@@ -470,6 +470,7 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
             if alias not in terminal and alias != current and (m := _CHECK_IN_ALIAS.match(alias)):
                 pending_ends.setdefault(m["who"], []).append(row["event.start_time"] + row["event.duration"])
     created = []
+    said = character._spoken_rows(registrar)
     for who in character.model_characters(session):
         if registrar.get_entity_id(who) is None or character._object_type(registrar, who) == "player":
             continue
@@ -477,13 +478,13 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
         due_by = now + (DEFAULT_CHECK_IN_INTERVAL[1] if hi is None else float(hi))
         reaction, pending = due_by - now, pending_ends.get(who, [])
         if not any(now - 1e-9 <= end <= due_by + 1e-9 for end in pending):
-            found = character.news(registrar, who, now, inclusive=True, first=False)
+            found = character.news(registrar, who, now, inclusive=True, first=False, said=said)
             if found:
                 created.append(schedule_next_check_in(
                     registrar, who, now, wake=True, stamp=now,
                     woken_by_speech=character._speech_only(registrar, "", found),
                 ))
-        heard = character.next_heard(registrar, who, now)
+        heard = character.next_heard(registrar, who, now, said)
         if heard is not None and not any(heard < end <= heard + reaction + 1e-9 for end in pending):
             created.append(schedule_next_check_in(registrar, who, heard, stamp=now))
     return created

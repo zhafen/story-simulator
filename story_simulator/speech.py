@@ -71,9 +71,10 @@ def spoken(row: dict, collisions: list[dict] = ()) -> Spoken:
     """How speech `row` came out, given the `collisions` rows (each with its `alias`).
 
     A row with no duration is instant. A recorded `heard` wins; otherwise
-    the first contact that cost the speaker energy (damage above 0) while
-    the line was being said cuts it off there, leaving the whole words
-    said by then.
+    the first contact that cost the speaker energy (damage above 0) after
+    the line began and before it was done cuts it off there, leaving the
+    whole words said by then. (One at the very start doesn't: a cry at a
+    blow is not cut off by that blow.)
 
     Components
     ----------
@@ -84,10 +85,10 @@ def spoken(row: dict, collisions: list[dict] = ()) -> Spoken:
     if row.get("heard"):
         heard = str(row["heard"])
         return Spoken(start + min(duration, speaking_time(heard)), heard, True)
-    hits = [
+    hits = [] if not duration else [
         float(c["time"]) for c in collisions
         if c.get("alias") == row.get("alias") and c.get("time") is not None and float(c.get("damage") or 0) > 0
-        and start <= float(c["time"]) < start + duration
+        and start < float(c["time"]) < start + duration
     ]
     if not hits:
         return Spoken(start + duration, text, False)
@@ -100,9 +101,10 @@ def time_speech(yaml_text: str, said: list[dict], collisions: list[dict] = ()) -
 
     `said` and `collisions` are the registry's rows so far (each with its
     `alias`). Raises ValueError if a new line starts while its speaker is
-    still saying another: nothing is written then, so the writer can leave
-    it out or start it later. A row already recorded (same speaker, start
-    and text) is left as it is. Text with nothing to fill in comes back
+    still saying another, or would still be going when a recorded one
+    starts: nothing is written then, so the writer can leave it out or
+    start it later. A line sent again (same speaker, start and text) keeps
+    its recorded duration, so it stays one row. Text with nothing to fill in comes back
     unchanged.
 
     Components
@@ -116,15 +118,18 @@ def time_speech(yaml_text: str, said: list[dict], collisions: list[dict] = ()) -
         return yaml_text
     new, changed = [], False
     for alias, components in entities.items():
-        for component in components if isinstance(components, list) else [components]:
-            line = component.get("speech") if isinstance(component, dict) else None
-            if not isinstance(line, dict) or line.get("start_time") is None or not line.get("text"):
+        found = [c.get("speech") for c in (components if isinstance(components, list) else [components]) if isinstance(c, dict)]
+        for line in [x for f in found for x in (f if isinstance(f, list) else [f])]:
+            if not isinstance(line, dict) or line.get("start_time") is None or line.get("text") in (None, ""):
                 continue
-            if any(
-                r["alias"] == alias and r.get("text") == line["text"]
+            recorded = next((
+                r for r in said
+                if r["alias"] == alias and str(r.get("text")) == str(line["text"]) and r.get("start_time") is not None
                 and math.isclose(float(r["start_time"]), float(line["start_time"]), abs_tol=1e-6)
-                for r in said
-            ):
+            ), None)
+            if recorded is not None:
+                if line.get("duration") is None and recorded.get("duration") is not None:
+                    line["duration"], changed = float(recorded["duration"]), True
                 continue
             if line.get("duration") is None:
                 line["duration"], changed = speaking_time(str(line["text"])), True
@@ -132,10 +137,17 @@ def time_speech(yaml_text: str, said: list[dict], collisions: list[dict] = ()) -
     new.sort(key=lambda r: float(r["start_time"]))
     lines = [r for r in said if r.get("start_time") is not None]
     for row in new:
-        start = float(row["start_time"])
+        start, done = float(row["start_time"]), spoken(row, collisions).end
         for other in lines:
-            end = spoken(other, collisions).end
-            if other["alias"] == row["alias"] and float(other["start_time"]) <= start < end - 1e-6:
+            if other["alias"] != row["alias"]:
+                continue
+            end, began = spoken(other, collisions).end, float(other["start_time"])
+            if start < began < done - 1e-6:
+                raise ValueError(
+                    f"{row['alias']} would still be saying the line from {start:g} s when their recorded one starts at "
+                    f"{began:g} s. Nothing was written: leave the new line out, or start it at {end:g} s or later."
+                )
+            if began <= start < end - 1e-6:
                 raise ValueError(
                     f"{row['alias']} is still speaking until world time {end:g} s, so can't start another line at "
                     f"{start:g} s. Nothing was written: leave the new line out, or start it once that one is done."

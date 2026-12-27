@@ -734,7 +734,7 @@ def test_speech_stamped_just_after_a_check_in_reaches_its_hearers(registrar, fak
     """
     session = MagicMock()
     character.configure(session, ["owzek"])
-    _chose(registrar, "owzek_check_in_2", 9.5, 0.1)
+    _chose(registrar, "owzek_check_in_2", 9.95, 0.1)  # past the instant line at 10.0
     registrar.update(yaml_strings={SOURCE_KEY: """
 simulation_clock:
     - world_clock:
@@ -791,6 +791,33 @@ anhes:
     registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - collision:\n        time: 13.0\n        other: player\n        damage: 40.0\n"})
     assert character.news(registrar, "owzek", 13.0, inclusive=True) == ["anhes said something"]
     assert 'anhes: "One two" (cut off)' in character.perception(registrar, "owzek", "owzek_check_in_1", 13.2)
+
+
+def test_two_lines_at_once_are_news_to_both_speakers(registrar):
+    """Neither of two overlapping lines answers the other, so each wakes the
+    other's speaker; a question cut off before it is asked calls for nothing.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: """
+owzek:
+    - speech: {start_time: 20.0, text: I keep the shelf., duration: 2.0, thread: x}
+anhes:
+    - speech: {start_time: 20.5, text: I hold the cord., duration: 2.0, thread: x}
+"""})
+    assert character.next_heard(registrar, "owzek", 21.0) == pytest.approx(22.5)
+    assert character.next_heard(registrar, "anhes", 21.0) == pytest.approx(22.0)
+    registrar.update(yaml_strings={SOURCE_KEY: """
+owzek:
+    - speech: {start_time: 23.0, text: So be it., duration: 1.0, thread: x}
+anhes:
+    - speech: {start_time: 25.0, text: "Then will you come?", duration: 2.0, thread: x}
+"""})
+    assert character.next_heard(registrar, "owzek", 25.5) == pytest.approx(27.0)
+    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - collision: {time: 26.0, other: player, damage: 5.0}\n"})
+    assert character.next_heard(registrar, "owzek", 25.5) is None
 
 
 def test_a_god_that_never_chose_still_gets_news_check_ins(registrar):

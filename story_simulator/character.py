@@ -237,6 +237,9 @@ def _is_whisper(row: dict) -> bool:
 def _spoken_rows(registrar) -> list[tuple[dict, Spoken]]:
     """Every speech row with a start_time, with how it came out, in the order the lines ended.
 
+    Slow on a long save: a caller asking several things of the same moment
+    reads it once and passes it on (`said`).
+
     Components
     ----------
     - how: How is what a god perceives built from the registry?
@@ -246,7 +249,7 @@ def _spoken_rows(registrar) -> list[tuple[dict, Spoken]]:
     return sorted(((r, spoken(r, collisions)) for r in rows), key=lambda x: x[1].end)
 
 
-def speaking_until(registrar, who: str, now: float) -> float | None:
+def speaking_until(registrar, who: str, now: float, said: list[tuple[dict, Spoken]] | None = None) -> float | None:
     """When the line `who` is saying at `now` ends; None if `who` isn't speaking.
 
     Components
@@ -254,12 +257,14 @@ def speaking_until(registrar, who: str, now: float) -> float | None:
     - how: How is a speaker kept to one line at a time?
     """
     return max(
-        (s.end for row, s in _spoken_rows(registrar) if row["alias"] == who and float(row["start_time"]) <= now < s.end),
+        (s.end for row, s in (_spoken_rows(registrar) if said is None else said) if row["alias"] == who and float(row["start_time"]) <= now < s.end),
         default=None,
     )
 
 
-def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) -> list[tuple[bool, str]]:
+def _heard(
+    registrar, who: str, now: float, positions: dict, own: bool = False, said: list[tuple[dict, Spoken]] | None = None
+) -> list[tuple[bool, str]]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line).
 
     A line counts when it ended strictly before `now` (`who`'s own: when
@@ -272,18 +277,18 @@ def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) 
     - how: How is what a god perceives built from the registry?
     """
     heard = []
-    for row, said in _spoken_rows(registrar):
+    for row, line in _spoken_rows(registrar) if said is None else said:
         start = row["start_time"]
-        if not (now - SPEECH_WINDOW_S <= float(start) < now and (own or said.end < now)):
+        if not (now - SPEECH_WINDOW_S <= float(start) < now and (own or line.end < now)):
             continue
         if not _hears(row, who, positions):
             continue
         speaker = row["alias"]
         if (speaker == who) != own:
             continue
-        still = said.end > now  # only ever `who`'s own
-        text = row.get("text", "") if still else said.text
-        cut = " (you are still saying this)" if still else " (cut off)" if said.cut else ""
+        still = line.end > now  # only ever `who`'s own
+        text = row.get("text", "") if still else line.text
+        cut = " (you are still saying this)" if still else " (cut off)" if line.cut else ""
         if _speech_type(row) == "shout":
             who_shouted = "you shouted" if speaker == who else f"{speaker} shouted"
             heard.append((False, f'- t {float(start):g} s, {who_shouted}: "{text}"{cut}'))
@@ -323,12 +328,13 @@ def _calls_for(row: dict, types: dict) -> bool:
     )
 
 
-def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
+def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, Spoken]] | None = None) -> list[dict]:
     """The speech rows from others `who` hears that wake it (are news).
 
     A line does not wake `who` in an exchange it has already answered:
     when `who` has spoken, in the same thread (or, unthreaded, to the
-    same speaker), since the last line there that woke it -- unless the
+    same speaker), since the last line there that woke it, and was done
+    before this line began (two lines at once answer neither) -- unless the
     line calls for its answer anyway (`_calls_for`). Worked out from the
     speech log alone, oldest first, so it needs no state of its own. Each
     row returned has its `end`, when the line reached its hearers.
@@ -340,7 +346,8 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
     types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
     # `who`'s own lines count from their start, others' from their end, when they are heard.
     timed = sorted(
-        ((float(r["start_time"]) if r["alias"] == who else s.end, {**r, "end": s.end}) for r, s in _spoken_rows(registrar)),
+        ((float(r["start_time"]) if r["alias"] == who else s.end, {**r, "text": s.text, "end": s.end})
+         for r, s in (_spoken_rows(registrar) if said is None else said)),
         key=lambda x: x[0],
     )
 
@@ -348,7 +355,7 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
         thread = row.get("thread")
         return ("thread", str(thread)) if thread else ("speaker", speaker)
 
-    last_spoke: dict[tuple, float] = {}  # exchange -> when `who` last spoke in it
+    spoke: dict[tuple, list[tuple[float, float]]] = {}  # exchange -> start and end of each line of `who`'s in it
     last_woke: dict[tuple, float] = {}  # exchange -> the last line there that woke `who`
     waking = []
     for t, row in timed:
@@ -356,13 +363,14 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
             # Unthreaded with no heard_by: it answers whoever was near, so any speaker.
             listeners = [a for a in str(row.get("heard_by") or "").split() if a != who] or ["*"]
             for key in {exchange(row, a) for a in listeners}:
-                last_spoke[key] = t
+                spoke.setdefault(key, []).append((t, row["end"]))
             continue
         if not _hears(row, who, positions):
             continue
         key = exchange(row, row["alias"])
-        spoke = max(last_spoke.get(key, -math.inf), -math.inf if row.get("thread") else last_spoke.get(("speaker", "*"), -math.inf))
-        answered = spoke > -math.inf and spoke >= last_woke.get(key, -math.inf)
+        mine = spoke.get(key, []) + ([] if row.get("thread") else spoke.get(("speaker", "*"), []))
+        since, began = last_woke.get(key, -math.inf), float(row["start_time"])
+        answered = any(start >= since and end <= began for start, end in mine)
         if not answered or _calls_for(row, types):
             last_woke[key] = t
             waking.append(row)
@@ -468,7 +476,9 @@ def _ground_motion(registrar, now: float) -> dict[str, tuple[float, float, float
     return motion
 
 
-def perception(registrar, who: str, alias: str, now: float) -> str:
+def perception(
+    registrar, who: str, alias: str, now: float, said: list[tuple[dict, Spoken]] | None = None
+) -> str:
     """What `who` perceives at `now`: its check-in's description, characters in sight, speech heard.
 
     Someone moving is shown where they are by `now`, with their speed and
@@ -478,6 +488,7 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     ----------
     - how: How is what a god perceives built from the registry?
     """
+    said = _spoken_rows(registrar) if said is None else said
     positions = _positions(registrar)
     here = positions.get(who)
     lines = [f"World time now: {now:g} s."]
@@ -504,7 +515,7 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
             seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     talking = sorted({
-        row["alias"] for row, s in _spoken_rows(registrar)
+        row["alias"] for row, s in said
         if row["alias"] != who and float(row["start_time"]) < now <= s.end and _hears(row, who, positions)
     })
     if talking:
@@ -513,14 +524,14 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     felt = _contact_lines(registrar, who, now)
     if felt:
         lines.append("Contacts recently, yours and what your own did to others:\n" + "\n".join(felt))
-    said = _heard(registrar, who, now, positions, own=True)
-    own = [line for i, (whisper, line) in enumerate(said) if whisper or i >= len(said) - OWN_LINES_SHOWN]
+    mine = _heard(registrar, who, now, positions, own=True, said=said)
+    own = [line for i, (whisper, line) in enumerate(mine) if whisper or i >= len(mine) - OWN_LINES_SHOWN]
     if own:
         lines.append(
             "What you have said lately (said and done: don't repeat its wording, nor its choice unless it is "
             "still your best one):\n" + "\n".join(own)
         )
-    heard = _heard(registrar, who, now, positions)
+    heard = _heard(registrar, who, now, positions, said=said)
     latest = heard[-1] if heard else None
     lines.append("Speech you heard recently:\n" + ("\n".join(l for w, l in heard[:-1] if not w) or "- none"))
     whispers = [l for w, l in heard[:-1] if w]
@@ -532,16 +543,20 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     return "\n".join(lines)
 
 
-def _room_to_talk(registrar, who: str, now: float) -> str:
+def _room_to_talk(registrar, who: str, now: float, said: list[tuple[dict, Spoken]] | None = None) -> str:
     """The sentence telling `who` it is still speaking, and until when; "" if it isn't.
 
     Components
     ----------
     - how: How is a speaker kept to one line at a time?
     """
-    until = speaking_until(registrar, who, now)
-    return "" if until is None else (
-        f"You are still saying your last line, for {until - now:.1f} s more: send no message now. "
+    until = speaking_until(registrar, who, now, said)
+    if until is None:
+        return ""
+    left = math.ceil((until - now) * 10 - 1e-6) / 10  # rounded up, so waiting that long is enough
+    return (
+        f"You are still saying your last line, for {left:.1f} s more: send no message now. If you will have "
+        f"something to say once it is done, end with 'continue: {who} in {left:.1f} s'. "
     )
 
 
@@ -552,16 +567,17 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
     ----------
     - how: How is a god asked for its own choice?
     """
+    said = _spoken_rows(registrar)
     note = _private_note(session, who)
     private = f"\n\nPrivate to you (no one else knows this unless you say it):\n{note}" if note else ""
     return (
         f"You are {who}. Stay in character. Your persona:\n{persona_card(registrar, who)}"
         f"{private}\n\n"
-        f"What you perceive:\n{perception(registrar, who, alias, now)}\n\n"
+        f"What you perceive:\n{perception(registrar, who, alias, now, said)}\n\n"
         "Rules: you communicate only through proximity text chat, which reaches everyone within "
         f"{EARSHOT_M:g} m (strictly). Talking takes time, about {WORDS_PER_S:g} words a second, and the others get your "
         "words only when the line is done. You stay free to move and act meanwhile, but can't start another "
-        "line until then, and a hit on you cuts it off. " + _room_to_talk(registrar, who, now) + "To whisper "
+        "line until then, and a hit on you cuts it off. " + _room_to_talk(registrar, who, now, said) + "To whisper "
         "instead (a private message only the one you name gets, if within "
         f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. To shout "
         f"(heard by everyone within {SHOUT_RANGE_M:g} m, strictly), write a line 'shout: \"...\"'. Others' choices "
@@ -655,7 +671,7 @@ def last_choice(
 
 def news(
     registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False,
-    first: bool = True,
+    first: bool = True, said: list[tuple[dict, Spoken]] | None = None,
 ) -> list[str]:
     """What has newly reached `who` since its last choice, up to `now`: [] if nothing.
 
@@ -694,7 +710,7 @@ def news(
     positions = _positions(registrar)
     found = [
         f"{row['alias']} said something"
-        for row in _waking_speech(registrar, who, positions)
+        for row in _waking_speech(registrar, who, positions, said)
         if within(row["end"])
     ]
     found += [f"contact with {r.get('other', '?')}" for r in _contacts(registrar, who, since, now, inclusive)]
@@ -713,14 +729,14 @@ def news(
     return found
 
 
-def next_heard(registrar, who: str, now: float) -> float | None:
+def next_heard(registrar, who: str, now: float, said: list[tuple[dict, Spoken]] | None = None) -> float | None:
     """When the first line still being said at `now` that will wake `who` ends; None if there is none.
 
     Components
     ----------
     - how: How is the end of an unfinished line foreseen?
     """
-    ends = (row["end"] for row in _waking_speech(registrar, who, _positions(registrar)))
+    ends = (row["end"] for row in _waking_speech(registrar, who, _positions(registrar), said))
     return min((end for end in ends if end > now), default=None)
 
 

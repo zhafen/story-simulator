@@ -14385,6 +14385,10 @@ enemy_1_ball_1:
 enemy_1_ball_1_flight_1:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1435
 - event:
     duration: 0.1865
     start_time: 637.957
@@ -30995,10 +30999,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 15000.0
-    store: 2607.1
-    time: 638.0175
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -31030,6 +31030,11 @@ player:
     x: 0.0
     y: 42.5
     z: 1.2
+- position:
+    time: 638.1394
+    x: 1.1
+    y: 37.0
+    z: 1.0
 - speech:
     duration: 34.8889
     heard_by: player owzek anhes dolris instes
@@ -31126,16 +31131,15 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- position:
-    time: 636.4788
-    x: 0.0
-    y: 37.0
-    z: 1.0
 - velocity:
-    time: 636.4788
+    time: 638.1394
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 15000.0
+    store: 3704.2
+    time: 638.1394
 - collision:
     body_part: cane
     damage: 0.0
@@ -32589,6 +32593,19 @@ player_check_in_123:
 - involved_entity: player
 - check_in_attention:
     wake: true
+player_check_in_124:
+- event:
+    duration: 0.0561
+    start_time: 638.1393999999999
+- object:
+    type: event
+- description:
+    time: 638.1393999999999
+    value: 'player''s check-in 124: player takes in the surroundings and may act.'
+- event_state:
+    time: 638.1393999999999
+    value: planned
+- involved_entity: player
 player_check_in_13:
 - object:
     type: event
@@ -37554,25 +37571,32 @@ player_teleport_5:
 - involved_entity: enemy_3
 - involved_entity: player
 player_teleport_6:
+- event_state:
+    time: 638.1394
+    value: complete
 - object:
     type: event
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.1393999999999
+- description:
+    time: 638.1394
+    value: The player teleported from (0, 37) to (1.1, 37), 1.1 m to their right.
 - event:
     duration: 0.122
     start_time: 638.0174
-- event_state:
-    time: 638.0174
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.1394 s: the player, with cane and shield, vanishes from (0,
+      37) and is at (1.1, 37) at once, facing north, standing still. Nothing touched
+      them during the cast, and the spot was empty: enemy_1''s ball 2, at (0.81, 37.15)
+      just then, is 0.04 m clear of their body''s left side and going away from it.
+      enemy_1''s ball 1 reaches the mark 0.001 s later and finds nobody.'
 - involved_entity: player
 - involved_entity: enemy_1
 - involved_entity: enemy_2
 - involved_entity: enemy_3
-- description:
-    time: 638.0174
-    value: 'The player is casting a spell: a glow gathers about them.'
 relere:
 - object:
     type: place
@@ -37898,6 +37922,7 @@ simulation_clock:
 - world_clock: 638.0174
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
+- world_clock: 638.1435
 - world_clock: 586.0559000000002
 - world_clock: 497.7705
 - world_clock: 570.4757

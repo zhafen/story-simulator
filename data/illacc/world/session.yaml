@@ -14922,6 +14922,21 @@ enemy_2_check_in_1:
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true
+enemy_2_check_in_2:
+- event:
+    duration: 0.1844
+    start_time: 638.0174
+- object:
+    type: event
+- description:
+    time: 638.0174
+    value: 'enemy_2''s check-in 2: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 638.0174
+    value: planned
+- involved_entity: enemy_2
+- check_in_attention:
+    wake: true
 enemy_2_stone_1:
 - dimensions:
     time: 637.7555
@@ -15370,6 +15385,21 @@ enemy_3_check_in_2:
 - involved_entity: enemy_3
 - check_in_attention:
     arrival: true
+    wake: true
+enemy_3_check_in_3:
+- event:
+    duration: 0.1827
+    start_time: 638.0174
+- object:
+    type: event
+- description:
+    time: 638.0174
+    value: 'enemy_3''s check-in 3: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 638.0174
+    value: planned
+- involved_entity: enemy_3
+- check_in_attention:
     wake: true
 enemy_3_stone_1:
 - dimensions:
@@ -30967,8 +30997,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 15000.0
-    store: 3907.1
-    time: 638.0174
+    store: 2607.1
+    time: 638.0175
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -32536,18 +32566,26 @@ player_check_in_123:
 - event:
     duration: 0.0604
     start_time: 637.957
+- outcome:
+    progress: complete
+    value: 'World 638.0174 s: the player breaks off the teleport under way; the 4450
+      J put into it are lost. At once they start another, of themselves with cane
+      and shield (80 kg), with 1300 J, 1.1 m to their right, from (0, 37) to (1.1,
+      37), facing north still: 0.1220 s, arriving at world 638.1394 s. Until then
+      they stand still, can be hit, and can do nothing else but break it off. Store
+      3907 -> 2607 J, refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.0174
+- event_state:
+    time: 638.0174
+    value: complete
 - object:
     type: event
 - description:
     time: 637.957
     value: 'player''s check-in 123: player takes in the surroundings and may act.'
-- event_state:
-    time: 637.957
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -37499,18 +37537,42 @@ player_teleport_5:
 - description:
     time: 637.7556
     value: 'The player is casting a spell: a glow gathers about them.'
+- event_state:
+    time: 638.0174
+    value: interrupted
 - object:
     type: event
 - event:
     duration: 0.4945
     start_time: 637.7555
 - involved_entity: enemy_1
-- event_state:
-    time: 637.7555
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.0174 s: broken off by the player before it took effect. The
+      4450 J put into it are lost.'
 - involved_entity: enemy_2
 - involved_entity: enemy_3
 - involved_entity: player
+player_teleport_6:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1393999999999
+- event:
+    duration: 0.122
+    start_time: 638.0174
+- event_state:
+    time: 638.0174
+    value: planned
+- involved_entity: player
+- involved_entity: enemy_1
+- involved_entity: enemy_2
+- involved_entity: enemy_3
+- description:
+    time: 638.0174
+    value: 'The player is casting a spell: a glow gathers about them.'
 relere:
 - object:
     type: place
@@ -37723,10 +37785,11 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
+- world_clock: 638.1393999999999
 - world_clock: 619.0417000000001
 - world_clock: 622.3409
 - world_clock: 493.16700000000003
@@ -37743,8 +37806,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -37767,8 +37830,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -37778,13 +37841,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -37808,8 +37871,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -37819,8 +37882,8 @@ simulation_clock:
 - world_clock: 509.7781
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -37863,8 +37926,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 503.285
 - world_clock: 637.9707
+- world_clock: 503.285
 - world_clock: 481.5072
 - world_clock: 623.6328
 - world_clock: 627.2905
@@ -37890,8 +37953,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

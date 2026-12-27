@@ -3546,22 +3546,42 @@ anhes_check_in_155:
 - event:
     duration: 0.1629
     start_time: 617.4176000000001
+- outcome:
+    progress: complete
+    value: 'World 617.5805 s: Anhes stays where he stands at the ring''s edge, the
+      cord loose in his hand, and watches the pale beam at the south point.'
 - pending_resolution:
     answers: '["I stay where I stand at the ring''s edge, cord loose in my hand, and
       watch the pale beam hold its place at the south point.\n\ncontinue: anhes in
-      1.0 s"]'
+      1.0 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 617.5805000000001
+- event_state:
+    time: 617.5805000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 617.4176000000001
     value: 'anhes''s check-in 155: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_156:
+- event:
+    duration: 1.0
+    start_time: 617.5805000000001
+- object:
+    type: event
+- description:
+    time: 617.5805000000001
+    value: 'anhes''s check-in 156: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 617.4176000000001
+    time: 617.5805000000001
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_16:
 - object:
@@ -16241,14 +16261,32 @@ instes_check_in_142:
     value: 'instes''s check-in 142: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_143:
+- description:
+    time: 617.4177
+    value: 'instes''s check-in 143. The beam Instes raised stands full grown, 2 m
+      tall, at the south point of the lime ring, (0, 33.5), and touched nobody. Her
+      message "Raised. It holds." did not go out: she is still saying her summary
+      until 651.844 s, and any new message waits until then. Her store is 600 J when
+      full, refilling at 900 J a second, and her binding is 1500 J. She stands at
+      (-1.91, 33.95); the player is on their mark at (0, 37), 3.6 m away, with cane
+      and shield, and has just said "Confirmed." to her summary. How her beams work,
+      as the player set it: a beam can rise at any spot she can see. It appears after
+      the time a teleport of her own body to that spot would take: with 600 J, 0.16
+      s for a spot 1 m away, 0.55 s for one 3.5 m away, 1.11 s for 7 m; with 150 J,
+      twice as long. Then it grows, in the direction she names, to at most 2 m: with
+      600 J in 0.07 s. A full beam is 3.5 kg of hardwood, 5 cm thick. It hits only
+      while it is growing, with the energy it is moving with, so harder the longer
+      it has already grown: a free body takes about 2480 J from a 600 J beam at 1
+      m and about 4970 J at the full 2 m. Fully grown it stands still, solid, and
+      hits nobody; it stays until she takes it down. The energy is spent once, at
+      the start. When a copy''s binding is drained, two new copies come in at the
+      edge at once, and the drained body lies where it fell for 5 s, solid but doing
+      nothing, before it vanishes.'
 - event:
     duration: 0.2032
     start_time: 617.4176000000001
 - object:
     type: event
-- description:
-    time: 617.4176000000001
-    value: 'instes''s check-in 143: instes takes in the surroundings and may act.'
 - event_state:
     time: 617.4176000000001
     value: planned
@@ -22462,9 +22500,20 @@ owzek_check_in_14:
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_140:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.193
     start_time: 617.4176000000001
+- pending_resolution:
+    answers: '["I stand at the ring''s south edge, ledger open against my hip, stylus
+      resting on the page. The terms are said back and confirmed; the beam is up and
+      the bout is theirs to run. I keep my eyes on the ground and the page, ready
+      to record what falls."]'
+    is_checkpoint: false
+    time: 617.6106000000001
 - object:
     type: event
 - description:
@@ -34863,8 +34912,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
@@ -34879,8 +34928,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
@@ -34906,12 +34955,13 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
+- world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -34931,8 +34981,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -34940,8 +34990,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -34993,8 +35043,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

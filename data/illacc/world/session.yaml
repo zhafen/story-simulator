@@ -10429,9 +10429,19 @@ dolris_check_in_52:
     wake: true
     woken_by_speech: true
 dolris_check_in_53:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.1678
     start_time: 490.2344
+- pending_resolution:
+    answers: '["I''m still mid-sentence, so I stay planted on the south edge at (-2.5,
+      32) and watch the sand, balance in my right hand, waiting for my line to finish.\n\ncontinue:
+      dolris in 2.7 s"]'
+    is_checkpoint: false
+    time: 490.4022
 - object:
     type: event
 - description:
@@ -16376,6 +16386,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 12.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 490.3343
+    text: 'No holds barred is a plainer promise than the one I carried, player, and
+      I''ll write it so: the entry stands open, and no rule of mine bars a blow. Anhes
+      holds the cord whole until you call it paid — that is the only knot I keep.'
+    thread: main
+    type: chat
+- speech:
     duration: 2.8889
     heard_by: player owzek anhes dolris instes
     start_time: 486.678
@@ -22309,21 +22328,30 @@ owzek_check_in_94:
 - event:
     duration: 0.1748
     start_time: 490.1595
+- outcome:
+    progress: complete
+    value: 'World 490.3343 s: Owzek sets the stylus flat on the ledger and looks up
+      at the sand. Starts saying in the main thread (proximity text chat, 20 m): "No
+      holds barred is a plainer promise than the one I carried, player, and I''ll
+      write it so: the entry stands open, and no rule of mine bars a blow. Anhes holds
+      the cord whole until you call it paid — that is the only knot I keep." Everyone
+      nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I set my stylus flat on the ledger and look up at the sand.\n\n\"No
       holds barred is a plainer promise than the one I carried, player, and I''ll
       write it so: the entry stands open, and no rule of mine bars a blow. Anhes holds
-      the cord whole until you call it paid \u2014 that is the only knot I keep.\""]'
+      the cord whole until you call it paid \u2014 that is the only knot I keep.\"",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 490.3343
+- event_state:
+    time: 490.3343
+    value: complete
 - object:
     type: event
 - description:
     time: 486.82620000000003
     value: 'owzek''s check-in 94: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 486.82620000000003
-    value: planned
 - involved_entity: owzek
 owzek_check_in_95:
 - event:
@@ -28931,6 +28959,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
+- world_clock: 490.4022
 - world_clock: 489.72299999999996
 - world_clock: 481.34549999999996
 - world_clock: 486.838

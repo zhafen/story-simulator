@@ -462,11 +462,30 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 479.6932
+    text: Five links and the tally closed, Owzek — I have tied nothing to it since
+      the last knot, and I tie nothing now. Player, the sand is between us and I am
+      standing where my feet are; the cord is whole, and it is still your move to
+      make.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 328.7242
     text: Whole in my hand, and no thread cut before it is paid. Player — you stopped
       first, and a bout that ends at the edge ends clean. The cord is still mine until
       you say it is done; if you want it paid, come back onto the ground and I will
       throw true, not at a shield's face.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.1456
+    text: The fifth is written and I heard the whole of it, Owzek — four held, one
+      closed, and nothing left loose on the sand. Player, the blow on my back is behind
+      me now and the cord in my hand is still whole; I am not frozen and I will not
+      stand turned away from a fight. If you mean to end this bout, name it ended;
+      if not, come round where I can see you.
     thread: main
     type: chat
 - speech:
@@ -535,15 +554,6 @@ anhes:
     start_time: 324.3208
     text: 'Written true: the thicker part, the loop — that is the end I hold. Player,
       I am ready; the loop flies when you move.'
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 479.6932
-    text: Five links and the tally closed, Owzek — I have tied nothing to it since
-      the last knot, and I tie nothing now. Player, the sand is between us and I am
-      standing where my feet are; the cord is whole, and it is still your move to
-      make.
     thread: main
     type: chat
 - speech:
@@ -666,6 +676,15 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 335.2976
+    text: Paused, and the cord the player's word to keep whole; I hold it until then.
+      As for what changes a creature owing something to what it was — and whether
+      a promise can be taken out and still hold — those are the two knots I will test
+      on every tag before I tie one on. Lead on; I'll walk with the reading.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 479.1932
     text: The tally is closed, Owzek, and nothing hangs loose from it. Now it is only
       the player and me on the sand, and I will spend what the fight asks and no more
@@ -706,15 +725,6 @@ anhes:
     start_time: 325.2181
     text: The loop is back; the joining held its first question. I give ground rather
       than be found standing still — come, ask it again.
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 335.2976
-    text: Paused, and the cord the player's word to keep whole; I hold it until then.
-      As for what changes a creature owing something to what it was — and whether
-      a promise can be taken out and still hold — those are the two knots I will test
-      on every tag before I tie one on. Lead on; I'll walk with the reading.
     thread: main
     type: chat
 - collision:
@@ -6082,6 +6092,16 @@ anhes_check_in_97:
     speech_only: false
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 481.1456 s: Anhes stays planted with his back to the player and
+      gives the cord a half-turn around his wrist, loop ready. Sent in the main thread
+      (proximity text chat, 20 m): "The fifth is written and I heard the whole of
+      it, Owzek — four held, one closed, and nothing left loose on the sand. Player,
+      the blow on my back is behind me now and the cord in my hand is still whole;
+      I am not frozen and I will not stand turned away from a fight. If you mean to
+      end this bout, name it ended; if not, come round where I can see you." It is
+      received by everyone nearby.'
 - pending_resolution:
     answers: '["I stay planted where my feet are and keep my back to the player, the
       cord gathered whole in my right hand. The tally is closed and the bout is not,
@@ -6091,15 +6111,15 @@ anhes_check_in_97:
       hand is still whole; I am not frozen and I will not stand turned away from a
       fight. If you mean to end this bout, name it ended; if not, come round where
       I can see you.\"\n\nI give the cord a half-turn around my wrist, loop ready,
-      and wait.\n\ncontinue: anhes"]'
+      and wait.\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 481.1456
 - event:
     duration: 0.2
     start_time: 480.9456
 - event_state:
-    time: 480.9456
-    value: planned
+    time: 481.1456
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -6137,16 +6157,82 @@ anhes_check_in_97:
       stiffness k times energy, guard against strike; steel is far stiffer than a
       bare arm. You may act, wait or say something; name how much energy you use.'
 anhes_check_in_98:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.2163
     start_time: 480.9456
 - object:
     type: event
-- description:
-    time: 480.9456
-    value: 'anhes''s check-in 98: anhes takes in the surroundings and may act.'
+- pending_resolution:
+    answers: '["\"Five written, and the fifth writes its own witness. Let the shelf
+      carry all five south, and I carry the cord with it \u2014 whole, as I said,
+      until this bout is called ended or paid. Player, once more, plainly: do you
+      end it, or come round? My feet are planted in the now either way, and I am not
+      turned from you.\"\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 481.3456
+- event:
+    duration: 0.2
+    start_time: 481.1456
+- object:
+    type: event
 - event_state:
-    time: 480.9456
+    time: 481.1456
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+- description:
+    time: 481.1456
+    value: 'World 481.3456 s. You stand still at (0, 42.42), both feet planted, facing
+      south, holding the whole cord (reach 3.4 m). You have 996.8 of 1500 J binding
+      energy and a full 600 J store. The player isn''t on the sand in front of you
+      any more: they teleported behind you, struck your back with the cane at 480.8867
+      s, and stand at (0, 43.5), 1.1 m behind you. You have asked them to end the
+      bout or come round where you can see them. You haven''t turned round yourself,
+      though nothing stops you, so you can''t see what they are doing. When last seen
+      they had the cane in the right hand (reach about 1 m) and the round shield on
+      the left arm, which covers the front of the torso when held there, leaving the
+      legs, the sides and the back open. The bout is on: neither of you has called
+      a pause. The rules of magic: a specialty does ten times the work of the energy
+      spent on it, except that freezing another person, or something they hold, does
+      five. You are the preserver: you freeze one thing as it is, unharmed and in
+      place, starting at once. You have to touch it, directly or through something
+      you hold, such as the cord. Your own body stays frozen 0.53 s for 100 J, 0.91
+      s for 300 J, 1.29 s for 600 J; the player with their gear 0.36, 0.62, 0.88 s;
+      the player''s shield 1.77, 3.07, 4.35 s. Anything that would change a frozen
+      thing (a hit, a push, a teleport, its own effort to move) faces a contest that
+      the freeze wins with chance E/(E + the energy against it), counting only the
+      energy spent. If the freeze wins there is no harm and no movement. It can''t
+      undo what has happened, and it can''t push a strike through a guard. While your
+      own body is frozen you can''t act. The player is a teleporter: they, with all
+      they hold, or one thing they touch, can go to any empty spot they can see, there
+      at once with nothing crossed in between, after a charge during which they stand
+      where they are and can be hit: at 600 J, 0.33 s for 2 m, 0.98 s for 6 m, 1.63
+      s for 10 m. A charge doesn''t show, so you can''t tell whether one is under
+      way. What acting in time needs, for you: a cord throw, or a swing with it, at
+      full 600 J lands 0.40 s after it starts, at 300 J 0.56 s, and only within 3.4
+      m; a 300 J hop moves you at about 2.8 m/s, a 600 J one at 4 m/s. A blow on the
+      shield does no harm. A guard in time holds with chance k_g*E_g/(k_g*E_g + k_s*E_s),
+      stiffness k times energy, guard against strike; steel is far stiffer than a
+      bare arm. You may act, wait or say something; name how much energy you use.'
+anhes_check_in_99:
+- event:
+    duration: 0.1851
+    start_time: 481.1456
+- object:
+    type: event
+- description:
+    time: 481.1456
+    value: 'anhes''s check-in 99: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 481.1456
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -6515,6 +6601,20 @@ anhes_wait_1:
 - description:
     time: 479.6932
     value: Anhes stands ready at (0, 42.5), watching the player.
+anhes_wait_2:
+- object:
+    type: event
+- event:
+    duration: 0.15
+    start_time: 481.1456
+- event_state:
+    time: 481.1456
+    value: planned
+- involved_entity: anhes
+- description:
+    time: 481.1456
+    value: Anhes stands planted at (0, 42.42) with his back to the player, and asks
+      them to end the bout or come round.
 anhes_wrist_grab_1:
 - object:
     type: event
@@ -27814,8 +27914,8 @@ simulation_clock:
 - world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 480.9455
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
@@ -27841,8 +27941,8 @@ simulation_clock:
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
 - world_clock: 480.9456
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27864,6 +27964,7 @@ simulation_clock:
 - world_clock: 480.8867
 - world_clock: 335.9659999999999
 - world_clock: 325.0707
+- world_clock: 481.3456
 - world_clock: 325.2181
 - world_clock: 329.53419999999994
 - world_clock: 335.71059999999983
@@ -27873,8 +27974,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

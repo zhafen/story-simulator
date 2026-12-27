@@ -30,7 +30,7 @@ SURFACE = 2.0  # times the average density: the surface of the worlds
 ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
 HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
-POOL_SIZES, POOL_REACH = (1.0, 0.8, 0.6), 0.05  # Mpc/h across to try around the water, and widths of the view within which drops are one pool
+POOL_REACH, CLOSE_RISE = 0.05, 0.2  # widths of the view: drops this close are one pool; how far the closest zoom's middle is above the water
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
 PULL_GRID, LINE_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
@@ -257,17 +257,6 @@ def pool(volume: str, pull: dict) -> np.ndarray:
     return landed[most].mean(axis=0)
 
 
-def single_ground(part: np.ndarray) -> float:
-    """The share of upright columns of a view that go from ground to sky exactly once.
-
-    Components
-    ----------
-    - how: How is it told whether a view holds one ground or several?
-    """
-    inside = part > SURFACE
-    return float(((inside[:, :, 1:] != inside[:, :, :-1]).sum(axis=2)[inside[:, :, 0] & ~inside[:, :, -1]] == 1).sum() / inside[:, :, 0].size)
-
-
 def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray = np.eye(3)) -> dict:
     """Gravity on a lattice of points through a zoom, as bytes against the strongest pull there.
 
@@ -329,29 +318,24 @@ def main(directory: str, out: str) -> None:
     area, aligned, inward = level_ground(fine, pull, box)
     good = np.where(aligned > LEVEL, area, 0)
     place, _ = best_place(good, box, ZOOMS[1])
-    centres = [place, place, best_place(good, box, ZOOMS[2], place, ZOOMS[1])[0]]
-    for name, centre, across in zip(("8", "3", "1"), centres, ZOOMS):
-        inside = np.ix_(*[np.abs(((np.arange(PULL_GRID) + 0.5) * box / PULL_GRID - c + box / 2) % box - box / 2) < across / 2 for c in centre])
-        print(name, centre.round(2), "surface", area[inside].sum().round(1), "level", good[inside].sum().round(1), "share", (good[inside].sum() / area[inside].sum()).round(3))
     print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
     half, turn = one_side(fine, area, good, inward, pull, box, place, ZOOMS[1])
-    boxes = [(ZOOMS[0], centres[0], np.eye(3), ""), (ZOOMS[1], centres[1], np.eye(3), ""), (HALF, half, turn, "One side"), (ZOOMS[2], centres[2], np.eye(3), "")]
     halved = zoomed(points, reach, box, half, HALF, turn)
-    water = half + pool(packed(halved), pull_around(pull, box, half, HALF, turn)) * HALF @ turn
-    tries = []
-    for size in POOL_SIZES:
-        for rise in (0.0, 0.2):  # how far above the pool the middle is, in widths
-            middle = (water + rise * size * turn[2]) % box
-            tries.append((single_ground(zoomed(points, reach, box, middle, size, turn)), size, rise, middle))
-            print("pool box", size, "raised", rise, "single ground", round(tries[-1][0], 3))
-    _, size, _, middle = max(tries, key=lambda t: t[0])
-    boxes.insert(3, (size, middle, turn, "Where water collects"))
-    shift = GRID // 2 - np.round(place / box * GRID).astype(int)
-    views = [{"across": box, "grid": GRID, "next": outline(place, box, np.eye(3), (ZOOMS[0], place, np.eye(3)), box), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
+    found = pool(packed(halved), pull_around(pull, box, half, HALF, turn))
+    water = (half + found * HALF @ turn) % box
+    # Every zoom is centred on the water. The two closest keep it low in the view, so they show its ground and the sky, not the far side.
+    side = (half + (found * [1, 1, 0]) * HALF @ turn) % box
+    close = (water + CLOSE_RISE * ZOOMS[2] * turn[2]) % box
+    boxes = [(ZOOMS[0], water, turn, ""), (ZOOMS[1], water, turn, ""), (HALF, side, turn, "One side"), (ZOOMS[2], close, turn, "1 Mpc/h")]
+    again = pool(packed(zoomed(points, reach, box, side, HALF, turn)), pull_around(pull, box, side, HALF, turn))
+    print("after centring, its largest pool lies", np.linalg.norm(((side + again * HALF @ turn - water + box / 2) % box) - box / 2).round(3), "Mpc/h from the first")
+    shift = GRID // 2 - np.round(water / box * GRID).astype(int)
+    views = [{"across": box, "grid": GRID, "next": outline(water, box, np.eye(3), boxes[0][:3], box), "water": [0, 0, 0], "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
     for n, (across, centre, axes, name) in enumerate(boxes):
         part = zoomed(points, reach, box, centre, across, axes)
         views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, centre, across, axes), "name": name,
                       "next": outline(centre, across, axes, boxes[n + 1][:3], box) if n < 3 else None,
+                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"],
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
             "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "views": views}

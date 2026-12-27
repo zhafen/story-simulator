@@ -419,30 +419,80 @@ story_sim_effort_calculated:
           date: '2026-12-26'
     - how_parent: story_sim_effort_choice
 
+story_sim_uncoded_action_outcome:
+    - description: >
+          There will always be actions nobody has written a rule for, such as
+          a grab or a push. A general rule settles them, until one of them
+          deserves its own.
+    - how: How is success decided for an action that has no rule yet?
+    - how_parent: story_sim_combat_rules_drafts
+
+story_sim_in_time_then_energy:
+    - description: >
+          Time first: the action takes T = D * sqrt(2m/E), and if that is past
+          its deadline it fails, with no wiggle room. If it is in time, it
+          succeeds with chance E / (E + E_opposing), the energy put into it
+          against the energy put into resisting it, drawn from the world's
+          seed.
+    - solution:
+          value: story_sim_uncoded_action_outcome
+          selected: true
+          date: '2026-12-27'
+          note: The user's rule; the exact energy formula is a first try.
+    - how_parent: story_sim_uncoded_action_outcome
+
 story_sim_defense_outcome:
     - description: >
-          Whether a shield or limb stops a strike. Open; so far the world soul
-          works each case out by hand.
+          Whether a shield, a limb or a step aside keeps a strike from
+          landing. Block and parry are one act: much energy makes it a
+          block, little a parry. A dodge is really moving out of the way.
     - how: How is a block's success determined?
     - how_parent: story_sim_combat_rules_drafts
     - question:
-          value: How is a block's success determined?
+          value: How should materials count when a guard meets a weapon?
           suggestion: >
-              Keep what bout 2 uses, story_sim_block_in_time, and add a rule for
-              how far a guard has to move and what area a shield covers, both
-              judged by hand today.
+              story_sim_guard_stiffness: weigh each side's energy by how stiff
+              its material is, with the stiffnesses the damage rule already uses.
           status: open
+
+story_sim_guard_in_time_then_energy:
+    - description: >
+          The same rule as for actions with no rule yet
+          (story_sim_in_time_then_energy). A guard not in place before the
+          strike lands fails; one in time stops the strike with chance
+          E_guard / (E_guard + E_strike). A dodge is the time check alone: the
+          body is out of the way before the strike lands, or it is hit.
+    - solution:
+          value: story_sim_defense_outcome
+          selected: true
+          date: '2026-12-27'
+          note: The user's choice, for blocks, parries and dodges alike.
+    - how_parent: story_sim_defense_outcome
+
+story_sim_guard_stiffness:
+    - description: >
+          A refinement of story_sim_guard_in_time_then_energy, proposed: each
+          side's energy is multiplied by its material's stiffness k, so the
+          chance is E_guard k_guard / (E_guard k_guard + E_strike k_weapon). A
+          steel shield (k 5e6) against a rawhide cord (2e5) counts 25 times: 50 J
+          stops a 400 J swing 76% of the time, against 11% without materials.
+          A bare forearm (5e4) against a steel cane counts a hundredth.
+    - solution:
+          value: story_sim_defense_outcome
+          date: '2026-12-27'
+    - how_parent: story_sim_defense_outcome
 
 story_sim_block_in_time:
     - description: >
           No dice: a block succeeds when the guard covers the struck spot
           before the strike lands. The guard's time is T = D * sqrt(2m/E),
           from the moment the character reacts, with D the distance moved, m
-          the limb plus what is held, and E the energy spent. In use in bout 2,
-          not yet chosen by the user.
+          the limb plus what is held, and E the energy spent. Used in bout 2
+          up to world 327.46 s.
     - solution:
           value: story_sim_defense_outcome
-          date: '2026-12-26'
+          date: '2026-12-27'
+          note: Replaced by story_sim_guard_in_time_then_energy, which adds the comparison of energies.
     - how_parent: story_sim_defense_outcome
 
 # ---------------------------------------------------------------------------

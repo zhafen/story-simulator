@@ -141,3 +141,13 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - Items are infinitely durable: what a weapon or shield absorbs in a hit is
   not tracked, and nothing breaks (2026-12-26). Not chosen: a binding energy
   for items.
+- An action with no rule of its own (a grab, a push, a trip) is settled in two
+  parts (2026-12-27, story_simulator/contest.py). Time: T = D·√(2m/E); past its
+  deadline it fails, a sharp cutoff. Energy: in time, it succeeds with chance
+  E / (E + E_opposing), where E_opposing is what the other side spends on
+  resisting it; unresisted, it succeeds.
+- Blocks, parries and dodges use that same rule (2026-12-27; before, a guard in
+  time always held). E is the energy put into the guard and E_opposing the
+  strike's. Block and parry are one act: much energy makes it a block, little a
+  parry. A dodge is the time check alone, since it is really moving out of the
+  way. How materials weigh in is not decided yet.

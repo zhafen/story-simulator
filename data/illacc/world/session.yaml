@@ -3872,9 +3872,19 @@ anhes_check_in_163:
 - check_in_attention:
     wake: true
 anhes_check_in_164:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.4
     start_time: 623.0638
+- pending_resolution:
+    answers: '["I step back and out of the sparring ground, clear of the lime ring,
+      and settle where I can watch. \"Then the slate is empty and the ring yours.
+      I''ll watch from here.\""]'
+    is_checkpoint: false
+    time: 623.4638
 - object:
     type: event
 - description:
@@ -8914,6 +8924,11 @@ dolris:
       I hang any on myself.'
     thread: main
     type: chat
+- position:
+    time: 624.6615
+    x: -2.5
+    y: 29.8
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 332.2815
@@ -8937,6 +8952,11 @@ dolris:
       with the rest of you before any tag hangs.'
     thread: main
     type: chat
+- velocity:
+    time: 624.6615
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 400.0
@@ -9394,11 +9414,6 @@ dolris:
       out of my eyes, a green dress for the colour of dollars and of growing things,
       a pale band at the waist like the mark on a measure, and a small balance in
       my right hand, because I do not know a thing''s worth yet, so I weigh it.'
-- position:
-    time: 479.0
-    x: -2.5
-    y: 32.0
-    z: 0.0
 - memory:
     content: My room is 6 m by 5 m with waist-high walls, low because worth is learned
       by comparing and I want to see out to the others. A weighing table in the centre
@@ -9409,11 +9424,6 @@ dolris:
 - name_source:
     language: English
     word: dollars
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - name_source:
     language: French
     meaning: learned, taught
@@ -9631,14 +9641,14 @@ dolris_check_in_101:
 - event:
     duration: 20.0
     start_time: 621.4557000000001
+- event_state:
+    time: 623.0901
+    value: interrupted
 - object:
     type: event
 - description:
     time: 621.4557000000001
     value: 'dolris''s check-in 101: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 621.4557000000001
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -9651,22 +9661,43 @@ dolris_check_in_102:
 - event:
     duration: 0.2488
     start_time: 622.8413
+- outcome:
+    progress: complete
+    value: 'World 623.0901 s: Dolris steps back from the ring''s edge without haste
+      to (-2.5, 29.8), the balance in her right hand, glances once at the lime circle
+      and turns away.'
 - pending_resolution:
     answers: '["The player has called it off \u2014 I step back from the ring''s edge
       without haste, the balance still in my right hand, and glance once at the lime
-      circle before turning away.\n\ncontinue: dolris in 2.0 s"]'
+      circle before turning away.\n\ncontinue: dolris in 2.0 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 623.0901
+- event_state:
+    time: 623.0901
+    value: complete
 - object:
     type: event
 - description:
     time: 622.8413
     value: 'dolris''s check-in 102: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_103:
+- event:
+    duration: 2.0
+    start_time: 623.0901
+- object:
+    type: event
+- description:
+    time: 623.0901
+    value: 'dolris''s check-in 103: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 622.8413
+    time: 623.0901
     value: planned
 - involved_entity: dolris
 - check_in_attention:
+    arrival: true
     wake: true
 dolris_check_in_11:
 - object:
@@ -35826,8 +35857,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -35846,8 +35877,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -35869,8 +35900,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -35880,13 +35911,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -35907,8 +35938,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -35917,8 +35948,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -35978,12 +36009,13 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063
+- world_clock: 623.4638
 - world_clock: 558.2252
 - world_clock: 579.6729000000001
 - world_clock: 606.0421000000002
@@ -36361,6 +36393,21 @@ sparring_cord:
     x: 0.2
     y: 32.2
     z: 0.45
+sparring_ground_cleared:
+- object:
+    type: event
+- event:
+    duration: 2.6983
+    start_time: 623.0901
+- event_state:
+    time: 623.0901
+    value: planned
+- involved_entity: relere_sparring_ground
+- involved_entity: player
+- description:
+    time: 623.0901
+    value: 'The sparring ground empties: the player asked everyone else to move out
+      of it.'
 sparring_shield:
 - equipment:
     equipped_to: player

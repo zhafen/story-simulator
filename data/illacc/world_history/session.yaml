@@ -7914,8 +7914,20 @@ anhes_check_in_92:
 - check_in_attention:
     wake: true
 anhes_check_in_93:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - object:
     type: event
+- pending_resolution:
+    answers: '["I keep my eyes on the player''s hands and feet across the sand. \"The
+      tally is closed, Owzek, and I heard the fifth answer given whole. But the sand
+      is still under our feet; the shelf can wait on the bout. Player, I hold the
+      cord whole and I stand where my feet are \u2014 the next move is still yours
+      to make.\"\n\ncontinue: anhes in 2 s"]'
+    is_checkpoint: false
+    time: 480.6932
 - event:
     duration: 1.0
     start_time: 479.6932
@@ -8404,8 +8416,15 @@ anhes_thread_ring:
 anhes_wait_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 480.6832 s: Anhes has waited a second and nothing has changed.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 480.6832
+- pending_resolution:
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 480.6832
 - event:
@@ -8414,6 +8433,9 @@ anhes_wait_1:
 - event_state:
     time: 479.6932
     value: planned
+- event_state:
+    time: 480.6832
+    value: complete
 - involved_entity: anhes
 - description:
     time: 479.6932
@@ -36246,11 +36268,10 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
-      have 600 J stores in this bout). While the player keeps on, each touchdown costs
-      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
-      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
-      mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
+      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
+      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
+      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
 - outcome:
     progress: complete
     value: 'World 322.4958 s: the second bout begins. The player, at the south mark
@@ -36258,10 +36279,11 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
-      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
-      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
-      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
+      have 600 J stores in this bout). While the player keeps on, each touchdown costs
+      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
+      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
+      mark, facing the player.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37387,16 +37409,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
-- outcome:
-    progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37900,10 +37922,11 @@ simulation_clock:
 - world_clock: 437.0931999999998
 - world_clock: 479.6932
 - world_clock: 327.4631999999999
+- world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
 - world_clock: 328.36209999999994
@@ -37927,8 +37950,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -37957,8 +37980,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

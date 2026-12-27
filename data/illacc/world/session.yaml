@@ -13800,6 +13800,10 @@ instes:
     text: The frame waits with the others — the player's word settles it, not mine.
     thread: main
     type: chat
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 615.9828
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 326.5008
@@ -13816,10 +13820,6 @@ instes:
       what they were made of.
     thread: main
     type: chat
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 522.063
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 323.0059
@@ -14453,6 +14453,19 @@ instes:
 - name_source:
     language: English
     word: termites
+instes_beam_1_rise:
+- object:
+    type: event
+- event:
+    duration: 0.6228
+    start_time: 615.8717
+- event_state:
+    time: 615.8717
+    value: planned
+- involved_entity: instes
+- description:
+    time: 615.8717
+    value: Instes stands on the south of the ring with the trowel lifted.
 instes_check_in_1:
 - object:
     type: event
@@ -15809,14 +15822,14 @@ instes_check_in_136:
 - event:
     duration: 36.7
     start_time: 615.2421000000003
+- event_state:
+    time: 615.8717000000001
+    value: interrupted
 - object:
     type: event
 - description:
     time: 615.2421000000003
     value: 'instes''s check-in 136: instes takes in the surroundings and may act.'
-- event_state:
-    time: 615.2421000000003
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15829,34 +15842,75 @@ instes_check_in_137:
 - event:
     duration: 0.2441
     start_time: 615.6276000000001
+- outcome:
+    progress: complete
+    value: 'World 615.8717 s: Instes lifts the trowel and starts a beam, spending
+      100 J (her choice named none; the world soul took a modest one), at the south
+      of the ring at (0, 33.5), 1.61 m from her. It is aimed at nobody. It appears
+      after 0.623 s, at world 616.4945 s, and has grown to its full 2 m at 616.6618
+      s. Until it appears she does nothing else, and the wait does not show. Store
+      600 -> 500 J, full again at 615.9828 s. She is still saying her last message
+      until 651.844 s, so "Raised. It holds." is not sent.'
 - pending_resolution:
     answers: '["I lift the trowel and set the first pale beam down on the ground at
       the south edge of the sparring ring, near where the player''s mark faces me.\n\n\"Raised.
-      It holds.\""]'
+      It holds.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 615.8717000000001
+- event_state:
+    time: 615.8717000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 615.6276000000001
     value: 'instes''s check-in 137: instes takes in the surroundings and may act.'
-- event_state:
-    time: 615.6276000000001
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
 instes_check_in_138:
+- description:
+    time: 616.0318
+    value: 'instes''s check-in 138. The beam Instes started at 615.872 s, with 100
+      J, comes up from the ground at the south point of the lime ring, (0, 33.5),
+      at 616.495 s and stands full grown, 2 m tall, at 616.662 s; until 616.495 s
+      Instes can do nothing else, and nobody sees it coming. Her message "Raised.
+      It holds." did not go out: she is still saying her summary until 651.844 s,
+      and any new message waits until then. Her store is 600 J when full, refilling
+      at 900 J a second, and her binding is 1500 J. She stands at (-1.565, 33.87);
+      the player is on their mark at (0, 37), 3.5 m away, with cane and shield. How
+      her beams work, as the player set it: a beam can rise at any spot she can see.
+      It appears after the time a teleport of her own body to that spot would take:
+      with 600 J, 0.16 s for a spot 1 m away, 0.55 s for one 3.5 m away, 1.11 s for
+      7 m; with 150 J, twice as long. Then it grows, in the direction she names, to
+      at most 2 m: with 600 J in 0.07 s. A full beam is 3.5 kg of hardwood, 5 cm thick.
+      It hits only while it is growing, with the energy it is moving with, so harder
+      the longer it has already grown: a free body takes about 2480 J from a 600 J
+      beam at 1 m and about 4970 J at the full 2 m. Fully grown it stands still, solid,
+      and hits nobody; it stays until she takes it down. The energy is spent once,
+      at the start. When a copy''s binding is drained, two new copies come in at the
+      edge at once, and the drained body lies where it fell for 5 s, solid but doing
+      nothing, before it vanishes.'
 - event:
     duration: 0.198
     start_time: 616.0317
 - object:
     type: event
-- description:
-    time: 615.7963000000001
-    value: 'instes''s check-in 138: instes takes in the surroundings and may act.'
 - event_state:
     time: 615.7963000000001
+    value: planned
+- involved_entity: instes
+instes_check_in_139:
+- event:
+    duration: 0.2353
+    start_time: 615.8717000000001
+- object:
+    type: event
+- description:
+    time: 615.8717000000001
+    value: 'instes''s check-in 139: instes takes in the surroundings and may act.'
+- event_state:
+    time: 615.8717000000001
     value: planned
 - involved_entity: instes
 instes_check_in_14:
@@ -22034,9 +22088,19 @@ owzek_check_in_137:
     arrival: true
     wake: true
 owzek_check_in_138:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: true
 - event:
     duration: 0.211
     start_time: 615.8307000000001
+- pending_resolution:
+    answers: '["I stand at the south edge of the ground, ledger open on my arm and
+      stylus ready across the page, and I watch the first beam rise.\n\ncontinue:
+      owzek in 3 s"]'
+    is_checkpoint: false
+    time: 616.0417000000001
 - object:
     type: event
 - description:
@@ -34504,8 +34568,8 @@ simulation_clock:
 - world_clock: 490.4022
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 615.8717000000001
@@ -34519,8 +34583,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
@@ -34547,11 +34611,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -34566,6 +34630,7 @@ simulation_clock:
 - world_clock: 615.2421000000003
 - world_clock: 555.1343
 - world_clock: 494.0707
+- world_clock: 616.0417000000001
 - world_clock: 579.7085000000002
 - world_clock: 497.7781
 - world_clock: 495.3203
@@ -34577,8 +34642,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -34625,8 +34690,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

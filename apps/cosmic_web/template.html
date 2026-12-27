@@ -1,33 +1,46 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dark matter surfaces</title>
-<meta name="claude:search" content="A 3D view of surfaces of constant density in a simulated box of dark matter at redshift 0. Turn the box, change the density with a slider or preset, and cut it to a thin slab. Pale blue shells on near-black. Also: cosmic web viewer, isosurface, isodensity explorer.">
+<meta name="claude:search" content="A 3D view of surfaces of constant density in a simulated box of dark matter at redshift 0. Turn the box, change the density with a slider or preset, zoom in on one spot in steps, see which way gravity pulls on its surface, and cut it to a thin slab. Pale blue shells on near-black. Also: cosmic web viewer, isosurface, isodensity explorer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#070b14;--ink:#eef4ff;--soft:#a9b9d6;--line:#2b3a58;--hot:#ffd9a0}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
-#v{flex:1 1 0;min-height:300px;width:100%;display:block;touch-action:none;cursor:grab}
+#w{flex:1 1 0;min-height:300px;position:relative}#x{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#v{position:absolute;inset:0;height:100%;width:100%;display:block;touch-action:none;cursor:grab}
 header,form{padding:12px max(5vw,16px)}header{padding-bottom:0}h1{font:500 28px/1.1 Jost,system-ui,sans-serif;margin:0}
 form{display:grid;gap:8px;max-width:900px;width:100%;margin:auto}
-#say{margin:0;min-height:2.9em}#say b{font-weight:500;color:var(--hot)}
+#say{margin:0;min-height:2.9em}#g{margin:0;color:var(--soft)}#g i{display:inline-block;width:18px;height:3px;margin:0 6px 4px 0}#g span{display:inline-block;margin-right:14px}#say b{font-weight:500;color:var(--hot)}
 .p{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;color:var(--soft)}output{color:var(--ink);text-align:end}
 input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </style></head><body>
 <header><h1>Surfaces of constant density</h1></header>
-<canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas>
-<form><p id="say" aria-live="polite"></p><div class="p" id="p"></div>
+<div id="w"><canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas><canvas id="x" aria-hidden="true"></canvas></div>
+<form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Gravity holds you to the ground</span> <span><i style="background:#ff7d9c"></i>It pulls you off</span></p><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
 <label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
 <label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label></form>
 <script>{
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
 const PRE=[['Most common',Math.log10(D.common)],['Median',Math.log10(D.median)],['Average',0],['Twice average',Math.log10(2)]];
-let yaw=.6,pitch=.45,zoom=1.25,ready=false,queued=false;
+let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false;
 const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
-const at=(p,k)=>{const R=D.rows;let i=0;while(i<R.length-2&&R[i+1][0]<=p)i++;const u=Math.max(0,Math.min(1,(p-R[i][0])/(R[i+1][0]-R[i][0])));return R[i][k]+(R[i+1][k]-R[i][k])*u};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vol=[],pull=[];let arrows=[],held=0;
+// Gravity at points spread over the surface: where it crosses between neighbouring cells, one point per small cube of space.
+const survey=()=>{arrows=[];const V=D.views[view],A=vol[view],G=pull[view];if(!A||!G)return;const n=V.grid,m=V.pull.n,T=(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255;
+ const I=(x,y,z)=>A[x+n*(y+n*z)],used=new Set();let r=7,down=0,all=0;const rnd=k=>(r=(r*1103515245+12345)%2147483648)/2147483648*k|0;
+ const gr=p=>{const f=p.map(v=>(v+.5)*(m-1)),b=f.map(v=>Math.min(m-2,Math.floor(v))),o=[0,0,0];
+  for(let c=0;c<8;c++){let w=1;const q=b.map((v,k)=>{const h=c>>k&1,t=f[k]-v;w*=h?t:1-t;return v+h});for(let k=0;k<3;k++)o[k]+=w*G[3*(q[0]+m*(q[1]+m*q[2]))+k]}return o};
+ for(let t=0;t<90000;t++){const a=[2+rnd(n-4),2+rnd(n-4),2+rnd(n-4)],k=rnd(3),b=[...a];b[k]++;const u=I(...a)-T,v=I(...b)-T;if(u*v>=0)continue;
+  const p=a.map(x=>(x+.5)/n-.5);p[k]+=u/(u-v)/n;const e=[[1,0,0],[0,1,0],[0,0,1]].map(d=>I(a[0]+2*d[0],a[1]+2*d[1],a[2]+2*d[2])-I(a[0]-2*d[0],a[1]-2*d[1],a[2]-2*d[2])),L=Math.hypot(...e)||1,N=e.map(x=>-x/L),g=gr(p),s=Math.hypot(...g)||1;
+  const ok=dot(g,N)<0;all++;down+=ok;const key=p.map(x=>Math.floor(x*15)).join();if(used.has(key))continue;used.add(key);
+  const l=.03+.07*Math.sqrt(s/127);arrows.push({p,n:N,down:ok,q:p.map((x,i)=>x+g[i]/s*l)})}
+ held=all?down/all:0};
+const mpc=v=>+v.toFixed(2)+' Mpc/h';
+const at=(p,k)=>{const R=k===1?D.rows.map((r,i)=>[r[0],D.views[view].inside[i]]):D.rows;let i=0;while(i<R.length-2&&R[i+1][0]<=p)i++;const u=Math.max(0,Math.min(1,(p-R[i][0])/(R[i+1][0]-R[i][0])));return R[i][k]+(R[i+1][k]-R[i][k])*u};
 const VS=`#version 300 es
 in vec2 a;out vec2 q;void main(){q=a;gl_Position=vec4(a,0,1);}`;
 const FS=`#version 300 es
@@ -56,14 +69,28 @@ const paint=()=>{queued=false;if(!ready)return;const r=Math.min(devicePixelRatio
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
- gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
+ gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3);
+ const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
+ if(o.width!==w||o.height!==h){o.width=w;o.height=h}const g=o.getContext('2d');g.setTransform(w/W,0,0,h/H,0,0);g.clearRect(0,0,W,H);
+ const at2=p=>[W/2+dot(R,p)*k0,H/2-dot(Up,p)*k0],nx=D.views[view+1],half=+$('s').value/2;
+ for(const a of arrows){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q),t=Math.atan2(v-y,u-x),l=Math.min(5,Math.hypot(u-x,v-y)*.5);
+  g.globalAlpha=front?1:.3;g.strokeStyle=g.fillStyle=a.down?'#ffd9a0':'#ff7d9c';g.lineWidth=1.6;
+  g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.moveTo(u-l*Math.cos(t-.5),v-l*Math.sin(t-.5));g.lineTo(u,v);g.lineTo(u-l*Math.cos(t+.5),v-l*Math.sin(t+.5));g.stroke();
+  g.beginPath();g.arc(x,y,1.8,0,7);g.fill()}
+ g.globalAlpha=.8;g.strokeStyle='#ffd9a0';g.lineWidth=1.5;
+ if(nx){const k=nx.across/D.views[view].across/2;g.beginPath();
+  for(let x=0;x<3;x++)for(const u of [-k,k])for(const v of [-k,k]){const p=[0,0,0],q=[0,0,0];p[x]=-k;q[x]=k;p[(x+1)%3]=q[(x+1)%3]=u;p[(x+2)%3]=q[(x+2)%3]=v;g.moveTo(...at2(p));g.lineTo(...at2(q))}g.stroke()}
+ g.globalAlpha=1};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
-const read=()=>{const p=+$('d').value,x=10**p;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=($('s').value*D.box).toFixed(1)+' Mpc/h';
- $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`;
+const read=()=>{const p=+$('d').value,x=10**p;survey();$('g').hidden=!view;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
+ $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. Gravity holds you to <b>${pct(held)}</b> of the ground.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view+1]?' The outlined cube is the next step in.':'');
+ [...$('z').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
  [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
 $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
 [...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
-$('d').value=PRE[0][1];$('d').oninput=$('s').oninput=read;read();
+$('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?mpc(v.across):'Whole box'}</button>`).join('');
+[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=1.25;$('s').value=i?1:.25;read();load(i)});
+$('d').value=PRE[3][1];$('d').oninput=$('s').oninput=read;
 const pts=new Map();let gap=0;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
 c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
@@ -72,9 +99,11 @@ c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerI
  else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(.2,Math.min(2.5,zoom*gap/g));gap=g}draw()};
 c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(2.5,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
 const ro=new ResizeObserver(draw);ro.observe(c);
-(async()=>{const b=Uint8Array.from(atob(D.volume),x=>x.charCodeAt(0));
+const tex=[];async function load(i){try{if(!tex[i]){if(D.views[i].pull)pull[i]=new Int8Array(Uint8Array.from(atob(D.views[i].pull.xyz),x=>x.charCodeAt(0)).buffer);const V=D.views[i],b=Uint8Array.from(atob(V.volume),x=>x.charCodeAt(0));
  const u=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
- gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,D.grid,D.grid,D.grid,0,gl.RED,gl.UNSIGNED_BYTE,u);
- for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_WRAP_R,gl.REPEAT]])gl.texParameteri(gl.TEXTURE_3D,k,v);
- ready=true;draw()})().catch(()=>say('The density data could not be read in this browser.'));
+ vol[i]=u;tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex[i]);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,V.grid,V.grid,V.grid,0,gl.RED,gl.UNSIGNED_BYTE,u);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],...[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].map(k=>[k,i?gl.CLAMP_TO_EDGE:gl.REPEAT])])gl.texParameteri(gl.TEXTURE_3D,k,v);
+}
+ if(i===view){gl.bindTexture(gl.TEXTURE_3D,tex[i]);ready=true;read()}}catch{say('The density data could not be read in this browser.')}}
+read();load(0);
 }}</script></body></html>

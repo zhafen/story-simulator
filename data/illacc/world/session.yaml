@@ -528,6 +528,14 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 479.3846
+    text: The tally is tied off, Owzek — nothing loose from it now. Then it is the
+      two of us and the sand. Player, come and begin; I am standing where my feet
+      are.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 335.953
     text: A sixth link gone on the chain. Then every tag gets the same reading from
       me, Instes — not a promise lifted out, but a promise taken apart and laid back
@@ -5779,22 +5787,32 @@ anhes_check_in_92:
 - event:
     duration: 0.1914
     start_time: 479.19320000000005
+- outcome:
+    progress: complete
+    value: 'World 479.3846 s: Anhes is finishing his step, and will plant both feet
+      at (0, 42.5). He lifts the gold loop a hand''s width from his wrist so that
+      it hangs loose, and looks from the player''s stance to the cane and back. Sent
+      in the main thread (proximity text chat, 20 m): "The tally is tied off, Owzek
+      — nothing loose from it now. Then it is the two of us and the sand. Player,
+      come and begin; I am standing where my feet are." It is received by everyone
+      nearby.'
 - pending_resolution:
     answers: '["I plant both bare feet on the sand where the step ended, lift the
       gold loop a hand''s width from my wrist so it hangs loose and easy, and let
       my eyes go from the player''s stance to the cane and back.\n\n\"The tally is
       tied off, Owzek \u2014 nothing loose from it now. Then it is the two of us and
-      the sand. Player, come and begin; I am standing where my feet are.\""]'
+      the sand. Player, come and begin; I am standing where my feet are.\"", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 479.38460000000003
+- event_state:
+    time: 479.38460000000003
+    value: complete
 - object:
     type: event
 - description:
     time: 479.19320000000005
     value: 'anhes''s check-in 92: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 479.19320000000005
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -6089,6 +6107,10 @@ anhes_sleeping_mat:
 anhes_step_1:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 479.6832
 - event:
     duration: 0.49
     start_time: 479.1932
@@ -27267,8 +27289,8 @@ simulation_clock:
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 441.0
 - world_clock: 325.0595
+- world_clock: 441.0
 - world_clock: 327.2266999999999
 - world_clock: 328.36209999999994
 - world_clock: 328.50079999999997
@@ -27291,8 +27313,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 330.3952
 - world_clock: 440.0
+- world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27308,6 +27330,7 @@ simulation_clock:
 - world_clock: 327.0313999999999
 - world_clock: 426.0
 - world_clock: 326.61909999999995
+- world_clock: 479.6832
 - world_clock: 327.50079999999997
 - world_clock: 335.9659999999999
 - world_clock: 325.0707
@@ -27320,8 +27343,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

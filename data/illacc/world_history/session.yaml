@@ -430,6 +430,17 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 18.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 547.0468
+    text: 'The book on this bout is a new one, not mine to keep — I''ll stand at the
+      edge and watch it written clean. But a copy that rises at once and shares one
+      consciousness: ask what happens when two copies are struck in the same breath.
+      One mind, two bodies — weigh that, Dolris, and Instes, tell the player plain
+      how the poll is counted before the first beam eats ground.'
+    thread: main
+    type: chat
+- speech:
     duration: 4.0
     heard_by: player owzek anhes dolris instes
     start_time: 493.5213
@@ -3943,6 +3954,16 @@ anhes_check_in_127:
 - event:
     duration: 0.1867
     start_time: 546.8601
+- outcome:
+    progress: complete
+    value: 'World 547.0468 s: Anhes stands at the edge of the sparring ground, the
+      cord looped loose in his hand, watching Instes and the player. Says in the main
+      thread (proximity text chat, 20 m): "The book on this bout is a new one, not
+      mine to keep — I''ll stand at the edge and watch it written clean. But a copy
+      that rises at once and shares one consciousness: ask what happens when two copies
+      are struck in the same breath. One mind, two bodies — weigh that, Dolris, and
+      Instes, tell the player plain how the poll is counted before the first beam
+      eats ground." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I stand at the edge of the sparring ground with my cord looped loose
       in my hand, watching Instes and the player settle their terms.\n\n\"The book
@@ -3953,14 +3974,28 @@ anhes_check_in_127:
       poll is counted before the first beam eats ground.\"\n\ncontinue: anhes"]'
     is_checkpoint: false
     time: 547.0468
+- pending_resolution:
+    answers: '["I stand at the edge of the sparring ground with my cord looped loose
+      in my hand, watching Instes and the player settle their terms.\n\n\"The book
+      on this bout is a new one, not mine to keep \u2014 I''ll stand at the edge and
+      watch it written clean. But a copy that rises at once and shares one consciousness:
+      ask what happens when two copies are struck in the same breath. One mind, two
+      bodies \u2014 weigh that, Dolris, and Instes, tell the player plain how the
+      poll is counted before the first beam eats ground.\"\n\ncontinue: anhes", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 547.0468
+- event_state:
+    time: 522.2216999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 522.2216999999999
     value: 'anhes''s check-in 127: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 522.2216999999999
-    value: planned
+    time: 547.0468
+    value: complete
 - involved_entity: anhes
 anhes_check_in_128:
 - event:
@@ -4112,13 +4147,32 @@ anhes_check_in_131:
 - event:
     duration: 30.0
     start_time: 533.1283
+- event_state:
+    time: 533.1283
+    value: planned
 - object:
     type: event
 - description:
     time: 533.1283
     value: 'anhes''s check-in 131: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 533.1283
+    time: 547.0468
+    value: interrupted
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_132:
+- event:
+    duration: 30.0
+    start_time: 547.0468
+- object:
+    type: event
+- description:
+    time: 547.0468
+    value: 'anhes''s check-in 132: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 547.0468
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -10685,15 +10739,6 @@ dolris:
     assigned yet. The name is a blend of two random tokenizer words: dollars and appris
     (French, "learned").'
 - speech:
-    duration: 11.5556
-    heard_by: player owzek anhes dolris instes
-    start_time: 481.5449
-    text: He has asked it plainly twice now. Player, if the bout is done, name it;
-      if not, turn the page and go round. A ledger left open by the one who owes the
-      entry is the one thing I will not write a worth beside.
-    thread: main
-    type: chat
-- speech:
     duration: 15.5556
     heard_by: player owzek anhes dolris instes
     start_time: 493.1022
@@ -10701,6 +10746,15 @@ dolris:
       closed — it is reopened, and the old entry struck through, not torn out. Anhes,
       the player asked you to end it or come round; the player has now answered for
       the bout itself. I would hear your answer to that, not to me.'
+    thread: main
+    type: chat
+- speech:
+    duration: 11.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.5449
+    text: He has asked it plainly twice now. Player, if the bout is done, name it;
+      if not, turn the page and go round. A ledger left open by the one who owes the
+      entry is the one thing I will not write a worth beside.
     thread: main
     type: chat
 - speech:
@@ -19281,6 +19335,22 @@ instes_check_in_113:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_114:
+- event:
+    duration: 0.1931
+    start_time: 547.0468
+- object:
+    type: event
+- description:
+    time: 547.0468
+    value: 'instes''s check-in 114: instes takes in the surroundings and may act.'
+- event_state:
+    time: 547.0468
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_12:
 - object:
     type: event
@@ -27220,9 +27290,21 @@ owzek_check_in_11:
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_110:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.2204
     start_time: 546.8601
+- pending_resolution:
+    answers: '["I stay at the south edge with the red ledger open on my forearm, stylus
+      resting on the page, and watch the sand.\n\n\"The count of copies stands blank
+      in my book still \u2014 Dolris has asked it, and I will not write odds beside
+      a gap. Player: how many can stand at once? Instes''s tag and my ledger both
+      wait on that one number.\""]'
+    is_checkpoint: false
+    time: 547.0805
 - object:
     type: event
 - description:
@@ -44395,8 +44477,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -44406,8 +44488,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -44424,8 +44506,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -44446,6 +44528,7 @@ simulation_clock:
 - world_clock: 481.5449
 - world_clock: 509.7781
 - world_clock: 533.1283
+- world_clock: 547.0805
 - world_clock: 493.63
 - world_clock: 494.4894
 - world_clock: 522.6632999999999

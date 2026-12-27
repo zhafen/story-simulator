@@ -18287,6 +18287,21 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 36.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 615.1771
+    text: Then here is what I understand, and I'll say it once. You and I fight on
+      this ground. Each time my binding energy is drained, I am duplicated and set
+      at the edge, both copies ready and sharing one mind. No limit on how many stand
+      — one body down means more copies. No penalty for winning or losing. My copies
+      may use the beams of the frame, but the frame is not what you fight; me and
+      my copies are. You begin at ten times your caps and power. The beams take nothing
+      from the ground — they are eaten and laid up again, nothing lost. One tally,
+      and each body pays its own share. That is all of it. Say 'confirmed' and I raise
+      the first beam where you stand ready.
+    thread: main
+    type: chat
+- speech:
     duration: 15.3333
     heard_by: player owzek anhes dolris instes
     start_time: 554.9529
@@ -21063,6 +21078,9 @@ instes_check_in_130:
 - event:
     duration: 35.5
     start_time: 579.6789000000001
+- event_state:
+    time: 579.6789000000001
+    value: planned
 - object:
     type: event
 - description:
@@ -21073,8 +21091,8 @@ instes_check_in_130:
       is no limit on how many copies can stand. The player has asked Instes to summarize
       her understanding of the bout before it starts, so they can confirm it''s accurate.'
 - event_state:
-    time: 579.6789000000001
-    value: planned
+    time: 586.0559000000002
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21087,6 +21105,20 @@ instes_check_in_131:
 - event:
     duration: 0.2474
     start_time: 585.8085000000002
+- outcome:
+    progress: complete
+    value: 'World 586.0559 s: Instes holds the trowel low while her line finishes,
+      sets her feet, and lifts the trowel a little. Still busy with the last message
+      until 615.176 s, so the next goes out then: "Then here is what I understand,
+      and I''ll say it once. You and I fight on this ground. Each time my binding
+      energy is drained, I am duplicated and set at the edge, both copies ready and
+      sharing one mind. No limit on how many stand — one body down means more copies.
+      No penalty for winning or losing. My copies may use the beams of the frame,
+      but the frame is not what you fight; me and my copies are. You begin at ten
+      times your caps and power. The beams take nothing from the ground — they are
+      eaten and laid up again, nothing lost. One tally, and each body pays its own
+      share. That is all of it. Say ''confirmed'' and I raise the first beam where
+      you stand ready."'
 - pending_resolution:
     answers: '["I hold the trowel low and let the last of my line finish; then I say
       it back plainly.\n\n\"Then here is what I understand, and I''ll say it once.
@@ -21101,18 +21133,63 @@ instes_check_in_131:
       I raise the first beam where you stand ready.\"\n\ncontinue: instes in 3.7 s"]'
     is_checkpoint: false
     time: 586.0559000000002
+- pending_resolution:
+    answers: '["I hold the trowel low and let the last of my line finish; then I say
+      it back plainly.\n\n\"Then here is what I understand, and I''ll say it once.
+      You and I fight on this ground. Each time my binding energy is drained, I am
+      duplicated and set at the edge, both copies ready and sharing one mind. No limit
+      on how many stand \u2014 one body down means more copies. No penalty for winning
+      or losing. My copies may use the beams of the frame, but the frame is not what
+      you fight; me and my copies are. You begin at ten times your caps and power.
+      The beams take nothing from the ground \u2014 they are eaten and laid up again,
+      nothing lost. One tally, and each body pays its own share.\"\n\nI set my feet
+      and lift the trowel a little.\n\n\"That is all of it. Say ''confirmed'' and
+      I raise the first beam where you stand ready.\"\n\ncontinue: instes in 3.7 s",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 586.0559000000002
+- event_state:
+    time: 585.8085000000002
+    value: planned
 - object:
     type: event
 - description:
     time: 585.8085000000002
     value: 'instes''s check-in 131: instes takes in the surroundings and may act.'
 - event_state:
-    time: 585.8085000000002
-    value: planned
+    time: 586.0559000000002
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_132:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 3.7
+    start_time: 586.0559000000002
+- pending_resolution:
+    answers: '["I stand still where I am, trowel easy in my right hand, eyes on the
+      player across the sand \u2014 my line already spent, waiting for it to finish
+      before I say the terms back plain. I add nothing while the words are still leaving
+      me.\n\ncontinue: instes in 25.5 s"]'
+    is_checkpoint: false
+    time: 589.7559000000002
+- object:
+    type: event
+- description:
+    time: 586.0559000000002
+    value: 'instes''s check-in 132: instes takes in the surroundings and may act.'
+- event_state:
+    time: 586.0559000000002
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_14:
 - description:
     time: 81.0
@@ -46717,8 +46794,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -46726,11 +46803,12 @@ simulation_clock:
 - world_clock: 495.1222
 - world_clock: 494.2501
 - world_clock: 486.838
+- world_clock: 589.7559000000002
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -46755,11 +46833,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -46784,8 +46862,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -46831,8 +46909,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

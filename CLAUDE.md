@@ -103,6 +103,12 @@ it's visually distinguishable from ordinary conversational replies. This
 applies only to the actual narration text, not to out-of-character asides
 or status updates.
 
+## Don't suggest gameplay actions to the player
+
+When it's the player's turn, give the state (positions, stores, times, what
+others visibly do) and ask for their move. Don't recommend or hint at one.
+Suggestions stay welcome on everything else, such as rules, code and design.
+
 ## Three test tiers, by cost
 
 - `uv run pytest` (default, no flags) -- fast (~1s). This suite is

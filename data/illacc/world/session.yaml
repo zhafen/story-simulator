@@ -21944,8 +21944,8 @@ player:
     type: chat
 - character_energy:
     binding: 1500.0
-    store: 600.0
-    time: 480.3499
+    store: 127.1
+    time: 480.8867
 - collision:
     body_part: shield
     damage: 0.0
@@ -22513,6 +22513,25 @@ player_cane_swing_3:
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: sparring_cane
+player_cane_swing_4:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 480.8867
+- event:
+    duration: 0.1412
+    start_time: 480.7455
+- event_state:
+    time: 480.7455
+    value: planned
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: sparring_cane
+- description:
+    time: 480.7455
+    value: The player's cane swing at Anhes's back from 1 m behind him.
 player_check_in_1:
 - object:
     type: event
@@ -27117,16 +27136,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
-- outcome:
-    progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '["I spend my whole 600 J store to teleport behind Anhes, and get ready
       to strike as soon as I am there.", "resolved; rows written."]'
@@ -27170,16 +27189,23 @@ player_check_in_88:
 player_check_in_89:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 480.7455 s: the player swings the cane at Anhes''s back with the
+      whole 600 J store. T = 1.035*sqrt(2*5.58/600) = 0.1412 s, so it lands at 480.8867
+      s, before Anhes can react to the teleport (480.9455 s). The store refills at
+      900 W and is full at 481.4122 s. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I swing the cane at his back with my full 600 J.", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 480.7455
 - event:
     duration: 1.0623
     start_time: 479.6832
 - event_state:
-    time: 479.6832
-    value: planned
+    time: 480.7455
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -27216,6 +27242,22 @@ player_check_in_9:
     value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
+player_check_in_90:
+- event:
+    duration: 0.2
+    start_time: 480.7455
+- object:
+    type: event
+- description:
+    time: 480.7455
+    value: 'player''s check-in 90: player takes in the surroundings and may act.'
+- event_state:
+    time: 480.7455
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_push_1:
 - object:
     type: event
@@ -27529,8 +27571,8 @@ simulation_clock:
 - world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
 - world_clock: 328.36209999999994
@@ -27554,8 +27596,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27573,6 +27615,7 @@ simulation_clock:
 - world_clock: 326.61909999999995
 - world_clock: 479.6832
 - world_clock: 327.50079999999997
+- world_clock: 480.8867
 - world_clock: 335.9659999999999
 - world_clock: 325.0707
 - world_clock: 325.2181
@@ -27584,8 +27627,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

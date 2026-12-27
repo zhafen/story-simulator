@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, label, uniform_filter, map_coordinates
+from scipy.ndimage import minimum_filter, maximum_filter, gaussian_filter, label, uniform_filter, map_coordinates
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
@@ -33,7 +33,8 @@ ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in aro
 HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
 POOL_REACH, CLOSE_RISE = 0.25, 0.2  # Mpc/h: drops this close count as one place; widths of the view: how far its middle is above the water in close views
 CITY_VIEW = 0.3  # Mpc/h across the close view of a city
-DETAIL, MOUNTAIN = 0.25, 10.0  # Mpc/h across the finest bumps of the ground, and km across an average mountain, which they are taken to be
+DETAIL, SCALE = 0.25, 5.0  # Mpc/h across the finest bumps of the ground, its hills, and km in one Mpc/h
+FOOTING = 0.5 / SCALE  # Mpc/h from the middle of a city to its edge
 SPLIT, FINER_SECONDS = 4, 8  # how many times narrower drops are near the cities, and how long those run
 DROPS, DROP, SECONDS = 200_000, 0.05, 60  # drops of water let go in the whole box, how wide each is in Mpc/h, and for how long
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
@@ -343,6 +344,41 @@ def cities(field: np.ndarray, area: np.ndarray, aligned: np.ndarray, pull: np.nd
     return chosen
 
 
+def footing(field: np.ndarray, across: float, spot: np.ndarray, way: np.ndarray, pull: np.ndarray, box: float, tree: cKDTree, by_water: bool) -> tuple[np.ndarray, str]:
+    """The place near `spot` where the whole footprint of a city stands flattest, stays dry and has open sky.
+
+    `field` is the density in a cube `across` wide around `spot`, along the
+    rows of `way`. A city by the water has its edge within 0.1 Mpc/h of it.
+
+    Components
+    ----------
+    - how: How does a whole city get level, dry ground?
+    """
+    grid, cell = len(field), across / len(field)
+    solid = field > SURFACE
+    tops = solid[:, :, :-1] & ~solid[:, :, 1:]
+    air = int(np.ceil(0.12 / cell))  # more than the tallest tower
+    for up in range(1, air):
+        tops &= ~np.concatenate([solid[:, :, 1 + up:], np.zeros((grid, grid, up), bool)], axis=2)
+    away = np.where(tops, np.abs(np.arange(grid - 1) - grid / 2), np.inf)
+    at, found = away.argmin(axis=2), np.isfinite(away.min(axis=2))
+    x, y = np.meshgrid(np.arange(grid), np.arange(grid), indexing="ij")
+    logs = np.log(np.maximum(field, 1e-3))
+    high = at + logs[x, y, at] / np.maximum(logs[x, y, at] - logs[x, y, at + 1], 1e-6) - np.log(SURFACE) / np.maximum(logs[x, y, at] - logs[x, y, at + 1], 1e-6)
+    out = -np.stack([part[x, y, at] for part in np.gradient(gaussian_filter(logs, 1))])
+    places = (spot + (np.stack([x, y, high], axis=-1) + 0.5 - grid / 2) * cell @ way) % box
+    down = np.einsum("ij,jxy->ixy", way, np.stack([map_coordinates(part, places.transpose(2, 0, 1) / box * pull.shape[1] - 0.5, order=1, mode="grid-wrap") for part in pull]))
+    level = np.where(found, -(out * down).sum(axis=0) / np.linalg.norm(out, axis=0) / np.linalg.norm(down, axis=0), -1)
+    water = tree.query(places.reshape(-1, 3))[0].reshape(grid, grid)
+    reach = int(np.ceil(FOOTING / cell))
+    disc = np.hypot(*np.mgrid[-reach:reach + 1, -reach:reach + 1]) <= reach
+    least = lambda v: minimum_filter(v, footprint=disc, mode="constant", cval=-1)
+    steepest, nearest, drop = least(level), least(water), (maximum_filter(high, footprint=disc) - minimum_filter(high, footprint=disc)) * cell
+    worth = np.where((nearest > 0.03) & (drop < 0.8 * FOOTING) & ((nearest < 0.1) | (not by_water)), steepest, -1)
+    best = np.unravel_index(worth.argmax(), worth.shape)
+    return places[best], f"steepest {np.degrees(np.arccos(worth[best])):.0f} degrees over its footprint, {drop[best]:.3f} from lowest to highest, edge {nearest[best]:.3f} from water"
+
+
 def wet(drops: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray, most: int = 6000) -> dict:
     """The drops lying in a view, at most `most` of them, in 65534ths of its width from its middle.
 
@@ -434,11 +470,11 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
              ((ZOOMS[0], 0, ""), (ZOOMS[1], 0, ""), (HALF, CLOSE_RISE, "One side"), (ZOOMS[2], CLOSE_RISE, "1 Mpc/h"))]
     towns = cities(fine, area, aligned, pull, small, box, water, turn)
     ways = [upright(pull, box, spot, 0.1) for _, spot in towns]
+    tree = cKDTree(small, boxsize=box)
     for n, ((name, spot), way) in enumerate(zip(towns, ways)):  # onto the finer ground the page shows
-        column = zoomed(points, reach, box, spot, CITY_VIEW, way)[ZOOM_GRID // 2, ZOOM_GRID // 2] > SURFACE
-        tops = np.flatnonzero(column[:-1] & ~column[1:]) + 1 - ZOOM_GRID / 2
-        towns[n] = (name, (spot + tops[np.abs(tops).argmin()] * CITY_VIEW / ZOOM_GRID * way[2]) % box)
-        print(name, "moved", (tops[np.abs(tops).argmin()] * CITY_VIEW / ZOOM_GRID).round(3), "up; nearest water", round(float(cKDTree(small, boxsize=box).query(towns[n][1])[0]), 3), "Mpc/h")
+        spot, told = footing(zoomed(points, reach, box, spot, 1.2, way), 1.2, spot, way, pull, box, tree, name == "Shore city")
+        towns[n], ways[n] = (name, spot), upright(pull, box, spot, 0.1)
+        print(name, told, "Mpc/h")
     boxes += [(CITY_VIEW, (spot + 0.03 * CITY_VIEW * way[2]) % box, way, name) for (name, spot), way in zip(towns, ways)]
     if kept:  # for render.py
         np.savez(kept, drops=drops, small=small, towns=np.array([spot for _, spot in towns]), ways=np.array(ways))
@@ -458,7 +494,7 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
             views[-1]["wide"] = [{"across": wide, "volume": packed(zoomed(points, reach, box, centre, wide, axes), span), "sea": sea(all_water, box, centre, wide, axes),
                                   "pull": pull_around(pull, box, centre, wide, axes)} for wide in CITY_LAND]
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
-            "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "surface": SURFACE, "drop": DROP, "detail": DETAIL, "scale": MOUNTAIN / DETAIL, "views": views}
+            "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "surface": SURFACE, "drop": DROP, "detail": DETAIL, "scale": SCALE, "views": views}
     print({k: v for k, v in data.items() if k in ("common", "median")})
     Path(out).write_text((HERE / "template.html").read_text().replace("/*DATA*/", json.dumps(data)))
 

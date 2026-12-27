@@ -5121,6 +5121,19 @@ anhes_check_in_152:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_153:
+- event:
+    duration: 0.2433
+    start_time: 616.0317
+- object:
+    type: event
+- description:
+    time: 615.7963000000001
+    value: 'anhes''s check-in 153: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 615.7963000000001
+    value: planned
+- involved_entity: anhes
 anhes_check_in_16:
 - object:
     type: event
@@ -17700,9 +17713,20 @@ dolris_check_in_94:
     value: complete
 - involved_entity: dolris
 dolris_check_in_95:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.2031
     start_time: 615.6276000000001
+- pending_resolution:
+    answers: '["I stay where I stand at the edge and watch the player take their mark,
+      my balance resting easy in my right hand.\n\n\"Then the page opens. Instes,
+      raise your beam when you''re ready \u2014 I''ll be here, weighing what it all
+      comes to.\""]'
+    is_checkpoint: false
+    time: 615.8307000000001
 - object:
     type: event
 - description:
@@ -17714,6 +17738,19 @@ dolris_check_in_95:
 - involved_entity: dolris
 - check_in_attention:
     wake: true
+dolris_check_in_96:
+- event:
+    duration: 0.2007
+    start_time: 616.0317
+- object:
+    type: event
+- description:
+    time: 615.7963000000001
+    value: 'dolris''s check-in 96: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 615.7963000000001
+    value: planned
+- involved_entity: dolris
 dolris_cot:
 - description:
     time: 0.0
@@ -21376,6 +21413,19 @@ instes_check_in_137:
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_138:
+- event:
+    duration: 0.198
+    start_time: 616.0317
+- object:
+    type: event
+- description:
+    time: 615.7963000000001
+    value: 'instes''s check-in 138: instes takes in the surroundings and may act.'
+- event_state:
+    time: 615.7963000000001
+    value: planned
+- involved_entity: instes
 instes_check_in_14:
 - description:
     time: 81.0
@@ -26692,6 +26742,14 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 616.0317
+    text: Terms are said back and the player has taken their mark. The page is open
+      and standing behind it.
+    thread: main
+    type: chat
+- speech:
     duration: 10.8889
     heard_by: player owzek anhes dolris instes
     start_time: 547.0805
@@ -30155,6 +30213,13 @@ owzek_check_in_136:
 - event:
     duration: 0.1687
     start_time: 615.6276000000001
+- outcome:
+    progress: complete
+    value: 'World 615.7963 s: Owzek opens the red ledger and sets the brass stylus
+      to the page, eyes on the ground between Instes and the player. Still busy with
+      the last message until 616.031 s, so the next goes out then: "Terms are said
+      back and the player has taken their mark. The page is open and standing behind
+      it."'
 - pending_resolution:
     answers: '["\"Terms are said back and the player has taken their mark. The page
       is open and standing behind it.\"\n\nI open the red ledger and set the brass
@@ -30162,16 +30227,42 @@ owzek_check_in_136:
       owzek in 0.3 s"]'
     is_checkpoint: false
     time: 615.7963000000001
+- pending_resolution:
+    answers: '["\"Terms are said back and the player has taken their mark. The page
+      is open and standing behind it.\"\n\nI open the red ledger and set the brass
+      stylus to the page, eyes on the ground between Instes and the player.\n\ncontinue:
+      owzek in 0.3 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 615.7963000000001
+- event_state:
+    time: 615.6276000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 615.6276000000001
     value: 'owzek''s check-in 136: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 615.6276000000001
+    time: 615.7963000000001
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_137:
+- event:
+    duration: 0.3
+    start_time: 615.7963000000001
+- object:
+    type: event
+- description:
+    time: 615.7963000000001
+    value: 'owzek''s check-in 137: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 615.7963000000001
     value: planned
 - involved_entity: owzek
 - check_in_attention:
+    arrival: true
     wake: true
 owzek_check_in_14:
 - object:
@@ -47150,8 +47241,8 @@ simulation_clock:
 - world_clock: 490.4022
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -47163,10 +47254,11 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
+- world_clock: 615.8307000000001
 - world_clock: 555.0419
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -47190,11 +47282,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -47220,8 +47312,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -47268,8 +47360,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

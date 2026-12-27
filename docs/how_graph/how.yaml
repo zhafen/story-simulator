@@ -413,6 +413,20 @@ story_sim_terrain:
           value: How are geographic features developed?
           status: open
 
+story_sim_terrain_regions:
+    - description: >
+          Fill equal grid cells one at a time (or, by a setting, round regions
+          of random radius, which looked odd): from a random point already
+          covered, move a chi-squared distance, and draw the geography from
+          what lies nearby and a matrix of what tends to appear near what.
+          A first homebrewed version, to compare others against.
+    - source_file: apps/map_generator
+    - solution:
+          value: story_sim_terrain
+          date: '2026-12-26'
+          note: Being explored; not selected.
+    - how_parent: story_sim_terrain
+
 story_sim_construction:
     - description: Houses, walls, roads and whole settlements. Open, no solution yet.
     - how: How are structures built?

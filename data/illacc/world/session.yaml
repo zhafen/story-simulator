@@ -3933,14 +3933,28 @@ anhes_check_in_57:
     arrival: true
     wake: true
 anhes_check_in_58:
+- description:
+    time: 326.95
+    value: 'World 326.918 s, touchdown at (0, 45.438), still moving north at 2.49
+      m/s. Since world 326.782 s the player is coming after him at 3.93 m/s in low
+      hops, with everything they had put into it, shield up over the cane wrist, cane
+      in the right hand; they are 2.25 m away and the gap closes at 1.44 m/s. The
+      cane reaches 1.04 m: at these speeds they are in cane range in about 0.84 s,
+      or in about 0.31 s if he stops here. The edge of the sparring ground is 1.56
+      m behind him, 0.63 s away at this speed. His swing is in flight and lands at
+      world 327.031 s, with the player now nearer than he aimed for; the shield covers
+      the cane wrist. His store is 208 J after this landing, refilling at 900 W up
+      to 600 J, and his cord arm is busy until the swing lands. What acting in time
+      needs: a full stop costs 233 J, so here he can only slow, to about 0.8 m/s with
+      all 208 J; hopping on at the same speed costs 20 J; hopping aside, east or west,
+      costs 20 J plus the change of speed (1.5 m/s sideways: 84 J). A cord swing with
+      200 J takes 0.69 s, with 400 J 0.49 s. He may slow, hop on, turn aside, raise
+      an arm to parry or do anything else within his store.'
 - event:
     duration: 0.149
     start_time: 326.7690999999999
 - object:
     type: event
-- description:
-    time: 326.7690999999999
-    value: 'anhes''s check-in 58: anhes takes in the surroundings and may act.'
 - event_state:
     time: 326.7690999999999
     value: planned
@@ -11226,9 +11240,20 @@ instes_check_in_50:
     arrival: true
     wake: true
 instes_check_in_51:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.1957
     start_time: 326.61909999999995
+- pending_resolution:
+    answers: '["I stay where I am and keep my trowel low at my side, eyes on the cord''s
+      flight toward the cane wrist. \"Third question flying, 560 J \u2014 let it land
+      and tell me true. The worn stretch stays yours till the bout is done, Anhes;
+      nothing swept, nothing cut early.\"\n\ncontinue: instes"]'
+    is_checkpoint: false
+    time: 326.81479999999993
 - object:
     type: event
 - description:
@@ -17551,10 +17576,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1237.97
-    store: 600.0
-    time: 326.782
 - collision:
     body_part: foot
     damage: 18.75
@@ -17564,11 +17585,6 @@ player:
     x: 0.0
     y: 39.91
     z: 0.45
-- position:
-    time: 326.2458
-    x: 0.0
-    y: 42.654
-    z: 1.0
 - collision:
     body_part: shield
     damage: 0.0
@@ -17578,11 +17594,6 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
-- velocity:
-    time: 326.2458
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - collision:
     body_part: shield
     damage: 0.0
@@ -17601,6 +17612,11 @@ player:
     x: 0.0
     y: 43.309
     z: 1.1
+- position:
+    time: 326.932
+    x: 0.0
+    y: 43.2438
+    z: 1.0
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -17617,6 +17633,15 @@ player:
       individual creatures or people, which are not going to be that strong and which
       will be involved in a combat demo.
     type: shout
+- velocity:
+    time: 326.932
+    x: 0.0
+    y: 3.93
+    z: 0.74
+- character_energy:
+    binding: 1237.97
+    store: 94.4
+    time: 326.932
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5378
@@ -22190,17 +22215,40 @@ player_check_in_71:
 - event:
     duration: 0.1629
     start_time: 326.61909999999995
+- outcome:
+    progress: complete
+    value: 'World 326.782 s, at (0, 42.654), store full: the player chases Anhes with
+      all 600 J at top speed, shield still up on the left arm over the cane wrist,
+      cane in the right hand. 20.3 J go into the hop and 579.7 J into speed: 3.93
+      m/s north. Store 600 -> 0 J, refilling at 900 W; each later hop costs 40.6 J
+      of that. Touchdowns at world 326.932 s (y 43.244) and 327.082 s.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I chase with all 600 J at max speed.", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.7819999999999
+- event_state:
+    time: 326.7819999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 326.61909999999995
     value: 'player''s check-in 71: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_72:
+- event:
+    duration: 0.2494
+    start_time: 326.7819999999999
+- object:
+    type: event
+- description:
+    time: 326.7819999999999
+    value: 'player''s check-in 72: player takes in the surroundings and may act.'
 - event_state:
-    time: 326.61909999999995
+    time: 326.7819999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -22509,6 +22557,7 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 326.0181
 - world_clock: 326.26349999999996

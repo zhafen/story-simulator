@@ -228,3 +228,15 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     damage and no movement; if not, the change happens in full.
   - It can't undo what has already happened, and it doesn't help a strike
     through a guard.
+
+## The bout of many (player and Instes, set by the player 2026-12-27)
+
+- Nothing is won or lost beyond the bout itself: no penalties for losing or
+  winning.
+- The player starts with ten times their caps and power: store 6000 J,
+  binding 15,000 J, P 9000 W.
+- When Instes's binding energy reaches 0 J she isn't beaten: she is
+  duplicated, and both copies are teleported to the edge of the sparring
+  ground, ready to fight. The same happens again to any copy that is drained.
+- All copies share one mind and one check-in: a single choice moves them all.
+- It ends when the player is overwhelmed or it can't go on.

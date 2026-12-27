@@ -37,7 +37,8 @@ SIZE = (960, 540)
 SPOTS = {"few": (90, 0.10), "middle": (900, 0.18), "many": (9000, 0.30)}
 FIRE = np.array([1.6, 0.62, 0.2]) / 0.8067  # their colour, on average 1
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
-CLAMP = 200  # the most one sample may bring, against the brightness the picture is exposed for
+CLAMP = 200  # the most one sample may bring, against how bright its surroundings are, or the brightness the picture is exposed for if that is more
+WHITE = 20  # how bright turns fully white, where 0.8 is what the picture is exposed for
 NEAR, FAR = 3.0, 12.0  # Mpc/h across the ground in full detail, and the coarser land beyond it
 
 
@@ -75,10 +76,25 @@ def mesh(name: str, corners: np.ndarray, faces: np.ndarray, bsdf: dict, glow: li
     return made | ({"emitter": {"type": "area", "radiance": {"type": "rgb", "value": glow}}} if glow else {})
 
 
-def shot(scene: mi.Scene, sensor: mi.Sensor, most: float, count: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
-    """One picture out of `count` samples a pixel, none of which may bring more than `most`, and how bright each pixel would be without that limit.
+def blended(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray, glow: np.ndarray, bsdf: dict) -> dict:
+    """Ground that glows by `share` of `glow` at each corner, blended in between: right to look at, but Mitsuba samples it badly as a light.
 
-    A single very bright sample would leave a speck no denoiser takes for noise.
+    Components
+    ----------
+    - how: How does glowing ground look smooth in plain view?
+    """
+    made = mesh(name, corners, faces, bsdf)
+    marked = mi.load_dict({"type": "ply", "filename": made["filename"]})
+    marked.add_attribute("vertex_glow", mi.TensorXf((share[np.unique(faces)][:, None] * np.asarray(glow)).astype("f4")))
+    marked.write_ply(made["filename"])
+    return made | {"emitter": {"type": "area", "radiance": {"type": "mesh_attribute", "name": "vertex_glow"}}}
+
+
+def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray, count: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """One picture out of `count` samples a pixel: the lights themselves, the light that lands on things, and how bright the latter would be without a limit.
+
+    No sample may bring more landed light than `most` for its pixel, as a single very bright one would leave a speck no denoiser takes for noise.
+    Lights in plain view are left alone, as they come out clean anyway, and are taken from `plainly`: the same scene, but with lights made to be looked at.
     No pixel shares samples with its neighbours, as the denoiser needs.
 
     Components
@@ -91,16 +107,19 @@ def shot(scene: mi.Scene, sensor: mi.Sensor, most: float, count: int, seed: int)
     pixel = dr.arange(mi.UInt32, across * down * count) // count
     place = (mi.Point2f(pixel % across, pixel // across) + sampler.next_2d()) / mi.Point2f(across, down)
     ray, _ = sensor.sample_ray(0, sampler.next_1d(), place, sampler.next_2d())
-    path = mi.load_dict({"type": "volpath", "max_depth": 8})  # volpath, as it looks for lights through the water too
-    light = path.sample(scene, sampler, ray)[0]
-    light = dr.select(dr.isfinite(light), light, 0)
-    clamped = light * dr.minimum(1, most / dr.maximum(dr.max(light), 1e-9))  # by the brightest colour, so the hue stays
-    sums = [dr.zeros(mi.Float, across * down) for _ in range(4)]
-    for total, value in zip(sums, (*clamped, dr.mean(light))):
+    same, again = sampler.clone(), sampler.clone()  # so that all paths start out alike, through the water too
+    clean = lambda light: dr.select(dr.isfinite(light), light, 0)
+    whole = clean(mi.load_dict({"type": "volpath", "max_depth": 8}).sample(scene, sampler, ray)[0])  # volpath, as it looks for lights through the water too
+    look = mi.load_dict({"type": "volpath", "max_depth": 1})
+    landed = dr.maximum(whole - clean(look.sample(scene, same, ray)[0]), 0)
+    plain = clean(look.sample(plainly, again, ray)[0])
+    clamped = landed * dr.minimum(1, dr.gather(mi.Float, mi.Float(most.ravel().astype("f4")), pixel) / dr.maximum(dr.max(landed), 1e-9))  # by the brightest colour, so the hue stays
+    sums = [dr.zeros(mi.Float, across * down) for _ in range(7)]
+    for total, value in zip(sums, (*plain, *clamped, dr.mean(landed))):
         dr.scatter_add(total, value, pixel)
     dr.eval(sums)
     layers = [np.array(total).reshape(down, across) / count for total in sums]
-    return np.stack(layers[:3], axis=-1), layers[3]
+    return np.stack(layers[:3], axis=-1), np.stack(layers[3:6], axis=-1), layers[6]
 
 
 def finer(corners: np.ndarray, faces: np.ndarray, chosen: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -439,13 +458,16 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 gives |= given_
         else:
             scene |= {k: mesh(k, *v, earth) for k, v in bodies.items()}
+        plainly = {k: v for k, v in scene.items() if k in ("type", "walls")}
         if sea is not None:
-            scene["sea"] = mesh("sea", *sea, wet)
+            scene["sea"] = plainly["sea"] = mesh("sea", *sea, wet)
         if name == "voids":
             scene["sky"] = {"type": "envmap", "bitmap": mi.Bitmap(bitmap), "to_world": mi.ScalarTransform4f().rotate([1, 0, 0], 90)}
         if name == "placed":
             scene["panes"] = mesh("panes", panes, lit, stone, [9, 6.2, 3.2])
-        loaded = mi.load_dict(scene)
+        loaded = seen_as = mi.load_dict(scene)
+        if name in SPOTS or name == "ground":
+            seen_as = mi.load_dict(plainly | {k: blended(f"plain_{k}", *v, share[k], colour, earth) for k, v in stood.items()})
         if name in SPOTS:  # measured again, on what the renderer holds
             nothing = mi.SurfaceInteraction3f()
             nothing.wi = mi.Vector3f(0, 0, 1)
@@ -467,21 +489,27 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                     knobs[f"{key}.emitter.sampling_weight"] = light / (far**2 + (3 if view == "near" else 15) ** 2)
                 knobs.update()
             each = min(32, int(samples))
-            shots = [shot(loaded, sensor, CLAMP * exposure.get(view, 1e9), each, 1 + part) for part in range(int(samples) // each)]
-            image, raw = (np.mean(layer, axis=0, dtype="f8").astype("f4") for layer in zip(*shots))
+            # a first look finds how bright each place is, so that ground beside a spot keeps its light
+            floor = np.full(SIZE[::-1], CLAMP * exposure.get(view, 1e9))
+            first = shot(loaded, seen_as, sensor, floor, each, 0)[1].astype("f4")
+            around = np.asarray(pyoidn.denoise(np.ascontiguousarray(first), hdr=True)).mean(axis=-1)
+            limit = np.maximum(floor, CLAMP * around)
+            shots = [shot(loaded, seen_as, sensor, limit, each, 1 + part) for part in range(int(samples) // each)]
+            plain, landed, raw = (np.mean(layer, axis=0, dtype="f8").astype("f4") for layer in zip(*shots))
             layers = np.nan_to_num(np.array(mi.render(loaded, sensor=sensor, integrator=mi.load_dict({"type": "aov", "aovs": "albedo:albedo,normal:sh_normal"}), spp=32))).astype("f4")
             albedo, normal = (np.ascontiguousarray(layers[..., k]) for k in (slice(-6, -3), slice(-3, None)))
-            seen_ = raw < CLAMP * exposure.get(view, 1e9)  # leaves out spots looked at directly, which are white either way
-            lost = 1 - image.mean(axis=-1)[seen_].sum() / raw[seen_].sum()
+            lost = 1 - landed.mean(axis=-1).sum() / raw.sum()
+            clear = (plain + landed).mean(axis=-1) < WHITE / 0.8 * exposure.get(view, 1e9)  # what isn't white in the picture
+            lost_clear = 1 - landed.mean(axis=-1)[clear].sum() / raw[clear].sum()
             guides = {"albedo": np.asarray(pyoidn.denoise(albedo.clip(0, 1))), "normal": normal}
-            np.save(f"{out}/{name}_{view}_raw.npy", image.astype("f2"))
-            image = np.asarray(pyoidn.denoise(image, **guides, hdr=True))
+            np.save(f"{out}/{name}_{view}_raw.npy", (plain + landed).astype("f4"))
+            image = sum(np.asarray(pyoidn.denoise(part, **guides, hdr=True)) for part in (plain, landed))
             if name not in SPOTS or view not in exposure:
                 exposure[view] = float(np.percentile(image.mean(axis=-1), 97 if name != "placed" else 99.7))
             shown = image * 0.8 / max(exposure[view], 1e-6)
-            mi.util.write_bitmap(f"{out}/{name}_{view}.png", mi.TensorXf(shown / (1 + 0.35 * shown)))
-            np.save(f"{out}/{name}_{view}.npy", image.astype("f2"))
-            print(f"  {view} view: median {np.median(image.mean(axis=-1)):.4f}, mean {image.mean():.4f}, exposed for {exposure[view]:.4f}, clamping took {100 * lost:.2f}% of the light", flush=True)
+            mi.util.write_bitmap(f"{out}/{name}_{view}.png", mi.TensorXf(shown * (1 + shown / WHITE**2) / (1 + shown)))  # bright parts fade towards white rather than all being it
+            np.save(f"{out}/{name}_{view}.npy", image.astype("f4"))
+            print(f"  {view} view: median {np.median(image.mean(axis=-1)):.4f}, mean {image.mean():.4f}, exposed for {exposure[view]:.4f}, clamping took {100 * lost:.2f}% of the light that lands on things, {100 * lost_clear:.2f}% where the picture is not white", flush=True)
 
 
 if __name__ == "__main__":

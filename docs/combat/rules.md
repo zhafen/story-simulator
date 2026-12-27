@@ -155,3 +155,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   above): chance = k_g·E_g / (k_g·E_g + k_s·E_s), g the guard and s the strike.
   A steel shield with 50 J stops a 400 J rawhide cord 76% of the time; a bare
   forearm almost never stops steel.
+- Energy put into holding something still (a raised shield) backs it for
+  t = √(2E/m)/g, the time a launch with that energy rises against gravity
+  (2026-12-27, `contest.hold_time`): 50 J in the shield and its arm (7.05 kg)
+  lasts 0.38 s. Up to then all of it counts, afterwards none, until more is
+  spent (provisional: whether it fades along the way is still open).

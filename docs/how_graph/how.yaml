@@ -479,6 +479,21 @@ story_sim_guard_stiffness:
           date: '2026-12-27'
     - how_parent: story_sim_defense_outcome
 
+story_sim_guard_hold_time:
+    - description: >
+          Movement gets its time scale from a length; holding still has no
+          length, so the scale comes from gravity, as jumping does. Energy E
+          in a guard of mass m lasts t = sqrt(2E/m) / g, the time a launch
+          with it rises: 50 J in the shield and its arm (7.05 kg) lasts 0.38
+          s. All of it counts until then and none after. Whether it fades
+          along the way instead is still open.
+    - solution:
+          value: story_sim_defense_outcome
+          selected: true
+          date: '2026-12-27'
+          note: The user's idea.
+    - how_parent: story_sim_defense_outcome
+
 story_sim_block_in_time:
     - description: >
           No dice: a block succeeds when the guard covers the struck spot

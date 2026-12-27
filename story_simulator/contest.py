@@ -20,6 +20,8 @@ from emc2p.registrar import Registrar
 
 from story_simulator.core import WORLD_CLOCK_ALIAS
 
+GRAVITY = 9.81  # m/s^2
+
 
 def action_time(distance: float, mass: float, energy: float) -> float:
     """Seconds to move `mass` kg over `distance` m from rest with `energy` J: D * sqrt(2m/E); no energy never gets there.
@@ -29,6 +31,18 @@ def action_time(distance: float, mass: float, energy: float) -> float:
     - how: How do distance and energy set how long a movement lasts?
     """
     return distance * math.sqrt(2 * mass / energy) if energy > 0 else math.inf
+
+
+def hold_time(mass: float, energy: float) -> float:
+    """Seconds `energy` J keeps backing `mass` kg held still: sqrt(2E/m) / g, the rise of a launch against gravity.
+
+    Past it nothing is left behind the guard; up to it, all of it is.
+
+    Components
+    ----------
+    - how: How long does the energy behind a fixed guard last?
+    """
+    return math.sqrt(2 * energy / mass) / GRAVITY
 
 
 def success_chance(

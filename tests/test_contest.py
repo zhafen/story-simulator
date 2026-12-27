@@ -49,3 +49,9 @@ def test_attempts_replay_the_same_and_match_their_chance():
     assert wins / 4000 == pytest.approx(0.75, abs=0.03)
     assert not any(contest.attempt(r, f"grab_{i}", 0.3, 0.2, 600)["succeeds"] for i in range(50))
     assert contest.draw(r, "grab_1") != contest.draw(_seeded(8), "grab_1")
+
+
+def test_hold_time_grows_with_the_root_of_energy():
+    from story_simulator.contest import hold_time
+    assert hold_time(5, 50) == pytest.approx(0.456, abs=1e-3)
+    assert hold_time(7.05, 200) == pytest.approx(2 * hold_time(7.05, 50))

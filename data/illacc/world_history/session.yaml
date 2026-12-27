@@ -447,6 +447,16 @@ anhes:
     text: Ready. No holds barred, then — so no more standing still for either of us.
     thread: main
     type: chat
+- speech:
+    duration: 13.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 565.5663
+    text: The player has named the count; my question is answered in kind — one mind
+      in two bodies feels one blow twice, and that is Instes's to weigh, not mine.
+      I hold no stake in the book. Dolris, write 'unbounded'; Instes, the cost of
+      a copy is yours to tag.
+    thread: main
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 128.4
@@ -4567,6 +4577,14 @@ anhes_check_in_141:
 - event:
     duration: 7.4
     start_time: 558.1663
+- outcome:
+    progress: complete
+    value: 'World 565.5663 s: Anhes stays at the edge, the cord looped loose on his
+      wrist. Says in the main thread (proximity text chat, 20 m): "The player has
+      named the count; my question is answered in kind — one mind in two bodies feels
+      one blow twice, and that is Instes''s to weigh, not mine. I hold no stake in
+      the book. Dolris, write ''unbounded''; Instes, the cost of a copy is yours to
+      tag." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I stay where I am at the edge, cord looped loose on my wrist, and
       let the ledger questions pass to the ones who keep them.\n\n\"The player has
@@ -4576,17 +4594,58 @@ anhes_check_in_141:
       to tag.\"\n\ncontinue: anhes"]'
     is_checkpoint: false
     time: 565.5663
+- pending_resolution:
+    answers: '["I stay where I am at the edge, cord looped loose on my wrist, and
+      let the ledger questions pass to the ones who keep them.\n\n\"The player has
+      named the count; my question is answered in kind \u2014 one mind in two bodies
+      feels one blow twice, and that is Instes''s to weigh, not mine. I hold no stake
+      in the book. Dolris, write ''unbounded''; Instes, the cost of a copy is yours
+      to tag.\"\n\ncontinue: anhes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 565.5663
+- event_state:
+    time: 558.1663
+    value: planned
 - object:
     type: event
 - description:
     time: 558.1663
     value: 'anhes''s check-in 141: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 558.1663
-    value: planned
+    time: 565.5663
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
+    wake: true
+anhes_check_in_142:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1892
+    start_time: 565.5663
+- pending_resolution:
+    answers: '["I let the last of the sentence go, then look across the sand to the
+      player and Instes.\n\n\"One thing left on my side of it \u2014 the player asked
+      why two struck in the same breath mattered. Owzek said it better than I did:
+      one mind, one pain, twice in a heartbeat. If the copies share a consciousness,
+      that is Instes''s to tag. I have no stake in the book.\"\n\nI wind the gold
+      loop once more around my left wrist, and step back from the ground they will
+      build on.\n\ncontinue: anhes in 13.2 s"]'
+    is_checkpoint: false
+    time: 565.7555
+- object:
+    type: event
+- description:
+    time: 565.5663
+    value: 'anhes''s check-in 142: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 565.5663
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
     wake: true
 anhes_check_in_15:
 - description:
@@ -20166,6 +20225,22 @@ instes_check_in_123:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_124:
+- event:
+    duration: 0.2361
+    start_time: 565.5663
+- object:
+    type: event
+- description:
+    time: 565.5663
+    value: 'instes''s check-in 124: instes takes in the surroundings and may act.'
+- event_state:
+    time: 565.5663
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_13:
 - object:
     type: event
@@ -45546,8 +45621,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -45558,8 +45633,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -45580,8 +45655,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -45608,6 +45683,7 @@ simulation_clock:
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
+- world_clock: 565.7555
 - world_clock: 494.4894
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
@@ -45639,8 +45715,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

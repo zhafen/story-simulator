@@ -19518,6 +19518,9 @@ enemy_1_ball_2_coast_1:
     time: 638.1489
     value: A steel ball of enemy_1's flies on, straight and level.
 enemy_1_ball_2_flight_1:
+- event:
+    duration: 0.1919
+    start_time: 637.957
 - event_state:
     time: 637.957
     value: planned
@@ -20101,6 +20104,11 @@ enemy_2_ball_1:
     x: 0.4
     y: 43.0
     z: 1.4
+- position:
+    time: 638.1536
+    x: 0.0315
+    y: 37.1757
+    z: 1.4
 - made_of: steel
 - velocity:
     time: 637.7555
@@ -20112,13 +20120,18 @@ enemy_2_ball_1:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 638.1536
+    x: -5.0799
+    y: -76.1982
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1536
-    x: 0.0315
-    y: 37.1757
+    time: 638.1537
+    x: 0.031
+    y: 37.168
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -20126,9 +20139,9 @@ enemy_2_ball_1:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1536
-    x: -5.0799
-    y: -76.1982
+    time: 638.1537
+    x: 0.5365
+    y: 21.132
     z: 0.0
 - collision:
     body_part: side
@@ -20140,19 +20153,22 @@ enemy_2_ball_1:
     y: 37.137
     z: 1.4
 - position:
-    time: 638.1537
-    x: 0.031
-    y: 37.168
+    time: 638.1559
+    x: 0.0
+    y: 37.0
     z: 1.4
 - velocity:
-    time: 638.1537
-    x: 0.5365
-    y: 21.132
+    time: 638.1559
+    x: -5.1525
+    y: -77.2881
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_2_ball_1_flight_1:
+- event:
+    duration: 0.1553
+    start_time: 638.0006
 - event_state:
     time: 638.0006
     value: planned
@@ -20199,6 +20215,11 @@ enemy_2_ball_2:
     x: -0.4
     y: 43.0
     z: 1.4
+- position:
+    time: 638.1536
+    x: -0.0315
+    y: 37.1757
+    z: 1.4
 - made_of: steel
 - velocity:
     time: 637.7555
@@ -20210,13 +20231,18 @@ enemy_2_ball_2:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 638.1536
+    x: 5.0799
+    y: -76.1982
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1536
-    x: -0.0315
-    y: 37.1757
+    time: 638.1537
+    x: -0.031
+    y: 37.168
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -20224,9 +20250,9 @@ enemy_2_ball_2:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1536
-    x: 5.0799
-    y: -76.1982
+    time: 638.1537
+    x: -2.5422
+    y: 19.5576
     z: 0.0
 - collision:
     body_part: side
@@ -20238,19 +20264,22 @@ enemy_2_ball_2:
     y: 37.137
     z: 1.4
 - position:
-    time: 638.1537
-    x: -0.031
-    y: 37.168
+    time: 638.1559
+    x: 0.0
+    y: 37.0
     z: 1.4
 - velocity:
-    time: 638.1537
-    x: -2.5422
-    y: 19.5576
+    time: 638.1559
+    x: 5.1525
+    y: -77.2881
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_2_ball_2_flight_1:
+- event:
+    duration: 0.1553
+    start_time: 638.0006
 - event_state:
     time: 638.0006
     value: planned
@@ -45905,6 +45934,25 @@ player_check_in_122:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_123:
+- event:
+    duration: 0.0604
+    start_time: 637.957
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.0174
+- object:
+    type: event
+- description:
+    time: 637.957
+    value: 'player''s check-in 123: player takes in the surroundings and may act.'
+- event_state:
+    time: 637.957
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
 player_check_in_13:
 - object:
     type: event
@@ -52345,8 +52393,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -52365,8 +52413,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -52389,8 +52437,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -52400,13 +52448,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -52430,8 +52478,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -52441,8 +52489,8 @@ simulation_clock:
 - world_clock: 509.7781
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -52455,6 +52503,7 @@ simulation_clock:
 - world_clock: 617.5805000000001
 - world_clock: 616.0781000000001
 - world_clock: 638.1537
+- world_clock: 638.0174
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
 - world_clock: 638.1435
@@ -52487,8 +52536,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 637.9707
 - world_clock: 503.285
+- world_clock: 637.9707
 - world_clock: 638.207
 - world_clock: 481.5072
 - world_clock: 623.6328
@@ -52515,8 +52564,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

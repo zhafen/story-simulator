@@ -379,6 +379,11 @@ anhes:
     x: 0.0
     y: 42.42
     z: 1.2
+- position:
+    time: 494.2501
+    x: 0.0
+    y: 42.5
+    z: 0.0
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -394,20 +399,15 @@ anhes:
     text: Ready. No holds barred, then — so no more standing still for either of us.
     thread: main
     type: chat
+- velocity:
+    time: 494.2501
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 493.6
-    store: 600.0
-    time: 494.2119
-- position:
-    time: 494.2119
-    x: 0.0
-    y: 42.422
-    z: 0.0
-- velocity:
-    time: 494.2119
-    x: 0.0
-    y: 1.33
-    z: 0.0
+    store: 134.0
+    time: 494.2501
 - collision:
     body_part: back
     damage: 503.2
@@ -1859,19 +1859,28 @@ anhes_check_in_109:
 - event:
     duration: 0.1645
     start_time: 494.0856
+- outcome:
+    progress: complete
+    value: 'World 494.2501 s: Anhes digs his heels in and stops at (0, 42.5), 0.5
+      m north of the player (66 J), turns his right shoulder back toward them and
+      starts bringing the cord round from the sand north of him, west and behind him,
+      at the player''s right (cane) wrist, with 400 J: moving mass 4.024 kg, 3.445
+      m of travel, 0.4887 s, 14.1 m/s at the end, landing at world 494.7388 s. Store
+      600 -> 134 J, refilling at 900 W. Nothing is sent.'
 - pending_resolution:
     answers: '["I let the slide carry me a touch further north, then dig my heels
       in to kill it \u2014 the cord trailing out ahead of me, useless where it lies.
       I turn my right shoulder back toward them, bringing the loop up in a short arc
       across my body so the gold cord sweeps west and round behind me, and snap it
-      out at the cane wrist from the turn. 400 J into the swing.\n\ncontinue: anhes"]'
+      out at the cane wrist from the turn. 400 J into the swing.\n\ncontinue: anhes",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 494.2501
+- event_state:
+    time: 494.2501
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 494.0856
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -1970,6 +1979,31 @@ anhes_check_in_11:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_110:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1895
+    start_time: 494.2501
+- pending_resolution:
+    answers: '["I take the blow across my back, slide one step, and turn back toward
+      the player''s cane wrist, swinging the loop round from the north at it.\n\ncontinue:
+      anhes in 3.1 s"]'
+    is_checkpoint: false
+    time: 494.4396
+- object:
+    type: event
+- description:
+    time: 494.2501
+    value: 'anhes''s check-in 110: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 494.2501
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_12:
 - object:
     type: event
@@ -6886,6 +6920,22 @@ anhes_cord_swing_4:
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
+anhes_cord_swing_5:
+- object:
+    type: event
+- event:
+    duration: 0.4887
+    start_time: 494.2501
+- event_state:
+    time: 494.2501
+    value: planned
+- involved_entity: anhes
+- involved_entity: player
+- involved_entity: anhes_cord
+- description:
+    time: 494.2501
+    value: Anhes turns and swings his cord round from the north at the player's cane
+      wrist.
 anhes_gathering_bench:
 - object:
     type: object
@@ -29324,18 +29374,31 @@ player_check_in_98:
 - event:
     duration: 0.581
     start_time: 494.212
+- event_state:
+    time: 494.2501
+    value: interrupted
 - object:
     type: event
 - description:
     time: 494.212
     value: 'player''s check-in 98: player takes in the surroundings and may act.'
-- event_state:
-    time: 494.212
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_99:
+- event:
+    duration: 0.2393
+    start_time: 494.2501
+- object:
+    type: event
+- description:
+    time: 494.2501
+    value: 'player''s check-in 99: player takes in the surroundings and may act.'
+- event_state:
+    time: 494.2501
+    value: planned
+- involved_entity: player
 player_push_1:
 - object:
     type: event
@@ -29646,8 +29709,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -29655,8 +29718,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343
@@ -29681,6 +29744,7 @@ simulation_clock:
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
 - world_clock: 481.3456
+- world_clock: 494.4396
 - world_clock: 490.4157
 - world_clock: 490.4595
 - world_clock: 494.07059999999996

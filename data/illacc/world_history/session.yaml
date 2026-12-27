@@ -20404,19 +20404,49 @@ instes_check_in_125:
 - event:
     duration: 4.5
     start_time: 565.8023999999999
+- outcome:
+    progress: complete
+    value: 'World 570.3024 s: Instes holds where she is, the trowel loose in her hand,
+      still speaking.'
 - pending_resolution:
     answers: '["I hold where I am at the ground''s south edge, trowel loose in my
       hand, and wait for my line to finish before I answer the count. When it does,
       I''ll say it to the player plainly.\n\ncontinue: instes in 44.9 s"]'
     is_checkpoint: false
     time: 570.3023999999999
+- pending_resolution:
+    answers: '["I hold where I am at the ground''s south edge, trowel loose in my
+      hand, and wait for my line to finish before I answer the count. When it does,
+      I''ll say it to the player plainly.\n\ncontinue: instes in 44.9 s", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 570.3023999999999
+- event_state:
+    time: 565.8023999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 565.8023999999999
     value: 'instes''s check-in 125: instes takes in the surroundings and may act.'
 - event_state:
-    time: 565.8023999999999
+    time: 570.3023999999999
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_126:
+- event:
+    duration: 44.9
+    start_time: 570.3023999999999
+- object:
+    type: event
+- description:
+    time: 570.3023999999999
+    value: 'instes''s check-in 126: instes takes in the surroundings and may act.'
+- event_state:
+    time: 570.3023999999999
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -28859,9 +28889,20 @@ owzek_check_in_126:
     arrival: true
     wake: true
 owzek_check_in_127:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: true
 - event:
     duration: 0.186
     start_time: 570.2872
+- pending_resolution:
+    answers: '["I set my stylus to the red ledger and write under Instes''s tag: the
+      copy costs nothing lost, one tally, each body pays its own share. Then I turn
+      the page to the new book and leave the entry open.\n\ncontinue: owzek in 15.4
+      s"]'
+    is_checkpoint: false
+    time: 570.4732
 - object:
     type: event
 - description:
@@ -45815,8 +45856,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -45827,8 +45868,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -45849,9 +45890,10 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
+- world_clock: 570.4732
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -45911,8 +45953,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

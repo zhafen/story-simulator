@@ -7478,9 +7478,26 @@ anhes_check_in_87:
       shapes. Works by connecting to the node soul. world warper: Manipulates not
       just space and time, but truly the story and world itself.'
 anhes_check_in_88:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 40.0
     start_time: 400.0
+- pending_resolution:
+    answers: '["I walk south with the rest of them, the gold cord still looped over
+      my left wrist, and I keep my stride even so none of us outruns the other.\n\n\"Three
+      held and a fourth named but unwritten \u2014 that is a thread lying loose on
+      the table, Owzek. I''ll not let you call the tally closed with one end untied.
+      The sensor sees what stands in front of it; so write it, or say plainly that
+      you will not, and the chain is honest either way. This is the fourth naming
+      for me, and the one I have held in my hand since I read it: the preserver. What
+      should be kept, I keep \u2014 and what should be let go, I let go, and I name
+      which is which on the tag. Player, lead on south; I am one step behind and walking
+      still.\"\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 440.0
 - object:
     type: event
 - description:
@@ -27716,18 +27733,65 @@ owzek_check_in_85:
 - event:
     duration: 40.0
     start_time: 432.0
+- event_state:
+    time: 432.0
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Superseded: the player picked an archetype, so Owzek looks up sooner.'
 - description:
     time: 432.0
     value: 'owzek''s check-in 85: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 432.0
-    value: planned
+    time: 437.0932
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_86:
+- object:
+    type: event
+- event:
+    duration: 3.9068
+    start_time: 437.0932
+- event_state:
+    time: 437.0931999999998
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+- description:
+    time: 437.0931999999998
+    value: 'World 441.0 s. You are at the Commons with everyone, in front of the Open
+      Slate''s seventh column. You asked the player whether four are enough or five;
+      the player has since put their own name on the teleporter slate''s tag, without
+      a word. So four of the five of you have picked: Anhes preserver, Instes constructor,
+      Dolris gambler, the player teleporter. You are the only one left. You said you
+      mean to take sensor, but it isn''t recorded as yours until you name it as your
+      pick. Any of the 25 is still open to you, and staying undecided is too. Each
+      slate says only what is written here, so it doesn''t answer every question asked
+      on the way; what an archetype keeps, owes or won''t do is for whoever takes
+      it up to work out. Your choice takes effect when you name one archetype plainly,
+      by its name on the slate; you may also say why, or say you aren''t ready. The
+      slates: bomber: Creates explosions or bombs. booster: Manipulates momentum.
+      constructor: Manipulates material to create structures. curver: Manipulates
+      space-time. elementalist: Controls elements in a classic way. enchanter: Enchants
+      items to boost their power. exciter: Manipulates temperature. gambler: Manipulates
+      probability. grower: Manipulates living, but not-intelligent, things (e.g. plants).
+      hatcher: Creates autonomous creatures. healer: Heals organic matter. hefter:
+      Manipulates inertia. mover: Floats objects (also called telekinesis). oscillator:
+      Creates and manipulates waves. preserver: Keeps things as they are. puppeteer:
+      Creates precisly controlled golems/puppets. sensor: Enhanced "seeing" of surroundings.
+      strike master: Mastery over specific moves, for example an incredibly powerful
+      slash. tamer: Tames existing creatures. teleporter: Vanishes things from one
+      position to the next. transformer: Changes their own body. twister: Manipulates
+      others magic to throw them off. warrior: Enhances their own body. water sculptor:
+      Warps flows of water into long-lasting shapes. Works by connecting to the node
+      soul. world warper: Manipulates not just space and time, but truly the story
+      and world itself.'
 owzek_check_in_9:
 - object:
     type: event
@@ -28852,6 +28916,7 @@ player:
     distance: 1.0
     equipped_to: player
     time: 0.0
+- magic_archetype: allsides_archetype_teleporter
 - position:
     time: 1.0
     x: 0.0
@@ -36608,17 +36673,48 @@ player_check_in_85:
 - event:
     duration: 10.0
     start_time: 427.0931999999998
+- outcome:
+    progress: complete
+    value: 'World 437.0932 s: the player picks teleporter; their name goes on that
+      slate''s blank tag, in plain sight of everyone. Nothing is sent.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 437.0931999999998
+- pending_resolution:
+    answers: '["I pick the teleporter archetype."]'
+    is_checkpoint: false
+    time: 437.0931999999998
+- pending_resolution:
+    answers: '["I pick the teleporter archetype.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 437.0931999999998
+- event_state:
+    time: 427.0931999999998
+    value: planned
 - object:
     type: event
 - description:
     time: 427.0931999999998
     value: 'player''s check-in 85: player takes in the surroundings and may act.'
 - event_state:
-    time: 427.0931999999998
+    time: 437.0931999999998
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_86:
+- event:
+    duration: 10.0
+    start_time: 437.0931999999998
+- object:
+    type: event
+- description:
+    time: 437.0931999999998
+    value: 'player''s check-in 86: player takes in the surroundings and may act.'
+- event_state:
+    time: 437.0931999999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -37047,6 +37143,7 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
+- world_clock: 440.0
 - world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
@@ -37074,8 +37171,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

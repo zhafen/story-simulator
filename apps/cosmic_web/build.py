@@ -303,7 +303,7 @@ def main(directory: str, out: str) -> None:
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
             "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "views": views}
     print({k: v for k, v in data.items() if k in ("common", "median")})
-    Path(out).write_text((HERE / "template.html").read_text().replace("/*DATA*/", json.dumps(data)))
+    Path(out).write_text((HERE / "template.html").read_text().replace("/*WATER*/", (HERE / "water.js").read_text()).replace("/*DATA*/", json.dumps(data)))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Dark matter surfaces</title>
-<meta name="claude:search" content="A 3D view of surfaces of constant density in a simulated box of dark matter at redshift 0. Turn the box, change the density with a slider or preset, zoom in on the place with the most level ground, see which way gravity pulls on its surface, and cut it to a thin slab. Pale blue shells on near-black. Also: cosmic web viewer, isosurface, isodensity explorer.">
+<meta name="claude:search" content="A 3D view of surfaces of constant density in a simulated box of dark matter at redshift 0. Turn the box, change the density with a slider or preset, zoom in on the place with the most level ground, see which way gravity pulls on its surface, drop water and watch where it collects, and cut it to a thin slab. Pale blue shells on near-black. Also: cosmic web viewer, isosurface, isodensity explorer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
 <style>
@@ -12,21 +12,22 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-u
 header,form{padding:12px max(5vw,16px)}header{padding-bottom:0}h1{font:500 28px/1.1 Jost,system-ui,sans-serif;margin:0}
 form{display:grid;gap:8px;max-width:900px;width:100%;margin:auto}
 #say{margin:0;min-height:2.9em}#g{margin:0;color:var(--soft)}#g i{display:inline-block;width:18px;height:3px;margin:0 6px 4px 0}#g span{display:inline-block;margin-right:14px}#say b{font-weight:500;color:var(--hot)}
-.p{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+#f{align-items:center}#f[hidden]{display:none}.p{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;color:var(--soft)}output{color:var(--ink);text-align:end}
 input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 </style></head><body>
 <header><h1>Surfaces of constant density</h1></header>
 <div id="w"><canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas><canvas id="x" aria-hidden="true"></canvas></div>
-<form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
+<form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="f" hidden><button type="button" id="fb">Drop water</button><span id="ft"></span></div><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
 <label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
 <label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label></form>
 <script>{
+/*WATER*/
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
 const PRE=[['Most common',Math.log10(D.common)],['Median',Math.log10(D.median)],['Average',0],['Twice average',Math.log10(2)]];
-let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false;
+let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false,water=null,clock=0;
 const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vol=[],pull=[];let lines=[],held=0;
 // Gravity at points spread over the surface: where it crosses between neighbouring cells, one point per small cube of space.
@@ -65,31 +66,42 @@ const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,VS));gl.attachS
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const loc=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const U=n=>gl.getUniformLocation(P,n);
 const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M');
-const paint=()=>{queued=false;if(!ready)return;const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
+const paint=()=>{queued=false;if(!ready)return;terrain();over()};
+let over=()=>{};
+const terrain=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
- gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
+over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
  if(o.width!==w||o.height!==h){o.width=w;o.height=h}const g=o.getContext('2d');g.setTransform(w/W,0,0,h/H,0,0);g.clearRect(0,0,W,H);
  const at2=p=>[W/2+dot(R,p)*k0,H/2-dot(Up,p)*k0],nx=D.views[view].next,half=+$('s').value/2;
- for(const a of lines){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
+ if(!water)for(const a of lines){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
   g.globalAlpha=front?1:.3;g.strokeStyle=['#ff7d9c','#7fd6e8','#ffd9a0'][a.kind];g.lineWidth=1.2;
   g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();}
  g.globalAlpha=.8;g.strokeStyle='#ffd9a0';g.lineWidth=1.5;
  if(nx){const at3=e=>at2(nx.middle.map((m,i)=>m+e[0]*nx.sides[0][i]+e[1]*nx.sides[1][i]+e[2]*nx.sides[2][i]));g.beginPath();
   for(let x=0;x<3;x++)for(const u of [-1,1])for(const v of [-1,1]){const p=[0,0,0];p[x]=-1;p[(x+1)%3]=u;p[(x+2)%3]=v;const q=[...p];q[x]=1;g.moveTo(...at3(p));g.lineTo(...at3(q))}g.stroke()}
+ if(water)for(const d of water.drops){if(d.state==='gone'||Math.abs(d.p[2])>half)continue;const [x,y]=at2(d.p),wet=d.state!=='falling';
+  g.globalAlpha=water.hidden(d.p,B)?.18:1;g.fillStyle=wet?'#00e5ff':'#ffffff';g.beginPath();g.arc(x,y,wet?2.4:1.5,0,7);g.fill()}
  g.globalAlpha=1};
+const tell=()=>{const n=s=>water.drops.filter(d=>d.state===s).length,all=water.drops.length;$('ft').textContent=`${pct(n('falling')/all)} falling, ${pct(n('rolling')/all)} rolling, ${pct(n('resting')/all)} at rest, ${pct(n('gone')/all)} out of the box`;return n('falling')+n('rolling')};
+const flow=now=>{const mine=water;if(!mine)return;const steps=Math.min(6,Math.round((now-clock)/1000*120));if(steps>0){clock=now;for(let i=0;i<steps;i++)mine.step(1/120);if(!queued)over()}
+ if(tell())requestAnimationFrame(flow)};
+const dry=()=>{water=null;$('ft').textContent='';$('fb').textContent='Drop water';$('f').hidden=!D.views[view].name};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
 const read=()=>{const p=+$('d').value,x=10**p;survey();$('g').hidden=!view;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
  $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. <b>${pct(held)}</b> of its ground is level.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view].next?' The outlined cube is the next step in.':'');
  [...$('z').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
  [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
 $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
-[...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
+[...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];dry();read()});
 $('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?v.name||mpc(v.across):'Whole box'}</button>`).join('');
-[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=1.25;$('s').value=i?1:.25;read();load(i)});
-$('d').value=PRE[3][1];$('d').oninput=$('s').oninput=read;
+$('fb').onclick=()=>{const V=D.views[view];if(!vol[view])return;const idle=!water||!water.drops.some(d=>d.state==='falling'||d.state==='rolling');
+ water=makeWater(vol[view],V.grid,pull[view],V.pull.n,(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255,3000);$('fb').textContent='Drop again';clock=performance.now();draw();if(idle)requestAnimationFrame(flow)};
+[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;dry();zoom=1.25;$('s').value=i?1:.25;read();load(i)});
+$('d').value=PRE[3][1];$('d').oninput=()=>{dry();read()};$('s').oninput=read;
 const pts=new Map();let gap=0;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
 c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};

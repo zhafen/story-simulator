@@ -6943,6 +6943,10 @@ anhes_cord_swing_4:
 anhes_cord_swing_5:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.73879999999997
 - event:
     duration: 0.4887
     start_time: 494.2501
@@ -23751,8 +23755,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 1500.0
-    store: 77.1
-    time: 494.212
+    store: 226.8
+    time: 494.4894
 - collision:
     body_part: cane
     damage: 0.0
@@ -24531,6 +24535,22 @@ player_check_in_10:
     value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
+player_check_in_100:
+- event:
+    duration: 0.2495
+    start_time: 494.4894
+- object:
+    type: event
+- description:
+    time: 494.4894
+    value: 'player''s check-in 100: player takes in the surroundings and may act.'
+- event_state:
+    time: 494.4894
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_11:
 - object:
     type: event
@@ -29410,18 +29430,27 @@ player_check_in_99:
 - event:
     duration: 0.2393
     start_time: 494.2501
+- outcome:
+    progress: complete
+    value: 'World 494.4894 s: the player stays planted at (0, 42.0) and puts 100 J
+      into the shield, moving it 0.3 m from the front of the torso to cover the cane
+      wrist, where the cord is aimed (shield and arm 7.05 kg): 0.1127 s, in place
+      at world 494.6021 s. The 100 J back it for 0.543 s, until world 495.145 s. The
+      cane stays held, not swung. They keep the shield there. Store 326.8 -> 226.8
+      J, refilling at 900 W. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I hold the shield ready with 100 J and just leave it there.", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 494.4894
+- event_state:
+    time: 494.4894
+    value: complete
 - object:
     type: event
 - description:
     time: 494.2501
     value: 'player''s check-in 99: player takes in the surroundings and may act.'
-- event_state:
-    time: 494.2501
-    value: planned
 - involved_entity: player
 player_push_1:
 - object:
@@ -29733,8 +29762,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -29742,14 +29771,15 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
+- world_clock: 494.73879999999997
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
 - world_clock: 494.0707

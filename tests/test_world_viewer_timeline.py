@@ -445,3 +445,19 @@ def test_a_hidden_event_interrupted_before_it_showed_is_never_named():
     assert "ann_beam" not in seen and "hidden beam" not in str(seen) and "a note" not in str(seen)
     assert "ann waves" in str(seen["ann_check_in_3"]) and "bob nods" in str(seen["bob_check_in_1"])
     assert "ann_beam" not in happened(history, 2.8) and "hidden beam" not in str(happened(history, 2.8))
+
+
+def test_a_flying_thing_is_where_the_time_says_and_never_shows_where_it_will_land():
+    from build_world_viewer import moves, place_at, until
+
+    row = lambda kind, t, x: {kind: {"time": t, "x": x, "y": 0.0, "z": 1.4}}
+    rest = lambda t: {"velocity": {"time": t, "x": 0.0, "y": 0.0, "z": 0.0}}
+    rows = [row("position", 1.0, 0.0), row("position", 2.0, 0.0), rest(2.0), row("position", 4.0, 8.0), rest(4.0)]
+    track = moves(rows)
+    assert [place_at(track, t)[0] for t in (0.5, 1.5, 3.0, 3.5, 5.0)] == [0.0, 0.0, 2.0, 4.5, 8.0]  # held, then pushed evenly from rest
+    even = moves([row("position", 0.0, 0.0), row("position", 2.0, 8.0)])
+    assert place_at(even, 0.5)[0] == 2.0  # no speed recorded: a straight line
+    cut = moves(rows, 3.0)
+    assert cut[-1][:2] == [3.0, 2.0] and "8.0" not in str(cut)
+    assert moves(rows, 0.5) == []
+    assert until([[0.0, 0.0, 0.0, 1, 0, 0], [4.0, 8.0, 4.0, 0, 0, 0]], 1.0)[-1][:3] == [1.0, 2.0, 1.0]

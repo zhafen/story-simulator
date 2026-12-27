@@ -481,6 +481,24 @@ def hold_until_teleports(track: list[list[float]], times: list[float]) -> list[l
     return held
 
 
+def until(track: list[list[float]], now: float | None) -> list[list[float]]:
+    """Cut a fighter's track at `now`; a walk under way ends in a point where the fighter is by then, on the straight line.
+
+    Components
+    ----------
+    - how: How does the viewer show somebody mid-walk without giving away where they are going?
+    - how_parent: scripts.build_world_viewer.encounter
+    """
+    if now is None or not track or track[-1][0] <= now + 1e-3:
+        return track
+    past = [p for p in track if p[0] <= now + 1e-3]
+    if past and past[-1][0] < now:
+        a, b = past[-1], track[len(past)]
+        u = (now - a[0]) / (b[0] - a[0])
+        past.append([now, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, *a[3:]])
+    return past
+
+
 def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
     """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
 
@@ -513,7 +531,9 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         return None
     host = max(hosts, key=lambda e: float(world[e]["event"]["start_time"]))
     start = float(world[host]["event"]["start_time"])
-    history, _ = split_retracted(raw_rows(save_dir / "world_history"), save_dir)
+    raw = raw_rows(save_dir / "world_history")
+    history, _ = split_retracted(raw, save_dir)
+    now = world_now(raw)
     fighters = []
     joined = sorted(a for a in bodies if (world[a].get("object") or {}).get("type") == "enemy" and a not in involved[host])
     for a in [*involved[host], *joined]:
@@ -534,11 +554,15 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         jumps = [float(world[e]["event"]["start_time"]) + float(world[e]["event"].get("duration") or 0) for e in events
                  if "_teleport_" in e and a in involved.get(e, []) and (world[e].get("event_state") or {}).get("value") == "complete"]
         track = hold_until_teleports(track, jumps)
+        track = until(track, now)
+        if not track:
+            continue
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
         energy = sorted(([float(r["character_energy"]["time"]), None if (s := r["character_energy"].get("store")) is None else float(s), float(r["character_energy"]["binding"])]
-                         for r in history.get(a, []) if "character_energy" in r and r["character_energy"].get("time") is not None),
+                         for r in history.get(a, []) if "character_energy" in r and r["character_energy"].get("time") is not None
+                         and (now is None or float(r["character_energy"]["time"]) <= now + 1e-3)),
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
         fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,
@@ -708,6 +732,21 @@ def happened(history: dict[str, list[dict]], now: float | None) -> dict[str, lis
     return out
 
 
+def on_map(plan: "Plan", point: list) -> list:
+    """Turn a track's point (`moves`) into map pixels: [time, x, y, ground y, and the speed of each or None].
+
+    Ground y is where the spot under it is, which tells what stands in front.
+
+    Components
+    ----------
+    - how: How are a moving thing's recorded places put on the map?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    t, x, y, z, vx, vy, vz = point
+    speed = [None] * 3 if vx is None else [vx * plan.ppm, plan.Y(vy, vz) - plan.Y(0), plan.Y(vy) - plan.Y(0)]
+    return [t, *(round(v, 3) for v in (plan.X(x), plan.Y(y, z), plan.Y(y))), *(v if v is None else round(v, 3) for v in speed)]
+
+
 def first_placed(rows: list[dict]) -> float:
     """Return the time of an entity's earliest recorded position, 0 if none has a time.
 
@@ -717,6 +756,56 @@ def first_placed(rows: list[dict]) -> float:
     - how_parent: scripts.build_world_viewer.build
     """
     return min((float(r["position"].get("time") or 0) for r in rows if isinstance(r.get("position"), dict)), default=0.0)
+
+
+def moves(rows: list[dict], now: float | None = None) -> list[list]:
+    """Return an entity's recorded places as [time, x, y, z, vx, vy, vz], in time order, none later than `now`.
+
+    The velocity is the one recorded at that same time, else None each. A
+    move still under way at `now` ends in a point where the thing is by
+    then, so neither its goal nor its arrival is carried. Rows tied on time
+    keep the export's write order: the later (corrected) one wins.
+
+    Components
+    ----------
+    - how: How does the viewer show a thing in flight without giving away where it will land?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    at = lambda kind: {float(r[kind].get("time") or 0): [float(r[kind].get(k) or 0) for k in "xyz"] for r in rows if isinstance(r.get(kind), dict)}
+    pos, vel = at("position"), at("velocity")
+    track = [[t, *pos[t], *vel.get(t, [None] * 3)] for t in sorted(pos)]
+    if now is None or not track or track[-1][0] <= now + 1e-3:
+        return track
+    past = [p for p in track if p[0] <= now + 1e-3]
+    if past and past[-1][0] < now:
+        past.append([now, *place_at(track, now), None, None, None])
+    return past
+
+
+def place_at(track: list[list], t: float) -> list[float]:
+    """Return where a thing with this track (`moves`) is at time t.
+
+    Between two places it moves with constant acceleration, from the speed
+    recorded at the first (from rest if that is 0, evenly if none is
+    recorded). Two equal places are a rest, so a move needs a row where and
+    when it starts. The page does the same sum (template.html, `moverAt`).
+
+    Components
+    ----------
+    - how: How does the viewer know where a thing is between two recorded places?
+    - how_parent: scripts.build_world_viewer.moves
+    """
+    i = max((k for k, p in enumerate(track) if p[0] <= t), default=0)
+    a, b = track[i], track[i + 1] if i + 1 < len(track) else None
+    if b is None or t <= a[0] or a[1:4] == b[1:4]:
+        return a[1:4]
+    u, span = t - a[0], b[0] - a[0]
+    out = []
+    for k in (1, 2, 3):
+        gap = b[k] - a[k]
+        v = gap / span if a[k + 3] is None else a[k + 3]
+        out.append(a[k] + v * u + (gap - v * span) * (u / span) ** 2)
+    return out
 
 
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
@@ -737,6 +826,14 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 if isinstance(row, dict) and "description" in row and alias in world:
                     d = row["description"]
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
+    raw = raw_rows(save_dir / "world_history")
+    kept, now = split_retracted(raw, save_dir)[0], world_now(raw)
+    for a, c in world.items():  # a move under way shows as far as it has got
+        if now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3:
+            if track := moves(kept.get(a, []), now):
+                c["position"] = dict(zip(("time", "x", "y", "z"), track[-1][:4]))
+            else:
+                del c["position"]
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
     enemies = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "enemy"}
@@ -760,13 +857,12 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0)
-    kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
     order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1], z0s[a]))  # flat grounds first, then north to south, hung things last
-    scene = []
+    scene, movers = [], {}
     for a in order:
         if a in art:
             scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
@@ -774,6 +870,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             shapes = shape_layer(plan, a, placed[a], tablets)
             if (placed[a].get("object") or {}).get("type") == "object" and (born := first_placed(kept.get(a, []))):
                 shapes = [d | {"t0": born} for d in shapes]  # the page draws it from then on
+            track = moves(kept.get(a, []), now) if (placed[a].get("object") or {}).get("type") in ("object", "weapon") else []
+            if track and (small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
+                shapes = [d | {"m": a} for d in shapes]  # the page moves it with the slider
+                movers[a] = [on_map(plan, p) for p in track]
             scene += shapes
     items = []
     for a, c in placed.items():
@@ -800,7 +900,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items.sort(key=lambda i: i["name"])
     used = {t for rs in kept.values() for r in rs for t in r}
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
-            "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
+            "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
             "energy": energy_rows(kept), "equipment": equipment_rows(kept),
             "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc)}
 

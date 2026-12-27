@@ -238,7 +238,7 @@ story_sim_density_surfaces:
           answer: Twice the average.
           status: answered
     - question:
-          value: How large a piece of the box is the world, and what size does it have in play?
+          value: Which solution for the length scale of the world is selected?
           status: open
     - how_parent: story_sim_world_shapes
 
@@ -270,6 +270,50 @@ story_sim_one_side_map:
     - how: How does a piece of filament become a map with one ground and one sky?
     - how_parent: story_sim_most_level_ground
 
+story_sim_length_scale:
+    - description: >
+          How many metres in play a Mpc/h of the simulation becomes. The box
+          is 25 Mpc/h across, a view of the sea 1 Mpc/h, and the ground has
+          no shape of its own below about 0.25 Mpc/h. The strength of
+          gravity is set apart from this, to suit people.
+    - how: How is the length scale of the simulation turned into that of the virtual world?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_scale_from_detail:
+    - description: >
+          One fixed scale, set so that the finest detail in the simulation
+          is a hill or a valley: 0.25 Mpc/h becomes 10 km. The sea's view is
+          then 40 km across, a day's walk, and the whole box 1000 km.
+    - solution:
+          value: story_sim_length_scale
+    - pro: The land people see and walk is the simulation's own; a generator only adds what is smaller than a hill.
+    - pro: Every place in the box can be reached, and distances always agree.
+    - con: A whole world is the size of a large country, so there is room for few peoples.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_from_world:
+    - description: >
+          One fixed scale, set so that the whole box is as wide as the Earth
+          is round: 25 Mpc/h becomes 40,000 km. The sea's view is then
+          1600 km across, about 40 days' walk, and the finest detail 400 km.
+    - solution:
+          value: story_sim_length_scale
+    - pro: Room for continents, oceans and many peoples.
+    - con: Nothing within some days' walk of a town comes from the simulation; a generator makes all of it.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_by_level:
+    - description: >
+          Two scales. Towns and their surroundings are at true size, made
+          by a generator that follows the slope and water at their place.
+          The land between them is the simulation's, shrunk, and is
+          crossed on a map.
+    - solution:
+          value: story_sim_length_scale
+    - pro: Towns and journeys can each have the size that plays best.
+    - con: Distances don't agree between the two, so one clock and one physics can't cover both.
+    - how_parent: story_sim_length_scale
+
 story_sim_water:
     - description: Where water comes from, which way it runs and where it ends up, on ground cut from the density surfaces.
     - how: How do rivers and water work?
@@ -287,8 +331,8 @@ story_sim_water_condenses:
     - description: >
           Water condenses from the air, falls along gravity, runs over the
           ground and pools where it can go no lower. Tried as drops in
-          apps/cosmic_web/water.js: they don't bounce, they roll, and they
-          don't push on each other.
+          apps/cosmic_web/flood.c: they don't bounce, they roll, and they
+          push each other apart.
     - solution:
           value: story_sim_water
     - how_parent: story_sim_water

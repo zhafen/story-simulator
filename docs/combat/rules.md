@@ -180,6 +180,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - E is spent at the start, and the store refills meanwhile. Until T is up it
     stays where it is and can be hit, and the caster does nothing else; then it
     is there at once, crossing nothing in between.
+  - The charge doesn't show: others see the caster standing as before
+    (provisional, for every teleporter alike).
   - What: the caster with all they hold, or one whole object they touch. Never
     part of a body or of an object.
   - Another's body, or something another holds: a pure-energy contest,

@@ -413,7 +413,7 @@ def _contact_lines(registrar, who: str, now: float) -> list[str]:
     lines = []
     for r in sorted(timed, key=lambda r: float(r["time"])):
         mine = r["alias"] == who
-        part = f" on your {r['body_part']}" if mine else f" on their {r['body_part']}"
+        part = f" on your {r.get('body_part')}" if mine else f" on their {r.get('body_part')}"
         lost = f", {float(r['damage']):g} J lost by {'you' if mine else 'them'}" if r.get("damage") is not None else ""
         lines.append(
             f"- t {float(r['time']):g} s: contact with {r.get('other', '?') if mine else r['alias']}"

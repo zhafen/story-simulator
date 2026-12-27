@@ -388,6 +388,11 @@ anhes:
     x: 0.0
     y: 42.42
     z: 1.2
+- position:
+    time: 495.3071
+    x: 0.0
+    y: 42.8
+    z: 0.0
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -407,16 +412,20 @@ anhes:
     binding: 37.0
     store: 600.0
     time: 495.1222
-- position:
-    time: 495.1222
-    x: 0.0
-    y: 42.5
-    z: 0.0
 - velocity:
-    time: 495.1222
+    time: 495.3071
     x: 0.0
-    y: 1.27
+    y: 0.0
     z: 0.0
+- speech:
+    duration: 8.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 497.5214
+    text: The player calls it paid, and I hold the cord whole — I'll not swing it
+      again. Bring the thread back to me, and the bout is closed cleanly, no entry
+      left dangling.
+    thread: main
+    type: chat
 - collision:
     body_part: back
     damage: 503.2
@@ -2091,6 +2100,15 @@ anhes_check_in_114:
 - event:
     duration: 0.1849
     start_time: 495.1222
+- outcome:
+    progress: complete
+    value: 'World 495.3071 s: Anhes comes to a stop at (0, 42.8), feet planted, facing
+      the player. He straightens from the blow, one hand pressed to his chest, lets
+      the cord go slack and holds out his open hand toward the player with the cord
+      dangling from the fingers. He stops fighting. He is still busy with his last
+      message until 497.521 s, so his answer goes out then: "The player calls it paid,
+      and I hold the cord whole — I''ll not swing it again. Bring the thread back
+      to me, and the bout is closed cleanly, no entry left dangling."'
 - pending_resolution:
     answers: '["I straighten from the blow, one hand pressed to my chest, and let
       the cord in my other hand fall slack. My feet stay planted where the slide left
@@ -2100,16 +2118,32 @@ anhes_check_in_114:
       my fingers.\n\ncontinue: anhes in 2.3 s", "continue: anhes in 2.3 s"]'
     is_checkpoint: false
     time: 495.30710000000005
+- event_state:
+    time: 495.30710000000005
+    value: complete
 - object:
     type: event
 - description:
     time: 495.1222
     value: 'anhes''s check-in 114: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_115:
+- event:
+    duration: 2.3
+    start_time: 495.30710000000005
+- object:
+    type: event
+- description:
+    time: 495.30710000000005
+    value: 'anhes''s check-in 115: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 495.1222
+    time: 495.30710000000005
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_12:
 - object:
@@ -11203,6 +11237,19 @@ dolris_check_in_65:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_66:
+- event:
+    duration: 0.209
+    start_time: 497.5214
+- object:
+    type: event
+- description:
+    time: 495.30710000000005
+    value: 'dolris''s check-in 66: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 495.30710000000005
+    value: planned
+- involved_entity: dolris
 dolris_check_in_7:
 - object:
     type: event
@@ -16869,6 +16916,19 @@ instes_check_in_97:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_98:
+- event:
+    duration: 0.1697
+    start_time: 497.5214
+- object:
+    type: event
+- description:
+    time: 495.30710000000005
+    value: 'instes''s check-in 98: instes takes in the surroundings and may act.'
+- event_state:
+    time: 495.30710000000005
+    value: planned
+- involved_entity: instes
 instes_mixing_trough:
 - object:
     type: object
@@ -23141,9 +23201,18 @@ owzek_check_in_97:
     arrival: true
     wake: true
 owzek_check_in_98:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.198
     start_time: 495.1223
+- pending_resolution:
+    answers: '["I stay where I stand at the south edge, my stylus resting on the open
+      page, and watch the sand.\n\ncontinue: owzek in 8.0 s"]'
+    is_checkpoint: false
+    time: 495.3203
 - object:
     type: event
 - description:
@@ -23155,6 +23224,19 @@ owzek_check_in_98:
 - involved_entity: owzek
 - check_in_attention:
     wake: true
+owzek_check_in_99:
+- event:
+    duration: 0.2491
+    start_time: 497.5214
+- object:
+    type: event
+- description:
+    time: 495.30710000000005
+    value: 'owzek''s check-in 99: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 495.30710000000005
+    value: planned
+- involved_entity: owzek
 owzek_counting_house:
 - object:
     type: place
@@ -30103,8 +30185,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30113,8 +30195,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -30128,6 +30210,7 @@ simulation_clock:
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
 - world_clock: 494.0707
+- world_clock: 495.3203
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 493.63

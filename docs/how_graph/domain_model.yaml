@@ -164,3 +164,15 @@ story_sim_rule_speech_recorded_as_data:
           shout) reaches everyone strictly within 100 m.
     - how: How is what people say kept in the world's data?
     - how_parent: story_sim_data_modeling_rules
+
+story_sim_rule_scene_changes_are_events:
+    - description: >
+          Whenever a scene changes (a group sets off or arrives, an errand
+          is finished, a bout pauses or resumes), an event that is not a
+          check-in is written for it, complete, with a description of what
+          happened. A god learns what has happened only from such events,
+          not from other check-ins' outcomes. Without one, a god goes on
+          talking about an errand long after it is done, as with the
+          walk to the Open Slate.
+    - how: How do characters learn that a scene has changed?
+    - how_parent: story_sim_simulation_rules

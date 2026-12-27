@@ -14235,6 +14235,11 @@ illacc:
     meaning: of accumulate
     word: acumul
 instes:
+- position:
+    time: 625.1941
+    x: 0.1565
+    y: 34.3998
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: player owzek anhes dolris instes
@@ -14340,10 +14345,10 @@ instes:
       before the bout ends.
     thread: main
     type: chat
-- position:
-    time: 630.5626
-    x: 7.5
-    y: 36.0
+- velocity:
+    time: 625.1941
+    x: 0.0
+    y: 0.0
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -14359,11 +14364,6 @@ instes:
     text: There — the loop, the thicker part, not the tail. Write it and we watch.
     thread: main
     type: chat
-- velocity:
-    time: 630.5626
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 322.6568
@@ -17207,14 +17207,14 @@ instes_check_in_155:
 - event:
     duration: 28.2
     start_time: 623.6867
+- event_state:
+    time: 625.1940999999999
+    value: interrupted
 - object:
     type: event
 - description:
     time: 623.6867
     value: 'instes''s check-in 155: instes takes in the surroundings and may act.'
-- event_state:
-    time: 623.6867
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -17227,27 +17227,73 @@ instes_check_in_156:
 - event:
     duration: 0.1613
     start_time: 625.0328
+- outcome:
+    progress: complete
+    value: 'World 625.1941 s: Instes, on her way to the south-east edge, stops and
+      sets her feet at (0.157, 34.4), 1.4 m inside the sparring ground, trowel in
+      hand, still finishing her last line. The beams she means to leave standing are
+      already gone from the ground.'
 - pending_resolution:
     answers: '["I''m still finishing my last line, so I keep my feet set on the south
       edge of the ring and my trowel lifted. The bout has changed hands \u2014 the
       player has named other foes for it, not me \u2014 so my beams stay where they
       are, two pale posts at the south point, waiting to be eaten back down or built
       on.\n\nBy the time I''m free to speak, I turn my head toward Dolris.\n\ncontinue:
-      instes in 26.7 s"]'
+      instes in 26.7 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 625.1940999999999
+- event_state:
+    time: 625.1940999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 625.0328
     value: 'instes''s check-in 156: instes takes in the surroundings and may act.'
-- event_state:
-    time: 625.0328
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_157:
+- check_in_attention:
+    in_sight: anhes dolris owzek player
+    seen: true
+- event:
+    duration: 0.2028
+    start_time: 625.1940999999999
+- event_state:
+    time: 625.3969
+    value: complete
+- object:
+    type: event
+- involved_entity: instes
+- outcome:
+    progress: complete
+    value: instes carries on; nothing new reached them.
+- description:
+    time: 625.1941
+    value: 'instes''s check-in 157. Instes has stopped on her way out: she stands
+      at (0.16, 34.40), 1.4 m inside the sparring ground''s south edge (the ground
+      is x -7 to 7, y 33 to 47). Both her beams are gone from the ground, cleared
+      away at 623.687 s, and her third never came up, so none is left to take down
+      or build on. The player asked her and everyone else to move out of the sparring
+      ground; the other three are out of it, to the south.'
+instes_check_in_158:
+- event:
+    duration: 26.7
+    start_time: 625.1940999999999
+- object:
+    type: event
+- description:
+    time: 625.1940999999999
+    value: 'instes''s check-in 158: instes takes in the surroundings and may act.'
+- event_state:
+    time: 625.1940999999999
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_16:
 - object:
     type: event
@@ -23712,9 +23758,20 @@ owzek_check_in_15:
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_150:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 2.1
     start_time: 625.1904999999999
+- pending_resolution:
+    answers: '["I step back clear of the ring and tuck the ledger under my arm, stylus
+      set across it. \"Then that page carries no ledger of mine \u2014 simple enemies
+      aren''t a promise between any here. Whoever is owed, I stand behind it; what
+      a generic thing is worth, weigh it as you will.\""]'
+    is_checkpoint: false
+    time: 627.2905
 - object:
     type: event
 - description:
@@ -36227,6 +36284,7 @@ simulation_clock:
 - world_clock: 570.4757
 - world_clock: 616.7278
 - world_clock: 606.0500000000002
+- world_clock: 625.3969
 - world_clock: 485.47799999999995
 - world_clock: 579.8970000000002
 - world_clock: 495.2836
@@ -36252,6 +36310,7 @@ simulation_clock:
 - world_clock: 503.285
 - world_clock: 481.5072
 - world_clock: 623.6328
+- world_clock: 627.2905
 - world_clock: 512.15
 - world_clock: 489.78639999999996
 - world_clock: 618.5805000000001

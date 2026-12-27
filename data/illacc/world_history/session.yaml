@@ -2995,9 +2995,21 @@ anhes_check_in_107:
     arrival: true
     wake: true
 anhes_check_in_108:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
 - event:
     duration: 0.2395
     start_time: 498.6732
+- pending_resolution:
+    answers: '["I stay planted where the blow left me, still holding the cord, and
+      let the player''s word settle it. Instes has answered for the next bout \u2014
+      that is not mine to take.\n\nI wind the loop back around my left wrist, thread
+      over thread, and hold my peace while the last of my sentence runs out.\n\ncontinue:
+      anhes in 7.1 s"]'
+    is_checkpoint: false
+    time: 498.91270000000003
 - object:
     type: event
 - description:
@@ -25359,6 +25371,11 @@ owzek_check_in_103:
 - event:
     duration: 0.2089
     start_time: 498.6761
+- outcome:
+    progress: complete
+    value: 'World 498.885 s: Owzek stands at the south edge, the red ledger open on
+      the left arm, stylus resting on the page, and looks from the player to Instes
+      and down to the bout''s entry. Nothing is sent.'
 - pending_resolution:
     answers: '["I stand at the south edge of the sparring ground, the red ledger open
       against my left arm, brass stylus resting on the page. My eyes go from the player
@@ -25367,15 +25384,42 @@ owzek_check_in_103:
       the stylus still and wait.\n\ncontinue: owzek in 4.4 s"]'
     is_checkpoint: false
     time: 498.88500000000005
+- pending_resolution:
+    answers: '["I stand at the south edge of the sparring ground, the red ledger open
+      against my left arm, brass stylus resting on the page. My eyes go from the player
+      to Instes, then down to the entry I wrote for this bout.\n\nI can''t speak yet
+      \u2014 the line about the open entry is still on my tongue \u2014 so I hold
+      the stylus still and wait.\n\ncontinue: owzek in 4.4 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 498.88500000000005
+- event_state:
+    time: 498.67609999999996
+    value: planned
 - object:
     type: event
 - description:
     time: 498.67609999999996
     value: 'owzek''s check-in 103: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 498.67609999999996
+    time: 498.88500000000005
+    value: complete
+- involved_entity: owzek
+owzek_check_in_104:
+- event:
+    duration: 4.4
+    start_time: 498.88500000000005
+- object:
+    type: event
+- description:
+    time: 498.88500000000005
+    value: 'owzek''s check-in 104: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 498.88500000000005
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_11:
 - object:
     type: event
@@ -42135,8 +42179,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -42145,14 +42189,15 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
 - world_clock: 494.981
 - world_clock: 498.67609999999996
 - world_clock: 493.5213
+- world_clock: 498.91270000000003
 - world_clock: 490.3343
 - world_clock: 498.88500000000005
 - world_clock: 493.13800000000003

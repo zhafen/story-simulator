@@ -3,7 +3,8 @@
 Two parts. Time: an action not finished by its deadline fails, always.
 Energy: one that is in time succeeds with a chance that compares the
 energy put into it with the energy put into resisting it (a guard's
-with the strike's), each weighted by its material's stiffness. A dodge is the time part alone: nothing opposes it.
+with the strike's), each weighted by its material's stiffness; a grab is no collision, so there
+only the energies count. A dodge is the time part alone: nothing opposes it.
 
 Components
 ----------

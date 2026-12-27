@@ -362,7 +362,7 @@ def test_latest_message_is_singled_out_and_the_story_so_far_leads(registrar):
     """
     prompt = character.build_prompt(registrar, MagicMock(), "owzek", "owzek_check_in_1", 10.0)
     assert "The story so far:" in prompt
-    assert "respond to that directly" in prompt
+    assert "answer it, plainly and once" in prompt
 
 
 # -- When a god's model is called: only when something new reaches them --------

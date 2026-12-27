@@ -22758,23 +22758,46 @@ owzek_check_in_96:
 - event:
     duration: 0.2497
     start_time: 493.4564
+- outcome:
+    progress: complete
+    value: 'World 493.7061 s: Owzek stands at the south edge, the red ledger open
+      against their hip, and raises their eyes to the player and Anhes. They are still
+      busy with their last message, so the new one they wanted to send isn''t sent.
+      Nothing is sent.'
 - pending_resolution:
     answers: '["I stand at the south edge of the sand, red ledger open against my
       hip, brass stylus still moving \u2014 and when the entry is written I raise
       my eyes to the two of them on the ground.\n\n\"Then the book stands as written:
       no holds barred, cord whole, entry open. Anhes, the player asked ready and you
-      answered \u2014 the sand is yours.\"\n\ncontinue: owzek in 9.6 s"]'
+      answered \u2014 the sand is yours.\"\n\ncontinue: owzek in 9.6 s", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 493.7061
+- event_state:
+    time: 493.7061
+    value: complete
 - object:
     type: event
 - description:
     time: 493.1022
     value: 'owzek''s check-in 96: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+owzek_check_in_97:
+- event:
+    duration: 9.6
+    start_time: 493.7061
+- object:
+    type: event
+- description:
+    time: 493.7061
+    value: 'owzek''s check-in 97: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 493.1022
+    time: 493.7061
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_counting_house:
 - object:
     type: place
@@ -29225,6 +29248,10 @@ player_teleport_2:
 player_teleport_3:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.07059999999996
 - event:
     duration: 0.3651
     start_time: 493.7055
@@ -29441,16 +29468,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29474,6 +29501,7 @@ simulation_clock:
 - world_clock: 481.3456
 - world_clock: 490.4157
 - world_clock: 490.4595
+- world_clock: 494.07059999999996
 - world_clock: 493.68989999999997
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

@@ -10669,9 +10669,21 @@ dolris_check_in_6:
 - involved_entity: dolris
 - involved_entity: sparring_bout
 dolris_check_in_60:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 2.7
     start_time: 490.4022
+- pending_resolution:
+    answers: '["I shift the balance to my other hand and lift my eyes to the sand.
+      \"The player names it: no holds barred. Then the book on this bout is not closed
+      \u2014 it is reopened, and the old entry struck through, not torn out. Anhes,
+      the player asked you to end it or come round; the player has now answered for
+      the bout itself. I would hear your answer to that, not to me.\""]'
+    is_checkpoint: false
+    time: 493.1022
 - object:
     type: event
 - description:
@@ -16195,20 +16207,25 @@ instes_check_in_91:
 - event:
     duration: 1.0
     start_time: 489.72299999999996
+- outcome:
+    progress: complete
+    value: 'World 490.723 s: Instes stays at the south edge, the trowel loose in her
+      right hand, watching the sand between the two of them. She is still saying her
+      last line, so the new one she wanted to add isn''t said. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, trowel loose in my right hand,
       and watch the sand between the two of them.\n\n\"Frame''s standing, Player.
-      No holds barred means you close the gap yourself.\""]'
+      No holds barred means you close the gap yourself.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 490.72299999999996
+- event_state:
+    time: 490.72299999999996
+    value: complete
 - object:
     type: event
 - description:
     time: 489.72299999999996
     value: 'instes''s check-in 91: instes takes in the surroundings and may act.'
-- event_state:
-    time: 489.72299999999996
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -29033,6 +29050,7 @@ simulation_clock:
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
+- world_clock: 493.1022
 - world_clock: 490.451
 - world_clock: 490.3343
 - world_clock: 481.5197

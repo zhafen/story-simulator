@@ -16017,9 +16017,18 @@ dolris_check_in_78:
     arrival: true
     wake: true
 dolris_check_in_79:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.2498
     start_time: 511.9676
+- pending_resolution:
+    answers: '["I stay still at the south edge, balance loose in my right hand, and
+      watch the sand.\n\ncontinue: dolris in 20.7 s"]'
+    is_checkpoint: false
+    time: 512.2174
 - object:
     type: event
 - description:
@@ -18228,14 +18237,17 @@ instes_check_in_102:
 - event:
     duration: 22.1
     start_time: 500.0
+- event_state:
+    time: 500.0
+    value: planned
 - object:
     type: event
 - description:
     time: 500.0
     value: 'instes''s check-in 102: instes takes in the surroundings and may act.'
 - event_state:
-    time: 500.0
-    value: planned
+    time: 512.213
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -18248,20 +18260,49 @@ instes_check_in_103:
 - event:
     duration: 0.2454
     start_time: 511.9676
+- outcome:
+    progress: complete
+    value: 'World 512.213 s: Instes turns the trowel once in her hand and looks up
+      toward the sand. She is still busy with her last message until 522.01 s, so
+      her answer to the player waits until then.'
 - pending_resolution:
     answers: '["I turn the trowel once in my hand and look up toward the sand.\n\ncontinue:
       instes in 9.8 s"]'
     is_checkpoint: false
     time: 512.213
+- pending_resolution:
+    answers: '["I turn the trowel once in my hand and look up toward the sand.\n\ncontinue:
+      instes in 9.8 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 512.213
+- event_state:
+    time: 509.7781
+    value: planned
 - object:
     type: event
 - description:
     time: 509.7781
     value: 'instes''s check-in 103: instes takes in the surroundings and may act.'
 - event_state:
-    time: 509.7781
+    time: 512.213
+    value: complete
+- involved_entity: instes
+instes_check_in_104:
+- event:
+    duration: 9.85
+    start_time: 512.213
+- object:
+    type: event
+- description:
+    time: 512.213
+    value: 'instes''s check-in 104: instes takes in the surroundings and may act.'
+- event_state:
+    time: 512.213
     value: planned
 - involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_11:
 - description:
     time: 81.0
@@ -43004,8 +43045,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -43015,8 +43056,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -43068,6 +43109,7 @@ simulation_clock:
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
 - world_clock: 497.5396
+- world_clock: 512.2174
 - world_clock: 481.3456
 - world_clock: 494.4396
 - world_clock: 490.4157

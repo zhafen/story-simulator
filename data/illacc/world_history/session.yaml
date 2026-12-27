@@ -3441,6 +3441,12 @@ anhes_check_in_115:
 - event:
     duration: 2.3
     start_time: 495.30710000000005
+- outcome:
+    progress: complete
+    value: 'World 497.6071 s: Anhes stands with his feet planted and starts coiling
+      the cord back round his left wrist, the last of its length still hanging loose,
+      then faces the player square. He is still busy with his last message, so no
+      new one goes out. Nothing is sent.'
 - pending_resolution:
     answers: '["I stand slow, feet planted, and coil the cord back around my left
       wrist, threading the end twice under the loop so it sits whole. Then I face
@@ -3450,14 +3456,26 @@ anhes_check_in_115:
       anhes in 8.4 s"]'
     is_checkpoint: false
     time: 497.60710000000006
+- pending_resolution:
+    answers: '["I stand slow, feet planted, and coil the cord back around my left
+      wrist, threading the end twice under the loop so it sits whole. Then I face
+      the player square.\n\n\"The bout is paid and closed \u2014 cord whole, entry
+      shut. Preserver is my archetype: I keep what is. If many enemies come, I can
+      hold a line or a thing together long enough for it to matter.\"\n\ncontinue:
+      anhes in 8.4 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 497.60710000000006
+- event_state:
+    time: 495.30710000000005
+    value: planned
 - object:
     type: event
 - description:
     time: 495.30710000000005
     value: 'anhes''s check-in 115: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 495.30710000000005
-    value: planned
+    time: 497.60710000000006
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3489,6 +3507,22 @@ anhes_check_in_117:
     value: 'anhes''s check-in 117: anhes takes in the surroundings and may act.'
 - event_state:
     time: 497.5694
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_118:
+- event:
+    duration: 8.4
+    start_time: 497.60710000000006
+- object:
+    type: event
+- description:
+    time: 497.60710000000006
+    value: 'anhes''s check-in 118: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 497.60710000000006
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -22660,9 +22694,19 @@ instes_check_in_97:
     arrival: true
     wake: true
 instes_check_in_98:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.1697
     start_time: 497.5214
+- pending_resolution:
+    answers: '["I stay where I am at the south edge of the sand, trowel loose at my
+      side, and wait out the last of my line before answering.\n\ncontinue: instes
+      in 1.0 s"]'
+    is_checkpoint: false
+    time: 497.6911
 - object:
     type: event
 - description:
@@ -41806,10 +41850,11 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -41818,8 +41863,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981

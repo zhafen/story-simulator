@@ -218,27 +218,27 @@ def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, go
     return out
 
 
-def loose_stone(comps: dict) -> bool:
-    """Whether an entity is a stone small enough to pick up (by its description: `made_of` is not carried this far).
+def small_round(comps: dict) -> bool:
+    """Whether an entity is a loose stone or ball (by its description: `made_of` is not carried this far).
 
     Components
     ----------
-    - how: Which things are drawn as a small round stone?
+    - how: Which things are drawn small and round?
     - how_parent: scripts.build_world_viewer.shape_layer
     """
     dims = comps.get("dimensions") or {}
-    return (comps.get("object") or {}).get("type") == "object" and "stone" in str(comps.get("description")).lower() and max(float(dims.get("x") or 1), float(dims.get("y") or 1)) < .2
+    return (comps.get("object") or {}).get("type") == "object" and re.search(r"\b(stone|ball)\b", str(comps.get("description")).lower()) is not None and max(float(dims.get("x") or 1), float(dims.get("y") or 1)) < .2
 
 
-def stone_rect(plan: "Plan", comps: dict) -> tuple[float, float, float, float]:
-    """Return a loose stone's rectangle on the map, on the ground the bodies' feet stand on.
+def small_rect(plan: "Plan", comps: dict) -> tuple[float, float, float, float]:
+    """Return a loose stone's or ball's rectangle on the map, its height counted from the ground the bodies' feet stand on.
 
     A body's sprite is centred on its position, so its feet are half a
     sprite (14 px) lower on the map than the spot itself.
 
     Components
     ----------
-    - how: How does a stone lie at somebody's feet rather than behind them?
+    - how: How does a stone lie at somebody's feet, and a ball float beside their shoulders?
     - how_parent: scripts.build_world_viewer.shape_layer
     """
     p, rad = comps["position"], 1.6
@@ -260,8 +260,8 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
                  "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
     fp = footprint(comps)
-    if loose_stone(comps):
-        w, n, e, s = stone_rect(plan, comps)
+    if small_round(comps):
+        w, n, e, s = small_rect(plan, comps)
         return [poly([v for k in range(12) for v in ((w + e) / 2 + (e - w) / 2 * math.cos(k * math.pi / 6), (n + s) / 2 + (s - n) / 2 * math.sin(k * math.pi / 6))], STONE[3], INK)]
     z0 = float(comps["position"].get("z") or 0)
     h = float((comps.get("dimensions") or {}).get("z") or 0)
@@ -763,7 +763,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
-    flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not loose_stone(placed[a])
+    flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
     order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1], z0s[a]))  # flat grounds first, then north to south, hung things last
     scene = []
@@ -782,8 +782,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             sp = sprite_image(c["sprite"])
             x, y = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"]))
             rect = [round(v, 1) for v in (x - sp.width / 2, y - sp.height / 2, x + sp.width / 2, y + sp.height / 2)]
-        elif loose_stone(c):
-            rect = [round(v, 1) for v in stone_rect(plan, c)]
+        elif small_round(c):
+            rect = [round(v, 1) for v in small_rect(plan, c)]
         else:
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")

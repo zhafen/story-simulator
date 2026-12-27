@@ -2024,6 +2024,21 @@ anhes_check_in_111:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_112:
+- event:
+    duration: 0.2306
+    start_time: 494.73879999999997
+- object:
+    type: event
+- description:
+    time: 494.73879999999997
+    value: 'anhes''s check-in 112: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 494.73879999999997
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_12:
 - object:
     type: event
@@ -6943,23 +6958,36 @@ anhes_cord_swing_4:
 anhes_cord_swing_5:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 494.7388 s: the loop meets the steel shield, in place over the player''s
+      cane wrist since 494.6021 s. Contest: 100 J of steel (k 5e6) against 400 J of
+      rawhide (k 2e5) gives the guard 0.862; drawn 0.107, so it holds. Closing speed
+      14.1 m/s, moving mass 4.024 kg against the shield and its arm, 7.05 kg: W_c
+      = 254.7 J, e = 0.43. The steel absorbs 2.7 J and the cord 205.7 J; the player''s
+      binding is untouched (1500 J). The impulse, 51.7 N s, goes into the player''s
+      whole body (75 kg) and pushes them south, away from Anhes, at 0.69 m/s. The
+      loop bounces off the shield; Anhes keeps hold of the cord.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 494.73879999999997
 - event:
     duration: 0.4887
     start_time: 494.2501
 - event_state:
-    time: 494.2501
-    value: planned
+    time: 494.7388
+    value: complete
+- description:
+    time: 494.7388
+    value: 'Anhes''s cord came round at the player''s cane wrist and hit their raised
+      steel shield instead: blocked, no harm done. The player slides back a little,
+      south, shield still up over the cane wrist and cane in hand; Anhes stands at
+      (0, 42.5), still holding the cord, half turned toward the player and 0.5 m from
+      them.'
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
-- description:
-    time: 494.2501
-    value: Anhes turns and swings his cord round from the north at the player's cane
-      wrist.
 anhes_gathering_bench:
 - object:
     type: object
@@ -23758,6 +23786,15 @@ player:
     store: 226.8
     time: 494.4894
 - collision:
+    body_part: shield
+    damage: 0.0
+    energy: 400.0
+    other: anhes
+    time: 494.7388
+    x: 0.0
+    y: 42.2
+    z: 1.1
+- collision:
     body_part: cane
     damage: 0.0
     energy: 600.0
@@ -23766,11 +23803,6 @@ player:
     x: 0.0
     y: 42.42
     z: 1.2
-- position:
-    time: 494.0706
-    x: 0.0
-    y: 42.0
-    z: 1.0
 - speech:
     duration: 0.4444
     heard_by: player owzek anhes dolris instes
@@ -23786,10 +23818,15 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- velocity:
-    time: 494.0706
+- position:
+    time: 494.7388
     x: 0.0
-    y: 0.0
+    y: 42.0
+    z: 1.0
+- velocity:
+    time: 494.7388
+    x: 0.0
+    y: -0.69
     z: 0.0
 - collision:
     body_part: cane
@@ -24539,6 +24576,10 @@ player_check_in_100:
 - event:
     duration: 0.2495
     start_time: 494.4894
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.7389
 - object:
     type: event
 - description:
@@ -29762,8 +29803,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -29771,12 +29812,13 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997

@@ -34,8 +34,11 @@ import shutil
 import subprocess
 import time
 import urllib.parse
+from contextlib import contextmanager
 from pathlib import Path
+from typing import Any
 
+import pandas as pd
 import psycopg
 import psycopg.sql
 import yaml
@@ -83,7 +86,8 @@ def pop_event(registrar: Registrar) -> str | None:
     start_time + duration, computed fresh from the registry every call --
     there's no separate reschedule write to keep in sync with it, since an
     event's own timing isn't revised once set (see this section's own
-    docstring).
+    docstring). A check-in the loop has just made counts too, even while
+    its rows are still held back (`held_writes`).
 
     A plain read, not a destructive dequeue -- `story_simulator.resolve`'s
     replay-from-the-top mechanism depends on calling this again and again
@@ -104,6 +108,10 @@ def pop_event(registrar: Registrar) -> str | None:
         return None
     events = registrar.view_current(["event.start_time", "event.duration"]).to_pandas()
     events = events.dropna(subset=["event.start_time", "event.duration"])
+    if held := _held_rows(registrar, "event"):
+        rows = [{"entity_id": a, "entity_id.display_alias": a, "event.start_time": e["start_time"],
+                 "event.duration": e["duration"]} for a, e in held.items()]
+        events = pd.concat([events, pd.DataFrame(rows)], ignore_index=True)
     if events.empty:
         return None
     states = registrar.safe_view_current("event_state.value").to_pandas()
@@ -195,9 +203,8 @@ def _next_time_stamp(registrar: Registrar) -> float:
     - how_parent: story_simulator.core.advance_clock
     """
     df = registrar.safe_view_live("world_clock.value").to_pandas()
-    if df.empty:
-        return 0.0
-    return float(df["world_clock.value"].max())
+    held = _held_rows(registrar, "world_clock").get(WORLD_CLOCK_ALIAS, {}).get("value", 0.0)
+    return float(held) if df.empty else max(float(df["world_clock.value"].max()), float(held))
 
 
 # Check-in scheduling -- a character's polls ("check-ins") are timed by code,
@@ -297,7 +304,7 @@ def schedule_next_check_in(
     if alias is None:
         indices = [
             int(m["index"])
-            for a in _event_aliases(registrar)
+            for a in _event_aliases(registrar) | set(_held_rows(registrar, "event"))
             if (m := _CHECK_IN_ALIAS.match(a)) and m["who"] == who
         ]
         n = max(indices, default=0) + 1
@@ -380,6 +387,8 @@ def check_in_timing(registrar: Registrar, alias: str) -> dict:
     - how: How is the host told what times code drew?
     - how_parent: story_sim_core_check_ins
     """
+    if held := _held_rows(registrar, "event").get(alias):
+        return {"alias": alias, "who": _CHECK_IN_ALIAS.match(alias)["who"], **held}
     df = registrar.view_current(["event.start_time", "event.duration"], alias).to_pandas()
     row = df.dropna(subset=["event.start_time", "event.duration"]).iloc[-1]
     return {
@@ -457,6 +466,7 @@ def drop_sat_out_check_ins(registrar: Registrar, alias: str) -> bool:
         if (m := _CHECK_IN_ALIAS.match(a)) and m["who"] in out and states.get(a, {}).get("value") not in _TERMINAL_EVENT_STATES
     }
     _update_and_export(registrar, yaml.safe_dump(waiting, sort_keys=False), time=now)
+    flush_writes(registrar)
     return True
 
 
@@ -496,6 +506,9 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
             alias = row["entity_id.display_alias"]
             if alias not in terminal and alias != current and (m := _CHECK_IN_ALIAS.match(alias)):
                 pending_ends.setdefault(m["who"], []).append(row["event.start_time"] + row["event.duration"])
+    for alias, row in _held_rows(registrar, "event").items():
+        if m := _CHECK_IN_ALIAS.match(alias):
+            pending_ends.setdefault(m["who"], []).append(row["start_time"] + row["duration"])
     created = []
     said = character._spoken_rows(registrar)
     for who in character.model_characters(session, registrar):
@@ -530,20 +543,111 @@ registrar_sessions = ViewerRefreshingSessions(
 )
 
 
+# Writes the event loop is holding back, by registrar: rows by alias, and their one time stamp.
+_held: dict[int, tuple[dict[str, list[dict]], float | None]] = {}
+_holding: set[int] = set()
+
+
+@contextmanager
+def held_writes(registrar: Registrar):
+    """Gather the loop's own writes made inside into as few registry updates as possible.
+
+    An update costs over a second however few rows it carries (emc2p
+    loads and checks its whole schema each time). Each row keeps the time
+    stamp it would have had alone; `flush_writes` sends what is held, and
+    so does leaving, an error included. What the loop reads is kept meanwhile too,
+    until the next write (`TimedRegistrar.row_cache`).
+
+    Components
+    ----------
+    - how: How does one step need only one registry write?
+    - how_parent: story_sim_core_saves
+    """
+    _holding.add(id(registrar))
+    if isinstance(registrar, TimedRegistrar):
+        registrar.row_cache = {}
+    try:
+        yield
+    finally:
+        _holding.discard(id(registrar))
+        if isinstance(registrar, TimedRegistrar):
+            registrar.row_cache = None
+        flush_writes(registrar)
+
+
+def flush_writes(registrar: Registrar) -> None:
+    """Send the writes `held_writes` is holding for `registrar`, if any.
+
+    Called before anything reads what they say.
+
+    Components
+    ----------
+    - how: How does one step need only one registry write?
+    - how_parent: story_simulator.core.held_writes
+    """
+    rows, stamp = _held.pop(id(registrar), ({}, None))
+    if rows:
+        registrar.update(yaml_strings={SOURCE_KEY: yaml.safe_dump(rows, sort_keys=False)}, time=stamp)
+        registrar_sessions.export_registrar(registrar)
+
+
+def _stamped(registrar: Registrar, component: str, fields: Any, time: float | None) -> Any:
+    """`fields` of a `component` row with `time` in its time field, if that type has one and it isn't given.
+
+    What an update's own time stamp does to a row, done beforehand, so
+    rows of different moments can share an update.
+
+    Components
+    ----------
+    - how: How does one step need only one registry write?
+    - how_parent: story_simulator.core.held_writes
+    """
+    field = registrar.registry._time_dimension_field(component)
+    if time is None or field is None:
+        return fields
+    given = fields if isinstance(fields, dict) else {"value": fields}
+    return given if given.get(field) is not None else {**given, field: time}
+
+
+def _held_rows(registrar: Registrar, component: str) -> dict[str, Any]:
+    """The `component` rows now held back for `registrar`, by alias.
+
+    Components
+    ----------
+    - how: How does the loop see a row of its own that isn't stored yet?
+    - how_parent: story_simulator.core.held_writes
+    """
+    rows, _ = _held.get(id(registrar), ({}, None))
+    return {alias: c[component] for alias, found in rows.items() for c in found if component in c}
+
+
 def _update_and_export(registrar: Registrar, yaml_text: str, time: float | None = None) -> None:
     """Merge `yaml_text` (under SOURCE_KEY) and re-export the save, as update_registry does.
 
     Every registry write the event loop makes itself goes through here, so
     the save's world/ and world_history/ never lag Postgres (they did for
     plan-step check-ins, which a restore from the export then lost).
+    Inside `held_writes` it waits there. If what is held already sets the
+    same component of the same entity, that is sent first, so each row is
+    stored just as it would be alone.
 
     Components
     ----------
     - how: How does a code-side registry write stay in the exported save?
     - how_parent: story_sim_core_saves
     """
-    registrar.update(yaml_strings={SOURCE_KEY: yaml_text}, time=time)
-    registrar_sessions.export_registrar(registrar)
+    if id(registrar) not in _holding:
+        registrar.update(yaml_strings={SOURCE_KEY: yaml_text}, time=time)
+        registrar_sessions.export_registrar(registrar)
+        return
+    new = yaml.safe_load(yaml_text)
+    rows, _ = _held.get(id(registrar), ({}, None))
+    if any(set(a) & set(b) for alias, found in new.items() for a in found for b in rows.get(alias, [])):
+        flush_writes(registrar)
+        rows = {}
+    for alias, found in new.items():
+        rows.setdefault(alias, []).extend({c: _stamped(registrar, c, fields, time) for c, fields in row.items()} for row in found)
+    _held[id(registrar)] = rows, time
 
 
 def _yaml_files(directory: Path) -> list[Path]:
@@ -941,7 +1045,9 @@ async def process_event(
     """
     end_time = advance_clock(registrar, alias)
     Span.current().note(world_time=end_time)
-    _update_and_export(registrar, f"{WORLD_CLOCK_ALIAS}:\n    - world_clock:\n        value: {end_time}\n")
+    # A resumed turn already set the clock when it began.
+    if _next_time_stamp(registrar) != end_time:
+        _update_and_export(registrar, yaml.safe_dump({WORLD_CLOCK_ALIAS: [{"world_clock": {"value": end_time}}]}), time=end_time)
     choice = None
     if m := _CHECK_IN_ALIAS.match(alias):
         choice = await character.choose(
@@ -964,6 +1070,8 @@ async def process_event(
         requests: dict[str, float | None] = {}
         own: dict[str, float | None] = {}
     else:
+        if event_responder() == "keyed_subagent":
+            flush_writes(registrar)  # its tools read the registry
         resolve_narration = await resolve_event(alias, replay, end_time, session, choice)
         plan_narration = await plan_events(alias, replay, session)
         requests = continue_requests(plan_narration)
@@ -971,6 +1079,7 @@ async def process_event(
         own = {w: d for w, d in continue_requests(choice or "").items() if m and w == m["who"]}
         for who, delay in own.items():
             requests.setdefault(who, delay)
+    flush_writes(registrar)
     # Asked for (the chooser's own line, or a long action's end): the model is called there.
     out = character.sitting_out(registrar)
     created = [
@@ -1078,6 +1187,8 @@ async def _run_event_loop(
         if alias is None:
             with Span("step", "pop_event") as span:
                 alias = pop_event(registrar)
+                if alias in _held_rows(registrar, "event"):
+                    flush_writes(registrar)  # its own rows are read next
                 span.note(event=alias)
             if alias is not None and drop_sat_out_check_ins(registrar, alias):
                 alias = None
@@ -1162,7 +1273,7 @@ def _load_pending(registrar: Registrar, resume_token: str) -> tuple[str, list[st
 
 
 def _resolve_args(
-    registrar: Registrar, resume_token: str | None, answer: str | None
+    registrar: Registrar, resume_token: str | None, answer: str | None, then: list[str] | None = None
 ) -> tuple[str | None, TurnReplay | None]:
     """Shared resume_token/answer validation + decode for `advance_simulation`.
 
@@ -1183,7 +1294,7 @@ def _resolve_args(
         # `answer` is the check-in's own reply, not game content -- discard
         # it so the interrupted call retries fresh instead of banking it.
         return alias, TurnReplay(answers=prior_answers)
-    return alias, TurnReplay(answers=[*prior_answers, answer])
+    return alias, TurnReplay(answers=[*prior_answers, answer, *(then or [])])
 
 
 def _wrap_loop_result(
@@ -1311,7 +1422,9 @@ def start_world(
 
 
 @timed("call", save_dir=lambda session, *_, **__: registrar_sessions.export_dir(session))
-async def advance_simulation(session, resume_token: str | None = None, answer: str | None = None) -> dict:
+async def advance_simulation(
+    session, resume_token: str | None = None, answer: str | None = None, then: list[str] | None = None
+) -> dict:
     """Fast-forward through any events whose end_time has been reached,
     and pause when a turn needs input story-simulator's own process can't supply.
 
@@ -1357,6 +1470,9 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
             resolution was, or what (if anything) it schedules next,
             recorded via update_registry before you answer. Omit `answer`
             itself along with `resume_token` on a fresh call.
+        then: Answers to the same event's following steps, in order, when
+            already known (after a resolve answer, the plan one): they
+            are taken without pausing for each.
 
     Components
     ----------
@@ -1364,8 +1480,8 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
-    with registrar_sessions.one_export():
-        resume_alias, replay = _resolve_args(registrar, resume_token, answer)
+    with registrar_sessions.one_export(), held_writes(registrar):
+        resume_alias, replay = _resolve_args(registrar, resume_token, answer, then)
         scheduled: list[dict] = []
         alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
             registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled
@@ -1472,7 +1588,7 @@ async def advance_until(
     """
     registrar = registrar_sessions.get_registrar(session)
     stop_before = until_condition(registrar, until_time, until_event, until_character)
-    with registrar_sessions.one_export():
+    with registrar_sessions.one_export(), held_writes(registrar):
         resume_alias, replay = _resolve_args(registrar, resume_token, answer)
         scheduled: list[dict] = []
         alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(

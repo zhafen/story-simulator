@@ -186,6 +186,8 @@ def _write(fn):
         """Run the write inside a span."""
         with Span("call", fn.__name__) as span:
             entry = fn(*args, **kwargs)
+            if args[0].row_cache:
+                args[0].row_cache.clear()
             if isinstance(entry, int):
                 span.entries.append(entry)
             return entry
@@ -230,6 +232,10 @@ class TimedRegistrar(Registrar):
     ----------
     - how: How is database time told apart from the rest of a step?
     """
+
+    # Rows already read since the last write, by component (story_simulator.character._rows);
+    # None, no keeping, except while the event loop runs (core.held_writes).
+    row_cache: dict | None = None
 
     update, retract, rewind = _write(Registrar.update), _write(Registrar.retract), _write(Registrar.rewind)
     view_current, safe_view_current = _read("view_current"), _read("safe_view_current")

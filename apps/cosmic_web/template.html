@@ -21,16 +21,17 @@ input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px 
 <div id="w"><canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas><canvas id="x" aria-hidden="true"></canvas></div>
 <form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="f"><button type="button" id="fb" aria-pressed="true">Water</button><span id="ft"></span></div><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
 <label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
-<label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label></form>
+<label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label>
+<label for="k">Scale<input id="k" type="range" min="0.6" max="3.3" step="0.01"><output id="ko"></output></label><p id="kt"></p></form>
 <script>{
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
 const PRE=[['Most common',Math.log10(D.common)],['Median',Math.log10(D.median)],['Average',0],['Twice average',Math.log10(2)]];
 let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false,flooded=true;
-const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
+const span=()=>D.views[view].range||D.range,pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vol=[],pull=[];let lines=[],held=0;
 // Gravity at points spread over the surface: where it crosses between neighbouring cells, one point per small cube of space.
-const survey=()=>{lines=[];const V=D.views[view],A=vol[view],G=pull[view];if(!A||!G)return;const n=V.grid,m=V.pull.n,T=(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255;
+const survey=()=>{lines=[];const V=D.views[view],A=vol[view],G=pull[view];if(!A||!G)return;const n=V.grid,m=V.pull.n,T=(+$('d').value-span()[0])/(span()[1]-span()[0])*255;
  const I=(x,y,z)=>A[x+n*(y+n*z)],used=new Set();let r=7,down=0,all=0;const rnd=k=>(r=(r*1103515245+12345)%2147483648)/2147483648*k|0;
  const gr=p=>{const f=p.map(v=>(v+.5)*(m-1)),b=f.map(v=>Math.min(m-2,Math.floor(v))),o=[0,0,0];
   for(let c=0;c<8;c++){let w=1;const q=b.map((v,k)=>{const h=c>>k&1,t=f[k]-v;w*=h?t:1-t;return v+h});for(let k=0;k<3;k++)o[k]+=w*G[3*(q[0]+m*(q[1]+m*q[2]))+k]}return o};
@@ -71,7 +72,7 @@ const terrain=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clie
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
- gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uE,D.views[view].across<1.5?.03:.006);  // wider in close views, where the stored steps would show as ripples
+ gl.uniform1f(uT,(+$('d').value-span()[0])/(span()[1]-span()[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uE,D.views[view].across<1.5?.03:.006);  // wider in close views, where the stored steps would show as ripples
  gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
 over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
@@ -85,17 +86,38 @@ over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.c
   for(let x=0;x<3;x++)for(const u of [-1,1])for(const v of [-1,1]){const p=[0,0,0];p[x]=-1;p[(x+1)%3]=u;p[(x+2)%3]=v;const q=[...p];q[x]=1;g.moveTo(...at3(p));g.lineTo(...at3(q))}g.stroke()}
  // Farthest first, each at its true size, so that drops lying together close up into water.
  if(wet()&&vol[view]){const size=D.drop/D.views[view].across/2*k0*1.2,r=Math.max(view?2:.9,size);
-  for(const {p} of water[view].filter(p=>Math.abs(p[2])<=half).map(p=>({p,near:dot(p,B)})).sort((a,b)=>a.near-b.near)){const [x,y]=at2(p);g.globalAlpha=view&&hidden(p,B)?.1:1;g.drawImage(bead,x-r,y-r,2*r,2*r)}}
- {const [x,y]=at2(D.views[view].water);g.globalAlpha=1;g.strokeStyle='#00e5ff';g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,7);g.stroke();
+  for(const {p} of water[view].filter(p=>Math.abs(p[2])<=half).map(p=>({p,near:dot(p,B)})).sort((a,b)=>a.near-b.near)){const [x,y]=at2(p);g.globalAlpha=view&&hidden(p,B)?.1:D.views[view].across<.5?.45:1;g.drawImage(bead,x-r,y-r,2*r,2*r)}}
+ if(vol[view]||!view)skyline(g,at2,B,k0,half);
+ if(D.views[view].water.every(x=>Math.abs(x)<.5)){const [x,y]=at2(D.views[view].water);g.globalAlpha=1;g.strokeStyle='#00e5ff';g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,7);g.stroke();
   g.fillStyle='#00e5ff';g.font='500 15px Jost,system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='#070b14';g.strokeText('Water pools here',x+19,y+5);g.fillText('Water pools here',x+19,y+5)}
  g.globalAlpha=1};
 const bead=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d'),f=q.createRadialGradient(20,17,2,24,24,24);f.addColorStop(0,'#8ff1ff');f.addColorStop(.55,'#12b4dc');f.addColorStop(1,'#0a6f9e');q.fillStyle=f;q.beginPath();q.arc(24,24,24,0,7);q.fill();return c})();
 // The water was let go on the ground at one density, so it is only shown there. Drops behind ground are drawn faint.
 const wet=()=>flooded&&Math.abs(10**+$('d').value-D.surface)<.05;
 const water=D.views.map(V=>{const a=new Int16Array(Uint8Array.from(atob(V.drops.xyz),x=>x.charCodeAt(0)).buffer),o=[];for(let i=0;i<a.length;i+=3)o.push([a[i]/65534,a[i+1]/65534,a[i+2]/65534]);return o});
-const hidden=(p,to)=>{const V=vol[view],n=D.views[view].grid,lev=(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255+3;for(let t=.03;t<1.8;t+=.02){let i=0;for(let k=2;k>=0;k--){const q=p[k]+to[k]*t+.5;if(q<0||q>=1)return false;i=i*n+Math.floor(q*n)}if(V[i]>lev)return true}return false};
+const hidden=(p,to)=>{const V=vol[view],n=D.views[view].grid,lev=(+$('d').value-span()[0])/(span()[1]-span()[0])*255+3;for(let t=.03;t<1.8;t+=.02){let i=0;for(let k=2;k>=0;k--){const q=p[k]+to[k]*t+.5;if(q<0||q>=1)return false;i=i*n+Math.floor(q*n)}if(V[i]>lev)return true}return false};
+// Cities: real sizes in metres, turned into the view's by the Scale slider. Towers stand on the ground straight up against gravity there.
+const dens=q=>{const V=vol[view],n=D.views[view].grid,f=q.map(x=>Math.max(0,Math.min(n-1.001,(x+.5)*n-.5))),b=f.map(Math.floor);let s=0;
+ for(let c=0;c<8;c++){let w=1,i=0;for(let k=2;k>=0;k--){const h=c>>k&1,t=f[k]-b[k];w*=h?t:1-t;i=i*n+b[k]+h}s+=w*V[i]}return s};
+const TOWERS=(()=>{let s=7;const rnd=()=>(s=s*48271%2147483647)/2147483647,o=[];for(let i=-3;i<4;i++)for(let j=-3;j<4;j++){const a=(i+(rnd()-.5)*.35)*135,b=(j+(rnd()-.5)*.35)*135,r=Math.hypot(a,b);if(r<470)o.push({a,b,w:22+rnd()*12,h:(70+330*Math.exp(-((r/260)**2)))*(.65+rnd()*.5)})}return o})();
+const kilo=()=>10**+$('k').value,long=km=>km>=1?+km.toPrecision(2)>=1e3?Math.round(+km.toPrecision(2)).toLocaleString()+' km':+km.toPrecision(2)+' km':Math.round(km*1e3)+' m';
+const add=(p,...m)=>m.reduce((q,[v,t])=>q.map((x,k)=>x+v[k]*t),p);
+let raised={};
+const towers=()=>{const key=view+'|'+$('k').value+'|'+$('d').value;if(raised.key===key)return raised.list;
+ const V=D.views[view],m=1/(kilo()*1e3*V.across),lev=(+$('d').value-span()[0])/(span()[1]-span()[0])*255,list=[];
+ for(const c of V.cities){const [e,n,u]=c.way,on=p=>{let hi=.12,was=dens(add(p,[u,hi]))-lev;for(let t=hi-.01;t>-.121;t-=.01){const is=dens(add(p,[u,t]))-lev;if(is>=0&&was<0)return add(p,[u,t+.01*is/(is-was)]);was=is}return null};
+  const inside=c.middle.every(x=>Math.abs(x)<.5),foot=inside&&(view?on(c.middle):c.middle);if(!foot)continue;
+  list.push({name:c.name,foot,up:u,east:e,north:n,m,built:view&&400*m>.0015?TOWERS.map(t=>({...t,foot:on(add(foot,[e,t.a*m],[n,t.b*m]))})).filter(t=>t.foot):[]})}
+ raised={key,list};return list};
+const skyline=(g,at2,B,k0,half)=>{for(const c of towers()){if(Math.abs(c.foot[2])>half)continue;const m=c.m,boxes=c.built.map(t=>({t,near:dot(t.foot,B)})).sort((a,b)=>a.near-b.near);
+  const behind=view&&hidden(add(c.foot,[c.up,.01]),B);g.globalAlpha=behind?.25:1;
+  for(const {t} of boxes){const w=t.w*m,h=t.h*m,q=(x,y,z)=>at2(add(t.foot,[c.east,x*w],[c.north,y*w],[c.up,z*h])),face=(pts,col)=>{g.fillStyle=col;g.strokeStyle='#1b2030';g.lineWidth=.5;g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.fill();if(w*k0>3)g.stroke()};
+   const x=dot(c.east,B)>0?1:-1,y=dot(c.north,B)>0?1:-1;
+   face([q(x,-1,0),q(x,1,0),q(x,1,1),q(x,-1,1)],'#c9a26b');face([q(-1,y,0),q(1,y,0),q(1,y,1),q(-1,y,1)],'#f0cf98');if(dot(c.up,B)>0)face([q(-1,-1,1),q(1,-1,1),q(1,1,1),q(-1,1,1)],'#fff3dc')}
+  const top=at2(add(c.foot,[c.up,430*m])),[x,y]=[top[0],top[1]-6];g.font='600 14px Jost,system-ui,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='#070b14';g.fillStyle='#ffd9a0';
+  g.strokeText(c.name,x,y-12);g.fillText(c.name,x,y-12);g.beginPath();g.moveTo(x-5,y-8);g.lineTo(x+5,y-8);g.lineTo(x,y);g.closePath();g.fill();g.textAlign='start';g.globalAlpha=1}};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
-const read=()=>{const p=+$('d').value,x=10**p,V=D.views[view];survey();$('fb').setAttribute('aria-pressed',wet());$('ft').textContent=wet()?`${V.drops.all.toLocaleString()} of the ${D.views[0].drops.all.toLocaleString()} drops let go in the whole box`:'';$('g').hidden=!view||wet();$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
+const read=()=>{const p=+$('d').value,x=10**p,V=D.views[view];survey();$('ko').textContent=long(kilo());$('kt').innerHTML=`1 Mpc/h is <b>${long(kilo())}</b>, so this view is <b>${long(kilo()*V.across)}</b> across and the finest bumps, taken as mountains, are <b>${long(kilo()*D.detail)}</b> wide. The tallest tower is ${Math.round(Math.max(...TOWERS.map(t=>t.h)))} m.`;$('fb').setAttribute('aria-pressed',wet());$('ft').textContent=wet()?`${V.drops.all.toLocaleString()} of the ${D.views[0].drops.all.toLocaleString()} drops let go in the whole box`:'';$('g').hidden=!view||wet();$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
  $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. <b>${pct(held)}</b> of its ground is level.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view].next?' The outlined cube is the next step in.':'');
  [...$('z').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
  [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
@@ -103,15 +125,15 @@ $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
 [...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
 $('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?v.name||mpc(v.across):'Whole box'}</button>`).join('');
 $('fb').onclick=()=>{flooded=!flooded;if(flooded)$('d').value=Math.log10(D.surface);read()};
-[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=1.25;$('s').value=i?1:.25;read();load(i)});
-$('d').value=PRE[3][1];$('d').oninput=()=>{read()};$('s').oninput=read;
+[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=D.views[i].across<.5?.5:1.25;$('s').value=i?1:.25;read();load(i)});
+$('k').value=Math.log10(D.scale);$('k').oninput=read;$('d').value=PRE[3][1];$('d').oninput=()=>{read()};$('s').oninput=read;
 const pts=new Map();let gap=0;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
 c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
 c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===1){yaw-=(e.clientX-o[0])*.008;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-o[1])*.008))}
- else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(.2,Math.min(2.5,zoom*gap/g));gap=g}draw()};
-c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(2.5,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
+ else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(.04,Math.min(2.5,zoom*gap/g));gap=g}draw()};
+c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.04,Math.min(2.5,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
 const ro=new ResizeObserver(draw);ro.observe(c);
 const tex=[];async function load(i){try{if(!tex[i]){if(D.views[i].pull)pull[i]=new Int8Array(Uint8Array.from(atob(D.views[i].pull.xyz),x=>x.charCodeAt(0)).buffer);const V=D.views[i],b=Uint8Array.from(atob(V.volume),x=>x.charCodeAt(0));
  const u=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());

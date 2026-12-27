@@ -270,6 +270,37 @@ story_sim_one_side_map:
     - how: How does a piece of filament become a map with one ground and one sky?
     - how_parent: story_sim_most_level_ground
 
+story_sim_light:
+    - description: What lights the worlds, by day or at all. The solutions can be blended.
+    - how: How is it determined where light comes from?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_light_from_voids:
+    - description: Light comes from the voids, the emptiest parts of the open space.
+    - solution:
+          value: story_sim_light
+    - how_parent: story_sim_light
+
+story_sim_light_from_ground:
+    - description: Light comes from exposed parts of the ground.
+    - solution:
+          value: story_sim_light
+    - how_parent: story_sim_light
+
+story_sim_light_placed:
+    - description: All is dark until characters place lights.
+    - solution:
+          value: story_sim_light
+    - how_parent: story_sim_light
+
+story_sim_render:
+    - description: >
+          What draws the worlds as people would see them. It has to show the
+          ground and light, and work with gravity that points a different
+          way at every place.
+    - how: How are the worlds rendered?
+    - how_parent: story_sim_density_surfaces
+
 story_sim_length_scale:
     - description: >
           How many metres in play a Mpc/h of the simulation becomes. The box
@@ -279,11 +310,21 @@ story_sim_length_scale:
     - how: How do lengths in the simulation become lengths in the virtual world?
     - how_parent: story_sim_density_surfaces
 
+story_sim_scale_true:
+    - description: >
+          The simulation's own scale: 1 Mpc/h is 4.2e19 km, as it was
+          simulated. One extreme, and an unlikely choice.
+    - solution:
+          value: story_sim_length_scale
+    - con: Light takes millions of years to cross a view, so no one ever gets anywhere.
+    - how_parent: story_sim_length_scale
+
 story_sim_scale_from_detail:
     - description: >
-          One fixed scale, set so that the finest detail in the simulation
-          is a hill or a valley: 0.25 Mpc/h becomes 10 km. The sea's view is
-          then 40 km across, a day's walk, and the whole box 1000 km.
+          The other extreme: a mountainous bump of the ground is the size of
+          an average mountain. The finest bumps, 0.25 Mpc/h, become 10 km.
+          The sea's view is then 40 km across, a day's walk, and the whole
+          box 1000 km.
     - solution:
           value: story_sim_length_scale
     - pro: The land people see and walk is the simulation's own; a generator only adds what is smaller than a hill.

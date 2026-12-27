@@ -270,6 +270,19 @@ story_sim_one_side_map:
     - how: How does a piece of filament become a map with one ground and one sky?
     - how_parent: story_sim_most_level_ground
 
+story_sim_water:
+    - description: Where water comes from, which way it runs and where it ends up, on ground cut from the density surfaces.
+    - how: How do rivers and water work?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_water_against_gravity:
+    - description: >
+          Rivers start inside the ground and flow outwards, in the
+          direction opposite gravity.
+    - solution:
+          value: story_sim_water
+    - how_parent: story_sim_water
+
 story_sim_build_choice:
     - description: What the builders put on top of the land, and where.
     - how: How is what gets built on top of the geography determined?

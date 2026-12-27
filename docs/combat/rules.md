@@ -228,6 +228,19 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     damage and no movement; if not, the change happens in full.
   - It can't undo what has already happened, and it doesn't help a strike
     through a guard.
+- **Constructor: a beam rises out of the ground** (timing set by the player,
+  2026-12-27: distances and times are borrowed from movement).
+  - Time until it appears: as for a teleport of the caster to that spot,
+    T = D·√(2m/(10·E)), m the caster's mass and D the distance to the spot. A
+    75 kg caster at 600 J: 1 m in 0.16 s, 3.5 m in 0.55 s, 7 m in 1.11 s.
+  - Then it grows. Its tip speeds up steadily from rest for as long again, T,
+    to its greatest speed, v = √(2·(10·E)/m) (12.6 m/s at 600 J), and keeps that
+    speed. By then it is D long. There is no longest length. Its length t after
+    appearing is v·t²/(2T) up to T, then D + v·(t − T).
+  - E is spent once, at the start, and covers both parts.
+  - Provisional, taken from the teleport: the spot is one the caster can see,
+    the wait doesn't show, and the caster does nothing else until it appears.
+  - Open: how hard a beam hits, and how long it stays.
 
 ## The bout of many (player and Instes, set by the player 2026-12-27)
 

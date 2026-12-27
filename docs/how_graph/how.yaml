@@ -295,19 +295,19 @@ story_sim_water_condenses:
 
 story_sim_valley_with_water:
     - description: >
-          Spread drops evenly through the open space of the one-sided map
-          and let them fall and roll. Where most collect is marked in
-          every view, and every zoom is centred on it; the closest two
-          keep it low in the view, to show its ground and the sky.
+          Let 200,000 drops go evenly through the open space of the whole
+          repeating box, let them settle, and take the place near the most
+          level ground where most of them lie. Every zoom is centred on
+          it, with up against the average gravity there.
     - how: Which part of the one-sided map is built out first?
     - how_parent: story_sim_one_side_map
 
 story_sim_water_collides:
     - description: >
-          Drops have a size (0.024 of a view's width) and are pushed apart
-          wherever they overlap, without bouncing. A pool then fills up
-          and spreads into a sea, and spills over where its shore is
-          lowest. Water that crosses the edge of the view is gone.
+          Drops have a size (0.05 Mpc/h) and are pushed apart wherever they
+          overlap, without bouncing, so a pool fills up and spreads into a
+          sea. The whole box is run at once, and it repeats, so no water
+          is lost at the edge of a view; the views show what lies in them.
     - how: How does water that collects become a sea?
     - how_parent: story_sim_water
 

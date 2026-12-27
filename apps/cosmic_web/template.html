@@ -19,15 +19,14 @@ input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px 
 </style></head><body>
 <header><h1>Surfaces of constant density</h1></header>
 <div id="w"><canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas><canvas id="x" aria-hidden="true"></canvas></div>
-<form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="f" hidden><button type="button" id="fb">Drop water</button><span id="ft"></span></div><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
+<form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="f"><button type="button" id="fb" aria-pressed="true">Water</button><span id="ft"></span></div><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
 <label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
 <label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label></form>
 <script>{
-/*WATER*/
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
 const PRE=[['Most common',Math.log10(D.common)],['Median',Math.log10(D.median)],['Average',0],['Twice average',Math.log10(2)]];
-let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false,water=null,clock=0;
+let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false,flooded=true;
 const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vol=[],pull=[];let lines=[],held=0;
 // Gravity at points spread over the surface: where it crosses between neighbouring cells, one point per small cube of space.
@@ -78,36 +77,34 @@ over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.c
  const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
  if(o.width!==w||o.height!==h){o.width=w;o.height=h}const g=o.getContext('2d');g.setTransform(w/W,0,0,h/H,0,0);g.clearRect(0,0,W,H);
  const at2=p=>[W/2+dot(R,p)*k0,H/2-dot(Up,p)*k0],nx=D.views[view].next,half=+$('s').value/2;
- if(!water)for(const a of lines){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
+ if(!wet())for(const a of lines){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
   g.globalAlpha=front?1:.3;g.strokeStyle=['#ff7d9c','#7fd6e8','#ffd9a0'][a.kind];g.lineWidth=1.2;
   g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();}
  g.globalAlpha=.8;g.strokeStyle='#ffd9a0';g.lineWidth=1.5;
  if(nx){const at3=e=>at2(nx.middle.map((m,i)=>m+e[0]*nx.sides[0][i]+e[1]*nx.sides[1][i]+e[2]*nx.sides[2][i]));g.beginPath();
   for(let x=0;x<3;x++)for(const u of [-1,1])for(const v of [-1,1]){const p=[0,0,0];p[x]=-1;p[(x+1)%3]=u;p[(x+2)%3]=v;const q=[...p];q[x]=1;g.moveTo(...at3(p));g.lineTo(...at3(q))}g.stroke()}
  // Farthest first, each at its true size, so that drops lying together close up into water.
- if(water)for(const {d} of water.drops.filter(d=>d.state!=='gone'&&Math.abs(d.p[2])<=half).map(d=>({d,near:dot(d.p,B)})).sort((a,b)=>a.near-b.near)){
-  const [x,y]=at2(d.p),wet=d.state!=='falling',[u,v]=at2([0,1,2].map(k=>d.p[k]+water.size*.62*R[k])),r=wet?Math.max(2.2,Math.hypot(u-x,v-y)):1.5;
-  g.globalAlpha=water.hidden(d.p,B)?.12:1;if(wet)g.drawImage(bead,x-r,y-r,2*r,2*r);else{g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+ if(wet()&&vol[view]){const size=D.drop/D.views[view].across/2*k0*1.2,r=Math.max(view?2:.9,size);
+  for(const {p} of water[view].filter(p=>Math.abs(p[2])<=half).map(p=>({p,near:dot(p,B)})).sort((a,b)=>a.near-b.near)){const [x,y]=at2(p);g.globalAlpha=view&&hidden(p,B)?.1:1;g.drawImage(bead,x-r,y-r,2*r,2*r)}}
  {const [x,y]=at2(D.views[view].water);g.globalAlpha=1;g.strokeStyle='#00e5ff';g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,7);g.stroke();
   g.fillStyle='#00e5ff';g.font='500 15px Jost,system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='#070b14';g.strokeText('Water pools here',x+19,y+5);g.fillText('Water pools here',x+19,y+5)}
  g.globalAlpha=1};
-const tell=()=>{const n=s=>water.drops.filter(d=>d.state===s).length,all=water.drops.length;$('ft').textContent=`${pct(n('falling')/all)} falling, ${pct(n('rolling')/all)} rolling, ${pct(n('resting')/all)} at rest, ${pct(n('gone')/all)} out of the box`;return n('falling')+n('rolling')};
 const bead=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d'),f=q.createRadialGradient(20,17,2,24,24,24);f.addColorStop(0,'#8ff1ff');f.addColorStop(.55,'#12b4dc');f.addColorStop(1,'#0a6f9e');q.fillStyle=f;q.beginPath();q.arc(24,24,24,0,7);q.fill();return c})();
-const flow=now=>{const mine=water;if(!mine)return;const steps=Math.min(3,Math.round((now-clock)/1000*60));if(steps>0){clock=now;for(let i=0;i<steps;i++)mine.step(1/60);if(!queued)over()}
- if(tell()&&now-mine.began<9e4)requestAnimationFrame(flow)};  // a brimming sea never quite holds still
-const dry=()=>{water=null;$('ft').textContent='';$('fb').textContent='Drop water';$('f').hidden=!D.views[view].name};
+// The water was let go on the ground at one density, so it is only shown there. Drops behind ground are drawn faint.
+const wet=()=>flooded&&Math.abs(10**+$('d').value-D.surface)<.05;
+const water=D.views.map(V=>{const a=new Int16Array(Uint8Array.from(atob(V.drops.xyz),x=>x.charCodeAt(0)).buffer),o=[];for(let i=0;i<a.length;i+=3)o.push([a[i]/65534,a[i+1]/65534,a[i+2]/65534]);return o});
+const hidden=(p,to)=>{const V=vol[view],n=D.views[view].grid,lev=(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255+3;for(let t=.03;t<1.8;t+=.02){let i=0;for(let k=2;k>=0;k--){const q=p[k]+to[k]*t+.5;if(q<0||q>=1)return false;i=i*n+Math.floor(q*n)}if(V[i]>lev)return true}return false};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
-const read=()=>{const p=+$('d').value,x=10**p;survey();$('g').hidden=!view;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
+const read=()=>{const p=+$('d').value,x=10**p,V=D.views[view];survey();$('fb').setAttribute('aria-pressed',wet());$('ft').textContent=wet()?`${V.drops.all.toLocaleString()} of the ${D.views[0].drops.all.toLocaleString()} drops let go in the whole box`:'';$('g').hidden=!view||wet();$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
  $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. <b>${pct(held)}</b> of its ground is level.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view].next?' The outlined cube is the next step in.':'');
  [...$('z').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
  [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
 $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
-[...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];dry();read()});
+[...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
 $('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?v.name||mpc(v.across):'Whole box'}</button>`).join('');
-$('fb').onclick=()=>{const V=D.views[view];if(!vol[view])return;const idle=!water||!water.drops.some(d=>d.state==='falling'||d.state==='rolling');
- water=makeWater(vol[view],V.grid,pull[view],V.pull.n,(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255,3000);$('fb').textContent='Drop again';clock=water.began=performance.now();draw();if(idle)requestAnimationFrame(flow)};
-[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;dry();zoom=1.25;$('s').value=i?1:.25;read();load(i)});
-$('d').value=PRE[3][1];$('d').oninput=()=>{dry();read()};$('s').oninput=read;
+$('fb').onclick=()=>{flooded=!flooded;if(flooded)$('d').value=Math.log10(D.surface);read()};
+[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=1.25;$('s').value=i?1:.25;read();load(i)});
+$('d').value=PRE[3][1];$('d').oninput=()=>{read()};$('s').oninput=read;
 const pts=new Map();let gap=0;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
 c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};

@@ -1,6 +1,6 @@
 """Build the page that shows surfaces of constant density in the simulated dark matter.
 
-    uv run --with h5py --with scipy --with matplotlib python apps/cosmic_web/build.py SNAPSHOT_DIR OUT.html
+    uv run --with h5py --with scipy --with matplotlib python apps/cosmic_web/build.py SNAPSHOT_DIR OUT.html [WATER.npy]
 
 Components
 ----------
@@ -14,6 +14,7 @@ import gzip
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +31,8 @@ SURFACE = 2.0  # times the average density: the surface of the worlds
 ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
 HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
-POOL_REACH, CLOSE_RISE = 0.05, 0.2  # widths of the view: drops this close are one pool; how far the closest zoom's middle is above the water
+POOL_REACH, CLOSE_RISE = 0.25, 0.2  # Mpc/h: drops this close count as one place; widths of the view: how far its middle is above the water in close views
+DROPS, DROP, SECONDS = 200_000, 0.05, 60  # drops of water let go in the whole box, how wide each is in Mpc/h, and for how long
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
 PULL_GRID, LINE_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
@@ -189,72 +191,67 @@ def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray |
     return centre[list(best)], float(total[best])
 
 
-def one_side(field: np.ndarray, area: np.ndarray, good: np.ndarray, inward: np.ndarray, pull: np.ndarray, box: float, place: np.ndarray, across: float) -> tuple[np.ndarray, np.ndarray]:
-    """The centre and the directions of a cube, `HALF` wide, holding one side of the piece of the worlds around `place`.
+def flood(field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float) -> np.ndarray:
+    """Where drops of water let go evenly through all the open space of the box end up (Mpc/h), one row a drop.
 
-    The side kept is the one with more level ground, of the two along the
-    line that ground faces the most, cut through the middle of the
-    piece's matter. The cube is then turned about the middle of its
-    ground, once, so that up is straight against the average gravity
-    there. Turning it again and again takes in other ground each time
-    and wanders off.
+    Run by `flood.c`, over the whole box, which repeats: no water is lost at
+    an edge. Time is sped up, so that the usual gravity on the ground is
+    1 Mpc/h per second squared.
 
     Components
     ----------
-    - how: How is one side of a filament cut out as a map?
+    - how: Where in the whole box does water collect?
     """
-    grid = len(field)
-    away = [((np.arange(grid) + 0.5) * box / grid - c + box / 2) % box - box / 2 for c in place]
-    near = np.ix_(*[np.abs(a) < across for a in away])
-    where = np.stack(np.meshgrid(*[a[np.abs(a) < across] for a in away], indexing="ij"), axis=-1)
-    outward, falls = (np.stack([component[near] for component in v], axis=-1) for v in (-inward, pull))
-    piece = (np.abs(where) < across / 2).all(axis=-1)
-    level, ground, matter = good[near] * piece, area[near], (field[near] > SURFACE) & piece
-    up = np.linalg.eigh(np.einsum("xyz,xyzi,xyzj->ij", level, outward, outward))[1][:, -1]
-    sides = [(level * (sign * (outward @ up) > 0.5)).sum() for sign in (1, -1)]
-    up = up if sides[0] >= sides[1] else -up
-    print("facing", up.round(2), "level ground each side", np.round(sides, 1))
-    height = where @ up
-    cut = np.median(height[matter])
-    kept = level * (outward @ up > 0.5) * (height > cut)
-    middle = (where * kept[..., None]).sum(axis=(0, 1, 2)) / kept.sum()
-    rise = HALF / 2 - (middle @ up - cut)  # from the ground's middle to the cube's
-    for step in range(2):
-        centre = middle + rise * up
-        side = np.eye(3)[np.abs(up).argmin()]
-        east = np.cross(side, up) / np.linalg.norm(np.cross(side, up))
-        turn = np.stack([east, np.cross(up, east), up])
-        held = ground * (np.abs((where - centre) @ turn.T) < HALF / 2).all(axis=-1)
-        mean = (falls * held[..., None]).sum(axis=(0, 1, 2)) / held.sum()
-        against = -mean / np.linalg.norm(mean)
-        print("up", up.round(3), "is off the average gravity on its ground by", np.degrees(np.arccos(against @ up)).round(1), "degrees")
-        if step == 0:
-            up = against
-    return (place + centre) % box, turn
+    strength = np.linalg.norm(pull, axis=0)
+    usual = float(np.median(strength[area > 0]))
+    with tempfile.TemporaryDirectory() as made:
+        np.stack([np.log(np.maximum(field, 1e-6) / SURFACE), *(pull / usual)], axis=-1).astype("f4").tofile(f"{made}/in")
+        subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-fno-finite-math-only", "-fopenmp", "-o", f"{made}/flood", HERE / "flood.c", "-lm"], check=True)
+        subprocess.run([f"{made}/flood", f"{made}/in", f"{made}/out", *map(str, (len(field), DROPS, SECONDS, DROP, box))], check=True)
+        return np.fromfile(f"{made}/out", "f4").reshape(-1, 4)[:, :3].astype(float) % box
 
 
-def pool(volume: str, pull: dict) -> np.ndarray:
-    """The middle of the place where most water collects in a view, in widths of the view from its centre.
-
-    The page's own water runs on it: drops start evenly through the open
-    space. The place is the drop with the most others within `POOL_REACH`,
-    averaged with them.
+def deepest(drops: np.ndarray, box: float, place: np.ndarray, within: float) -> np.ndarray:
+    """The middle of the place where most water lies, among drops in the cube `within` wide around `place`.
 
     Components
     ----------
     - how: How is the place where most water collects found?
     """
-    level = (np.log10(SURFACE) - LOG_RANGE[0]) / (LOG_RANGE[1] - LOG_RANGE[0]) * 255
-    given = {"volume": volume, "grid": ZOOM_GRID, "pull": pull["xyz"], "lattice": pull["n"], "level": level, "drops": 6000, "seconds": 45}
-    ran = subprocess.run(["node", HERE / "collect.js"], input=json.dumps(given), capture_output=True, text=True, check=True)
-    drops = json.loads(ran.stdout)
-    states = [d["state"] for d in drops]
-    print("water", {s: states.count(s) for s in sorted(set(states))})
-    landed = np.array([d["p"] for d in drops if d["state"] in ("resting", "rolling")])
-    near = cKDTree(landed).query_ball_point(landed, POOL_REACH)
-    most = max(near, key=len)
-    print("largest pool", len(most), "of", len(landed), "drops that stayed, at", landed[most].mean(axis=0).round(3))
-    return landed[most].mean(axis=0)
+    near = drops[(np.abs((drops - place + box / 2) % box - box / 2) < within / 2).all(axis=1)]
+    around = max(cKDTree(drops, boxsize=box).query_ball_point(near, POOL_REACH), key=len)
+    print("most water", len(around), "drops within", POOL_REACH, "Mpc/h; an even spread would put there", round(DROPS * 4.19 * POOL_REACH**3 / box**3, 1))
+    first = drops[around[0]]
+    return (first + ((drops[around] - first + box / 2) % box - box / 2).mean(axis=0)) % box
+
+
+def upright(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -> np.ndarray:
+    """The directions of a cube around `spot` whose up is straight against the average gravity in it.
+
+    Components
+    ----------
+    - how: Which way up is a zoom shown?
+    """
+    line = np.linspace(-across / 2, across / 2, 9)
+    where = np.stack(np.meshgrid(line, line, line, indexing="ij")).reshape(3, -1) + spot[:, None]
+    up = -np.array([map_coordinates(part, where / box * part.shape[0] - 0.5, order=1, mode="grid-wrap").mean() for part in pull])
+    up /= np.linalg.norm(up)
+    side = np.eye(3)[np.abs(up).argmin()]
+    east = np.cross(side, up) / np.linalg.norm(np.cross(side, up))
+    return np.stack([east, np.cross(up, east), up])
+
+
+def wet(drops: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray, most: int = 6000) -> dict:
+    """The drops lying in a view, at most `most` of them, in 65534ths of its width from its middle.
+
+    Components
+    ----------
+    - how: How is the water carried inside a page?
+    """
+    here = ((drops - spot + box / 2) % box - box / 2) @ turn.T / across
+    here = here[(np.abs(here) < 0.5).all(axis=1)]
+    shown = np.random.default_rng(1).permutation(here)[:most]
+    return {"all": len(here), "xyz": base64.b64encode(np.round(shown * 65534).astype("<i2").tobytes()).decode()}
 
 
 def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray = np.eye(3)) -> dict:
@@ -297,8 +294,11 @@ def packed(field: np.ndarray) -> str:
     return base64.b64encode(gzip.compress(stored.transpose(2, 1, 0).tobytes(), mtime=0)).decode()
 
 
-def main(directory: str, out: str) -> None:
-    """Measure the density, how each surface holds together, and write the page.
+def main(directory: str, out: str, kept: str | None = None) -> None:
+    """Measure the density, how each surface holds together, where water collects, and write the page.
+
+    The water takes about 4 minutes. With `kept`, a .npy file, it is saved
+    there, and read from there the next time.
 
     Components
     ----------
@@ -319,29 +319,31 @@ def main(directory: str, out: str) -> None:
     good = np.where(aligned > LEVEL, area, 0)
     place, _ = best_place(good, box, ZOOMS[1])
     print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
-    half, turn = one_side(fine, area, good, inward, pull, box, place, ZOOMS[1])
-    halved = zoomed(points, reach, box, half, HALF, turn)
-    found = pool(packed(halved), pull_around(pull, box, half, HALF, turn))
-    water = (half + found * HALF @ turn) % box
+    if kept and Path(kept).exists():
+        drops = np.load(kept)
+    else:
+        drops = flood(fine, pull, area, box)
+        if kept:
+            np.save(kept, drops)
+    water = deepest(drops, box, place, ZOOMS[1])
+    turn = upright(pull, box, water, HALF)
+    print("water", water.round(2), "is", np.linalg.norm((water - place + box / 2) % box - box / 2).round(2), "Mpc/h from the most level ground; up", turn[2].round(2))
     # Every zoom is centred on the water. The two closest keep it low in the view, so they show its ground and the sky, not the far side.
-    side = (half + (found * [1, 1, 0]) * HALF @ turn) % box
-    close = (water + CLOSE_RISE * ZOOMS[2] * turn[2]) % box
-    boxes = [(ZOOMS[0], water, turn, ""), (ZOOMS[1], water, turn, ""), (HALF, side, turn, "One side"), (ZOOMS[2], close, turn, "1 Mpc/h")]
-    again = pool(packed(zoomed(points, reach, box, side, HALF, turn)), pull_around(pull, box, side, HALF, turn))
-    print("after centring, its largest pool lies", np.linalg.norm(((side + again * HALF @ turn - water + box / 2) % box) - box / 2).round(3), "Mpc/h from the first")
+    boxes = [(across, (water + rise * across * turn[2]) % box, turn, name) for across, rise, name in
+             ((ZOOMS[0], 0, ""), (ZOOMS[1], 0, ""), (HALF, CLOSE_RISE, "One side"), (ZOOMS[2], CLOSE_RISE, "1 Mpc/h"))]
     shift = GRID // 2 - np.round(water / box * GRID).astype(int)
-    views = [{"across": box, "grid": GRID, "next": outline(water, box, np.eye(3), boxes[0][:3], box), "water": [0, 0, 0], "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
+    views = [{"across": box, "grid": GRID, "next": outline(water, box, np.eye(3), boxes[0][:3], box), "water": [0, 0, 0], "drops": wet(drops, box, water, box, np.eye(3), 12000), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
     for n, (across, centre, axes, name) in enumerate(boxes):
         part = zoomed(points, reach, box, centre, across, axes)
         views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, centre, across, axes), "name": name,
                       "next": outline(centre, across, axes, boxes[n + 1][:3], box) if n < 3 else None,
-                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"],
+                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"], "drops": wet(drops, box, centre, across, axes),
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
-            "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "views": views}
+            "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "surface": SURFACE, "drop": DROP, "views": views}
     print({k: v for k, v in data.items() if k in ("common", "median")})
-    Path(out).write_text((HERE / "template.html").read_text().replace("/*WATER*/", (HERE / "water.js").read_text()).replace("/*DATA*/", json.dumps(data)))
+    Path(out).write_text((HERE / "template.html").read_text().replace("/*DATA*/", json.dumps(data)))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

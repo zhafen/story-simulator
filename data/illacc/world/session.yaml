@@ -370,6 +370,10 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
+- character_energy:
+    binding: 996.8
+    store: 600.0
+    time: 494.0856
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -385,10 +389,6 @@ anhes:
     text: Ready. No holds barred, then — so no more standing still for either of us.
     thread: main
     type: chat
-- character_energy:
-    binding: 996.8
-    store: 300.0
-    time: 493.5213
 - collision:
     body_part: back
     damage: 503.2
@@ -1807,6 +1807,21 @@ anhes_check_in_108:
     time: 493.1022
     value: planned
 - involved_entity: anhes
+anhes_check_in_109:
+- event:
+    duration: 0.1645
+    start_time: 494.0856
+- object:
+    type: event
+- description:
+    time: 494.0856
+    value: 'anhes''s check-in 109: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 494.0856
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_11:
 - object:
     type: event
@@ -6795,23 +6810,29 @@ anhes_cord_swing_3:
 anhes_cord_swing_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 494.0856 s: the loop snaps through the air just above the sand at
+      (0, 43.5), where the player stood until 0.015 s before, and touches nothing:
+      no contact, no damage. The 300 J are spent. The cord lies out along the sand
+      to the north of Anhes, its end still in his right hand.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 494.0856
 - event:
     duration: 0.5643
     start_time: 493.5213
 - event_state:
-    time: 493.5213
-    value: planned
+    time: 494.0856
+    value: complete
+- description:
+    time: 494.0856
+    value: Anhes's cord swing at the player's leading ankle hit nothing, since the
+      player was gone from there.
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
-- description:
-    time: 493.5213
-    value: Anhes's cord swing, low at the player's leading ankle with 300 J, 12.21
-      m/s at the end, landing at world 494.0856 s.
 anhes_gathering_bench:
 - object:
     type: object
@@ -24285,8 +24306,13 @@ player_cane_swing_4:
     time: 480.7455
     value: The player's cane swing at Anhes's back from 1 m behind him.
 player_cane_swing_5:
+- involved_entity: sparring_cane
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.2119
 - event:
     duration: 0.1412
     start_time: 494.0707
@@ -29520,16 +29546,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29556,6 +29582,7 @@ simulation_clock:
 - world_clock: 490.4157
 - world_clock: 490.4595
 - world_clock: 494.07059999999996
+- world_clock: 494.2119
 - world_clock: 493.68989999999997
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

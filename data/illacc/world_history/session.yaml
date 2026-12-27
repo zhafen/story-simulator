@@ -374,6 +374,10 @@ anhes:
     binding: 1500.0
     store: 600.0
     time: 322.4948
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 324.5698
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -391,10 +395,6 @@ anhes:
     type: chat
 - character_energy:
     binding: 1500.0
-    store: 600.0
-    time: 324.5698
-- character_energy:
-    binding: 1500.0
     store: 128.4
     time: 324.5708
 - character_energy:
@@ -409,6 +409,10 @@ anhes:
     binding: 1500.0
     store: 474.5
     time: 325.2181
+- character_energy:
+    binding: 1500.0
+    store: 16.0
+    time: 325.5181
 - collision:
     body_part: back
     damage: 503.2
@@ -830,12 +834,12 @@ anhes:
     z: 0.0
 - character_energy:
     binding: 1500.0
-    store: 16.0
-    time: 325.5181
-- character_energy:
-    binding: 1500.0
     store: 426.1
     time: 325.9738
+- character_energy:
+    binding: 1500.0
+    store: 348.5
+    time: 326.0181
 - collision:
     body_part: forearm
     damage: 447.8
@@ -982,10 +986,6 @@ anhes:
     y: 1.18
     z: 0.0
 - character_energy:
-    binding: 1500.0
-    store: 348.5
-    time: 326.0181
-- character_energy:
     binding: 1052.2
     store: 443.2
     time: 326.1233
@@ -1005,6 +1005,10 @@ anhes:
     binding: 1052.2
     store: 556.9
     time: 326.3181
+- character_energy:
+    binding: 1052.2
+    store: 536.8
+    time: 326.3182
 - position:
     time: 327.4683
     x: 0.0
@@ -1116,10 +1120,6 @@ anhes:
     z: 0.0
 - character_energy:
     binding: 1052.2
-    store: 536.8
-    time: 326.3182
-- character_energy:
-    binding: 1052.2
     store: 600.0
     time: 326.3885
 - character_energy:
@@ -1190,6 +1190,10 @@ anhes:
     binding: 581.7
     store: 488.6
     time: 327.6132
+- character_energy:
+    binding: 581.7
+    store: 520.0
+    time: 327.7736
 - position:
     time: 327.7736
     x: 0.0
@@ -1213,10 +1217,6 @@ anhes:
     y: 0.0
     z: 0.0
 - character_energy:
-    binding: 581.7
-    store: 520.0
-    time: 327.7736
-- character_energy:
     binding: 510.3
     store: 600.0
     time: 328.0741
@@ -1236,6 +1236,10 @@ anhes:
     binding: 510.3
     store: 600.0
     time: 328.47
+- character_energy:
+    binding: 510.3
+    store: 546.0
+    time: 332.3404
 - position:
     time: 328.0741
     x: 0.0
@@ -1255,10 +1259,6 @@ anhes:
     type: chat
 - character_energy:
     binding: 510.3
-    store: 546.0
-    time: 332.3404
-- character_energy:
-    binding: 510.3
     store: 600.0
     time: 335.0932
 - character_energy:
@@ -1269,6 +1269,10 @@ anhes:
     binding: 1500.0
     store: 600.0
     time: 479.0932
+- character_energy:
+    binding: 996.8
+    store: 600.0
+    time: 480.8867
 - speech:
     heard_by: player owzek
     start_time: 295.6152
@@ -1283,16 +1287,16 @@ anhes:
     z: 0.0
 - character_energy:
     binding: 996.8
-    store: 600.0
-    time: 480.8867
-- character_energy:
-    binding: 996.8
     store: 533.6
     time: 480.9456
 - character_energy:
     binding: 996.8
     store: 600.0
     time: 481.0194
+- character_energy:
+    binding: 996.8
+    store: 300.0
+    time: 493.5213
 - speech:
     heard_by: player owzek
     start_time: 291.4971
@@ -1302,8 +1306,8 @@ anhes:
     type: chat
 - character_energy:
     binding: 996.8
-    store: 300.0
-    time: 493.5213
+    store: 600.0
+    time: 494.0856
 - speech:
     heard_by: player owzek
     start_time: 295.8645
@@ -2905,6 +2909,21 @@ anhes_check_in_108:
     time: 493.1022
     value: planned
 - involved_entity: anhes
+anhes_check_in_109:
+- event:
+    duration: 0.1645
+    start_time: 494.0856
+- object:
+    type: event
+- description:
+    time: 494.0856
+    value: 'anhes''s check-in 109: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 494.0856
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_11:
 - description:
     time: 81.0
@@ -9115,8 +9134,18 @@ anhes_cord_swing_3:
 anhes_cord_swing_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 494.0856 s: the loop snaps through the air just above the sand at
+      (0, 43.5), where the player stood until 0.015 s before, and touches nothing:
+      no contact, no damage. The 300 J are spent. The cord lies out along the sand
+      to the north of Anhes, its end still in his right hand.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 494.0856
+- pending_resolution:
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 494.0856
 - event:
@@ -9125,13 +9154,20 @@ anhes_cord_swing_4:
 - event_state:
     time: 493.5213
     value: planned
-- involved_entity: anhes
-- involved_entity: player
-- involved_entity: anhes_cord
 - description:
     time: 493.5213
     value: Anhes's cord swing, low at the player's leading ankle with 300 J, 12.21
       m/s at the end, landing at world 494.0856 s.
+- event_state:
+    time: 494.0856
+    value: complete
+- involved_entity: anhes
+- involved_entity: player
+- involved_entity: anhes_cord
+- description:
+    time: 494.0856
+    value: Anhes's cord swing at the player's leading ankle hit nothing, since the
+      player was gone from there.
 anhes_gathering_bench:
 - object:
     type: object
@@ -34123,8 +34159,13 @@ player_cane_swing_4:
     time: 480.7455
     value: The player's cane swing at Anhes's back from 1 m behind him.
 player_cane_swing_5:
+- involved_entity: sparring_cane
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.2119
 - event:
     duration: 0.1412
     start_time: 494.0707
@@ -40615,16 +40656,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -40651,6 +40692,7 @@ simulation_clock:
 - world_clock: 490.4157
 - world_clock: 490.4595
 - world_clock: 494.07059999999996
+- world_clock: 494.2119
 - world_clock: 493.68989999999997
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

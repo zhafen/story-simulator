@@ -214,6 +214,30 @@ story_sim_cosmic_framework:
           note: Given by the user. How it is converted into worlds is open.
     - how_parent: story_sim_build_ground
 
+story_sim_world_shapes:
+    - description: Turning the dark matter distribution into places with ground to stand on, joined to each other.
+    - how: How is the dark matter distribution converted into worlds?
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_density_surfaces:
+    - description: >
+          A surface of constant density is the ground. Denser matter is inside
+          the worlds and open space lies between them; the nodes of the web are
+          the worlds and its filaments the connections. The most common density
+          by volume, 0.15 times the average, joins everything but holds 66% of
+          space. Twice the average holds 5% and still joins 98% of the densest
+          halo regions in one piece. Drawn in docs/images/density_lines_z0.png
+          and, in three dimensions, by apps/cosmic_web.
+    - solution:
+          value: story_sim_world_shapes
+          selected: true
+          date: '2026-12-27'
+          note: Given by the user.
+    - question:
+          value: Which density is the surface of the worlds?
+          status: open
+    - how_parent: story_sim_world_shapes
+
 story_sim_build_choice:
     - description: What the builders put on top of the land, and where.
     - how: How is what gets built on top of the geography determined?

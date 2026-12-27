@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dark matter surfaces</title>
+<meta name="claude:search" content="A 3D view of surfaces of constant density in a simulated box of dark matter at redshift 0. Turn the box, change the density with a slider or preset, and cut it to a thin slab. Pale blue shells on near-black. Also: cosmic web viewer, isosurface, isodensity explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--ink:#eef4ff;--soft:#a9b9d6;--line:#2b3a58;--hot:#ffd9a0}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Jost,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+#v{flex:1 1 0;min-height:300px;width:100%;display:block;touch-action:none;cursor:grab}
+header,form{padding:12px max(5vw,16px)}header{padding-bottom:0}h1{font:500 28px/1.1 Jost,system-ui,sans-serif;margin:0}
+form{display:grid;gap:8px;max-width:900px;width:100%;margin:auto}
+#say{margin:0;min-height:2.9em}#say b{font-weight:500;color:var(--hot)}
+.p{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;color:var(--soft)}output{color:var(--ink);text-align:end}
+input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+</style></head><body>
+<header><h1>Surfaces of constant density</h1></header>
+<canvas id="v" role="img" aria-label="The surface at the chosen density, in 3D. Drag to turn it, pinch or scroll to zoom."></canvas>
+<form><p id="say" aria-live="polite"></p><div class="p" id="p"></div>
+<label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
+<label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label></form>
+<script>{
+const D=/*DATA*/;
+const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
+const PRE=[['Most common',Math.log10(D.common)],['Median',Math.log10(D.median)],['Average',0],['Twice average',Math.log10(2)]];
+let yaw=.6,pitch=.45,zoom=1.25,ready=false,queued=false;
+const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
+const at=(p,k)=>{const R=D.rows;let i=0;while(i<R.length-2&&R[i+1][0]<=p)i++;const u=Math.max(0,Math.min(1,(p-R[i][0])/(R[i+1][0]-R[i][0])));return R[i][k]+(R[i+1][k]-R[i][k])*u};
+const VS=`#version 300 es
+in vec2 a;out vec2 q;void main(){q=a;gl_Position=vec4(a,0,1);}`;
+const FS=`#version 300 es
+precision highp float;precision highp sampler3D;in vec2 q;out vec4 o;uniform sampler3D V;uniform float T,S,Z,A;uniform mat3 M;
+float f(vec3 p){return texture(V,p+.5).r;}
+void main(){vec3 e=M*vec3(q*vec2(A,1.)*.5*Z*(A<1.?1./A:1.),2.),d=M*vec3(0,0,-1),b=vec3(.5,.5,S*.5);
+ vec3 i=1./d,n=(-b-e)*i,x=(b-e)*i,lo=min(n,x),hi=max(n,x);float t0=max(max(lo.x,lo.y),lo.z),t1=min(min(hi.x,hi.y),hi.z);
+ vec3 C=vec3(.027,.043,.078);if(t1<=t0){o=vec4(C,1);return;}
+ vec3 col=vec3(0);float a=0.,h=1./190.,t=t0+1e-4,v=f(e+d*t)-T;
+ if(v>0.){col=vec3(.16,.27,.47)*.5;a=.5;}
+ for(int k=0;k<340;k++){float u=t+h;if(u>t1||a>.97)break;float w=f(e+d*u)-T;
+  if(w*v<0.){float l=t,r=u,vl=v;for(int j=0;j<4;j++){float m=.5*(l+r),g=f(e+d*m)-T;if(g*vl>0.){l=m;}else r=m;}
+   vec3 p=e+d*l;float s=.006;vec3 N=vec3(f(p+vec3(s,0,0))-f(p-vec3(s,0,0)),f(p+vec3(0,s,0))-f(p-vec3(0,s,0)),f(p+vec3(0,0,s))-f(p-vec3(0,0,s)));
+   N=normalize(-N+1e-6);if(dot(N,d)>0.)N=-N;float rim=1.-abs(dot(N,d)),L=max(0.,dot(N,normalize(M*vec3(.5,.7,.8))));
+   vec3 k2=mix(vec3(.25,.45,.8),vec3(.93,.97,1.),L*.85+.25*rim)*(1.-.45*(l-t0)/(t1-t0+.3));float al=.5+.4*rim;col+=(1.-a)*al*k2;a+=(1.-a)*al;}
+  v=w;t=u;}
+ o=vec4(col+(1.-a)*C,1);}`;
+const say=t=>{$('say').textContent=t};
+if(!gl)say('This browser can’t draw the 3D view (WebGL 2 is missing).');else{
+const mk=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,VS));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const U=n=>gl.getUniformLocation(P,n);
+const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M');
+const paint=()=>{queued=false;if(!ready)return;const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
+ gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
+const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
+const read=()=>{const p=+$('d').value,x=10**p;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=($('s').value*D.box).toFixed(1)+' Mpc/h';
+ $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`;
+ [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
+$('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
+[...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
+$('d').value=PRE[0][1];$('d').oninput=$('s').oninput=read;read();
+const pts=new Map();let gap=0;
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
+c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
+c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===1){yaw-=(e.clientX-o[0])*.008;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-o[1])*.008))}
+ else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(.2,Math.min(2.5,zoom*gap/g));gap=g}draw()};
+c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.2,Math.min(2.5,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
+const ro=new ResizeObserver(draw);ro.observe(c);
+(async()=>{const b=Uint8Array.from(atob(D.volume),x=>x.charCodeAt(0));
+ const u=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ gl.bindTexture(gl.TEXTURE_3D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,D.grid,D.grid,D.grid,0,gl.RED,gl.UNSIGNED_BYTE,u);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_WRAP_R,gl.REPEAT]])gl.texParameteri(gl.TEXTURE_3D,k,v);
+ ready=true;draw()})().catch(()=>say('The density data could not be read in this browser.'));
+}}</script></body></html>

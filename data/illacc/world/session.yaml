@@ -6076,8 +6076,24 @@ anhes_check_in_96:
       guard against strike; steel is far stiffer than a bare arm. You may act, wait
       or say something; name how much energy you use.'
 anhes_check_in_97:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - object:
     type: event
+- pending_resolution:
+    answers: '["I stay planted where my feet are and keep my back to the player, the
+      cord gathered whole in my right hand. The tally is closed and the bout is not,
+      so I answer the one thing still open.\n\n\"The fifth is written and I heard
+      the whole of it, Owzek \u2014 four held, one closed, and nothing left loose
+      on the sand. Player, the blow on my back is behind me now and the cord in my
+      hand is still whole; I am not frozen and I will not stand turned away from a
+      fight. If you mean to end this bout, name it ended; if not, come round where
+      I can see you.\"\n\nI give the cord a half-turn around my wrist, loop ready,
+      and wait.\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 481.1456
 - event:
     duration: 0.2
     start_time: 480.9456
@@ -22044,8 +22060,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 1500.0
-    store: 130.0
-    time: 480.9455
+    store: 310.0
+    time: 481.1455
 - collision:
     body_part: cane
     damage: 0.0
@@ -27446,17 +27462,38 @@ player_check_in_91:
 - event:
     duration: 0.2
     start_time: 480.9455
+- outcome:
+    progress: complete
+    value: 'World 481.1455 s: the player keeps both feet planted at (0, 43.5) and
+      stays where they are, the shield still raised on the 50 J spent at 480.9455
+      s (backed until 481.3294 s). Store 310 J, refilling. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I keep my feet planted and stay where I am.", "resolved; rows written."]'
     is_checkpoint: false
     time: 481.14549999999997
+- event_state:
+    time: 481.14549999999997
+    value: complete
 - object:
     type: event
 - description:
     time: 480.9455
     value: 'player''s check-in 91: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_92:
+- event:
+    duration: 0.2
+    start_time: 481.14549999999997
+- object:
+    type: event
+- description:
+    time: 481.14549999999997
+    value: 'player''s check-in 92: player takes in the surroundings and may act.'
 - event_state:
-    time: 480.9455
+    time: 481.14549999999997
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -27777,8 +27814,8 @@ simulation_clock:
 - world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 441.0
 - world_clock: 325.0595
+- world_clock: 441.0
 - world_clock: 480.9455
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
@@ -27804,12 +27841,13 @@ simulation_clock:
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
 - world_clock: 480.9456
-- world_clock: 330.3952
 - world_clock: 440.0
+- world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
 - world_clock: 337.0931999999998
+- world_clock: 481.1456
 - world_clock: 326.9180999999999
 - world_clock: 332.51859999999994
 - world_clock: 324.5331
@@ -27835,8 +27873,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

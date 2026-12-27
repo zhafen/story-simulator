@@ -16,3 +16,12 @@ Choices the description left open: later regions cover earlier ones (or only
 fill empty ground, by a setting); if nothing lies within the kernel, the
 starting point's geography is used alone. Each step has its own random
 streams, so changing one setting doesn't reshuffle every other draw.
+
+**Shape.** By default each step fills exactly one grid cell, all of one size
+("Cell size"), until the map is full. The other shape is round regions with a
+random radius, as described above. For cells the start, the chi-squared move and
+the choice of geography are the same; a move that lands off the map or in a taken
+cell is redrawn, and after 12 tries the empty cell nearest the last landing is
+taken. Sizes by geography and overlaps don't apply. To form landmasses rather than
+noise, cells start from a 2 km average move, a 1 km kernel and a matrix that favours
+like near like 12 times more than for round regions.

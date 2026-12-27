@@ -33,6 +33,7 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px}label.ck
 .info{margin-top:16px}
 @media(max-width:959px){.left{display:contents}.left>*{margin:0}main{gap:12px}#map{position:sticky;top:0;z-index:2;border-radius:0 0 6px 6px;box-shadow:0 0 0 6px var(--bg)}.info{margin-block:12px}}
 @media(min-width:960px){main{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}.under{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cells .rnd,body:not(.cells) .sq{display:none!important}
 </style></head><body><main>
 <div class="left">
  <h1>Flat map generator</h1>
@@ -49,20 +50,22 @@ label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px}label.ck
 <div class="right">
  <section><div class="row" style="margin:0"><select id="preset" class="grow" aria-label="Preset"></select><button id="undo">Undo</button><button id="copy">Copy settings</button></div>
   <div class="row"><label for="seed" class="dim">Seed</label><input type="number" id="seed" min="0" max="999999" style="width:120px"><span id="said" class="dim" role="status"></span></div></section>
- <section><h2>Size of a region</h2><div id="g1"></div></section>
+ <section><h2>Size of a region</h2><label for="shape" class="dim">Shape</label><select id="shape" style="width:100%"><option value="cell">Grid cells, all one size</option><option value="round">Round, with a random radius</option></select><div id="g1" class="rnd"></div><div id="g5" class="sq"></div></section>
  <section><h2>Distance to the next region</h2><div id="g2"></div></section>
  <section><h2>Looking around and filling</h2><div id="g3"></div>
-  <label for="over" class="dim">Where regions overlap</label><select id="over" style="width:100%"><option value="new">The new region covers the old</option><option value="old">The old region stays; fill only empty ground</option></select></section>
+  <label for="over" class="dim rnd">Where regions overlap</label><select id="over" class="rnd" style="width:100%"><option value="new">The new region covers the old</option><option value="old">The old region stays; fill only empty ground</option></select></section>
 </div>
 <div class="under two">
  <section style="margin:0"><h2>What appears near what</h2><p class="dim">Row: the geography nearby. Column: how strongly it calls for each new one. Only the proportions within a row matter.</p><table id="mat"></table></section>
- <section style="margin:0"><h2>Size by geography</h2><p class="dim">Multiplies the random radius, so mountains can run larger than swamps.</p><div id="g4"></div></section>
+ <section class="rnd" style="margin:0"><h2>Size by geography</h2><p class="dim">Multiplies the random radius, so mountains can run larger than swamps.</p><div id="g4"></div></section>
 </div>
 </main>
 <script>{
 const $=i=>document.getElementById(i),T=['Mountain','Water','Forest','Plains','Swamp'],COL=['#9b8f86','#3f8fb5','#3f7d4a','#c9c56a','#6d7a4c'],W=120,H=80;
 const M0=[[5,1,3,2,.2],[.5,5,1.5,2,2],[1.5,1,5,2.5,1],[1,1,2.5,5,.5],[.1,3,2,1,4]];
-const D={seed:7,n:220,rk:4,rs:1.3,dk:6,ds:1.6,h:4,cell:.5,over:'new',mul:[1.2,1.2,1,1.1,.7],M:M0};
+// Cells fill one at a time, so to form landmasses they step close, look close, and favour their own kind 12 times more than a round region does.
+const clump=M=>M.map((r,i)=>{const q=r.map((v,j)=>i===j?v:v/12),m=Math.max(...q)||1;return q.map(v=>Math.round(v/m*1000)/100)});
+const D={seed:7,n:220,rk:4,rs:1.3,dk:2,ds:1,h:1,cell:.5,over:'new',shape:'cell',cs:2,mul:[1.2,1.2,1,1.1,.7],M:clump(M0)};
 const P={'Balanced':{},
  'Archipelago':{rk:3,rs:1.1,dk:7,ds:1.9,mul:[.7,2.2,.8,.7,.5],M:[[3,4,2,1,.1],[.8,9,1,1,.6],[1,4,4,1,.5],[.5,4,2,3,.5],[.1,5,1,1,2]]},
  'Great ranges':{rk:4,rs:1.2,dk:4,ds:1.5,h:3,M:[[9,.4,1.5,.8,0],[.3,4,1.5,2,1.5],[1,.8,5,2,.6],[.6,.6,2,6,.3],[0,2,2,1,3]]},
@@ -70,8 +73,10 @@ const P={'Balanced':{},
  'No influence':{M:T.map(()=>[1,1,1,1,1])},
  'Like only near like':{M:T.map((_,i)=>T.map((_,j)=>i===j?10:.3))}};
 const SL={g1:[['rk','Degrees of freedom',1,20,1,''],['rs','Scale',.1,4,.1,' km']],g2:[['dk','Degrees of freedom',1,20,1,''],['ds','Scale',.1,6,.1,' km']],
- g3:[['h','Kernel width',.5,15,.5,' km'],['n','Regions in total',10,600,10,''],['cell','Grid spacing',.4,2,.1,' km']]};
-const clone=o=>JSON.parse(JSON.stringify(o));let S=clone(D),A=S.n,past=[],R,timer=0;
+ g3:[['h','Kernel width',.5,15,.5,' km'],['n','Regions in total',10,600,10,''],['cell','Grid spacing',.4,2,.1,' km']],g5:[['cs','Cell size',1,10,.5,' km']]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const preset=(name,shape)=>{const p=clone(P[name]);return shape==='cell'?{...clone(D),M:name==='No influence'?p.M:clump(p.M||M0)}:{...clone(D),dk:6,ds:1.6,h:4,M:clone(M0),...p,shape}};
+const same=(a,b)=>['dk','ds','h','M'].every(k=>JSON.stringify(a[k])===JSON.stringify(b[k]));let S=clone(D),A=0,past=[],R,timer=0;
 
 // Random numbers: one stream per (seed, step, purpose), so changing a setting doesn't reshuffle every other draw.
 function rng(a,b,c){let s=(Math.imul(a+1,2654435761)^Math.imul(b+1,1597334677)^Math.imul(c+1,3812015801))>>>0;
@@ -82,7 +87,8 @@ const pdf=(k,x)=>x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-k/2*Math.LN2-lg(k/2));
 function chi2(k,u){let a=0,b=k+60+10*Math.sqrt(2*k);for(let i=0;i<44;i++){const m=(a+b)/2;cdf(k,m)<u?a=m:b=m}return(a+b)/2}
 const pick=(w,u)=>{let s=w.reduce((a,b)=>a+b,0)*u;for(let i=0;i<w.length;i++){s-=w[i];if(s<0)return i}return w.reduce((a,v,i)=>v>w[a]?i:a,0)};
 
-function grid(S){const nx=Math.round(W/S.cell),ny=Math.round(H/S.cell);return{nx,ny,c:W/nx,g:new Int8Array(nx*ny).fill(-1),list:[]}}
+const sq=S=>S.shape==='cell',size=S=>sq(S)?S.cs:S.cell,total=S=>sq(S)?Math.round(W/S.cs)*Math.round(H/S.cs):S.n; // cells: one step each, until the map is full
+function grid(S){const nx=Math.round(W/size(S)),ny=Math.round(H/size(S));return{nx,ny,c:W/nx,g:new Int8Array(nx*ny).fill(-1),list:[]}}
 function paint(G,s,over){const c=G.c,x0=Math.max(0,Math.floor((s.x-s.r)/c)),x1=Math.min(G.nx-1,Math.floor((s.x+s.r)/c)),y0=Math.max(0,Math.floor((s.y-s.r)/c)),y1=Math.min(G.ny-1,Math.floor((s.y+s.r)/c));
  const put=i=>{if(G.g[i]<0){G.list.push(i);G.g[i]=s.t}else if(over==='new')G.g[i]=s.t};
  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++)if(((i+.5)*c-s.x)**2+((j+.5)*c-s.y)**2<=s.r*s.r)put(j*G.nx+i);
@@ -91,13 +97,20 @@ function around(G,x,y,h){const w=[0,0,0,0,0],c=G.c,q=3*h,k=-.5/(h*h);let all=0;
  for(let j=Math.max(0,Math.floor((y-q)/c));j<=Math.min(G.ny-1,Math.floor((y+q)/c));j++)for(let i=Math.max(0,Math.floor((x-q)/c));i<=Math.min(G.nx-1,Math.floor((x+q)/c));i++){const t=G.g[j*G.nx+i];if(t<0)continue;
   const d=((i+.5)*c-x)**2+((j+.5)*c-y)**2;if(d<=q*q){const v=Math.exp(k*d);w[t]+=v;all+=v}}
  return all?w.map(v=>v/all):null}
-function simulate(S){const G=grid(S),out=[];
- for(let n=0;n<S.n;n++){const a=rng(S.seed,n,0),b=rng(S.seed,n,1),s={};
+// Grid cells: like a round region's start and move, but redrawn until it lands in an empty cell; after 12 tries, the empty cell nearest the last landing.
+const qt={},quick=(k,u)=>{const q=qt[k]??=Array.from({length:1025},(_,i)=>chi2(k,Math.min(i/1024,.9999))),i=Math.floor(u*1024);return q[i]+(q[i+1]-q[i])*(u*1024-i)};
+function hop(G,S,s,a){let x,y,i;const at=(x,y)=>Math.min(G.ny-1,Math.floor(y/G.c))*G.nx+Math.min(G.nx-1,Math.floor(x/G.c));
+ for(let tr=0,ok=0;tr<12&&!ok;tr++){const f=G.list[Math.floor(a()*G.list.length)];s.sx=(f%G.nx+.5)*G.c;s.sy=(Math.floor(f/G.nx)+.5)*G.c;s.st=G.g[f];
+  const d=S.ds*quick(S.dk,a()),th=a()*2*Math.PI;x=s.sx+d*Math.cos(th);y=s.sy+d*Math.sin(th);i=x>=0&&x<W&&y>=0&&y<H?at(x,y):-1;ok=i>=0&&G.g[i]<0}
+ if(i<0||G.g[i]>=0){let m=1e9;for(let j=0;j<G.g.length;j++)if(G.g[j]<0){const e=((j%G.nx+.5)*G.c-x)**2+((Math.floor(j/G.nx)+.5)*G.c-y)**2;if(e<m){m=e;i=j}}}
+ s.x=(i%G.nx+.5)*G.c;s.y=(Math.floor(i/G.nx)+.5)*G.c;s.d=Math.hypot(s.x-s.sx,s.y-s.sy)}
+function simulate(S){const G=grid(S),out=[],N=total(S);
+ for(let n=0;n<N;n++){const a=rng(S.seed,n,0),b=rng(S.seed,n,1),s={};
   if(!n){s.x=a()*W;s.y=a()*H;s.p=[.2,.2,.2,.2,.2];s.t=pick(s.p,b())}
-  else{for(let tr=0;tr<60;tr++){const i=G.list[Math.floor(a()*G.list.length)];s.sx=(i%G.nx+.5)*G.c;s.sy=(Math.floor(i/G.nx)+.5)*G.c;s.st=G.g[i];s.d=S.ds*chi2(S.dk,a());const th=a()*2*Math.PI;s.x=s.sx+s.d*Math.cos(th);s.y=s.sy+s.d*Math.sin(th);if(s.x>=0&&s.x<W&&s.y>=0&&s.y<H)break;s.x=s.sx;s.y=s.sy;s.d=0}
+  else{if(sq(S))hop(G,S,s,a);else for(let tr=0;tr<60;tr++){const i=G.list[Math.floor(a()*G.list.length)];s.sx=(i%G.nx+.5)*G.c;s.sy=(Math.floor(i/G.nx)+.5)*G.c;s.st=G.g[i];s.d=S.ds*chi2(S.dk,a());const th=a()*2*Math.PI;s.x=s.sx+s.d*Math.cos(th);s.y=s.sy+s.d*Math.sin(th);if(s.x>=0&&s.x<W&&s.y>=0&&s.y<H)break;s.x=s.sx;s.y=s.sy;s.d=0}
    s.w=around(G,s.x,s.y,S.h);s.far=!s.w;if(s.far)s.w=T.map((_,i)=>+(i===s.st));
    const p=T.map((_,j)=>s.w.reduce((q,w,i)=>{const r=S.M[i].reduce((a,b)=>a+b,0);return q+w*(r?S.M[i][j]/r:.2)},0));s.p=p;s.t=pick(p,b())}
-  s.r=S.rs*S.mul[s.t]*chi2(S.rk,b());paint(G,s,S.over);out.push(s)}
+  s.r=sq(S)?0:S.rs*S.mul[s.t]*chi2(S.rk,b());paint(G,s,S.over);out.push(s)}
  return out}
 globalThis.gen={simulate,chi2,cdf,D,T};
 
@@ -107,9 +120,10 @@ function draw(){const G=grid(S);for(let i=0;i<A;i++)paint(G,R[i],S.over);
  const dpr=Math.min(2,devicePixelRatio||1),w=Math.max(200,cv.clientWidth)*dpr,k=w/W;cv.width=w;cv.height=H*k;off.width=G.nx;off.height=G.ny;
  const o=off.getContext('2d'),im=o.createImageData(G.nx,G.ny),C=COL.map(hex),E=[217,211,194];
  for(let i=0;i<G.g.length;i++){const t=G.g[i],x=i%G.nx;let c=t<0?E:C[t],f=1;const nb=[x&&i-1,x<G.nx-1&&i+1,i-G.nx,i+G.nx].filter(v=>v!==false&&v>=0&&v<G.g.length);
-  if(t===1&&nb.some(v=>G.g[v]!==1))f=1.28;else if(t>=0&&nb.some(v=>G.g[v]!==t))f=.9;
+  if(sq(S));else if(t===1&&nb.some(v=>G.g[v]!==1))f=1.28;else if(t>=0&&nb.some(v=>G.g[v]!==t))f=.9;
   im.data.set([c[0]*f,c[1]*f,c[2]*f,255],i*4)}
  o.putImageData(im,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(off,0,0,w,H*k);
+ if(sq(S)){cx.strokeStyle='#10231f22';cx.lineWidth=1;cx.beginPath();for(let i=1;i<G.nx;i++){cx.moveTo(i*w/G.nx,0);cx.lineTo(i*w/G.nx,H*k)}for(let j=1;j<G.ny;j++){cx.moveTo(0,j*H*k/G.ny);cx.lineTo(w,j*H*k/G.ny)}cx.stroke()}
  const st=2.5,r=rng(1,2,3);cx.lineWidth=Math.max(1,.16*k);cx.lineCap='round';
  for(let y=st;y<H;y+=st)for(let x=(Math.round(y/st)%2?.5:1)*st;x<W;x+=st){const px=(x+(r()-.5)*1.1),py=(y+(r()-.5)*.9),z=.8+r()*.5;
   const t=G.g[Math.min(G.ny-1,Math.max(0,Math.floor(py/G.c)))*G.nx+Math.min(G.nx-1,Math.max(0,Math.floor(px/G.c)))];if(t<0)continue;glyph(t,px*k,py*k,z*k)}
@@ -120,14 +134,14 @@ function glyph(t,x,y,z){if(t===0){poly('#6f645e',[x-z,y+z*.6],[x,y-z],[x+z,y+z*.
  else if(t===2){poly('#1f5230',[x-z*.6,y+z*.6],[x,y-z*.8],[x+z*.6,y+z*.6]);poly('#5f9f62',[x-z*.6,y+z*.6],[x,y-z*.8],[x-z*.1,y+z*.6])}
  else{cx.strokeStyle=t===3?'#97933f':'#b7c48a';cx.beginPath();for(const d of[-.35,0,.35]){cx.moveTo(x+d*z*.4,y+z*.3);cx.lineTo(x+d*z,y-z*(t===4?.5:.15))}if(t===4){cx.moveTo(x-z*.6,y+z*.4);cx.lineTo(x+z*.6,y+z*.4)}cx.stroke()}}
 function step(k){const s=R[A-1],ring=(x,y,r,c,d)=>{cx.setLineDash(d);cx.strokeStyle=c;cx.beginPath();cx.arc(x*k,y*k,Math.max(3,r*k),0,7);cx.stroke()};
- for(const[lw,c]of[[.75,'#10231f'],[.35,'#ff8a66']]){cx.lineWidth=lw*k;ring(s.x,s.y,s.r,c,[]);if(s.sx!=null){cx.beginPath();cx.moveTo(s.sx*k,s.sy*k);cx.lineTo(s.x*k,s.y*k);cx.stroke();ring(s.sx,s.sy,.5,c,[])}}
+ for(const[lw,c]of[[.75,'#10231f'],[.35,'#ff8a66']]){cx.lineWidth=lw*k;ring(s.x,s.y,s.r||S.cs/2,c,[]);if(s.sx!=null){cx.beginPath();cx.moveTo(s.sx*k,s.sy*k);cx.lineTo(s.x*k,s.y*k);cx.stroke();ring(s.sx,s.sy,.5,c,[])}}
  if(s.sx!=null){cx.lineWidth=.35*k;ring(s.x,s.y,S.h,'#fff',[k,k])}cx.setLineDash([])}
 const pc=v=>v>0&&v<.005?'<1%':Math.round(v*100)+'%',bars=(v,on)=>v.map((p,i)=>`<div class="bar${i===on?' on':''}"><span>${T[i]}</span><i style="width:${p*100}%;background:${COL[i]}"></i><b>${pc(p)}</b></div>`).join('');
 function side(G){const s=R[A-1],f=v=>v.toFixed(1),near=s.w&&s.w.map((v,i)=>[v,T[i].toLowerCase()]).filter(v=>v[0]>.005).sort((a,b)=>b[0]-a[0]).map(v=>v[1]+' '+pc(v[0])).join(', ');
- $('atv').textContent=A+' of '+S.n;$('sth').textContent=`Region ${A}: ${T[s.t].toLowerCase()}, ${f(s.r)} km radius`;
+ $('atv').textContent=A+' of '+total(S);$('sth').textContent=sq(S)?`Cell ${A}: ${T[s.t].toLowerCase()}`:`Region ${A}: ${T[s.t].toLowerCase()}, ${f(s.r)} km radius`;
  $('stp').textContent=A===1?'The first region: a random point, with every geography equally likely.':`Started from a point in ${T[s.st].toLowerCase()} and moved ${f(s.d)} km. ${s.far?`Nothing lies within the kernel there, so it uses that starting point: `:'Nearby, weighted by the kernel: '}${near}. Combined with the table, the chances were:`;
  $('stb').innerHTML=bars(s.p,s.t);const c=[0,0,0,0,0];G.list.forEach(i=>c[G.g[i]]++);$('mix').innerHTML=bars(c.map(v=>v/G.list.length),-1);
- $('cov').textContent=`${pc(G.list.length/G.g.length)} of the map is covered, by ${A} regions.`;$('back').disabled=A<2;$('fwd').disabled=A>=S.n}
+ $('cov').textContent=`${pc(G.list.length/G.g.length)} of the map is covered, by ${A} ${sq(S)?'cells':'regions'}.`;$('back').disabled=A<2;$('fwd').disabled=A>=total(S)}
 function curve(c,k,sc,x1){const w=c.width=Math.max(200,c.clientWidth)*2,h=c.height=192,g=c.getContext('2d'),n=160,v=[];for(let i=1;i<=n;i++)v.push(pdf(k,i/n*x1/sc));
  const m=Math.max(...v.slice(2)),y=q=>h-34-Math.min(1,q/m)*(h-46);g.fillStyle='#2f5a53';g.beginPath();g.moveTo(0,h-34);v.forEach((q,i)=>g.lineTo((i+1)/n*w,y(q)));g.lineTo(w,h-34);g.fill();
  const X=k*sc/x1*w;g.fillStyle='#ff8a66';g.fillRect(X-2,10,4,h-44);g.font='600 26px Overpass,sans-serif';g.fillStyle='#b3cbc2';g.fillText('0',0,h-4);g.textAlign='right';g.fillText(Math.round(x1)+' km',w,h-4);g.fillStyle='#ff8a66';g.textAlign='center';g.fillText('average '+(k*sc).toFixed(1)+' km',Math.min(w-190,Math.max(130,X)),h-4)}
@@ -135,30 +149,32 @@ function curves(){for(const[i,k,s]of[['c1',S.rk,S.rs],['c2',S.dk,S.ds]])curve($(
 
 // Controls
 const sl=(id,l,a,b,st,v)=>`<div class="sl"><label for="${id}">${l}</label><output id="${id}v"></output><input type="range" id="${id}" min="${a}" max="${b}" step="${st}"></div>`;
-for(const g in SL)$(g).innerHTML=SL[g].map(a=>sl(...a)).join('')+(g==='g3'?'':`<canvas id="${g==='g1'?'c1':'c2'}" style="height:96px;background:none" role="img" aria-label="Chi-squared curve"></canvas>`);
+for(const g in SL)$(g).innerHTML=SL[g].map(a=>sl(...a)).join('')+(g>'g2'?'':`<canvas id="${g==='g1'?'c1':'c2'}" style="height:96px;background:none" role="img" aria-label="Chi-squared curve"></canvas>`);
 $('g4').innerHTML=T.map((t,i)=>sl('mul'+i,t,.2,3,.1)).join('');
 $('mat').innerHTML='<thead><tr><th></th>'+T.map(t=>`<th scope="col" title="${t}">${t==='Mountain'?'Mtn.':t}</th>`).join('')+'</tr></thead><tbody>'+T.map((t,i)=>`<tr><th scope="row">${t}</th>`+T.map((u,j)=>`<td><input type="number" id="m${i}${j}" min="0" max="10" step="any" inputmode="decimal" aria-label="${u} near ${t}"></td>`).join('')+'</tr>').join('')+'</tbody>';
 $('preset').innerHTML='<option value="">Presets…</option>'+Object.keys(P).map(p=>`<option>${p}</option>`).join('');
 function sync(){for(const a of Object.values(SL).flat()){$(a[0]).value=S[a[0]];$(a[0]+'v').textContent=S[a[0]]+a[5]}
- S.mul.forEach((v,i)=>{$('mul'+i).value=v;$('mul'+i+'v').textContent='× '+v});$('seed').value=S.seed;$('over').value=S.over;$('at').max=S.n;$('at').value=A;$('undo').disabled=!past.length;
+ S.mul.forEach((v,i)=>{$('mul'+i).value=v;$('mul'+i+'v').textContent='× '+v});$('seed').value=S.seed;$('over').value=S.over;$('shape').value=S.shape;document.body.classList.toggle('cells',sq(S));$('n').parentElement.classList.add('rnd');$('cell').parentElement.classList.add('rnd');$('at').max=total(S);$('at').value=A;$('undo').disabled=!past.length;
  S.M.forEach((r,i)=>{const s=r.reduce((a,b)=>a+b,0);r.forEach((v,j)=>{const e=$('m'+i+j);if(document.activeElement!==e)e.value=v;e.style.background=`color-mix(in srgb,${COL[j]} ${s?Math.round(v/s*85):0}%,#0a2421)`})})}
-let raf=0;function run(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{R=simulate(S);A=Math.max(1,Math.min(A,S.n));sync();curves();draw();save()})}
+let raf=0;function run(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{R=simulate(S);A=Math.max(1,Math.min(A,total(S)));sync();curves();draw();save()})}
 function save(){try{localStorage.setItem('flatmap1',JSON.stringify({S,A}))}catch{}window.claude?.hot?.snapshot(()=>({S,A}))}
-let held='';function change(key,fn){stop();if(held!==key){past.push(clone(S));if(past.length>100)past.shift();held=key}const all=A===S.n;fn();if(all)A=S.n;run()}
+let held='';function change(key,fn){stop();if(held!==key){past.push(clone(S));if(past.length>100)past.shift();held=key}const all=A===total(S);fn();if(all)A=total(S);run()}
 addEventListener('change',()=>held='');
 function stop(){clearInterval(timer);timer=0;$('play').textContent='Play'}
-function go(n){A=Math.max(1,Math.min(S.n,n));sync();draw();save()}
+const v0=e=>e.target.value;
+function go(n){A=Math.max(1,Math.min(total(S),n));sync();draw();save()}
 document.addEventListener('input',e=>{const i=e.target.id,v=+e.target.value;if(i==='at'){stop();go(v)}
  else if(/^mul\d$/.test(i))change(i,()=>S.mul[i[3]]=v);else if(/^m\d\d$/.test(i)){if(e.target.value!==''&&v>=0)change(i,()=>S.M[i[1]][i[2]]=Math.min(10,v))}
- else if(i==='seed'){if(e.target.value!==''&&v>=0)change(i,()=>S.seed=Math.floor(v))}else if(i==='over')change(i,()=>S.over=e.target.value);else if(i in D&&e.target.type==='range')change(i,()=>S[i]=v)});
+ else if(i==='seed'){if(e.target.value!==''&&v>=0)change(i,()=>S.seed=Math.floor(v))}else if(i==='over')change(i,()=>S.over=e.target.value);else if(i==='shape')change(i,()=>{const n=Object.keys(P).find(k=>same(S,preset(k,S.shape))),q=n&&preset(n,v0(e));S={...S,shape:v0(e),...(q&&{dk:q.dk,ds:q.ds,h:q.h,M:q.M})}});else if(i in D&&e.target.type==='range')change(i,()=>S[i]=v)});
 $('mat').addEventListener('focusout',()=>setTimeout(sync));
 $('show').onchange=draw;$('back').onclick=()=>{stop();go(A-1)};$('fwd').onclick=()=>{stop();go(A+1)};
 $('reseed').onclick=()=>{held='';change('seed',()=>S.seed=Math.floor(Math.random()*1e6));held=''};
-$('play').onclick=()=>{if(timer)return stop();if(A>=S.n)A=1;$('play').textContent='Pause';timer=setInterval(()=>{if(A>=S.n)return stop();go(A+1)},90)};
-$('undo').onclick=()=>{stop();held='';const all=A===S.n;S=past.pop()||S;if(all)A=S.n;run()};
-$('preset').onchange=e=>{const p=P[e.target.value];if(p){held='';change('p',()=>S={...clone(D),...clone(p),seed:S.seed,n:S.n,cell:S.cell});held=''}e.target.value=''};
+$('play').onclick=()=>{if(timer)return stop();if(A>=total(S))A=1;$('play').textContent='Pause';timer=setInterval(()=>{if(A>=total(S))return stop();go(A+(sq(S)?Math.ceil(total(S)/220):1))},90)};
+$('undo').onclick=()=>{stop();held='';const all=A===total(S);S=past.pop()||S;if(all)A=total(S);run()};
+$('preset').onchange=e=>{const p=P[e.target.value];if(p){held='';change('p',()=>S={...preset(e.target.value,S.shape),seed:S.seed,n:S.n,cell:S.cell,shape:S.shape,cs:S.cs});held=''}e.target.value=''};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(JSON.stringify(S))}catch{ok=0}$('said').textContent=ok?'Copied. Paste it in chat to share this map.':'Copying was blocked here.'};
 const good=s=>s&&Object.keys(D).every(k=>typeof s[k]===typeof D[k])&&s.M.length===5&&s.mul.length===5;
-function start(d){let o=d;if(!good(o?.S))try{o=JSON.parse(localStorage.getItem('flatmap1'))}catch{}if(good(o?.S)){S=o.S;A=o.A||S.n}run();document.fonts?.ready.then(curves);const ro=new ResizeObserver(()=>R&&(draw(),curves()));ro.observe(cv.parentElement)}
+function start(d){const fill=o=>{if(o?.S&&!o.S.shape){past.push({...clone(D),...o.S,shape:'round'});o={S:{...clone(D),seed:o.S.seed}}}return o}; // circle settings from before cells: kept behind Undo
+ let o=fill(d);if(!good(o?.S))try{o=fill(JSON.parse(localStorage.getItem('flatmap1')))}catch{}if(good(o?.S)){S=o.S;A=o.A}A=A||total(S);run();document.fonts?.ready.then(curves);const ro=new ResizeObserver(()=>R&&(draw(),curves()));ro.observe(cv.parentElement)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }</script></body></html>

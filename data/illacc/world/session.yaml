@@ -2032,6 +2032,12 @@ anhes_check_in_112:
 - event:
     duration: 0.2306
     start_time: 494.73879999999997
+- outcome:
+    progress: complete
+    value: 'World 494.9694 s: Anhes plants his feet at (0, 42.5), squares his shoulders
+      to the player, facing south, and lets the cord fall open to its full length
+      from his right hand, ready to swing. He doesn''t follow. He is still busy with
+      his last message, so the new one he wanted to send isn''t sent. Nothing is sent.'
 - pending_resolution:
     answers: '["The cord is still in my hand, the loop half-drawn back from the shield.
       I don''t rush after him \u2014 I plant my feet, turn my shoulders square to
@@ -2041,16 +2047,32 @@ anhes_check_in_112:
       anhes in 2.6 s", "continue: anhes in 2.6 s"]'
     is_checkpoint: false
     time: 494.96939999999995
+- event_state:
+    time: 494.96939999999995
+    value: complete
 - object:
     type: event
 - description:
     time: 494.73879999999997
     value: 'anhes''s check-in 112: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_113:
+- event:
+    duration: 2.6
+    start_time: 494.96939999999995
+- object:
+    type: event
+- description:
+    time: 494.96939999999995
+    value: 'anhes''s check-in 113: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 494.73879999999997
+    time: 494.96939999999995
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_12:
 - object:
@@ -24614,6 +24636,10 @@ player_check_in_101:
 - event:
     duration: 0.2421
     start_time: 494.7389
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.981
 - object:
     type: event
 - description:
@@ -29834,8 +29860,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -29843,10 +29869,11 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
+- world_clock: 494.981
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003

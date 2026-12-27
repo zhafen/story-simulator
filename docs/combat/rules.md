@@ -240,5 +240,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - When Instes's binding energy reaches 0 J she isn't beaten: she is
   duplicated, and both copies are teleported to the edge of the sparring
   ground, ready to fight. The same happens again to any copy that is drained.
+- Both new copies come in at once, but the drained body stays lying where it
+  fell for 5 s, then vanishes. It is solid and in the way, and does nothing.
 - All copies share one mind and one check-in: a single choice moves them all.
 - It ends when the player is overwhelmed or it can't go on.

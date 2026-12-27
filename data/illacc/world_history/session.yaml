@@ -5036,6 +5036,32 @@ anhes_check_in_15:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_150:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2043
+    start_time: 579.4686000000002
+- pending_resolution:
+    answers: '["I hang the loop of gold thread back around my left wrist and look
+      toward the ground, where the two of them stand to begin.\n\n\"Nothing more from
+      me. Instes, say it back; the terms are yours to close.\""]'
+    is_checkpoint: false
+    time: 579.6729000000001
+- object:
+    type: event
+- description:
+    time: 579.4686000000002
+    value: 'anhes''s check-in 150: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 579.4686000000002
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 anhes_check_in_16:
 - object:
     type: event
@@ -11375,6 +11401,17 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 17.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 579.4686
+    text: 'Then the book opens when Instes has said it back, and my tag reads ''unbounded''
+      beside what I hang on the debt shelf. I''ve weighed this much: a copy costs
+      nothing lost, and one mind pays twice — that is a worth I can write down with
+      its reason. The rest of the terms I leave to the two of you, since they are
+      yours to settle, not mine.'
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek anhes dolris instes
     start_time: 335.2815
     text: 'The pause is written on my side too — the bout''s entry stays open, and
@@ -17538,6 +17575,15 @@ dolris_check_in_93:
 - event:
     duration: 8.1
     start_time: 571.3686000000001
+- outcome:
+    progress: complete
+    value: 'World 579.4686 s: Dolris sets her feet, the balance still in her right
+      hand, the pans level, and turns her eyes to Instes. Says in the main thread
+      (proximity text chat, 20 m): "Then the book opens when Instes has said it back,
+      and my tag reads ''unbounded'' beside what I hang on the debt shelf. I''ve weighed
+      this much: a copy costs nothing lost, and one mind pays twice — that is a worth
+      I can write down with its reason. The rest of the terms I leave to the two of
+      you, since they are yours to settle, not mine." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I set my feet and keep the balance still in my right hand, the pans
       level.\n\n\"Then the book opens when Instes has said it back,\" I say, and my
@@ -17547,18 +17593,53 @@ dolris_check_in_93:
       terms I leave to the two of you, since they are yours to settle, not mine.\""]'
     is_checkpoint: false
     time: 579.4686000000002
+- pending_resolution:
+    answers: '["I set my feet and keep the balance still in my right hand, the pans
+      level.\n\n\"Then the book opens when Instes has said it back,\" I say, and my
+      eyes go to her, \"and my tag reads ''unbounded'' beside what I hang on the debt
+      shelf. I''ve weighed this much: a copy costs nothing lost, and one mind pays
+      twice \u2014 that is a worth I can write down with its reason. The rest of the
+      terms I leave to the two of you, since they are yours to settle, not mine.\"",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 579.4686000000002
+- event_state:
+    time: 571.3686000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 571.3686000000001
     value: 'dolris''s check-in 93: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 571.3686000000001
-    value: planned
+    time: 579.4686000000002
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_94:
+- check_in_attention:
+    in_sight: anhes instes owzek player
+    seen: true
+- event:
+    duration: 0.1927
+    start_time: 579.4686000000002
+- event_state:
+    time: 579.4686000000002
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
+- description:
+    time: 579.4686000000002
+    value: 'dolris''s check-in 94: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 579.6613000000001
+    value: complete
+- involved_entity: dolris
 dolris_cot:
 - description:
     time: 0.0
@@ -20800,6 +20881,22 @@ instes_check_in_128:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_129:
+- event:
+    duration: 0.2103
+    start_time: 579.4686000000002
+- object:
+    type: event
+- description:
+    time: 579.4686000000002
+    value: 'instes''s check-in 129: instes takes in the surroundings and may act.'
+- event_state:
+    time: 579.4686000000002
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_13:
 - object:
     type: event
@@ -29443,6 +29540,22 @@ owzek_check_in_130:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_131:
+- event:
+    duration: 0.2399
+    start_time: 579.4686000000002
+- object:
+    type: event
+- description:
+    time: 579.4686000000002
+    value: 'owzek''s check-in 131: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 579.4686000000002
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 owzek_check_in_14:
 - object:
     type: event
@@ -46483,12 +46596,14 @@ simulation_clock:
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
+- world_clock: 579.6613000000001
 - world_clock: 547.2659
 - world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063
 - world_clock: 558.2252
+- world_clock: 579.6729000000001
 - world_clock: 556.9808
 - world_clock: 547.0808
 - world_clock: 522.277

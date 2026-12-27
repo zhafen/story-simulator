@@ -559,7 +559,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     start = float(world[host]["event"]["start_time"])
     raw = raw_rows(save_dir / "world_history")
     history, _ = split_retracted(raw, save_dir)
-    now = world_now(raw)
+    now = world_now(history)  # a pause taken back hasn't happened
     # Only the times of a cast or push go in the page, up to now: never what it is or where it goes.
     magic, _ = split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)
     fighters = []
@@ -926,7 +926,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                     d = row["description"]
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
     raw = raw_rows(save_dir / "world_history")
-    kept, now = split_retracted(raw, save_dir)[0], world_now(raw)
+    kept = split_retracted(raw, save_dir)[0]
+    now = world_now(kept)
     for a, c in world.items():  # a move under way shows as far as it has got
         ahead = now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3
         flying = c.get("position") and any(float((c.get("velocity") or {}).get(k) or 0) for k in "xyz") and (c.get("object") or {}).get("type") == "object"
@@ -1026,7 +1027,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     - how_parent: scripts.build_world_viewer.build
     """
     raw = raw_rows(save_dir / "world_history")
-    now = world_now(raw)
+    now = world_now(split_retracted(raw, save_dir)[0])  # a pause taken back hasn't happened
     history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in happened(part, now).items()}
                      for part in split_retracted(raw, save_dir))
     collapse = current_value_types(raw_rows(save_dir / "world"), history)

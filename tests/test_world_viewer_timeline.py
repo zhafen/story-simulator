@@ -428,6 +428,16 @@ def test_the_page_leaves_out_what_is_still_ahead_of_the_world():
     assert [r for r in seen["ann"]] == [history["ann"][0], history["ann"][2]]
 
 
+def test_after_a_rewind_the_world_is_back_at_the_pause_still_in_force(tmp_path):
+    from build_world_viewer import split_retracted, world_now
+
+    pause = lambda t: {"pending_resolution": {"answers": "[]", "time": t}}
+    history = {"ann_check_in_1": [pause(10.0)], "ann_check_in_2": [pause(12.0)]}
+    (tmp_path / "retracted.json").write_text(json.dumps(
+        [{"alias": "ann_check_in_2", "component": "pending_resolution", "fields": {"answers": "[]", "time": 12.0}, "n": 0}]))
+    assert world_now(split_retracted(history, tmp_path)[0]) == 10.0
+
+
 def test_a_hidden_event_interrupted_before_it_showed_is_never_named():
     from build_world_viewer import happened
 

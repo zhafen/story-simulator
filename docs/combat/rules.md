@@ -257,12 +257,21 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - Another's body, or something another holds: 5·E, and first a pure-energy
     contest, E / (E + E_opposing).
   - E is spent once, at the start. The caster may walk and use their hands
-    meanwhile, but moves one thing at a time.
+    meanwhile, and can move several things at once, each with its own E out of
+    the one store.
+  - No longest distance, as with a teleport. A thing that hits nothing stops
+    where it was sent; sending it on, or back, is a new push with its own E.
+    It floats there until then, at no cost (provisional).
 
 ## Minimal enemies (set by the player, 2026-12-27)
 Enemies have no personality and no history: only their body, what they carry,
 their magic, what they see now, and that the player character is in front of them
-and is an enemy. They don't talk. The gods stand at the edge of the combat ground
+and is an enemy. They don't talk. Each has a weapon (set by the player, 2026-12-27): for movers, two
+steel balls of 1 kg (6.2 cm across; size and steel are the world soul's), which
+they move by their magic, at the rate anything of that mass moves, with the
+tenfold work of a specialty. From 6 m a ball lands in 0.27 s at 100 J and 0.11 s
+at 600 J; at 600 J a free 75 kg body absorbs about 5300 J, at 100 J about 890 J.
+The gods stand at the edge of the combat ground
 and take no turns while the fight lasts.
 
 ## The bout of many (player and Instes, set by the player 2026-12-27)

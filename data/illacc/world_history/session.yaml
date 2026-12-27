@@ -15278,6 +15278,15 @@ instes:
     assigned yet. The name is a blend of two random tokenizer words: instituciones
     (Spanish, "institutions") and termites.'
 - speech:
+    duration: 8.2222
+    heard_by: player owzek anhes dolris instes
+    start_time: 490.451
+    text: No holds barred answers the question plainly enough. Player, if you mean
+      it, get round him and swing — the frame I build by taking the old swing as it
+      comes.
+    thread: main
+    type: chat
+- speech:
     duration: 3.7778
     heard_by: player owzek anhes dolris instes
     start_time: 481.5197
@@ -21337,6 +21346,13 @@ instes_check_in_88:
 - event:
     duration: 0.2166
     start_time: 490.2344
+- outcome:
+    progress: complete
+    value: 'World 490.451 s: Instes stays at the south edge, the trowel slack in her
+      right hand, watching the player and Anhes. Starts saying in the main thread
+      (proximity text chat, 20 m): "No holds barred answers the question plainly enough.
+      Player, if you mean it, get round him and swing — the frame I build by taking
+      the old swing as it comes." Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, trowel slack in my right hand,
       and watch the two on the sand.\n\n\"No holds barred answers the question plainly
@@ -21344,14 +21360,24 @@ instes_check_in_88:
       by taking the old swing as it comes.\""]'
     is_checkpoint: false
     time: 490.451
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, trowel slack in my right hand,
+      and watch the two on the sand.\n\n\"No holds barred answers the question plainly
+      enough. Player, if you mean it, get round him and swing \u2014 the frame I build
+      by taking the old swing as it comes.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 490.451
+- event_state:
+    time: 481.34549999999996
+    value: planned
 - object:
     type: event
 - description:
     time: 481.34549999999996
     value: 'instes''s check-in 88: instes takes in the surroundings and may act.'
 - event_state:
-    time: 481.34549999999996
-    value: planned
+    time: 490.451
+    value: complete
 - involved_entity: instes
 instes_check_in_89:
 - check_in_attention:
@@ -21508,9 +21534,19 @@ instes_check_in_90:
     value: complete
 - involved_entity: instes
 instes_check_in_91:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 1.0
     start_time: 489.72299999999996
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, trowel loose in my right hand,
+      and watch the sand between the two of them.\n\n\"Frame''s standing, Player.
+      No holds barred means you close the gap yourself.\""]'
+    is_checkpoint: false
+    time: 490.72299999999996
 - object:
     type: event
 - description:
@@ -29952,17 +29988,26 @@ owzek_check_in_9:
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_90:
+- check_in_attention:
+    in_sight: anhes dolris instes player
+    seen: true
 - event:
     duration: 0.2251
     start_time: 490.2344
+- event_state:
+    time: 481.34549999999996
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: owzek carries on; nothing new reached them.
 - description:
     time: 481.34549999999996
     value: 'owzek''s check-in 90: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 481.34549999999996
-    value: planned
+    time: 490.4595
+    value: complete
 - involved_entity: owzek
 owzek_check_in_91:
 - check_in_attention:
@@ -39885,6 +39930,7 @@ simulation_clock:
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 485.47799999999995
+- world_clock: 490.72299999999996
 - world_clock: 486.78970000000004
 - world_clock: 489.7281
 - world_clock: 481.5072
@@ -39892,6 +39938,7 @@ simulation_clock:
 - world_clock: 485.46700000000004
 - world_clock: 481.3456
 - world_clock: 490.4157
+- world_clock: 490.4595
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 332.34039999999993

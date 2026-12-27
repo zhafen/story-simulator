@@ -17,6 +17,7 @@ Components
 from __future__ import annotations
 
 import math
+import re
 
 from story_simulator import character
 
@@ -29,9 +30,12 @@ LOOSE_RANGE_M, LOOSE_SHOWN = 20.0, 8
 # docs/combat/rules.md, "Magic", in one line per specialty; any other shows its own description.
 MAGIC = {
     "mover": (
-        "Mover: you push one thing at a time through the air, any loose thing you can see or your own body. Energy E counts "
-        "ten times: a thing of mass m (kg) covers D metres in D*sqrt(2m/(10E)) s and hits with up to 10E joules (1 kg, 3 m, "
-        "600 J: 0.055 s). On another's body, or what they hold, it counts five times, and they can resist."
+        "Mover: you push things through the air, any loose thing you can see or your own body, several at once if you like, "
+        "each with its own energy out of your one store. Energy E counts ten times: a thing of mass m (kg) covers the D metres "
+        "from where it is to where you send it in D*sqrt(2m/(10E)) s, however far, and hits with up to 10E joules (1 kg, 6 m: "
+        "0.27 s at 100 J, 0.11 s at 600 J). If it hits nothing it stops where you sent it and floats there; sending it on, or "
+        "back, is a new push. You can walk and use your hands meanwhile. On another's body, or what they hold, energy counts "
+        "five times, and they can resist."
     ),
     "teleporter": (
         "Teleporter: you, or one whole thing you touch, vanish and appear at an empty spot you can see, D metres away, "
@@ -101,7 +105,7 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     ----------
     - how: How is a fighter told what it can do?
     """
-    masses = _masses(registrar)
+    masses, balls = _masses(registrar), _own_balls(registrar, who)
     lines = [f"Your body: {masses.get(who, BODY_KG):g} kg."]
     if (left := energy(registrar, who, now)) is not None:
         lines[0] += (
@@ -111,6 +115,8 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     held = [r for r in character._rows(registrar, "equipment") if who in str(r.get("equipped_to") or "").split()]
     strikes = []
     for row in sorted(held, key=lambda r: r["alias"]):
+        if row["alias"] in balls:
+            continue
         if row.get("distance") is None:
             strikes.append(f"{row['alias']} (to guard with)")
         elif row["alias"] != "unarmed":
@@ -119,6 +125,8 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
         f"You hold: {', '.join(strikes)}." if strikes
         else f"You hold nothing: a bare strike reaches {BARE_REACH_M:g} m and moves about 4 kg."
     )
+    if balls:
+        lines.append(f"Your weapon, moved by your magic alone: {' and '.join(balls)}.")
     lines.append(
         "A strike of m kg and energy E lands after reach*sqrt(2m/E) s. A step of energy E adds sqrt(2E/m) m/s to your body."
     )
@@ -126,6 +134,49 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     if magic:
         said = next((str(r.get("value")) for r in character._rows(registrar, "description", magic)), magic)
         lines.append("Your magic. " + MAGIC.get(magic.rsplit("_archetype_", 1)[-1], said))
+    return lines
+
+
+def _gone(registrar) -> set[str]:
+    """Things cleared from the world: their current `dimensions` row gives no size.
+
+    Components
+    ----------
+    - how: How is a thing that was cleared away told from one still there?
+    """
+    return {r["alias"] for r in character._rows(registrar, "dimensions") if not any(axis in r for axis in ("x", "y", "z"))}
+
+
+_BALL = re.compile(r"_ball_\d+$")
+
+
+def _own_balls(registrar, who: str) -> list[str]:
+    """The balls that are `who`'s weapon: entities named `<who>_ball_<n>` with a position.
+
+    Components
+    ----------
+    - how: How is a fighter told what it can do?
+    """
+    return sorted(a for a in character._positions(registrar).keys() - _gone(registrar) if _BALL.sub("", a) == who and _BALL.search(a))
+
+
+def _things(registrar, now: float, aliases: list[str]) -> list[str]:
+    """A line per thing: its mass, material, where it is by `now` and how fast it moves.
+
+    Components
+    ----------
+    - how: How is a fighter told what there is to swing or throw?
+    """
+    masses, positions, motion = _masses(registrar), character._positions(registrar), character._ground_motion(registrar, now)
+    made = {r["alias"]: str(r.get("value")) for r in character._rows(registrar, "made_of")}
+    lines = []
+    for a in aliases:
+        x, y, z = positions[a]
+        vx, vy, elapsed = motion.get(a, (0.0, 0.0, 0.0))
+        lines.append(
+            f"- {a}: {masses.get(a, 1.0):g} kg{' of ' + made[a] if a in made else ''}, at x {x + vx * elapsed:.2f}, "
+            f"y {y + vy * elapsed:.2f}, z {z:.2f}" + (f", moving at {math.hypot(vx, vy):.1f} m/s" if a in motion else "")
+        )
     return lines
 
 
@@ -154,7 +205,7 @@ def under_way(registrar, who: str, now: float) -> list[tuple[str, float, str, bo
 
 
 def _loose_things(registrar, here: tuple, positions: dict) -> list[str]:
-    """The nearest things with a mass that nobody holds, a line each.
+    """The nearest things with a mass that nobody holds, still there; a fighter's own ball isn't loose.
 
     Components
     ----------
@@ -162,14 +213,13 @@ def _loose_things(registrar, here: tuple, positions: dict) -> list[str]:
     """
     masses, types = _masses(registrar), {r["alias"]: r.get("type") for r in character._rows(registrar, "object")}
     held = {r["alias"] for r in character._rows(registrar, "equipment") if str(r.get("equipped_to") or "").strip()}
+    gone = _gone(registrar)
     near = sorted(
         (math.dist(here, positions[a]), a) for a in masses
-        if a in positions and a not in held and types.get(a) not in character._CHARACTER_TYPES
+        if a in positions and a not in held and a not in gone and types.get(a) not in character._CHARACTER_TYPES
+        and not (_BALL.search(a) and _BALL.sub("", a) in types)
     )
-    return [
-        f"- {a}: {masses[a]:g} kg, {d:.1f} m away, at x {positions[a][0]:.2f}, y {positions[a][1]:.2f}"
-        for d, a in near[:LOOSE_SHOWN] if d <= LOOSE_RANGE_M
-    ]
+    return [a for d, a in near[:LOOSE_SHOWN] if d <= LOOSE_RANGE_M]
 
 
 def seen_news(registrar, who: str, within) -> list[str]:
@@ -214,6 +264,8 @@ def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
     if moment and "takes in the surroundings and may act" not in moment:
         lines.append(f"This moment: {character._undrawn(moment.strip())}")
     lines.append("In sight:\n" + ("\n".join(character._seen_lines(registrar, who, now, positions)) or "- nobody"))
+    if balls := _own_balls(registrar, who):
+        lines.append("Your balls:\n" + "\n".join(_things(registrar, now, balls)))
     running = under_way(registrar, who, now)
     for own, title in ((False, "Under way, involving you"), (True, "What you are still doing")):
         if told := [f"- since t {start:g} s: {text}" for _, start, text, mine in running if mine == own]:
@@ -221,14 +273,15 @@ def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
     if felt := character._contact_lines(registrar, who, now):
         lines.append("Last contact:\n" + felt[-1])
     if here is not None and (loose := _loose_things(registrar, here, positions)):
-        lines.append("Loose things in sight:\n" + "\n".join(loose))
+        lines.append("Loose things in sight:\n" + "\n".join(_things(registrar, now, loose)))
     return (
         f"You are {who}, a fighter. The player character is in front of you and is an enemy.\n\n"
         + "\n".join(_body_lines(registrar, who, now)) + "\n\nWhat you perceive:\n" + "\n".join(lines) + "\n\n"
         "Fight to win: aim where it will tell, and if what you tried did nothing, try something else. "
         "Others' choices for this same instant are not visible to you yet.\n\n"
-        "Answer with one action and nothing else, in one or two short sentences: what you do, at whom or to what spot "
-        "(x, y), and how many joules it spends, no more than your store holds. Guarding, dodging, stepping and waiting are "
+        "Answer with one action and nothing else, in one to three short sentences: what you do, at whom or to what spot "
+        "(x, y), and how many joules it spends, no more than your store holds. Pushing several things at the same moment is one action: "
+        "say where each goes and give each its own joules. Guarding, dodging, stepping and waiting are "
         "actions too; waiting spends nothing. You don't speak. You will be asked again when something you see changes, when "
         "you are hit, and when your action ends. To act again sooner with nothing new, end with a line "
         f"'continue: {who} in <seconds> s'."

@@ -52,6 +52,25 @@ stone:
         type: thing
     - mass: 1.0
     - position: {x: 2.0, y: 0.0, z: 0.0, time: 0.0}
+cleared_stone:
+    - mass: 1.0
+    - position: {x: 1.0, y: 0.0, z: 0.0, time: 0.0}
+    - dimensions: {x: 0.1, y: 0.1, z: 0.1, time: 0.0}
+    - dimensions: {time: 9.0}
+enemy_1_ball_1:
+    - object:
+        type: weapon
+    - made_of: steel
+    - equipment: {equipped_to: enemy_1, time: 0.0}
+    - mass: 1.0
+    - position: {x: 0.5, y: 0.0, z: 1.0, time: 9.5}
+    - velocity: {x: 2.0, y: 0.0, z: 0.0, time: 9.5}
+enemy_2_ball_1:
+    - mass: 1.0
+    - position: {x: 0.7, y: 0.0, z: 1.0, time: 9.5}
+enemy_2:
+    - object:
+        type: enemy
 player_swing:
     - object:
         type: event
@@ -120,10 +139,13 @@ def test_an_enemy_prompt_is_only_its_body_and_what_it_sees(registrar):
     for part in (
         "You are enemy_1", "The player character is in front of you and is an enemy.", "store holds 300 J", "Mover:",
         "player: 4.0 m away, at x 0.00, y 4.00, moving at 2.0 m/s, toward you", "cane swings at enemy_1's arm",
-        "stone: 1 kg, 2.0 m away", "how many joules", "continue: enemy_1 in <seconds> s",
+        "Loose things in sight:\n- stone: 1 kg, at x 2.00, y 0.00, z 0.00\n",
+        "Your weapon, moved by your magic alone: enemy_1_ball_1.", "You hold nothing",
+        "Your balls:\n- enemy_1_ball_1: 1 kg of steel, at x 1.50, y 0.00, z 1.00, moving at 2.0 m/s", "several at once",
+        "floats there", "how many joules", "continue: enemy_1 in <seconds> s",
     ):
         assert part in prompt, part
-    for part in ("mountains", "are you ready", "owzek", "god", "Hidden charge", "chat"):
+    for part in ("mountains", "are you ready", "owzek", "god", "Hidden charge", "chat", "enemy_2_ball_1", "cleared_stone"):
         assert part not in prompt, part
 
 
@@ -164,11 +186,11 @@ def test_who_plays_whom_is_kept_in_the_save(registrar):
     """
     session = MagicMock()
     character.configure(session, ["owzek"])
-    assert character.model_characters(session, registrar) == ["enemy_1"]
+    assert character.model_characters(session, registrar) == ["enemy_1", "enemy_2"]
     assert character.sitting_out(registrar) == {"owzek"}
     _write(registrar, "owzek:\n    - played_by: {value: model, time: 5.0}\nenemy_1:\n    - played_by: {value: host, time: 5.0}\n"
            "player:\n    - played_by: {value: nobody, time: 5.0}\n")
-    assert character.model_characters(session, registrar) == ["owzek"]
+    assert character.model_characters(session, registrar) == ["owzek", "enemy_2"]
     assert character.sitting_out(registrar) == set()
 
 

@@ -13978,20 +13978,34 @@ dolris_check_in_54:
 - event:
     duration: 0.2489
     start_time: 486.58910000000003
+- outcome:
+    progress: complete
+    value: 'World 486.838 s: Dolris shifts her weight from one foot to the other,
+      the balance low at her hip, and watches the player and Anhes without turning
+      her head. Nothing is sent.'
 - pending_resolution:
     answers: '["I shift my weight from one slate boot to the other, keeping the balance
       low at my hip, and watch the two of them on the sand without turning my head.\n\ncontinue:
       dolris in 6.3 s"]'
     is_checkpoint: false
     time: 486.838
+- pending_resolution:
+    answers: '["I shift my weight from one slate boot to the other, keeping the balance
+      low at my hip, and watch the two of them on the sand without turning my head.\n\ncontinue:
+      dolris in 6.3 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 486.838
+- event_state:
+    time: 481.47799999999995
+    value: planned
 - object:
     type: event
 - description:
     time: 481.47799999999995
     value: 'dolris''s check-in 54: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 481.47799999999995
-    value: planned
+    time: 486.838
+    value: complete
 - involved_entity: dolris
 dolris_check_in_55:
 - check_in_attention:
@@ -14060,6 +14074,22 @@ dolris_check_in_57:
     time: 486.67799999999994
     value: planned
 - involved_entity: dolris
+dolris_check_in_58:
+- event:
+    duration: 6.3
+    start_time: 486.838
+- object:
+    type: event
+- description:
+    time: 486.838
+    value: 'dolris''s check-in 58: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 486.838
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_6:
 - object:
     type: event
@@ -21195,9 +21225,19 @@ instes_check_in_9:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_90:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.1561
     start_time: 489.5669
+- pending_resolution:
+    answers: '["I stay at the south edge of the sparring ground, trowel resting against
+      my hip, and keep my eyes on the sand between the player and Anhes. Nothing of
+      mine waits on it, so I hold my tongue.\n\ncontinue: instes in 1 s"]'
+    is_checkpoint: false
+    time: 489.72299999999996
 - object:
     type: event
 - description:
@@ -39449,6 +39489,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 489.72299999999996
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003

@@ -371,6 +371,15 @@ allsides_spell_water_sculptor_water_laser:
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
 - collision:
+    body_part: chest
+    damage: 456.6
+    energy: 600.0
+    other: player
+    time: 495.1222
+    x: 0.0
+    y: 42.5
+    z: 1.2
+- collision:
     body_part: back
     damage: 503.2
     energy: 600.0
@@ -379,11 +388,6 @@ anhes:
     x: 0.0
     y: 42.42
     z: 1.2
-- position:
-    time: 494.2501
-    x: 0.0
-    y: 42.5
-    z: 0.0
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -399,15 +403,20 @@ anhes:
     text: Ready. No holds barred, then — so no more standing still for either of us.
     thread: main
     type: chat
-- velocity:
-    time: 494.2501
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
-    binding: 493.6
-    store: 134.0
-    time: 494.2501
+    binding: 37.0
+    store: 600.0
+    time: 495.1222
+- position:
+    time: 495.1222
+    x: 0.0
+    y: 42.5
+    z: 0.0
+- velocity:
+    time: 495.1222
+    x: 0.0
+    y: 1.27
+    z: 0.0
 - collision:
     body_part: back
     damage: 503.2
@@ -2073,6 +2082,21 @@ anhes_check_in_113:
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
+    wake: true
+anhes_check_in_114:
+- event:
+    duration: 0.1849
+    start_time: 495.1222
+- object:
+    type: event
+- description:
+    time: 495.1222
+    value: 'anhes''s check-in 114: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 495.1222
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
     wake: true
 anhes_check_in_12:
 - object:
@@ -23816,10 +23840,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1500.0
-    store: 0.0
-    time: 494.981
 - collision:
     body_part: shield
     damage: 0.0
@@ -23838,6 +23858,15 @@ player:
     x: 0.0
     y: 42.42
     z: 1.2
+- collision:
+    body_part: cane
+    damage: 0.0
+    energy: 600.0
+    other: anhes
+    time: 495.1222
+    x: 0.0
+    y: 42.5
+    z: 1.2
 - speech:
     duration: 0.4444
     heard_by: player owzek anhes dolris instes
@@ -23854,15 +23883,19 @@ player:
     thread: main
     type: chat
 - position:
-    time: 494.7388
+    time: 495.1222
     x: 0.0
-    y: 42.0
+    y: 41.735
     z: 1.0
 - velocity:
-    time: 494.7388
+    time: 495.1222
     x: 0.0
     y: -0.69
     z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 127.1
+    time: 495.1222
 - collision:
     body_part: cane
     damage: 0.0
@@ -24545,22 +24578,35 @@ player_cane_swing_5:
 player_cane_swing_6:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 495.1222 s: the cane lands on Anhes''s chest. He was planted with
+      the cord hanging open and had no time to react, so there is no guard and no
+      contest. Closing speed 13.97 m/s (cane 14.66 - the player''s own slide away,
+      0.69), moving mass 5.58 kg against 75 kg: W_c = 506.8 J. Anhes absorbs 456.6
+      J (binding 493.6 -> 37.0 J); the steel absorbs 1.4 J. The impulse, 95.1 N s,
+      sends him north at 1.27 m/s, away from the player. He keeps hold of the cord;
+      the cane rebounds.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 495.1222
 - event:
     duration: 0.1412
     start_time: 494.981
 - event_state:
-    time: 494.981
-    value: planned
+    time: 495.1222
+    value: complete
+- description:
+    time: 495.1222
+    value: 'The player''s cane hit Anhes square on the chest before he could react
+      and took 456.6 J: he has 37.0 J of binding energy left. It sent him sliding
+      north, away from the player, still holding the cord. The player is about 0.76
+      m south of him, facing him, sliding slowly backward with shield and cane in
+      hand.'
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: sparring_cane
-- description:
-    time: 494.981
-    value: The player's cane swing at Anhes's body, from in front of him.
 player_check_in_1:
 - object:
     type: event
@@ -24681,6 +24727,10 @@ player_check_in_102:
 - event:
     duration: 0.1413
     start_time: 494.981
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 495.1223
 - object:
     type: event
 - description:
@@ -29904,8 +29954,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -29914,8 +29964,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -29948,6 +29998,7 @@ simulation_clock:
 - world_clock: 494.4396
 - world_clock: 490.4157
 - world_clock: 490.4595
+- world_clock: 495.1223
 - world_clock: 494.07059999999996
 - world_clock: 494.2119
 - world_clock: 493.68989999999997

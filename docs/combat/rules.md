@@ -205,14 +205,19 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   Channeling shows the same glow: a mover's push has no cast, since the thing
   moves at once, but the mover glows from the push until the thing reaches the
   point it was sent to, or hits something first. Once it coasts, the glow stops.
+- **A cast can be broken off** (set by the player, 2026-12-27). A caster can't act
+  alongside a cast, but at a check-in may break it off. The energy put into it is
+  lost, nothing of it comes back; the glow ends, and they can act at once with
+  what the store holds by then. A caster still has check-ins: as at any other
+  time, something new they can perceive gives them one, after their reaction time.
 - **Teleporter: something vanishes and appears elsewhere.**
   - Time: T = D·√(2m/(10·E)), the strike rule with the specialty's factor; m is
     the mass of everything that goes. There is no longest distance. The caster
     with cane and shield (80 kg) at 600 J: 1 m in 0.16 s, 2 m in 0.33 s, 6 m in
     0.98 s, 10 m in 1.63 s.
   - E is spent at the start, and the store refills meanwhile. Until T is up it
-    stays where it is and can be hit, and the caster does nothing else; then it
-    is there at once, crossing nothing in between.
+    stays where it is and can be hit, and the caster can do nothing else but break
+    it off (above); then it is there at once, crossing nothing in between.
   - The fastest that is fully refilled on arrival spends E = P·T, so
     T = (2·m·D²/(10·P))^(1/3). The player's standing choice (2026-12-27): with
     80 kg and 9000 W, 1 m in 0.12 s at 1090 J, 3.5 m in 0.28 s at 2510 J, 7 m in
@@ -258,7 +263,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     1 m. Fully grown, it stands still and hits nobody.
   - E is spent once, at the start, and covers both parts.
   - Provisional: the spot is one the caster can see, the wait shows as
-    any casting does, and the caster does nothing else until it appears (all from the teleport). It
+    any casting does, and the caster does nothing else until it appears, unless they
+    break it off (all from the teleport). It
     stays, solid, until the caster takes it down.
 - **Mover: something floats and flies where the caster sends it** (the world
   soul's reading of telekinesis, 2026-12-27; provisional).
@@ -292,7 +298,8 @@ they move by their magic, at the rate anything of that mass moves, with the
 tenfold work of a specialty. From 6 m a ball lands in 0.27 s at 100 J and 0.11 s
 at 600 J; at 600 J a free 75 kg body absorbs about 5300 J, at 100 J about 890 J.
 The gods stand at the edge of the combat ground
-and take no turns while the fight lasts.
+and take no turns while the fight lasts. Stray balls pass through them without
+touching them (the world soul's ruling, 2026-12-27, for this fight only).
 
 ## The bout of many (player and Instes, set by the player 2026-12-27)
 

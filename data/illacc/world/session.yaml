@@ -17279,14 +17279,19 @@ instes_check_in_157:
       or build on. The player asked her and everyone else to move out of the sparring
       ground; the other three are out of it, to the south.'
 instes_check_in_158:
+- description:
+    time: 625.1942
+    value: 'instes''s check-in 158. Instes has stopped on her way out: she stands
+      at (0.16, 34.40), 1.4 m inside the sparring ground''s south edge (the ground
+      is x -7 to 7, y 33 to 47). Both her beams are gone from the ground, cleared
+      away at 623.687 s, and her third never came up, so none is left to take down
+      or build on. The player asked her and everyone else to move out of the sparring
+      ground; the other three are out of it, to the south.'
 - event:
     duration: 26.7
     start_time: 625.1940999999999
 - object:
     type: event
-- description:
-    time: 625.1940999999999
-    value: 'instes''s check-in 158: instes takes in the surroundings and may act.'
 - event_state:
     time: 625.1940999999999
     value: planned
@@ -17294,6 +17299,32 @@ instes_check_in_158:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_159:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
+- event:
+    duration: 0.2021
+    start_time: 627.2905
+- pending_resolution:
+    answers: '["I step back off the sparring ground, trowel lowered, and take my place
+      at the west edge beside the yard.\n\nI wait for my line to finish.\n\ncontinue:
+      instes in 24.4 s"]'
+    is_checkpoint: false
+    time: 627.4925999999999
+- object:
+    type: event
+- description:
+    time: 627.2905
+    value: 'instes''s check-in 159: instes takes in the surroundings and may act.'
+- event_state:
+    time: 627.2905
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_16:
 - object:
     type: event
@@ -21265,6 +21296,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 10.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 627.2905
+    text: Then that page carries no ledger of mine — simple enemies aren't a promise
+      between any here. Whoever is owed, I stand behind it; what a generic thing is
+      worth, weigh it as you will.
+    thread: main
+    type: chat
+- speech:
     duration: 13.3333
     heard_by: player owzek anhes dolris instes
     start_time: 533.0554
@@ -21280,14 +21320,6 @@ owzek:
     start_time: 522.2981
     text: The cord's entry is struck through and signed, Anhes — closed by the player's
       word and your hand both. Noted clean.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.0
-    heard_by: player owzek anhes dolris instes
-    start_time: 621.2417
-    text: The page is open. Instes's terms are read back and confirmed; the player
-      has taken their mark. I stand behind it.
     thread: main
     type: chat
 - speech:
@@ -21359,6 +21391,14 @@ owzek:
     text: 'The count of copies stands blank in my book still — Dolris has asked it,
       and I will not write odds beside a gap. Player: how many can stand at once?
       Instes''s tag and my ledger both wait on that one number.'
+    thread: main
+    type: chat
+- speech:
+    duration: 6.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 621.2417
+    text: The page is open. Instes's terms are read back and confirmed; the player
+      has taken their mark. I stand behind it.
     thread: main
     type: chat
 - collision:
@@ -23765,21 +23805,29 @@ owzek_check_in_150:
 - event:
     duration: 2.1
     start_time: 625.1904999999999
+- outcome:
+    progress: complete
+    value: 'World 627.2905 s: Owzek, clear of the ring at (0.5, 29.6), tucks the ledger
+      under one arm, the stylus set across it. Says in the main thread (proximity
+      text chat, 20 m): "Then that page carries no ledger of mine — simple enemies
+      aren''t a promise between any here. Whoever is owed, I stand behind it; what
+      a generic thing is worth, weigh it as you will." Everyone nearby gets it at
+      once.'
 - pending_resolution:
     answers: '["I step back clear of the ring and tuck the ledger under my arm, stylus
       set across it. \"Then that page carries no ledger of mine \u2014 simple enemies
       aren''t a promise between any here. Whoever is owed, I stand behind it; what
-      a generic thing is worth, weigh it as you will.\""]'
+      a generic thing is worth, weigh it as you will.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 627.2905
+- event_state:
+    time: 627.2905
+    value: complete
 - object:
     type: event
 - description:
     time: 625.1904999999999
     value: 'owzek''s check-in 150: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 625.1904999999999
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -29601,13 +29649,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 0.6667
-    heard_by: player owzek anhes dolris instes
-    start_time: 617.4176
-    text: Confirmed.
-    thread: main
-    type: chat
-- speech:
     duration: 1.7778
     heard_by: player owzek anhes dolris instes
     start_time: 615.6276
@@ -29624,6 +29665,13 @@ player:
 
       Instes, I’m fighting you, not beams. When you get defeated, more copies appear.
       Your copies are welcome to use the magic beams, but they are not the frame themselves.'
+    thread: main
+    type: chat
+- speech:
+    duration: 0.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 617.4176
+    text: Confirmed.
     thread: main
     type: chat
 - speech:
@@ -36172,8 +36220,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -36192,8 +36240,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -36215,8 +36263,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -36226,13 +36274,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -36254,8 +36302,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -36265,12 +36313,13 @@ simulation_clock:
 - world_clock: 509.7781
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
+- world_clock: 627.4925999999999
 - world_clock: 565.7555
 - world_clock: 494.4894
 - world_clock: 623.0638
@@ -36331,8 +36380,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

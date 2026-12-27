@@ -20330,11 +20330,48 @@ instes_beam_1_up:
     time: 616.4945
     value: A pale wooden beam came up out of the ground at the south point of the
       lime ring, at (0, 33.5), and stands there, 2 m tall. It touched nobody.
+instes_beam_2:
+- object:
+    type: object
+- made_of: hardwood
+- mass:
+    time: 622.3409
+    value: 3.5
+- dimensions:
+    time: 622.3409
+    x: 0.05
+    y: 0.05
+    z: 0.01
+- dimensions:
+    time: 622.5082
+    x: 0.05
+    y: 0.05
+    z: 2.0
+- position:
+    time: 622.3409
+    x: 0.5
+    y: 33.5
+    z: 0.0
+- description:
+    time: 622.3409
+    value: A pale hardwood beam, 5 cm by 5 cm and 2 m tall, 3.5 kg, standing upright
+      in the ground half a metre east of the first. Raised by Instes; it stays until
+      she takes it down.
 instes_beam_2_rise:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 622.3409 s: a second hardwood beam comes up out of the packed earth
+      at (0.5, 33.5), half a metre east of the first, and grows straight up, 5 cm
+      by 5 cm, to its full 2 m at world 622.5082 s. It is aimed at nobody and touches
+      nobody. Instes then settles her weight and turns to face the player''s mark.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 622.3409
+- pending_resolution:
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 622.3409
 - event:
@@ -20343,10 +20380,28 @@ instes_beam_2_rise:
 - event_state:
     time: 621.393
     value: planned
+- event_state:
+    time: 622.3409
+    value: complete
 - involved_entity: instes
 - description:
     time: 621.393
     value: Instes stands with her feet set and the trowel lifted.
+instes_beam_2_up:
+- object:
+    type: event
+- event:
+    duration: 0.1673
+    start_time: 622.3409
+- event_state:
+    time: 622.5082
+    value: complete
+- involved_entity: instes
+- involved_entity: instes_beam_2
+- description:
+    time: 622.3409
+    value: A second pale wooden beam came up out of the ground half a metre east of
+      the first, at (0.5, 33.5), and stands there, 2 m tall. It touched nobody.
 instes_check_in_1:
 - object:
     type: event
@@ -22800,6 +22855,21 @@ instes_check_in_15:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_150:
+- event:
+    duration: 0.2403
+    start_time: 622.3409
+- object:
+    type: event
+- description:
+    time: 622.3409
+    value: 'instes''s check-in 150: instes takes in the surroundings and may act.'
+- event_state:
+    time: 622.3409
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
 instes_check_in_16:
 - object:
     type: event
@@ -42160,18 +42230,38 @@ player_check_in_117:
 - event:
     duration: 5.0
     start_time: 617.4176000000001
+- event_state:
+    time: 617.4176000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 617.4176000000001
     value: 'player''s check-in 117: player takes in the surroundings and may act.'
 - event_state:
-    time: 617.4176000000001
-    value: planned
+    time: 622.3409
+    value: interrupted
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_118:
+- event:
+    duration: 0.1617
+    start_time: 622.3409
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 622.5026
+- object:
+    type: event
+- description:
+    time: 622.3409
+    value: 'player''s check-in 118: player takes in the surroundings and may act.'
+- event_state:
+    time: 622.3409
+    value: planned
+- involved_entity: player
 player_check_in_12:
 - object:
     type: event
@@ -48612,8 +48702,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -48630,8 +48720,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -48652,8 +48742,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -48664,11 +48754,11 @@ simulation_clock:
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -48689,8 +48779,9 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
+- world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -48698,8 +48789,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -48756,8 +48847,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

@@ -414,10 +414,10 @@ def retired(comps: dict) -> bool:
     return isinstance(dims, dict) and all(dims.get(k) is None for k in ("x", "y", "z"))
 
 
-def raw_rows(directory: Path) -> dict[str, list[dict]]:
+def raw_rows(directory: Path, offense: bool = False) -> dict[str, list[dict]]:
     """Return every entity's component rows, in file order, from all the EC yaml files in `directory`.
 
-    Other characters' offense is taken out (`without_offense`).
+    Other characters' offense is taken out (`without_offense`), unless `offense` is set.
 
     Components
     ----------
@@ -429,7 +429,7 @@ def raw_rows(directory: Path) -> dict[str, list[dict]]:
         for alias, rows in (load_yaml(f) or {}).items():
             if isinstance(rows, list):
                 out.setdefault(alias, []).extend(r for r in rows if isinstance(r, dict))
-    return without_offense(out)
+    return out if offense else without_offense(out)
 
 
 def split_retracted(history: dict[str, list[dict]], save_dir: Path) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
@@ -499,6 +499,10 @@ def until(track: list[list[float]], now: float | None) -> list[list[float]]:
     return past
 
 
+# World time from which using magic shows (docs/combat/rules.md); what others cast before it was hidden, and stays so.
+MAGIC_SHOWS_FROM = 637.7555
+
+
 def casting(who: str, history: dict[str, list[dict]]) -> list[list[float]]:
     """Return the [start, end] of each time `who` casts or channels magic: its events named for a teleport, a cast, a rise or a flight.
 
@@ -556,6 +560,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     raw = raw_rows(save_dir / "world_history")
     history, _ = split_retracted(raw, save_dir)
     now = world_now(raw)
+    # Only the times of a cast or push go in the page, up to now: never what it is or where it goes.
+    magic, _ = split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)
     fighters = []
     joined = sorted(a for a in bodies if (world[a].get("object") or {}).get("type") == "enemy" and a not in involved[host])
     for a in [*involved[host], *joined]:
@@ -579,7 +585,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         track = until(track, now)
         if not track:
             continue
-        casts = sorted([t0, min(t1, now if now is not None else t1)] for t0, t1 in casting(a, history) if t1 > start and (now is None or t0 <= now + 1e-3))
+        casts = sorted([t0, min(t1, now if now is not None else t1)] for t0, t1 in casting(a, magic)
+                       if t1 > start and (now is None or t0 <= now + 1e-3) and (a == "player" or t0 >= MAGIC_SHOWS_FROM))
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.

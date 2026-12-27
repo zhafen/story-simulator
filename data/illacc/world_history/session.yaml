@@ -607,19 +607,19 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 329.205
+    text: The lip is where I am. The ground is behind me, and the loop is still looped.
+      Player — come onto it or tell me the bout is done, and I will answer either
+      way.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 322.6995
     text: Then the worn stretches keep their meaning because nobody names them beforehand.
       Instes, they are yours the moment they fray — I will not cut them loose early,
       and I will not hide them. The cord stands as it is, my hand on the knot end,
       until the player moves.
-    thread: main
-    type: chat
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 329.205
-    text: The lip is where I am. The ground is behind me, and the loop is still looped.
-      Player — come onto it or tell me the bout is done, and I will answer either
-      way.
     thread: main
     type: chat
 - speech:
@@ -13713,6 +13713,16 @@ instes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 440.0
+    text: 'Constructor stands written, and I''ll carry it south with me — a frame
+      never finished, a gap eaten and opened onto the commons. Four named and one
+      blank: I''ll not press you, Owzek; name the sensor when you can write its debt
+      whole, or leave the fifth blank as long as you must. Player, lead on — I''m
+      walking to the shelf with the rest.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 336.5186
     text: 'Six links it is, and I''ll carry all six — but hear the seventh I mean
       to put to every tag: any promise on that shelf that says it changes or ends
@@ -19554,6 +19564,16 @@ instes_check_in_84:
 - event:
     duration: 40.0
     start_time: 400.0
+- outcome:
+    progress: complete
+    value: 'World 440.0 s: Instes sets her trowel flat against her palm. She is already
+      at the Slate with the others, so she stays where she is. Sent in the main thread
+      (proximity text chat, 20 m): "Constructor stands written, and I''ll carry it
+      south with me — a frame never finished, a gap eaten and opened onto the commons.
+      Four named and one blank: I''ll not press you, Owzek; name the sensor when you
+      can write its debt whole, or leave the fifth blank as long as you must. Player,
+      lead on — I''m walking to the shelf with the rest." It is received by everyone
+      nearby.'
 - pending_resolution:
     answers: '["I set my trowel flat against my palm and look south, toward the Commons.
       \"Constructor stands written, and I''ll carry it south with me \u2014 a frame
@@ -19563,13 +19583,42 @@ instes_check_in_84:
       I''m walking to the shelf with the rest.\"\n\ncontinue: instes"]'
     is_checkpoint: false
     time: 440.0
+- pending_resolution:
+    answers: '["I set my trowel flat against my palm and look south, toward the Commons.
+      \"Constructor stands written, and I''ll carry it south with me \u2014 a frame
+      never finished, a gap eaten and opened onto the commons. Four named and one
+      blank: I''ll not press you, Owzek; name the sensor when you can write its debt
+      whole, or leave the fifth blank as long as you must. Player, lead on \u2014
+      I''m walking to the shelf with the rest.\"\n\ncontinue: instes", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 440.0
+- event_state:
+    time: 400.0
+    value: planned
 - object:
     type: event
 - description:
     time: 400.0
     value: 'instes''s check-in 84: instes takes in the surroundings and may act.'
 - event_state:
-    time: 400.0
+    time: 440.0
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_85:
+- event:
+    duration: 60.0
+    start_time: 440.0
+- object:
+    type: event
+- description:
+    time: 440.0
+    value: 'instes''s check-in 85: instes takes in the surroundings and may act.'
+- event_state:
+    time: 440.0
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -27823,8 +27872,21 @@ owzek_check_in_85:
     arrival: true
     wake: true
 owzek_check_in_86:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the brass stylus to the seventh column and write it plainly,
+      then sit back with my hand flat on the ledger''s cover.\n\n\"Sensor. It is written,
+      Anhes \u2014 no loose end. What stands in front of me, I mean to see before
+      I stand behind it; a guarantor blind to the debt is a knot tied to nothing.
+      Four held and the fifth written: the tally is closed. Player, lead on \u2014
+      I walk with the shelf.\""]'
+    is_checkpoint: false
+    time: 441.0
 - event:
     duration: 3.9068
     start_time: 437.0932
@@ -35678,10 +35740,11 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
-      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
-      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
-      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
+      have 600 J stores in this bout). While the player keeps on, each touchdown costs
+      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
+      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
+      mark, facing the player.'
 - outcome:
     progress: complete
     value: 'World 322.4958 s: the second bout begins. The player, at the south mark
@@ -35689,11 +35752,10 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
-      have 600 J stores in this bout). While the player keeps on, each touchdown costs
-      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
-      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
-      mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
+      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
+      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
+      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37192,6 +37254,7 @@ simulation_clock:
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
+- world_clock: 441.0
 - world_clock: 325.0595
 - world_clock: 327.2266999999999
 - world_clock: 328.36209999999994
@@ -37214,8 +37277,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 337.0931999999998
@@ -37242,8 +37305,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

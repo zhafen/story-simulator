@@ -16887,9 +16887,19 @@ instes_check_in_15:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_150:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.2403
     start_time: 622.3409
+- pending_resolution:
+    answers: '["I set my feet and lift the trowel again, and the third beam comes
+      up out of the lime ring at (1.0, 33.5), pale and thin and two metres tall, touching
+      nobody.\n\ncontinue: instes in 2 s"]'
+    is_checkpoint: false
+    time: 622.5812000000001
 - object:
     type: event
 - description:
@@ -28967,8 +28977,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 15000.0
-    store: 6000.0
-    time: 522.063
+    store: 3000.0
+    time: 622.5026
 - collision:
     body_part: shield
     damage: 0.0
@@ -30357,19 +30367,43 @@ player_check_in_118:
 - event:
     duration: 0.1617
     start_time: 622.3409
+- outcome:
+    progress: complete
+    value: 'World 622.5026 s: 0.16 s after the second beam shows, the player starts
+      a teleport of themselves with cane and shield (80 kg) with 3000 J, from their
+      mark (0, 37) to (-2.45, 33.07), 1.035 m straight behind Instes, who now faces
+      the mark: 4.63 m, 0.3382 s, arriving at world 622.8408 s. Until then they stand
+      still, do nothing else and can be hit; the charge does not show. Store 6000
+      -> 3000 J, refilling at 9000 W (6000 J on arrival). Nothing is said.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written.", "resolved; rows written."]'
     is_checkpoint: false
     time: 622.5026
+- event_state:
+    time: 622.5026
+    value: complete
 - object:
     type: event
 - description:
     time: 622.3409
     value: 'player''s check-in 118: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_119:
+- event:
+    duration: 0.3387
+    start_time: 622.5026
+- object:
+    type: event
+- description:
+    time: 622.5026
+    value: 'player''s check-in 119: player takes in the surroundings and may act.'
 - event_state:
-    time: 622.3409
+    time: 622.5026
     value: planned
 - involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_12:
 - object:
     type: event
@@ -35336,6 +35370,19 @@ player_teleport_3:
     time: 494.0706
     value: The player teleported from (0, 43.5) to (0, 42.0), behind Anhes.
 - involved_entity: player
+player_teleport_4:
+- object:
+    type: event
+- event:
+    duration: 0.3382
+    start_time: 622.5026
+- event_state:
+    time: 622.5026
+    value: planned
+- involved_entity: player
+- description:
+    time: 622.5026
+    value: The player stands still on their mark at (0, 37), cane and shield ready.
 relere:
 - object:
     type: place
@@ -35548,8 +35595,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -35566,8 +35613,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -35588,8 +35635,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -35600,11 +35647,11 @@ simulation_clock:
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -35625,8 +35672,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -35635,8 +35682,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -35688,13 +35735,14 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 616.275
+- world_clock: 622.5812000000001
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

@@ -184,11 +184,11 @@ allsides_energy_energy_to_create_a_bodys_worth_of_mass:
 - object:
     type: characteristic energy
 - reference_value:
+    method: physics.mass_energy(70 kg)
     quantity: energy to create a bodys worth of mass
     text: 6.3e+18 J
-    value: 6.3e+18
     units: J
-    method: physics.mass_energy(70 kg)
+    value: 6.3e+18
 allsides_energy_good_estimate_of_energy_to_heat_a_body_to_400_degrees:
 - description:
     time: 6.0
@@ -197,11 +197,11 @@ allsides_energy_good_estimate_of_energy_to_heat_a_body_to_400_degrees:
 - object:
     type: characteristic energy
 - reference_value:
+    method: physics.temp_change_to_energy(70 kg, 400 F, 70 F, water)
     quantity: good estimate of energy to heat a body to 400 degrees
     text: 1.3e+08 J
-    value: 130000000.0
     units: J
-    method: physics.temp_change_to_energy(70 kg, 400 F, 70 F, water)
+    value: 130000000.0
 allsides_energy_person_traveling_at_60_mph:
 - description:
     time: 6.0
@@ -210,12 +210,12 @@ allsides_energy_person_traveling_at_60_mph:
 - object:
     type: characteristic energy
 - reference_value:
-    quantity: person traveling at 60 mph
-    text: 5e+04 J
-    value: 50000.0
-    units: J
     method: physics.kinetic_energy(70 kg, 60 mph); kinetic_energy is m v^2 as written
       in physics.py (no factor 1/2)
+    quantity: person traveling at 60 mph
+    text: 5e+04 J
+    units: J
+    value: 50000.0
 allsides_energy_rough_estimate_of_energy_to_heat_a_body_to_400_degrees:
 - description:
     time: 6.0
@@ -224,11 +224,11 @@ allsides_energy_rough_estimate_of_energy_to_heat_a_body_to_400_degrees:
 - object:
     type: characteristic energy
 - reference_value:
+    method: physics.thermal_energy(70 kg, 400 F) - thermal_energy(70 kg, 70 F)
     quantity: rough estimate of energy to heat a body to 400 degrees
     text: 1.1e+08 J
-    value: 110000000.0
     units: J
-    method: physics.thermal_energy(70 kg, 400 F) - thermal_energy(70 kg, 70 F)
+    value: 110000000.0
 allsides_energy_shooting_a_bullet:
 - description:
     time: 6.0
@@ -236,12 +236,12 @@ allsides_energy_shooting_a_bullet:
 - object:
     type: characteristic energy
 - reference_value:
-    quantity: shooting a bullet
-    text: 4e+03 J
-    value: 4000.0
-    units: J
     method: physics.kinetic_energy(0.007 kg, 1700 mph); kinetic_energy is m v^2 as
       written in physics.py (no factor 1/2)
+    quantity: shooting a bullet
+    text: 4e+03 J
+    units: J
+    value: 4000.0
 allsides_energy_swinging_a_sword:
 - description:
     time: 6.0
@@ -249,12 +249,12 @@ allsides_energy_swinging_a_sword:
 - object:
     type: characteristic energy
 - reference_value:
-    quantity: swinging a sword
-    text: 7.3e+03 J
-    value: 7300.0
-    units: J
     method: physics.kinetic_energy(2 lb, 60 mph); kinetic_energy is m v^2 as written
       in physics.py (no factor 1/2)
+    quantity: swinging a sword
+    text: 7.3e+03 J
+    units: J
+    value: 7300.0
 allsides_specific_heat_air:
 - description:
     time: 6.0
@@ -264,8 +264,8 @@ allsides_specific_heat_air:
 - reference_value:
     quantity: specific heat capacity of air
     text: '1.012'
-    value: 1.012
     units: J / g / K
+    value: 1.012
 allsides_specific_heat_water:
 - description:
     time: 6.0
@@ -275,8 +275,8 @@ allsides_specific_heat_water:
 - reference_value:
     quantity: specific heat capacity of water
     text: '4.1813'
-    value: 4.1813
     units: J / g / K
+    value: 4.1813
 allsides_spell_exciter_excite:
 - description:
     time: 6.0
@@ -406,11 +406,6 @@ anhes:
     x: 0.0
     y: 45.6875
     z: 0.1
-- position:
-    time: 480.9456
-    x: 0.0
-    y: 42.422
-    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.8708
@@ -747,11 +742,6 @@ anhes:
     y: 43.309
     z: 1.1
 - magic_archetype: allsides_archetype_preserver
-- velocity:
-    time: 480.9456
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -761,10 +751,6 @@ anhes:
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
     type: chat
-- character_energy:
-    binding: 996.8
-    store: 600.0
-    time: 481.0194
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -793,6 +779,10 @@ anhes:
       ask the ground first, and only if it is bare will I hand my loop in as the cord.
     thread: main
     type: chat
+- character_energy:
+    binding: 996.8
+    store: 600.0
+    time: 481.0194
 - speech:
     heard_by: player owzek
     start_time: 295.8645
@@ -940,6 +930,116 @@ anhes:
       open on the south so anyone may walk in. A gold spiral leads from the Gap to
       the Knot Stone, where I sit to think.'
 - sprite:
+    back: '....................
+
+      ....................
+
+      ........hhhh........
+
+      ......hhhhhhhh......
+
+      .....hhhhhhhhhh.....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      .....hhhhhhhhhh.....
+
+      .....hhhhhhhhhh.....
+
+      ......shhhhhhs......
+
+      .......ssssss.......
+
+      .......cccccc.......
+
+      .....cccccccccc.....
+
+      ....cccccccccccc....
+
+      ....ccchcccchccc....
+
+      ....cchcccccchcc....
+
+      ....cchcccccchcc....
+
+      ....cchgggggghcc....
+
+      ....gghcccccchcc....
+
+      ....sshcccccchss....
+
+      ......cccccccc......
+
+      ......cccccccc......
+
+      ......cccccccc......
+
+      ......sss..sss......
+
+      ......sss..sss......'
+    left: '....................
+
+      ....................
+
+      ....................
+
+      ......hghhhh........
+
+      .....hhgghhhh.......
+
+      ....hhhhgghhhh......
+
+      ....hssssghhhh......
+
+      ....shhssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sessssshhh......
+
+      ....sesssssshh......
+
+      ....ssssssssss......
+
+      ....sssssssss.......
+
+      .....sssssss........
+
+      .......hccc.........
+
+      ......cccccc........
+
+      ......chcchc........
+
+      ......chcchc........
+
+      ......chcchc........
+
+      ......ghcchg........
+
+      ......chgghc........
+
+      ......cssssc........
+
+      .......cccc.........
+
+      .......cccc.........
+
+      .......cccc.........
+
+      .......ssss.........
+
+      ......sssss.........'
     palette: s=#884b2b e=#090a14 h=#1e1d39 g=#e8c170 c=#402751
     pixels: '....................
 
@@ -988,62 +1088,6 @@ anhes:
       ....sshccgccchss....
 
       ......cccgcccc......
-
-      ......cccccccc......
-
-      ......cccccccc......
-
-      ......sss..sss......
-
-      ......sss..sss......'
-    time: 3.0
-    back: '....................
-
-      ....................
-
-      ........hhhh........
-
-      ......hhhhhhhh......
-
-      .....hhhhhhhhhh.....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      .....hhhhhhhhhh.....
-
-      .....hhhhhhhhhh.....
-
-      ......shhhhhhs......
-
-      .......ssssss.......
-
-      .......cccccc.......
-
-      .....cccccccccc.....
-
-      ....cccccccccccc....
-
-      ....ccchcccchccc....
-
-      ....cchcccccchcc....
-
-      ....cchcccccchcc....
-
-      ....cchgggggghcc....
-
-      ....gghcccccchcc....
-
-      ....sshcccccchss....
-
-      ......cccccccc......
 
       ......cccccccc......
 
@@ -1107,61 +1151,7 @@ anhes:
       .........ssss.......
 
       .........sssss......'
-    left: '....................
-
-      ....................
-
-      ....................
-
-      ......hghhhh........
-
-      .....hhgghhhh.......
-
-      ....hhhhgghhhh......
-
-      ....hssssghhhh......
-
-      ....shhssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sessssshhh......
-
-      ....sesssssshh......
-
-      ....ssssssssss......
-
-      ....sssssssss.......
-
-      .....sssssss........
-
-      .......hccc.........
-
-      ......cccccc........
-
-      ......chcchc........
-
-      ......chcchc........
-
-      ......chcchc........
-
-      ......ghcchg........
-
-      ......chgghc........
-
-      ......cssssc........
-
-      .......cccc.........
-
-      .......cccc.........
-
-      .......cccc.........
-
-      .......ssss.........
-
-      ......sssss.........'
+    time: 3.0
 - memory:
     content: 'I choose how I look: warm brown skin, short indigo hair with one gold
       streak, a violet-indigo robe held together by a gold cord, bare feet to keep
@@ -1175,10 +1165,20 @@ anhes:
       with me.
 
       '
+- position:
+    time: 480.9456
+    x: 0.0
+    y: 42.422
+    z: 0.0
 - name_source:
     language: Irish
     meaning: now
     word: anois
+- velocity:
+    time: 480.9456
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: English
     meaning: fragment of cohesion
@@ -3610,14 +3610,14 @@ anhes_check_in_45:
       end, until the player moves.\"", "anhes_check_in_45 resolved; rows written."]'
     is_checkpoint: false
     time: 322.6995
-- event_state:
-    time: 322.6995
-    value: complete
 - object:
     type: event
 - description:
     time: 322.4958
     value: 'anhes''s check-in 45: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 322.6995
+    value: complete
 - involved_entity: anhes
 anhes_check_in_46:
 - check_in_attention:
@@ -3648,9 +3648,6 @@ anhes_check_in_46:
 - event:
     duration: 0.2
     start_time: 322.6995
-- event_state:
-    time: 322.8995
-    value: complete
 - description:
     time: 322.6995
     value: 'The bout has begun: the player set off from the south mark at world 322.4958
@@ -3658,6 +3655,9 @@ anhes_check_in_46:
       cane at the ready. Anhes can act: his cord reaches about 3.45 m from him, a
       full-strength swing takes about 0.4 s to land, and the player''s cane reaches
       about 1.04 m.'
+- event_state:
+    time: 322.8995
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -3666,13 +3666,6 @@ anhes_check_in_47:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 324.2958
-    value: The player is just coming inside the reach of Anhes's cord (about 3.45
-      m), still walking toward him, shield raised in front, cane in the right hand.
-      A full-strength swing of the cord takes about 0.4 s to land; the player's cane
-      reaches about 1.04 m. Anhes may swing, move, wait or do anything else; if he
-      swings, he says where he aims and how much of his 600 J he puts in.
 - event:
     duration: 1.4213
     start_time: 322.8995
@@ -3695,11 +3688,18 @@ anhes_check_in_47:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 324.32079999999996
+- object:
+    type: event
+- description:
+    time: 324.2958
+    value: The player is just coming inside the reach of Anhes's cord (about 3.45
+      m), still walking toward him, shield raised in front, cane in the right hand.
+      A full-strength swing of the cord takes about 0.4 s to land; the player's cane
+      reaches about 1.04 m. Anhes may swing, move, wait or do anything else; if he
+      swings, he says where he aims and how much of his 600 J he puts in.
 - event_state:
     time: 324.32079999999996
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3709,15 +3709,6 @@ anhes_check_in_48:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 324.5331
-    value: 'The player has not stopped or answered: they are moving, already inside
-      the reach of Anhes''s cord (about 3.45 m) and still coming at walking pace,
-      shield raised in front, cane in the right hand. A full-strength swing of the
-      cord takes about 0.4 s to land; the player''s cane reaches about 1.04 m and
-      would reach Anhes in about 1.5 s if he stays. Anhes may swing, move, wait or
-      do anything else; if he swings, he says where he aims and how much of his 600
-      J he puts in.'
 - event:
     duration: 0.25
     start_time: 324.32079999999996
@@ -3742,11 +3733,20 @@ anhes_check_in_48:
       flies for the cane wrist \u2014 step left with it.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 324.57079999999996
+- object:
+    type: event
+- description:
+    time: 324.5331
+    value: 'The player has not stopped or answered: they are moving, already inside
+      the reach of Anhes''s cord (about 3.45 m) and still coming at walking pace,
+      shield raised in front, cane in the right hand. A full-strength swing of the
+      cord takes about 0.4 s to land; the player''s cane reaches about 1.04 m and
+      would reach Anhes in about 1.5 s if he stays. Anhes may swing, move, wait or
+      do anything else; if he swings, he says where he aims and how much of his 600
+      J he puts in.'
 - event_state:
     time: 324.57079999999996
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3756,17 +3756,6 @@ anhes_check_in_49:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 324.6907
-    value: 'Anhes finishes his half pace to the left. His cord is still in the air
-      and lands at world 325.06 s; the player has brought the shield across to cover
-      the cane wrist and keeps walking toward him at 1.4 m/s. What acting in time
-      needs: he has about 286 J in his store now, refilling at 900 W up to 600 J.
-      If he stays, the cane reaches him (1.04 m) at about world 326.09 s. A new swing
-      can start once this one lands; to land before then it needs at least about 91
-      J, and at 400 J it takes 0.49 s, at 600 J 0.40 s. He may swing again, move,
-      wait or do anything else; if he swings, he says where he aims, when it starts
-      and how many J he puts in.'
 - event:
     duration: 0.3
     start_time: 324.57079999999996
@@ -3787,11 +3776,22 @@ anhes_check_in_49:
       paces.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 324.8708
+- object:
+    type: event
+- description:
+    time: 324.6907
+    value: 'Anhes finishes his half pace to the left. His cord is still in the air
+      and lands at world 325.06 s; the player has brought the shield across to cover
+      the cane wrist and keeps walking toward him at 1.4 m/s. What acting in time
+      needs: he has about 286 J in his store now, refilling at 900 W up to 600 J.
+      If he stays, the cane reaches him (1.04 m) at about world 326.09 s. A new swing
+      can start once this one lands; to land before then it needs at least about 91
+      J, and at 400 J it takes 0.49 s, at 600 J 0.40 s. He may swing again, move,
+      wait or do anything else; if he swings, he says where he aims, when it starts
+      and how many J he puts in.'
 - event_state:
     time: 324.8708
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3898,16 +3898,6 @@ anhes_check_in_50:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 325.1958
-    value: 'Anhes''s cord struck the player''s shield at world 325.06 s and sprang
-      back. The player was slowed, then kicked off again and now comes at 2.1 m/s,
-      2.3 m away, the shield still over the cane wrist. What acting in time needs:
-      his store is about 598 J, refilling at 900 W up to 600 J. If he stays, the cane
-      reaches him (1.04 m) at about world 325.84 s. To land a swing before then it
-      needs at least about 250 J; at 400 J it takes 0.49 s, at 600 J 0.40 s. He may
-      swing, move, wait or do anything else; if he swings, he says where he aims,
-      when it starts and how many J he puts in.'
 - event:
     duration: 0.1586
     start_time: 325.0595
@@ -3931,11 +3921,21 @@ anhes_check_in_50:
       come, ask it again.\"\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.2181
+- object:
+    type: event
+- description:
+    time: 325.1958
+    value: 'Anhes''s cord struck the player''s shield at world 325.06 s and sprang
+      back. The player was slowed, then kicked off again and now comes at 2.1 m/s,
+      2.3 m away, the shield still over the cane wrist. What acting in time needs:
+      his store is about 598 J, refilling at 900 W up to 600 J. If he stays, the cane
+      reaches him (1.04 m) at about world 325.84 s. To land a swing before then it
+      needs at least about 250 J; at 400 J it takes 0.49 s, at 600 J 0.40 s. He may
+      swing, move, wait or do anything else; if he swings, he says where he aims,
+      when it starts and how many J he puts in.'
 - event_state:
     time: 325.2181
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -3944,17 +3944,6 @@ anhes_check_in_51:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 325.4207
-    value: 'Anhes''s step back ends at (0, 43.354). The player keeps coming at 2.1
-      m/s, 2.0 m away, shield still over the cane wrist, cane in the right hand. What
-      acting in time needs: his store is about 600 J; stopping here costs 104 J and
-      the landing 20 J, leaving about 476 J, refilling at 900 W. If he stops, the
-      cane reaches him (1.04 m) at about world 325.98 s. To land a swing before then,
-      started now, it needs at least about 451 J; at 400 J it takes 0.49 s, at 476
-      J 0.45 s. Another half-metre step like the last one takes 0.30 s; the player
-      covers 0.63 m in that time. He may swing, move, wait or do anything else; if
-      he swings, he says where he aims, when it starts and how many J he puts in.'
 - event:
     duration: 0.3
     start_time: 325.2181
@@ -3974,11 +3963,22 @@ anhes_check_in_51:
       I put 460 J into it.\"\n\ncontinue: anhes in 0.5 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.5181
+- object:
+    type: event
+- description:
+    time: 325.4207
+    value: 'Anhes''s step back ends at (0, 43.354). The player keeps coming at 2.1
+      m/s, 2.0 m away, shield still over the cane wrist, cane in the right hand. What
+      acting in time needs: his store is about 600 J; stopping here costs 104 J and
+      the landing 20 J, leaving about 476 J, refilling at 900 W. If he stops, the
+      cane reaches him (1.04 m) at about world 325.98 s. To land a swing before then,
+      started now, it needs at least about 451 J; at 400 J it takes 0.49 s, at 476
+      J 0.45 s. Another half-metre step like the last one takes 0.30 s; the player
+      covers 0.63 m in that time. He may swing, move, wait or do anything else; if
+      he swings, he says where he aims, when it starts and how many J he puts in.'
 - event_state:
     time: 325.5181
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3988,18 +3988,6 @@ anhes_check_in_52:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 325.9807
-    value: 'Anhes''s second swing hit the player''s shield at world 325.97 s and sprang
-      back. The player is 1.0 m away, coming forward at 1.26 m/s, and at 325.98 s
-      began a full-strength cane swing at Anhes''s side: it lands at world 326.123
-      s, about 0.105 s from now, and would cost him about 500 J of his 1500 J binding.
-      His store is about 466 J, refilling at 900 W. What acting in time needs: a kick
-      back or away that clears the cane''s 1.04 m reach needs at least about 135 J
-      (1.75 m/s); a forearm brought down to parry at his side needs at least about
-      57 J, which only takes some of the blow. A cord swing now cannot land first
-      (0.45 s with all of it). He may dodge, parry, take it and swing, or do anything
-      else; he says how many J he puts in.'
 - event:
     duration: 0.5
     start_time: 325.5181
@@ -4023,11 +4011,23 @@ anhes_check_in_52:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 326.0181
+- object:
+    type: event
+- description:
+    time: 325.9807
+    value: 'Anhes''s second swing hit the player''s shield at world 325.97 s and sprang
+      back. The player is 1.0 m away, coming forward at 1.26 m/s, and at 325.98 s
+      began a full-strength cane swing at Anhes''s side: it lands at world 326.123
+      s, about 0.105 s from now, and would cost him about 500 J of his 1500 J binding.
+      His store is about 466 J, refilling at 900 W. What acting in time needs: a kick
+      back or away that clears the cane''s 1.04 m reach needs at least about 135 J
+      (1.75 m/s); a forearm brought down to parry at his side needs at least about
+      57 J, which only takes some of the blow. A cord swing now cannot land first
+      (0.45 s with all of it). He may dodge, parry, take it and swing, or do anything
+      else; he says how many J he puts in.'
 - event_state:
     time: 326.0181
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4037,22 +4037,6 @@ anhes_check_in_53:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 326.2458
-    value: 'The steel cane struck Anhes''s right forearm at world 326.12 s: 448 J
-      off his binding, 1052 J left, and the blow drives him back north at 2.49 m/s.
-      He touched down once at 326.17 s and hopped on; he is now in the air 1.14 m
-      from the player, outside the cane''s 1.04 m reach, and next touches down at
-      world 326.318 s, about 1.3 m away. Only on the ground can he brake or change
-      his movement: a full stop there costs about 233 J plus 20 J for the landing.
-      The player has just stopped, standing still with the shield up over the cane
-      wrist, cane in the right hand. The loop is coiled in his left hand. What acting
-      in time needs: his store is about 521 J, refilling at 900 W up to 600 J. The
-      cord reaches 3.45 m: a swing takes 0.43 s at 521 J, 0.49 s at 400 J, 0.62 s
-      at 250 J, and can start in the air. The shield covers the cane wrist; to cover
-      another spot 0.3 m away in those times the player needs only 7 J, 5 J or 3 J
-      if they start at once. He may swing, move, wait or do anything else; if he swings,
-      he says where he aims, when it starts and how many J he puts in.'
 - event:
     duration: 0.1891
     start_time: 326.06659999999994
@@ -4074,11 +4058,27 @@ anhes_check_in_53:
       I land, and then we see whether I brake or ask again.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.25569999999993
+- object:
+    type: event
+- description:
+    time: 326.2458
+    value: 'The steel cane struck Anhes''s right forearm at world 326.12 s: 448 J
+      off his binding, 1052 J left, and the blow drives him back north at 2.49 m/s.
+      He touched down once at 326.17 s and hopped on; he is now in the air 1.14 m
+      from the player, outside the cane''s 1.04 m reach, and next touches down at
+      world 326.318 s, about 1.3 m away. Only on the ground can he brake or change
+      his movement: a full stop there costs about 233 J plus 20 J for the landing.
+      The player has just stopped, standing still with the shield up over the cane
+      wrist, cane in the right hand. The loop is coiled in his left hand. What acting
+      in time needs: his store is about 521 J, refilling at 900 W up to 600 J. The
+      cord reaches 3.45 m: a swing takes 0.43 s at 521 J, 0.49 s at 400 J, 0.62 s
+      at 250 J, and can start in the air. The shield covers the cane wrist; to cover
+      another spot 0.3 m away in those times the player needs only 7 J, 5 J or 3 J
+      if they start at once. He may swing, move, wait or do anything else; if he swings,
+      he says where he aims, when it starts and how many J he puts in.'
 - event_state:
     time: 326.25569999999993
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 326.0666
@@ -4127,11 +4127,11 @@ anhes_check_in_54:
       then I ask again.\"\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.47189999999995
+- object:
+    type: event
 - event_state:
     time: 326.47189999999995
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 326.2635
@@ -4178,11 +4178,11 @@ anhes_check_in_55:
       then the loop flies.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.48189999999994
+- object:
+    type: event
 - event_state:
     time: 326.48189999999994
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4238,11 +4238,11 @@ anhes_check_in_56:
       anhes in 0.15 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.61909999999995
+- object:
+    type: event
 - event_state:
     time: 326.61909999999995
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4281,11 +4281,11 @@ anhes_check_in_57:
       Nothing is cut loose yet.\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.7690999999999
+- object:
+    type: event
 - event_state:
     time: 326.7690999999999
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4295,25 +4295,6 @@ anhes_check_in_58:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 326.951
-    value: 'World 326.918 s, touchdown at (0, 45.438), still moving north at 2.49
-      m/s. Since world 326.782 s the player is coming after him at 3.93 m/s in low
-      hops, with everything they had put into it, shield up over the cane wrist, cane
-      in the right hand; they are 2.25 m away and the gap closes at 1.44 m/s. The
-      cane reaches 1.04 m: at these speeds they are in cane range in about 0.84 s,
-      or in about 0.31 s if he stops here. The edge of the sparring ground is 1.56
-      m behind him, 0.63 s away at this speed. His swing is in flight and lands at
-      world 327.031 s, with the player now nearer than he aimed for; the shield covers
-      only the cane wrist and forearm: the player''s head, shoulders, both sides,
-      hips and legs are open, and a blow on the shield does no harm. His store is
-      208 J after this landing, refilling at 900 W up to 600 J, and his cord arm is
-      busy until the swing lands. What acting in time needs: a full stop costs 233
-      J, so here he can only slow, to about 0.8 m/s with all 208 J; hopping on at
-      the same speed costs 20 J; hopping aside, east or west, costs 20 J plus the
-      change of speed (1.5 m/s sideways: 84 J). A cord swing with 200 J takes 0.69
-      s, with 400 J 0.49 s. He may slow, hop on, turn aside, raise an arm to parry
-      or do anything else within his store.'
 - event:
     duration: 0.149
     start_time: 326.7690999999999
@@ -4334,11 +4315,30 @@ anhes_check_in_58:
       I can; the cord decides now.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.9180999999999
+- object:
+    type: event
+- description:
+    time: 326.951
+    value: 'World 326.918 s, touchdown at (0, 45.438), still moving north at 2.49
+      m/s. Since world 326.782 s the player is coming after him at 3.93 m/s in low
+      hops, with everything they had put into it, shield up over the cane wrist, cane
+      in the right hand; they are 2.25 m away and the gap closes at 1.44 m/s. The
+      cane reaches 1.04 m: at these speeds they are in cane range in about 0.84 s,
+      or in about 0.31 s if he stops here. The edge of the sparring ground is 1.56
+      m behind him, 0.63 s away at this speed. His swing is in flight and lands at
+      world 327.031 s, with the player now nearer than he aimed for; the shield covers
+      only the cane wrist and forearm: the player''s head, shoulders, both sides,
+      hips and legs are open, and a blow on the shield does no harm. His store is
+      208 J after this landing, refilling at 900 W up to 600 J, and his cord arm is
+      busy until the swing lands. What acting in time needs: a full stop costs 233
+      J, so here he can only slow, to about 0.8 m/s with all 208 J; hopping on at
+      the same speed costs 20 J; hopping aside, east or west, costs 20 J plus the
+      change of speed (1.5 m/s sideways: 84 J). A cord swing with 200 J takes 0.69
+      s, with 400 J 0.49 s. He may slow, hop on, turn aside, raise an arm to parry
+      or do anything else within his store.'
 - event_state:
     time: 326.9180999999999
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4348,26 +4348,6 @@ anhes_check_in_59:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 327.0822
-    value: 'World 327.227 s: Anhes stands on the ground at (0, 45.69), still drifting
-      north at 0.81 m/s, the edge of the sparring ground 1.31 m behind him. His third
-      swing hit the player''s shield at world 327.031 s and did no harm, and the loop
-      has sprung back to his hand. His left forearm is up in front of him; his binding
-      is 1052 J. The player is 1.44 m away in a low hop, coming at 3.22 m/s, about
-      to touch down, and has not swung. The cane is in their right hand; it reaches
-      1.04 m, which the player gets to at about world 327.39 s if he keeps drifting,
-      and a swing with 290 J would then need about 0.2 s, or could already be on its
-      way. The player''s shield covers only the cane wrist and forearm: the head,
-      shoulders, both sides, hips and legs are open, and a blow on the shield does
-      no harm. What acting in time needs: his store is 268 J, refilling at 900 W up
-      to 600 J. A full-length cord swing takes 0.60 s with all of it, too late to
-      land first; a parry with the forearm or shin needs about 20 to 60 J; stopping
-      the drift costs 25 J; a hop aside, east or west, at 1.5 m/s costs 105 J, at
-      2 m/s 170 J; a kick toward the player at 2 m/s costs 195 J. He may dodge, parry,
-      close in and push or strike with hand, foot or knot end, or do anything else
-      within his store; if he strikes, he says where he aims and how many J he puts
-      in.'
 - event:
     duration: 0.2055
     start_time: 327.0211999999999
@@ -4393,11 +4373,31 @@ anhes_check_in_59:
       spend a thread I don''t have.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.2266999999999
+- object:
+    type: event
+- description:
+    time: 327.0822
+    value: 'World 327.227 s: Anhes stands on the ground at (0, 45.69), still drifting
+      north at 0.81 m/s, the edge of the sparring ground 1.31 m behind him. His third
+      swing hit the player''s shield at world 327.031 s and did no harm, and the loop
+      has sprung back to his hand. His left forearm is up in front of him; his binding
+      is 1052 J. The player is 1.44 m away in a low hop, coming at 3.22 m/s, about
+      to touch down, and has not swung. The cane is in their right hand; it reaches
+      1.04 m, which the player gets to at about world 327.39 s if he keeps drifting,
+      and a swing with 290 J would then need about 0.2 s, or could already be on its
+      way. The player''s shield covers only the cane wrist and forearm: the head,
+      shoulders, both sides, hips and legs are open, and a blow on the shield does
+      no harm. What acting in time needs: his store is 268 J, refilling at 900 W up
+      to 600 J. A full-length cord swing takes 0.60 s with all of it, too late to
+      land first; a parry with the forearm or shin needs about 20 to 60 J; stopping
+      the drift costs 25 J; a hop aside, east or west, at 1.5 m/s costs 105 J, at
+      2 m/s 170 J; a kick toward the player at 2 m/s costs 195 J. He may dodge, parry,
+      close in and push or strike with hand, foot or knot end, or do anything else
+      within his store; if he strikes, he says where he aims and how many J he puts
+      in.'
 - event_state:
     time: 327.2266999999999
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 327.0212
@@ -4487,29 +4487,6 @@ anhes_check_in_60:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 327.4632
-    value: 'World 327.468 s: at 327.463 s the player''s cane struck Anhes''s planted
-      feet, too quick to answer: 347 J off his binding, 706 J left, and he slides
-      back north at 1.10 m/s. He is on the ground at (0, 45.69); the edge of the sparring
-      ground is 1.31 m behind him. The player is 0.67 m in front of him, crouched
-      low in a hop and still coming at 3.22 m/s, so their bodies meet within about
-      0.15 s unless one of them turns or stops. Their cane has just rebounded and
-      their store is low, about 170 J. They aren''t braking. Their shield is coming
-      up in front of them, ready to be moved to meet whatever comes, with about 50
-      J behind it; their hips and legs are open for now, and a blow on the shield
-      does no harm. Anhes''s left forearm is up; the loop hangs slack in his hand.
-      He had said he would answer with open hands. What acting in time needs: his
-      store is 460 J, refilling at 900 W up to 600 J. A blow or push with one arm
-      takes 0.10 s with 400 J, 0.14 s with 200 J, 0.19 s with 100 J; with both arms
-      0.14 s with 400 J, 0.19 s with 200 J; a full-length cord swing takes 0.46 s
-      with all of it. Stopping his slide costs 45 J; a hop aside at 2 m/s costs 170
-      J. How it is settled: anything too late fails. A strike the shield reaches in
-      time is almost surely stopped by its steel. A grab or a push is a contest of
-      energy, his against what the player puts into resisting: 200 J against 50 J
-      works 4 times in 5. He may push, strike, grab, dodge or do anything else within
-      his store; if he strikes or pushes, he says where he aims and how many J he
-      puts in.'
 - event:
     duration: 0.2363
     start_time: 327.2320999999999
@@ -4543,6 +4520,29 @@ anhes_check_in_60:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+- description:
+    time: 327.4632
+    value: 'World 327.468 s: at 327.463 s the player''s cane struck Anhes''s planted
+      feet, too quick to answer: 347 J off his binding, 706 J left, and he slides
+      back north at 1.10 m/s. He is on the ground at (0, 45.69); the edge of the sparring
+      ground is 1.31 m behind him. The player is 0.67 m in front of him, crouched
+      low in a hop and still coming at 3.22 m/s, so their bodies meet within about
+      0.15 s unless one of them turns or stops. Their cane has just rebounded and
+      their store is low, about 170 J. They aren''t braking. Their shield is coming
+      up in front of them, ready to be moved to meet whatever comes, with about 50
+      J behind it; their hips and legs are open for now, and a blow on the shield
+      does no harm. Anhes''s left forearm is up; the loop hangs slack in his hand.
+      He had said he would answer with open hands. What acting in time needs: his
+      store is 460 J, refilling at 900 W up to 600 J. A blow or push with one arm
+      takes 0.10 s with 400 J, 0.14 s with 200 J, 0.19 s with 100 J; with both arms
+      0.14 s with 400 J, 0.19 s with 200 J; a full-length cord swing takes 0.46 s
+      with all of it. Stopping his slide costs 45 J; a hop aside at 2 m/s costs 170
+      J. How it is settled: anything too late fails. A strike the shield reaches in
+      time is almost surely stopped by its steel. A grab or a push is a contest of
+      energy, his against what the player puts into resisting: 200 J against 50 J
+      works 4 times in 5. He may push, strike, grab, dodge or do anything else within
+      his store; if he strikes or pushes, he says where he aims and how many J he
+      puts in.'
 anhes_check_in_61:
 - check_in_attention:
     chose: true
@@ -4604,28 +4604,6 @@ anhes_check_in_62:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 328.0741
-    value: 'It is world 328.183 s. Your 20 J reach for the player''s cane wrist slipped
-      off: the wrist was already swinging with far more. At world 328.074 s the cane,
-      swung with 462 J, struck your right hand, the one that holds the loop, too quick
-      to answer: 71 J off your binding, 510 J left. You still hold the loop, slack.
-      You slide north at 1.81 m/s; you are at about y = 46.71 and the ground ends
-      at y = 47, so you go over the edge in about 0.16 s unless you brake (stopping
-      dead costs 123 J, with your feet on the ground). Your store is full, 600 J,
-      refilling at 900 W. The player is about 0.54 m in front of you, sliding after
-      you at 1.19 m/s with their feet on the ground. They put everything into that
-      swing: their store is about 240 J, and the cane has rebounded from your hand.
-      Their shield is up near the chest, covering the chest and belly; their head,
-      shoulders, cane arm, hips and legs are open. A blow on the shield does no harm.
-      What acting in time needs: a blow or push with one arm takes 0.10 s with 400
-      J, 0.14 s with 200 J, 0.19 s with 100 J; a full-length cord swing takes 0.40
-      s with everything. How it is settled: anything too late fails. A strike the
-      shield reaches in time is almost surely stopped by its steel. A grab or a push
-      is a contest of energy, yours against what they put into resisting it, or against
-      what the grabbed limb is moving with. You may brake, push, strike, grab, trip,
-      dodge, or anything else you can think of; say how much energy goes into each,
-      where you aim, and what you say, if anything.'
 - event:
     duration: 0.1948
     start_time: 327.98789999999997
@@ -4650,11 +4628,33 @@ anhes_check_in_62:
       anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.18269999999995
+- object:
+    type: event
+- description:
+    time: 328.0741
+    value: 'It is world 328.183 s. Your 20 J reach for the player''s cane wrist slipped
+      off: the wrist was already swinging with far more. At world 328.074 s the cane,
+      swung with 462 J, struck your right hand, the one that holds the loop, too quick
+      to answer: 71 J off your binding, 510 J left. You still hold the loop, slack.
+      You slide north at 1.81 m/s; you are at about y = 46.71 and the ground ends
+      at y = 47, so you go over the edge in about 0.16 s unless you brake (stopping
+      dead costs 123 J, with your feet on the ground). Your store is full, 600 J,
+      refilling at 900 W. The player is about 0.54 m in front of you, sliding after
+      you at 1.19 m/s with their feet on the ground. They put everything into that
+      swing: their store is about 240 J, and the cane has rebounded from your hand.
+      Their shield is up near the chest, covering the chest and belly; their head,
+      shoulders, cane arm, hips and legs are open. A blow on the shield does no harm.
+      What acting in time needs: a blow or push with one arm takes 0.10 s with 400
+      J, 0.14 s with 200 J, 0.19 s with 100 J; a full-length cord swing takes 0.40
+      s with everything. How it is settled: anything too late fails. A strike the
+      shield reaches in time is almost surely stopped by its steel. A grab or a push
+      is a contest of energy, yours against what they put into resisting it, or against
+      what the grabbed limb is moving with. You may brake, push, strike, grab, trip,
+      dodge, or anything else you can think of; say how much energy goes into each,
+      where you aim, and what you say, if anything.'
 - event_state:
     time: 328.18269999999995
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -4684,14 +4684,14 @@ anhes_check_in_63:
       in 1 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.34039999999993
-- event_state:
-    time: 328.34039999999993
-    value: complete
 - object:
     type: event
 - description:
     time: 328.18269999999995
     value: 'anhes''s check-in 63: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 328.34039999999993
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -4700,16 +4700,6 @@ anhes_check_in_64:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: false
-- description:
-    time: 329.2051
-    value: It is about world 329.34 s. You stand at the lip of the ground, y = 46.95.
-      The player is still on the ground, 3.4 m south of you, backing away at 2.39
-      m/s, facing you, shield up near the chest; they have not spoken yet. You have
-      just told them twice where you stand and what you wait for. Your store is full,
-      600 J; your cord reaches 3.445 m and a full swing takes 0.40 s, so it would
-      now fall short unless you followed. You may wait, speak, follow, strike, or
-      do anything else; if you act, say how much energy goes into it and where you
-      aim.
 - event:
     duration: 1.0
     start_time: 328.34039999999993
@@ -4730,11 +4720,21 @@ anhes_check_in_64:
       now.\"\n\ncontinue: anhes in 3 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.34039999999993
+- object:
+    type: event
+- description:
+    time: 329.2051
+    value: It is about world 329.34 s. You stand at the lip of the ground, y = 46.95.
+      The player is still on the ground, 3.4 m south of you, backing away at 2.39
+      m/s, facing you, shield up near the chest; they have not spoken yet. You have
+      just told them twice where you stand and what you wait for. Your store is full,
+      600 J; your cord reaches 3.445 m and a full swing takes 0.40 s, so it would
+      now fall short unless you followed. You may wait, speak, follow, strike, or
+      do anything else; if you act, say how much energy goes into it and where you
+      aim.
 - event_state:
     time: 329.34039999999993
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4744,22 +4744,6 @@ anhes_check_in_65:
     chose: true
     in_sight: dolris instes owzek player
     speech_only: true
-- description:
-    time: 328.6825
-    value: 'It is world 328.724 s. You stand still at the lip of the ground, y = 46.95,
-      the edge at your heels (y = 47). Your store is full, 600 J, refilling at 900
-      W; your binding is 510 J. The loop of cord is whole in your right hand. The
-      player is not coming on: since world 328.23 s they have backed away south at
-      a steady 2.39 m/s, in small hops, facing you, their shield up near the chest.
-      They are 1.89 m from you now and the gap grows by 2.39 m each second. They have
-      said nothing. Your cord reaches 3.445 m; a full swing with all 600 J takes 0.40
-      s, when they will be 2.85 m away if they keep to that. A release of E J along
-      the ground gives you sqrt(2E/75) m/s: 215 J matches their speed, 600 J gives
-      4 m/s. Their shield covers the chest and belly; their head, arms, hips and legs
-      are open, and a blow on the shield does no harm. A strike the shield reaches
-      in time is almost surely stopped by its steel; a grab or a push is a contest
-      of energy. You may stay, speak, follow, strike, or do anything else you can
-      think of; if you act, say how much energy goes into it and where you aim.'
 - event:
     duration: 0.2234
     start_time: 328.50079999999997
@@ -4783,11 +4767,27 @@ anhes_check_in_65:
       written."]'
     is_checkpoint: false
     time: 328.7242
+- object:
+    type: event
+- description:
+    time: 328.6825
+    value: 'It is world 328.724 s. You stand still at the lip of the ground, y = 46.95,
+      the edge at your heels (y = 47). Your store is full, 600 J, refilling at 900
+      W; your binding is 510 J. The loop of cord is whole in your right hand. The
+      player is not coming on: since world 328.23 s they have backed away south at
+      a steady 2.39 m/s, in small hops, facing you, their shield up near the chest.
+      They are 1.89 m from you now and the gap grows by 2.39 m each second. They have
+      said nothing. Your cord reaches 3.445 m; a full swing with all 600 J takes 0.40
+      s, when they will be 2.85 m away if they keep to that. A release of E J along
+      the ground gives you sqrt(2E/75) m/s: 215 J matches their speed, 600 J gives
+      4 m/s. Their shield covers the chest and belly; their head, arms, hips and legs
+      are open, and a blow on the shield does no harm. A strike the shield reaches
+      in time is almost surely stopped by its steel; a grab or a push is a contest
+      of energy. You may stay, speak, follow, strike, or do anything else you can
+      think of; if you act, say how much energy goes into it and where you aim.'
 - event_state:
     time: 328.7242
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 328.5008
@@ -4797,9 +4797,6 @@ anhes_check_in_66:
 - event:
     duration: 2.0
     start_time: 328.7242
-- event_state:
-    time: 329.5342
-    value: complete
 - object:
     type: event
 - outcome:
@@ -4809,6 +4806,9 @@ anhes_check_in_66:
 - description:
     time: 328.7242
     value: 'anhes''s check-in 66: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 329.5342
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4837,14 +4837,14 @@ anhes_check_in_67:
       do not move.\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.2050999999999
-- event_state:
-    time: 329.2050999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 329.0211999999999
     value: 'anhes''s check-in 67: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 329.2050999999999
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 329.0212
@@ -4854,9 +4854,6 @@ anhes_check_in_68:
 - event:
     duration: 2.0
     start_time: 329.2050999999999
-- event_state:
-    time: 329.5342
-    value: complete
 - object:
     type: event
 - outcome:
@@ -4866,6 +4863,9 @@ anhes_check_in_68:
 - description:
     time: 329.2050999999999
     value: 'anhes''s check-in 68: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 329.5342
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4899,14 +4899,14 @@ anhes_check_in_69:
       player.\"\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.34039999999993
-- event_state:
-    time: 332.34039999999993
-    value: complete
 - object:
     type: event
 - description:
     time: 329.34039999999993
     value: 'anhes''s check-in 69: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 332.34039999999993
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5016,14 +5016,14 @@ anhes_check_in_70:
       over.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.53419999999994
-- event_state:
-    time: 329.53419999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 329.36209999999994
     value: 'anhes''s check-in 70: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 329.53419999999994
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 329.3621
@@ -5033,9 +5033,6 @@ anhes_check_in_71:
 - event:
     duration: 3.0
     start_time: 329.53419999999994
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5045,6 +5042,9 @@ anhes_check_in_71:
 - description:
     time: 329.53419999999994
     value: 'anhes''s check-in 71: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5074,14 +5074,14 @@ anhes_check_in_72:
       written."]'
     is_checkpoint: false
     time: 329.9944
-- event_state:
-    time: 329.9944
-    value: complete
 - object:
     type: event
 - description:
     time: 329.77889999999996
     value: 'anhes''s check-in 72: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 329.9944
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 329.7789
@@ -5091,9 +5091,6 @@ anhes_check_in_73:
 - event:
     duration: 3.0
     start_time: 329.9944
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5103,6 +5100,9 @@ anhes_check_in_73:
 - description:
     time: 329.9944
     value: 'anhes''s check-in 73: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5137,14 +5137,14 @@ anhes_check_in_74:
       third thing I am asking for.\"\n\ncontinue: anhes in 3 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 330.3952
-- event_state:
-    time: 330.3952
-    value: complete
 - object:
     type: event
 - description:
     time: 330.1798
     value: 'anhes''s check-in 74: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 330.3952
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -5153,9 +5153,6 @@ anhes_check_in_75:
 - event:
     duration: 3.0
     start_time: 330.3952
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5165,6 +5162,9 @@ anhes_check_in_75:
 - description:
     time: 330.3952
     value: 'anhes''s check-in 75: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5176,9 +5176,6 @@ anhes_check_in_76:
 - event:
     duration: 0.2388
     start_time: 330.6002
-- event_state:
-    time: 330.839
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5188,6 +5185,9 @@ anhes_check_in_76:
 - description:
     time: 330.6002
     value: 'anhes''s check-in 76: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 330.839
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -5216,14 +5216,14 @@ anhes_check_in_77:
       any of us wears one.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 336.34039999999993
-- event_state:
-    time: 336.34039999999993
-    value: complete
 - object:
     type: event
 - description:
     time: 332.34039999999993
     value: 'anhes''s check-in 77: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 336.34039999999993
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5255,14 +5255,14 @@ anhes_check_in_78:
       anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.7235999999999
-- event_state:
-    time: 332.7235999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 332.51859999999994
     value: 'anhes''s check-in 78: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 332.7235999999999
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 332.5186
@@ -5272,9 +5272,6 @@ anhes_check_in_79:
 - event:
     duration: 4.0
     start_time: 332.7235999999999
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5284,6 +5281,9 @@ anhes_check_in_79:
 - description:
     time: 332.7235999999999
     value: 'anhes''s check-in 79: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5432,14 +5432,14 @@ anhes_check_in_80:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 335.2974999999998
-- event_state:
-    time: 335.2974999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 335.0931999999998
     value: 'anhes''s check-in 80: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 335.2974999999998
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 335.0932
@@ -5448,9 +5448,6 @@ anhes_check_in_81:
 - event:
     duration: 4.0
     start_time: 335.2974999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5460,6 +5457,9 @@ anhes_check_in_81:
 - description:
     time: 335.2974999999998
     value: 'anhes''s check-in 81: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5491,14 +5491,14 @@ anhes_check_in_82:
       anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.62899999999985
-- event_state:
-    time: 335.62899999999985
-    value: complete
 - object:
     type: event
 - description:
     time: 335.43519999999984
     value: 'anhes''s check-in 82: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 335.62899999999985
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 335.4352
@@ -5508,9 +5508,6 @@ anhes_check_in_83:
 - event:
     duration: 4.0
     start_time: 335.62899999999985
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5520,6 +5517,9 @@ anhes_check_in_83:
 - description:
     time: 335.62899999999985
     value: 'anhes''s check-in 83: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5549,14 +5549,14 @@ anhes_check_in_84:
       and see which tags are willing to answer.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.9529999999998
-- event_state:
-    time: 335.9529999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 335.71059999999983
     value: 'anhes''s check-in 84: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 335.9529999999998
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     heard_through: 335.7106
@@ -5566,9 +5566,6 @@ anhes_check_in_85:
 - event:
     duration: 4.0
     start_time: 335.9529999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5578,6 +5575,9 @@ anhes_check_in_85:
 - description:
     time: 335.9529999999998
     value: 'anhes''s check-in 85: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5586,9 +5586,6 @@ anhes_check_in_86:
 - event:
     duration: 4.0
     start_time: 336.34039999999993
-- event_state:
-    time: 337.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5598,6 +5595,9 @@ anhes_check_in_86:
 - description:
     time: 336.34039999999993
     value: 'anhes''s check-in 86: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 337.0932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5704,14 +5704,14 @@ anhes_check_in_88:
       still.\"\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 440.0
-- event_state:
-    time: 440.0
-    value: complete
 - object:
     type: event
 - description:
     time: 400.0
     value: 'anhes''s check-in 88: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 440.0
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5720,9 +5720,6 @@ anhes_check_in_89:
 - event:
     duration: 60.0
     start_time: 440.0
-- event_state:
-    time: 479.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -5731,6 +5728,9 @@ anhes_check_in_89:
 - description:
     time: 440.0
     value: 'anhes''s check-in 89: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 479.0932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5962,14 +5962,14 @@ anhes_check_in_92:
       rows written."]'
     is_checkpoint: false
     time: 479.38460000000003
-- event_state:
-    time: 479.38460000000003
-    value: complete
 - object:
     type: event
 - description:
     time: 479.19320000000005
     value: 'anhes''s check-in 92: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 479.38460000000003
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -6060,14 +6060,14 @@ anhes_check_in_94:
       it paid or call the next move.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 480.6932
-- event_state:
-    time: 480.6932
-    value: complete
 - object:
     type: event
 - description:
     time: 479.6932
     value: 'anhes''s check-in 94: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 480.6932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -6076,9 +6076,6 @@ anhes_check_in_95:
 - event:
     duration: 2.0
     start_time: 480.6932
-- event_state:
-    time: 480.8867
-    value: complete
 - object:
     type: event
 - outcome:
@@ -6087,6 +6084,9 @@ anhes_check_in_95:
 - description:
     time: 480.6932
     value: 'anhes''s check-in 95: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 480.8867
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -6258,11 +6258,11 @@ anhes_check_in_98:
 - event:
     duration: 0.2
     start_time: 481.1456
+- object:
+    type: event
 - event_state:
     time: 481.3456
     value: complete
-- object:
-    type: event
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -6307,9 +6307,6 @@ anhes_check_in_99:
 - event:
     duration: 0.1851
     start_time: 481.1456
-- event_state:
-    time: 481.1619
-    value: complete
 - object:
     type: event
 - outcome:
@@ -6318,6 +6315,9 @@ anhes_check_in_99:
 - description:
     time: 481.1456
     value: 'anhes''s check-in 99: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 481.1619
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -6369,20 +6369,17 @@ anhes_cord_swing_1:
 - event:
     duration: 0.4887
     start_time: 324.5708
-- event_state:
-    time: 325.0595
-    value: complete
 - description:
     time: 324.5708
     value: 'Anhes''s cord swing: the loop comes at the player''s right (cane) wrist
       with 400 J, 14.1 m/s at the end, landing at world 325.0595 s.'
+- event_state:
+    time: 325.0595
+    value: complete
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
 anhes_cord_swing_2:
-- event_state:
-    time: 325.9738
-    value: complete
 - object:
     type: event
 - outcome:
@@ -6401,13 +6398,13 @@ anhes_cord_swing_2:
     time: 325.5181
     value: 'Anhes''s second cord swing: the loop comes at the player''s right (cane)
       wrist with 460 J, 15.12 m/s at the end, landing at world 325.9738 s.'
+- event_state:
+    time: 325.9738
+    value: complete
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
 anhes_cord_swing_3:
-- event_state:
-    time: 327.0313
-    value: complete
 - object:
     type: event
 - event:
@@ -6426,6 +6423,9 @@ anhes_cord_swing_3:
     time: 326.6191
     value: Anhes's cord swing at the player's cane wrist with 559 J, 16.7 m/s at the
       end, landing at world 327.0313 s.
+- event_state:
+    time: 327.0313
+    value: complete
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
@@ -6724,13 +6724,13 @@ anhes_wrist_grab_1:
 - event:
     duration: 0.2143
     start_time: 327.7736
-- event_state:
-    time: 327.9879
-    value: complete
 - description:
     time: 327.7736
     value: Anhes's right hand, holding the loop of cord, reaches for the player's
       cane wrist with 20 J, arriving at world 327.988 s.
+- event_state:
+    time: 327.9879
+    value: complete
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
@@ -6771,6 +6771,19 @@ commons_table:
     value: 'The commons table: a square white table for four, 1.2 m on a side and
       0.75 m high, at the exact centre of the commons, one side for each god.'
 council_slate_wall:
+- parent: relere_commons
+- object:
+    type: object
+- position:
+    time: 167.6697
+    x: -9.975
+    y: 0.0
+    z: 1.0
+- dimensions:
+    time: 167.6697
+    x: 0.05
+    y: 18.0
+    z: 1.2
 - description:
     time: 335.2768
     value: 'The Open Slate (council_slate_wall): The council slate wall: Owzek''s
@@ -6810,19 +6823,6 @@ council_slate_wall:
       Warps flows of water into long-lasting shapes. Works by connecting to the node
       soul. world warper: Manipulates not just space and time, but truly the story
       and world itself.'
-- parent: relere_commons
-- object:
-    type: object
-- position:
-    time: 167.6697
-    x: -9.975
-    y: 0.0
-    z: 1.0
-- dimensions:
-    time: 167.6697
-    x: 0.05
-    y: 18.0
-    z: 1.2
 dolris:
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -6895,11 +6895,6 @@ dolris:
     thread: main
     type: chat
 - magic_archetype: allsides_archetype_gambler
-- position:
-    time: 479.0
-    x: -2.5
-    y: 32.0
-    z: 0.0
 - speech:
     heard_by: instes
     start_time: 295.5552
@@ -6907,11 +6902,6 @@ dolris:
       fail or hold.
     thread: main
     type: chat
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player anhes owzek instes
     start_time: 264.4037
@@ -7090,6 +7080,116 @@ dolris:
     content: I give the green to Instes. I wear verdigris blue, the colour a copper
       coin turns as it ages, because worth changes with time and I want to wear that.
 - sprite:
+    back: '....................
+
+      ....................
+
+      ........hhhh........
+
+      ......hhhhhhhh......
+
+      .....hhhmmmmhhh.....
+
+      ....hhhmhhhhmhhh....
+
+      ....hhhmhhhhmhhh....
+
+      ....hhhhmmmmhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      .....hhhhhhhhhh.....
+
+      .....hhhhhhhhhh.....
+
+      ......shhhhhhs......
+
+      .......ssssss.......
+
+      .......cccccc.......
+
+      .....cccccccccc.....
+
+      ....cccccccccccc....
+
+      ....cccdccccdccc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdaaaaaadcc....
+
+      ....aadccccccdaa....
+
+      ....ssdccccccdss....
+
+      ......ccccccccb.....
+
+      ......ccccccccbb....
+
+      ......aaaaaaaa..b...
+
+      ......bbb..bbb.aaa..
+
+      ......kkk..kkk......'
+    left: '....................
+
+      ....................
+
+      ....................
+
+      ......hhhhhh..hhh...
+
+      .....hhhhhhhhmhhh...
+
+      ....hhhhhhhhhmhhh...
+
+      ....ssssshhhhhhh....
+
+      ....sttsshhhh.......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sssssssshh......
+
+      ....sssssssss.......
+
+      .....sssssss........
+
+      .......dccc.........
+
+      ......cccccc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......adccda........
+
+      ......cdaadc........
+
+      ......cssssc........
+
+      .......cccc.........
+
+      .......cccc.........
+
+      .......aaaa.........
+
+      .......bbbb.........
+
+      ......kkkkk.........'
     palette: k=#2b2d3a s=#d7b594 t=#ad7757 e=#19332d h=#752438 c=#4f8fba d=#3c5e8b
       a=#a4dddb b=#394a50 m=#411d31
     pixels: '....................
@@ -7147,62 +7247,6 @@ dolris:
       ..aaa.aaa..bbb......
 
       ......kkk..kkk......'
-    time: 3.0
-    back: '....................
-
-      ....................
-
-      ........hhhh........
-
-      ......hhhhhhhh......
-
-      .....hhhmmmmhhh.....
-
-      ....hhhmhhhhmhhh....
-
-      ....hhhmhhhhmhhh....
-
-      ....hhhhmmmmhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      .....hhhhhhhhhh.....
-
-      .....hhhhhhhhhh.....
-
-      ......shhhhhhs......
-
-      .......ssssss.......
-
-      .......cccccc.......
-
-      .....cccccccccc.....
-
-      ....cccccccccccc....
-
-      ....cccdccccdccc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ccdaaaaaadcc....
-
-      ....aadccccccdaa....
-
-      ....ssdccccccdss....
-
-      ......ccccccccb.....
-
-      ......ccccccccbb....
-
-      ......aaaaaaaa..b...
-
-      ......bbb..bbb.aaa..
-
-      ......kkk..kkk......'
     side: '....................
 
       ....................
@@ -7258,61 +7302,7 @@ dolris:
       .........baaa.......
 
       .........kkkkk......'
-    left: '....................
-
-      ....................
-
-      ....................
-
-      ......hhhhhh..hhh...
-
-      .....hhhhhhhhmhhh...
-
-      ....hhhhhhhhhmhhh...
-
-      ....ssssshhhhhhh....
-
-      ....sttsshhhh.......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sssssssshh......
-
-      ....sssssssss.......
-
-      .....sssssss........
-
-      .......dccc.........
-
-      ......cccccc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......adccda........
-
-      ......cdaadc........
-
-      ......cssssc........
-
-      .......cccc.........
-
-      .......cccc.........
-
-      .......aaaa.........
-
-      .......bbbb.........
-
-      ......kkkkk.........'
+    time: 3.0
 - memory:
     content: My name is Dolris, from dollars and appris.
 - memory:
@@ -7325,6 +7315,11 @@ dolris:
       out of my eyes, a green dress for the colour of dollars and of growing things,
       a pale band at the waist like the mark on a measure, and a small balance in
       my right hand, because I do not know a thing''s worth yet, so I weigh it.'
+- position:
+    time: 479.0
+    x: -2.5
+    y: 32.0
+    z: 0.0
 - memory:
     content: My room is 6 m by 5 m with waist-high walls, low because worth is learned
       by comparing and I want to see out to the others. A weighing table in the centre
@@ -7335,6 +7330,11 @@ dolris:
 - name_source:
     language: English
     word: dollars
+- velocity:
+    time: 479.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: French
     meaning: learned, taught
@@ -9609,14 +9609,14 @@ dolris_check_in_43:
       I hang one on myself.\"\n\ncontinue: dolris", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.2814999999998
-- event_state:
-    time: 332.2814999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.0931999999998
     value: 'dolris''s check-in 43: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 332.2814999999998
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     heard_through: 332.0932
@@ -9651,14 +9651,14 @@ dolris_check_in_44:
       dolris", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.2814999999998
-- event_state:
-    time: 335.2814999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.2814999999998
     value: 'dolris''s check-in 44: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 335.2814999999998
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -9667,9 +9667,6 @@ dolris_check_in_45:
 - event:
     duration: 4.0
     start_time: 335.2814999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -9679,6 +9676,9 @@ dolris_check_in_45:
 - description:
     time: 335.2814999999998
     value: 'dolris''s check-in 45: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -9712,14 +9712,14 @@ dolris_check_in_46:
       rows written."]'
     is_checkpoint: false
     time: 335.60379999999986
-- event_state:
-    time: 335.60379999999986
-    value: complete
 - object:
     type: event
 - description:
     time: 335.43519999999984
     value: 'dolris''s check-in 46: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 335.60379999999986
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     heard_through: 335.4352
@@ -9729,9 +9729,6 @@ dolris_check_in_47:
 - event:
     duration: 4.0
     start_time: 335.60379999999986
-- event_state:
-    time: 337.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -9741,6 +9738,9 @@ dolris_check_in_47:
 - description:
     time: 335.60379999999986
     value: 'dolris''s check-in 47: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 337.0932
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -9820,33 +9820,6 @@ dolris_check_in_49:
     chose: true
     in_sight: anhes instes owzek player
     speech_only: false
-- description:
-    time: 419.0
-    value: 'World 420 s. You are already at the Commons, standing with everyone in
-      front of the Open Slate''s seventh column, Magic archetypes; there is no more
-      walking to do before choosing. You have read all 25 slates twice, and nothing
-      more is written on them, so waiting won''t make them answer more. Anhes has
-      picked preserver and Instes constructor. You haven''t named one yet; any of
-      the 25 is open to you, and staying undecided is too. Each slate says only what
-      is written here, so it doesn''t answer every question asked on the way; what
-      an archetype keeps, owes or won''t do is for whoever takes it up to work out.
-      Your choice takes effect when you name one archetype plainly, by its name on
-      the slate; you may also say why, or say you aren''t ready. The slates: bomber:
-      Creates explosions or bombs. booster: Manipulates momentum. constructor: Manipulates
-      material to create structures. curver: Manipulates space-time. elementalist:
-      Controls elements in a classic way. enchanter: Enchants items to boost their
-      power. exciter: Manipulates temperature. gambler: Manipulates probability. grower:
-      Manipulates living, but not-intelligent, things (e.g. plants). hatcher: Creates
-      autonomous creatures. healer: Heals organic matter. hefter: Manipulates inertia.
-      mover: Floats objects (also called telekinesis). oscillator: Creates and manipulates
-      waves. preserver: Keeps things as they are. puppeteer: Creates precisly controlled
-      golems/puppets. sensor: Enhanced "seeing" of surroundings. strike master: Mastery
-      over specific moves, for example an incredibly powerful slash. tamer: Tames
-      existing creatures. teleporter: Vanishes things from one position to the next.
-      transformer: Changes their own body. twister: Manipulates others magic to throw
-      them off. warrior: Enhances their own body. water sculptor: Warps flows of water
-      into long-lasting shapes. Works by connecting to the node soul. world warper:
-      Manipulates not just space and time, but truly the story and world itself.'
 - event:
     duration: 20.0
     start_time: 400.0
@@ -9880,11 +9853,38 @@ dolris_check_in_49:
       Say on, player \u2014 a name from me or none.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 420.0
+- object:
+    type: event
+- description:
+    time: 419.0
+    value: 'World 420 s. You are already at the Commons, standing with everyone in
+      front of the Open Slate''s seventh column, Magic archetypes; there is no more
+      walking to do before choosing. You have read all 25 slates twice, and nothing
+      more is written on them, so waiting won''t make them answer more. Anhes has
+      picked preserver and Instes constructor. You haven''t named one yet; any of
+      the 25 is open to you, and staying undecided is too. Each slate says only what
+      is written here, so it doesn''t answer every question asked on the way; what
+      an archetype keeps, owes or won''t do is for whoever takes it up to work out.
+      Your choice takes effect when you name one archetype plainly, by its name on
+      the slate; you may also say why, or say you aren''t ready. The slates: bomber:
+      Creates explosions or bombs. booster: Manipulates momentum. constructor: Manipulates
+      material to create structures. curver: Manipulates space-time. elementalist:
+      Controls elements in a classic way. enchanter: Enchants items to boost their
+      power. exciter: Manipulates temperature. gambler: Manipulates probability. grower:
+      Manipulates living, but not-intelligent, things (e.g. plants). hatcher: Creates
+      autonomous creatures. healer: Heals organic matter. hefter: Manipulates inertia.
+      mover: Floats objects (also called telekinesis). oscillator: Creates and manipulates
+      waves. preserver: Keeps things as they are. puppeteer: Creates precisly controlled
+      golems/puppets. sensor: Enhanced "seeing" of surroundings. strike master: Mastery
+      over specific moves, for example an incredibly powerful slash. tamer: Tames
+      existing creatures. teleporter: Vanishes things from one position to the next.
+      transformer: Changes their own body. twister: Manipulates others magic to throw
+      them off. warrior: Enhances their own body. water sculptor: Warps flows of water
+      into long-lasting shapes. Works by connecting to the node soul. world warper:
+      Manipulates not just space and time, but truly the story and world itself.'
 - event_state:
     time: 420.0
     value: complete
-- object:
-    type: event
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10023,14 +10023,14 @@ dolris_check_in_50:
       rows written."]'
     is_checkpoint: false
     time: 426.0
-- event_state:
-    time: 426.0
-    value: complete
 - object:
     type: event
 - description:
     time: 420.0
     value: 'dolris''s check-in 50: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 426.0
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10039,9 +10039,6 @@ dolris_check_in_51:
 - event:
     duration: 40.0
     start_time: 426.0
-- event_state:
-    time: 447.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -10050,6 +10047,9 @@ dolris_check_in_51:
 - description:
     time: 426.0
     value: 'dolris''s check-in 51: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 447.0932
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -11076,11 +11076,6 @@ instes:
     thread: main
     type: chat
 - magic_archetype: allsides_archetype_constructor
-- position:
-    time: 479.0
-    x: -3.5
-    y: 32.0
-    z: 0.0
 - speech:
     heard_by: dolris
     start_time: 295.5948
@@ -11089,11 +11084,6 @@ instes:
       have the beams laid out before the dust settles.
     thread: main
     type: chat
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player anhes dolris owzek
     start_time: 264.416
@@ -11234,6 +11224,116 @@ instes:
       any growth on top of it as new debt. It is a proposal only; nothing is built
       yet.
 - sprite:
+    back: '....................
+
+      ....................
+
+      ........hhhh........
+
+      ......hhhhhhhh......
+
+      .....hhhhhhhhhh.....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ...hhhhhhhhhhhhhh...
+
+      ...hhhhhhhhhhhhhh...
+
+      ...hhhhhhhhhhhhhh...
+
+      ...hhhhhhhhhhhhhh...
+
+      ....hhhhhhhhhhhh....
+
+      .......llllll.......
+
+      .....cccccccccc.....
+
+      .....cccccccccc.....
+
+      ....cccdccccdccc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ssdccccccdss....
+
+      ......ccccccccg.....
+
+      ......ccccccccww....
+
+      ......llllllllw.....
+
+      ......bbb..bbb......
+
+      ......kkk..kkk......'
+    left: '....................
+
+      ....................
+
+      ....................
+
+      ......hhhhhh........
+
+      .....hhhhhhhh.......
+
+      ....hhhhhhhhhh......
+
+      ....hhhhhhhhhh......
+
+      ....sttssshhhh......
+
+      ....tesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhhh.....
+
+      ....sssssshhhhh.....
+
+      ....sssssshhhhh.....
+
+      .....sssssss........
+
+      .......llcc.........
+
+      ......cllccc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cssssc........
+
+      .......cccc.........
+
+      .......cccc.........
+
+      .......llll.........
+
+      .......bbbb.........
+
+      ......kkkkk.........'
     palette: k=#2b2d3a s=#e7d5b3 t=#c09473 e=#341c27 h=#a53030 c=#468232 d=#25562e
       l=#a8ca58 b=#4d2b32 g=#884b2b w=#c7cfcc
     pixels: '....................
@@ -11287,62 +11387,6 @@ instes:
       ....wwwccccccc......
 
       .....wllllllll......
-
-      ......bbb..bbb......
-
-      ......kkk..kkk......'
-    time: 3.0
-    back: '....................
-
-      ....................
-
-      ........hhhh........
-
-      ......hhhhhhhh......
-
-      .....hhhhhhhhhh.....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ...hhhhhhhhhhhhhh...
-
-      ...hhhhhhhhhhhhhh...
-
-      ...hhhhhhhhhhhhhh...
-
-      ...hhhhhhhhhhhhhh...
-
-      ....hhhhhhhhhhhh....
-
-      .......llllll.......
-
-      .....cccccccccc.....
-
-      .....cccccccccc.....
-
-      ....cccdccccdccc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ssdccccccdss....
-
-      ......ccccccccg.....
-
-      ......ccccccccww....
-
-      ......llllllllw.....
 
       ......bbb..bbb......
 
@@ -11402,61 +11446,7 @@ instes:
       .........bbbb.......
 
       .........kkkkk......'
-    left: '....................
-
-      ....................
-
-      ....................
-
-      ......hhhhhh........
-
-      .....hhhhhhhh.......
-
-      ....hhhhhhhhhh......
-
-      ....hhhhhhhhhh......
-
-      ....sttssshhhh......
-
-      ....tesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhhh.....
-
-      ....sssssshhhhh.....
-
-      ....sssssshhhhh.....
-
-      .....sssssss........
-
-      .......llcc.........
-
-      ......cllccc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cssssc........
-
-      .......cccc.........
-
-      .......cccc.........
-
-      .......llll.........
-
-      .......bbbb.........
-
-      ......kkkkk.........'
+    time: 3.0
 - memory:
     content: My name is Instes, from instituciones and termites.
 - memory:
@@ -11469,6 +11459,11 @@ instes:
       soldier''s head, no mouth drawn because I chew and do not announce, a moss-green
       smock for what I turn old wood into, a lime band for the new layer laid over
       the old, and a trowel that scrapes down and lays up.'
+- position:
+    time: 479.0
+    x: -3.5
+    y: 32.0
+    z: 0.0
 - memory:
     content: My room is a hexagon, 6 m flat to flat, because a hexagon is a cell and
       a cell can be added to on any face. Its wall is low because it is never finished,
@@ -11479,6 +11474,11 @@ instes:
     language: Spanish
     meaning: institutions
     word: instituciones
+- velocity:
+    time: 479.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: English
     word: termites
@@ -13646,14 +13646,14 @@ instes_check_in_42:
       instes", "instes_check_in_42 resolved; rows written."]'
     is_checkpoint: false
     time: 322.6568
-- event_state:
-    time: 322.6568
-    value: complete
 - object:
     type: event
 - description:
     time: 322.4958
     value: 'instes''s check-in 42: instes takes in the surroundings and may act.'
+- event_state:
+    time: 322.6568
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -13683,14 +13683,14 @@ instes_check_in_43:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 322.81719999999996
-- event_state:
-    time: 322.81719999999996
-    value: complete
 - object:
     type: event
 - description:
     time: 322.6568
     value: 'instes''s check-in 43: instes takes in the surroundings and may act.'
+- event_state:
+    time: 322.81719999999996
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -13718,14 +13718,14 @@ instes_check_in_44:
       at my sides, waiting on the player.\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 323.00589999999994
-- event_state:
-    time: 323.00589999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 322.81719999999996
     value: 'instes''s check-in 44: instes takes in the surroundings and may act.'
+- event_state:
+    time: 323.00589999999994
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -13756,14 +13756,14 @@ instes_check_in_45:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 324.4058999999999
-- event_state:
-    time: 324.4058999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 323.00589999999994
     value: 'instes''s check-in 45: instes takes in the surroundings and may act.'
+- event_state:
+    time: 324.4058999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -13791,14 +13791,14 @@ instes_check_in_46:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.9058999999999
-- event_state:
-    time: 325.9058999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 324.4058999999999
     value: 'instes''s check-in 46: instes takes in the surroundings and may act.'
+- event_state:
+    time: 325.9058999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -13825,14 +13825,14 @@ instes_check_in_47:
       until after.\"\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.06659999999994
-- event_state:
-    time: 326.06659999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 325.9058999999999
     value: 'instes''s check-in 47: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.06659999999994
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -13859,14 +13859,14 @@ instes_check_in_48:
       rows written."]'
     is_checkpoint: false
     time: 326.26349999999996
-- event_state:
-    time: 326.26349999999996
-    value: complete
 - object:
     type: event
 - description:
     time: 326.06659999999994
     value: 'instes''s check-in 48: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.26349999999996
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -13894,14 +13894,14 @@ instes_check_in_49:
       before the bout ends.\"\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.50079999999997
-- event_state:
-    time: 326.50079999999997
-    value: complete
 - object:
     type: event
 - description:
     time: 326.26349999999996
     value: 'instes''s check-in 49: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.50079999999997
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -14021,14 +14021,14 @@ instes_check_in_50:
       remember what they were made of.\"\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.50079999999997
-- event_state:
-    time: 327.50079999999997
-    value: complete
 - object:
     type: event
 - description:
     time: 326.50079999999997
     value: 'instes''s check-in 50: instes takes in the surroundings and may act.'
+- event_state:
+    time: 327.50079999999997
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14055,14 +14055,14 @@ instes_check_in_51:
       nothing swept, nothing cut early.\"\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.81479999999993
-- event_state:
-    time: 326.81479999999993
-    value: complete
 - object:
     type: event
 - description:
     time: 326.61909999999995
     value: 'instes''s check-in 51: instes takes in the surroundings and may act.'
+- event_state:
+    time: 326.81479999999993
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 326.6191
@@ -14090,14 +14090,14 @@ instes_check_in_52:
       next beam.\"\n\ncontinue: instes in 1 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.0211999999999
-- event_state:
-    time: 327.0211999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 326.81479999999993
     value: 'instes''s check-in 52: instes takes in the surroundings and may act.'
+- event_state:
+    time: 327.0211999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -14125,14 +14125,14 @@ instes_check_in_53:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.0211999999999
-- event_state:
-    time: 328.0211999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 327.0211999999999
     value: 'instes''s check-in 53: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.0211999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14162,14 +14162,14 @@ instes_check_in_54:
       of it will know what it was made from.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.45659999999987
-- event_state:
-    time: 327.45659999999987
-    value: complete
 - object:
     type: event
 - description:
     time: 327.2266999999999
     value: 'instes''s check-in 54: instes takes in the surroundings and may act.'
+- event_state:
+    time: 327.45659999999987
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 327.2267
@@ -14200,14 +14200,14 @@ instes_check_in_55:
       rows written."]'
     is_checkpoint: false
     time: 328.50079999999997
-- event_state:
-    time: 328.50079999999997
-    value: complete
 - object:
     type: event
 - description:
     time: 327.50079999999997
     value: 'instes''s check-in 55: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.50079999999997
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14239,14 +14239,14 @@ instes_check_in_56:
       the cord over whole.\"\n\ncontinue: instes in 3 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.0211999999999
-- event_state:
-    time: 329.0211999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 328.0211999999999
     value: 'instes''s check-in 56: instes takes in the surroundings and may act.'
+- event_state:
+    time: 329.0211999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14271,14 +14271,14 @@ instes_check_in_57:
       written."]'
     is_checkpoint: false
     time: 328.36209999999994
-- event_state:
-    time: 328.36209999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 328.18269999999995
     value: 'instes''s check-in 57: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.36209999999994
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 328.1827
@@ -14289,13 +14289,6 @@ instes_check_in_58:
     chose: true
     in_sight: anhes dolris owzek player
     speech_only: false
-- description:
-    time: 329.3405
-    value: 'The player has not left the sparring ground: they are inside it, 3.4 m
-      south of Anhes, still backing away south at 2.39 m/s and facing him. They have
-      not spoken yet. Anhes stands at the north lip and has just offered to begin
-      again or to hand over the cord. You have already said what you had to say about
-      the cord.'
 - event:
     duration: 1.0
     start_time: 328.36209999999994
@@ -14317,11 +14310,18 @@ instes_check_in_58:
       handed over.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.36209999999994
+- object:
+    type: event
+- description:
+    time: 329.3405
+    value: 'The player has not left the sparring ground: they are inside it, 3.4 m
+      south of Anhes, still backing away south at 2.39 m/s and facing him. They have
+      not spoken yet. Anhes stands at the north lip and has just offered to begin
+      again or to hand over the cord. You have already said what you had to say about
+      the cord.'
 - event_state:
     time: 329.36209999999994
     value: complete
-- object:
-    type: event
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14353,14 +14353,14 @@ instes_check_in_59:
       come on.\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.68249999999995
-- event_state:
-    time: 328.68249999999995
-    value: complete
 - object:
     type: event
 - description:
     time: 328.50079999999997
     value: 'instes''s check-in 59: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.68249999999995
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -14444,24 +14444,24 @@ instes_check_in_6:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_60:
-- description:
-    time: 329.0212
-    value: 'The player is still on the sparring ground: they are backing away south
-      across it at 2.39 m/s, facing Anhes, who stands at the north lip with the cord
-      loose in his hand. They have not spoken yet. You have already said all of this
-      about the cord.'
 - event:
     duration: 2.0
     start_time: 328.68249999999995
-- event_state:
-    time: 329.5342
-    value: complete
 - object:
     type: event
 - outcome:
     progress: complete
     value: 'Superseded: a later check-in asked for by the same god replaces this one,
       so nothing happens here.'
+- description:
+    time: 329.0212
+    value: 'The player is still on the sparring ground: they are backing away south
+      across it at 2.39 m/s, facing Anhes, who stands at the north lip with the cord
+      loose in his hand. They have not spoken yet. You have already said all of this
+      about the cord.'
+- event_state:
+    time: 329.5342
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14470,9 +14470,6 @@ instes_check_in_61:
 - event:
     duration: 3.0
     start_time: 329.0211999999999
-- event_state:
-    time: 329.5342
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14482,6 +14479,9 @@ instes_check_in_61:
 - description:
     time: 329.0211999999999
     value: 'instes''s check-in 61: instes takes in the surroundings and may act.'
+- event_state:
+    time: 329.5342
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14490,9 +14490,6 @@ instes_check_in_62:
 - event:
     duration: 3.0
     start_time: 329.36209999999994
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14502,6 +14499,9 @@ instes_check_in_62:
 - description:
     time: 329.36209999999994
     value: 'instes''s check-in 62: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14530,14 +14530,14 @@ instes_check_in_63:
       done.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 329.77889999999996
-- event_state:
-    time: 329.77889999999996
-    value: complete
 - object:
     type: event
 - description:
     time: 329.53419999999994
     value: 'instes''s check-in 63: instes takes in the surroundings and may act.'
+- event_state:
+    time: 329.77889999999996
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 329.5342
@@ -14547,9 +14547,6 @@ instes_check_in_64:
 - event:
     duration: 3.0
     start_time: 329.77889999999996
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14559,6 +14556,9 @@ instes_check_in_64:
 - description:
     time: 329.77889999999996
     value: 'instes''s check-in 64: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14591,14 +14591,14 @@ instes_check_in_65:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 330.1798
-- event_state:
-    time: 330.1798
-    value: complete
 - object:
     type: event
 - description:
     time: 329.9944
     value: 'instes''s check-in 65: instes takes in the surroundings and may act.'
+- event_state:
+    time: 330.1798
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -14607,9 +14607,6 @@ instes_check_in_66:
 - event:
     duration: 3.0
     start_time: 330.1798
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14619,6 +14616,9 @@ instes_check_in_66:
 - description:
     time: 330.1798
     value: 'instes''s check-in 66: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14649,14 +14649,14 @@ instes_check_in_67:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 330.6002
-- event_state:
-    time: 330.6002
-    value: complete
 - object:
     type: event
 - description:
     time: 330.3952
     value: 'instes''s check-in 67: instes takes in the surroundings and may act.'
+- event_state:
+    time: 330.6002
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -14665,9 +14665,6 @@ instes_check_in_68:
 - event:
     duration: 3.0
     start_time: 330.6002
-- event_state:
-    time: 332.3404
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14677,6 +14674,9 @@ instes_check_in_68:
 - description:
     time: 330.6002
     value: 'instes''s check-in 68: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.3404
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14705,14 +14705,14 @@ instes_check_in_69:
       rows written."]'
     is_checkpoint: false
     time: 332.2932999999998
-- event_state:
-    time: 332.2932999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.0931999999998
     value: 'instes''s check-in 69: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.2932999999998
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 332.0932
@@ -14798,9 +14798,6 @@ instes_check_in_70:
 - event:
     duration: 3.0
     start_time: 332.2932999999998
-- event_state:
-    time: 332.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14810,6 +14807,9 @@ instes_check_in_70:
 - description:
     time: 332.2932999999998
     value: 'instes''s check-in 70: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.5186
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14842,14 +14842,14 @@ instes_check_in_71:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.51859999999994
-- event_state:
-    time: 332.51859999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 332.34039999999993
     value: 'instes''s check-in 71: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.51859999999994
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 332.3404
@@ -14886,14 +14886,14 @@ instes_check_in_72:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 336.51859999999994
-- event_state:
-    time: 336.51859999999994
-    value: complete
 - object:
     type: event
 - description:
     time: 332.51859999999994
     value: 'instes''s check-in 72: instes takes in the surroundings and may act.'
+- event_state:
+    time: 336.51859999999994
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14922,14 +14922,14 @@ instes_check_in_73:
       out.\"\n\ncontinue: instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.9104999999999
-- event_state:
-    time: 332.9104999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 332.7235999999999
     value: 'instes''s check-in 73: instes takes in the surroundings and may act.'
+- event_state:
+    time: 332.9104999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 332.7236
@@ -14939,9 +14939,6 @@ instes_check_in_74:
 - event:
     duration: 4.0
     start_time: 332.9104999999999
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -14951,6 +14948,9 @@ instes_check_in_74:
 - description:
     time: 332.9104999999999
     value: 'instes''s check-in 74: instes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14984,14 +14984,14 @@ instes_check_in_75:
       instes", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.2503999999998
-- event_state:
-    time: 335.2503999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 335.0931999999998
     value: 'instes''s check-in 75: instes takes in the surroundings and may act.'
+- event_state:
+    time: 335.2503999999998
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 335.0932
@@ -15000,9 +15000,6 @@ instes_check_in_76:
 - event:
     duration: 4.0
     start_time: 335.2503999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15012,6 +15009,9 @@ instes_check_in_76:
 - description:
     time: 335.2503999999998
     value: 'instes''s check-in 76: instes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15041,14 +15041,14 @@ instes_check_in_77:
       written."]'
     is_checkpoint: false
     time: 335.4714999999998
-- event_state:
-    time: 335.4714999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 335.2767999999998
     value: 'instes''s check-in 77: instes takes in the surroundings and may act.'
+- event_state:
+    time: 335.4714999999998
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 335.2768
@@ -15058,9 +15058,6 @@ instes_check_in_78:
 - event:
     duration: 4.0
     start_time: 335.4714999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15070,6 +15067,9 @@ instes_check_in_78:
 - description:
     time: 335.4714999999998
     value: 'instes''s check-in 78: instes takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15100,14 +15100,14 @@ instes_check_in_79:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 335.80419999999987
-- event_state:
-    time: 335.80419999999987
-    value: complete
 - object:
     type: event
 - description:
     time: 335.60379999999986
     value: 'instes''s check-in 79: instes takes in the surroundings and may act.'
+- event_state:
+    time: 335.80419999999987
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 335.6038
@@ -15235,9 +15235,6 @@ instes_check_in_80:
 - event:
     duration: 4.0
     start_time: 335.80419999999987
-- event_state:
-    time: 337.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15247,6 +15244,9 @@ instes_check_in_80:
 - description:
     time: 335.80419999999987
     value: 'instes''s check-in 80: instes takes in the surroundings and may act.'
+- event_state:
+    time: 337.0932
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15258,9 +15258,6 @@ instes_check_in_81:
 - event:
     duration: 0.1667
     start_time: 335.9529999999998
-- event_state:
-    time: 336.1196999999998
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15270,6 +15267,9 @@ instes_check_in_81:
 - description:
     time: 335.9529999999998
     value: 'instes''s check-in 81: instes takes in the surroundings and may act.'
+- event_state:
+    time: 336.1196999999998
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     heard_through: 335.953
@@ -15279,9 +15279,6 @@ instes_check_in_82:
 - event:
     duration: 4.0
     start_time: 336.51859999999994
-- event_state:
-    time: 337.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15291,6 +15288,9 @@ instes_check_in_82:
 - description:
     time: 336.51859999999994
     value: 'instes''s check-in 82: instes takes in the surroundings and may act.'
+- event_state:
+    time: 337.0932
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15388,14 +15388,14 @@ instes_check_in_84:
       rows written."]'
     is_checkpoint: false
     time: 440.0
-- event_state:
-    time: 440.0
-    value: complete
 - object:
     type: event
 - description:
     time: 400.0
     value: 'instes''s check-in 84: instes takes in the surroundings and may act.'
+- event_state:
+    time: 440.0
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -15420,9 +15420,6 @@ instes_check_in_86:
 - event:
     duration: 0.2061
     start_time: 481.3456
-- event_state:
-    time: 481.3456
-    value: complete
 - object:
     type: event
 - outcome:
@@ -15432,6 +15429,9 @@ instes_check_in_86:
 - description:
     time: 481.3456
     value: 'instes''s check-in 86: instes takes in the surroundings and may act.'
+- event_state:
+    time: 481.3456
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -15739,10 +15739,6 @@ leather:
     restitution: 0.4
     stiffness: 200000.0
 owzek:
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 479.0932
 - collision:
     body_part: shin
     damage: 18.75
@@ -15870,11 +15866,6 @@ owzek:
     thread: main
     type: chat
 - magic_archetype: allsides_archetype_sensor
-- position:
-    time: 479.0
-    x: 0.5
-    y: 31.1
-    z: 1.0
 - speech:
     heard_by: player anhes dolris instes
     start_time: 264.6355
@@ -15891,11 +15882,6 @@ owzek:
       is yours when the player moves; I will not step into it.'
     thread: main
     type: chat
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player anhes
     start_time: 296.0419
@@ -16116,16 +16102,16 @@ owzek:
 - object:
     type: god
 - spatial_configuration:
-    time: '1.0'
     com_x: '0.0'
     com_y: '43.0'
     com_z: '1.0'
-    hitbox_min_x: '-0.225'
     hitbox_max_x: '0.225'
-    hitbox_min_y: '-0.15'
     hitbox_max_y: '0.15'
-    hitbox_min_z: '-1.0'
     hitbox_max_z: '0.8'
+    hitbox_min_x: '-0.225'
+    hitbox_min_y: '-0.15'
+    hitbox_min_z: '-1.0'
+    time: '1.0'
 - collision:
     body_part: belly
     damage: 112.2
@@ -16153,6 +16139,116 @@ owzek:
     time: 0.0
     value: asexual
 - sprite:
+    back: '....................
+
+      ....................
+
+      ........ssss........
+
+      ......ssssssss......
+
+      .....ssssssssss.....
+
+      ....ssssssssssss....
+
+      ....ssssssssssss....
+
+      ....ssssssssssss....
+
+      ....tsssssssssst....
+
+      ....tsssssssssst....
+
+      .....ssssssssss.....
+
+      .....ssssssssss.....
+
+      ......ssssssss......
+
+      .......ssssss.......
+
+      .......cccccc.......
+
+      .....cccccccccc.....
+
+      ....cccccccccccc....
+
+      ....wwwdccccdwww....
+
+      ...wwwdcccdccdww....
+
+      ...wwrdcccdccdww....
+
+      ...wwrdcccdccdwwg...
+
+      ...wwrdcccdccdww....
+
+      ...ssqdcccdccdss....
+
+      ......ccccdccc......
+
+      ......ccccdccc......
+
+      ......wwwwwwww......
+
+      ......www..www......
+
+      ......sss..sss......'
+    left: '....................
+
+      ....................
+
+      ....................
+
+      ......ssssss........
+
+      .....ssssssss.......
+
+      ....ssssssssss......
+
+      ....ssssssssss......
+
+      ....stttssssss......
+
+      ....sesssstsss......
+
+      ....sesssstsss......
+
+      ....sesssstsss......
+
+      ....sessssssss......
+
+      ....ssssssssss......
+
+      ....sssssssss.......
+
+      .....sssssss........
+
+      .......dccc.........
+
+      ......cccccc........
+
+      ......gdwwdc........
+
+      ......cdwwdc........
+
+      .....rrrwwrr........
+
+      .....rrrwwrr........
+
+      .....rrrwwrr........
+
+      .....qqqssqq........
+
+      .......cccc.........
+
+      .......cccc.........
+
+      .......wwww.........
+
+      .......wwww.........
+
+      ......sssss.........'
     palette: s=#819796 t=#577277 e=#090a14 c=#253a5e d=#172038 w=#4d2b32 g=#de9e41
       r=#a53030 q=#752438
     pixels: '....................
@@ -16204,62 +16300,6 @@ owzek:
       ......ccccdccc......
 
       ......cccdcccc......
-
-      ......wwwwwwww......
-
-      ......www..www......
-
-      ......sss..sss......'
-    time: 3.0
-    back: '....................
-
-      ....................
-
-      ........ssss........
-
-      ......ssssssss......
-
-      .....ssssssssss.....
-
-      ....ssssssssssss....
-
-      ....ssssssssssss....
-
-      ....ssssssssssss....
-
-      ....tsssssssssst....
-
-      ....tsssssssssst....
-
-      .....ssssssssss.....
-
-      .....ssssssssss.....
-
-      ......ssssssss......
-
-      .......ssssss.......
-
-      .......cccccc.......
-
-      .....cccccccccc.....
-
-      ....cccccccccccc....
-
-      ....wwwdccccdwww....
-
-      ...wwwdcccdccdww....
-
-      ...wwrdcccdccdww....
-
-      ...wwrdcccdccdwwg...
-
-      ...wwrdcccdccdww....
-
-      ...ssqdcccdccdss....
-
-      ......ccccdccc......
-
-      ......ccccdccc......
 
       ......wwwwwwww......
 
@@ -16321,61 +16361,7 @@ owzek:
       .........wwww.......
 
       .........sssss......'
-    left: '....................
-
-      ....................
-
-      ....................
-
-      ......ssssss........
-
-      .....ssssssss.......
-
-      ....ssssssssss......
-
-      ....ssssssssss......
-
-      ....stttssssss......
-
-      ....sesssstsss......
-
-      ....sesssstsss......
-
-      ....sesssstsss......
-
-      ....sessssssss......
-
-      ....ssssssssss......
-
-      ....sssssssss.......
-
-      .....sssssss........
-
-      .......dccc.........
-
-      ......cccccc........
-
-      ......gdwwdc........
-
-      ......cdwwdc........
-
-      .....rrrwwrr........
-
-      .....rrrwwrr........
-
-      .....rrrwwrr........
-
-      .....qqqssqq........
-
-      .......cccc.........
-
-      .......cccc.........
-
-      .......wwww.........
-
-      .......wwww.........
-
-      ......sssss.........'
+    time: 3.0
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
@@ -16434,6 +16420,20 @@ owzek:
     x: 0.0
     y: 39.4363
     z: 1.35
+- position:
+    time: 479.0
+    x: 0.5
+    y: 31.1
+    z: 1.0
+- velocity:
+    time: 479.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 479.0932
 owzek_check_in_1:
 - object:
     type: event
@@ -20741,14 +20741,14 @@ owzek_check_in_70:
       I pick one. Lead on.\"\n\ncontinue: owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 332.2767999999998
-- event_state:
-    time: 332.2767999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.0931999999998
     value: 'owzek''s check-in 70: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 332.2767999999998
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     heard_through: 332.0932
@@ -20784,14 +20784,14 @@ owzek_check_in_71:
       written."]'
     is_checkpoint: false
     time: 335.2767999999998
-- event_state:
-    time: 335.2767999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.2767999999998
     value: 'owzek''s check-in 71: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 335.2767999999998
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -20800,9 +20800,6 @@ owzek_check_in_72:
 - event:
     duration: 4.0
     start_time: 335.2767999999998
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -20812,6 +20809,9 @@ owzek_check_in_72:
 - description:
     time: 335.2767999999998
     value: 'owzek''s check-in 72: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -20843,14 +20843,14 @@ owzek_check_in_73:
       owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.43519999999984
-- event_state:
-    time: 335.43519999999984
-    value: complete
 - object:
     type: event
 - description:
     time: 335.2814999999998
     value: 'owzek''s check-in 73: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 335.43519999999984
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     heard_through: 335.2815
@@ -20860,9 +20860,6 @@ owzek_check_in_74:
 - event:
     duration: 4.0
     start_time: 335.43519999999984
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -20872,6 +20869,9 @@ owzek_check_in_74:
 - description:
     time: 335.43519999999984
     value: 'owzek''s check-in 74: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -20901,14 +20901,14 @@ owzek_check_in_75:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 335.71059999999983
-- event_state:
-    time: 335.71059999999983
-    value: complete
 - object:
     type: event
 - description:
     time: 335.4714999999998
     value: 'owzek''s check-in 75: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 335.71059999999983
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     heard_through: 335.4715
@@ -20918,9 +20918,6 @@ owzek_check_in_76:
 - event:
     duration: 4.0
     start_time: 335.71059999999983
-- event_state:
-    time: 336.5186
-    value: complete
 - object:
     type: event
 - outcome:
@@ -20930,6 +20927,9 @@ owzek_check_in_76:
 - description:
     time: 335.71059999999983
     value: 'owzek''s check-in 76: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 336.5186
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -20960,14 +20960,14 @@ owzek_check_in_77:
       owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.9659999999999
-- event_state:
-    time: 335.9659999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 335.80419999999987
     value: 'owzek''s check-in 77: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 335.9659999999999
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     heard_through: 335.8042
@@ -20977,9 +20977,6 @@ owzek_check_in_78:
 - event:
     duration: 4.0
     start_time: 335.9659999999999
-- event_state:
-    time: 337.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -20989,6 +20986,9 @@ owzek_check_in_78:
 - description:
     time: 335.9659999999999
     value: 'owzek''s check-in 78: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 337.0932
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -21152,14 +21152,14 @@ owzek_check_in_80:
       I will walk with the reading.\"\n\ncontinue: owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 419.0
-- event_state:
-    time: 419.0
-    value: complete
 - object:
     type: event
 - description:
     time: 400.0
     value: 'owzek''s check-in 80: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 419.0
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -21168,9 +21168,6 @@ owzek_check_in_81:
 - check_in_attention:
     in_sight: anhes dolris instes player
     seen: true
-- event_state:
-    time: 425.0
-    value: complete
 - object:
     type: event
 - event:
@@ -21179,6 +21176,9 @@ owzek_check_in_81:
 - outcome:
     progress: complete
     value: owzek carries on; nothing new reached them.
+- event_state:
+    time: 425.0
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -21240,14 +21240,14 @@ owzek_check_in_82:
       to me.\"\n\ncontinue: owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 419.169
-- event_state:
-    time: 419.169
-    value: complete
 - object:
     type: event
 - description:
     time: 419.0
     value: 'owzek''s check-in 82: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 419.169
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -21285,14 +21285,14 @@ owzek_check_in_83:
       stays open on my page until the player calls it paid.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 419.3462
-- event_state:
-    time: 419.3462
-    value: complete
 - object:
     type: event
 - description:
     time: 419.169
     value: 'owzek''s check-in 83: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 419.3462
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -21375,9 +21375,6 @@ owzek_check_in_85:
 - event:
     duration: 40.0
     start_time: 432.0
-- event_state:
-    time: 437.0932
-    value: complete
 - object:
     type: event
 - outcome:
@@ -21386,6 +21383,9 @@ owzek_check_in_85:
 - description:
     time: 432.0
     value: 'owzek''s check-in 85: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 437.0932
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -21473,9 +21473,6 @@ owzek_check_in_88:
 - event:
     duration: 0.2444
     start_time: 481.3456
-- event_state:
-    time: 481.3456
-    value: complete
 - object:
     type: event
 - outcome:
@@ -21485,6 +21482,9 @@ owzek_check_in_88:
 - description:
     time: 481.3456
     value: 'owzek''s check-in 88: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 481.3456
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -22338,10 +22338,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1500.0
-    store: 310.0
-    time: 481.1455
 - collision:
     body_part: cane
     damage: 0.0
@@ -22388,11 +22384,6 @@ player:
     y: 43.934
     z: 1.05
 - magic_archetype: allsides_archetype_teleporter
-- position:
-    time: 480.7455
-    x: 0.0
-    y: 43.5
-    z: 1.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 332.0932
@@ -22418,11 +22409,6 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
-- velocity:
-    time: 480.7455
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - collision:
     body_part: shield
     damage: 0.0
@@ -22608,16 +22594,16 @@ player:
 - object:
     type: player
 - spatial_configuration:
-    time: '1.0'
     com_x: '0.0'
     com_y: '37.0'
     com_z: '1.0'
-    hitbox_min_x: '-0.225'
     hitbox_max_x: '0.225'
-    hitbox_min_y: '-0.15'
     hitbox_max_y: '0.15'
-    hitbox_min_z: '-1.0'
     hitbox_max_z: '0.8'
+    hitbox_min_x: '-0.225'
+    hitbox_min_y: '-0.15'
+    hitbox_min_z: '-1.0'
+    time: '1.0'
 - collision:
     body_part: foot
     damage: 70.1
@@ -22634,6 +22620,116 @@ player:
       conversation with the narrator (Claude), and acts in the world by talking to
       it.'
 - sprite:
+    back: '....................
+
+      ....................
+
+      ........hhhh........
+
+      ......hhhhhhhh......
+
+      .....hhhhhhhhhh.....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhhh....
+
+      .....hhhhhhhhhh.....
+
+      ......shhhhhhs......
+
+      .......ssssss.......
+
+      .......cccccc.......
+
+      .....cccccccccc.....
+
+      ....cccccccccccc....
+
+      ....cccdccccdccc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ssdccccccdss....
+
+      ......bbbbbbbb......
+
+      ......bbbbbbbb......
+
+      ......bbbbbbbb......
+
+      ......bbb..bbb......
+
+      ......kkk..kkk......'
+    left: '....................
+
+      ....................
+
+      ......hhhhhh........
+
+      .....hhhhhhhh.......
+
+      ....hhhhhhhhhh......
+
+      ....hhhhhhhhhh......
+
+      ....ssssshhhhh......
+
+      ....sddssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sesssshhhh......
+
+      ....sssssssshh......
+
+      ....sssssssss.......
+
+      .....sssssss........
+
+      .......dccc.........
+
+      ......cccccc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cssssc........
+
+      .......bbbb.........
+
+      .......bbbb.........
+
+      .......bbbb.........
+
+      .......bbbb.........
+
+      ......kkkkk.........'
     palette: k=#2b2d3a h=#577277 s=#c7cfcc e=#090a14 c=#a8b5b2 d=#819796 b=#394a50
     pixels: '....................
 
@@ -22666,62 +22762,6 @@ player:
       .......ssssss.......
 
       .....ccdssssdcc.....
-
-      ....cccccccccccc....
-
-      ....cccdccccdccc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ccdccccccdcc....
-
-      ....ssdccccccdss....
-
-      ......bbbbbbbb......
-
-      ......bbbbbbbb......
-
-      ......bbbbbbbb......
-
-      ......bbb..bbb......
-
-      ......kkk..kkk......'
-    time: 1.0
-    back: '....................
-
-      ....................
-
-      ........hhhh........
-
-      ......hhhhhhhh......
-
-      .....hhhhhhhhhh.....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      ....hhhhhhhhhhhh....
-
-      .....hhhhhhhhhh.....
-
-      ......shhhhhhs......
-
-      .......ssssss.......
-
-      .......cccccc.......
-
-      .....cccccccccc.....
 
       ....cccccccccccc....
 
@@ -22801,61 +22841,7 @@ player:
       .........bbbb.......
 
       .........kkkkk......'
-    left: '....................
-
-      ....................
-
-      ......hhhhhh........
-
-      .....hhhhhhhh.......
-
-      ....hhhhhhhhhh......
-
-      ....hhhhhhhhhh......
-
-      ....ssssshhhhh......
-
-      ....sddssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sesssshhhh......
-
-      ....sssssssshh......
-
-      ....sssssssss.......
-
-      .....sssssss........
-
-      .......dccc.........
-
-      ......cccccc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cdccdc........
-
-      ......cssssc........
-
-      .......bbbb.........
-
-      .......bbbb.........
-
-      .......bbbb.........
-
-      .......bbbb.........
-
-      ......kkkkk.........'
+    time: 1.0
 - form:
     shape: stick figure
 - collision:
@@ -22894,6 +22880,20 @@ player:
     x: 0.0
     y: 39.221
     z: 0.45
+- position:
+    time: 480.7455
+    x: 0.0
+    y: 43.5
+    z: 1.0
+- velocity:
+    time: 480.7455
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 310.0
+    time: 481.1455
 player_cane_swing_1:
 - object:
     type: event
@@ -22914,13 +22914,13 @@ player_cane_swing_1:
 - event:
     duration: 0.1426
     start_time: 325.9807
-- event_state:
-    time: 326.12330000000003
-    value: complete
 - description:
     time: 325.9807
     value: The player's cane swing at Anhes's side with 588 J, 14.52 m/s at the end,
       landing at world 326.1233 s.
+- event_state:
+    time: 326.12330000000003
+    value: complete
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: sparring_cane
@@ -22966,13 +22966,13 @@ player_cane_swing_3:
 - event:
     duration: 0.1609
     start_time: 327.9132
-- event_state:
-    time: 328.0741
-    value: complete
 - description:
     time: 327.9132
     value: The player's cane swing at Anhes's reaching right hand with 461.5 J, landing
       at world 328.0741 s.
+- event_state:
+    time: 328.0741
+    value: complete
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: sparring_cane
@@ -26805,14 +26805,14 @@ player_check_in_61:
       at 1.4 m/s in 0.15 s hops; rows written."]'
     is_checkpoint: false
     time: 322.4958
-- event_state:
-    time: 322.4958
-    value: complete
 - object:
     type: event
 - description:
     time: 297.39579999999995
     value: 'player''s check-in 61: player takes in the surroundings and may act.'
+- event_state:
+    time: 322.4958
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -26828,14 +26828,14 @@ player_check_in_62:
     answers: '["Carry the swing through and keep coming.", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.0958
-- event_state:
-    time: 326.0958
-    value: complete
 - object:
     type: event
 - description:
     time: 322.4958
     value: 'player''s check-in 62: player takes in the surroundings and may act.'
+- event_state:
+    time: 326.0958
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -26859,13 +26859,13 @@ player_check_in_63:
 - event:
     duration: 1.3963
     start_time: 322.8995
-- event_state:
-    time: 324.2958
-    value: complete
 - description:
     time: 322.8995
     value: 'player''s check-in 63: the last touchdown before the player enters the
       reach of Anhes''s cord (3.48 m away; the cord reaches about 3.45 m).'
+- event_state:
+    time: 324.2958
+    value: complete
 - involved_entity: player
 player_check_in_64:
 - event:
@@ -26882,14 +26882,14 @@ player_check_in_64:
       rows written."]'
     is_checkpoint: false
     time: 324.5331
-- event_state:
-    time: 324.5331
-    value: complete
 - object:
     type: event
 - description:
     time: 324.2958
     value: 'player''s check-in 64: player takes in the surroundings and may act.'
+- event_state:
+    time: 324.5331
+    value: complete
 - involved_entity: player
 player_check_in_65:
 - event:
@@ -26907,14 +26907,14 @@ player_check_in_65:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 324.6907
-- event_state:
-    time: 324.6907
-    value: complete
 - object:
     type: event
 - description:
     time: 324.5331
     value: 'player''s check-in 65: player takes in the surroundings and may act.'
+- event_state:
+    time: 324.6907
+    value: complete
 - involved_entity: player
 player_check_in_66:
 - event:
@@ -26930,14 +26930,14 @@ player_check_in_66:
       block the next swing with 50 J wherever it is aimed.", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.0707
-- event_state:
-    time: 325.0707
-    value: complete
 - object:
     type: event
 - description:
     time: 324.6907
     value: 'player''s check-in 66: player takes in the surroundings and may act.'
+- event_state:
+    time: 325.0707
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -26957,14 +26957,14 @@ player_check_in_67:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 325.4207
-- event_state:
-    time: 325.4207
-    value: complete
 - object:
     type: event
 - description:
     time: 325.0707
     value: 'player''s check-in 67: player takes in the surroundings and may act.'
+- event_state:
+    time: 325.4207
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -26983,14 +26983,14 @@ player_check_in_68:
       hold it there and keep coming.", "resolved; rows written."]'
     is_checkpoint: false
     time: 325.6207
-- event_state:
-    time: 325.6207
-    value: complete
 - object:
     type: event
 - description:
     time: 325.4207
     value: 'player''s check-in 68: player takes in the surroundings and may act.'
+- event_state:
+    time: 325.6207
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27011,14 +27011,14 @@ player_check_in_69:
       written."]'
     is_checkpoint: false
     time: 325.9807
-- event_state:
-    time: 325.9807
-    value: complete
 - object:
     type: event
 - description:
     time: 325.6207
     value: 'player''s check-in 69: player takes in the surroundings and may act.'
+- event_state:
+    time: 325.9807
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27101,14 +27101,14 @@ player_check_in_70:
       written."]'
     is_checkpoint: false
     time: 326.1307
-- event_state:
-    time: 326.1307
-    value: complete
 - object:
     type: event
 - description:
     time: 325.9807
     value: 'player''s check-in 70: player takes in the surroundings and may act.'
+- event_state:
+    time: 326.1307
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27128,14 +27128,14 @@ player_check_in_71:
     answers: '["I chase with all 600 J at max speed.", "resolved; rows written."]'
     is_checkpoint: false
     time: 326.7819999999999
-- event_state:
-    time: 326.7819999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 326.61909999999995
     value: 'player''s check-in 71: player takes in the surroundings and may act.'
+- event_state:
+    time: 326.7819999999999
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27157,14 +27157,14 @@ player_check_in_72:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 327.0313999999999
-- event_state:
-    time: 327.0313999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 326.7819999999999
     value: 'player''s check-in 72: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.0313999999999
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27186,14 +27186,14 @@ player_check_in_73:
       written."]'
     is_checkpoint: false
     time: 327.2320999999999
-- event_state:
-    time: 327.2320999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 327.0313999999999
     value: 'player''s check-in 73: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.2320999999999
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27213,14 +27213,14 @@ player_check_in_74:
       it to the right spot, ready for whatever comes.", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.4631999999999
-- event_state:
-    time: 327.4631999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 327.2320999999999
     value: 'player''s check-in 74: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.4631999999999
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27246,14 +27246,14 @@ player_check_in_75:
       it, and spend nothing more.", "resolved; rows written."]'
     is_checkpoint: false
     time: 327.6131999999999
-- event_state:
-    time: 327.6131999999999
-    value: complete
 - object:
     type: event
 - description:
     time: 327.4631999999999
     value: 'player''s check-in 75: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.6131999999999
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27273,14 +27273,14 @@ player_check_in_76:
       written."]'
     is_checkpoint: false
     time: 327.76319999999987
-- event_state:
-    time: 327.76319999999987
-    value: complete
 - object:
     type: event
 - description:
     time: 327.6131999999999
     value: 'player''s check-in 76: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.76319999999987
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27301,14 +27301,14 @@ player_check_in_77:
       "resolved; rows written."]'
     is_checkpoint: false
     time: 327.91319999999985
-- event_state:
-    time: 327.91319999999985
-    value: complete
 - object:
     type: event
 - description:
     time: 327.76319999999987
     value: 'player''s check-in 77: player takes in the surroundings and may act.'
+- event_state:
+    time: 327.91319999999985
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27327,14 +27327,14 @@ player_check_in_78:
       rows written."]'
     is_checkpoint: false
     time: 328.08319999999986
-- event_state:
-    time: 328.08319999999986
-    value: complete
 - object:
     type: event
 - description:
     time: 327.91319999999985
     value: 'player''s check-in 78: player takes in the surroundings and may act.'
+- event_state:
+    time: 328.08319999999986
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27355,14 +27355,14 @@ player_check_in_79:
       direction.", "resolved; rows written."]'
     is_checkpoint: false
     time: 328.23319999999984
-- event_state:
-    time: 328.23319999999984
-    value: complete
 - object:
     type: event
 - description:
     time: 328.08319999999986
     value: 'player''s check-in 79: player takes in the surroundings and may act.'
+- event_state:
+    time: 328.23319999999984
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27426,14 +27426,14 @@ player_check_in_80:
       written."]'
     is_checkpoint: false
     time: 328.3831999999998
-- event_state:
-    time: 328.3831999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 328.23319999999984
     value: 'player''s check-in 80: player takes in the surroundings and may act.'
+- event_state:
+    time: 328.3831999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27458,14 +27458,14 @@ player_check_in_81:
       rows written."]'
     is_checkpoint: false
     time: 332.0931999999998
-- event_state:
-    time: 332.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 328.3831999999998
     value: 'player''s check-in 81: player takes in the surroundings and may act.'
+- event_state:
+    time: 332.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27487,14 +27487,14 @@ player_check_in_82:
       on our forms of magic.", "resolved; rows written."]'
     is_checkpoint: false
     time: 335.0931999999998
-- event_state:
-    time: 335.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 332.0931999999998
     value: 'player''s check-in 82: player takes in the surroundings and may act.'
+- event_state:
+    time: 335.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27513,14 +27513,14 @@ player_check_in_83:
       decided. Then we walk back together.", "resolved; rows written."]'
     is_checkpoint: false
     time: 337.0931999999998
-- event_state:
-    time: 337.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 335.0931999999998
     value: 'player''s check-in 83: player takes in the surroundings and may act.'
+- event_state:
+    time: 337.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27537,14 +27537,14 @@ player_check_in_84:
     answers: '["I wait there until they have decided.", "resolved; rows written."]'
     is_checkpoint: false
     time: 427.0931999999998
-- event_state:
-    time: 427.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 337.0931999999998
     value: 'player''s check-in 84: player takes in the surroundings and may act.'
+- event_state:
+    time: 427.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27561,14 +27561,14 @@ player_check_in_85:
     answers: '["I pick the teleporter archetype.", "resolved; rows written."]'
     is_checkpoint: false
     time: 437.0931999999998
-- event_state:
-    time: 437.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 427.0931999999998
     value: 'player''s check-in 85: player takes in the surroundings and may act.'
+- event_state:
+    time: 437.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27588,14 +27588,14 @@ player_check_in_86:
       written."]'
     is_checkpoint: false
     time: 447.0931999999998
-- event_state:
-    time: 447.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 437.0931999999998
     value: 'player''s check-in 86: player takes in the surroundings and may act.'
+- event_state:
+    time: 447.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27621,14 +27621,14 @@ player_check_in_87:
       to strike as soon as I am there.", "resolved; rows written."]'
     is_checkpoint: false
     time: 479.0931999999998
-- event_state:
-    time: 479.0931999999998
-    value: complete
 - object:
     type: event
 - description:
     time: 447.0931999999998
     value: 'player''s check-in 87: player takes in the surroundings and may act.'
+- event_state:
+    time: 479.0931999999998
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27637,9 +27637,6 @@ player_check_in_88:
 - event:
     duration: 1.144
     start_time: 479.0931999999998
-- event_state:
-    time: 479.6832
-    value: complete
 - object:
     type: event
 - outcome:
@@ -27652,6 +27649,9 @@ player_check_in_88:
 - description:
     time: 479.0931999999998
     value: 'player''s check-in 88: player takes in the surroundings and may act.'
+- event_state:
+    time: 479.6832
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27726,14 +27726,14 @@ player_check_in_90:
       written."]'
     is_checkpoint: false
     time: 480.9455
-- event_state:
-    time: 480.9455
-    value: complete
 - object:
     type: event
 - description:
     time: 480.7455
     value: 'player''s check-in 90: player takes in the surroundings and may act.'
+- event_state:
+    time: 480.9455
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27751,14 +27751,14 @@ player_check_in_91:
     answers: '["I keep my feet planted and stay where I am.", "resolved; rows written."]'
     is_checkpoint: false
     time: 481.14549999999997
-- event_state:
-    time: 481.14549999999997
-    value: complete
 - object:
     type: event
 - description:
     time: 480.9455
     value: 'player''s check-in 91: player takes in the surroundings and may act.'
+- event_state:
+    time: 481.14549999999997
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -27798,12 +27798,12 @@ player_push_1:
 - event:
     duration: 0.1251
     start_time: 325.0707
-- event_state:
-    time: 325.19579999999996
-    value: complete
 - description:
     time: 325.0707
     value: The player's next touchdown, where they kick off forward with 150 J.
+- event_state:
+    time: 325.19579999999996
+    value: complete
 - involved_entity: player
 player_stop_1:
 - object:
@@ -27821,19 +27821,16 @@ player_stop_1:
 - event:
     duration: 0.1151
     start_time: 326.1307
-- event_state:
-    time: 326.2458
-    value: complete
 - description:
     time: 326.1307
     value: The player comes down from the hop and brakes to a stop, at world 326.2458
       s.
+- event_state:
+    time: 326.2458
+    value: complete
 - involved_entity: player
 - involved_entity: sparring_bout
 player_teleport_1:
-- event_state:
-    time: 479.6832
-    value: interrupted
 - object:
     type: event
 - event:
@@ -27842,6 +27839,9 @@ player_teleport_1:
 - outcome:
     progress: complete
     value: 'Never begun: the player waited until Anhes was ready. See player_teleport_2.'
+- event_state:
+    time: 479.6832
+    value: interrupted
 - involved_entity: player
 - description:
     time: 479.0932
@@ -27860,10 +27860,10 @@ player_teleport_2:
 - event_state:
     time: 480.7455
     value: complete
+- involved_entity: player
 - description:
     time: 480.7455
     value: The player teleported from (0, 37) to (0, 43.5), behind Anhes.
-- involved_entity: player
 relere:
 - object:
     type: place
@@ -28049,6 +28049,7 @@ relere_towers:
       from their floors.'
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 481.34549999999996
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 332.34039999999993

@@ -21235,24 +21235,53 @@ instes_check_in_134:
 - event:
     duration: 0.2336
     start_time: 605.8085000000002
+- outcome:
+    progress: complete
+    value: 'World 606.0421 s: Instes waits where she stands, the trowel loose in her
+      right hand, while the last of her line finishes.'
 - pending_resolution:
     answers: '["I wait where I stand at the edge, trowel loose in my right hand, and
       let the last of my line finish before I speak again.\n\ncontinue: instes in
       9.2 s"]'
     is_checkpoint: false
     time: 606.0421000000002
+- pending_resolution:
+    answers: '["I wait where I stand at the edge, trowel loose in my right hand, and
+      let the last of my line finish before I speak again.\n\ncontinue: instes in
+      9.2 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 606.0421000000002
+- event_state:
+    time: 605.8085000000002
+    value: planned
 - object:
     type: event
 - description:
     time: 605.8085000000002
     value: 'instes''s check-in 134: instes takes in the surroundings and may act.'
 - event_state:
-    time: 605.8085000000002
-    value: planned
+    time: 606.0421000000002
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_135:
+- event:
+    duration: 9.2
+    start_time: 606.0421000000002
+- object:
+    type: event
+- description:
+    time: 606.0421000000002
+    value: 'instes''s check-in 135: instes takes in the surroundings and may act.'
+- event_state:
+    time: 606.0421000000002
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_14:
 - description:
     time: 81.0
@@ -29967,9 +29996,18 @@ owzek_check_in_133:
     arrival: true
     wake: true
 owzek_check_in_134:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.2415
     start_time: 605.8085000000002
+- pending_resolution:
+    answers: '["I stand at the south edge of the ground with the red ledger under
+      my left arm, stylus in hand, and I wait."]'
+    is_checkpoint: false
+    time: 606.0500000000002
 - object:
     type: event
 - description:
@@ -46913,8 +46951,8 @@ simulation_clock:
 - world_clock: 605.8085000000002
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -46926,8 +46964,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -46952,11 +46990,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -46981,8 +47019,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -46993,6 +47031,7 @@ simulation_clock:
 - world_clock: 586.0559000000002
 - world_clock: 497.7705
 - world_clock: 570.4757
+- world_clock: 606.0500000000002
 - world_clock: 485.47799999999995
 - world_clock: 579.8970000000002
 - world_clock: 495.2836
@@ -47028,8 +47067,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

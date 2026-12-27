@@ -445,3 +445,44 @@ def test_a_hidden_event_interrupted_before_it_showed_is_never_named():
     assert "ann_beam" not in seen and "hidden beam" not in str(seen) and "a note" not in str(seen)
     assert "ann waves" in str(seen["ann_check_in_3"]) and "bob nods" in str(seen["bob_check_in_1"])
     assert "ann_beam" not in happened(history, 2.8) and "hidden beam" not in str(happened(history, 2.8))
+
+
+def test_a_flying_thing_is_where_the_time_says_and_never_shows_where_it_will_land():
+    from build_world_viewer import moves, place_at, until
+
+    row = lambda kind, t, x: {kind: {"time": t, "x": x, "y": 0.0, "z": 1.4}}
+    rest = lambda t: {"velocity": {"time": t, "x": 0.0, "y": 0.0, "z": 0.0}}
+    rows = [row("position", 1.0, 0.0), row("position", 2.0, 0.0), rest(2.0), row("position", 4.0, 8.0), rest(4.0)]
+    track = moves(rows)
+    assert [place_at(track, t)[0] for t in (0.5, 1.5, 3.0, 3.5, 5.0)] == [0.0, 0.0, 2.0, 4.5, 8.0]  # held, then pushed evenly from rest
+    even = moves([row("position", 0.0, 0.0), row("position", 2.0, 8.0)])
+    assert place_at(even, 0.5)[0] == 2.0  # no speed recorded: a straight line
+    cut = moves(rows, 3.0)
+    assert cut[-1][:2] == [3.0, 2.0] and "8.0" not in str(cut)
+    assert moves(rows, 0.5) == []
+    assert until([[0.0, 0.0, 0.0, 1, 0, 0], [4.0, 8.0, 4.0, 0, 0, 0]], 1.0)[-1][:3] == [1.0, 2.0, 1.0]
+
+
+def test_a_thing_that_missed_flies_on_at_its_last_speed():
+    from build_world_viewer import moves, place_at
+
+    rows = [{"position": {"time": 1.0, "x": 0.0, "y": 0.0, "z": 1.4}}, {"velocity": {"time": 1.0, "x": 0.0, "y": 0.0, "z": 0.0}},
+            {"position": {"time": 2.0, "x": 5.0, "y": 0.0, "z": 1.4}}, {"velocity": {"time": 2.0, "x": 10.0, "y": 0.0, "z": 0.0}}]
+    track = moves(rows, 2.5)
+    assert track[-1][:2] == [2.5, 10.0]
+    assert place_at(track, 2.25)[0] == 7.5 and place_at(track, 1.5)[0] == 1.25
+
+
+def test_a_cast_glows_from_its_start_until_it_works_or_breaks():
+    from build_world_viewer import casting
+
+    event = lambda who, t, d: [{"event": {"start_time": t, "duration": d}}, {"involved_entity": who}]
+    history = {
+        "ann_teleport_1": event("ann", 1.0, 0.5),
+        "ann_cast_2": [*event("ann", 3.0, 2.0), {"event_state": {"time": 3.5, "value": "interrupted"}}],
+        "ann_beam_1_rise": event("ann", 6.0, 1.0),
+        "ann_cane_swing_1": event("ann", 8.0, 1.0),
+        "ann_ball_1_flight_1": event("ann", 10.0, 0.2),
+        "bob_teleport_1": event("bob", 1.0, 1.0),
+    }
+    assert sorted(casting("ann", history)) == [[1.0, 1.5], [3.0, 3.5], [6.0, 7.0], [10.0, 10.2]]

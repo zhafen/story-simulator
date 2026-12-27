@@ -388,6 +388,9 @@ anhes:
     x: 0.0
     y: 42.42
     z: 1.2
+- played_by:
+    time: 633.171
+    value: nobody
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -452,9 +455,6 @@ anhes:
     text: Then it opens. I'm watching from here.
     thread: main
     type: chat
-- played_by:
-    time: 633.171
-    value: nobody
 - character_energy:
     binding: 37.0
     store: 600.0
@@ -8848,6 +8848,9 @@ council_slate_wall:
       soul. world warper: Manipulates not just space and time, but truly the story
       and world itself.'
 dolris:
+- played_by:
+    time: 633.171
+    value: nobody
 - speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes
@@ -8937,9 +8940,6 @@ dolris:
       yours to settle, not mine.'
     thread: main
     type: chat
-- played_by:
-    time: 633.171
-    value: nobody
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 335.2815
@@ -14341,6 +14341,10 @@ enemy_1:
     x: 4.0
     y: 43.0
     z: 1.0
+- character_energy:
+    binding: 1500.0
+    store: 175.0
+    time: 638.207
 - dimensions:
     time: 633.171
     x: 0.45
@@ -14353,10 +14357,6 @@ enemy_1:
     y: 0.0
     z: 0.0
 - magic_archetype: allsides_archetype_mover
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 633.171
 enemy_1_ball_1:
 - object:
     type: object
@@ -14364,24 +14364,60 @@ enemy_1_ball_1:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1405
+    x: 0.1357
+    y: 37.181
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: 4.3328
-    y: 42.7781
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1405
+    x: 13.4506
+    y: 17.9373
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2906.0
+    other: player
+    time: 638.1405
+    x: 0.1357
+    y: 37.15
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
+enemy_1_ball_1_flight_1:
+- event_state:
+    time: 638.1405
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 638.1435
+- event:
+    duration: 0.1865
+    start_time: 637.957
+- outcome:
+    progress: complete
+    value: 'World 638.1405 s: the ball hits the player''s chest, moving with 2906
+      J (enemy_1 spent 300 J), and flies back at 22.4 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2586
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.545: it goes
+      on.'
+- involved_entity: enemy_1
+- involved_entity: enemy_1_ball_1
+- involved_entity: player
+- description:
+    time: 637.957
+    value: A steel ball of enemy_1's flies at the player's spot, (0, 37).
 enemy_1_ball_2:
 - object:
     type: object
@@ -14389,47 +14425,106 @@ enemy_1_ball_2:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1489
+    x: 0.5
+    y: 36.5
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: 3.6672
-    y: 43.2219
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1489
+    x: -33.0158
+    y: -70.0711
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
-enemy_1_check_in_1:
+enemy_1_ball_2_coast_1:
+- object:
+    type: event
+- event:
+    duration: 0.0921
+    start_time: 638.1489
+- event_state:
+    time: 638.1489
+    value: planned
+- involved_entity: enemy_1_ball_2
 - description:
-    time: 637.7557
-    value: 'You have two steel balls of your own, 1 kg each, and move them with your
-      magic: enemy_1_ball_1 at x 4.33, y 42.78, 1.4 m up and enemy_1_ball_2 at x 3.67,
-      y 43.22, 1.4 m up. You can push one or both at once, each with its own energy
-      out of your store; every push counts tenfold. A ball hits what it meets on its
-      way with the energy it is moving with, harder the further it has gone. One that
-      hits nothing stops where you sent it and waits there, floating; sending it on,
-      or back, is a new push. The player is 7.2 m from you: a ball covers that in
-      0.32 s with 100 J, 0.19 s with 300 J or 0.13 s with 600 J. The stones, the wooden
-      beams and the cord are gone from the ground: ignore any still listed, they can''t
-      be pushed.'
+    time: 638.1489
+    value: A steel ball of enemy_1's flies on, straight and level.
+enemy_1_ball_2_flight_1:
+- event_state:
+    time: 638.1489
+    value: complete
+- object:
+    type: event
+- event:
+    duration: 0.2866
+    start_time: 637.957
+- outcome:
+    progress: complete
+    value: 'World 638.1489 s: the ball goes through (0.5, 36.5), 0.67 m from the player''s
+      middle, and touches nobody. The push is over; the ball flies on, straight and
+      level at 77.5 m/s.'
+- involved_entity: enemy_1
+- involved_entity: enemy_1_ball_2
+- description:
+    time: 637.957
+    value: A steel ball of enemy_1's flies through (0.5, 36.5), beside the player,
+      and on.
+enemy_1_check_in_1:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_2 enemy_3 player
+    speech_only: false
+- description:
+    time: 637.7558
+    value: 'The player is 7.2 m from you: one of your balls covers that in 0.32 s
+      with 100 J, 0.19 s with 300 J or 0.13 s with 600 J.'
 - event:
     duration: 0.2015
     start_time: 637.7555
+- outcome:
+    progress: complete
+    value: 'World 637.957 s: enemy_1 pushes both its balls at once with 300 J each:
+      ball 1 at the player on the mark (0, 37), 7.22 m, there at world 638.1435 s;
+      ball 2 at (0.5, 36.5), 7.43 m, there at 638.1489 s. Store 600 -> 0 J. It also
+      asked for a 2 m step toward the player with 50 J, 50 J more than it had; the
+      step starts once the store has them again, at 638.0126 s, and takes 3.46 s.'
+- pending_resolution:
+    answers: '["I fling both balls at the player''s position, aiming where he''ll
+      be: ball_1 to (0, 37) with 300 J and ball_2 to (0.5, 36.5) with 300 J. Then
+      I step 2 m toward him with 50 J to close distance. continue: enemy_1 in 0.25
+      s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 637.957
+- event_state:
+    time: 637.957
+    value: complete
 - object:
     type: event
+- involved_entity: enemy_1
+- check_in_attention:
+    wake: true
+enemy_1_check_in_2:
+- event:
+    duration: 0.25
+    start_time: 637.957
+- object:
+    type: event
+- description:
+    time: 637.957
+    value: 'enemy_1''s check-in 2: enemy_1 takes in the surroundings and may act.'
 - event_state:
-    time: 637.7555
+    time: 637.957
     value: planned
 - involved_entity: enemy_1
 - check_in_attention:
+    arrival: true
     wake: true
 enemy_1_stone_1:
 - dimensions:
@@ -14729,6 +14824,10 @@ enemy_2:
 
       .........kkkkk......'
     time: 637.7555
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.6673
 - mass:
     time: 633.171
     value: 75.0
@@ -14749,10 +14848,6 @@ enemy_2:
     y: 0.0
     z: 0.0
 - magic_archetype: allsides_archetype_mover
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 633.171
 enemy_2_ball_1:
 - object:
     type: object
@@ -14760,24 +14855,60 @@ enemy_2_ball_1:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1537
+    x: 0.031
+    y: 37.168
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: 0.4
-    y: 43.0
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1537
+    x: 0.5365
+    y: 21.132
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2916.0
+    other: player
+    time: 638.1537
+    x: 0.031
+    y: 37.137
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
+enemy_2_ball_1_flight_1:
+- event_state:
+    time: 638.1537
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 638.1537
+- event:
+    duration: 0.1531
+    start_time: 638.0006
+- outcome:
+    progress: complete
+    value: 'World 638.1537 s: the ball hits the player''s chest, moving with 2916
+      J (enemy_2 spent 300 J), and flies back at 21.1 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2525
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.165: it goes
+      on.'
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_1
+- involved_entity: player
+- description:
+    time: 638.0006
+    value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
 enemy_2_ball_2:
 - object:
     type: object
@@ -14785,44 +14916,100 @@ enemy_2_ball_2:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1537
+    x: -0.031
+    y: 37.168
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: -0.4
-    y: 43.0
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1537
+    x: -2.5422
+    y: 19.5576
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2916.0
+    other: player
+    time: 638.1537
+    x: -0.031
+    y: 37.137
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
-enemy_2_check_in_1:
+enemy_2_ball_2_flight_1:
+- event_state:
+    time: 638.1537
+    value: complete
+- object:
+    type: event
+- event:
+    duration: 0.1531
+    start_time: 638.0006
+- outcome:
+    progress: complete
+    value: 'World 638.1537 s: the ball hits the player''s chest, moving with 2916
+      J (enemy_2 spent 300 J), and flies back at 19.7 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2452
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.895: it goes
+      on.'
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_2
+- involved_entity: player
 - description:
-    time: 637.7557
-    value: 'You have two steel balls of your own, 1 kg each, and move them with your
-      magic: enemy_2_ball_1 at x 0.40, y 43.00, 1.4 m up and enemy_2_ball_2 at x -0.40,
-      y 43.00, 1.4 m up. You can push one or both at once, each with its own energy
-      out of your store; every push counts tenfold. A ball hits what it meets on its
-      way with the energy it is moving with, harder the further it has gone. One that
-      hits nothing stops where you sent it and waits there, floating; sending it on,
-      or back, is a new push. The player is 6.0 m from you: a ball covers that in
-      0.27 s with 100 J, 0.15 s with 300 J or 0.11 s with 600 J. The stones, the wooden
-      beams and the cord are gone from the ground: ignore any still listed, they can''t
-      be pushed.'
+    time: 638.0006
+    value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
+enemy_2_check_in_1:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_1 enemy_3 player
+    speech_only: false
+- description:
+    time: 637.7558
+    value: 'The player is 6.0 m from you: one of your balls covers that in 0.27 s
+      with 100 J, 0.15 s with 300 J or 0.11 s with 600 J.'
 - event:
     duration: 0.2451
     start_time: 637.7555
+- outcome:
+    progress: complete
+    value: 'World 638.001 s: enemy_2 pushes both its balls at the player on the mark
+      (0, 37), 6.01 m, both there at about world 638.154 s. It asked for 350 J each,
+      700 J in all, but its store holds 600 J: each ball gets 300 J, all it has, split
+      evenly as it asked. Store 600 -> 0 J. Until the balls get there it glows, as
+      anybody channelling magic does.'
+- pending_resolution:
+    answers: '["I cast both balls at the player\u2019s casting spot, each aimed at
+      (0.00, 37.00): ball_1 spends 350 J and ball_2 spends 350 J, totaling 700 J.",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 638.0006
+- event_state:
+    time: 638.0006
+    value: complete
 - object:
     type: event
+- involved_entity: enemy_2
+- check_in_attention:
+    wake: true
+enemy_2_check_in_2:
+- event:
+    duration: 0.1844
+    start_time: 638.1435
+- object:
+    type: event
+- description:
+    time: 638.1435
+    value: 'enemy_2''s check-in 2: enemy_2 takes in the surroundings and may act.'
 - event_state:
-    time: 637.7555
+    time: 638.1435
     value: planned
 - involved_entity: enemy_2
 - check_in_attention:
@@ -14899,6 +15086,10 @@ enemy_3:
 - played_by:
     time: 637.7555
     value: model
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.6377
 - description:
     time: 633.171
     value: A person.
@@ -15145,10 +15336,6 @@ enemy_3:
     y: 0.0
     z: 0.0
 - magic_archetype: allsides_archetype_mover
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 633.171
 enemy_3_ball_1:
 - object:
     type: object
@@ -15156,24 +15343,43 @@ enemy_3_ball_1:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1575
+    x: 0.0
+    y: 37.0
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: -3.6672
-    y: 43.2219
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1575
+    x: 39.3314
+    y: -66.7311
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
+enemy_3_ball_1_flight_1:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1575
+- event:
+    duration: 0.1865
+    start_time: 637.971
+- event_state:
+    time: 637.971
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_1
+- involved_entity: player
+- description:
+    time: 637.971
+    value: A steel ball of enemy_3's flies at the player's spot, (0, 37).
 enemy_3_ball_2:
 - object:
     type: object
@@ -15181,44 +15387,97 @@ enemy_3_ball_2:
 - mass:
     time: 637.7555
     value: 1.0
+- position:
+    time: 638.1575
+    x: 0.0
+    y: 37.0
+    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- position:
-    time: 637.7555
-    x: -4.3328
-    y: 42.7781
-    z: 1.4
 - velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
+    time: 638.1575
+    x: 46.4705
+    y: -61.9717
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
-enemy_3_check_in_1:
+enemy_3_ball_2_flight_1:
+- object:
+    type: event
+- event:
+    duration: 0.1865
+    start_time: 637.971
+- event_state:
+    time: 637.971
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
 - description:
-    time: 637.7557
-    value: 'You have two steel balls of your own, 1 kg each, and move them with your
-      magic: enemy_3_ball_1 at x -3.67, y 43.22, 1.4 m up and enemy_3_ball_2 at x
-      -4.33, y 42.78, 1.4 m up. You can push one or both at once, each with its own
-      energy out of your store; every push counts tenfold. A ball hits what it meets
-      on its way with the energy it is moving with, harder the further it has gone.
-      One that hits nothing stops where you sent it and waits there, floating; sending
-      it on, or back, is a new push. The player is 7.2 m from you: a ball covers that
-      in 0.32 s with 100 J, 0.19 s with 300 J or 0.13 s with 600 J. The stones, the
-      wooden beams and the cord are gone from the ground: ignore any still listed,
-      they can''t be pushed.'
+    time: 637.971
+    value: A steel ball of enemy_3's flies at the player's spot, (0, 37).
+enemy_3_check_in_1:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_1 enemy_2 player
+    speech_only: false
+- description:
+    time: 637.7558
+    value: 'The player is 7.2 m from you: one of your balls covers that in 0.32 s
+      with 100 J, 0.19 s with 300 J or 0.13 s with 600 J.'
 - event:
     duration: 0.2152
     start_time: 637.7555
+- outcome:
+    progress: complete
+    value: 'World 637.971 s: enemy_3 pushes both its balls at the player on the mark
+      (0, 37), 300 J each, 7.22 m, both there at world 638.1575 s. Store 600 -> 0
+      J.'
+- pending_resolution:
+    answers: '["I send both balls at the player''s position (0, 37), 300 J each, so
+      they arrive together in about 0.19 s.\ncontinue: enemy_3 in 0.9 s", "resolved;
+      rows written."]'
+    is_checkpoint: false
+    time: 637.9707
+- event_state:
+    time: 637.9707
+    value: complete
 - object:
     type: event
+- involved_entity: enemy_3
+- check_in_attention:
+    wake: true
+enemy_3_check_in_2:
+- event:
+    duration: 0.9
+    start_time: 637.9707
+- object:
+    type: event
+- description:
+    time: 637.9707
+    value: 'enemy_3''s check-in 2: enemy_3 takes in the surroundings and may act.'
 - event_state:
-    time: 637.7555
+    time: 637.9707
+    value: planned
+- involved_entity: enemy_3
+- check_in_attention:
+    arrival: true
+    wake: true
+enemy_3_check_in_3:
+- event:
+    duration: 0.1827
+    start_time: 638.1435
+- object:
+    type: event
+- description:
+    time: 638.1435
+    value: 'enemy_3''s check-in 3: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 638.1435
     value: planned
 - involved_entity: enemy_3
 - check_in_attention:
@@ -15471,6 +15730,9 @@ illacc:
     meaning: of accumulate
     word: acumul
 instes:
+- played_by:
+    time: 633.171
+    value: nobody
 - speech:
     duration: 8.2222
     heard_by: player owzek anhes dolris instes
@@ -15564,9 +15826,6 @@ instes:
     text: The frame waits with the others — the player's word settles it, not mine.
     thread: main
     type: chat
-- played_by:
-    time: 633.171
-    value: nobody
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -22546,6 +22805,9 @@ leather:
     restitution: 0.4
     stiffness: 200000.0
 owzek:
+- played_by:
+    time: 633.171
+    value: nobody
 - speech:
     duration: 10.8889
     heard_by: player owzek anhes dolris instes
@@ -22661,9 +22923,6 @@ owzek:
       has taken their mark. I stand behind it.
     thread: main
     type: chat
-- played_by:
-    time: 633.171
-    value: nobody
 - collision:
     body_part: shin
     damage: 18.75
@@ -30817,6 +31076,19 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- check_in_interval:
+    max: 0.0791
+    min: 0.0474
+    time: '637.7555'
+- collision:
+    body_part: chest
+    damage: 2525.3
+    energy: 2916.0
+    other: enemy_2_ball_1
+    time: 638.1537
+    x: 0.031
+    y: 37.137
+    z: 1.4
 - collision:
     body_part: shield
     damage: 0.0
@@ -30835,6 +31107,15 @@ player:
     x: 0.0
     y: 42.42
     z: 1.2
+- collision:
+    body_part: chest
+    damage: 2586.0
+    energy: 2906.0
+    other: enemy_1_ball_1
+    time: 638.1405
+    x: 0.1357
+    y: 37.15
+    z: 1.4
 - collision:
     body_part: cane
     damage: 0.0
@@ -30940,24 +31221,29 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- check_in_interval:
-    max: 0.0791
-    min: 0.0474
-    time: '637.7555'
-- character_energy:
-    binding: 15000.0
-    store: 6000.0
-    time: 622.8408
+- collision:
+    body_part: chest
+    damage: 2451.6
+    energy: 2916.0
+    other: enemy_2_ball_2
+    time: 638.1537
+    x: -0.031
+    y: 37.137
+    z: 1.4
 - position:
-    time: 636.4788
-    x: 0.0
-    y: 37.0
+    time: 638.1537
+    x: -0.0097
+    y: 36.987
     z: 1.0
 - velocity:
-    time: 636.4788
-    x: 0.0
-    y: 0.0
+    time: 638.1537
+    x: -0.7148
+    y: -3.4002
     z: 0.0
+- character_energy:
+    binding: 7437.2
+    store: 5133.8
+    time: 638.1537
 - collision:
     body_part: cane
     damage: 0.0
@@ -32360,18 +32646,26 @@ player_check_in_122:
 - event:
     duration: 0.001
     start_time: 637.7555
+- outcome:
+    progress: complete
+    value: 'World 637.7555 s: the player starts a teleport of themselves with cane
+      and shield (80 kg) with 4450 J, from their mark (0, 37) to (4.574, 43.861),
+      1.035 m straight behind enemy_1: 8.246 m, 0.4945 s, arriving at world 638.25
+      s. Until then they stand still, do nothing else and can be hit; the charge does
+      not show. Store 6000 -> 1550 J, refilling at 9000 W (6000 J on arrival). Nothing
+      is said.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written.", "resolved; rows written."]'
     is_checkpoint: false
     time: 637.7565
+- event_state:
+    time: 637.7565
+    value: complete
 - object:
     type: event
 - description:
     time: 637.7555
     value: 'player''s check-in 122: player takes in the surroundings and may act.'
-- event_state:
-    time: 637.7555
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -37320,6 +37614,22 @@ player_teleport_4:
     time: 622.8408
     value: The player teleported from (0, 37) to (-2.45, 33.07), behind Instes.
 - involved_entity: player
+player_teleport_5:
+- description:
+    time: 637.7556
+    value: 'The player is casting a spell: a glow gathers about them.'
+- object:
+    type: event
+- event:
+    duration: 0.4945
+    start_time: 637.7555
+- involved_entity: enemy_1
+- event_state:
+    time: 637.7555
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_3
+- involved_entity: player
 relere:
 - object:
     type: place
@@ -37558,6 +37868,7 @@ simulation_clock:
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
+- world_clock: 637.957
 - world_clock: 555.0419
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -37640,8 +37951,10 @@ simulation_clock:
 - world_clock: 621.7919000000002
 - world_clock: 617.5805000000001
 - world_clock: 616.0781000000001
+- world_clock: 638.1537
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
+- world_clock: 638.1435
 - world_clock: 586.0559000000002
 - world_clock: 497.7705
 - world_clock: 570.4757
@@ -37670,6 +37983,7 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
+- world_clock: 637.9707
 - world_clock: 503.285
 - world_clock: 481.5072
 - world_clock: 623.6328
@@ -37679,6 +37993,7 @@ simulation_clock:
 - world_clock: 618.5805000000001
 - world_clock: 571.3345
 - world_clock: 485.46700000000004
+- world_clock: 638.0006
 - world_clock: 497.5396
 - world_clock: 625.0328
 - world_clock: 512.2174
@@ -37703,6 +38018,7 @@ simulation_clock:
 - world_clock: 522.063
 - world_clock: 623.4638
 - world_clock: 558.2252
+- world_clock: 638.1575
 - world_clock: 579.6729000000001
 - world_clock: 637.7555
 - world_clock: 606.0421000000002

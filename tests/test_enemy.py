@@ -137,12 +137,12 @@ def test_an_enemy_prompt_is_only_its_body_and_what_it_sees(registrar):
     """
     prompt = character.build_prompt(registrar, MagicMock(), "enemy_1", "enemy_1_check_in_1", 10.0)
     for part in (
-        "You are enemy_1", "The player character is in front of you and is an enemy.", "store holds 300 J", "Mover:",
+        "You are enemy_1", "The player character is in front of you and is an enemy. enemy_2 is on your side.", "store holds 300 J", "Mover:",
         "player: 4.0 m away, at x 0.00, y 4.00, moving at 2.0 m/s, toward you", "cane swings at enemy_1's arm",
         "Loose things in sight:\n- stone: 1 kg, at x 2.00, y 0.00, z 0.00\n",
         "Your weapon, moved by your magic alone: enemy_1_ball_1.", "You hold nothing",
         "Your balls:\n- enemy_1_ball_1: 1 kg of steel, at x 1.50, y 0.00, z 1.00, moving at 2.0 m/s", "several at once",
-        "floats there", "how many joules", "continue: enemy_1 in <seconds> s",
+        "it flies on, straight and at the same speed", "how many joules", "continue: enemy_1 in <seconds> s",
     ):
         assert part in prompt, part
     for part in ("mountains", "are you ready", "owzek", "god", "Hidden charge", "chat", "enemy_2_ball_1", "cleared_stone"):

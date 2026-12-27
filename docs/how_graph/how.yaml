@@ -279,6 +279,16 @@ story_sim_light_from_voids:
     - description: Light comes from the voids, the emptiest parts of the open space.
     - solution:
           value: story_sim_light
+    - image:
+          value: docs/images/city_light/voids_near.jpg
+          alt: Shore city from the ground, lit by the voids
+          caption: >
+              Shore city, close up.
+    - image:
+          value: docs/images/city_light/voids_wide.jpg
+          alt: Shore city from far off, lit by the voids
+          caption: >
+              The same place from far off.
     - how_parent: story_sim_light
 
 story_sim_light_from_ground:
@@ -305,6 +315,62 @@ story_sim_light_from_spots:
     - solution:
           value: story_sim_light
     - how_parent: story_sim_light
+
+story_sim_light_spot_pattern:
+    - description: The total light is the same in each and as much as the voids give, so only the pattern differs.
+    - how: How is the light shared out among the glowing spots?
+    - how_parent: story_sim_light_from_spots
+
+story_sim_light_spots_few:
+    - description: >
+          A few very bright spots, 1 km wide.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/few_near.jpg
+          alt: Shore city from the ground, lit by a few very bright spots
+          caption: >
+              Shore city, close up. This draw was picked, for its bright spot near the city; most have none so close.
+    - image:
+          value: docs/images/city_light/few_wide.jpg
+          alt: Shore city from far off, lit by a few very bright spots
+          caption: >
+              The same place from far off. This draw was picked, for its bright spot near the city; most have none so close.
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_middle:
+    - description: >
+          Ten times as many spots, 1.8 km wide and dimmer.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/middle_near.jpg
+          alt: Shore city from the ground, lit by a medium number of spots
+          caption: >
+              Shore city, close up.
+    - image:
+          value: docs/images/city_light/middle_wide.jpg
+          alt: Shore city from far off, lit by a medium number of spots
+          caption: >
+              The same place from far off.
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_many:
+    - description: >
+          A hundred times as many spots, broad and dim.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/many_near.jpg
+          alt: Shore city from the ground, lit by many broad, dim spots
+          caption: >
+              Shore city, close up. An earlier render, still grainy.
+    - image:
+          value: docs/images/city_light/many_wide.jpg
+          alt: Shore city from far off, lit by many broad, dim spots
+          caption: >
+              The same place from far off. An earlier render, still grainy.
+    - how_parent: story_sim_light_spot_pattern
 
 story_sim_render:
     - description: >
@@ -720,6 +786,38 @@ story_sim_spellcraft:
     - question:
           value: How does magic work?
           status: open
+
+story_sim_push_at_a_distance:
+    - description: >
+          Movers push loose things through the air at a distance, with the
+          energy they spend counting ten times (docs/combat/rules.md, Magic).
+          What is open is how a thing moves once the push is over.
+    - how: How is magic for movers implemented?
+    - how_parent: story_sim_spellcraft
+
+story_sim_mover_flies_on:
+    - description: >
+          A pushed thing that hits nothing continues onwards, straight and at
+          the same speed, until it hits something or energy is spent on
+          stopping it.
+    - solution:
+          value: story_sim_push_at_a_distance
+          selected: true
+          date: '2026-12-27'
+          note: Chosen by the user, as projectile motion would probably complicate things.
+    - pro: Where a thing is at any time takes one line of arithmetic, and a fighter can judge it by eye.
+    - con: Things that miss never come down.
+    - how_parent: story_sim_push_at_a_distance
+
+story_sim_mover_projectile:
+    - description: >
+          Once the push is over, gravity takes hold and the thing flies as a
+          projectile, on a falling arc, until it lands.
+    - solution:
+          value: story_sim_push_at_a_distance
+    - pro: It moves as any thrown thing does.
+    - con: Every shot needs its drop aimed for, and landing, bouncing and rolling need rules of their own.
+    - how_parent: story_sim_push_at_a_distance
 
 story_sim_physical_mechanics:
     - description: Entities with position and dimensions are boxes; collisions and containment are geometry, not judgment, and blows in a fight are worked out from the same physics.

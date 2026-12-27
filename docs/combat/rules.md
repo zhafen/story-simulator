@@ -198,6 +198,13 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (5·E), whatever the specialty.
   Not chosen: another force profile. At a fixed final energy, a force growing
   with time is slower (T = 3D/v against 2D/v), and no profile beats D/v.
+- **Casting shows** (set by the player, 2026-12-27; before that a charge was
+  hidden). From the start of a spell that takes time until it takes effect or
+  breaks, everybody in sight, the enemies included, sees a glow about the caster:
+  that they are casting, not which spell, where to or with how much energy.
+  Channeling shows the same glow: a mover's push has no cast, since the thing
+  moves at once, but the mover glows from the push until the thing reaches the
+  point it was sent to, or hits something first. Once it coasts, the glow stops.
 - **Teleporter: something vanishes and appears elsewhere.**
   - Time: T = D·√(2m/(10·E)), the strike rule with the specialty's factor; m is
     the mass of everything that goes. There is no longest distance. The caster
@@ -206,8 +213,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - E is spent at the start, and the store refills meanwhile. Until T is up it
     stays where it is and can be hit, and the caster does nothing else; then it
     is there at once, crossing nothing in between.
-  - The charge doesn't show: others see the caster standing as before
-    (provisional, for every teleporter alike).
+  - The fastest that is fully refilled on arrival spends E = P·T, so
+    T = (2·m·D²/(10·P))^(1/3). The player's standing choice (2026-12-27): with
+    80 kg and 9000 W, 1 m in 0.12 s at 1090 J, 3.5 m in 0.28 s at 2510 J, 7 m in
+    0.44 s at 3990 J; past 12.9 m it is held at the 6000 J store.
+  - The charge shows, as every spell being cast does (above).
   - What: the caster with all they hold, or one whole object they touch. Never
     part of a body or of an object.
   - Another's body, or something another holds: a pure-energy contest,
@@ -247,8 +257,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     body absorbs about 4970 J from a 600 J beam at its full 2 m, and 2480 J at
     1 m. Fully grown, it stands still and hits nobody.
   - E is spent once, at the start, and covers both parts.
-  - Provisional: the spot is one the caster can see, the wait doesn't show, and
-    the caster does nothing else until it appears (all from the teleport). It
+  - Provisional: the spot is one the caster can see, the wait shows as
+    any casting does, and the caster does nothing else until it appears (all from the teleport). It
     stays, solid, until the caster takes it down.
 - **Mover: something floats and flies where the caster sends it** (the world
   soul's reading of telekinesis, 2026-12-27; provisional).
@@ -264,9 +274,14 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - E is spent once, at the start. The caster may walk and use their hands
     meanwhile, and can move several things at once, each with its own E out of
     the one store.
-  - No longest distance, as with a teleport. A thing that hits nothing stops
-    where it was sent; sending it on, or back, is a new push with its own E.
-    It floats there until then, at no cost (provisional).
+  - No longest distance, as with a teleport. A thing that hits nothing flies on,
+    straight and at the same speed, with the energy it has (set by the player,
+    2026-12-27); it doesn't fall. The other option, projectile motion under gravity,
+    is recorded in the how graph (story_sim_push_at_a_distance), not selected.
+  - Changing that costs energy too, counted tenfold: a full stop takes
+    m·v²/2, so the same E that brought it to that speed, over a distance D in
+    D·√(2m/(10·E)). Sending it elsewhere is a stop and then a new push, each
+    paid for.
 
 ## Minimal enemies (set by the player, 2026-12-27)
 Enemies have no personality and no history: only their body, what they carry,

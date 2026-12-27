@@ -2816,9 +2816,19 @@ anhes_check_in_135:
     arrival: true
     wake: true
 anhes_check_in_136:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1993
     start_time: 554.9529
+- pending_resolution:
+    answers: '["I hold my place at the edge of the sand, my hands loose at my sides,
+      the loop of gold thread quiet on my left wrist, and let the question sit until
+      my last words are done.\n\ncontinue: anhes in 10.4 s"]'
+    is_checkpoint: false
+    time: 555.1522
 - object:
     type: event
 - description:
@@ -12459,20 +12469,41 @@ dolris_check_in_88:
 - event:
     duration: 0.1848
     start_time: 554.9529
+- outcome:
+    progress: complete
+    value: 'World 555.1377 s: Dolris stays at the south edge, the balance in her right
+      hand, and watches.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, balance in my right hand, and
-      watch the player as she answers.\n\ncontinue: dolris in 1.6 s"]'
+      watch the player as she answers.\n\ncontinue: dolris in 1.6 s", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 555.1377
+- event_state:
+    time: 555.1377
+    value: complete
 - object:
     type: event
 - description:
     time: 547.4419
     value: 'dolris''s check-in 88: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_89:
+- event:
+    duration: 1.6
+    start_time: 555.1377
+- object:
+    type: event
+- description:
+    time: 555.1377
+    value: 'dolris''s check-in 89: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 547.4419
+    time: 555.1377
     value: planned
 - involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_9:
 - object:
     type: event
@@ -32651,8 +32682,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -32663,8 +32694,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -32674,6 +32705,7 @@ simulation_clock:
 - world_clock: 506.1201
 - world_clock: 497.73040000000003
 - world_clock: 494.981
+- world_clock: 555.1522
 - world_clock: 546.8601999999998
 - world_clock: 498.67609999999996
 - world_clock: 493.5213
@@ -32683,8 +32715,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -32739,8 +32771,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

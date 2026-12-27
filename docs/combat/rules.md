@@ -235,6 +235,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   winning.
 - The player starts with ten times their caps and power: store 6000 J,
   binding 15,000 J, P 9000 W.
+- Instes and each copy have what Anhes had: store 600 J, binding 1500 J, P 900 W
+  (the world soul's default; the player didn't say).
 - When Instes's binding energy reaches 0 J she isn't beaten: she is
   duplicated, and both copies are teleported to the edge of the sparring
   ground, ready to fight. The same happens again to any copy that is drained.

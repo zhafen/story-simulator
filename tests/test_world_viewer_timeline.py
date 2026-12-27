@@ -364,3 +364,22 @@ def test_the_page_greys_out_retracted_lines_events_and_rows():
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     assert ".msg.retracted,details.ev.retracted,details.ev .row.retracted,.cbox.retracted{filter:grayscale(1)" in page
     assert "c.retracted?GONE" in page and "e.retracted?GONE" in page and "r[5]?GONE" in page
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_chat_box_counts_a_line_s_time_as_the_world_does():
+    """The box's syllable count is speech.py's, whatever the line."""
+    from story_simulator.speech import syllables
+
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    count = re.search(r"const syl=.*", page).group(0)
+    lines = ["", "…", "Hi", "The blade, there: take 25.", "I'm not turned away — don't.", "NAÏVE people made one rhythm", "Who's\nhere?"]
+    out = subprocess.run(["node", "-e", f"{count};console.log(JSON.stringify({json.dumps(lines)}.map(syl)))"], capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout) == [syllables(line) for line in lines]
+
+
+def test_the_chat_box_keeps_its_keys_from_the_slider_and_its_listener_with_the_draft():
+    """Typing a comma never moves the time, and a whisper's draft never comes back addressed to everyone."""
+    page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
+    assert "matches('input[type=search],select,textarea')" in page
+    assert "JSON.stringify([to.value,text.value])" in page and "to.onchange=keep" in page

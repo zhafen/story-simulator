@@ -35,7 +35,9 @@ except Debug, which moves it:
   posts it as a comment to Claude, which wakes the orchestrator's session;
   the orchestrator writes it into the world and updates the page. Needs the
   published page to declare the `comments` capability and that session to be
-  there; elsewhere it says so. An unsent draft survives the page's updates.
+  there; elsewhere it says so and Send stays off. An unsent draft, and who
+  it is for, survives the page's updates. A failed send keeps the draft and
+  says whether the line may have been posted.
 - **Chat**: the whole conversation as bubbles, oldest first (the player on
   the right), speaker, bout time, words. Moving the slider (or opening the
   tab) scrolls to the last line begun by then, marked with a brass ring;

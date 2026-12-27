@@ -1008,5 +1008,7 @@ def test_persona_card_shows_every_quirk(registrar):
         },
     )
     card = character.persona_card(registrar, "player")
-    assert "- quirk: kind: grudge; target_type: phrase" in card
-    assert "Owzek distrusts anyone who says it." in card
+    quirk = next(line for line in card.splitlines() if line.startswith("- quirk: "))
+    for field in ("kind: grudge", "target_type: phrase", "target: don't worry about it",
+                  "text: Owzek distrusts anyone who says it."):
+        assert field in quirk

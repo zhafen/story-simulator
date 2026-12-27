@@ -3207,9 +3207,22 @@ anhes_check_in_111:
     arrival: true
     wake: true
 anhes_check_in_112:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.2306
     start_time: 494.73879999999997
+- pending_resolution:
+    answers: '["The cord is still in my hand, the loop half-drawn back from the shield.
+      I don''t rush after him \u2014 I plant my feet, turn my shoulders square to
+      the fleeing player, and let the loop fall open to its full length, ready.\n\n\"The
+      bout stands open, player \u2014 I only wait for you to choose the ground. Come
+      round, or end it. But if you walk away, I''ll follow the thread.\"\n\ncontinue:
+      anhes in 2.6 s"]'
+    is_checkpoint: false
+    time: 494.96939999999995
 - object:
     type: event
 - description:
@@ -34537,22 +34550,51 @@ player_check_in_100:
 - event:
     duration: 0.2495
     start_time: 494.4894
+- outcome:
+    progress: complete
+    value: 'World 494.739 s: the player waits, sliding south at 0.69 m/s from (0,
+      42.0), shield still over the cane wrist with the 100 J behind it until world
+      495.145 s, cane held. Store 451 J, refilling at 900 W. Nothing is sent.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 494.7389
+- pending_resolution:
+    answers: '["I wait for one more polling time."]'
+    is_checkpoint: false
+    time: 494.7389
+- pending_resolution:
+    answers: '["I wait for one more polling time.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 494.7389
+- event_state:
+    time: 494.4894
+    value: planned
 - object:
     type: event
 - description:
     time: 494.4894
     value: 'player''s check-in 100: player takes in the surroundings and may act.'
 - event_state:
-    time: 494.4894
-    value: planned
+    time: 494.7389
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_101:
+- event:
+    duration: 0.2421
+    start_time: 494.7389
+- object:
+    type: event
+- description:
+    time: 494.7389
+    value: 'player''s check-in 101: player takes in the surroundings and may act.'
+- event_state:
+    time: 494.7389
+    value: planned
+- involved_entity: player
 player_check_in_11:
 - object:
     type: event
@@ -41033,8 +41075,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -41042,8 +41084,9 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
+- world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343

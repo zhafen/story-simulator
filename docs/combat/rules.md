@@ -166,6 +166,17 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (2026-12-27, `contest.hold_time`): 50 J in the shield and its arm (7.05 kg)
   lasts 0.38 s. Up to then all of it counts, afterwards none, until more is
   spent (provisional: whether it fades along the way is still open).
+- Another's action is judged by eye, not known (2026-12-27,
+  `contest.estimate`). An observer sees at once that it has started, whose it is
+  and roughly what it aims at; its energy E and the time left t come as
+  estimates with a give-or-take. The error is lognormal about the truth, with
+  spread s = E / (E + E_obs), E_obs the observer's binding cap plus store cap
+  (caps, not what is left). One draw z per action and observer:
+  E·e^(s·z) and t·e^(−s·z/2), since T goes as 1/√E. A 2100 J fighter reads a
+  300 J strike with s = 0.125 (0.38 s left reads as 0.34–0.43 s, 95%) and a
+  600 J one with s = 0.22. A sensor's E_obs counts ten times. Nobody is told
+  another's store. One's own actions are known exactly. The same for the player
+  and the gods, from the strike after `anhes_cord_swing_4` on.
 
 ## Magic (2026-12-27)
 - **A character's specialty (their `magic_archetype`) does ten times the work of

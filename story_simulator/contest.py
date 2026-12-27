@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+from statistics import NormalDist
 
 from emc2p.registrar import Registrar
 
@@ -91,3 +92,40 @@ def attempt(
     chance = success_chance(time, deadline, energy, opposing, stiffness, opposing_stiffness)
     drawn = draw(registrar, event)
     return {"chance": chance, "draw": drawn, "succeeds": drawn < chance}
+
+
+def misreading(energy: float, total: float, sensor: bool = False) -> float:
+    """The spread of an observer's error in reading an action of `energy` J: E / (E + E_observer).
+
+    `total` is the observer's binding cap plus store cap, counted ten
+    times for a `sensor`. The error is a factor, so this is the standard
+    deviation of its logarithm: 0.125 for 300 J seen by a 2100 J fighter.
+
+    Components
+    ----------
+    - how: How far off is an observer's reading of an action?
+    """
+    return energy / (energy + total * (10 if sensor else 1)) if energy > 0 else 0.0
+
+
+def estimate(
+    registrar: Registrar, event: str, observer: str, energy: float, time_left: float, total: float, sensor: bool = False,
+) -> dict:
+    """What `observer` makes of somebody else's action `event`: its `energy` and `time_left`, each with a give-or-take.
+
+    Lognormal about the truth. One draw z per action and observer moves
+    both, since T goes as 1/sqrt(E): E * exp(s z) and t * exp(-s z / 2), s
+    from `misreading`. What reads as stronger also reads as sooner, and
+    looking again gives the same error in proportion. The give-or-takes
+    (one standard deviation) come from the estimate, not the truth, so
+    they don't give it away.
+
+    Components
+    ----------
+    - how: How are an incoming action's energy and arrival judged by eye?
+    """
+    drawn = min(max(draw(registrar, f"{event}:seen_by:{observer}"), 1e-9), 1 - 1e-9)
+    error = misreading(energy, total, sensor) * NormalDist().inv_cdf(drawn)
+    seen, left = energy * math.exp(error), time_left * math.exp(-error / 2)
+    spread = misreading(seen, total, sensor)
+    return {"energy": seen, "energy_give_or_take": seen * spread, "time_left": left, "time_give_or_take": left * spread / 2}

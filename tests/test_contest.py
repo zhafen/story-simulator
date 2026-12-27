@@ -4,6 +4,7 @@ Components
 ----------
 - how_parent: story_sim_judgment_tests
 """
+import math
 from unittest.mock import MagicMock
 
 import pytest
@@ -55,3 +56,21 @@ def test_hold_time_grows_with_the_root_of_energy():
     from story_simulator.contest import hold_time
     assert hold_time(5, 50) == pytest.approx(0.456, abs=1e-3)
     assert hold_time(7.05, 200) == pytest.approx(2 * hold_time(7.05, 50))
+
+
+def test_a_stronger_action_is_harder_to_read_and_a_sensor_reads_it_better():
+    """The spread is the contest rule, against ten times the total for a sensor."""
+    assert contest.misreading(300, 2100) == 0.125
+    assert contest.misreading(600, 2100) == pytest.approx(0.222, abs=1e-3)
+    assert contest.misreading(300, 2100, sensor=True) == pytest.approx(0.0141, abs=1e-4)
+
+
+def test_estimates_center_on_the_truth_and_tie_energy_to_time():
+    """Half the readings are too high, about 68% lie within one spread, and reading it stronger means sooner."""
+    r = _seeded(7)
+    seen = [contest.estimate(r, f"swing_{i}", "player", 300, 0.38, 2100) for i in range(4000)]
+    assert sum(e["energy"] > 300 for e in seen) / 4000 == pytest.approx(0.5, abs=0.03)
+    assert sum(abs(math.log(e["energy"] / 300)) < 0.125 for e in seen) / 4000 == pytest.approx(0.683, abs=0.03)
+    assert all(e["time_left"] == pytest.approx(0.38 * math.sqrt(300 / e["energy"])) for e in seen)
+    assert contest.estimate(r, "swing_1", "player", 300, 0.38, 2100) == seen[1]
+    assert contest.estimate(r, "swing_1", "owzek", 300, 0.38, 2100) != seen[1]

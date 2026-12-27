@@ -233,6 +233,49 @@ def kept_from_player(alias: str, component: str, value) -> bool:
             and "player" not in str(value.get("heard_by") or "").split())
 
 
+# An amount of energy in prose ("600 -> 134 J"), or a quoted line, which is left alone.
+_JOULES = re.compile(r'"[^"]*"|\d[\d.]*(?:\s*(?:->|to|of)\s*\d[\d.]*)*\s*J\b')
+
+# A strike's figures in prose, from which its energy follows ("moving mass 4.024 kg ... landing at world 494.7388 s").
+_STRIKE_FIGURES = re.compile(r"\(?moving mass [^\"]*?landing (?:at world |[\d.]+ s later at world )[\d.]+ s")
+
+
+def without_offense(rows: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The rows with other characters' offense taken out: what they have in store and what they put into an action.
+
+    Their `character_energy` keeps the binding, which is open to see, and
+    loses `store` and `capacity`; amounts in joules in the prose of their
+    check-ins become "? J", except in quoted speech, and the mass, speed
+    and landing time given for a strike go too. An action of theirs
+    still under way is left out, since its exact landing time tells its
+    energy; it appears once it is over.
+
+    Components
+    ----------
+    - how: How does another character's offense stay out of the viewer?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    def own(alias: str) -> bool:
+        return alias == "player" or alias.startswith("player_")
+
+    def cleaned(alias: str, component: str, value):
+        if not isinstance(value, dict) or own(alias):
+            return value
+        if component == "character_energy":
+            return {k: v for k, v in value.items() if k not in ("store", "capacity")}
+        if "_check_in_" in alias and component in ("outcome", "description") and isinstance(value.get("value"), str):
+            value = value | {"value": _STRIKE_FIGURES.sub("its speed and landing time not shown", value["value"])}
+            return value | {"value": _JOULES.sub(lambda m: m[0] if m[0][0] == '"' else "? J", value["value"])}
+        return value
+
+    def under_way(alias: str, rs: list[dict]) -> bool:
+        states = [r["event_state"].get("value") for r in rs if isinstance(r.get("event_state"), dict)]
+        return not own(alias) and "_check_in_" not in alias and bool(states) and "planned" in states and not (
+            {"complete", "interrupted"} & set(states))
+
+    return {a: [{c: cleaned(a, c, v) for c, v in r.items()} for r in rs] for a, rs in rows.items() if not under_way(a, rs)}
+
+
 def _mark_cutoffs(lines: list[dict], texts: list[tuple[float, str]], ids: dict[str, str], name: re.Pattern, bout_start: float) -> None:
     """Set each line's `heard` to the fragment the outcomes say was all that was heard, if it was cut off.
 

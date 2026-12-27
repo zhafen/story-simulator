@@ -383,3 +383,19 @@ def test_the_chat_box_keeps_its_keys_from_the_slider_and_its_listener_with_the_d
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     assert "matches('input[type=search],select,textarea')" in page
     assert "JSON.stringify([to.value,text.value])" in page and "to.onchange=keep" in page
+
+
+def test_another_character_s_offense_is_left_out_and_binding_stays():
+    """Their store, the joules in their check-ins' prose and a strike under way are gone; the player's own and quotes stay."""
+    from world_viewer_timeline import without_offense
+    energy = {"character_energy": {"time": 1.0, "store": 134, "binding": 493.6, "capacity": 600}}
+    state = lambda v: {"event_state": {"value": v}}
+    rows = without_offense({
+        "player": [energy], "anhes": [energy],
+        "anhes_check_in_1": [state("planned"), {"outcome": {"value": 'He swings with 400 J: moving mass 4 kg, 14.1 m/s at the end, landing at world 9.7 s. He says "600 J!" Store 600 -> 134 J.'}}],
+        "anhes_cord_swing_1": [state("planned"), state("complete")], "anhes_cord_swing_2": [state("planned")],
+        "player_cane_swing_1": [state("planned")]})
+    assert rows["player"] == [energy]
+    assert rows["anhes"] == [{"character_energy": {"time": 1.0, "binding": 493.6}}]
+    assert rows["anhes_check_in_1"][1]["outcome"]["value"] == 'He swings with ? J: its speed and landing time not shown. He says "600 J!" Store ? J.'
+    assert "anhes_cord_swing_2" not in rows and {"anhes_cord_swing_1", "player_cane_swing_1"} <= set(rows)

@@ -139,8 +139,9 @@ height. The legend shows each fighter's speed. Energy panels sit over the scene'
 bottom corners at the slider's time: the player's bottom left, always, and
 the selected target's (whatever the selection box is on) bottom right, with
 its name. Each shows "Binding" (the binding energy, what the body can still
-absorb) and, for a character, "Offense" (the store every action is paid
-from), as current / maximum J, read from every entity's `character_energy`
+absorb) and, for the player alone, "Offense" (the store every action is paid
+from; another character's is not in the page's data at all, nor are the
+joules in their check-ins' prose or a strike of theirs still under way), as current / maximum J, read from every entity's `character_energy`
 rows in `world_history/`. A thing with only binding shows only that; a
 target with neither, or no selection, hides the right panel. A maximum is
 the row's `capacity` field if it records one, else the highest value

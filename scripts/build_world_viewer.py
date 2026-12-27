@@ -60,7 +60,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
 from world_viewer_debug import debug_view  # noqa: E402
-from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log  # noqa: E402
+from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log, without_offense  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 # Where component types are defined: emc2p's own, then this project's (which win).
@@ -386,6 +386,8 @@ def retired(comps: dict) -> bool:
 def raw_rows(directory: Path) -> dict[str, list[dict]]:
     """Return every entity's component rows, in file order, from all the EC yaml files in `directory`.
 
+    Other characters' offense is taken out (`without_offense`).
+
     Components
     ----------
     - how: How are an entity's repeated rows (involved entities, a position's history) read from a save?
@@ -396,7 +398,7 @@ def raw_rows(directory: Path) -> dict[str, list[dict]]:
         for alias, rows in (load_yaml(f) or {}).items():
             if isinstance(rows, list):
                 out.setdefault(alias, []).extend(r for r in rows if isinstance(r, dict))
-    return out
+    return without_offense(out)
 
 
 def split_retracted(history: dict[str, list[dict]], save_dir: Path) -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
@@ -479,7 +481,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
-        energy = sorted(([float(r["character_energy"]["time"]), float(r["character_energy"]["store"]), float(r["character_energy"]["binding"])]
+        energy = sorted(([float(r["character_energy"]["time"]), None if (s := r["character_energy"].get("store")) is None else float(s), float(r["character_energy"]["binding"])]
                          for r in history.get(a, []) if "character_energy" in r and r["character_energy"].get("time") is not None),
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)

@@ -149,6 +149,12 @@ Its prompt is rebuilt from the registry each time — persona rows
 check-in's description, characters in sight, and speech heard within
 20 m that ended strictly before now. `private_notes` (e.g. a secret number) go only
 into that character's prompt, held in process memory, never the registry.
+A character's `played_by` row in the save (`model`, `host` or `nobody`)
+overrides the session's list and outlives a restart; `nobody` leaves it out
+of the turns altogether. A character of object type `enemy` gets a short
+prompt of its own instead (`story_simulator.enemy`: body, energy, magic, what
+it sees; no persona and no speech) and is played by the model unless its row
+says otherwise.
 A `continue: <itself>` line in a choice keeps it polling. Anyone else is
 decided by the world soul inside resolve, as before.
 `story_simulator/mcp_server.py` only exposes all of this as the

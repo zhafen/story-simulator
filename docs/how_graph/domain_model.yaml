@@ -176,3 +176,15 @@ story_sim_rule_scene_changes_are_events:
           walk to the Open Slate.
     - how: How do characters learn that a scene has changed?
     - how_parent: story_sim_simulation_rules
+
+story_sim_rule_who_takes_turns:
+    - description: >
+          A character's `played_by` row says who decides for it: the model,
+          the host, or nobody. One played by nobody takes no turns: no
+          check-ins, no calls, and the check-ins already waiting for it are
+          interrupted. A fighter needed only for a fight is of object type
+          `enemy`: a body, what it holds, its energy and one kind of magic,
+          with no personality, history or speech, played by the model
+          unless its row says otherwise.
+    - how: How is it decided who acts, and who only stands by?
+    - how_parent: story_sim_simulation_rules

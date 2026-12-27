@@ -670,6 +670,30 @@ event_components:
                 description: Longest check-in duration.
                 type: float
                 units: seconds
+    played_by:
+        - description: >
+            Who makes a character's own choices for now (see
+            story_simulator.character.model_characters), overriding which
+            characters the session names. A current-value fact kept in the
+            save, so it can be changed while the save is open and outlives
+            a restart. With no row: the model for an enemy, else whatever
+            the session says. A player always answers for themselves.
+        - component_type
+        - field:
+            value:
+                description: "`model` (its own model call at its check-ins),
+                    `host` (the world soul decides), or `nobody` (it sits
+                    out: no check-ins and no calls, and those already
+                    waiting are interrupted)."
+                type: str
+            time:
+                description: World time (seconds since world creation) this
+                    row holds from. Flagged time_dimension so the row with
+                    the highest time is the current one.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     check_in_attention:
         - description: >
             Whether a model-driven character's model is called at one of

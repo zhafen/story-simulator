@@ -432,6 +432,34 @@ def schedule_untimed_check_ins(registrar: Registrar, now: float) -> list[str]:
     return scheduled
 
 
+def drop_sat_out_check_ins(registrar: Registrar, alias: str) -> bool:
+    """If `alias` is a check-in of someone sitting out, interrupt it and every other such one; True if so.
+
+    A character whom nobody plays (`played_by: nobody`) takes no turns, so
+    their waiting check-ins are taken off the schedule, all at once and
+    without moving the clock.
+
+    Components
+    ----------
+    - how: How does someone sitting out stop holding up everybody else's turns?
+    - how_parent: story_sim_core_check_ins
+    """
+    out = character.sitting_out(registrar)
+    match = _CHECK_IN_ALIAS.match(alias)
+    if match is None or match["who"] not in out:
+        return False
+    states = {r["alias"]: r for r in character._rows(registrar, "event_state")}
+    now = _next_time_stamp(registrar)
+    # No earlier than the state each one has: an older row would leave it waiting, and the loop popping it forever.
+    waiting = {
+        a: [{"event_state": {"value": "interrupted", "time": max(now, float(states.get(a, {}).get("time") or 0.0))}}]
+        for a in sorted(_event_aliases(registrar))
+        if (m := _CHECK_IN_ALIAS.match(a)) and m["who"] in out and states.get(a, {}).get("value") not in _TERMINAL_EVENT_STATES
+    }
+    _update_and_export(registrar, yaml.safe_dump(waiting, sort_keys=False), time=now)
+    return True
+
+
 @timed("step")
 def schedule_news_check_ins(registrar: Registrar, session, now: float, current: str | None = None) -> list[str]:
     """Give each model-driven god something new has reached a check-in at `now`.
@@ -470,7 +498,7 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
                 pending_ends.setdefault(m["who"], []).append(row["event.start_time"] + row["event.duration"])
     created = []
     said = character._spoken_rows(registrar)
-    for who in character.model_characters(session):
+    for who in character.model_characters(session, registrar):
         if registrar.get_entity_id(who) is None or character._object_type(registrar, who) == "player":
             continue
         hi = registrar.safe_view_current("check_in_interval.max", who).to_scalar()
@@ -944,12 +972,13 @@ async def process_event(
         for who, delay in own.items():
             requests.setdefault(who, delay)
     # Asked for (the chooser's own line, or a long action's end): the model is called there.
+    out = character.sitting_out(registrar)
     created = [
         schedule_next_check_in(
             registrar, who, end_time, duration=delay, wake=who in own or delay is not None, arrival=delay is not None,
         )
         for who, delay in requests.items()
-        if registrar.get_entity_id(who) is not None
+        if registrar.get_entity_id(who) is not None and who not in out
     ]
     timed = schedule_untimed_check_ins(registrar, end_time)
     news = schedule_news_check_ins(registrar, session, end_time, current=alias)
@@ -1050,6 +1079,9 @@ async def _run_event_loop(
             with Span("step", "pop_event") as span:
                 alias = pop_event(registrar)
                 span.note(event=alias)
+            if alias is not None and drop_sat_out_check_ins(registrar, alias):
+                alias = None
+                continue
             if stop_before is not None and stop_before(alias):
                 reached = f"Condition reached; next event {alias} not started." if alias else "Condition reached."
                 return alias, None, reached, None, False, "reached"

@@ -61,7 +61,7 @@ SPEECH_WINDOW_S = 120.0
 _PERSONA_COMPONENTS = ("description", "gender", "form", "memory", "name_source", "character_energy", "quirk")
 # Accumulating logs: every row stays current, so read them uncollapsed.
 _LOG_COMPONENTS = ("memory", "name_source", "quirk")
-_CHARACTER_TYPES = ("god", "player", "character", "person", "npc")
+_CHARACTER_TYPES = ("god", "player", "character", "person", "npc", "enemy")
 
 # Per-session settings from `configure`: never written to the registry.
 _settings: dict[Any, dict[str, Any]] = {}
@@ -85,15 +85,47 @@ def configure(session, characters: list[str] | None = None, private_notes: dict[
         current["notes"] = dict(private_notes)
 
 
-def model_characters(session) -> list[str]:
+def model_characters(session, registrar=None) -> list[str]:
     """This session's model-driven characters, else the configured default.
+
+    Given the `registrar`, what the save itself records wins: a
+    character's `played_by` row (`model`, `host` or `nobody`), and an
+    enemy with none is played by the model. Being world data, that can be
+    changed on an open save and outlives a restart.
 
     Components
     ----------
     - how: How does the host choose which characters a model plays?
     """
     chosen = _settings.get(session, {}).get("characters")
-    return chosen if chosen is not None else model_driven_characters()
+    listed = list(chosen if chosen is not None else model_driven_characters())
+    if registrar is None:
+        return listed
+    played = played_by(registrar)
+    enemies = [r["alias"] for r in _rows(registrar, "object") if r.get("type") == "enemy"]
+    listed += sorted({*enemies, *(a for a, by in played.items() if by == "model")} - set(listed))
+    return [who for who in listed if played.get(who, "model") == "model"]
+
+
+def played_by(registrar) -> dict[str, str]:
+    """Who plays each character with a `played_by` row: model, host or nobody.
+
+    Components
+    ----------
+    - how: How does the host choose which characters a model plays?
+    """
+    return {r["alias"]: str(r.get("value") or "").strip() for r in _rows(registrar, "played_by")}
+
+
+def sitting_out(registrar) -> set[str]:
+    """The characters nobody plays for now, who take no turns; never a player.
+
+    Components
+    ----------
+    - how: How is a character left out of the turns for a while?
+    """
+    out = {who for who, by in played_by(registrar).items() if by == "nobody"}
+    return {who for who in out if _object_type(registrar, who) != "player"}
 
 
 def _private_note(session, who: str) -> str:
@@ -402,6 +434,8 @@ def _story_so_far(registrar, now: float) -> list[str]:
 def _in_sight(registrar, who: str, positions: dict) -> list[str]:
     """The characters within SIGHT_RANGE_M of `who`, sorted by alias.
 
+    An enemy pays no heed to anyone sitting out (`sitting_out`).
+
     Components
     ----------
     - how: How is what a god perceives built from the registry?
@@ -410,9 +444,10 @@ def _in_sight(registrar, who: str, positions: dict) -> list[str]:
     if here is None:
         return []
     types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
+    ignored = sitting_out(registrar) if types.get(who) == "enemy" else set()
     return sorted(
         other for other, pos in positions.items()
-        if other != who and types.get(other) in _CHARACTER_TYPES and math.dist(here, pos) <= SIGHT_RANGE_M
+        if other != who and other not in ignored and types.get(other) in _CHARACTER_TYPES and math.dist(here, pos) <= SIGHT_RANGE_M
     )
 
 
@@ -479,6 +514,36 @@ def _ground_motion(registrar, now: float) -> dict[str, tuple[float, float, float
     return motion
 
 
+def _seen_lines(registrar, who: str, now: float, positions: dict) -> list[str]:
+    """A line per character `who` sees: how far, where by `now`, and how it moves.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    here = positions.get(who)
+    if here is None:
+        return []
+    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
+    ignored = sitting_out(registrar) if types.get(who) == "enemy" else set()
+    motion = _ground_motion(registrar, now)
+    seen = []
+    for other, pos in sorted(positions.items()):
+        if other == who or other in ignored or types.get(other) not in _CHARACTER_TYPES:
+            continue
+        moving = ""
+        if other in motion:
+            vx, vy, elapsed = motion[other]
+            pos = (pos[0] + vx * elapsed, pos[1] + vy * elapsed, *pos[2:])
+            closing = (here[0] - pos[0]) * vx + (here[1] - pos[1]) * vy
+            way = "toward" if closing > 0 else "away from"
+            moving = f", moving at {math.hypot(vx, vy):.1f} m/s, {way} you"
+        distance = math.dist(here, pos)
+        if distance <= SIGHT_RANGE_M:
+            seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
+    return seen
+
+
 def perception(
     registrar, who: str, alias: str, now: float, said: list[tuple[dict, Spoken]] | None = None
 ) -> str:
@@ -500,22 +565,7 @@ def perception(
     moment = next((r.get("value") for r in _rows(registrar, "description", alias)), None)
     if moment:
         lines.append(f"This moment: {_undrawn(str(moment).strip())}")
-    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
-    motion = _ground_motion(registrar, now)
-    seen = []
-    for other, pos in sorted(positions.items()):
-        if other == who or here is None or types.get(other) not in _CHARACTER_TYPES:
-            continue
-        moving = ""
-        if other in motion:
-            vx, vy, elapsed = motion[other]
-            pos = (pos[0] + vx * elapsed, pos[1] + vy * elapsed, *pos[2:])
-            closing = (here[0] - pos[0]) * vx + (here[1] - pos[1]) * vy
-            way = "toward" if closing > 0 else "away from"
-            moving = f", moving at {math.hypot(vx, vy):.1f} m/s, {way} you"
-        distance = math.dist(here, pos)
-        if distance <= SIGHT_RANGE_M:
-            seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
+    seen = _seen_lines(registrar, who, now, positions)
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     talking = sorted({
         row["alias"] for row, s in said
@@ -569,12 +619,16 @@ def _room_to_talk(registrar, who: str, now: float, said: list[tuple[dict, Spoken
 
 
 def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
-    """The whole prompt for model-driven `who` at check-in `alias`.
+    """The whole prompt for model-driven `who` at check-in `alias` (`enemy.enemy_prompt` for an enemy).
 
     Components
     ----------
     - how: How is a god asked for its own choice?
     """
+    from story_simulator import enemy
+
+    if enemy.is_enemy(registrar, who):
+        return enemy.enemy_prompt(registrar, who, alias, now)
     said = _spoken_rows(registrar)
     note = _private_note(session, who)
     private = f"\n\nPrivate to you (no one else knows this unless you say it):\n{note}" if note else ""
@@ -699,7 +753,8 @@ def news(
     is sent. Never chosen yet (no
     check_in_attention row): ["first check-in"] if `first`, else what
     reached it since its latest check-in ended (sight changes need a
-    choice to compare with, so they don't count).
+    choice to compare with, so they don't count). An enemy hears nothing:
+    for it, what it sees (`enemy.seen_news`) counts in place of speech.
 
     Components
     ----------
@@ -721,8 +776,10 @@ def news(
     def within(t: float, upto: float = now) -> bool:
         return since <= t and (t <= upto if inclusive else t < upto)
 
+    from story_simulator import enemy
+
     positions = _positions(registrar)
-    found = [
+    found = enemy.seen_news(registrar, who, within) if enemy.is_enemy(registrar, who) else [
         f"{row['alias']} said something"
         for row in _waking_speech(registrar, who, positions, said)
         if within(row["at"])
@@ -744,12 +801,14 @@ def news(
 
 
 def next_heard(registrar, who: str, now: float, said: list[tuple[dict, Spoken]] | None = None) -> float | None:
-    """When the first line sent after `now` that will wake `who` is sent; None if there is none.
+    """When the first line sent after `now` that will wake `who` is sent; None if there is none (never, for an enemy).
 
     Components
     ----------
     - how: How is a line recorded ahead of the moment foreseen?
     """
+    if _object_type(registrar, who) == "enemy":
+        return None
     times = (row["at"] for row in _waking_speech(registrar, who, _positions(registrar), said))
     return min((t for t in times if t > now), default=None)
 
@@ -885,7 +944,8 @@ async def choose(
             origin="choose_action",
         )
         return await replay.resolve(request, responder="human", session=session)
-    if who in model_characters(session):
+    # One already asked here (a turn paused before who plays them changed) is replayed as it began.
+    if who in model_characters(session, registrar) or _attention(registrar).get(alias, {}).get("chose"):
         writer = write or (lambda text: _write(registrar, text))
         reasons = _call_reasons(registrar, who, alias, now)
         speech_only = _speech_only(registrar, alias, reasons)

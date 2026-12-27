@@ -1,0 +1,235 @@
+"""A minimal enemy: a character of object type `enemy`, with no personality and no history.
+
+Its prompt (`enemy_prompt`, in place of the gods') holds only who it is,
+its body, what it holds, its energy and magic, what it sees now, and that
+the player character is in front of it and is an enemy; it answers with
+one action. It neither speaks nor hears, and its model is called when
+something it sees changes (a character it fights moves, comes into or
+leaves sight, or starts something at it), at a contact, and when an
+action of its own ends. The rules it plays by are in docs/combat/rules.md.
+
+Components
+----------
+- how: How does somebody with no personality choose what to do in a fight?
+- how_parent: story_sim_ai_judgment
+"""
+
+from __future__ import annotations
+
+import math
+
+from story_simulator import character
+
+ENEMY_TYPE = "enemy"
+# Defaults of docs/combat/rules.md, used where the registry records nothing.
+BODY_KG, ARM_KG, POWER_W, BARE_REACH_M = 75.0, 3.75, 900.0, 1.0
+# How far off a loose thing is still listed, and how many at most.
+LOOSE_RANGE_M, LOOSE_SHOWN = 20.0, 8
+
+# docs/combat/rules.md, "Magic", in one line per specialty; any other shows its own description.
+MAGIC = {
+    "mover": (
+        "Mover: you push one thing at a time through the air, any loose thing you can see or your own body. Energy E counts "
+        "ten times: a thing of mass m (kg) covers D metres in D*sqrt(2m/(10E)) s and hits with up to 10E joules (1 kg, 3 m, "
+        "600 J: 0.055 s). On another's body, or what they hold, it counts five times, and they can resist."
+    ),
+    "teleporter": (
+        "Teleporter: you, or one whole thing you touch, vanish and appear at an empty spot you can see, D metres away, "
+        "D*sqrt(2m/(10E)) s later (you, 2 m, 600 J: 0.32 s). Until then you stand still and can be hit."
+    ),
+    "preserver": (
+        "Preserver: you freeze one thing you touch, directly or through what you hold, unharmed and in place, for "
+        "sqrt(20E/m)/9.81 s (your own body, 600 J: 1.29 s); half the energy counts on another's body."
+    ),
+    "constructor": (
+        "Constructor: a hardwood beam comes up out of the ground at a spot you can see, D metres away, D*sqrt(2m/(10E)) s "
+        "later with m your own mass (3.5 m, 600 J: 0.55 s), and grows to 2 m, hitting what is there with up to 10E joules. "
+        "Until it appears you do nothing else."
+    ),
+}
+
+
+def is_enemy(registrar, who: str) -> bool:
+    """Whether `who` is a minimal enemy (object type `enemy`).
+
+    Components
+    ----------
+    - how: How is a character without a personality told from a god?
+    """
+    return character._object_type(registrar, who) == ENEMY_TYPE
+
+
+def energy(registrar, who: str, now: float) -> tuple[float, float] | None:
+    """`who`'s (store, binding) in joules at `now`; None if none is recorded.
+
+    Linear between two recorded rows, as `character_energy` is defined;
+    past the last one, that one.
+
+    Components
+    ----------
+    - how: How much energy is left at a moment between two recorded ones?
+    """
+    rows = sorted(
+        ((float(r.get("time") or 0.0), float(r.get("store") or 0.0), float(r.get("binding") or 0.0))
+         for r in character._rows(registrar, "character_energy", who, current=False)),
+    )
+    if not rows:
+        return None
+    before = [r for r in rows if r[0] <= now]
+    after = [r for r in rows if r[0] > now]
+    if not before or not after:
+        return (before[-1] if before else after[0])[1:]
+    a, b = before[-1], after[0]
+    f = (now - a[0]) / (b[0] - a[0])
+    return a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])
+
+
+def _masses(registrar) -> dict[str, float]:
+    """Recorded mass, in kg, per alias.
+
+    Components
+    ----------
+    - how: How is a fighter told what there is to swing or throw?
+    """
+    return {r["alias"]: float(r["value"]) for r in character._rows(registrar, "mass") if r.get("value") is not None}
+
+
+def _body_lines(registrar, who: str, now: float) -> list[str]:
+    """`who`'s body, energy, magic and what it holds, a line each.
+
+    Components
+    ----------
+    - how: How is a fighter told what it can do?
+    """
+    masses = _masses(registrar)
+    lines = [f"Your body: {masses.get(who, BODY_KG):g} kg."]
+    if (left := energy(registrar, who, now)) is not None:
+        lines[0] += (
+            f" Your store holds {left[0]:.0f} J, which every action is paid from (it refills at {POWER_W:g} W). "
+            f"You are beaten once your binding energy, now {left[1]:.0f} J, has been absorbed from hits."
+        )
+    held = [r for r in character._rows(registrar, "equipment") if who in str(r.get("equipped_to") or "").split()]
+    strikes = []
+    for row in sorted(held, key=lambda r: r["alias"]):
+        if row.get("distance") is None:
+            strikes.append(f"{row['alias']} (to guard with)")
+        elif row["alias"] != "unarmed":
+            strikes.append(f"{row['alias']} (reach {float(row['distance']):g} m, {ARM_KG + masses.get(row['alias'], 0.0):g} kg with your arm)")
+    lines.append(
+        f"You hold: {', '.join(strikes)}." if strikes
+        else f"You hold nothing: a bare strike reaches {BARE_REACH_M:g} m and moves about 4 kg."
+    )
+    lines.append(
+        "A strike of m kg and energy E lands after reach*sqrt(2m/E) s. A step of energy E adds sqrt(2E/m) m/s to your body."
+    )
+    magic = next((str(r.get("value")) for r in character._rows(registrar, "magic_archetype", who)), None)
+    if magic:
+        said = next((str(r.get("value")) for r in character._rows(registrar, "description", magic)), magic)
+        lines.append("Your magic. " + MAGIC.get(magic.rsplit("_archetype_", 1)[-1], said))
+    return lines
+
+
+def under_way(registrar, who: str, now: float) -> list[tuple[str, float, str, bool]]:
+    """The events now running that involve `who`: (alias, start, description, its own?).
+
+    Only events naming `who` as involved count, so a charge that doesn't
+    show, recorded on its caster alone, stays hidden. An event is `who`'s
+    own when its alias starts with `who`'s.
+
+    Components
+    ----------
+    - how: How does a fighter see a blow coming?
+    """
+    running = character._event_ends(registrar)
+    states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
+    said = {r["alias"]: r.get("value") for r in character._rows(registrar, "description")}
+    involved = {r["alias"] for r in character._rows(registrar, "involved_entity", current=False) if r.get("value") == who}
+    return sorted(
+        ((e, running[e][0], character._undrawn(str(said.get(e) or e)), e.startswith(f"{who}_"))
+         for e in involved
+         if "_check_in_" not in e and e in running and running[e][0] <= now < running[e][1]
+         and states.get(e) not in character._TERMINAL_STATES),
+        key=lambda x: x[1],
+    )
+
+
+def _loose_things(registrar, here: tuple, positions: dict) -> list[str]:
+    """The nearest things with a mass that nobody holds, a line each.
+
+    Components
+    ----------
+    - how: How is a fighter told what there is to swing or throw?
+    """
+    masses, types = _masses(registrar), {r["alias"]: r.get("type") for r in character._rows(registrar, "object")}
+    held = {r["alias"] for r in character._rows(registrar, "equipment") if str(r.get("equipped_to") or "").strip()}
+    near = sorted(
+        (math.dist(here, positions[a]), a) for a in masses
+        if a in positions and a not in held and types.get(a) not in character._CHARACTER_TYPES
+    )
+    return [
+        f"- {a}: {masses[a]:g} kg, {d:.1f} m away, at x {positions[a][0]:.2f}, y {positions[a][1]:.2f}"
+        for d, a in near[:LOOSE_SHOWN] if d <= LOOSE_RANGE_M
+    ]
+
+
+def seen_news(registrar, who: str, within) -> list[str]:
+    """What `who` sees that is new: somebody it fights moved, or started something at it.
+
+    `within` says whether a time is after its last choice and by now.
+    Other enemies' moves don't count, or a group would keep waking itself.
+
+    Components
+    ----------
+    - how: When does an enemy get to act?
+    """
+    foes = {a for a in character._in_sight(registrar, who, character._positions(registrar)) if not is_enemy(registrar, a)}
+    moved = {
+        r["alias"] for kind in ("position", "velocity") for r in character._rows(registrar, kind)
+        if r["alias"] in foes and r.get("time") is not None and within(float(r["time"]))
+    }
+    ends = character._event_ends(registrar)
+    states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
+    involved = {r["alias"] for r in character._rows(registrar, "involved_entity", current=False) if r.get("value") == who}
+    begun = [
+        e for e in sorted(involved)
+        if "_check_in_" not in e and not e.startswith(f"{who}_") and states.get(e) != "interrupted"
+        and e in ends and within(ends[e][0])
+    ]
+    return [f"{a} moved" for a in sorted(moved)] + [f"{e} began" for e in begun]
+
+
+def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
+    """The whole prompt for enemy `who` at check-in `alias`: no persona, story, speech or gods.
+
+    Components
+    ----------
+    - how: How is an enemy asked for its one action?
+    """
+    positions = character._positions(registrar)
+    here = positions.get(who)
+    lines = [f"World time now: {now:g} s."]
+    if here is not None:
+        lines.append(f"You are at x {here[0]:g}, y {here[1]:g}, z {here[2]:g} (metres).")
+    moment = next((str(r.get("value")) for r in character._rows(registrar, "description", alias)), "")
+    if moment and "takes in the surroundings and may act" not in moment:
+        lines.append(f"This moment: {character._undrawn(moment.strip())}")
+    lines.append("In sight:\n" + ("\n".join(character._seen_lines(registrar, who, now, positions)) or "- nobody"))
+    running = under_way(registrar, who, now)
+    for own, title in ((False, "Under way, involving you"), (True, "What you are still doing")):
+        if told := [f"- since t {start:g} s: {text}" for _, start, text, mine in running if mine == own]:
+            lines.append(f"{title}:\n" + "\n".join(told))
+    if felt := character._contact_lines(registrar, who, now):
+        lines.append("Last contact:\n" + felt[-1])
+    if here is not None and (loose := _loose_things(registrar, here, positions)):
+        lines.append("Loose things in sight:\n" + "\n".join(loose))
+    return (
+        f"You are {who}, a fighter. The player character is in front of you and is an enemy.\n\n"
+        + "\n".join(_body_lines(registrar, who, now)) + "\n\nWhat you perceive:\n" + "\n".join(lines) + "\n\n"
+        "Fight to win: aim where it will tell, and if what you tried did nothing, try something else. "
+        "Others' choices for this same instant are not visible to you yet.\n\n"
+        "Answer with one action and nothing else, in one or two short sentences: what you do, at whom or to what spot "
+        "(x, y), and how many joules it spends, no more than your store holds. Guarding, dodging, stepping and waiting are "
+        "actions too; waiting spends nothing. You don't speak. You will be asked again when something you see changes, when "
+        "you are hit, and when your action ends. To act again sooner with nothing new, end with a line "
+        f"'continue: {who} in <seconds> s'."
+    )

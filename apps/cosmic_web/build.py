@@ -329,7 +329,7 @@ def cities(field: np.ndarray, area: np.ndarray, aligned: np.ndarray, pull: np.nd
         above = ((places + up * far) / box * grid).astype(int) % grid
         fit &= ~(area[tuple(above.T)] > 0)
     chosen: list[tuple[str, np.ndarray]] = []
-    for name, able, worth in (("Shore city", (shore > 0.1) & (shore < 0.22) & (sea > 150 * SPLIT**3), share),
+    for name, able, worth in (("Shore city", (shore > 0.1) & (shore < 0.3) & (sea > 60 * SPLIT**3), share),
                               ("Plain city", shore > 0.3, level),
                               ("Heights city", (shore > 0.3) & (share > 0.6), seen[:, 2])):
         free = fit & able & np.all([np.linalg.norm((places - c + box / 2) % box - box / 2, axis=1) > 0.5 for _, c in chosen] or [fit], axis=0)

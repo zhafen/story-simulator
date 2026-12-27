@@ -22,7 +22,7 @@ input{width:100%;height:32px;accent-color:var(--hot)}:focus-visible{outline:2px 
 <form><p id="say" aria-live="polite"></p><p id="g" hidden><span><i style="background:#ffd9a0"></i>Level: fit to build on</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Gravity pulls you off</span></p><div class="p" id="f"><button type="button" id="fb" aria-pressed="true">Water</button><span id="ft"></span></div><div class="p" id="z" role="group" aria-label="How far in"></div><div class="p" id="p" role="group" aria-label="Density"></div>
 <label for="d">Density<input id="d" type="range" min="-1.2" max="1.4" step="0.01"><output id="do"></output></label>
 <label for="s">Slab depth<input id="s" type="range" min="0.04" max="1" step="0.01" value="0.25"><output id="so"></output></label>
-<label for="k">Scale<input id="k" type="range" min="0.6" max="3.3" step="0.01"><output id="ko"></output></label><p id="kt"></p></form>
+<label for="k">Scale<input id="k" type="range" min="0.602" max="1.903" step="0.001"><output id="ko"></output></label><p id="kt"></p></form>
 <script>{
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),c=$('v'),gl=c.getContext('webgl2',{antialias:false});
@@ -31,36 +31,48 @@ let yaw=.6,pitch=.45,zoom=1.25,ready=false,view=0,queued=false,flooded=true;
 const span=()=>D.views[view].range||D.range,pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],vol=[],pull=[];let lines=[],held=0;
 // Gravity at points spread over the surface: where it crosses between neighbouring cells, one point per small cube of space.
-const survey=()=>{lines=[];const V=D.views[view],A=vol[view],G=pull[view];if(!A||!G)return;const n=V.grid,m=V.pull.n,T=(+$('d').value-span()[0])/(span()[1]-span()[0])*255;
+const city=()=>D.views[view].across<.5,wide=()=>D.views[view].wide,lands=[];
+// Which cube takes in the whole picture near a city.
+const shown=()=>[D.views[view],...wide()].findIndex(w=>w.across>1.4*zoom*D.views[view].across);
+let surveyed=0;
+const survey=()=>{lines=[];surveyed=city()?shown():0;const V=surveyed?wide()[surveyed-1]:D.views[view],A=surveyed?lands[view]?.[surveyed-1]:vol[view],G=surveyed?lands[view]?.pull[surveyed-1]:pull[view],size=V.across/D.views[view].across;if(!A||!G)return;const n=D.views[view].grid,m=V.pull.n,T=(+$('d').value-span()[0])/(span()[1]-span()[0])*255;
  const I=(x,y,z)=>A[x+n*(y+n*z)],used=new Set();let r=7,down=0,all=0;const rnd=k=>(r=(r*1103515245+12345)%2147483648)/2147483648*k|0;
  const gr=p=>{const f=p.map(v=>(v+.5)*(m-1)),b=f.map(v=>Math.min(m-2,Math.floor(v))),o=[0,0,0];
   for(let c=0;c<8;c++){let w=1;const q=b.map((v,k)=>{const h=c>>k&1,t=f[k]-v;w*=h?t:1-t;return v+h});for(let k=0;k<3;k++)o[k]+=w*G[3*(q[0]+m*(q[1]+m*q[2]))+k]}return o};
  for(let t=0;t<90000;t++){const a=[2+rnd(n-4),2+rnd(n-4),2+rnd(n-4)],k=rnd(3),b=[...a];b[k]++;const u=I(...a)-T,v=I(...b)-T;if(u*v>=0)continue;
   const p=a.map(x=>(x+.5)/n-.5);p[k]+=u/(u-v)/n;const e=[[1,0,0],[0,1,0],[0,0,1]].map(d=>I(a[0]+2*d[0],a[1]+2*d[1],a[2]+2*d[2])-I(a[0]-2*d[0],a[1]-2*d[1],a[2]-2*d[2])),L=Math.hypot(...e)||1,N=e.map(x=>-x/L),g=gr(p),s=Math.hypot(...g)||1;
   const fit=-dot(g,N)/s,kind=fit>D.level?2:fit>0?1:0;all++;down+=kind===2;const key=p.map(x=>Math.floor(x*15)).join();if(used.has(key))continue;used.add(key);
-  const l=(fit>0?-.05:.05)/s;lines.push({p,n:N,kind,q:p.map((x,i)=>x+g[i]*l)})}
+  const l=(fit>0?-.05:.05)/s;lines.push({p:p.map(x=>x*size),n:N,kind,q:p.map((x,i)=>(x+g[i]*l)*size)})}
  held=all?down/all:0};
 const mpc=v=>+v.toFixed(2)+' Mpc/h';
 const at=(p,k)=>{const R=k===1?D.rows.map((r,i)=>[r[0],D.views[view].inside[i]]):D.rows;let i=0;while(i<R.length-2&&R[i+1][0]<=p)i++;const u=Math.max(0,Math.min(1,(p-R[i][0])/(R[i+1][0]-R[i][0])));return R[i][k]+(R[i+1][k]-R[i][k])*u};
 const VS=`#version 300 es
 in vec2 a;out vec2 q;void main(){q=a;gl_Position=vec4(a,0,1);}`;
 const FS=`#version 300 es
-precision highp float;precision highp sampler3D;in vec2 q;out vec4 o;uniform sampler3D V;uniform float T,S,Z,A,E,F;uniform mat3 M;uniform vec3 O;
-float f(vec3 p){return texture(V,p+.5).r;}
-float wa(vec3 p){return texture(V,p+.5).g-.3;}  // above 0 is water
-void main(){vec3 e=M*vec3(q*vec2(A,1.)*.5*Z*(A<1.?1./A:1.),2.)+O,d=M*vec3(0,0,-1),b=vec3(.5,.5,S*.5);
+precision highp float;precision highp sampler3D;in vec2 q;out vec4 o;uniform sampler3D V,V1,V2,V3;uniform vec3 W;uniform float T,S,Z,A,E,F;uniform mat3 M;uniform vec3 O;
+// Near a city, each cube gives way to the next, wider one towards its sides. W is this view's width over each of theirs, or 0.
+float far(vec3 p){p=abs(p);return max(p.x,max(p.y,p.z));}
+vec2 g(vec3 p){float m=far(p);if(W.x==0.||m<.4)return texture(V,p+.5).rg;
+ vec2 a=m<.49?texture(V,p+.5).rg:vec2(0);if(m*W.x<.49){vec2 b=texture(V1,p*W.x+.5).rg;a=mix(a,b,smoothstep(.4,.49,m));}
+ if(m*W.x>.4){vec2 b=m*W.y<.49?texture(V2,p*W.y+.5).rg:vec2(0);if(m*W.y>.4)b=mix(b,texture(V3,p*W.z+.5).rg,smoothstep(.4,.49,m*W.y));a=mix(a,b,smoothstep(.4,.49,m*W.x));}return a;}
+float cell(vec3 p){float m=far(p);return W.x==0.||m<.45?1.:m*W.x<.45?1./W.x:m*W.y<.45?1./W.y:1./W.z;}
+float f(vec3 p){return g(p).r;}
+float wa(vec3 p){return g(p).g-.3;}  // above 0 is water
+float fade(vec3 p,vec3 d,float z){float y=dot(p,d);return smoothstep(.5,.95,length(vec2(length(p-d*y),max(0.,y)))*2.*z);}  // into the dark, before the widest cube ends
+uniform float N;  // near a city: how far in front of it the picture starts
+void main(){bool land=W.x>0.;vec3 e=M*vec3(q*vec2(A,1.)*.5*Z*(A<1.?1./A:1.),2.)+O,d=M*vec3(0,0,-1),b=land?vec3(.499/W.z):vec3(.5,.5,S*.5);
  vec3 i=1./d,n=(-b-e)*i,x=(b-e)*i,lo=min(n,x),hi=max(n,x);float t0=max(max(lo.x,lo.y),lo.z),t1=min(min(hi.x,hi.y),hi.z);
- vec3 C=vec3(.027,.043,.078);if(t1<=t0){o=vec4(C,1);return;}
+ if(land)t0=max(t0,2.-N);vec3 C=vec3(.027,.043,.078);if(t1<=t0){o=vec4(C,1);return;}
  vec3 col=vec3(0);float a=0.,h=1./190.,t=t0+1e-4,v=f(e+d*t)-T;
- float s0=F>0.?wa(e+d*t):-1.;if(v>0.){col=vec3(.16,.27,.47)*.5;a=.5;}else if(s0>0.){col=vec3(.03,.32,.48)*.6;a=.6;}
- for(int k=0;k<340;k++){float u=t+h;if(u>t1||a>.97)break;float w=f(e+d*u)-T;
+ float s0=F>0.?wa(e+d*t):-1.;if(land);else if(v>0.){col=vec3(.16,.27,.47)*.5;a=.5;}else if(s0>0.){col=vec3(.03,.32,.48)*.6;a=.6;}
+ for(int k=0;k<620;k++){if(land)h=max(.4*cell(e+d*t)/96.,.006+.018*abs(t-2.));float u=t+h;if(u>t1||a>.97)break;float w=f(e+d*u)-T;
   if(F>0.){float s1=wa(e+d*u);if(s1>0.&&s0<=0.&&w<0.){float l=t,r=u;for(int j=0;j<5;j++){float m=.5*(l+r);if(wa(e+d*m)>0.)r=m;else l=m;}
-    vec3 p=e+d*r;float s=.016;vec3 N=normalize(vec3(wa(p-vec3(s,0,0))-wa(p+vec3(s,0,0)),wa(p-vec3(0,s,0))-wa(p+vec3(0,s,0)),wa(p-vec3(0,0,s))-wa(p+vec3(0,0,s)))+1e-6),J=normalize(M*vec3(.5,.7,.8));
-    float L=max(0.,dot(N,J)),G=pow(max(0.,dot(reflect(d,N),J)),40.),al=.72+.25*(1.-abs(dot(N,d)));vec3 k3=mix(vec3(.01,.2,.34),vec3(.1,.68,.86),L)+G*.6;col+=(1.-a)*al*k3;a+=(1.-a)*al;}s0=s1;}
-  if((w<0.)!=(v<0.)){float l=t,r=u,vl=v;for(int j=0;j<14;j++){float m=.5*(l+r),g=f(e+d*m)-T;if(g*vl>0.){l=m;}else r=m;}
-   vec3 p=e+d*l;float s=E;vec3 N=vec3(f(p+vec3(s,0,0))-f(p-vec3(s,0,0)),f(p+vec3(0,s,0))-f(p-vec3(0,s,0)),f(p+vec3(0,0,s))-f(p-vec3(0,0,s)));
+    vec3 p=e+d*r;float s=.016*cell(p);vec3 Q=normalize(vec3(wa(p-vec3(s,0,0))-wa(p+vec3(s,0,0)),wa(p-vec3(0,s,0))-wa(p+vec3(0,s,0)),wa(p-vec3(0,0,s))-wa(p+vec3(0,0,s)))+1e-6),J=normalize(M*vec3(.5,.7,.8));
+    float L=max(0.,dot(Q,J)),G=pow(max(0.,dot(reflect(d,Q),J)),40.),al=.72+.25*(1.-abs(dot(Q,d)));vec3 k3=mix(vec3(.01,.2,.34),vec3(.1,.68,.86),L)+G*.6;if(land){float y=1.-exp(-max(0.,r-2.)/(9.*Z));k3=mix(k3,vec3(.2,.29,.42),.6*y);k3=mix(k3,C,fade(p-O,d,W.z));al=1.;}col+=(1.-a)*al*k3;a+=(1.-a)*al;}s0=s1;}
+  if((w<0.)!=(v<0.)&&(!land||v<0.)){float l=t,r=u,vl=v;for(int j=0;j<14;j++){float m=.5*(l+r),g=f(e+d*m)-T;if(g*vl>0.){l=m;}else r=m;}
+   vec3 p=e+d*l;float s=E*cell(p);vec3 N=vec3(f(p+vec3(s,0,0))-f(p-vec3(s,0,0)),f(p+vec3(0,s,0))-f(p-vec3(0,s,0)),f(p+vec3(0,0,s))-f(p-vec3(0,0,s)));
    N=normalize(-N+1e-6);if(dot(N,d)>0.)N=-N;float rim=1.-abs(dot(N,d)),L=max(0.,dot(N,normalize(M*vec3(.5,.7,.8))));
-   vec3 k2=mix(vec3(.25,.45,.8),vec3(.93,.97,1.),L*.85+.25*rim)*(1.-.45*(l-t0)/(t1-t0+.3));float al=.5+.4*rim;col+=(1.-a)*al*k2;a+=(1.-a)*al;}
+   vec3 k2=mix(vec3(.25,.45,.8),vec3(.93,.97,1.),L*.85+.25*rim)*(1.-.45*(l-t0)/(t1-t0+.3));float al=.5+.4*rim;if(land){k2=mix(vec3(.2,.24,.33),vec3(.86,.85,.82),.12+.88*L);k2=mix(k2,vec3(.2,.29,.42),.6*(1.-exp(-max(0.,l-2.)/(9.*Z))));k2=mix(k2,C,fade(p-O,d,W.z));al=1.;}col+=(1.-a)*al*k2;a+=(1.-a)*al;}
   v=w;t=u;}
  o=vec4(col+(1.-a)*C,1);}`;
 const say=t=>{$('say').textContent=t};
@@ -69,20 +81,20 @@ const mk=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShade
 const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,VS));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const loc=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const U=n=>gl.getUniformLocation(P,n);
-const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M'),uE=U('E'),uF=U('F'),uO=U('O');
+const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M'),uE=U('E'),uF=U('F'),uO=U('O'),uW=U('W'),uN=U('N');['V','V1','V2','V3'].forEach((n,k)=>gl.uniform1i(U(n),k));
 const paint=()=>{told();queued=false;if(!ready)return;terrain();over()};
 let over=()=>{};
 const terrain=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
- gl.uniform1f(uT,(+$('d').value-span()[0])/(span()[1]-span()[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform3f(uO,...focus());gl.uniform1f(uF,wet()?1:0);gl.uniform1f(uE,D.views[view].across<1.5?.03:.006);  // wider in close views, where the stored steps would show as ripples
+ gl.uniform1f(uT,(+$('d').value-span()[0])/(span()[1]-span()[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform3f(uO,...focus());gl.uniform3f(uW,...(city()?wide().map(w=>D.views[view].across/w.across):[0,0,0]));gl.uniform1f(uN,front());gl.uniform1f(uF,wet()?1:0);gl.uniform1f(uE,D.views[view].across<1.5?.03:.006);  // wider in close views, where the stored steps would show as ripples
  gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
 over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
  if(o.width!==w||o.height!==h){o.width=w;o.height=h}const g=o.getContext('2d');g.setTransform(w/W,0,0,h/H,0,0);g.clearRect(0,0,W,H);
- const O=focus(),at2=p=>[W/2+(dot(R,p)-dot(R,O))*k0,H/2-(dot(Up,p)-dot(Up,O))*k0],nx=D.views[view].next,half=+$('s').value/2;
- if(!wet())for(const a of lines){if(Math.abs(a.p[2])>half)continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
+ const O=focus(),at2=p=>[W/2+(dot(R,p)-dot(R,O))*k0,H/2-(dot(Up,p)-dot(Up,O))*k0],nx=D.views[view].next,half=city()?99:+$('s').value/2;if(city()&&surveyed!==shown())read();
+ if(!wet())for(const a of lines){if(Math.abs(a.p[2])>half)continue;if(city()&&hidden(a.p,B))continue;const front=dot(a.n,B)>0,[x,y]=at2(a.p),[u,v]=at2(a.q);
   g.globalAlpha=front?1:.3;g.strokeStyle=['#ff7d9c','#7fd6e8','#ffd9a0'][a.kind];g.lineWidth=1.2;
   g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke();}
  g.globalAlpha=.8;g.strokeStyle='#ffd9a0';g.lineWidth=1.5;
@@ -99,18 +111,26 @@ const bead=(()=>{const c=document.createElement('canvas');c.width=c.height=48;co
 // The water was let go on the ground at one density, so it is only shown there. Drops behind ground are drawn faint.
 const wet=()=>flooded&&Math.abs(10**+$('d').value-D.surface)<.05;
 const water=D.views.map(V=>{if(!V.drops)return[];const a=new Int16Array(Uint8Array.from(atob(V.drops.xyz),x=>x.charCodeAt(0)).buffer),o=[];for(let i=0;i<a.length;i+=3)o.push([a[i]/65534,a[i+1]/65534,a[i+2]/65534]);return o});
-const hidden=(p,to)=>{const V=vol[view],n=D.views[view].grid,lev=(+$('d').value-span()[0])/(span()[1]-span()[0])*255+3;for(let t=.03;t<1.8;t+=.02){let i=0;for(let k=2;k>=0;k--){const q=p[k]+to[k]*t+.5;if(q<0||q>=1)return false;i=i*n+Math.floor(q*n)}if(V[i]>lev)return true}return false};
+const hidden=(p,to)=>{if(city()){const L=(+$('d').value-span()[0])/(span()[1]-span()[0])*255+3,a=dot(add(p,...focus().map((x,k)=>[[0,1,2].map(j=>j===k?-x:0),1])),to),end=front()-a;for(let k=1;k<50;k++)if(dens(add(p,[to,end*k*k/2500+.02]))>L)return true;return false}const V=vol[view],n=D.views[view].grid,lev=(+$('d').value-span()[0])/(span()[1]-span()[0])*255+3;for(let t=.03;t<1.8;t+=.02){let i=0;for(let k=2;k>=0;k--){const q=p[k]+to[k]*t+.5;if(q<0||q>=1)return false;i=i*n+Math.floor(q*n)}if(V[i]>lev)return true}return false};
 // Cities: real sizes in metres, turned into the view's by the Scale slider. Towers stand on the ground straight up against gravity there.
-const dens=q=>{const V=vol[view],n=D.views[view].grid,f=q.map(x=>Math.max(0,Math.min(n-1.001,(x+.5)*n-.5))),b=f.map(Math.floor);let s=0;
+const grade=(V,q)=>{const n=D.views[view].grid,f=q.map(x=>Math.max(0,Math.min(n-1.001,(x+.5)*n-.5))),b=f.map(Math.floor);let s=0;
  for(let c=0;c<8;c++){let w=1,i=0;for(let k=2;k>=0;k--){const h=c>>k&1,t=f[k]-b[k];w*=h?t:1-t;i=i*n+b[k]+h}s+=w*V[i]}return s};
+// The same blend of cubes as in the shader, so that towers stand on the ground that is drawn.
+const step=x=>{x=Math.max(0,Math.min(1,(x-.4)/.09));return x*x*(3-2*x)};
+const dens=q=>{const L=lands[view];let s=grade(vol[view],q);if(L){const m=Math.max(...q.map(Math.abs));
+ const layers=[[vol[view],1],...wide().map((w,k)=>[L[k],D.views[view].across/w.across])].filter(([v])=>v);let k=0;while(k<layers.length-1&&m*layers[k][1]>=.49)k++;const [v,z]=layers[k];s=grade(v,q.map(x=>x*z));
+ if(k<layers.length-1&&m*z>.4){const [v2,z2]=layers[k+1];s+=(grade(v2,q.map(x=>x*z2))-s)*step(m*z)}}return s};
 const TOWERS=(()=>{let s=7;const rnd=()=>(s=s*48271%2147483647)/2147483647,o=[];for(let i=-3;i<4;i++)for(let j=-3;j<4;j++){const a=(i+(rnd()-.5)*.35)*135,b=(j+(rnd()-.5)*.35)*135,r=Math.hypot(a,b);if(r<470)o.push({a,b,w:22+rnd()*12,h:(70+330*Math.exp(-((r/260)**2)))*(.65+rnd()*.5)})}return o})();
 const kilo=()=>10**+$('k').value,long=km=>km>=1?+km.toPrecision(2)>=1e3?Math.round(+km.toPrecision(2)).toLocaleString()+' km':+km.toPrecision(2)+' km':Math.round(km*1e3)+' m';
-const city=()=>D.views[view].across<.5,framed=()=>Math.min(2.5,1.8/(kilo()*D.views[view].across));  // 1.8 km across: the city fills about half
+// How far in front of a city the picture starts: past the ground at its lower edge.
+const tall=()=>zoom*Math.max(1,c.clientHeight/c.clientWidth),front=()=>tall()*(.55/Math.tan(Math.max(.1,pitch))+.2);
+const widest=()=>city()?5:2.5,low=()=>city()?.08:-1.57;
+const framed=()=>1.8*(kilo()/4)**.4/(kilo()*D.views[view].across);  // 1.8 km across at 4 km per Mpc/h, 4.5 at 40: the city shrinks against its land, but less than it really does
 const add=(p,...m)=>m.reduce((q,[v,t])=>q.map((x,k)=>x+v[k]*t),p);
 let raised={};
-const towers=()=>{const key=view+'|'+$('k').value+'|'+$('d').value;if(raised.key===key)return raised.list;
+const towers=()=>{const key=!!lands[view]+'|'+view+'|'+$('k').value+'|'+$('d').value;if(raised.key===key)return raised.list;
  const V=D.views[view],m=1/(kilo()*1e3*V.across),lev=(+$('d').value-span()[0])/(span()[1]-span()[0])*255,list=[];
- for(const c of V.cities){const [e,n,u]=c.way,on=p=>{let hi=.12,was=dens(add(p,[u,hi]))-lev;for(let t=hi-.01;t>-.121;t-=.01){const is=dens(add(p,[u,t]))-lev;if(is>=0&&was<0){let a=t,b=t+.01;for(let j=0;j<16;j++){const c=(a+b)/2;if(dens(add(p,[u,c]))>=lev)a=c;else b=c}return add(p,[u,a])}was=is}return null};
+ for(const c of V.cities){const [e,n,u]=c.way,on=p=>{const hi=Math.max(.12,300*m),h=hi/12;let was=dens(add(p,[u,hi]))-lev;for(let t=hi-h;t>-hi*1.01;t-=h){const is=dens(add(p,[u,t]))-lev;if(is>=0&&was<0){let a=t,b=t+h;for(let j=0;j<16;j++){const c=(a+b)/2;if(dens(add(p,[u,c]))>=lev)a=c;else b=c}return add(p,[u,a])}was=is}return null};
   const inside=c.middle.every(x=>Math.abs(x)<.5),foot=inside&&(view?on(c.middle):c.middle);if(!foot)continue;
   list.push({name:c.name,foot,up:u,east:e,north:n,m,built:view&&(city()||400*m>.0015)?TOWERS.map(t=>({...t,foot:on(add(foot,[e,t.a*m],[n,t.b*m]))})).filter(t=>t.foot):[]})}
  raised={key,list};return list};
@@ -125,31 +145,32 @@ const skyline=(g,at2,B,k0,half)=>{for(const c of towers()){if(Math.abs(c.foot[2]
   g.strokeText(c.name,x,y-12);g.fillText(c.name,x,y-12);g.beginPath();g.moveTo(x-5,y-8);g.lineTo(x+5,y-8);g.lineTo(x,y);g.closePath();g.fill();g.textAlign='start';g.globalAlpha=1}};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
 const told=()=>{const V=D.views[view];$('kt').innerHTML=`1 Mpc/h is <b>${long(kilo())}</b>, so ${city()?'the picture':'this view'} is <b>${long(kilo()*V.across*(city()?zoom:1))}</b> across and the finest bumps, taken as mountains, are <b>${long(kilo()*D.detail)}</b> wide. The tallest tower is ${Math.round(Math.max(...TOWERS.map(t=>t.h)))} m.`;};
-const read=()=>{const p=+$('d').value,x=10**p,V=D.views[view];survey();$('ko').textContent=long(kilo());told();$('fb').setAttribute('aria-pressed',wet());$('ft').textContent=wet()?`${D.views[0].drops.all.toLocaleString()} drops, let go in the whole box`:'';$('g').hidden=!view||wet();$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
- $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. <b>${pct(held)}</b> of its ground is level.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view].next?' The outlined cube is the next step in.':'');
+const read=()=>{const p=+$('d').value,x=10**p,V=D.views[view];survey();$('ko').textContent=long(kilo());told();$('fb').setAttribute('aria-pressed',wet());$('ft').textContent=wet()?`${D.views[0].drops.all.toLocaleString()} drops, let go in the whole box`:'';$('g').hidden=!view||wet();$('s').parentElement.style.display=city()?'none':'';$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
+ $('say').innerHTML=`At <b>${x.toPrecision(2)} times the average</b> density, `+(city()?`<b>${pct(held)}</b> of the ground is level in the ${mpc([D.views[view],...wide()][surveyed].across)} around this city.`:view?`<b>${pct(at(p,1))}</b> of this cube, ${mpc(D.views[view].across)} across, is inside a world. <b>${pct(held)}</b> of its ground is level.`:`the surface holds <b>${pct(at(p,1))}</b> of space and joins <b>${pct(at(p,2))}</b> of the densest halo regions in one piece.`)+(D.views[view].next?' The outlined cube is the next step in.':'');
  [...$('z').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
  [...$('p').children].forEach((b,i)=>b.setAttribute('aria-pressed',Math.abs(PRE[i][1]-p)<.006));draw()};
 $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
 [...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];read()});
 $('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?v.name||mpc(v.across):'Whole box'}</button>`).join('');
 $('fb').onclick=()=>{flooded=!flooded;if(flooded)$('d').value=Math.log10(D.surface);read()};
-[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=city()?framed():1.25;$('s').value=i?1:.25;read();load(i)});
-// Near a city, what is in view stays as many km wide, whatever the scale.
-$('k').value=Math.log10(D.scale);let was=kilo();$('k').oninput=()=>{if(city())zoom=Math.max(.0005,Math.min(2.5,zoom*was/kilo()));was=kilo();read()};$('d').value=PRE[3][1];$('d').oninput=()=>{read()};$('s').oninput=read;
+[...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;zoom=city()?was=framed():1.25;if(city())pitch=.35;$('s').value=i?1:.25;read();load(i)});
+$('k').value=Math.log10(D.scale);let was=0;$('k').oninput=()=>{if(city()){zoom=Math.min(widest(),zoom*framed()/was);was=framed()}read()};$('d').value=PRE[3][1];$('d').oninput=()=>{read()};$('s').oninput=read;
 const pts=new Map();let gap=0;
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
 c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
 c.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,[e.clientX,e.clientY]);
- if(pts.size===1){yaw-=(e.clientX-o[0])*.008;pitch=Math.max(-1.57,Math.min(1.57,pitch+(e.clientY-o[1])*.008))}
- else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(city()?.0005:.04,Math.min(2.5,zoom*gap/g));gap=g}draw()};
-c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(city()?.0005:.04,Math.min(2.5,zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
+ if(pts.size===1){yaw-=(e.clientX-o[0])*.008;pitch=Math.max(low(),Math.min(1.57,pitch+(e.clientY-o[1])*.008))}
+ else{const [a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom=Math.max(city()?.0005:.04,Math.min(widest(),zoom*gap/g));gap=g}draw()};
+c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(city()?.0005:.04,Math.min(widest(),zoom*Math.exp(e.deltaY*.001)));draw()},{passive:false});
 const ro=new ResizeObserver(draw);ro.observe(c);
 const unpack=async s=>new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(s),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-const tex=[];async function load(i){try{if(!tex[i]){if(D.views[i].pull)pull[i]=new Int8Array(Uint8Array.from(atob(D.views[i].pull.xyz),x=>x.charCodeAt(0)).buffer);const V=D.views[i],u=await unpack(V.volume);
- vol[i]=u;tex[i]=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,tex[i]);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);const w=V.sea?await unpack(V.sea):null,rg=new Uint8Array(2*u.length);for(let k=0;k<u.length;k++){rg[2*k]=u[k];if(w)rg[2*k+1]=w[k]}
- gl.bindTexture(gl.TEXTURE_3D,tex[i]);gl.texImage3D(gl.TEXTURE_3D,0,gl.RG8,V.grid,V.grid,V.grid,0,gl.RG,gl.UNSIGNED_BYTE,rg);
- for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],...[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].map(k=>[k,i?gl.CLAMP_TO_EDGE:gl.REPEAT])])gl.texParameteri(gl.TEXTURE_3D,k,v);
-}
- if(i===view){gl.bindTexture(gl.TEXTURE_3D,tex[i]);ready=true;read()}}catch{say('The density data could not be read in this browser.')}}
+const signed=s=>new Int8Array(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
+const tex=[];
+const solid=async(V,n,round)=>{const u=await unpack(V.volume),w=V.sea?await unpack(V.sea):null,rg=new Uint8Array(2*u.length);for(let k=0;k<u.length;k++){rg[2*k]=u[k];if(w)rg[2*k+1]=w[k]}
+ const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_3D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.RG8,n,n,n,0,gl.RG,gl.UNSIGNED_BYTE,rg);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],...[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R].map(k=>[k,round?gl.REPEAT:gl.CLAMP_TO_EDGE])])gl.texParameteri(gl.TEXTURE_3D,k,v);return [u,t]};
+async function load(i){try{if(!tex[i]){const V=D.views[i],all=await Promise.all([V,...V.wide||[]].map(v=>solid(v,V.grid,!i)));if(V.pull)pull[i]=signed(V.pull.xyz);
+ if(V.wide){lands[i]=all.slice(1).map(a=>a[0]);lands[i].pull=V.wide.map(w=>signed(w.pull.xyz))}vol[i]=all[0][0];tex[i]=all.map(a=>a[1])}
+ if(i===view){for(let k=0;k<4;k++){gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_3D,tex[i][k]||tex[i][0])}ready=true;read()}}catch{say('The density data could not be read in this browser.')}}
 read();load(0);
 }}</script></body></html>

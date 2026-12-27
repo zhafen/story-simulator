@@ -39,6 +39,7 @@ DROPS, DROP, SECONDS = 200_000, 0.05, 60  # drops of water let go in the whole b
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
 PULL_GRID, LINE_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
+CITY_LAND = (1.2, 4.8, 9.6)  # Mpc/h: wider and coarser cubes around each city, so that its land goes on past the picture. Each is CITY_VIEW times a power of 2, so that particles get the same blurs in all of them
 CITY_RANGE = (-0.1, 0.7)  # the same, in the close views of cities
 LOG_RANGE = (-2.0, 2.0)  # log10 of times the average, as stored in the page
 
@@ -245,21 +246,24 @@ def finer(drops: np.ndarray, field: np.ndarray, pull: np.ndarray, area: np.ndarr
     return flood(field, pull, area, box, small, FINER_SECONDS, np.column_stack([many % box, held])[order])
 
 
-def sea(drops: np.ndarray, size: float, box: float, spot: np.ndarray, across: float, turn: np.ndarray) -> str:
+def sea(drops: list[tuple[np.ndarray, float]], box: float, spot: np.ndarray, across: float, turn: np.ndarray) -> str:
     """How full of water each cell of a view is, one byte a cell, compressed: drops blurred over about their own width.
+
+    `drops` holds groups of them, each with the width of its drops.
 
     Components
     ----------
     - how: How do drops become a sea with a surface?
     """
-    cell = across / ZOOM_GRID
-    blur = max(0.8 * size / cell, 0.8)
-    pad = int(3 * blur) + 1
-    grid = ZOOM_GRID + 2 * pad
-    here = (((drops - spot + box / 2) % box - box / 2) @ turn.T / cell + grid / 2).astype(int)
-    here = here[((here >= 0) & (here < grid)).all(axis=1)]
-    counts = np.bincount(np.ravel_multi_index(here.T, (grid,) * 3), minlength=grid**3).reshape((grid,) * 3).astype("f4")
-    full = gaussian_filter(counts, blur, mode="constant")[pad:-pad, pad:-pad, pad:-pad] * np.pi / 6 * (size / cell) ** 3 / 0.6  # drops at rest fill 0.6 of space
+    cell, full = across / ZOOM_GRID, 0
+    for places, size in drops:
+        blur = max(0.8 * size / cell, 0.8)
+        pad = int(3 * blur) + 1
+        grid = ZOOM_GRID + 2 * pad
+        here = (((places - spot + box / 2) % box - box / 2) @ turn.T / cell + grid / 2).astype(int)
+        here = here[((here >= 0) & (here < grid)).all(axis=1)]
+        counts = np.bincount(np.ravel_multi_index(here.T, (grid,) * 3), minlength=grid**3).reshape((grid,) * 3).astype("f4")
+        full += gaussian_filter(counts, blur, mode="constant")[pad:-pad, pad:-pad, pad:-pad] * np.pi / 6 * (size / cell) ** 3 / 0.6  # drops at rest fill 0.6 of space
     return base64.b64encode(gzip.compress(np.round(full.clip(0, 1) * 255).astype(np.uint8).transpose(2, 1, 0).tobytes(), mtime=0)).decode()
 
 
@@ -441,13 +445,18 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
     built = lambda spot, across, axes: [{"name": name, **{k: v for k, v in outline(spot, across, axes, (0, town, axes), box).items() if k == "middle"}, "way": (way @ axes.T).round(4).tolist()} for (name, town), way in zip(towns, ways)]
     shift = GRID // 2 - np.round(water / box * GRID).astype(int)
     views = [{"across": box, "grid": GRID, "next": outline(water, box, np.eye(3), boxes[0][:3], box), "water": [0, 0, 0], "drops": wet(drops, box, water, box, np.eye(3), 12000), "cities": built(water, box, np.eye(3)), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
+    apart = np.abs(((drops - water + box / 2) % box - box / 2) @ turn.T).max(axis=1)
+    all_water = [(small, DROP / SPLIT), (drops[apart >= ZOOMS[1] / 2 + 0.2], DROP)]  # the fine drops, and the rest from past where those reach
     for n, (across, centre, axes, name) in enumerate(boxes):
         part = zoomed(points, reach, box, centre, across, axes)
         span = LOG_RANGE if across > CITY_VIEW else CITY_RANGE  # finer steps up close, where coarse ones would show as ripples
         views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part, span), "range": span, "pull": pull_around(pull, box, centre, across, axes), "name": name,
                       "next": outline(centre, across, axes, boxes[n + 1][:3], box) if n < 3 else None,
-                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"], "sea": sea(*((small, DROP / SPLIT) if across <= ZOOMS[1] else (drops, DROP)), box, centre, across, axes), "cities": built(centre, across, axes),
+                      "water": outline(centre, across, axes, (0, water, axes), box)["middle"], "sea": sea(all_water, box, centre, across, axes), "cities": built(centre, across, axes),
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
+        if across == CITY_VIEW:
+            views[-1]["wide"] = [{"across": wide, "volume": packed(zoomed(points, reach, box, centre, wide, axes), span), "sea": sea(all_water, box, centre, wide, axes),
+                                  "pull": pull_around(pull, box, centre, wide, axes)} for wide in CITY_LAND]
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
             "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "surface": SURFACE, "drop": DROP, "detail": DETAIL, "scale": MOUNTAIN / DETAIL, "views": views}
     print({k: v for k, v in data.items() if k in ("common", "median")})

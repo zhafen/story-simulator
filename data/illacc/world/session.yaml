@@ -23601,10 +23601,11 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1500.0
-    store: 330.0
-    time: 493.7055
+- position:
+    time: 494.0706
+    x: 0.0
+    y: 42.0
+    z: 1.0
 - speech:
     duration: 0.4444
     heard_by: player owzek anhes dolris instes
@@ -23620,6 +23621,15 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
+- velocity:
+    time: 494.0706
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 494.0706
 - collision:
     body_part: cane
     damage: 0.0
@@ -24162,16 +24172,6 @@ player:
     x: 0.0
     y: 39.221
     z: 0.45
-- position:
-    time: 480.7455
-    x: 0.0
-    y: 43.5
-    z: 1.0
-- velocity:
-    time: 480.7455
-    x: 0.0
-    y: 0.0
-    z: 0.0
 player_cane_swing_1:
 - object:
     type: event
@@ -29152,6 +29152,10 @@ player_check_in_96:
 - event:
     duration: 0.3652
     start_time: 493.7055
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.0707
 - object:
     type: event
 - description:
@@ -29248,20 +29252,26 @@ player_teleport_2:
 player_teleport_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 494.0706 s: the player, with cane and shield, vanishes from (0,
+      43.5) and is at (0, 42.0) at once, 0.42 m behind Anhes, facing his back, standing
+      still. Nothing touched them during the charge, and the spot was empty. The cord
+      is still on its way to where they stood.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 494.07059999999996
 - event:
     duration: 0.3651
     start_time: 493.7055
 - event_state:
-    time: 493.7055
-    value: planned
-- involved_entity: player
+    time: 494.0706
+    value: complete
 - description:
-    time: 493.7055
-    value: The player stands still at (0, 43.5), cane and shield ready.
+    time: 494.0706
+    value: The player teleported from (0, 43.5) to (0, 42.0), behind Anhes.
+- involved_entity: player
 relere:
 - object:
     type: place
@@ -29468,16 +29478,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29485,6 +29495,7 @@ simulation_clock:
 - world_clock: 486.67799999999994
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
+- world_clock: 494.0707
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 493.63

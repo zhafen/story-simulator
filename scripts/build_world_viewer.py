@@ -763,7 +763,8 @@ def moves(rows: list[dict], now: float | None = None) -> list[list]:
 
     The velocity is the one recorded at that same time, else None each. A
     move still under way at `now` ends in a point where the thing is by
-    then, so neither its goal nor its arrival is carried. Rows tied on time
+    then, so neither its goal nor its arrival is carried; so does one that
+    flies on past its last row at the speed recorded there. Rows tied on time
     keep the export's write order: the later (corrected) one wins.
 
     Components
@@ -774,10 +775,10 @@ def moves(rows: list[dict], now: float | None = None) -> list[list]:
     at = lambda kind: {float(r[kind].get("time") or 0): [float(r[kind].get(k) or 0) for k in "xyz"] for r in rows if isinstance(r.get(kind), dict)}
     pos, vel = at("position"), at("velocity")
     track = [[t, *pos[t], *vel.get(t, [None] * 3)] for t in sorted(pos)]
-    if now is None or not track or track[-1][0] <= now + 1e-3:
+    if now is None or not track:
         return track
     past = [p for p in track if p[0] <= now + 1e-3]
-    if past and past[-1][0] < now:
+    if past and past[-1][0] < now and (len(past) < len(track) or any(past[-1][4:])):
         past.append([now, *place_at(track, now), None, None, None])
     return past
 
@@ -788,7 +789,8 @@ def place_at(track: list[list], t: float) -> list[float]:
     Between two places it moves with constant acceleration, from the speed
     recorded at the first (from rest if that is 0, evenly if none is
     recorded). Two equal places are a rest, so a move needs a row where and
-    when it starts. The page does the same sum (template.html, `moverAt`).
+    when it starts. After its last place it flies on at the speed recorded
+    there. The page does the first of these sums too (template.html, `moverAt`).
 
     Components
     ----------
@@ -797,8 +799,10 @@ def place_at(track: list[list], t: float) -> list[float]:
     """
     i = max((k for k, p in enumerate(track) if p[0] <= t), default=0)
     a, b = track[i], track[i + 1] if i + 1 < len(track) else None
-    if b is None or t <= a[0] or a[1:4] == b[1:4]:
+    if t <= a[0] or (b and a[1:4] == b[1:4]):
         return a[1:4]
+    if b is None:
+        return [p + (v or 0) * (t - a[0]) for p, v in zip(a[1:4], a[4:])]
     u, span = t - a[0], b[0] - a[0]
     out = []
     for k in (1, 2, 3):
@@ -829,7 +833,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     raw = raw_rows(save_dir / "world_history")
     kept, now = split_retracted(raw, save_dir)[0], world_now(raw)
     for a, c in world.items():  # a move under way shows as far as it has got
-        if now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3:
+        ahead = now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3
+        flying = c.get("position") and any(float((c.get("velocity") or {}).get(k) or 0) for k in "xyz") and (c.get("object") or {}).get("type") == "object"
+        if ahead or flying:
             if track := moves(kept.get(a, []), now):
                 c["position"] = dict(zip(("time", "x", "y", "z"), track[-1][:4]))
             else:

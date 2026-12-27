@@ -461,3 +461,13 @@ def test_a_flying_thing_is_where_the_time_says_and_never_shows_where_it_will_lan
     assert cut[-1][:2] == [3.0, 2.0] and "8.0" not in str(cut)
     assert moves(rows, 0.5) == []
     assert until([[0.0, 0.0, 0.0, 1, 0, 0], [4.0, 8.0, 4.0, 0, 0, 0]], 1.0)[-1][:3] == [1.0, 2.0, 1.0]
+
+
+def test_a_thing_that_missed_flies_on_at_its_last_speed():
+    from build_world_viewer import moves, place_at
+
+    rows = [{"position": {"time": 1.0, "x": 0.0, "y": 0.0, "z": 1.4}}, {"velocity": {"time": 1.0, "x": 0.0, "y": 0.0, "z": 0.0}},
+            {"position": {"time": 2.0, "x": 5.0, "y": 0.0, "z": 1.4}}, {"velocity": {"time": 2.0, "x": 10.0, "y": 0.0, "z": 0.0}}]
+    track = moves(rows, 2.5)
+    assert track[-1][:2] == [2.5, 10.0]
+    assert place_at(track, 2.25)[0] == 7.5 and place_at(track, 1.5)[0] == 1.25

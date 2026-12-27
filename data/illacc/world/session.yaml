@@ -21921,6 +21921,11 @@ player:
     y: 43.934
     z: 1.05
 - magic_archetype: allsides_archetype_teleporter
+- position:
+    time: 480.7455
+    x: 0.0
+    y: 43.5
+    z: 1.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 332.0932
@@ -21950,11 +21955,11 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
-- position:
-    time: 479.0
+- velocity:
+    time: 480.7455
     x: 0.0
-    y: 37.0
-    z: 1.0
+    y: 0.0
+    z: 0.0
 - collision:
     body_part: shield
     damage: 0.0
@@ -21964,11 +21969,6 @@ player:
     x: 0.0
     y: 42.611
     z: 1.05
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - collision:
     body_part: cane
     damage: 0.0
@@ -27117,16 +27117,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
+- outcome:
+    progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '["I spend my whole 600 J store to teleport behind Anhes, and get ready
       to strike as soon as I am there.", "resolved; rows written."]'
@@ -27282,16 +27282,21 @@ player_teleport_1:
 player_teleport_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 480.7455 s: the player, with cane and shield, vanishes from (0,
+      37) and is at (0, 43.5) at once, 1 m behind Anhes, facing his back, standing
+      still. Nothing touched them during the charge, and the spot was empty.'
 - event:
     duration: 1.0623
     start_time: 479.6832
 - event_state:
-    time: 479.6832
-    value: planned
-- involved_entity: player
+    time: 480.7455
+    value: complete
 - description:
-    time: 479.6832
-    value: The player stands still at (0, 37), cane and shield ready.
+    time: 480.7455
+    value: The player teleported from (0, 37) to (0, 43.5), behind Anhes.
+- involved_entity: player
 relere:
 - object:
     type: place

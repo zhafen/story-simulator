@@ -302,6 +302,15 @@ story_sim_valley_with_water:
     - how: Which part of the one-sided map is built out first?
     - how_parent: story_sim_one_side_map
 
+story_sim_water_collides:
+    - description: >
+          Drops have a size (0.024 of a view's width) and are pushed apart
+          wherever they overlap, without bouncing. A pool then fills up
+          and spreads into a sea, and spills over where its shore is
+          lowest. Water that crosses the edge of the view is gone.
+    - how: How does water that collects become a sea?
+    - how_parent: story_sim_water
+
 story_sim_build_choice:
     - description: What the builders put on top of the land, and where.
     - how: How is what gets built on top of the geography determined?

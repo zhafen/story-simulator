@@ -84,14 +84,17 @@ over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.c
  g.globalAlpha=.8;g.strokeStyle='#ffd9a0';g.lineWidth=1.5;
  if(nx){const at3=e=>at2(nx.middle.map((m,i)=>m+e[0]*nx.sides[0][i]+e[1]*nx.sides[1][i]+e[2]*nx.sides[2][i]));g.beginPath();
   for(let x=0;x<3;x++)for(const u of [-1,1])for(const v of [-1,1]){const p=[0,0,0];p[x]=-1;p[(x+1)%3]=u;p[(x+2)%3]=v;const q=[...p];q[x]=1;g.moveTo(...at3(p));g.lineTo(...at3(q))}g.stroke()}
+ // Farthest first, each at its true size, so that drops lying together close up into water.
+ if(water)for(const {d} of water.drops.filter(d=>d.state!=='gone'&&Math.abs(d.p[2])<=half).map(d=>({d,near:dot(d.p,B)})).sort((a,b)=>a.near-b.near)){
+  const [x,y]=at2(d.p),wet=d.state!=='falling',[u,v]=at2([0,1,2].map(k=>d.p[k]+water.size*.62*R[k])),r=wet?Math.max(2.2,Math.hypot(u-x,v-y)):1.5;
+  g.globalAlpha=water.hidden(d.p,B)?.12:1;if(wet)g.drawImage(bead,x-r,y-r,2*r,2*r);else{g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
  {const [x,y]=at2(D.views[view].water);g.globalAlpha=1;g.strokeStyle='#00e5ff';g.lineWidth=2;g.beginPath();g.arc(x,y,13,0,7);g.stroke();
   g.fillStyle='#00e5ff';g.font='500 15px Jost,system-ui,sans-serif';g.lineWidth=4;g.strokeStyle='#070b14';g.strokeText('Water pools here',x+19,y+5);g.fillText('Water pools here',x+19,y+5)}
- if(water)for(const d of water.drops){if(d.state==='gone'||Math.abs(d.p[2])>half)continue;const [x,y]=at2(d.p),wet=d.state!=='falling';
-  g.globalAlpha=water.hidden(d.p,B)?.18:1;g.fillStyle=wet?'#00e5ff':'#ffffff';g.beginPath();g.arc(x,y,wet?2.4:1.5,0,7);g.fill()}
  g.globalAlpha=1};
 const tell=()=>{const n=s=>water.drops.filter(d=>d.state===s).length,all=water.drops.length;$('ft').textContent=`${pct(n('falling')/all)} falling, ${pct(n('rolling')/all)} rolling, ${pct(n('resting')/all)} at rest, ${pct(n('gone')/all)} out of the box`;return n('falling')+n('rolling')};
-const flow=now=>{const mine=water;if(!mine)return;const steps=Math.min(6,Math.round((now-clock)/1000*120));if(steps>0){clock=now;for(let i=0;i<steps;i++)mine.step(1/120);if(!queued)over()}
- if(tell())requestAnimationFrame(flow)};
+const bead=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const q=c.getContext('2d'),f=q.createRadialGradient(20,17,2,24,24,24);f.addColorStop(0,'#8ff1ff');f.addColorStop(.55,'#12b4dc');f.addColorStop(1,'#0a6f9e');q.fillStyle=f;q.beginPath();q.arc(24,24,24,0,7);q.fill();return c})();
+const flow=now=>{const mine=water;if(!mine)return;const steps=Math.min(3,Math.round((now-clock)/1000*60));if(steps>0){clock=now;for(let i=0;i<steps;i++)mine.step(1/60);if(!queued)over()}
+ if(tell()&&now-mine.began<9e4)requestAnimationFrame(flow)};  // a brimming sea never quite holds still
 const dry=()=>{water=null;$('ft').textContent='';$('fb').textContent='Drop water';$('f').hidden=!D.views[view].name};
 const draw=()=>{if(!queued){queued=true;requestAnimationFrame(paint)}};
 const read=()=>{const p=+$('d').value,x=10**p;survey();$('g').hidden=!view;$('do').textContent=x.toPrecision(2)+'×';$('so').textContent=mpc($('s').value*D.views[view].across);
@@ -102,7 +105,7 @@ $('p').innerHTML=PRE.map(([n])=>`<button type="button">${n}</button>`).join('');
 [...$('p').children].forEach((b,i)=>b.onclick=()=>{$('d').value=PRE[i][1];dry();read()});
 $('z').innerHTML=D.views.map((v,i)=>`<button type="button">${i?v.name||mpc(v.across):'Whole box'}</button>`).join('');
 $('fb').onclick=()=>{const V=D.views[view];if(!vol[view])return;const idle=!water||!water.drops.some(d=>d.state==='falling'||d.state==='rolling');
- water=makeWater(vol[view],V.grid,pull[view],V.pull.n,(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255,3000);$('fb').textContent='Drop again';clock=performance.now();draw();if(idle)requestAnimationFrame(flow)};
+ water=makeWater(vol[view],V.grid,pull[view],V.pull.n,(+$('d').value-D.range[0])/(D.range[1]-D.range[0])*255,3000);$('fb').textContent='Drop again';clock=water.began=performance.now();draw();if(idle)requestAnimationFrame(flow)};
 [...$('z').children].forEach((b,i)=>b.onclick=()=>{view=i;dry();zoom=1.25;$('s').value=i?1:.25;read();load(i)});
 $('d').value=PRE[3][1];$('d').oninput=()=>{dry();read()};$('s').oninput=read;
 const pts=new Map();let gap=0;

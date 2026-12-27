@@ -17018,9 +17018,24 @@ instes_check_in_93:
     value: 'instes''s check-in 93: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_94:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 5.4
     start_time: 493.2761
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand and step forward from the south
+      edge.\n\n\"I''m interested \u2014 the constructor, and it''s not idle curiosity.
+      To face many at once you don''t need a bigger blow, you need a frame that holds:
+      beams raised across the ground ahead of their feet, eaten and rebuilt mid-swing,
+      so what answers one is already gone when the second comes. Set the beams where
+      they must step and they trip their own charge.\n\nName the terms \u2014 how
+      many foes, where, and what you''ll let me build from \u2014 and I''ll build
+      for it.\""]'
+    is_checkpoint: false
+    time: 498.67609999999996
 - object:
     type: event
 - description:
@@ -24338,6 +24353,11 @@ player:
     x: 0.0
     y: 42.5
     z: 1.2
+- position:
+    time: 498.6352
+    x: 0.0
+    y: 42.85
+    z: 1.0
 - speech:
     duration: 14.4444
     heard_by: player owzek anhes dolris instes
@@ -24369,13 +24389,8 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- position:
-    time: 495.3
-    x: 0.0
-    y: 41.65
-    z: 1.0
 - velocity:
-    time: 495.3
+    time: 498.6352
     x: 0.0
     y: 0.0
     z: 0.0
@@ -25288,19 +25303,42 @@ player_check_in_105:
 - event:
     duration: 0.2087
     start_time: 497.5694
+- outcome:
+    progress: complete
+    value: 'World 497.7781 s: the player tucks the cane under their left arm, walks
+      the 1.2 m to Anhes at 1.4 m/s, stops at (0, 42.85) at 498.6352 s, lifts the
+      loose end of the cord off the sand and lays it in his open hand by 499.2 s.
+      The whole cord is with Anhes again. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I walk up to Anhes and hand him back the thread: the loose end of
+      the cord, into his open hand.", "resolved; rows written."]'
     is_checkpoint: false
     time: 497.7781
+- event_state:
+    time: 497.7781
+    value: complete
 - object:
     type: event
 - description:
     time: 497.5694
     value: 'player''s check-in 105: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_106:
+- event:
+    duration: 12.0
+    start_time: 497.7781
+- object:
+    type: event
+- description:
+    time: 497.7781
+    value: 'player''s check-in 106: player takes in the surroundings and may act.'
 - event_state:
-    time: 497.5694
+    time: 497.7781
     value: planned
 - involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_11:
 - object:
     type: event
@@ -30513,8 +30551,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30523,12 +30561,13 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
 - world_clock: 494.981
+- world_clock: 498.67609999999996
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003

@@ -19610,6 +19610,10 @@ enemy_1_stone_3:
     time: 637.7556
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 633.171
 - object:
     type: enemy
 - played_by:
@@ -19623,6 +19627,10 @@ enemy_2:
     x: 0.7259
     y: 38.1608
     z: 1.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.0005
 - description:
     time: 633.171
     value: A person.
@@ -19854,6 +19862,10 @@ enemy_2:
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 0.0
+    time: 638.0006
 - mass:
     time: 633.171
     value: 75.0
@@ -19877,7 +19889,7 @@ enemy_2:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 633.171
+    time: 638.6673
 - position:
     time: 636.6662
     x: 0.0
@@ -19891,32 +19903,17 @@ enemy_2:
 enemy_2_ball_1:
 - object:
     type: object
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - position:
     time: 637.7555
     x: 0.4
     y: 43.0
     z: 1.4
+- made_of: steel
 - velocity:
     time: 637.7555
     x: 0.0
     y: 0.0
     z: 0.0
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
-enemy_2_ball_2:
-- object:
-    type: object
-- made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
@@ -19926,18 +19923,83 @@ enemy_2_ball_2:
     y: 0.062
     z: 0.062
 - position:
-    time: 637.7555
-    x: -0.4
+    time: 638.0006
+    x: 0.4
     y: 43.0
     z: 1.4
 - velocity:
-    time: 637.7555
+    time: 638.0006
     x: 0.0
     y: 0.0
     z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
+enemy_2_ball_1_flight_1:
+- object:
+    type: event
+- event:
+    duration: 0.1531
+    start_time: 638.0006
+- event_state:
+    time: 638.0006
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_1
+- involved_entity: player
+- description:
+    time: 638.0006
+    value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
+enemy_2_ball_2:
+- object:
+    type: object
+- position:
+    time: 637.7555
+    x: -0.4
+    y: 43.0
+    z: 1.4
+- made_of: steel
+- velocity:
+    time: 637.7555
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 637.7555
+    x: 0.062
+    y: 0.062
+    z: 0.062
+- position:
+    time: 638.0006
+    x: -0.4
+    y: 43.0
+    z: 1.4
+- velocity:
+    time: 638.0006
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 637.7555
+    value: A steel ball the size of a fist, 1 kg.
+enemy_2_ball_2_flight_1:
+- object:
+    type: event
+- event:
+    duration: 0.1531
+    start_time: 638.0006
+- event_state:
+    time: 638.0006
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_2
+- involved_entity: player
+- description:
+    time: 638.0006
+    value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
 enemy_2_check_in_1:
 - check_in_attention:
     chose: true
@@ -19971,11 +20033,27 @@ enemy_2_check_in_1:
 - event:
     duration: 0.2451
     start_time: 637.7555
+- outcome:
+    progress: complete
+    value: 'World 638.001 s: enemy_2 pushes both its balls at the player on the mark
+      (0, 37), 6.01 m, both there at about world 638.154 s. It asked for 350 J each,
+      700 J in all, but its store holds 600 J: each ball gets 300 J, all it has, split
+      evenly as it asked. Store 600 -> 0 J. Until the balls get there it glows, as
+      anybody channelling magic does.'
 - pending_resolution:
     answers: '["I cast both balls at the player\u2019s casting spot, each aimed at
       (0.00, 37.00): ball_1 spends 350 J and ball_2 spends 350 J, totaling 700 J."]'
     is_checkpoint: false
     time: 638.0006
+- pending_resolution:
+    answers: '["I cast both balls at the player\u2019s casting spot, each aimed at
+      (0.00, 37.00): ball_1 spends 350 J and ball_2 spends 350 J, totaling 700 J.",
+      "resolved; rows written."]'
+    is_checkpoint: false
+    time: 638.0006
+- event_state:
+    time: 637.7555
+    value: planned
 - object:
     type: event
 - description:
@@ -19983,8 +20061,8 @@ enemy_2_check_in_1:
     value: 'The player is 6.0 m from you: one of your balls covers that in 0.27 s
       with 100 J, 0.15 s with 300 J or 0.11 s with 600 J.'
 - event_state:
-    time: 637.7555
-    value: planned
+    time: 638.0006
+    value: complete
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true

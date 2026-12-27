@@ -14070,9 +14070,13 @@ dolris_writing_desk:
 enemies_appear:
 - event:
     duration: 0.001
-    start_time: 630.5624
+    start_time: 633.17
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 633.1709999999999
 - event_state:
     time: 623.4638
     value: planned
@@ -14235,11 +14239,6 @@ illacc:
     meaning: of accumulate
     word: acumul
 instes:
-- position:
-    time: 625.1941
-    x: 0.1565
-    y: 34.3998
-    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: player owzek anhes dolris instes
@@ -14345,10 +14344,10 @@ instes:
       before the bout ends.
     thread: main
     type: chat
-- velocity:
-    time: 625.1941
-    x: 0.0
-    y: 0.0
+- position:
+    time: 633.1635
+    x: -7.5
+    y: 36.5
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -14364,6 +14363,11 @@ instes:
     text: There — the loop, the thicker part, not the tail. Write it and we watch.
     thread: main
     type: chat
+- velocity:
+    time: 633.1635
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 322.6568
@@ -17290,11 +17294,11 @@ instes_check_in_158:
 - event:
     duration: 26.7
     start_time: 625.1940999999999
+- event_state:
+    time: 627.4925999999999
+    value: interrupted
 - object:
     type: event
-- event_state:
-    time: 625.1940999999999
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -17307,20 +17311,25 @@ instes_check_in_159:
 - event:
     duration: 0.2021
     start_time: 627.2905
+- outcome:
+    progress: complete
+    value: 'World 627.4926 s: Instes lowers the trowel and walks off the sparring
+      ground to the west edge, to (-7.5, 36.5), half a metre outside it, passing 2
+      m from the player.'
 - pending_resolution:
     answers: '["I step back off the sparring ground, trowel lowered, and take my place
       at the west edge beside the yard.\n\nI wait for my line to finish.\n\ncontinue:
-      instes in 24.4 s"]'
+      instes in 24.4 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 627.4925999999999
+- event_state:
+    time: 627.4925999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 627.2905
     value: 'instes''s check-in 159: instes takes in the surroundings and may act.'
-- event_state:
-    time: 627.2905
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -17421,6 +17430,22 @@ instes_check_in_16:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_160:
+- event:
+    duration: 24.4
+    start_time: 627.4925999999999
+- object:
+    type: event
+- description:
+    time: 627.4925999999999
+    value: 'instes''s check-in 160: instes takes in the surroundings and may act.'
+- event_state:
+    time: 627.4925999999999
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_17:
 - object:
     type: event
@@ -36220,8 +36245,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -36240,8 +36265,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -36263,8 +36288,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -36274,13 +36299,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -36293,6 +36318,7 @@ simulation_clock:
 - world_clock: 522.4657
 - world_clock: 522.2981
 - world_clock: 522.2216999999999
+- world_clock: 633.1709999999999
 - world_clock: 571.3686000000001
 - world_clock: 615.2421000000003
 - world_clock: 555.1343
@@ -36302,8 +36328,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -36313,8 +36339,8 @@ simulation_clock:
 - world_clock: 509.7781
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -36380,8 +36406,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

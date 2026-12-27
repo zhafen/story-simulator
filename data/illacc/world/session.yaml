@@ -2657,9 +2657,19 @@ anhes_check_in_13:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_130:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
 - event:
     duration: 0.2463
     start_time: 532.882
+- pending_resolution:
+    answers: '["I stand at the edge of the ground and watch the terms gather. Nothing
+      in this fray is mine to hold, so I keep still and let the cord lie quiet on
+      my wrist.\n\ncontinue: anhes in 0.7 s"]'
+    is_checkpoint: false
+    time: 533.1283
 - object:
     type: event
 - description:
@@ -7915,6 +7925,15 @@ council_slate_wall:
       and world itself.'
 dolris:
 - speech:
+    duration: 11.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.5449
+    text: He has asked it plainly twice now. Player, if the bout is done, name it;
+      if not, turn the page and go round. A ledger left open by the one who owes the
+      entry is the one thing I will not write a worth beside.
+    thread: main
+    type: chat
+- speech:
     duration: 15.5556
     heard_by: player owzek anhes dolris instes
     start_time: 493.1022
@@ -7922,15 +7941,6 @@ dolris:
       closed — it is reopened, and the old entry struck through, not torn out. Anhes,
       the player asked you to end it or come round; the player has now answered for
       the bout itself. I would hear your answer to that, not to me.'
-    thread: main
-    type: chat
-- speech:
-    duration: 11.5556
-    heard_by: player owzek anhes dolris instes
-    start_time: 481.5449
-    text: He has asked it plainly twice now. Player, if the bout is done, name it;
-      if not, turn the page and go round. A ledger left open by the one who owes the
-      entry is the one thing I will not write a worth beside.
     thread: main
     type: chat
 - speech:
@@ -12188,14 +12198,14 @@ dolris_check_in_83:
 - event:
     duration: 30.0
     start_time: 522.277
+- event_state:
+    time: 533.0554
+    value: interrupted
 - object:
     type: event
 - description:
     time: 522.277
     value: 'dolris''s check-in 83: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 522.277
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -13851,14 +13861,14 @@ instes_check_in_109:
 - event:
     duration: 0.191
     start_time: 532.882
+- event_state:
+    time: 533.0554
+    value: interrupted
 - object:
     type: event
 - description:
     time: 526.063
     value: 'instes''s check-in 109: instes takes in the surroundings and may act.'
-- event_state:
-    time: 526.063
-    value: planned
 - involved_entity: instes
 instes_check_in_11:
 - object:
@@ -13954,6 +13964,22 @@ instes_check_in_11:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_110:
+- event:
+    duration: 0.2318
+    start_time: 533.0554
+- object:
+    type: event
+- description:
+    time: 533.0554
+    value: 'instes''s check-in 110: instes takes in the surroundings and may act.'
+- event_state:
+    time: 533.0554
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_12:
 - object:
     type: event
@@ -18295,6 +18321,16 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 13.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 533.0554
+    text: 'Nothing lost, Dolris, when it''s written plain — but it''s Instes who says
+      it, not I. What I will write before the first beam: the ground loses nothing,
+      or the tag names what it loses. Copies, player — that''s the count I need. Answer
+      it, and I open the book.'
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes
     start_time: 522.2981
@@ -19477,14 +19513,14 @@ owzek_check_in_114:
 - event:
     duration: 30.0
     start_time: 522.4657
+- event_state:
+    time: 533.0554
+    value: interrupted
 - object:
     type: event
 - description:
     time: 522.4657
     value: 'owzek''s check-in 114: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 522.4657
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -19519,14 +19555,14 @@ owzek_check_in_117:
 - event:
     duration: 30.0
     start_time: 523.2850000000001
+- event_state:
+    time: 533.0554
+    value: interrupted
 - object:
     type: event
 - description:
     time: 523.2850000000001
     value: 'owzek''s check-in 117: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 523.2850000000001
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -19539,24 +19575,50 @@ owzek_check_in_118:
 - event:
     duration: 0.1734
     start_time: 532.882
+- outcome:
+    progress: complete
+    value: 'World 533.0554 s: Owzek opens the red ledger on the forearm and runs the
+      stylus down to the open page, setting it at the first line of a fresh entry.
+      Says in the main thread (proximity text chat, 20 m): "Nothing lost, Dolris,
+      when it''s written plain — but it''s Instes who says it, not I. What I will
+      write before the first beam: the ground loses nothing, or the tag names what
+      it loses. Copies, player — that''s the count I need. Answer it, and I open the
+      book." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I open the red ledger on my forearm and run the stylus down to its
       open page \u2014 the new bout, not yet begun.\n\n\"Nothing lost, Dolris, when
       it''s written plain \u2014 but it''s Instes who says it, not I.\" I set the
       stylus at the first line of the fresh entry. \"What I will write before the
       first beam: the ground loses nothing, or the tag names what it loses. Copies,
-      player \u2014 that''s the count I need. Answer it, and I open the book.\""]'
+      player \u2014 that''s the count I need. Answer it, and I open the book.\"",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 533.0554
+- event_state:
+    time: 533.0554
+    value: complete
 - object:
     type: event
 - description:
     time: 523.2850000000001
     value: 'owzek''s check-in 118: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+owzek_check_in_119:
+- event:
+    duration: 30.0
+    start_time: 533.0554
+- object:
+    type: event
+- description:
+    time: 533.0554
+    value: 'owzek''s check-in 119: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 523.2850000000001
+    time: 533.0554
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_12:
 - object:
     type: event
@@ -31989,8 +32051,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -32000,8 +32062,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -32017,8 +32079,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -32036,6 +32098,7 @@ simulation_clock:
 - world_clock: 503.48490000000004
 - world_clock: 481.5449
 - world_clock: 509.7781
+- world_clock: 533.1283
 - world_clock: 493.63
 - world_clock: 494.4894
 - world_clock: 522.6632999999999

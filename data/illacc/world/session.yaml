@@ -2372,6 +2372,22 @@ anhes_check_in_12:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_120:
+- event:
+    duration: 0.2153
+    start_time: 503.2705
+- object:
+    type: event
+- description:
+    time: 503.2705
+    value: 'anhes''s check-in 120: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 503.2705
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 anhes_check_in_13:
 - object:
     type: event
@@ -11579,6 +11595,22 @@ dolris_check_in_71:
     time: 500.0
     value: planned
 - involved_entity: dolris
+dolris_check_in_72:
+- event:
+    duration: 0.1614
+    start_time: 503.2705
+- object:
+    type: event
+- description:
+    time: 503.2705
+    value: 'dolris''s check-in 72: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 503.2705
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 dolris_check_in_8:
 - object:
     type: event
@@ -17524,6 +17556,15 @@ leather:
     stiffness: 200000.0
 owzek:
 - speech:
+    duration: 10.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 503.2705
+    text: 'The constructor''s frame is a promise I can weigh, Instes — raise it wherever
+      the terms say. Player: name the count, the ground, and what may be built from,
+      and I''ll write the terms under your hand before a beam rises.'
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player owzek anhes dolris instes
     start_time: 481.478
@@ -18341,23 +18382,31 @@ owzek_check_in_102:
 - event:
     duration: 5.5
     start_time: 497.7705
+- outcome:
+    progress: complete
+    value: 'World 503.2705 s: Owzek stands at the south edge with the ledger open
+      across the left arm, stylus on the page, and looks from Instes to the player.
+      Says in the main thread (proximity text chat, 20 m): "The constructor''s frame
+      is a promise I can weigh, Instes — raise it wherever the terms say. Player:
+      name the count, the ground, and what may be built from, and I''ll write the
+      terms under your hand before a beam rises." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I stand at the south edge with the ledger open across my left arm
       and the stylus resting on the page, and I look from Instes to the player. \"The
       constructor''s frame is a promise I can weigh, Instes \u2014 raise it wherever
       the terms say. Player: name the count, the ground, and what may be built from,
       and I''ll write the terms under your hand before a beam rises.\"\n\ncontinue:
-      owzek"]'
+      owzek", "resolved; rows written."]'
     is_checkpoint: false
     time: 503.2705
+- event_state:
+    time: 503.2705
+    value: complete
 - object:
     type: event
 - description:
     time: 497.7705
     value: 'owzek''s check-in 102: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 497.7705
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -18393,9 +18442,20 @@ owzek_check_in_103:
     value: 'owzek''s check-in 103: owzek takes in the surroundings and may act.'
 - involved_entity: owzek
 owzek_check_in_104:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 4.4
     start_time: 498.88500000000005
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, ledger open across my left arm,
+      and set the brass point down on the page \u2014 the bout''s entry struck through,
+      not torn, as Dolris said, and Instes''s offer noted in the margin. I let the
+      stylus rest there until the terms are named."]'
+    is_checkpoint: false
+    time: 503.285
 - object:
     type: event
 - description:
@@ -18403,6 +18463,22 @@ owzek_check_in_104:
     value: 'owzek''s check-in 104: owzek takes in the surroundings and may act.'
 - event_state:
     time: 498.88500000000005
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_105:
+- event:
+    duration: 20.0
+    start_time: 503.2705
+- object:
+    type: event
+- description:
+    time: 503.2705
+    value: 'owzek''s check-in 105: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 503.2705
     value: planned
 - involved_entity: owzek
 - check_in_attention:
@@ -30770,8 +30846,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30780,8 +30856,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -30820,6 +30896,7 @@ simulation_clock:
 - world_clock: 489.7281
 - world_clock: 493.7055
 - world_clock: 494.0856
+- world_clock: 503.285
 - world_clock: 481.5072
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004

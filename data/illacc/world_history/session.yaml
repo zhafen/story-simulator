@@ -4178,6 +4178,22 @@ anhes_check_in_132:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_133:
+- event:
+    duration: 0.2098
+    start_time: 547.0805
+- object:
+    type: event
+- description:
+    time: 547.0805
+    value: 'anhes''s check-in 133: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 547.0805
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 anhes_check_in_14:
 - description:
     time: 81.0
@@ -16538,9 +16554,18 @@ dolris_check_in_81:
     wake: true
     woken_by_speech: true
 dolris_check_in_82:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.2207
     start_time: 546.8601
+- pending_resolution:
+    answers: '["I lift the balance a little at Owzek''s word, so its pans hang even,
+      and I keep my eyes on Instes and the player.\n\ncontinue: dolris in 9.6 s"]'
+    is_checkpoint: false
+    time: 547.0808
 - object:
     type: event
 - description:
@@ -16631,14 +16656,17 @@ dolris_check_in_86:
 - event:
     duration: 30.0
     start_time: 522.6632999999999
+- event_state:
+    time: 522.6632999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 522.6632999999999
     value: 'dolris''s check-in 86: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 522.6632999999999
-    value: planned
+    time: 547.0805
+    value: interrupted
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -19320,14 +19348,21 @@ instes_check_in_112:
     arrival: true
     wake: true
 instes_check_in_113:
+- description:
+    time: 547.0246999999999
+    value: 'instes''s check-in 113: instes takes in the surroundings and may act.'
 - event:
     duration: 8.0
     start_time: 547.0246999999999
 - object:
     type: event
 - description:
-    time: 547.0246999999999
-    value: 'instes''s check-in 113: instes takes in the surroundings and may act.'
+    time: 547.0807
+    value: 'instes''s check-in 113. How the bout''s magic works: when a copy''s binding
+      is drained, two new copies come in at the edge at once, and the drained body
+      lies where it fell for 5 s, solid but doing nothing, before it vanishes. The
+      player is waiting for Instes to answer their message: the duplicates come back
+      in immediately, and is her weapon her trowel?'
 - event_state:
     time: 547.0246999999999
     value: planned
@@ -19339,13 +19374,32 @@ instes_check_in_114:
 - event:
     duration: 0.1931
     start_time: 547.0468
+- event_state:
+    time: 547.0468
+    value: planned
 - object:
     type: event
 - description:
     time: 547.0468
     value: 'instes''s check-in 114: instes takes in the surroundings and may act.'
 - event_state:
-    time: 547.0468
+    time: 547.0805
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+instes_check_in_115:
+- event:
+    duration: 0.1723
+    start_time: 547.0805
+- object:
+    type: event
+- description:
+    time: 547.0805
+    value: 'instes''s check-in 115: instes takes in the surroundings and may act.'
+- event_state:
+    time: 547.0805
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -24810,6 +24864,15 @@ owzek:
     text: The frame waits on the player's word, Instes. Sand and shelf both.
     thread: main
     type: chat
+- speech:
+    duration: 10.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 547.0805
+    text: 'The count of copies stands blank in my book still — Dolris has asked it,
+      and I will not write odds beside a gap. Player: how many can stand at once?
+      Instes''s tag and my ledger both wait on that one number.'
+    thread: main
+    type: chat
 - collision:
     body_part: shin
     damage: 18.75
@@ -27297,6 +27360,14 @@ owzek_check_in_110:
 - event:
     duration: 0.2204
     start_time: 546.8601
+- outcome:
+    progress: complete
+    value: 'World 547.0805 s: Owzek stays at the south edge, red ledger open on the
+      forearm, stylus resting on the page, watching the sand. Says in the main thread
+      (proximity text chat, 20 m): "The count of copies stands blank in my book still
+      — Dolris has asked it, and I will not write odds beside a gap. Player: how many
+      can stand at once? Instes''s tag and my ledger both wait on that one number."
+      Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I stay at the south edge with the red ledger open on my forearm, stylus
       resting on the page, and watch the sand.\n\n\"The count of copies stands blank
@@ -27305,14 +27376,25 @@ owzek_check_in_110:
       wait on that one number.\""]'
     is_checkpoint: false
     time: 547.0805
+- pending_resolution:
+    answers: '["I stay at the south edge with the red ledger open on my forearm, stylus
+      resting on the page, and watch the sand.\n\n\"The count of copies stands blank
+      in my book still \u2014 Dolris has asked it, and I will not write odds beside
+      a gap. Player: how many can stand at once? Instes''s tag and my ledger both
+      wait on that one number.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 547.0805
+- event_state:
+    time: 522.2216999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 522.2216999999999
     value: 'owzek''s check-in 110: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 522.2216999999999
-    value: planned
+    time: 547.0805
+    value: complete
 - involved_entity: owzek
 owzek_check_in_111:
 - event:
@@ -27518,14 +27600,17 @@ owzek_check_in_119:
 - event:
     duration: 30.0
     start_time: 533.0554
+- event_state:
+    time: 533.0554
+    value: planned
 - object:
     type: event
 - description:
     time: 533.0554
     value: 'owzek''s check-in 119: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 533.0554
-    value: planned
+    time: 547.0805
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -27607,6 +27692,22 @@ owzek_check_in_12:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_120:
+- event:
+    duration: 30.0
+    start_time: 547.0805
+- object:
+    type: event
+- description:
+    time: 547.0805
+    value: 'owzek''s check-in 120: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 547.0805
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_13:
 - object:
     type: event
@@ -44477,8 +44578,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -44488,8 +44589,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -44506,8 +44607,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -44564,6 +44665,7 @@ simulation_clock:
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063
+- world_clock: 547.0808
 - world_clock: 522.277
 - world_clock: 494.07059999999996
 - world_clock: 494.2119

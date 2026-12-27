@@ -9041,6 +9041,26 @@ anhes_wrist_grab_1:
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
+archetype_choice_1:
+- object:
+    type: event
+- event:
+    duration: 110.0
+    start_time: 337.0932
+- event_state:
+    time: 447.0932
+    value: complete
+- description:
+    time: 447.0932
+    value: 'The player and the four gods walk south to the Open Slate in the Commons,
+      read the archetypes on its shelf and each pick one: the player teleporter, Anhes
+      preserver, Owzek sensor, Instes constructor, Dolris gambler. That errand is
+      finished; nobody has anything left to do at the slate or its shelf.'
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: owzek
+- involved_entity: dolris
+- involved_entity: instes
 bone:
 - object:
     type: material
@@ -9050,6 +9070,24 @@ bone:
 - material:
     restitution: 0.6
     stiffness: 1000000.0
+bout_pause_1:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 335.0932
+- event_state:
+    time: 337.0932
+    value: complete
+- description:
+    time: 337.0932
+    value: 'The player pauses the bout: its first part is finished, and the second
+      part comes once everyone has chosen a form of magic.'
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: owzek
+- involved_entity: dolris
+- involved_entity: instes
 bronze:
 - object:
     type: material
@@ -21087,6 +21125,14 @@ owzek:
     binding: 1500.0
     store: 300.0
     time: 1.0
+- speech:
+    duration: 5.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.478
+    text: 'The shelf answers nothing — the player does. Player: end it or come round.
+      Speak while Anhes stands planted.'
+    thread: main
+    type: chat
 - collision:
     body_part: shin
     damage: 18.75
@@ -29097,6 +29143,13 @@ owzek_check_in_89:
 - event:
     duration: 0.1824
     start_time: 481.2956
+- outcome:
+    progress: complete
+    value: 'World 481.478 s: Owzek closes the red ledger, tucks it under their left
+      arm and settles the brass stylus into its loop at their belt. Starts saying
+      in the main thread (proximity text chat, 20 m): "The shelf answers nothing —
+      the player does. Player: end it or come round. Speak while Anhes stands planted."
+      Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I close the red ledger and tuck it under my left arm, then settle
       the brass stylus into its loop at my belt.\n\n\"The shelf answers nothing \u2014
@@ -29104,14 +29157,24 @@ owzek_check_in_89:
       owzek in 4 s"]'
     is_checkpoint: false
     time: 481.47799999999995
+- pending_resolution:
+    answers: '["I close the red ledger and tuck it under my left arm, then settle
+      the brass stylus into its loop at my belt.\n\n\"The shelf answers nothing \u2014
+      the player does. Player: end it or come round. Speak while Anhes stands planted.\"\n\ncontinue:
+      owzek in 4 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 481.47799999999995
+- event_state:
+    time: 481.2956
+    value: planned
 - object:
     type: event
 - description:
     time: 481.2956
     value: 'owzek''s check-in 89: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 481.2956
-    value: planned
+    time: 481.47799999999995
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -38837,6 +38900,25 @@ relere_towers:
       of height. Its size follows the code and changes as the code grows or shrinks,
       as all things in Relere may. The gods read them from the reading ground and
       from their floors.'
+return_to_ground_1:
+- object:
+    type: event
+- event:
+    duration: 31.9068
+    start_time: 447.0932
+- event_state:
+    time: 479.0
+    value: complete
+- description:
+    time: 479.0
+    value: 'Everyone walks back north to the sparring ground: the player to (0, 37)
+      and Anhes to (0, 43) on the ground, Owzek, Dolris and Instes to its south edge
+      to watch. The second part of the bout, with magic, starts from here.'
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: owzek
+- involved_entity: dolris
+- involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 481.34549999999996

@@ -28,6 +28,7 @@ HALO = 100  # times the average density: cells this dense count as halos
 SURFACE = 2.0  # times the average density: the surface of the worlds
 ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
+HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
 PULL_GRID, LINE_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
@@ -89,11 +90,12 @@ def largest_piece(inside: np.ndarray) -> np.ndarray:
     return pieces == sizes.argmax()
 
 
-def zoomed(points: np.ndarray, reach: np.ndarray, box: float, spot: np.ndarray, across: float) -> np.ndarray:
+def zoomed(points: np.ndarray, reach: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray = np.eye(3)) -> np.ndarray:
     """Density over the average in a cube `across` Mpc/h wide around `spot`, measured anew on finer cells.
 
     Each particle keeps the blur it has in the whole box, about the distance
-    to its neighbours, so nothing finer than that shows up.
+    to its neighbours, so nothing finer than that shows up. The rows of
+    `turn` are the directions the cube's sides run in.
 
     Components
     ----------
@@ -102,7 +104,7 @@ def zoomed(points: np.ndarray, reach: np.ndarray, box: float, spot: np.ndarray, 
     cell = across / ZOOM_GRID
     pad = int(np.ceil(MARGIN / cell))
     grid = ZOOM_GRID + 2 * pad
-    place = (points - spot + box / 2) % box - box / 2 + grid * cell / 2
+    place = ((points - spot + box / 2) % box - box / 2) @ turn.T + grid * cell / 2
     near = ((place >= 0) & (place < grid * cell)).all(axis=1)
     level = np.clip(np.round(2 * np.log2(reach[near] / cell)), -2, None).astype(int)
     flat = np.ravel_multi_index((place[near] / cell).astype(int).T, (grid,) * 3)
@@ -136,12 +138,12 @@ def gravity(field: np.ndarray, box: float) -> np.ndarray:
     return np.stack([np.fft.irfftn(1j * w * source, s=field.shape, axes=(0, 1, 2)).astype("f4") for w in waves])
 
 
-def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.ndarray, np.ndarray]:
+def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Area of the worlds' surface in each cell, and how straight into the ground gravity points there.
 
     The second is the dot product of the directions of gravity and of the
     inward normal: 1 straight down, 0 along the ground, below 0 off it.
-    Area comes from the crossings of the surface between neighbouring
+    The third is that inward normal. Area comes from the crossings of the surface between neighbouring
     cells: a patch is crossed |nx| + |ny| + |nz| times per cell face.
 
     Components
@@ -155,7 +157,7 @@ def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.nd
     aligned = (inward * pull).sum(axis=0) / (np.linalg.norm(pull, axis=0) + 1e-30)
     crossings = sum((inside != np.roll(inside, -1, a)).astype("f4") for a in range(3))
     area = crossings / np.abs(inward).sum(axis=0).clip(1) * (box / len(field)) ** 2
-    return area, aligned
+    return area, aligned, inward
 
 
 def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray | None = None, within: float = 0.0) -> tuple[np.ndarray, float]:
@@ -179,7 +181,36 @@ def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray |
     return centre[list(best)], float(total[best])
 
 
-def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -> dict:
+def one_side(field: np.ndarray, good: np.ndarray, inward: np.ndarray, box: float, place: np.ndarray, across: float) -> tuple[np.ndarray, np.ndarray]:
+    """The centre and the directions of a cube, `HALF` wide, holding one side of the piece of the worlds around `place`.
+
+    The piece is cut across the line its level ground faces along the most,
+    through the middle of its matter. The side with more level ground is
+    kept and turned to face up; the cut is the cube's floor.
+
+    Components
+    ----------
+    - how: How is one side of a filament cut out as a map?
+    """
+    grid = len(field)
+    away = [((np.arange(grid) + 0.5) * box / grid - c + box / 2) % box - box / 2 for c in place]
+    part = np.ix_(*[np.abs(a) < across / 2 for a in away])
+    where = np.stack(np.meshgrid(*[a[np.abs(a) < across / 2] for a in away], indexing="ij"), axis=-1)
+    outward = -np.stack([component[part] for component in inward], axis=-1)
+    up = np.linalg.eigh(np.einsum("xyz,xyzi,xyzj->ij", good[part], outward, outward))[1][:, -1]
+    sides = [(good[part] * (sign * (outward @ up) > 0.5)).sum() for sign in (1, -1)]
+    up = up if sides[0] >= sides[1] else -up
+    print("facing", up.round(2), "level ground each side", np.round(sides, 1))
+    cut = np.median((where @ up)[field[part] > SURFACE])
+    kept = good[part] * (outward @ up > 0.5) * (where @ up > cut)
+    middle = (where * kept[..., None]).sum(axis=(0, 1, 2)) / kept.sum()
+    middle += (cut + HALF / 2 - middle @ up) * up
+    side = np.eye(3)[np.abs(up).argmin()]
+    east = np.cross(side, up) / np.linalg.norm(np.cross(side, up))
+    return (place + middle) % box, np.stack([east, np.cross(up, east), up])
+
+
+def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray = np.eye(3)) -> dict:
     """Gravity on a lattice of points through a zoom, as bytes against the strongest pull there.
 
     Components
@@ -187,11 +218,24 @@ def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -
     - how: How is gravity carried inside a page?
     """
     line = (np.linspace(-0.5, 0.5, LINE_GRID)) * across
-    where = np.stack(np.meshgrid(*[(line + s) / box * pull.shape[1] - 0.5 for s in spot], indexing="ij"))
-    here = np.stack([map_coordinates(part, where, order=1, mode="grid-wrap") for part in pull])
+    lattice = np.stack(np.meshgrid(line, line, line, indexing="ij"))
+    where = (np.einsum("ji,jxyz->ixyz", turn, lattice) + spot[:, None, None, None]) / box * pull.shape[1] - 0.5
+    here = np.einsum("ij,jxyz->ixyz", turn, np.stack([map_coordinates(part, where, order=1, mode="grid-wrap") for part in pull]))
     most = float(np.linalg.norm(here, axis=0).max())
     stored = np.round(here / most * 127).astype(np.int8)
     return {"most": most, "n": LINE_GRID, "xyz": base64.b64encode(stored.transpose(3, 2, 1, 0).tobytes()).decode()}
+
+
+def outline(centre: np.ndarray, across: float, axes: np.ndarray, other: tuple, box: float) -> dict:
+    """Where another cube lies in a view: its middle and half its sides, in widths of the view.
+
+    Components
+    ----------
+    - how: How does a view show where the next one lies?
+    """
+    width, spot, turn = other
+    middle = axes @ ((spot - centre + box / 2) % box - box / 2) / across
+    return {"middle": middle.round(4).tolist(), "sides": (turn @ axes.T * width / across / 2).round(4).tolist()}
 
 
 def packed(field: np.ndarray) -> str:
@@ -224,7 +268,7 @@ def main(directory: str, out: str) -> None:
     reach = cKDTree(points, boxsize=box).query(points, k=[NEIGHBOURS], workers=-1)[0][:, 0]
     fine = density(points, box, PULL_GRID)
     pull = gravity(fine, box)
-    area, aligned = level_ground(fine, pull, box)
+    area, aligned, inward = level_ground(fine, pull, box)
     good = np.where(aligned > LEVEL, area, 0)
     place, _ = best_place(good, box, ZOOMS[1])
     centres = [place, place, best_place(good, box, ZOOMS[2], place, ZOOMS[1])[0]]
@@ -232,13 +276,14 @@ def main(directory: str, out: str) -> None:
         inside = np.ix_(*[np.abs(((np.arange(PULL_GRID) + 0.5) * box / PULL_GRID - c + box / 2) % box - box / 2) < across / 2 for c in centre])
         print(name, centre.round(2), "surface", area[inside].sum().round(1), "level", good[inside].sum().round(1), "share", (good[inside].sum() / area[inside].sum()).round(3))
     print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
+    half, turn = one_side(fine, good, inward, box, place, ZOOMS[1])
+    boxes = [(ZOOMS[0], centres[0], np.eye(3), ""), (ZOOMS[1], centres[1], np.eye(3), ""), (HALF, half, turn, "One side"), (ZOOMS[2], centres[2], np.eye(3), "")]
     shift = GRID // 2 - np.round(place / box * GRID).astype(int)
-    views = [{"across": box, "grid": GRID, "next": [0, 0, 0], "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
-    for n, across in enumerate(ZOOMS):
-        part = zoomed(points, reach, box, centres[n], across)
-        after = centres[min(n + 1, 2)]
-        views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, centres[n], across),
-                      "next": (((after - centres[n] + box / 2) % box - box / 2) / across).round(4).tolist(),
+    views = [{"across": box, "grid": GRID, "next": outline(place, box, np.eye(3), (ZOOMS[0], place, np.eye(3)), box), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
+    for n, (across, centre, axes, name) in enumerate(boxes):
+        part = zoomed(points, reach, box, centre, across, axes)
+        views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, centre, across, axes), "name": name,
+                      "next": outline(centre, across, axes, boxes[n + 1][:3], box) if n < 2 else None,
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
             "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "views": views}

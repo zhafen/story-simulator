@@ -1383,14 +1383,20 @@ anhes_check_in_10:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_100:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
+- event_state:
+    time: 481.3456
+    value: complete
 - object:
     type: event
 - event:
     duration: 0.1837
     start_time: 481.1619
-- event_state:
-    time: 481.3456
-    value: planned
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -1444,6 +1450,19 @@ anhes_check_in_101:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_102:
+- event:
+    duration: 0.1813
+    start_time: 490.2344
+- object:
+    type: event
+- description:
+    time: 481.34549999999996
+    value: 'anhes''s check-in 102: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 481.34549999999996
+    value: planned
+- involved_entity: anhes
 anhes_check_in_11:
 - object:
     type: event
@@ -10070,6 +10089,19 @@ dolris_check_in_52:
 - check_in_attention:
     wake: true
     woken_by_speech: true
+dolris_check_in_53:
+- event:
+    duration: 0.1678
+    start_time: 490.2344
+- object:
+    type: event
+- description:
+    time: 481.34549999999996
+    value: 'dolris''s check-in 53: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 481.34549999999996
+    value: planned
+- involved_entity: dolris
 dolris_check_in_6:
 - object:
     type: event
@@ -15452,6 +15484,19 @@ instes_check_in_87:
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_88:
+- event:
+    duration: 0.2166
+    start_time: 490.2344
+- object:
+    type: event
+- description:
+    time: 481.34549999999996
+    value: 'instes''s check-in 88: instes takes in the surroundings and may act.'
+- event_state:
+    time: 481.34549999999996
+    value: planned
+- involved_entity: instes
 instes_check_in_9:
 - object:
     type: event
@@ -21490,9 +21535,20 @@ owzek_check_in_88:
     wake: true
     woken_by_speech: true
 owzek_check_in_89:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: true
 - event:
     duration: 0.1824
     start_time: 481.2956
+- pending_resolution:
+    answers: '["I close the red ledger and tuck it under my left arm, then settle
+      the brass stylus into its loop at my belt.\n\n\"The shelf answers nothing \u2014
+      the player does. Player: end it or come round. Speak while Anhes stands planted.\"\n\ncontinue:
+      owzek in 4 s"]'
+    is_checkpoint: false
+    time: 481.47799999999995
 - object:
     type: event
 - description:
@@ -21535,6 +21591,19 @@ owzek_check_in_9:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_90:
+- event:
+    duration: 0.2251
+    start_time: 490.2344
+- object:
+    type: event
+- description:
+    time: 481.34549999999996
+    value: 'owzek''s check-in 90: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 481.34549999999996
+    value: planned
+- involved_entity: owzek
 owzek_counting_house:
 - object:
     type: place
@@ -22338,6 +22407,18 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- speech:
+    duration: 8.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.3455
+    text: Anhes, all, looks like there’s a lot of confusion going on. This bout should
+      be no holds barred, not a regulated exchange of blows. That creates false exchanges.
+    thread: main
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 490.0
+    time: 481.3455
 - collision:
     body_part: cane
     damage: 0.0
@@ -22890,10 +22971,6 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 310.0
-    time: 481.1455
 player_cane_swing_1:
 - object:
     type: event
@@ -27767,17 +27844,43 @@ player_check_in_92:
 - event:
     duration: 0.2
     start_time: 481.14549999999997
+- outcome:
+    progress: complete
+    value: 'World 481.3455 s: the player keeps both feet planted at (0, 43.5), shield
+      up with no energy behind it, cane in the right hand. Store 490 J, refilling.
+      Starts saying in the main thread (proximity text chat, 20 m): "Anhes, all, looks
+      like there’s a lot of confusion going on. This bout should be no holds barred,
+      not a regulated exchange of blows. That creates false exchanges." Everyone nearby
+      gets it when the line is done.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say to everyone: \"Anhes, all, looks like there\u2019s a lot of
+      confusion going on. This bout should be no holds barred, not a regulated exchange
+      of blows. That creates false exchanges.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 481.3456
+- event_state:
+    time: 481.3456
+    value: complete
 - object:
     type: event
 - description:
     time: 481.14549999999997
     value: 'player''s check-in 92: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_93:
+- event:
+    duration: 8.889
+    start_time: 481.34549999999996
+- object:
+    type: event
+- description:
+    time: 481.3456
+    value: 'player''s check-in 93: player takes in the surroundings and may act.'
 - event_state:
-    time: 481.14549999999997
+    time: 481.3456
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -28050,6 +28153,8 @@ relere_towers:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 481.34549999999996
+- world_clock: 481.47799999999995
+- world_clock: 481.3456
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 332.34039999999993

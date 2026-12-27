@@ -389,9 +389,9 @@ anhes:
     y: 42.42
     z: 1.2
 - position:
-    time: 498.2396
+    time: 504.72
     x: 0.0
-    y: 43.5
+    y: 44.2
     z: 0.0
 - speech:
     duration: 6.6667
@@ -413,7 +413,7 @@ anhes:
     store: 600.0
     time: 495.1222
 - velocity:
-    time: 498.2396
+    time: 504.72
     x: 0.0
     y: 0.0
     z: 0.0
@@ -2277,14 +2277,14 @@ anhes_check_in_119:
 - event:
     duration: 7.1
     start_time: 498.91270000000003
+- event_state:
+    time: 503.72
+    value: interrupted
 - object:
     type: event
 - description:
     time: 498.91270000000003
     value: 'anhes''s check-in 119: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 498.91270000000003
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -2412,25 +2412,48 @@ anhes_check_in_122:
 - event:
     duration: 0.2351
     start_time: 503.48490000000004
+- outcome:
+    progress: complete
+    value: 'World 503.72 s: Anhes lets the cord hang loose from his right hand, loop
+      open toward the ground, and takes one slow step back north to (0, 44.2) over
+      1 s. He looks at the player''s cane arm, the cord and the ground between them.
+      He is still busy with his last message, so no new one goes out.'
 - pending_resolution:
     answers: '["I let the cord hang loose from my right hand, loop open toward the
       ground, and take a slow step back north to put a little more room between us.
       My eyes go to the player''s cane arm, then to the cord, then to the ground between
-      our feet. I am still finishing my last line.\n\ncontinue: anhes in 2.3 s"]'
+      our feet. I am still finishing my last line.\n\ncontinue: anhes in 2.3 s", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 503.72
+- event_state:
+    time: 503.72
+    value: complete
 - object:
     type: event
 - description:
     time: 503.48490000000004
     value: 'anhes''s check-in 122: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 503.48490000000004
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+anhes_check_in_123:
+- event:
+    duration: 12.0
+    start_time: 503.72
+- object:
+    type: event
+- description:
+    time: 503.72
+    value: 'anhes''s check-in 123: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 503.72
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_13:
 - object:
     type: event
@@ -11735,13 +11758,36 @@ dolris_check_in_76:
 - event:
     duration: 0.1618
     start_time: 505.9668
+- event_state:
+    time: 503.72
+    value: interrupted
 - object:
     type: event
 - description:
     time: 503.48490000000004
     value: 'dolris''s check-in 76: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_77:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
+- event:
+    duration: 0.151
+    start_time: 505.9668
+- pending_resolution:
+    answers: '["I stay where I stand at the south edge, balance still in my right
+      hand, and watch the sand between Anhes and the player go quiet.\n\ncontinue:
+      dolris in 2.6 s"]'
+    is_checkpoint: false
+    time: 506.1178
+- object:
+    type: event
+- description:
+    time: 503.72
+    value: 'dolris''s check-in 77: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 503.48490000000004
+    time: 503.72
     value: planned
 - involved_entity: dolris
 dolris_check_in_8:
@@ -31000,8 +31046,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31011,8 +31057,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -31031,6 +31077,7 @@ simulation_clock:
 - world_clock: 494.73879999999997
 - world_clock: 486.83739999999995
 - world_clock: 490.23449999999997
+- world_clock: 506.1178
 - world_clock: 494.0707
 - world_clock: 497.7781
 - world_clock: 495.3203

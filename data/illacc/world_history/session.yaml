@@ -4850,6 +4850,10 @@ anhes_check_in_148:
 - event:
     duration: 0.2214
     start_time: 578.9004000000001
+- outcome:
+    progress: complete
+    value: 'World 579.1218 s: Anhes stands at the ground''s south edge and listens,
+      hands loose at his sides.'
 - pending_resolution:
     answers: '["I stand at the ground''s south edge and listen, hands loose at my
       sides, the gold thread back around my left wrist. Instes holds the floor; my
@@ -4857,17 +4861,49 @@ anhes_check_in_148:
       that is not mine to give. I wait."]'
     is_checkpoint: false
     time: 579.1218000000001
+- pending_resolution:
+    answers: '["I stand at the ground''s south edge and listen, hands loose at my
+      sides, the gold thread back around my left wrist. Instes holds the floor; my
+      question has been answered twice over, and I have nothing to add to a summary
+      that is not mine to give. I wait.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 579.1218000000001
+- event_state:
+    time: 578.9004000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 578.9004000000001
     value: 'anhes''s check-in 148: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 578.9004000000001
-    value: planned
+    time: 579.1218000000001
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_149:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
+- event:
+    duration: 0.1656
+    start_time: 579.1218000000001
+- event_state:
+    time: 579.1218000000001
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
+- description:
+    time: 579.1218000000001
+    value: 'anhes''s check-in 149: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 579.2874000000002
+    value: complete
+- involved_entity: anhes
 anhes_check_in_15:
 - description:
     time: 104.0
@@ -17495,9 +17531,22 @@ dolris_check_in_92:
 - check_in_attention:
     wake: true
 dolris_check_in_93:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 8.1
     start_time: 571.3686000000001
+- pending_resolution:
+    answers: '["I set my feet and keep the balance still in my right hand, the pans
+      level.\n\n\"Then the book opens when Instes has said it back,\" I say, and my
+      eyes go to her, \"and my tag reads ''unbounded'' beside what I hang on the debt
+      shelf. I''ve weighed this much: a copy costs nothing lost, and one mind pays
+      twice \u2014 that is a worth I can write down with its reason. The rest of the
+      terms I leave to the two of you, since they are yours to settle, not mine.\""]'
+    is_checkpoint: false
+    time: 579.4686000000002
 - object:
     type: event
 - description:
@@ -46347,6 +46396,7 @@ simulation_clock:
 - world_clock: 506.15549999999996
 - world_clock: 506.1201
 - world_clock: 497.73040000000003
+- world_clock: 579.2874000000002
 - world_clock: 494.981
 - world_clock: 555.1522
 - world_clock: 546.8601999999998
@@ -46432,6 +46482,7 @@ simulation_clock:
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
 - world_clock: 570.4743
+- world_clock: 579.4686000000002
 - world_clock: 547.2659
 - world_clock: 490.4595
 - world_clock: 497.5223

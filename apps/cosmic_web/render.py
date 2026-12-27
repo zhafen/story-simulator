@@ -3,7 +3,7 @@
     python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES]
 
 Needs mitsuba, pyoidn, scikit-image, scipy, h5py and matplotlib. WATER.npz is the file build.py keeps.
-Lengths are in km at build.py's default scale, in the city's own directions: z is up there.
+Lengths are in km at build.py's default scale, where the finest hills are little over 1 km wide, in the city's own directions: z is up there.
 
 Components
 ----------
@@ -27,10 +27,10 @@ mi.set_variant("llvm_ad_rgb")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as b  # noqa: E402
 
-KM = b.MOUNTAIN / b.DETAIL  # km in one Mpc/h
+KM = b.SCALE  # km in one Mpc/h
 SIZE = (960, 540)
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
-NEAR, FAR = 3.0, 10.0  # Mpc/h across the ground in full detail, and the coarser land beyond it
+NEAR, FAR = 3.0, 12.0  # Mpc/h across the ground in full detail, and the coarser land beyond it
 
 
 def mesh(name: str, corners: np.ndarray, faces: np.ndarray, bsdf: dict, glow: list[float] | None = None, smooth: bool = True, share: np.ndarray | None = None) -> dict:
@@ -113,15 +113,16 @@ def void_sky(field: np.ndarray, box: float, spot: np.ndarray, way: np.ndarray) -
     ----------
     - how: How bright are the voids from where someone stands?
     """
-    up, round_ = np.meshgrid((np.arange(64) + 0.5) / 64 * np.pi, (np.arange(128) + 0.5) / 128 * 2 * np.pi, indexing="ij")
+    up, round_ = np.meshgrid((np.arange(256) + 0.5) / 256 * np.pi, (np.arange(512) + 0.5) / 512 * 2 * np.pi, indexing="ij")
     # Mitsuba's sky has y up; it is turned to z up in the scene
     look = np.stack([np.sin(up) * np.sin(round_), np.cos(up), -np.sin(up) * np.cos(round_)], axis=-1)
     look = np.stack([look[..., 0], -look[..., 2], look[..., 1]], axis=-1) @ way
     clear, bright = np.ones(up.shape), np.zeros(up.shape)
     for far in np.arange(0.3, 12, 0.1):
         here = map_coordinates(field, ((spot + look * far) / box * len(field) - 0.5).transpose(2, 0, 1), order=1, mode="grid-wrap")
-        clear *= here < b.SURFACE
-        bright += clear * (here < 0.25) * 0.1
+        clear *= np.clip((1.3 * b.SURFACE - here) / (0.6 * b.SURFACE), 0, 1)  # softly, so that the cells do not show
+        bright += clear * np.clip((0.4 - here) / 0.3, 0, 1) * 0.1
+    bright = b.gaussian_filter(bright, 2, mode=("nearest", "wrap"))
     return bright[..., None] / 6 * np.array([0.62, 0.80, 1.0])
 
 
@@ -139,6 +140,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     fine = b.density(points, box, b.PULL_GRID)
     pull = b.gravity(fine, box)
     log = lambda v: np.log(np.maximum(v, 1e-3) / b.SURFACE)
+    b.ZOOM_GRID = 192  # finer than the page
     near, wide = (log(b.zoomed(points, reach, box, spot, across, way)) for across in (NEAR, FAR))
     land, faces = surface(near, 0, NEAR)
     away, distant = surface(wide, 0, FAR)
@@ -156,23 +158,31 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         return (faces[:, ::-1] if falls.sum() > 0 else faces), share, (share[faces] > 0).any(axis=1)
 
     (faces, bareness, bare), (distant, steepness, steep) = split(land, faces), split(away, distant)
-    heights = np.linspace(-0.15, 0.15, 400)  # Mpc/h
+    heights = np.linspace(-0.6, 0.6, 1200)  # Mpc/h
     cells = lambda v: (v / NEAR + 0.5) * len(near) - 0.5
-    column = lambda x, y: map_coordinates(near, [np.full(400, cells(x / KM)), np.full(400, cells(y / KM)), cells(heights)], order=1)
-    ground = lambda x, y: heights[(column(x, y) > 0).nonzero()[0].max()] * KM  # the top of what lies under the sky
+    column = lambda x, y: map_coordinates(near, [np.full(1200, cells(x / KM)), np.full(1200, cells(y / KM)), cells(heights)], order=1)
+    
+    def ground(x: float, y: float) -> float:
+        """The height of the ground nearest to the city's own level, in km."""
+        solid = column(x, y) > 0
+        tops = (solid[:-1] & ~solid[1:]).nonzero()[0]
+        return heights[tops[np.abs(heights[tops]).argmin()]] * KM if len(tops) else -0.6 * KM
+
     walls, sides, panes, lit = towers(ground)
 
-    size, grid = b.DROP / b.SPLIT, 320
-    here = (((small - spot + box / 2) % box - box / 2) @ way.T / 2 + 0.5) * grid
-    here = here[((here >= 0) & (here < grid)).all(axis=1)].astype(int)
-    water = b.gaussian_filter(np.bincount(np.ravel_multi_index(here.T, (grid,) * 3), minlength=grid**3).reshape((grid,) * 3).astype("f4"), 1.8)
-    water *= np.pi / 6 * (size * grid / 2) ** 3 / 0.6
-    sea = surface(water, 0.3, 2.0) if water.max() > 0.3 else None
+    grid, wet_part = 400, 4.0  # Mpc/h
+    water = np.zeros((grid,) * 3, "f4")
+    apart = cKDTree(small, boxsize=box).query(saved["drops"], workers=-1)[0] > b.DROP  # where the fine drops do not reach
+    for places, size in ((small, b.DROP / b.SPLIT), (saved["drops"][apart], b.DROP)):
+        here = (((places - spot + box / 2) % box - box / 2) @ way.T / wet_part + 0.5) * grid
+        here = here[((here >= 0) & (here < grid)).all(axis=1)].astype(int)
+        water += b.gaussian_filter(np.bincount(np.ravel_multi_index(here.T, (grid,) * 3), minlength=grid**3).reshape((grid,) * 3).astype("f4"), max(1.0, 1.3 * size * grid / wet_part)) * np.pi / 6 * (size * grid / wet_part) ** 3 / 0.6
+    sea = surface(water, 0.3, wet_part) if water.max() > 0.3 else None
 
     # look at the city across to the water, or to the land beyond, from a little above the ground
     aim = np.array([0.0, 1.0])
     if sea is not None:
-        flatly = sea[0][np.linalg.norm(sea[0], axis=1) < 25][:, :2]
+        flatly = sea[0][np.linalg.norm(sea[0], axis=1) < 0.8 * KM][:, :2]
         if len(flatly):
             aim = flatly.mean(axis=0) / np.linalg.norm(flatly.mean(axis=0))
     stand = -aim * 1.9
@@ -182,7 +192,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     earth = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.30, 0.25, 0.19]}}}
     stone = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.55, 0.55, 0.57]}}}
     wet = {"type": "twosided", "b": {"type": "roughplastic", "alpha": 0.08, "diffuse_reflectance": {"type": "rgb", "value": [0.01, 0.05, 0.08]}}}
-    sky = mi.Bitmap(void_sky(b.density(points, box), box, spot, way).astype("f4"))
+    sky = mi.Bitmap(void_sky(fine, box, spot, way).astype("f4"))
     for name in ("voids", "ground", "placed"):
         scene = {"type": "scene", "integrator": {"type": "aov", "aovs": "albedo:albedo,normal:sh_normal", "image": {"type": "path", "max_depth": 6}}, "camera": camera,
                  "level": mesh("level", land, faces[~bare], earth), "far": mesh("far", away, distant[~steep], earth),

@@ -1609,9 +1609,18 @@ anhes_check_in_104:
     type: event
 - involved_entity: anhes
 anhes_check_in_105:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1618
     start_time: 490.1595
+- pending_resolution:
+    answers: '["I hold my ground where I stand, cord loop loose in my right hand,
+      and my eyes stay on the player''s cane hand.\n\ncontinue: anhes in 3.2 s"]'
+    is_checkpoint: false
+    time: 490.3213
 - object:
     type: event
 - description:
@@ -1619,6 +1628,19 @@ anhes_check_in_105:
     value: 'anhes''s check-in 105: anhes takes in the surroundings and may act.'
 - event_state:
     time: 489.72299999999996
+    value: planned
+- involved_entity: anhes
+anhes_check_in_106:
+- event:
+    duration: 0.1865
+    start_time: 493.1005
+- object:
+    type: event
+- description:
+    time: 490.23449999999997
+    value: 'anhes''s check-in 106: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 490.23449999999997
     value: planned
 - involved_entity: anhes
 anhes_check_in_11:
@@ -10456,6 +10478,19 @@ dolris_check_in_58:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_59:
+- event:
+    duration: 0.2335
+    start_time: 493.4564
+- object:
+    type: event
+- description:
+    time: 490.23449999999997
+    value: 'dolris''s check-in 59: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 490.23449999999997
+    value: planned
+- involved_entity: dolris
 dolris_check_in_6:
 - object:
     type: event
@@ -16027,6 +16062,19 @@ instes_check_in_91:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_92:
+- event:
+    duration: 0.1756
+    start_time: 493.1005
+- object:
+    type: event
+- description:
+    time: 490.23449999999997
+    value: 'instes''s check-in 92: instes takes in the surroundings and may act.'
+- event_state:
+    time: 490.23449999999997
+    value: planned
+- involved_entity: instes
 instes_mixing_trough:
 - object:
     type: object
@@ -22188,6 +22236,19 @@ owzek_check_in_94:
     time: 486.82620000000003
     value: planned
 - involved_entity: owzek
+owzek_check_in_95:
+- event:
+    duration: 0.2139
+    start_time: 493.1005
+- object:
+    type: event
+- description:
+    time: 490.23449999999997
+    value: 'owzek''s check-in 95: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 490.23449999999997
+    value: planned
+- involved_entity: owzek
 owzek_counting_house:
 - object:
     type: place
@@ -22991,6 +23052,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 490.2344
 - speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
@@ -22999,10 +23064,6 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- character_energy:
-    binding: 1500.0
-    store: 490.0
-    time: 481.3455
 - collision:
     body_part: cane
     damage: 0.0
@@ -28458,17 +28519,38 @@ player_check_in_93:
 - event:
     duration: 8.889
     start_time: 481.34549999999996
+- outcome:
+    progress: complete
+    value: 'World 490.2344 s: The player finishes their line and stays where they
+      are at (0, 43.5), shield up with no energy behind it, cane in the right hand,
+      store 600 J, waiting for Anhes to finish his. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I wait for his line to finish.", "resolved; rows written."]'
     is_checkpoint: false
     time: 490.23449999999997
+- event_state:
+    time: 490.23449999999997
+    value: complete
 - object:
     type: event
 - description:
     time: 481.3456
     value: 'player''s check-in 93: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_94:
+- event:
+    duration: 3.24
+    start_time: 490.23449999999997
+- object:
+    type: event
+- description:
+    time: 490.23449999999997
+    value: 'player''s check-in 94: player takes in the surroundings and may act.'
 - event_state:
-    time: 481.3456
+    time: 490.23449999999997
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -28759,6 +28841,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 490.3213
 - world_clock: 489.72299999999996
 - world_clock: 481.34549999999996
 - world_clock: 486.838

@@ -266,7 +266,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     the one store.
   - No longest distance, as with a teleport. A thing that hits nothing flies on,
     straight and at the same speed, with the energy it has (set by the player,
-    2026-12-27); the magic only bears its weight, at no cost (provisional).
+    2026-12-27); it doesn't fall. The other option, projectile motion under gravity,
+    is recorded in the how graph (story_sim_mover_magic), not selected.
   - Changing that costs energy too, counted tenfold: a full stop takes
     m·v²/2, so the same E that brought it to that speed, over a distance D in
     D·√(2m/(10·E)). Sending it elsewhere is a stop and then a new push, each

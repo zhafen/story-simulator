@@ -471,3 +471,17 @@ def test_a_thing_that_missed_flies_on_at_its_last_speed():
     track = moves(rows, 2.5)
     assert track[-1][:2] == [2.5, 10.0]
     assert place_at(track, 2.25)[0] == 7.5 and place_at(track, 1.5)[0] == 1.25
+
+
+def test_a_cast_glows_from_its_start_until_it_works_or_breaks():
+    from build_world_viewer import casting
+
+    event = lambda who, t, d: [{"event": {"start_time": t, "duration": d}}, {"involved_entity": who}]
+    history = {
+        "ann_teleport_1": event("ann", 1.0, 0.5),
+        "ann_cast_2": [*event("ann", 3.0, 2.0), {"event_state": {"time": 3.5, "value": "interrupted"}}],
+        "ann_beam_1_rise": event("ann", 6.0, 1.0),
+        "ann_cane_swing_1": event("ann", 8.0, 1.0),
+        "bob_teleport_1": event("bob", 1.0, 1.0),
+    }
+    assert sorted(casting("ann", history)) == [[1.0, 1.5], [3.0, 3.5], [6.0, 7.0]]

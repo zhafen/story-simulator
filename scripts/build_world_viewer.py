@@ -499,6 +499,28 @@ def until(track: list[list[float]], now: float | None) -> list[list[float]]:
     return past
 
 
+def casting(who: str, history: dict[str, list[dict]]) -> list[list[float]]:
+    """Return the [start, end] of each spell `who` spends time casting: its events named for a teleport, a cast or a rise.
+
+    One that was broken off ends when it was marked interrupted.
+
+    Components
+    ----------
+    - how: How does the viewer know when someone is casting a spell?
+    - how_parent: scripts.build_world_viewer.encounter
+    """
+    spans = []
+    for alias, rows in history.items():
+        if not re.search(r"_(teleport|cast)_\d+$|_rise$", alias) or not any(r.get("involved_entity") == who for r in rows) or not alias.startswith(f"{who}_"):
+            continue
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        if ev:
+            begins = float(ev[-1]["start_time"])
+            broken = [float(r["event_state"]["time"]) for r in rows if isinstance(r.get("event_state"), dict) and r["event_state"].get("value") == "interrupted"]
+            spans.append([begins, min([begins + float(ev[-1].get("duration") or 0), *broken])])
+    return spans
+
+
 def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
     """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
 
@@ -557,6 +579,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         track = until(track, now)
         if not track:
             continue
+        casts = sorted([t0, min(t1, now if now is not None else t1)] for t0, t1 in casting(a, history) if t1 > start and (now is None or t0 <= now + 1e-3))
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
@@ -565,7 +588,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
                          and (now is None or float(r["character_energy"]["time"]) <= now + 1e-3)),
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
-        fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,
+        fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track, "casts": casts,
                          "from": 0.0 if before else track[0][0],  # not in the world before this
                          "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)
                                     if t > start or k + 1 == len(energy) or energy[k + 1][0] > start]})

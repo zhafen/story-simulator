@@ -542,6 +542,7 @@ function draw(){
   for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.ih/2})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
    if(!f.el.complete||f.from>T+1e-3)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
    ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
+   if((f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
    ctx.drawImage(f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
  else for(const o of moving)moverDraw(o.d);
@@ -583,6 +584,11 @@ function panBubbles(now){if(!reduce)for(const b of Object.values(BUB)){if(b.hidd
  requestAnimationFrame(panBubbles)}
 requestAnimationFrame(panBubbles);
 $('bubbles').addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b)return;const i=+b.dataset.i;openLine=openLine===i?null:i;b.pan0=performance.now();bubbles()});
+// Someone casting a spell: a brass and violet halo behind them and a ring of motes that turns with the slider's time.
+function glow(f,x0,y0,px){const cx=x0+f.iw/2,cy=y0+f.ih/2,R=f.ih*.8,g=ctx.createRadialGradient(cx,cy,f.iw*.2,cx,cy,R);ctx.save();
+ g.addColorStop(0,'rgba(232,193,112,.95)');g.addColorStop(.5,'rgba(162,62,140,.6)');g.addColorStop(1,'rgba(162,62,140,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#a23e8c';ctx.strokeStyle='#ebede9';ctx.lineWidth=px*.7;for(let i=0;i<6;i++){const a=i*Math.PI/3+T*9,x=cx+Math.cos(a)*R*.72,y=cy+Math.sin(a)*R*.72,q=f.iw*.1;
+  ctx.beginPath();ctx.moveTo(x,y-q);ctx.lineTo(x+q,y);ctx.lineTo(x,y+q);ctx.lineTo(x-q,y);ctx.closePath();ctx.fill();ctx.stroke()}ctx.restore()}
 // An impact starburst at a contact point: brass spikes, a cream star, a white core; b.r in map px.
 function burst(b,px){const {sx,sy,r,a,rot}=b,n=12;ctx.save();ctx.globalAlpha=a;ctx.translate(sx,sy);ctx.rotate(rot);
  ctx.strokeStyle='#de9e41';ctx.lineWidth=Math.max(px,r*.09);ctx.lineCap='round';ctx.beginPath();

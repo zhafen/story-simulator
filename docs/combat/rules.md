@@ -187,3 +187,16 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - Velocity is kept, in speed and direction. Going up also costs m·g·h of work.
   - Hit while still leaving: a pure-energy contest against that hit's energy
     decides whether the teleport goes through.
+- **Preserver: something is frozen as it is**, unharmed, whole and in place.
+  - How long: t = √(2·(10·E)/m)/g, the hold rule with the specialty's factor; m
+    is the mass of what is frozen. A 75 kg body: 0.53 s at 100 J, 0.91 s at
+    300 J, 1.29 s at 600 J. It starts at once.
+  - What: any one thing, the caster's own body and an opponent included. The
+    caster touches it, directly or through something they hold, such as a cord
+    (provisional: whether seeing it is enough is still open).
+  - Whatever would change it in that time (a hit, a push, a teleport, its own
+    effort to move) faces a pure-energy contest, E / (E + E_change), without
+    materials, on the energy actually spent. If the freeze wins, there is no
+    damage and no movement; if not, the change happens in full.
+  - It can't undo what has already happened, and it doesn't help a strike
+    through a guard.

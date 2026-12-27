@@ -73,24 +73,3 @@ Recommended approach, for later:
   swing correction (rigid rod pivoting at the hip: KE = ⅙·m·v_tip², i.e. ⅓ of leg mass).
 - Whole-body movement: constant power (n = 1.5); one n does not carry over
   from strikes to steps.
-
-## 7. Preserver (draft, awaiting the player's say; 2026-12-27)
-
-The teleporter rules, and the rule that a specialty does ten times the work,
-are settled and now in rules.md. The draft below predates that factor. It reuses
-the hold and contest rules and is paid from the store like any action.
-
-**Preserver: keep something as it is.**
-
-- What: the caster's own body, or one thing they touch, directly or through
-  something they hold (such as a cord). It is kept unharmed, whole and in place.
-- How long: t = √(2E/m)/g, the hold rule. A 75 kg body is kept 0.17 s with
-  100 J, 0.29 s with 300 J and 0.41 s with 600 J.
-- Whatever would change it in that time (a hit, a push, a teleport) faces a
-  pure-energy contest, E / (E + E_change), without materials. If the keeping
-  wins, there is no damage and no movement; if not, the change happens in full.
-  300 J against a 600 J hit holds 33% of the time, and against 300 J 50%.
-- Used on an opponent, it holds them in place: their energy spent on moving is
-  E_change.
-- It can't undo what has already happened, and it doesn't help a strike through
-  a guard: 100 J on the cord would beat a 50 J shield 67% of the time.

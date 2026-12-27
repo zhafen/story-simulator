@@ -15567,20 +15567,40 @@ instes_check_in_132:
 - event:
     duration: 3.7
     start_time: 586.0559000000002
+- outcome:
+    progress: complete
+    value: 'World 589.7559 s: Instes stands still, the trowel easy in her right hand,
+      her eyes on the player across the sand, while her line finishes.'
 - pending_resolution:
     answers: '["I stand still where I am, trowel easy in my right hand, eyes on the
       player across the sand \u2014 my line already spent, waiting for it to finish
       before I say the terms back plain. I add nothing while the words are still leaving
-      me.\n\ncontinue: instes in 25.5 s"]'
+      me.\n\ncontinue: instes in 25.5 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 589.7559000000002
+- event_state:
+    time: 589.7559000000002
+    value: complete
 - object:
     type: event
 - description:
     time: 586.0559000000002
     value: 'instes''s check-in 132: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_133:
+- event:
+    duration: 25.5
+    start_time: 589.7559000000002
+- object:
+    type: event
+- description:
+    time: 589.7559000000002
+    value: 'instes''s check-in 133: instes takes in the surroundings and may act.'
 - event_state:
-    time: 586.0559000000002
+    time: 589.7559000000002
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -21612,9 +21632,21 @@ owzek_check_in_132:
     arrival: true
     wake: true
 owzek_check_in_133:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 20.0
     start_time: 585.8085000000002
+- pending_resolution:
+    answers: '["I take the stylus from behind my ear and set the ledger open on my
+      arm, the chain shifting a link as I do.\n\n\"The book is ready for this bout
+      once Instes has said it back. Nothing is written yet. When it''s said, I open
+      the page and stand behind the terms as named \u2014 no more, no less. Go on,
+      Instes.\"\n\ncontinue: owzek"]'
+    is_checkpoint: false
+    time: 605.8085000000002
 - object:
     type: event
 - description:
@@ -34045,10 +34077,11 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 497.6911
+- world_clock: 605.8085000000002
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -34060,8 +34093,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -34086,11 +34119,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -34115,8 +34148,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -34162,8 +34195,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

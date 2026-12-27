@@ -13971,9 +13971,19 @@ dolris_check_in_53:
     value: planned
 - involved_entity: dolris
 dolris_check_in_54:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
 - event:
     duration: 0.2489
     start_time: 486.58910000000003
+- pending_resolution:
+    answers: '["I shift my weight from one slate boot to the other, keeping the balance
+      low at my hip, and watch the two of them on the sand without turning my head.\n\ncontinue:
+      dolris in 6.3 s"]'
+    is_checkpoint: false
+    time: 486.838
 - object:
     type: event
 - description:
@@ -29701,6 +29711,11 @@ owzek_check_in_93:
 - event:
     duration: 0.1594
     start_time: 486.67799999999994
+- outcome:
+    progress: complete
+    value: 'World 486.8374 s: Owzek shifts their stance at the south edge, the stylus
+      across the open page of the ledger, bobs it once and watches the two on the
+      sand. Nothing is sent.'
 - pending_resolution:
     answers: '["I shift my stance at the south edge, stylus resting across the open
       page of the ledger, and watch the two on the sand \u2014 not stepping in, not
@@ -29708,14 +29723,24 @@ owzek_check_in_93:
       the ledger stays open."]'
     is_checkpoint: false
     time: 486.83739999999995
+- pending_resolution:
+    answers: '["I shift my stance at the south edge, stylus resting across the open
+      page of the ledger, and watch the two on the sand \u2014 not stepping in, not
+      calling out. A bob of the stylus at the player''s silence, and nothing more;
+      the ledger stays open.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 486.83739999999995
+- event_state:
+    time: 486.67799999999994
+    value: planned
 - object:
     type: event
 - description:
     time: 486.67799999999994
     value: 'owzek''s check-in 93: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 486.67799999999994
-    value: planned
+    time: 486.83739999999995
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -39425,6 +39450,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 481.34549999999996
+- world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 481.5197
 - world_clock: 486.67799999999994

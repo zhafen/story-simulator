@@ -163,3 +163,27 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (2026-12-27, `contest.hold_time`): 50 J in the shield and its arm (7.05 kg)
   lasts 0.38 s. Up to then all of it counts, afterwards none, until more is
   spent (provisional: whether it fades along the way is still open).
+
+## Magic (2026-12-27)
+- **A character's specialty (their `magic_archetype`) does ten times the work of
+  the energy they spend on it.** E spent from the store acts as 10·E in what the
+  magic does. In a contest only the energy actually spent counts, not 10·E.
+  Not chosen: another force profile. At a fixed final energy, a force growing
+  with time is slower (T = 3D/v against 2D/v), and no profile beats D/v.
+- **Teleporter: something vanishes and appears elsewhere.**
+  - Time: T = D·√(2m/(10·E)), the strike rule with the specialty's factor; m is
+    the mass of everything that goes. There is no longest distance. The caster
+    with cane and shield (80 kg) at 600 J: 1 m in 0.16 s, 2 m in 0.33 s, 6 m in
+    0.98 s, 10 m in 1.63 s.
+  - E is spent at the start, and the store refills meanwhile. Until T is up it
+    stays where it is and can be hit, and the caster does nothing else; then it
+    is there at once, crossing nothing in between.
+  - What: the caster with all they hold, or one whole object they touch. Never
+    part of a body or of an object.
+  - Another's body, or something another holds: a pure-energy contest,
+    E / (E + E_opposing).
+  - Where: an empty spot the caster can see. If it is occupied on arrival,
+    nothing moves and the energy is lost.
+  - Velocity is kept, in speed and direction. Going up also costs m·g·h of work.
+  - Hit while still leaving: a pure-energy contest against that hit's energy
+    decides whether the teleport goes through.

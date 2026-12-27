@@ -74,29 +74,11 @@ Recommended approach, for later:
 - Whole-body movement: constant power (n = 1.5); one n does not carry over
   from strikes to steps.
 
-## 7. Teleporter and preserver (draft, awaiting approval; 2026-12-27)
+## 7. Preserver (draft, awaiting the player's say; 2026-12-27)
 
-Both reuse the existing time, contest and hold rules, so neither adds a new
-constant. Both are paid from the store, one action at a time, like any action.
-
-**Teleporter: vanish something and have it appear elsewhere.**
-
-- Time: T = D·√(2m/E), the strike rule, with m everything that goes. Until T is
-  up it stays where it is and can be hit; then it is at the destination at once,
-  crossing nothing in between. The caster with cane and shield (80 kg) goes 1 m
-  in 0.52 s and 2 m in 1.03 s at 600 J; the cane alone (1.83 kg) goes 3 m in
-  0.33 s at 300 J.
-- What: the caster with all they hold, or one whole object they touch. Never
-  part of a body or of an object.
-- Another's body, or something another holds: a pure-energy contest,
-  E / (E + E_opposing).
-- Where: a spot the caster can see. If it is occupied on arrival, nothing moves
-  and the energy is lost.
-- Velocity is kept, in speed and direction. Going up also costs m·g·h.
-- Hit while still leaving: a pure-energy contest against that hit's energy
-  decides whether the teleport goes through.
-- Balance: from rest a 600 J hop covers twice the distance in the same time, so
-  teleporting is the poorer dodge; its worth is passing what is in the way.
+The teleporter rules, and the rule that a specialty does ten times the work,
+are settled and now in rules.md. The draft below predates that factor. It reuses
+the hold and contest rules and is paid from the store like any action.
 
 **Preserver: keep something as it is.**
 

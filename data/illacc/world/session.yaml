@@ -1817,6 +1817,10 @@ anhes_check_in_108:
     value: planned
 - involved_entity: anhes
 anhes_check_in_109:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - description:
     time: 494.2119
     value: 'Your cord swing hit nothing: the player teleported from in front of you
@@ -1855,6 +1859,14 @@ anhes_check_in_109:
 - event:
     duration: 0.1645
     start_time: 494.0856
+- pending_resolution:
+    answers: '["I let the slide carry me a touch further north, then dig my heels
+      in to kill it \u2014 the cord trailing out ahead of me, useless where it lies.
+      I turn my right shoulder back toward them, bringing the loop up in a short arc
+      across my body so the gold cord sweeps west and round behind me, and snap it
+      out at the cane wrist from the turn. 400 J into the swing.\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 494.2501
 - object:
     type: event
 - event_state:
@@ -23667,6 +23679,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 1500.0
+    store: 77.1
+    time: 494.212
 - collision:
     body_part: cane
     damage: 0.0
@@ -23696,10 +23712,6 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
-- character_energy:
-    binding: 1500.0
-    store: 127.1
-    time: 494.2119
 - velocity:
     time: 494.0706
     x: 0.0
@@ -29283,17 +29295,42 @@ player_check_in_97:
 - event:
     duration: 0.1413
     start_time: 494.0707
+- outcome:
+    progress: complete
+    value: 'World 494.212 s: the player plants their feet at (0, 42.0), facing north
+      toward Anhes, and puts 50 J into the shield, which is already up in front of
+      the torso, so it is in place at once. The 50 J back it (shield and arm 7.05
+      kg) for 0.384 s, until world 494.596 s; after that no energy is behind it. The
+      cane is held ready, not swung. Then they wait for the store to fill: 127.1 ->
+      77.1 J, refilling at 900 W, full at 494.793 s. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I stay planted with the shield ready in front of me, 50 J into it,
+      and wait for my energy to fill up again.", "resolved; rows written."]'
     is_checkpoint: false
     time: 494.212
+- event_state:
+    time: 494.212
+    value: complete
 - object:
     type: event
 - description:
     time: 494.0707
     value: 'player''s check-in 97: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_98:
+- event:
+    duration: 0.581
+    start_time: 494.212
+- object:
+    type: event
+- description:
+    time: 494.212
+    value: 'player''s check-in 98: player takes in the surroundings and may act.'
 - event_state:
-    time: 494.0707
+    time: 494.212
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -29609,16 +29646,17 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
+- world_clock: 494.2501
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.212
 - world_clock: 493.5213
 - world_clock: 490.3343

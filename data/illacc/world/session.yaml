@@ -401,6 +401,11 @@ anhes:
     x: 0.0
     y: 45.6875
     z: 0.1
+- position:
+    time: 479.6832
+    x: 0.0
+    y: 42.5
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 324.8708
@@ -691,15 +696,10 @@ anhes:
     y: 43.309
     z: 1.1
 - magic_archetype: allsides_archetype_preserver
-- position:
-    time: 479.0
-    x: 0.0
-    y: 43.0
-    z: 0.0
 - velocity:
-    time: 479.1932
+    time: 479.6832
     x: 0.0
-    y: -1.0204
+    y: 0.0
     z: 0.0
 - speech:
     heard_by: player owzek dolris instes
@@ -6107,16 +6107,20 @@ anhes_sleeping_mat:
 anhes_step_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 479.6832 s: Anhes plants both bare feet at (0, 42.5) and stands
+      ready.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 479.6832
 - event:
     duration: 0.49
     start_time: 479.1932
 - event_state:
-    time: 479.19320000000005
-    value: planned
+    time: 479.6832
+    value: complete
 - involved_entity: anhes
 - description:
     time: 479.1932
@@ -21755,7 +21759,7 @@ player:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 479.7599
+    time: 480.3499
 - collision:
     body_part: shield
     damage: 0.0
@@ -26932,6 +26936,11 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
@@ -26958,18 +26967,40 @@ player_check_in_88:
 - event:
     duration: 1.144
     start_time: 479.0931999999998
+- event_state:
+    time: 479.6832
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 479.6832 s: Anhes has said he is ready and has planted his feet,
+      so the player puts the whole 600 J store into a teleport to (0, 43.5), 1 m behind
+      him, 6.5 m away: T = 6.5*sqrt(2*80.13/6000) = 1.0623 s, through at 480.7455
+      s. Until then they stand at (0, 37) and can be hit. The store is full again
+      at 480.3499 s.'
 - description:
     time: 479.0931999999998
     value: 'player''s check-in 88: player takes in the surroundings and may act.'
-- event_state:
-    time: 479.0931999999998
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_89:
+- object:
+    type: event
+- event:
+    duration: 1.0623
+    start_time: 479.6832
+- event_state:
+    time: 479.6832
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+- description:
+    time: 479.6832
+    value: The player arrives behind Anhes and may act.
 player_check_in_9:
 - object:
     type: event
@@ -27048,17 +27079,33 @@ player_stop_1:
 - involved_entity: player
 - involved_entity: sparring_bout
 player_teleport_1:
+- event_state:
+    time: 479.6832
+    value: interrupted
 - object:
     type: event
 - event:
     duration: 1.144
     start_time: 479.0932
-- event_state:
-    time: 479.0931999999998
-    value: planned
+- outcome:
+    progress: complete
+    value: 'Never begun: the player waited until Anhes was ready. See player_teleport_2.'
 - involved_entity: player
 - description:
     time: 479.0932
+    value: The player stands still at (0, 37), cane and shield ready.
+player_teleport_2:
+- object:
+    type: event
+- event:
+    duration: 1.0623
+    start_time: 479.6832
+- event_state:
+    time: 479.6832
+    value: planned
+- involved_entity: player
+- description:
+    time: 479.6832
     value: The player stands still at (0, 37), cane and shield ready.
 relere:
 - object:

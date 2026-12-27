@@ -11154,6 +11154,13 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 3.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 486.8262
+    text: The frame waits with the others — the player's word settles it, not mine.
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek anhes dolris instes
     start_time: 326.5008
     text: Then hop it is — one more touchdown and the loop flies. The worn stretches
@@ -15809,19 +15816,26 @@ instes_check_in_89:
 - event:
     duration: 0.2371
     start_time: 486.58910000000003
+- outcome:
+    progress: complete
+    value: 'World 486.8262 s: Instes waits where she is, the trowel resting in her
+      hand, watching the sand. Starts saying in the main thread (proximity text chat,
+      20 m): "The frame waits with the others — the player''s word settles it, not
+      mine." Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I wait where I am, trowel resting in my hand, watching the sand. \"The
-      frame waits with the others \u2014 the player''s word settles it, not mine.\""]'
+      frame waits with the others \u2014 the player''s word settles it, not mine.\"",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 486.82620000000003
+- event_state:
+    time: 486.82620000000003
+    value: complete
 - object:
     type: event
 - description:
     time: 481.47799999999995
     value: 'instes''s check-in 89: instes takes in the surroundings and may act.'
-- event_state:
-    time: 481.47799999999995
-    value: planned
 - involved_entity: instes
 instes_check_in_9:
 - object:
@@ -22027,9 +22041,20 @@ owzek_check_in_92:
     arrival: true
     wake: true
 owzek_check_in_93:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.1594
     start_time: 486.67799999999994
+- pending_resolution:
+    answers: '["I shift my stance at the south edge, stylus resting across the open
+      page of the ledger, and watch the two on the sand \u2014 not stepping in, not
+      calling out. A bob of the stylus at the player''s silence, and nothing more;
+      the ledger stays open."]'
+    is_checkpoint: false
+    time: 486.83739999999995
 - object:
     type: event
 - description:
@@ -22041,6 +22066,19 @@ owzek_check_in_93:
 - involved_entity: owzek
 - check_in_attention:
     wake: true
+owzek_check_in_94:
+- event:
+    duration: 0.1748
+    start_time: 490.1595
+- object:
+    type: event
+- description:
+    time: 486.82620000000003
+    value: 'owzek''s check-in 94: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 486.82620000000003
+    value: planned
+- involved_entity: owzek
 owzek_counting_house:
 - object:
     type: place
@@ -28612,6 +28650,7 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
+- world_clock: 486.83739999999995
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 485.47799999999995

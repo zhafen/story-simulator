@@ -502,6 +502,14 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 480.6932
+    text: 'Five named and the tally closed, Owzek — the knot holds. Player: the entry
+      stands open in every ledger at this ground, and the cord is whole in my hand.
+      I take no step until you call it paid or call the next move.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 328.7242
     text: Whole in my hand, and no thread cut before it is paid. Player — you stopped
       first, and a bout that ends at the edge ends clean. The cord is still mine until
@@ -8004,6 +8012,14 @@ anhes_check_in_94:
 - event:
     duration: 1.0
     start_time: 479.6932
+- outcome:
+    progress: complete
+    value: 'World 480.6932 s: Anhes stays where his feet are, the loop of cord slack
+      in his right hand, and looks along the sand toward the player. Sent in the main
+      thread (proximity text chat, 20 m): "Five named and the tally closed, Owzek
+      — the knot holds. Player: the entry stands open in every ledger at this ground,
+      and the cord is whole in my hand. I take no step until you call it paid or call
+      the next move." It is received by everyone nearby.'
 - pending_resolution:
     answers: '["I stay where my feet are, the loop of cord slack in my right hand,
       and look along the sand toward the player.\n\n\"Five named and the tally closed,
@@ -8012,14 +8028,25 @@ anhes_check_in_94:
       it paid or call the next move.\""]'
     is_checkpoint: false
     time: 480.6932
+- pending_resolution:
+    answers: '["I stay where my feet are, the loop of cord slack in my right hand,
+      and look along the sand toward the player.\n\n\"Five named and the tally closed,
+      Owzek \u2014 the knot holds. Player: the entry stands open in every ledger at
+      this ground, and the cord is whole in my hand. I take no step until you call
+      it paid or call the next move.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 480.6932
+- event_state:
+    time: 479.6932
+    value: planned
 - object:
     type: event
 - description:
     time: 479.6932
     value: 'anhes''s check-in 94: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 479.6932
-    value: planned
+    time: 480.6932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -36324,11 +36351,10 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
-      have 600 J stores in this bout). While the player keeps on, each touchdown costs
-      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
-      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
-      mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
+      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
+      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
+      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
 - outcome:
     progress: complete
     value: 'World 322.4958 s: the second bout begins. The player, at the south mark
@@ -36336,10 +36362,11 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
-      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
-      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
-      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
+      have 600 J stores in this bout). While the player keeps on, each touchdown costs
+      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
+      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
+      mark, facing the player.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37465,16 +37492,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
-- outcome:
-    progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37533,6 +37560,10 @@ player_check_in_88:
 player_check_in_89:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 480.7455
 - event:
     duration: 1.0623
     start_time: 479.6832
@@ -37975,14 +38006,15 @@ simulation_clock:
 - world_clock: 327.7735999999999
 - world_clock: 330.839
 - world_clock: 326.47189999999995
+- world_clock: 480.7455
 - world_clock: 437.0931999999998
 - world_clock: 479.6932
 - world_clock: 327.4631999999999
 - world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 441.0
 - world_clock: 325.0595
+- world_clock: 441.0
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
 - world_clock: 328.36209999999994
@@ -38006,8 +38038,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 330.3952
 - world_clock: 440.0
+- world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -38036,8 +38068,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

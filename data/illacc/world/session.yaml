@@ -2823,21 +2823,42 @@ anhes_check_in_136:
 - event:
     duration: 0.1993
     start_time: 554.9529
+- outcome:
+    progress: complete
+    value: 'World 555.1522 s: Anhes holds his place at the edge of the sand, hands
+      loose at his sides, the loop of gold thread quiet on his left wrist, while his
+      last line finishes.'
 - pending_resolution:
     answers: '["I hold my place at the edge of the sand, my hands loose at my sides,
       the loop of gold thread quiet on my left wrist, and let the question sit until
-      my last words are done.\n\ncontinue: anhes in 10.4 s"]'
+      my last words are done.\n\ncontinue: anhes in 10.4 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 555.1522
+- event_state:
+    time: 555.1522
+    value: complete
 - object:
     type: event
 - description:
     time: 547.4419
     value: 'anhes''s check-in 136: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+anhes_check_in_137:
+- event:
+    duration: 10.4
+    start_time: 555.1522
+- object:
+    type: event
+- description:
+    time: 555.1522
+    value: 'anhes''s check-in 137: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 547.4419
+    time: 555.1522
     value: planned
 - involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_14:
 - object:
     type: event
@@ -12489,9 +12510,24 @@ dolris_check_in_88:
     value: 'dolris''s check-in 88: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_89:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 1.6
     start_time: 555.1377
+- pending_resolution:
+    answers: '["I lift the balance a little, so its pans catch the light, and keep
+      my eyes on Instes and the player.\n\n\"No limit, the player says \u2014 so the
+      tag reads ''unbounded'' until Instes or the count says otherwise.\"\n\nI set
+      the balance level again.\n\n\"Anhes asked after two copies struck in one breath;
+      the player has answered the count. What I still weigh is the other thing: if
+      one defeated body becomes two, where does the second come from? Instes \u2014
+      is that a copy, or is it the same ground risen twice? Say what it costs, or
+      say nothing is lost, and I write it.\""]'
+    is_checkpoint: false
+    time: 556.7377
 - object:
     type: event
 - description:
@@ -32682,8 +32718,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -32694,8 +32730,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -32715,8 +32751,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -32766,13 +32802,14 @@ simulation_clock:
 - world_clock: 485.46700000000004
 - world_clock: 497.5396
 - world_clock: 512.2174
+- world_clock: 556.7377
 - world_clock: 481.3456
 - world_clock: 494.4396
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

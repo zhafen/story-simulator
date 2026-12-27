@@ -245,6 +245,25 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - Provisional: the spot is one the caster can see, the wait doesn't show, and
     the caster does nothing else until it appears (all from the teleport). It
     stays, solid, until the caster takes it down.
+- **Mover: something floats and flies where the caster sends it** (the world
+  soul's reading of telekinesis, 2026-12-27; provisional).
+  - Time: T = D·√(2m/(10·E)), pushed evenly from rest, ending at
+    v = √(2·10·E/m); m is the thing's mass, D the distance it is pushed. A 1 kg
+    stone at 600 J: 3 m in 0.055 s, ending at 110 m/s.
+  - What: any loose thing the caster can see, or the caster's own body. The push
+    can be seen: the thing starts to move at once.
+  - It hits with the energy it is moving with, by the spring model: 10·E·x/D
+    once it has gone x of its D.
+  - Another's body, or something another holds: 5·E, and first a pure-energy
+    contest, E / (E + E_opposing).
+  - E is spent once, at the start. The caster may walk and use their hands
+    meanwhile, but moves one thing at a time.
+
+## Minimal enemies (set by the player, 2026-12-27)
+Enemies have no personality and no history: only their body, what they carry,
+their magic, what they see now, and that the player character is in front of them
+and is an enemy. They don't talk. The gods stand at the edge of the combat ground
+and take no turns while the fight lasts.
 
 ## The bout of many (player and Instes, set by the player 2026-12-27)
 

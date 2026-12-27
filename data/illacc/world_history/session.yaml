@@ -2425,9 +2425,21 @@ anhes_check_in_100:
       stiffness k times energy, guard against strike; steel is far stiffer than a
       bare arm. You may act, wait or say something; name how much energy you use.'
 anhes_check_in_101:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1616
     start_time: 481.3456
+- pending_resolution:
+    answers: '["I keep my feet planted where they are, the cord still looped and whole
+      around my left wrist, and lift my voice so the player behind me hears it plainly.\n\n\"Then
+      the tally is closed and the shelf walks south. Player \u2014 I asked it once
+      already and I ask it once more, plainly: do you end the bout, or come round?
+      Until you answer, my feet stay in the now and the cord stays whole.\""]'
+    is_checkpoint: false
+    time: 481.5072
 - object:
     type: event
 - description:
@@ -2450,6 +2462,19 @@ anhes_check_in_102:
     value: 'anhes''s check-in 102: anhes takes in the surroundings and may act.'
 - event_state:
     time: 481.34549999999996
+    value: planned
+- involved_entity: anhes
+anhes_check_in_103:
+- event:
+    duration: 0.2006
+    start_time: 486.58910000000003
+- object:
+    type: event
+- description:
+    time: 481.47799999999995
+    value: 'anhes''s check-in 103: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 481.47799999999995
     value: planned
 - involved_entity: anhes
 anhes_check_in_11:
@@ -13759,6 +13784,19 @@ dolris_check_in_53:
     time: 481.34549999999996
     value: planned
 - involved_entity: dolris
+dolris_check_in_54:
+- event:
+    duration: 0.2489
+    start_time: 486.58910000000003
+- object:
+    type: event
+- description:
+    time: 481.47799999999995
+    value: 'dolris''s check-in 54: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 481.47799999999995
+    value: planned
+- involved_entity: dolris
 dolris_check_in_6:
 - object:
     type: event
@@ -20735,6 +20773,19 @@ instes_check_in_88:
     value: 'instes''s check-in 88: instes takes in the surroundings and may act.'
 - event_state:
     time: 481.34549999999996
+    value: planned
+- involved_entity: instes
+instes_check_in_89:
+- event:
+    duration: 0.2371
+    start_time: 486.58910000000003
+- object:
+    type: event
+- description:
+    time: 481.47799999999995
+    value: 'instes''s check-in 89: instes takes in the surroundings and may act.'
+- event_state:
+    time: 481.47799999999995
     value: planned
 - involved_entity: instes
 instes_check_in_9:
@@ -29229,6 +29280,22 @@ owzek_check_in_90:
     time: 481.34549999999996
     value: planned
 - involved_entity: owzek
+owzek_check_in_91:
+- event:
+    duration: 4.0
+    start_time: 481.47799999999995
+- object:
+    type: event
+- description:
+    time: 481.47799999999995
+    value: 'owzek''s check-in 91: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 481.47799999999995
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_counting_house:
 - object:
     type: place
@@ -38923,6 +38990,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 481.34549999999996
 - world_clock: 481.47799999999995
+- world_clock: 481.5072
 - world_clock: 481.3456
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

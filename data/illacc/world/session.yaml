@@ -2815,6 +2815,19 @@ anhes_check_in_135:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_136:
+- event:
+    duration: 0.1993
+    start_time: 554.9529
+- object:
+    type: event
+- description:
+    time: 547.4419
+    value: 'anhes''s check-in 136: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 547.4419
+    value: planned
+- involved_entity: anhes
 anhes_check_in_14:
 - object:
     type: event
@@ -12438,6 +12451,19 @@ dolris_check_in_87:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_88:
+- event:
+    duration: 0.1848
+    start_time: 554.9529
+- object:
+    type: event
+- description:
+    time: 547.4419
+    value: 'dolris''s check-in 88: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 547.4419
+    value: planned
+- involved_entity: dolris
 dolris_check_in_9:
 - object:
     type: event
@@ -12951,6 +12977,16 @@ instes:
       falls to the edge and starts again — so tell me plain: do the copies come back
       in at once, or do they wait for a poll? I''ll build around whatever answer you
       give.'
+    thread: main
+    type: chat
+- speech:
+    duration: 15.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 554.9529
+    text: Immediately, then — no poll, no waiting on a turn. The count of copies is
+      the player's to name, and I'll not rise a beam past the number they give. And
+      no, the trowel is not a weapon — it scrapes down and lays up, and that is all
+      it does. The frame fights; I only keep it moving.
     thread: main
     type: chat
 - speech:
@@ -14216,11 +14252,11 @@ instes_check_in_113:
 - event:
     duration: 8.0
     start_time: 547.0246999999999
+- event_state:
+    time: 547.4419
+    value: interrupted
 - object:
     type: event
-- event_state:
-    time: 547.0246999999999
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -14281,27 +14317,53 @@ instes_check_in_117:
 - event:
     duration: 0.176
     start_time: 547.2659
+- outcome:
+    progress: complete
+    value: 'World 547.4419 s: Instes stays where she stands on the south of the ring,
+      her head turned toward the player, the trowel resting loose in her right hand.
+      Still busy with the last message until 554.952 s, so the next goes out then:
+      "Immediately, then — no poll, no waiting on a turn. The count of copies is the
+      player''s to name, and I''ll not rise a beam past the number they give. And
+      no, the trowel is not a weapon — it scrapes down and lays up, and that is all
+      it does. The frame fights; I only keep it moving."'
 - pending_resolution:
     answers: '["I stay where I stand at the south edge, my head turned toward the
       player''s voice, the trowel resting loose in my right hand.\n\n\"Immediately,
       then \u2014 no poll, no waiting on a turn. The count of copies is the player''s
       to name, and I''ll not rise a beam past the number they give. And no, the trowel
       is not a weapon \u2014 it scrapes down and lays up, and that is all it does.
-      The frame fights; I only keep it moving.\"\n\ncontinue: instes in 7.6 s"]'
+      The frame fights; I only keep it moving.\"\n\ncontinue: instes in 7.6 s", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 547.4419
+- event_state:
+    time: 547.4419
+    value: complete
 - object:
     type: event
 - description:
     time: 547.2659
     value: 'instes''s check-in 117: instes takes in the surroundings and may act.'
-- event_state:
-    time: 547.2659
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_118:
+- event:
+    duration: 7.6
+    start_time: 547.4419
+- object:
+    type: event
+- description:
+    time: 547.4419
+    value: 'instes''s check-in 118: instes takes in the surroundings and may act.'
+- event_state:
+    time: 547.4419
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_12:
 - object:
     type: event
@@ -27259,13 +27321,33 @@ player_check_in_111:
 - event:
     duration: 30.0
     start_time: 546.8601999999998
+- event_state:
+    time: 547.4419
+    value: interrupted
 - object:
     type: event
 - description:
     time: 546.8601999999998
     value: 'player''s check-in 111: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_112:
+- event:
+    duration: 7.5125
+    start_time: 547.4419
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 554.9544000000001
+- object:
+    type: event
+- description:
+    time: 547.4419
+    value: 'player''s check-in 112: player takes in the surroundings and may act.'
 - event_state:
-    time: 546.8601999999998
+    time: 547.4419
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -32444,8 +32526,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -32454,9 +32536,10 @@ simulation_clock:
 - world_clock: 494.2501
 - world_clock: 486.838
 - world_clock: 486.82620000000003
+- world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -32473,8 +32556,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -32528,8 +32611,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

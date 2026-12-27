@@ -672,9 +672,9 @@ anhes:
     z: 1.1
 - magic_archetype: allsides_archetype_preserver
 - position:
-    time: 369.0
-    x: -7.5
-    y: -5.2
+    time: 479.0
+    x: 0.0
+    y: 43.0
     z: 0.0
 - speech:
     heard_by: player owzek dolris instes
@@ -686,7 +686,7 @@ anhes:
     thread: main
     type: chat
 - velocity:
-    time: 369.0
+    time: 479.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6164,9 +6164,9 @@ dolris:
     type: chat
 - magic_archetype: allsides_archetype_gambler
 - position:
-    time: 369.0
-    x: -7.6
-    y: -7.2
+    time: 479.0
+    x: -2.5
+    y: 32.0
     z: 0.0
 - speech:
     heard_by: instes
@@ -6176,7 +6176,7 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 369.0
+    time: 479.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -9307,14 +9307,17 @@ dolris_check_in_51:
 - event:
     duration: 40.0
     start_time: 426.0
+- event_state:
+    time: 447.0932
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Superseded: the walk back is uneventful, so nothing happens here.'
 - description:
     time: 426.0
     value: 'dolris''s check-in 51: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 426.0
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10326,9 +10329,9 @@ instes:
     type: chat
 - magic_archetype: allsides_archetype_constructor
 - position:
-    time: 369.0
-    x: -8.3
-    y: -6.3
+    time: 479.0
+    x: -3.5
+    y: 32.0
     z: 0.0
 - speech:
     heard_by: dolris
@@ -10339,7 +10342,7 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 369.0
+    time: 479.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -15080,9 +15083,9 @@ owzek:
     type: chat
 - magic_archetype: allsides_archetype_sensor
 - position:
-    time: 369.0
-    x: -8.2
-    y: -8.2
+    time: 479.0
+    x: 0.5
+    y: 31.1
     z: 1.0
 - speech:
     heard_by: player anhes dolris instes
@@ -15101,7 +15104,7 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 369.0
+    time: 479.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -21578,9 +21581,9 @@ player:
     y: 40.889
     z: 1.05
 - position:
-    time: 369.0
-    x: -6.5
-    y: -6.0
+    time: 479.0
+    x: 0.0
+    y: 37.0
     z: 1.0
 - collision:
     body_part: shield
@@ -21592,7 +21595,7 @@ player:
     y: 42.611
     z: 1.05
 - velocity:
-    time: 369.0
+    time: 479.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -26719,17 +26722,44 @@ player_check_in_86:
 - event:
     duration: 10.0
     start_time: 437.0931999999998
+- outcome:
+    progress: complete
+    value: 'World 447.0932 s: all five have picked an archetype, so the player leads
+      everyone back north. They reach the sparring ground at 479.0 s: the player at
+      (0, 37), Anhes 6 m north of them at (0, 43), and Instes, Dolris and Owzek just
+      off the south edge. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["Everyone has decided, so we walk back together.", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 447.0931999999998
+- event_state:
+    time: 447.0931999999998
+    value: complete
 - object:
     type: event
 - description:
     time: 437.0931999999998
     value: 'player''s check-in 86: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_87:
+- event:
+    duration: 32.0
+    start_time: 447.0931999999998
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 479.0931999999998
+- object:
+    type: event
+- description:
+    time: 447.0931999999998
+    value: 'player''s check-in 87: player takes in the surroundings and may act.'
 - event_state:
-    time: 437.0931999999998
+    time: 447.0931999999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -27040,8 +27070,8 @@ simulation_clock:
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 327.2266999999999
 - world_clock: 328.36209999999994
 - world_clock: 328.50079999999997
@@ -27055,6 +27085,7 @@ simulation_clock:
 - world_clock: 328.23319999999984
 - world_clock: 327.76319999999987
 - world_clock: 325.5181
+- world_clock: 479.0931999999998
 - world_clock: 335.80419999999987
 - world_clock: 420.0
 - world_clock: 335.4714999999998
@@ -27063,8 +27094,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27092,8 +27123,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

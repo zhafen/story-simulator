@@ -495,7 +495,7 @@ def test_a_blow_on_a_shield_and_own_lines_are_told_apart_from_news(registrar):
     registrar.update(yaml_strings={SOURCE_KEY: """
 owzek:
     - speech:
-        start_time: 10.2
+        start_time: 10.05
         text: The loop flies for the wrist.
 anhes:
     - speech:
@@ -938,6 +938,24 @@ def test_two_gods_chatting_stop_after_one_reply_each(registrar):
     _say(registrar, "owzek", 12.1, "We begin.")
     registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - speech:\n        start_time: 12.2\n        text: Now.\n        thread: main\n        type: shout\n"})
     assert character.news(registrar, "owzek", 12.3) == ["anhes said something"]
+
+
+def test_a_message_is_the_latest_unanswered_one_only_until_its_hearer_speaks(registrar):
+    """A line heard is put to a god as not yet answered until the god speaks,
+    then only as something it heard; a new line is unanswered again.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    see = lambda t: character.perception(registrar, "anhes", "anhes_check_in_1", t)
+    _say(registrar, "owzek", 30.0, "I walk with the shelf.")
+    assert "not yet answered by you:\n- t 30 s, owzek" in see(30.5)
+    _say(registrar, "anhes", 31.0, "Go well.")
+    seen = see(40.0)
+    assert "not yet answered" not in seen and "No message is waiting" in seen and "I walk with the shelf." in seen
+    _say(registrar, "owzek", 41.0, "And you.")
+    assert "not yet answered by you:\n- t 41 s, owzek" in see(42.0)
 
 
 def test_calling_a_god_by_name_wakes_it_once_per_conversation(registrar):

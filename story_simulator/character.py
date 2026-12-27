@@ -264,8 +264,10 @@ def speaking_until(registrar, who: str, now: float, said: list[tuple[dict, Spoke
 
 def _heard(
     registrar, who: str, now: float, positions: dict, own: bool = False, said: list[tuple[dict, Spoken]] | None = None
-) -> list[tuple[bool, str]]:
-    """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line).
+) -> list[tuple[bool, str, float]]:
+    """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line, when).
+
+    When is the line's end, as it is heard; for `who`'s own lines, their start.
 
     A line counts when it ended strictly before `now` (`who`'s own: when
     it started before `now`) and `_hears` says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
@@ -286,19 +288,20 @@ def _heard(
         speaker = row["alias"]
         if (speaker == who) != own:
             continue
+        when = float(start) if own else line.end
         still = line.end > now  # only ever `who`'s own
         text = row.get("text", "") if still else line.text
         cut = " (you are still saying this)" if still else " (cut off)" if line.cut else ""
         if _speech_type(row) == "shout":
             who_shouted = "you shouted" if speaker == who else f"{speaker} shouted"
-            heard.append((False, f'- t {float(start):g} s, {who_shouted}: "{text}"{cut}'))
+            heard.append((False, f'- t {float(start):g} s, {who_shouted}: "{text}"{cut}', when))
         elif not _is_whisper(row):
-            heard.append((False, f'- t {float(start):g} s, {speaker}: "{text}"{cut}'))
+            heard.append((False, f'- t {float(start):g} s, {speaker}: "{text}"{cut}', when))
         elif speaker == who:
             to = " ".join(a for a in str(row.get("heard_by") or "").split() if a != who) or "no one"
-            heard.append((True, f'- t {float(start):g} s, you whispered to {to}: "{text}"{cut}'))
+            heard.append((True, f'- t {float(start):g} s, you whispered to {to}: "{text}"{cut}', when))
         else:
-            heard.append((True, f'- t {float(start):g} s, {speaker} whispered to you: "{text}"{cut}'))
+            heard.append((True, f'- t {float(start):g} s, {speaker} whispered to you: "{text}"{cut}', when))
     return heard
 
 
@@ -530,7 +533,7 @@ def perception(
     if felt:
         lines.append("Contacts recently, yours and what your own did to others:\n" + "\n".join(felt))
     mine = _heard(registrar, who, now, positions, own=True, said=said)
-    own = [line for i, (whisper, line) in enumerate(mine) if whisper or i >= len(mine) - OWN_LINES_SHOWN]
+    own = [line for i, (whisper, line, _) in enumerate(mine) if whisper or i >= len(mine) - OWN_LINES_SHOWN]
     if own:
         lines.append(
             "What you have said lately (said and done: don't repeat its wording, nor its choice unless it is "
@@ -538,13 +541,18 @@ def perception(
         )
     heard = _heard(registrar, who, now, positions, said=said)
     latest = heard[-1] if heard else None
-    lines.append("Speech you heard recently:\n" + ("\n".join(l for w, l in heard[:-1] if not w) or "- none"))
-    whispers = [l for w, l in heard[:-1] if w]
+    if latest and any(whisper == latest[0] and when >= latest[2] for whisper, _, when in mine):
+        latest = None  # `who` has spoken since: it is answered
+    earlier = heard[:-1] if latest else heard
+    lines.append("Speech you heard recently:\n" + ("\n".join(l for w, l, _ in earlier if not w) or "- none"))
+    whispers = [l for w, l, _ in earlier if w]
     if whispers:
         lines.append("Whispers (private messages):\n" + "\n".join(whispers))
     if latest:
         kind = " (a whisper)" if latest[0] else ""
         lines.append(f"The latest message{kind}, not yet answered by you:\n" + latest[1])
+    elif heard:
+        lines.append("No message is waiting for your answer.")
     return "\n".join(lines)
 
 

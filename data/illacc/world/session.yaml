@@ -9743,9 +9743,19 @@ dolris_check_in_104:
     wake: true
     woken_by_speech: true
 dolris_check_in_105:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 1.4
     start_time: 623.6328
+- pending_resolution:
+    answers: '["I step back a few paces with the others, out of the ring, and set
+      my small balance open on my palm to watch from it. \"Then there''s a new page
+      to weigh. Simple enemies \u2014 I''ll want a tag for what one of them is worth.\""]'
+    is_checkpoint: false
+    time: 625.0328
 - object:
     type: event
 - description:
@@ -14042,11 +14052,11 @@ dolris_writing_desk:
     y: 1.2
     z: 0.75
 enemies_appear:
-- object:
-    type: event
 - event:
     duration: 0.001
-    start_time: 625.7884
+    start_time: 630.5624
+- object:
+    type: event
 - event_state:
     time: 623.4638
     value: planned
@@ -14315,9 +14325,9 @@ instes:
     thread: main
     type: chat
 - position:
-    time: 625.7884
-    x: -1.0
-    y: 31.2
+    time: 630.5626
+    x: 7.5
+    y: 36.0
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -14334,7 +14344,7 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 625.7884
+    time: 630.5626
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14956,27 +14966,22 @@ instes:
     language: English
     word: termites
 instes_beam_1:
+- dimensions:
+    time: 623.6867
 - object:
     type: object
+- description:
+    time: 623.6867
+    value: 'Gone: the beam was cleared from the sparring ground.'
 - made_of: hardwood
 - mass:
     time: 616.4945
     value: 3.5
-- dimensions:
-    time: 616.6618
-    x: 0.05
-    y: 0.05
-    z: 2.0
 - position:
     time: 616.4945
     x: 0.0
     y: 33.5
     z: 0.0
-- description:
-    time: 616.4945
-    value: A pale hardwood beam, 5 cm by 5 cm and 2 m tall, 3.5 kg, standing upright
-      in the ground at the south point of the lime ring. Raised by Instes; it stays
-      until she takes it down.
 instes_beam_1_rise:
 - object:
     type: event
@@ -15016,27 +15021,22 @@ instes_beam_1_up:
     value: A pale wooden beam came up out of the ground at the south point of the
       lime ring, at (0, 33.5), and stands there, 2 m tall. It touched nobody.
 instes_beam_2:
+- dimensions:
+    time: 623.6867
 - object:
     type: object
+- description:
+    time: 623.6867
+    value: 'Gone: the beam was cleared from the sparring ground.'
 - made_of: hardwood
 - mass:
     time: 622.3409
     value: 3.5
-- dimensions:
-    time: 622.5082
-    x: 0.05
-    y: 0.05
-    z: 2.0
 - position:
     time: 622.3409
     x: 0.5
     y: 33.5
     z: 0.0
-- description:
-    time: 622.3409
-    value: A pale hardwood beam, 5 cm by 5 cm and 2 m tall, 3.5 kg, standing upright
-      in the ground half a metre east of the first. Raised by Instes; it stays until
-      she takes it down.
 instes_beam_2_rise:
 - object:
     type: event
@@ -15076,14 +15076,14 @@ instes_beam_2_up:
     value: A second pale wooden beam came up out of the ground half a metre east of
       the first, at (0.5, 33.5), and stands there, 2 m tall. It touched nobody.
 instes_beam_3_rise:
+- event_state:
+    time: 623.6867
+    value: interrupted
 - object:
     type: event
 - event:
     duration: 1.1388
     start_time: 622.5812
-- event_state:
-    time: 622.5812
-    value: planned
 - involved_entity: instes
 - description:
     time: 622.5812
@@ -17138,14 +17138,14 @@ instes_check_in_153:
 - event:
     duration: 28.8
     start_time: 623.0703000000001
+- event_state:
+    time: 623.6867
+    value: interrupted
 - object:
     type: event
 - description:
     time: 623.0703000000001
     value: 'instes''s check-in 153: instes takes in the surroundings and may act.'
-- event_state:
-    time: 623.0703000000001
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -17158,6 +17158,13 @@ instes_check_in_154:
 - event:
     duration: 0.2229
     start_time: 623.4638
+- outcome:
+    progress: complete
+    value: 'World 623.6867 s: The two beams and the spare cord are cleared off the
+      ground by the world itself just as Instes lowers the trowel, and the third beam
+      she had started never comes up, so nothing is left for her to eat down. She
+      walks out of the ring herself to the south-east edge, to (7.5, 36), half a metre
+      outside the sparring ground, trowel kept in hand.'
 - pending_resolution:
     answers: '["The player has changed the terms: generic enemies instead of me, and
       the ground cleared. I lower the trowel, and where the two beams stand at the
@@ -17165,21 +17172,37 @@ instes_check_in_154:
       dust drifting off the gnawed joint \u2014 then the second, folding both back
       into the Salvage Stack rather than scattering them on the grass. Then I step
       out of the ring myself, backing east-north to the south-east edge, trowel kept
-      in hand.\n\ncontinue: instes in 28.2 s"]'
+      in hand.\n\ncontinue: instes in 28.2 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 623.6867
+- event_state:
+    time: 623.6867
+    value: complete
 - object:
     type: event
 - description:
     time: 623.4638
     value: 'instes''s check-in 154: instes takes in the surroundings and may act.'
-- event_state:
-    time: 623.4638
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_155:
+- event:
+    duration: 28.2
+    start_time: 623.6867
+- object:
+    type: event
+- description:
+    time: 623.6867
+    value: 'instes''s check-in 155: instes takes in the surroundings and may act.'
+- event_state:
+    time: 623.6867
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_16:
 - object:
     type: event
@@ -36002,8 +36025,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -36022,8 +36045,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -36045,8 +36068,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -36056,13 +36079,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -36084,8 +36107,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -36094,8 +36117,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -36144,6 +36167,7 @@ simulation_clock:
 - world_clock: 571.3345
 - world_clock: 485.46700000000004
 - world_clock: 497.5396
+- world_clock: 625.0328
 - world_clock: 512.2174
 - world_clock: 556.7377
 - world_clock: 481.3456
@@ -36157,8 +36181,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223
@@ -36517,25 +36541,19 @@ sparring_cane:
     y: 32.75
     z: 0.85
 sparring_cord:
+- dimensions:
+    time: 623.6867
 - equipment:
     distance: 2.205
     equipped_to: ''
     time: 290.3958
+- description:
+    time: 623.6867
+    value: 'Gone: the spare cord was cleared from the sparring ground.'
 - object:
     type: weapon
 - made_of: leather
 - mass: 0.15
-- dimensions:
-    time: 290.39579999999995
-    x: 1.5
-    y: 0.01
-    z: 0.01
-- description:
-    time: 290.39579999999995
-    value: A rawhide cord, 1.5 m long, 0.15 kg, with a knotted loop at one end (the
-      knot end). Lent by the sparring ground for the bout, which Instes keeps, as
-      the cord Anhes asked the ground to lend. Built by the world soul at world 290.3958
-      s, lying on the bench by the sparring ground's south edge.
 - position:
     time: 290.3958
     x: 0.2

@@ -5250,6 +5250,19 @@ anhes_check_in_156:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_157:
+- event:
+    duration: 0.2467
+    start_time: 651.8448
+- object:
+    type: event
+- description:
+    time: 617.6208000000001
+    value: 'anhes''s check-in 157: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 617.6208000000001
+    value: planned
+- involved_entity: anhes
 anhes_check_in_16:
 - object:
     type: event
@@ -17924,9 +17937,20 @@ dolris_check_in_97:
     value: complete
 - involved_entity: dolris
 dolris_check_in_98:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.2381
     start_time: 617.4176000000001
+- pending_resolution:
+    answers: '["I stand at the south edge and watch the first beam stand at (0, 33.5)
+      \u2014 two metres of pale wood where the ring''s point is \u2014 and I let my
+      eyes go along it, foot to top. The beam took nothing and touched no one.\n\ncontinue:
+      dolris in 3.8 s"]'
+    is_checkpoint: false
+    time: 617.6557000000001
 - object:
     type: event
 - description:
@@ -17938,6 +17962,19 @@ dolris_check_in_98:
 - involved_entity: dolris
 - check_in_attention:
     wake: true
+dolris_check_in_99:
+- event:
+    duration: 0.2325
+    start_time: 651.8448
+- object:
+    type: event
+- description:
+    time: 617.6208000000001
+    value: 'dolris''s check-in 99: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 617.6208000000001
+    value: planned
+- involved_entity: dolris
 dolris_cot:
 - description:
     time: 0.0
@@ -18572,6 +18609,14 @@ instes:
       the player's to name, and I'll not rise a beam past the number they give. And
       no, the trowel is not a weapon — it scrapes down and lays up, and that is all
       it does. The frame fights; I only keep it moving.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 651.8448
+    text: Then it holds, and so do I. Come at me when you're ready — the frame is
+      already standing.
     thread: main
     type: chat
 - speech:
@@ -22065,6 +22110,13 @@ instes_check_in_143:
 - event:
     duration: 0.2032
     start_time: 617.4176000000001
+- outcome:
+    progress: complete
+    value: 'World 617.6208 s: Instes keeps her feet planted, lets the trowel hang
+      easy at her side, and watches the pale beam stand at the ring''s south point.
+      Still busy with the last message until 651.844 s, so the next goes out then:
+      "Then it holds, and so do I. Come at me when you''re ready — the frame is already
+      standing."'
 - pending_resolution:
     answers: '["I keep my feet planted and let the trowel hang easy at my side, watching
       the pale beam stand at the ring''s south point. The player has confirmed; the
@@ -22073,6 +22125,18 @@ instes_check_in_143:
       me when you''re ready \u2014 the frame is already standing.\""]'
     is_checkpoint: false
     time: 617.6208000000001
+- pending_resolution:
+    answers: '["I keep my feet planted and let the trowel hang easy at my side, watching
+      the pale beam stand at the ring''s south point. The player has confirmed; the
+      terms are said back and the page is open.\n\nI wait out the rest of my line,
+      then nod toward the player''s mark.\n\n\"Then it holds, and so do I. Come at
+      me when you''re ready \u2014 the frame is already standing.\"", "resolved; rows
+      written."]'
+    is_checkpoint: false
+    time: 617.6208000000001
+- event_state:
+    time: 617.4176000000001
+    value: planned
 - object:
     type: event
 - description:
@@ -22097,11 +22161,24 @@ instes_check_in_143:
       edge at once, and the drained body lies where it fell for 5 s, solid but doing
       nothing, before it vanishes.'
 - event_state:
-    time: 617.4176000000001
-    value: planned
+    time: 617.6208000000001
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_144:
+- event:
+    duration: 0.2164
+    start_time: 617.6208000000001
+- object:
+    type: event
+- description:
+    time: 617.6208000000001
+    value: 'instes''s check-in 144: instes takes in the surroundings and may act.'
+- event_state:
+    time: 617.6208000000001
+    value: planned
+- involved_entity: instes
 instes_check_in_15:
 - description:
     time: 104.0
@@ -31012,6 +31089,19 @@ owzek_check_in_141:
     value: 'owzek''s check-in 141: owzek takes in the surroundings and may act.'
 - event_state:
     time: 617.6106000000001
+    value: planned
+- involved_entity: owzek
+owzek_check_in_142:
+- event:
+    duration: 0.183
+    start_time: 651.8448
+- object:
+    type: event
+- description:
+    time: 617.6208000000001
+    value: 'owzek''s check-in 142: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 617.6208000000001
     value: planned
 - involved_entity: owzek
 owzek_check_in_15:
@@ -47927,8 +48017,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
@@ -47943,8 +48033,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
@@ -47962,6 +48052,7 @@ simulation_clock:
 - world_clock: 546.8601999999998
 - world_clock: 498.67609999999996
 - world_clock: 556.9105000000001
+- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
@@ -47973,11 +48064,11 @@ simulation_clock:
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -47997,8 +48088,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -48006,8 +48097,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -48059,8 +48150,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

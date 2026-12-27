@@ -3135,14 +3135,14 @@ anhes_check_in_143:
 - event:
     duration: 13.2
     start_time: 565.7555
+- event_state:
+    time: 570.4743
+    value: interrupted
 - object:
     type: event
 - description:
     time: 565.7555
     value: 'anhes''s check-in 143: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 565.7555
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3155,20 +3155,44 @@ anhes_check_in_144:
 - event:
     duration: 0.1871
     start_time: 570.2872
+- outcome:
+    progress: complete
+    value: 'World 570.4743 s: Anhes winds the gold cord back around his left wrist
+      and looks toward the east side of the ring, his last line still going out.'
 - pending_resolution:
     answers: '["I stand at the south edge and wind the gold cord back around my left
       wrist, then look toward the sparring ground''s east side.\n\nI stay silent \u2014
-      my last line is still leaving me, and this book is Instes''s to open, not mine."]'
+      my last line is still leaving me, and this book is Instes''s to open, not mine.",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 570.4743
+- event_state:
+    time: 570.4743
+    value: complete
 - object:
     type: event
 - description:
     time: 565.8023999999999
     value: 'anhes''s check-in 144: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+anhes_check_in_145:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
+- event:
+    duration: 0.2244
+    start_time: 570.4743
 - event_state:
-    time: 565.8023999999999
-    value: planned
+    time: 570.6986999999999
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
+- description:
+    time: 570.4743
+    value: 'anhes''s check-in 145: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_15:
 - object:
@@ -12849,17 +12873,24 @@ dolris_check_in_90:
     arrival: true
     wake: true
 dolris_check_in_91:
+- check_in_attention:
+    in_sight: anhes instes owzek player
+    seen: true
 - event:
     duration: 0.1885
     start_time: 570.2872
+- event_state:
+    time: 570.4757
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: dolris carries on; woken only by other gods' speech after 8 such wakes
+      since the last player check-in (the cap), so no model call.
 - description:
     time: 565.8023999999999
     value: 'dolris''s check-in 91: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 565.8023999999999
-    value: planned
 - involved_entity: dolris
 dolris_cot:
 - object:
@@ -15002,14 +15033,18 @@ instes_check_in_125:
     arrival: true
     wake: true
 instes_check_in_126:
+- description:
+    time: 570.4743
+    value: 'instes''s check-in 126. How the bout''s magic works: when a copy''s binding
+      is drained, two new copies come in at the edge at once, and the drained body
+      lies where it fell for 5 s, solid but doing nothing, before it vanishes. The
+      player is waiting for Instes to answer their message: the duplicates come back
+      in immediately, and is her weapon her trowel?'
 - event:
     duration: 44.9
     start_time: 570.3023999999999
 - object:
     type: event
-- description:
-    time: 570.3023999999999
-    value: 'instes''s check-in 126: instes takes in the surroundings and may act.'
 - event_state:
     time: 570.3023999999999
     value: planned
@@ -28176,6 +28211,10 @@ player_check_in_113:
 - event:
     duration: 16.2232
     start_time: 554.9544000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 571.1776000000001
 - object:
     type: event
 - description:
@@ -33361,8 +33400,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -33373,8 +33412,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -33395,11 +33434,11 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -33422,6 +33461,7 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -33430,6 +33470,7 @@ simulation_clock:
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
 - world_clock: 497.7705
+- world_clock: 570.4757
 - world_clock: 485.47799999999995
 - world_clock: 495.2836
 - world_clock: 490.72299999999996
@@ -33441,6 +33482,7 @@ simulation_clock:
 - world_clock: 526.063
 - world_clock: 493.4745
 - world_clock: 565.8023999999999
+- world_clock: 570.6986999999999
 - world_clock: 489.7281
 - world_clock: 512.1739
 - world_clock: 493.7055
@@ -33459,8 +33501,8 @@ simulation_clock:
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
 - world_clock: 570.4743
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

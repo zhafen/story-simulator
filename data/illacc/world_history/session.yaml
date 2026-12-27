@@ -5196,6 +5196,31 @@ anhes_check_in_154:
     time: 616.0867000000002
     value: complete
 - involved_entity: anhes
+anhes_check_in_155:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1629
+    start_time: 617.4176000000001
+- pending_resolution:
+    answers: '["I stay where I stand at the ring''s edge, cord loose in my hand, and
+      watch the pale beam hold its place at the south point.\n\ncontinue: anhes in
+      1.0 s"]'
+    is_checkpoint: false
+    time: 617.5805000000001
+- object:
+    type: event
+- description:
+    time: 617.4176000000001
+    value: 'anhes''s check-in 155: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 617.4176000000001
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_16:
 - object:
     type: event
@@ -17869,6 +17894,21 @@ dolris_check_in_97:
     time: 616.0781000000001
     value: complete
 - involved_entity: dolris
+dolris_check_in_98:
+- event:
+    duration: 0.2381
+    start_time: 617.4176000000001
+- object:
+    type: event
+- description:
+    time: 617.4176000000001
+    value: 'dolris''s check-in 98: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 617.4176000000001
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
 dolris_cot:
 - description:
     time: 0.0
@@ -21985,6 +22025,21 @@ instes_check_in_142:
     time: 616.9278
     value: complete
 - involved_entity: instes
+instes_check_in_143:
+- event:
+    duration: 0.2032
+    start_time: 617.4176000000001
+- object:
+    type: event
+- description:
+    time: 617.4176000000001
+    value: 'instes''s check-in 143: instes takes in the surroundings and may act.'
+- event_state:
+    time: 617.4176000000001
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
 instes_check_in_15:
 - description:
     time: 104.0
@@ -30844,6 +30899,21 @@ owzek_check_in_14:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_140:
+- event:
+    duration: 0.193
+    start_time: 617.4176000000001
+- object:
+    type: event
+- description:
+    time: 617.4176000000001
+    value: 'owzek''s check-in 140: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 617.4176000000001
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
 owzek_check_in_15:
 - object:
     type: event
@@ -38041,6 +38111,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 0.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 617.4176
+    text: Confirmed.
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 481.3455
@@ -41263,17 +41340,49 @@ player_check_in_116:
 - event:
     duration: 1.79
     start_time: 615.6276000000001
+- outcome:
+    progress: complete
+    value: 'World 617.4176 s: The player stays on their mark at (0, 37), cane in the
+      right hand and shield on the left arm. Says in the main thread (proximity text
+      chat, 20 m): "Confirmed." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 617.4176000000001
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 617.4176000000001
+- pending_resolution:
+    answers: '["resolved; rows written.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 617.4176000000001
+- event_state:
+    time: 615.6276000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 615.6276000000001
     value: 'player''s check-in 116: player takes in the surroundings and may act.'
 - event_state:
-    time: 615.6276000000001
+    time: 617.4176000000001
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_117:
+- event:
+    duration: 5.0
+    start_time: 617.4176000000001
+- object:
+    type: event
+- description:
+    time: 617.4176000000001
+    value: 'player''s check-in 117: player takes in the surroundings and may act.'
+- event_state:
+    time: 617.4176000000001
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -47718,8 +47827,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
@@ -47734,8 +47843,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
@@ -47762,11 +47871,11 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -47786,8 +47895,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -47795,13 +47904,14 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
 - world_clock: 565.7555
 - world_clock: 494.4894
+- world_clock: 617.5805000000001
 - world_clock: 616.0781000000001
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
@@ -47847,8 +47957,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

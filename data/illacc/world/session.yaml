@@ -2547,9 +2547,23 @@ anhes_check_in_126:
     wake: true
     woken_by_speech: true
 anhes_check_in_127:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1867
     start_time: 546.8601
+- pending_resolution:
+    answers: '["I stand at the edge of the sparring ground with my cord looped loose
+      in my hand, watching Instes and the player settle their terms.\n\n\"The book
+      on this bout is a new one, not mine to keep \u2014 I''ll stand at the edge and
+      watch it written clean. But a copy that rises at once and shares one consciousness:
+      ask what happens when two copies are struck in the same breath. One mind, two
+      bodies \u2014 weigh that, Dolris, and Instes, tell the player plain how the
+      poll is counted before the first beam eats ground.\"\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 547.0468
 - object:
     type: event
 - description:
@@ -13843,19 +13857,24 @@ instes_check_in_106:
 - event:
     duration: 0.1646
     start_time: 546.8601
+- outcome:
+    progress: complete
+    value: 'World 547.0247 s: Instes stands on the ring she drew, trowel loose in
+      her right hand, and waits out the last of her message.'
 - pending_resolution:
     answers: '["I stand at the frame''s edge, trowel loose in my right hand, and wait
-      out the last of my sentence.\n\ncontinue: instes in 8.0 s"]'
+      out the last of my sentence.\n\ncontinue: instes in 8.0 s", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 547.0246999999999
+- event_state:
+    time: 547.0246999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 522.2216999999999
     value: 'instes''s check-in 106: instes takes in the surroundings and may act.'
-- event_state:
-    time: 522.2216999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_107:
 - event:
@@ -14042,13 +14061,29 @@ instes_check_in_112:
 - event:
     duration: 21.7
     start_time: 533.3423
+- event_state:
+    time: 547.0246999999999
+    value: interrupted
 - object:
     type: event
 - description:
     time: 533.3423
     value: 'instes''s check-in 112: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_113:
+- event:
+    duration: 8.0
+    start_time: 547.0246999999999
+- object:
+    type: event
+- description:
+    time: 547.0246999999999
+    value: 'instes''s check-in 113: instes takes in the surroundings and may act.'
 - event_state:
-    time: 533.3423
+    time: 547.0246999999999
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -32151,8 +32186,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -32162,8 +32197,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -32180,13 +32215,14 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
 - world_clock: 486.83739999999995
+- world_clock: 547.0468
 - world_clock: 490.23449999999997
 - world_clock: 506.1178
 - world_clock: 522.4657

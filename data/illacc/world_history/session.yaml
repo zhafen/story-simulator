@@ -13808,9 +13808,21 @@ dolris_check_in_51:
     arrival: true
     wake: true
 dolris_check_in_52:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 0.1993
     start_time: 481.3456
+- pending_resolution:
+    answers: '["I shift the balance in my right hand once, and my eyes go from the
+      two on the sand to the cord in Anhes''s grip, then back.\n\n\"He has asked it
+      plainly twice now. Player, if the bout is done, name it; if not, turn the page
+      and go round. A ledger left open by the one who owes the entry is the one thing
+      I will not write a worth beside.\""]'
+    is_checkpoint: false
+    time: 481.5449
 - object:
     type: event
 - description:
@@ -13847,6 +13859,19 @@ dolris_check_in_54:
     value: 'dolris''s check-in 54: dolris takes in the surroundings and may act.'
 - event_state:
     time: 481.47799999999995
+    value: planned
+- involved_entity: dolris
+dolris_check_in_55:
+- event:
+    duration: 0.1695
+    start_time: 485.2975
+- object:
+    type: event
+- description:
+    time: 481.5197
+    value: 'dolris''s check-in 55: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 481.5197
     value: planned
 - involved_entity: dolris
 dolris_check_in_6:
@@ -14801,6 +14826,13 @@ instes:
 - description: 'Instes, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: instituciones
     (Spanish, "institutions") and termites.'
+- speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 481.5197
+    text: End it or come round, player — the sand is no place for a frame left open.
+    thread: main
+    type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 326.5008
@@ -20806,20 +20838,35 @@ instes_check_in_87:
 - event:
     duration: 0.2241
     start_time: 481.2956
+- outcome:
+    progress: complete
+    value: 'World 481.5197 s: Instes waits on the south edge, trowel loose in her
+      hand, watching the player and Anhes. Starts saying in the main thread (proximity
+      text chat, 20 m): "End it or come round, player — the sand is no place for a
+      frame left open." Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I wait on the south edge, trowel loose in my hand, watching the two
       of them.\n\n\"End it or come round, player \u2014 the sand is no place for a
       frame left open.\""]'
     is_checkpoint: false
     time: 481.5197
+- pending_resolution:
+    answers: '["I wait on the south edge, trowel loose in my hand, watching the two
+      of them.\n\n\"End it or come round, player \u2014 the sand is no place for a
+      frame left open.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 481.5197
+- event_state:
+    time: 481.2956
+    value: planned
 - object:
     type: event
 - description:
     time: 481.2956
     value: 'instes''s check-in 87: instes takes in the surroundings and may act.'
 - event_state:
-    time: 481.2956
-    value: planned
+    time: 481.5197
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -39053,6 +39100,7 @@ simulation_clock:
 - world_clock: 481.34549999999996
 - world_clock: 481.5197
 - world_clock: 481.47799999999995
+- world_clock: 481.5449
 - world_clock: 481.5072
 - world_clock: 481.3456
 - world_clock: 326.81479999999993

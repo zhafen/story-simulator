@@ -6795,6 +6795,10 @@ anhes_cord_swing_3:
 anhes_cord_swing_4:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 494.0856
 - event:
     duration: 0.5643
     start_time: 493.5213
@@ -23601,6 +23605,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 1500.0
+    store: 0.0
+    time: 494.0707
 - position:
     time: 494.0706
     x: 0.0
@@ -23626,10 +23634,6 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 494.0706
 - collision:
     body_part: cane
     damage: 0.0
@@ -24280,6 +24284,21 @@ player_cane_swing_4:
 - description:
     time: 480.7455
     value: The player's cane swing at Anhes's back from 1 m behind him.
+player_cane_swing_5:
+- object:
+    type: event
+- event:
+    duration: 0.1412
+    start_time: 494.0707
+- event_state:
+    time: 494.0707
+    value: planned
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: player_cane
+- description:
+    time: 494.0707
+    value: The player's cane swing at Anhes's back from right behind him.
 player_check_in_1:
 - object:
     type: event
@@ -29152,17 +29171,40 @@ player_check_in_96:
 - event:
     duration: 0.3652
     start_time: 493.7055
+- outcome:
+    progress: complete
+    value: 'World 494.0707 s: the player, feet planted at (0, 42.0), swings the cane
+      at Anhes''s back with everything, 600 J (moving mass 5.58 kg, arm 3.75 + cane
+      1.83): 14.66 m/s at the end, 1.035 m of travel, landing 0.1412 s later at world
+      494.2119 s. Store 600 -> 0 J, refilling at 900 W. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I swing the cane at him, a full swing at full power, 600 J.", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 494.0707
+- event_state:
+    time: 494.0707
+    value: complete
 - object:
     type: event
 - description:
     time: 493.7055
     value: 'player''s check-in 96: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_97:
+- event:
+    duration: 0.1413
+    start_time: 494.0707
+- object:
+    type: event
+- description:
+    time: 494.0707
+    value: 'player''s check-in 97: player takes in the surroundings and may act.'
 - event_state:
-    time: 493.7055
+    time: 494.0707
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -29478,16 +29520,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29506,6 +29548,7 @@ simulation_clock:
 - world_clock: 493.4745
 - world_clock: 489.7281
 - world_clock: 493.7055
+- world_clock: 494.0856
 - world_clock: 481.5072
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004

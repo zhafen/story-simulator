@@ -181,12 +181,15 @@ def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray |
     return centre[list(best)], float(total[best])
 
 
-def one_side(field: np.ndarray, good: np.ndarray, inward: np.ndarray, box: float, place: np.ndarray, across: float) -> tuple[np.ndarray, np.ndarray]:
+def one_side(field: np.ndarray, area: np.ndarray, good: np.ndarray, inward: np.ndarray, pull: np.ndarray, box: float, place: np.ndarray, across: float) -> tuple[np.ndarray, np.ndarray]:
     """The centre and the directions of a cube, `HALF` wide, holding one side of the piece of the worlds around `place`.
 
-    The piece is cut across the line its level ground faces along the most,
-    through the middle of its matter. The side with more level ground is
-    kept and turned to face up; the cut is the cube's floor.
+    The side kept is the one with more level ground, of the two along the
+    line that ground faces the most, cut through the middle of the
+    piece's matter. The cube is then turned about the middle of its
+    ground, once, so that up is straight against the average gravity
+    there. Turning it again and again takes in other ground each time
+    and wanders off.
 
     Components
     ----------
@@ -194,20 +197,32 @@ def one_side(field: np.ndarray, good: np.ndarray, inward: np.ndarray, box: float
     """
     grid = len(field)
     away = [((np.arange(grid) + 0.5) * box / grid - c + box / 2) % box - box / 2 for c in place]
-    part = np.ix_(*[np.abs(a) < across / 2 for a in away])
-    where = np.stack(np.meshgrid(*[a[np.abs(a) < across / 2] for a in away], indexing="ij"), axis=-1)
-    outward = -np.stack([component[part] for component in inward], axis=-1)
-    up = np.linalg.eigh(np.einsum("xyz,xyzi,xyzj->ij", good[part], outward, outward))[1][:, -1]
-    sides = [(good[part] * (sign * (outward @ up) > 0.5)).sum() for sign in (1, -1)]
+    near = np.ix_(*[np.abs(a) < across for a in away])
+    where = np.stack(np.meshgrid(*[a[np.abs(a) < across] for a in away], indexing="ij"), axis=-1)
+    outward, falls = (np.stack([component[near] for component in v], axis=-1) for v in (-inward, pull))
+    piece = (np.abs(where) < across / 2).all(axis=-1)
+    level, ground, matter = good[near] * piece, area[near], (field[near] > SURFACE) & piece
+    up = np.linalg.eigh(np.einsum("xyz,xyzi,xyzj->ij", level, outward, outward))[1][:, -1]
+    sides = [(level * (sign * (outward @ up) > 0.5)).sum() for sign in (1, -1)]
     up = up if sides[0] >= sides[1] else -up
     print("facing", up.round(2), "level ground each side", np.round(sides, 1))
-    cut = np.median((where @ up)[field[part] > SURFACE])
-    kept = good[part] * (outward @ up > 0.5) * (where @ up > cut)
+    height = where @ up
+    cut = np.median(height[matter])
+    kept = level * (outward @ up > 0.5) * (height > cut)
     middle = (where * kept[..., None]).sum(axis=(0, 1, 2)) / kept.sum()
-    middle += (cut + HALF / 2 - middle @ up) * up
-    side = np.eye(3)[np.abs(up).argmin()]
-    east = np.cross(side, up) / np.linalg.norm(np.cross(side, up))
-    return (place + middle) % box, np.stack([east, np.cross(up, east), up])
+    rise = HALF / 2 - (middle @ up - cut)  # from the ground's middle to the cube's
+    for step in range(2):
+        centre = middle + rise * up
+        side = np.eye(3)[np.abs(up).argmin()]
+        east = np.cross(side, up) / np.linalg.norm(np.cross(side, up))
+        turn = np.stack([east, np.cross(up, east), up])
+        held = ground * (np.abs((where - centre) @ turn.T) < HALF / 2).all(axis=-1)
+        mean = (falls * held[..., None]).sum(axis=(0, 1, 2)) / held.sum()
+        against = -mean / np.linalg.norm(mean)
+        print("up", up.round(3), "is off the average gravity on its ground by", np.degrees(np.arccos(against @ up)).round(1), "degrees")
+        if step == 0:
+            up = against
+    return (place + centre) % box, turn
 
 
 def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float, turn: np.ndarray = np.eye(3)) -> dict:
@@ -276,7 +291,7 @@ def main(directory: str, out: str) -> None:
         inside = np.ix_(*[np.abs(((np.arange(PULL_GRID) + 0.5) * box / PULL_GRID - c + box / 2) % box - box / 2) < across / 2 for c in centre])
         print(name, centre.round(2), "surface", area[inside].sum().round(1), "level", good[inside].sum().round(1), "share", (good[inside].sum() / area[inside].sum()).round(3))
     print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
-    half, turn = one_side(fine, good, inward, box, place, ZOOMS[1])
+    half, turn = one_side(fine, area, good, inward, pull, box, place, ZOOMS[1])
     boxes = [(ZOOMS[0], centres[0], np.eye(3), ""), (ZOOMS[1], centres[1], np.eye(3), ""), (HALF, half, turn, "One side"), (ZOOMS[2], centres[2], np.eye(3), "")]
     shift = GRID // 2 - np.round(place / box * GRID).astype(int)
     views = [{"across": box, "grid": GRID, "next": outline(place, box, np.eye(3), (ZOOMS[0], place, np.eye(3)), box), "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]

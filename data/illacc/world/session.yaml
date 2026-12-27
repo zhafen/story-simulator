@@ -2442,14 +2442,14 @@ anhes_check_in_123:
 - event:
     duration: 12.0
     start_time: 503.72
+- event_state:
+    time: 512.15
+    value: interrupted
 - object:
     type: event
 - description:
     time: 503.72
     value: 'anhes''s check-in 123: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 503.72
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -2462,22 +2462,43 @@ anhes_check_in_124:
 - event:
     duration: 0.1824
     start_time: 511.9676
+- outcome:
+    progress: complete
+    value: 'World 512.15 s: Anhes stands where he is, coils the cord back round his
+      left wrist and tightens it, leaving the answer to Instes. He is still busy with
+      his last message, so no new one goes out.'
 - pending_resolution:
     answers: '["I stand where I slid to, cord still looped in my hand, and let it
       settle. The terms the player offers Instes are plainly hers to answer; I listen
       for the thread of it. I coil the gold loop back around my left wrist, tightening
-      it.\n\ncontinue: anhes in 2.8 s"]'
+      it.\n\ncontinue: anhes in 2.8 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 512.15
+- event_state:
+    time: 512.15
+    value: complete
 - object:
     type: event
 - description:
     time: 509.7781
     value: 'anhes''s check-in 124: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+anhes_check_in_125:
+- event:
+    duration: 20.0
+    start_time: 512.15
+- object:
+    type: event
+- description:
+    time: 512.15
+    value: 'anhes''s check-in 125: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 509.7781
+    time: 512.15
     value: planned
 - involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_13:
 - object:
     type: event
@@ -18768,9 +18789,19 @@ owzek_check_in_106:
     arrival: true
     wake: true
 owzek_check_in_107:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.2063
     start_time: 511.9676
+- pending_resolution:
+    answers: '["I shift the red ledger under my left arm and set the brass stylus
+      to the page, marking the terms as the player names them.\n\ncontinue: owzek
+      in 2.0 s"]'
+    is_checkpoint: false
+    time: 512.1739
 - object:
     type: event
 - description:
@@ -31197,8 +31228,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31208,8 +31239,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -31251,6 +31282,7 @@ simulation_clock:
 - world_clock: 497.5694
 - world_clock: 493.4745
 - world_clock: 489.7281
+- world_clock: 512.1739
 - world_clock: 493.7055
 - world_clock: 494.0856
 - world_clock: 503.285

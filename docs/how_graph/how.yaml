@@ -242,6 +242,25 @@ story_sim_density_surfaces:
           status: open
     - how_parent: story_sim_world_shapes
 
+story_sim_civilization_site:
+    - description: Somewhere people can build steadily, so gravity has to run close to straight into the ground.
+    - how: How is a place for a civilization chosen?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_most_level_ground:
+    - description: >
+          At every point of the surface, take the dot product of the
+          directions of gravity and of the inward normal. Ground is level
+          above 0.9, within 26 degrees. Slide a cube 3 Mpc/h across over the
+          whole box, which repeats, and keep the one with the most level
+          ground. Built in apps/cosmic_web/build.py.
+    - solution:
+          value: story_sim_civilization_site
+          selected: true
+          date: '2026-12-27'
+          note: The user's method; the 0.9 cutoff is a first try.
+    - how_parent: story_sim_civilization_site
+
 story_sim_build_choice:
     - description: What the builders put on top of the land, and where.
     - how: How is what gets built on top of the geography determined?

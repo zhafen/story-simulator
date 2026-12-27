@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, label, map_coordinates
+from scipy.ndimage import gaussian_filter, label, uniform_filter, map_coordinates
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
@@ -26,8 +26,9 @@ from plot_cosmic_web import NEIGHBOURS, load  # noqa: E402
 GRID = 128  # cells along the box: one per particle on average
 HALO = 100  # times the average density: cells this dense count as halos
 SURFACE = 2.0  # times the average density: the surface of the worlds
-ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, each around the same random spot
-ZOOM_GRID, MARGIN, SEED = 96, 1.0, 1  # cells across a zoom, Mpc/h of matter taken in around it, the spot's draw
+ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
+ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
+LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
 PULL_GRID, ARROW_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
 LOG_RANGE = (-2.0, 2.0)  # log10 of times the average, as stored in the page
@@ -135,6 +136,49 @@ def gravity(field: np.ndarray, box: float) -> np.ndarray:
     return np.stack([np.fft.irfftn(1j * w * source, s=field.shape, axes=(0, 1, 2)).astype("f4") for w in waves])
 
 
+def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.ndarray, np.ndarray]:
+    """Area of the worlds' surface in each cell, and how straight into the ground gravity points there.
+
+    The second is the dot product of the directions of gravity and of the
+    inward normal: 1 straight down, 0 along the ground, below 0 off it.
+    Area comes from the crossings of the surface between neighbouring
+    cells: a patch is crossed |nx| + |ny| + |nz| times per cell face.
+
+    Components
+    ----------
+    - how: How is it judged whether people could build on a piece of ground?
+    """
+    inside = field > SURFACE
+    logs = np.log(field).astype("f4")
+    inward = np.stack([np.roll(logs, -1, a) - np.roll(logs, 1, a) for a in range(3)])
+    inward /= np.linalg.norm(inward, axis=0) + 1e-12
+    aligned = (inward * pull).sum(axis=0) / (np.linalg.norm(pull, axis=0) + 1e-30)
+    crossings = sum((inside != np.roll(inside, -1, a)).astype("f4") for a in range(3))
+    area = crossings / np.abs(inward).sum(axis=0).clip(1) * (box / len(field)) ** 2
+    return area, aligned
+
+
+def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray | None = None, within: float = 0.0) -> tuple[np.ndarray, float]:
+    """The centre of the cube `across` Mpc/h wide with the most of `amount`, over every position of the cube.
+
+    With `near`, only cubes lying inside the cube `within` wide around it.
+
+    Components
+    ----------
+    - how: How is the best place for a civilization found?
+    """
+    grid = len(amount)
+    cells = int(round(across / box * grid))
+    total = uniform_filter(amount, cells, mode="wrap") * cells**3
+    centre = (np.arange(grid) + (0.5 if cells % 2 else 0.0)) * box / grid
+    if near is not None:
+        for axis in range(3):
+            off = np.abs((centre - near[axis] + box / 2) % box - box / 2) > (within - across) / 2
+            total[tuple(off if a == axis else slice(None) for a in range(3))] = -1
+    best = np.unravel_index(total.argmax(), total.shape)
+    return centre[list(best)], float(total[best])
+
+
 def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -> dict:
     """Gravity on a lattice of points through a zoom, as bytes against the strongest pull there.
 
@@ -178,22 +222,26 @@ def main(directory: str, out: str) -> None:
         joined = largest_piece(inside)
         rows.append([round(float(power), 2), round(float(inside.mean()), 4), round(float((joined & halos).sum() / halos.sum()), 4)])
     reach = cKDTree(points, boxsize=box).query(points, k=[NEIGHBOURS], workers=-1)[0][:, 0]
-    pull = gravity(density(points, box, PULL_GRID), box)
-    worlds = np.argwhere(largest_piece(field > SURFACE))
-    for cell in np.random.default_rng(SEED).permutation(worlds):  # the first that is also inside when seen up close
-        spot = (cell + 0.5) * box / GRID
-        if zoomed(points, reach, box, spot, 3.0)[(ZOOM_GRID // 2,) * 3] > SURFACE:
-            break
-    around = reach[(np.abs((points - spot + box / 2) % box - box / 2) < 0.5).all(axis=1)]
-    print("spot", spot.round(2), "density", field[tuple(cell)].round(2), "typical blur near it, Mpc/h", np.median(around).round(3))
-    views = [{"across": box, "grid": GRID, "inside": [r[1] for r in rows], "volume": packed(np.roll(field, GRID // 2 - cell, (0, 1, 2)))}]
-    for across in ZOOMS:
-        part = zoomed(points, reach, box, spot, across)
-        views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, spot, across),
+    fine = density(points, box, PULL_GRID)
+    pull = gravity(fine, box)
+    area, aligned = level_ground(fine, pull, box)
+    good = np.where(aligned > LEVEL, area, 0)
+    place, _ = best_place(good, box, ZOOMS[1])
+    centres = [place, place, best_place(good, box, ZOOMS[2], place, ZOOMS[1])[0]]
+    for name, centre, across in zip(("8", "3", "1"), centres, ZOOMS):
+        inside = np.ix_(*[np.abs(((np.arange(PULL_GRID) + 0.5) * box / PULL_GRID - c + box / 2) % box - box / 2) < across / 2 for c in centre])
+        print(name, centre.round(2), "surface", area[inside].sum().round(1), "level", good[inside].sum().round(1), "share", (good[inside].sum() / area[inside].sum()).round(3))
+    print("whole box: surface", area.sum().round(), "level share", (good.sum() / area.sum()).round(3), "held", (area[aligned > 0].sum() / area.sum()).round(3))
+    shift = GRID // 2 - np.round(place / box * GRID).astype(int)
+    views = [{"across": box, "grid": GRID, "next": [0, 0, 0], "inside": [r[1] for r in rows], "volume": packed(np.roll(field, shift, (0, 1, 2)))}]
+    for n, across in enumerate(ZOOMS):
+        part = zoomed(points, reach, box, centres[n], across)
+        after = centres[min(n + 1, 2)]
+        views.append({"across": across, "grid": ZOOM_GRID, "volume": packed(part), "pull": pull_around(pull, box, centres[n], across),
+                      "next": (((after - centres[n] + box / 2) % box - box / 2) / across).round(4).tolist(),
                       "inside": [round(float((part > 10 ** r[0]).mean()), 4) for r in rows]})
-    print([(v["across"], v["inside"][15]) for v in views])
     data = {"range": LOG_RANGE, "common": round(most_common(field), 3),
-            "median": round(float(np.median(field)), 3), "rows": rows, "views": views}
+            "median": round(float(np.median(field)), 3), "rows": rows, "level": LEVEL, "views": views}
     print({k: v for k, v in data.items() if k in ("common", "median")})
     Path(out).write_text((HERE / "template.html").read_text().replace("/*DATA*/", json.dumps(data)))
 

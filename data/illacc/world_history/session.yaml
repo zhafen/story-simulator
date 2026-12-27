@@ -15470,20 +15470,34 @@ dolris_check_in_69:
 - event:
     duration: 0.2396
     start_time: 498.6761
+- outcome:
+    progress: complete
+    value: 'World 498.9157 s: Dolris keeps her place at the south edge, the balance
+      still in her right hand, pans level, and turns her eyes from Instes to the player.
+      Nothing is sent.'
 - pending_resolution:
     answers: '["I keep my place at the south edge and let the balance hang still in
       my right hand, pans level, while I turn my eyes from Instes to the player.\n\ncontinue:
       dolris in 9.8 s"]'
     is_checkpoint: false
     time: 498.9157
+- pending_resolution:
+    answers: '["I keep my place at the south edge and let the balance hang still in
+      my right hand, pans level, while I turn my eyes from Instes to the player.\n\ncontinue:
+      dolris in 9.8 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 498.9157
+- event_state:
+    time: 498.67609999999996
+    value: planned
 - object:
     type: event
 - description:
     time: 498.67609999999996
     value: 'dolris''s check-in 69: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 498.67609999999996
-    value: planned
+    time: 498.9157
+    value: complete
 - involved_entity: dolris
 dolris_check_in_7:
 - object:
@@ -15568,6 +15582,22 @@ dolris_check_in_7:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_70:
+- event:
+    duration: 9.8
+    start_time: 498.9157
+- object:
+    type: event
+- description:
+    time: 498.9157
+    value: 'dolris''s check-in 70: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 498.9157
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_8:
 - description:
     time: 39.0
@@ -22387,9 +22417,20 @@ instes_check_in_84:
     arrival: true
     wake: true
 instes_check_in_85:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 60.0
     start_time: 440.0
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand and keep my eyes on the player
+      across the sand.\n\n\"Constructor, as I said \u2014 a frame that holds. I''m
+      still saying it, so let me finish: the terms are the player''s to name.\"\n\ncontinue:
+      instes in 22.1 s"]'
+    is_checkpoint: false
+    time: 500.0
 - object:
     type: event
 - description:
@@ -42221,8 +42262,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -42231,8 +42272,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -42240,6 +42281,7 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 493.5213
 - world_clock: 498.91270000000003
+- world_clock: 500.0
 - world_clock: 490.3343
 - world_clock: 498.88500000000005
 - world_clock: 493.13800000000003

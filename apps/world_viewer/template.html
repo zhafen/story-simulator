@@ -355,7 +355,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  // Clear of the top bar and the chat box; a line too tall for the room between shows its start.
  const say=$('say').offsetHeight+8;to.style.scrollMarginBottom=say+'px';
  to.scrollIntoView({block:to.offsetHeight>innerHeight-$('top').offsetHeight-8-say?'start':'center'})}
-// ---------- The chat box: a line goes to the orchestrator's Claude session as a comment on this page (how: story_sim_player_chat_box_relayed).
+// ---------- The chat box: a line goes to the orchestrator's Claude session as a comment on this page (how: story_sim_player_voice_box_relayed).
 // It writes the line into the world, so the line shows above only once the page is updated.
 (()=>{const box=$('say'),to=$('sayto'),text=$('saytext'),send=$('saysend'),note=$('saynote');let comments=null,threadId=null,busy=false,ready=false,state='Connecting…';
  const people=[...new Map((D.chat||[]).filter(c=>c.who!=='player').map(c=>[c.who,c.name]))];

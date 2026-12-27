@@ -74,6 +74,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 
 ## Working assumptions (v2, fresh 1-vs-3 encounter)
 - Reaction times: TDTFB t_r = 0.1 s, player t_r = 0.05 s (all poll together at t = 0).
+- Reaction time scales with the store's cap like every other time here (set by
+  the player, 2026-12-27): t = t_0·√(E_0/E), at the same mass, with t_0 the
+  usual draw, 0.15 to 0.25 s, at the normal cap E_0 = 600 J. The player at
+  6000 J reacts in 0.047 to 0.079 s, 0.063 s on average. Those at the normal cap
+  keep the usual draw; a specialty's tenfold is not a cap and doesn't count.
 - Stores start full (player 3000 J, TDTFB 300 J); refill at P as before.
 - Steps: constant force over a step of L = 0.8 m. A step spends a chosen energy
   E_s from the store; starting at speed v0 along the step direction, it ends at

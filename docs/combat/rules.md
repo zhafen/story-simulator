@@ -206,6 +206,10 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - E is spent at the start, and the store refills meanwhile. Until T is up it
     stays where it is and can be hit, and the caster does nothing else; then it
     is there at once, crossing nothing in between.
+  - The fastest that is fully refilled on arrival spends E = P·T, so
+    T = (2·m·D²/(10·P))^(1/3). The player's standing choice (2026-12-27): with
+    80 kg and 9000 W, 1 m in 0.12 s at 1090 J, 3.5 m in 0.28 s at 2510 J, 7 m in
+    0.44 s at 3990 J; past 12.9 m it is held at the 6000 J store.
   - The charge doesn't show: others see the caster standing as before
     (provisional, for every teleporter alike).
   - What: the caster with all they hold, or one whole object they touch. Never

@@ -168,6 +168,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
 - **A character's specialty (their `magic_archetype`) does ten times the work of
   the energy they spend on it.** E spent from the store acts as 10·E in what the
   magic does. In a contest only the energy actually spent counts, not 10·E.
+  Magic applied directly to somebody else's body does only five times the work
+  (5·E), whatever the specialty.
   Not chosen: another force profile. At a fixed final energy, a force growing
   with time is slower (T = 3D/v against 2D/v), and no profile beats D/v.
 - **Teleporter: something vanishes and appears elsewhere.**

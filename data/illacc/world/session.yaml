@@ -370,6 +370,14 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
+- speech:
+    duration: 6.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 486.7897
+    text: Owzek, the shelf is quiet; the player is the one I'm waiting on. Player
+      — I'm round now. End it, or come at me where I can see you.
+    thread: main
+    type: chat
 - collision:
     body_part: back
     damage: 503.2
@@ -1524,28 +1532,63 @@ anhes_check_in_103:
 - event:
     duration: 0.2006
     start_time: 486.58910000000003
+- outcome:
+    progress: complete
+    value: 'World 486.7897 s: Anhes starts turning on the spot to face the player,
+      feet at (0, 42.42), the cord whole in his hands. Starts saying in the main thread
+      (proximity text chat, 20 m): "Owzek, the shelf is quiet; the player is the one
+      I''m waiting on. Player — I''m round now. End it, or come at me where I can
+      see you." Everyone nearby gets it when the line is done.'
 - pending_resolution:
     answers: '["I turn on the spot to face the player \u2014 feet still planted at
       (0, 42.42), cord whole in my hands, 3.4 m of reach now pointed at their back.\n\n\"Owzek,
       the shelf is quiet; the player is the one I''m waiting on. Player \u2014 I''m
-      round now. End it, or come at me where I can see you.\""]'
+      round now. End it, or come at me where I can see you.\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 486.78970000000004
+- event_state:
+    time: 486.78970000000004
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 481.47799999999995
-    value: planned
 - involved_entity: anhes
 anhes_check_in_104:
+- description:
+    time: 486.78970000000004
+    value: 'You stand at (0, 42.42) and have turned round to face north, toward the
+      player, holding the whole cord (reach 3.4 m). You have 996.8 of 1500 J binding
+      energy and a full 600 J store. The player stands at (0, 43.5), 1.1 m in front
+      of you, facing you, the cane in the right hand (reach about 1 m) and the round
+      shield on the left arm in front of the torso, which leaves the legs, the sides
+      and the back open. You see them again now, and they see you. They have been
+      saying a line in the text chat since 481.35 s. The bout is on: neither of you
+      has called a pause. The rules of magic: a specialty does ten times the work
+      of the energy spent on it, except that freezing another person, or something
+      they hold, does five. You are the preserver: you freeze one thing as it is,
+      unharmed and in place, starting at once. You have to touch it, directly or through
+      something you hold, such as the cord. Your own body stays frozen 0.53 s for
+      100 J, 0.91 s for 300 J, 1.29 s for 600 J; the player with their gear 0.36,
+      0.62, 0.88 s; the player''s shield 1.77, 3.07, 4.35 s. Anything that would change
+      a frozen thing (a hit, a push, a teleport, its own effort to move) faces a contest
+      that the freeze wins with chance E/(E + the energy against it), counting only
+      the energy spent. If the freeze wins there is no harm and no movement. It can''t
+      undo what has happened, and it can''t push a strike through a guard. While your
+      own body is frozen you can''t act. The player is a teleporter: they, with all
+      they hold, or one thing they touch, can go to any empty spot they can see, there
+      at once with nothing crossed in between, after a charge during which they stand
+      where they are and can be hit: at 600 J, 0.33 s for 2 m, 0.98 s for 6 m, 1.63
+      s for 10 m. A charge doesn''t show, so you can''t tell whether one is under
+      way. What acting in time needs, for you: a cord throw, or a swing with it, at
+      full 600 J lands 0.40 s after it starts, at 300 J 0.56 s, and only within 3.4
+      m; a 300 J hop moves you at about 2.8 m/s, a 600 J one at 4 m/s. A blow on the
+      shield does no harm. A guard in time holds with chance k_g*E_g/(k_g*E_g + k_s*E_s),
+      stiffness k times energy, guard against strike; steel is far stiffer than a
+      bare arm. You may act, wait or say something; name how much energy you use.'
 - event:
     duration: 0.2195
     start_time: 489.5669
 - object:
     type: event
-- description:
-    time: 486.67799999999994
-    value: 'anhes''s check-in 104: anhes takes in the surroundings and may act.'
 - event_state:
     time: 486.67799999999994
     value: planned
@@ -6771,6 +6814,20 @@ anhes_thread_ring:
     x: 8.0
     y: 8.0
     z: 2.0
+anhes_turn_1:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 486.7897
+- event_state:
+    time: 487.2897
+    value: complete
+- involved_entity: anhes
+- description:
+    time: 487.2897
+    value: Anhes turns round on the spot at (0, 42.42) and now faces north, toward
+      the player, 1.1 m from him.
 anhes_wait_1:
 - object:
     type: event
@@ -15745,9 +15802,18 @@ instes_check_in_88:
     value: planned
 - involved_entity: instes
 instes_check_in_89:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.2371
     start_time: 486.58910000000003
+- pending_resolution:
+    answers: '["I wait where I am, trowel resting in my hand, watching the sand. \"The
+      frame waits with the others \u2014 the player''s word settles it, not mine.\""]'
+    is_checkpoint: false
+    time: 486.82620000000003
 - object:
     type: event
 - description:
@@ -28543,6 +28609,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 481.34549999999996
+- world_clock: 486.82620000000003
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 481.47799999999995

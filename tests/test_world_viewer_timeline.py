@@ -486,3 +486,24 @@ def test_a_cast_glows_from_its_start_until_it_works_or_breaks():
         "bob_teleport_1": event("bob", 1.0, 1.0),
     }
     assert sorted(casting("ann", history)) == [[1.0, 1.5], [3.0, 3.5], [6.0, 7.0], [10.0, 10.2]]
+
+
+def test_a_reference_time_leaves_out_what_came_before(tmp_path):
+    from build_world_viewer import encounter_since, history_since, reference_time
+
+    assert reference_time(tmp_path) is None
+    (tmp_path / "viewer.yaml").write_text("world_viewer:\n- config: {key: reference_time, value: '5.0'}\n")
+    assert reference_time(tmp_path) == 5.0
+    at = lambda t, x: {"position": {"time": t, "x": x}}
+    history = {
+        "ann": [{"object": {"type": "god"}}, at(1.0, 0), at(4.0, 1), at(6.0, 2), {"speech": {"start_time": 2.0, "text": "Hm"}}],
+        "old": [{"event": {"start_time": 1.0, "duration": 2.0}}, {"outcome": {"value": "over"}}],
+        "ongoing": [{"event": {"start_time": 4.0, "duration": 2.0}}],
+        "new": [{"event": {"start_time": 5.0, "duration": 0.0}}],
+    }
+    kept = history_since(history, 5.0, ["position"])
+    assert kept["ann"] == [{"object": {"type": "god"}}, at(4.0, 1), at(6.0, 2)] and set(kept) == {"ann", "ongoing", "new"}
+    fighter = {"track": [[1, 0, 0, 0, 0, 0], [4, 0, 0, 0, 0, 0], [6, 2, 4, 0, 0, 0]], "energy": [[1, 9, 9], [3, 5, 9]], "casts": [[1, 2], [4, 6]]}
+    enc = encounter_since({"start": 0.0, "end": 6.0, "fighters": [fighter], "checks": [{"t": 1}, {"t": 5.5}], "hits": [{"t": 2}]}, 5.0)
+    assert enc["fighters"][0] == {"track": [[5.0, 1, 2, 0, 0, 0], [6, 2, 4, 0, 0, 0]], "energy": [[5.0, 5, 9]], "casts": [[5.0, 6]]}
+    assert (enc["start"], enc["checks"], enc["hits"]) == (5.0, [{"t": 5.5}], [])

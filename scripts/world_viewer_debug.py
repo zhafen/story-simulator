@@ -31,19 +31,23 @@ from world_viewer_timeline import kept_from_player
 LIMIT = 40
 
 
-def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, int], limit: int = LIMIT) -> dict | None:
+def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, int], limit: int = LIMIT, since: float | None = None) -> dict | None:
     """Return the Debug tab's data, or None if the save has no debug log.
 
     `history` is every history row by entity, in file order, and `index`
     the place in the page of each, by the row's id(). ``steps`` holds the
     newest `limit` events, newest first, ``total`` how many the log has,
     and ``summary`` the times of every span in the log by kind and name.
+    `since` leaves out what ran before the world first reached that time.
 
     Components
     ----------
     - how: How are the times and the rows written put together for the page?
     """
     records = read_log(save_dir)
+    if since is not None:
+        first = min((r["start"] for r in records if (r.get("world_time") or 0) >= since), default="~")
+        records = [r for r in records if r["start"] >= first]
     if not records:
         return None
     nodes = nest(records)

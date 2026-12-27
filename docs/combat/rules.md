@@ -177,7 +177,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   t = √(2E/m)/g, the time a launch with that energy rises against gravity
   (2026-12-27, `contest.hold_time`): 50 J in the shield and its arm (7.05 kg)
   lasts 0.38 s. Up to then all of it counts, afterwards none, until more is
-  spent (provisional: whether it fades along the way is still open).
+  spent (settled 2026-12-27: it doesn't fade along the way).
 - Another's action is judged by eye, not known (2026-12-27,
   `contest.estimate`). An observer sees at once that it has started, whose it is
   and roughly what it aims at; its energy E and the time left t come as

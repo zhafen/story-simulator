@@ -14333,30 +14333,30 @@ enemy_1:
 
       .........kkkkk......'
     time: 637.7555
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.8737
 - mass:
     time: 633.171
     value: 75.0
-- position:
-    time: 637.7555
-    x: 4.0
-    y: 43.0
-    z: 1.0
-- character_energy:
-    binding: 1500.0
-    store: 175.0
-    time: 638.207
 - dimensions:
     time: 633.171
     x: 0.45
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- velocity:
-    time: 637.7555
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 638.207
+    x: 3.9965
+    y: 42.9948
+    z: 1.0
 - magic_archetype: allsides_archetype_mover
+- velocity:
+    time: 638.207
+    x: -0.0359
+    y: -0.0539
+    z: 0.0
 enemy_1_ball_1:
 - object:
     type: object
@@ -14364,21 +14364,11 @@ enemy_1_ball_1:
 - mass:
     time: 637.7555
     value: 1.0
-- position:
-    time: 638.1405
-    x: 0.1357
-    y: 37.181
-    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- velocity:
-    time: 638.1405
-    x: 13.4506
-    y: 17.9373
-    z: 0.0
 - collision:
     body_part: side
     damage: 0.0
@@ -14388,6 +14378,16 @@ enemy_1_ball_1:
     x: 0.1357
     y: 37.15
     z: 1.4
+- position:
+    time: 638.3486
+    x: 0.02
+    y: 36.31
+    z: 1.4
+- velocity:
+    time: 638.3486
+    x: -25.6079
+    y: -48.4173
+    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -14418,6 +14418,22 @@ enemy_1_ball_1_flight_1:
 - description:
     time: 637.957
     value: A steel ball of enemy_1's flies at the player's spot, (0, 37).
+enemy_1_ball_1_flight_2:
+- object:
+    type: event
+- event:
+    duration: 0.1416
+    start_time: 638.207
+- event_state:
+    time: 638.207
+    value: planned
+- involved_entity: enemy_1
+- involved_entity: enemy_1_ball_1
+- involved_entity: player
+- description:
+    time: 638.207
+    value: A steel ball of enemy_1's stops in the air and flies back at the player,
+      at (0.02, 36.31).
 enemy_1_ball_2:
 - object:
     type: object
@@ -14446,6 +14462,10 @@ enemy_1_ball_2:
 enemy_1_ball_2_coast_1:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.241
 - event:
     duration: 0.0921
     start_time: 638.1489
@@ -14511,17 +14531,41 @@ enemy_1_check_in_1:
 - check_in_attention:
     wake: true
 enemy_1_check_in_2:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_2 enemy_3 player
+    speech_only: false
+- description:
+    time: 638.1575
+    value: 'Five steel balls have just hit the player in the chest, your ball 1 among
+      them, and knocked them back: they slide south at 5.4 m/s, 7.5 m from you. The
+      player still glows, casting a spell. Your ball 1 bounced off and flies back
+      toward you at 22 m/s; stopping it takes 25 J. Your ball 2 missed and flies on
+      away from you, south, at 77 m/s; stopping it takes 300 J. You are taking the
+      step you began, toward the player.'
 - event:
     duration: 0.25
     start_time: 637.957
+- outcome:
+    progress: complete
+    value: 'World 638.207 s: enemy_1 stops its ball 1, which was flying back at 22.4
+      m/s, with 25 J, and flings it with 150 J at (0.02, 36.31), where the player
+      would have slid by then. One even push does both: the ball stops 0.46 m further
+      on at world 638.2481 s and gets there at 638.3486 s, 2.75 m. Ball 2 flies on,
+      since the store has nothing left to stop it with. Store 175 -> 0 J. It keeps
+      on with its step, and glows until the ball gets there.'
+- pending_resolution:
+    answers: '["Stop ball 1 (25 J) and fling it at where the player will be in 0.11
+      s (x 0.02, y 36.31) with 150 J, and stop ball 2 (300 J) since the store holds
+      only 175 J total \u2014 so instead spend 25 J stopping ball 1 and 150 J sending
+      it there.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 638.207
+- event_state:
+    time: 638.207
+    value: complete
 - object:
     type: event
-- description:
-    time: 637.957
-    value: 'enemy_1''s check-in 2: enemy_1 takes in the surroundings and may act.'
-- event_state:
-    time: 637.957
-    value: planned
 - involved_entity: enemy_1
 - check_in_attention:
     arrival: true
@@ -15344,9 +15388,9 @@ enemy_3_ball_1:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1575
-    x: 0.0
-    y: 37.0
+    time: 638.155
+    x: -0.0793
+    y: 37.1748
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -15354,26 +15398,43 @@ enemy_3_ball_1:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1575
-    x: 39.3314
-    y: -66.7311
+    time: 638.155
+    x: -12.3388
+    y: 14.965
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2921.2
+    other: player
+    time: 638.155
+    x: -0.0793
+    y: 37.1438
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_3_ball_1_flight_1:
+- event_state:
+    time: 638.155
+    value: complete
 - object:
     type: event
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 638.1575
 - event:
     duration: 0.1865
     start_time: 637.971
-- event_state:
-    time: 637.971
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.155 s: the ball hits the player''s chest, moving with 2921 J
+      (enemy_3 spent 300 J), and flies back at 19.4 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2430
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.703: it goes
+      on.'
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_1
 - involved_entity: player
@@ -15388,9 +15449,9 @@ enemy_3_ball_2:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1575
-    x: 0.0
-    y: 37.0
+    time: 638.155
+    x: -0.1309
+    y: 37.1404
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -15398,22 +15459,39 @@ enemy_3_ball_2:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1575
-    x: 46.4705
-    y: -61.9717
+    time: 638.155
+    x: -13.5832
+    y: 12.2767
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2921.2
+    other: player
+    time: 638.155
+    x: -0.1309
+    y: 37.1094
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_3_ball_2_flight_1:
+- event_state:
+    time: 638.155
+    value: complete
 - object:
     type: event
 - event:
     duration: 0.1865
     start_time: 637.971
-- event_state:
-    time: 637.971
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.155 s: the ball hits the player''s chest, moving with 2921 J
+      (enemy_3 spent 300 J), and flies back at 18.3 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2371
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.591: it goes
+      on.'
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -31081,15 +31159,6 @@ player:
     min: 0.0474
     time: '637.7555'
 - collision:
-    body_part: chest
-    damage: 2525.3
-    energy: 2916.0
-    other: enemy_2_ball_1
-    time: 638.1537
-    x: 0.031
-    y: 37.137
-    z: 1.4
-- collision:
     body_part: shield
     damage: 0.0
     energy: 400.0
@@ -31099,6 +31168,15 @@ player:
     y: 42.2
     z: 1.1
 - collision:
+    body_part: chest
+    damage: 2525.3
+    energy: 2916.0
+    other: enemy_2_ball_1
+    time: 638.1537
+    x: 0.031
+    y: 37.137
+    z: 1.4
+- collision:
     body_part: cane
     damage: 0.0
     energy: 600.0
@@ -31107,6 +31185,15 @@ player:
     x: 0.0
     y: 42.42
     z: 1.2
+- collision:
+    body_part: chest
+    damage: 2430.3
+    energy: 2921.2
+    other: enemy_3_ball_1
+    time: 638.155
+    x: -0.0793
+    y: 37.1438
+    z: 1.4
 - collision:
     body_part: chest
     damage: 2586.0
@@ -31230,20 +31317,29 @@ player:
     x: -0.031
     y: 37.137
     z: 1.4
+- collision:
+    body_part: chest
+    damage: 2371.2
+    energy: 2921.2
+    other: enemy_3_ball_2
+    time: 638.155
+    x: -0.1309
+    y: 37.1094
+    z: 1.4
 - position:
-    time: 638.1537
-    x: -0.0097
-    y: 36.987
+    time: 638.155
+    x: -0.0107
+    y: 36.9825
     z: 1.0
 - velocity:
-    time: 638.1537
-    x: -0.7148
-    y: -3.4002
+    time: 638.155
+    x: 0.6676
+    y: -5.3282
     z: 0.0
 - character_energy:
-    binding: 7437.2
-    store: 5133.8
-    time: 638.1537
+    binding: 2635.7
+    store: 6000.0
+    time: 638.25
 - collision:
     body_part: cane
     damage: 0.0
@@ -37961,6 +38057,7 @@ simulation_clock:
 - world_clock: 616.7278
 - world_clock: 606.0500000000002
 - world_clock: 625.3969
+- world_clock: 638.241
 - world_clock: 485.47799999999995
 - world_clock: 579.8970000000002
 - world_clock: 495.2836
@@ -37985,6 +38082,7 @@ simulation_clock:
 - world_clock: 494.0856
 - world_clock: 637.9707
 - world_clock: 503.285
+- world_clock: 638.207
 - world_clock: 481.5072
 - world_clock: 623.6328
 - world_clock: 627.2905

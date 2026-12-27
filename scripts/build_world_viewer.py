@@ -628,6 +628,71 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             "hits": [hits[k] for k in sorted(hits)]}
 
 
+def reference_time(save_dir: Path) -> float | None:
+    """Return the world time the page starts from: the `reference_time` config row in save_dir/viewer.yaml, or None for all of it.
+
+    Components
+    ----------
+    - how: How is the earliest moment the viewer shows chosen?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    f = Path(save_dir) / "viewer.yaml"
+    rows = (load_yaml(f) or {}).get("world_viewer", []) if f.is_file() else []
+    values = [r["config"]["value"] for r in rows if (r.get("config") or {}).get("key") == "reference_time"]
+    return float(values[-1]) if values else None
+
+
+def encounter_since(enc: dict, ref: float) -> dict:
+    """Return the encounter begun at `ref`: everyone enters where they were then, and its clock counts from there.
+
+    Components
+    ----------
+    - how: How does the replay begin partway through an encounter?
+    - how_parent: scripts.build_world_viewer.reference_time
+    """
+    ref = max(enc["start"], ref)
+
+    def latest(rows: list[list], walk: bool = False) -> list[list]:
+        rows = rows[max((i for i, r in enumerate(rows) if r[0] <= ref), default=0):]
+        if not rows or rows[0][0] >= ref:
+            return rows
+        first = [ref, *rows[0][1:]]
+        if walk and len(rows) > 1:  # between two places the page walks a fighter evenly
+            u = (ref - rows[0][0]) / (rows[1][0] - rows[0][0])
+            first[1:3] = [a + (b - a) * u for a, b in zip(rows[0][1:3], rows[1][1:3])]
+        return [first, *rows[1:]]
+
+    fighters = [f | {"track": latest(f["track"], True), "energy": latest(f["energy"]), "casts": [[max(a, ref), b] for a, b in f["casts"] if b > ref]}
+                for f in enc["fighters"]]
+    return enc | {"start": ref, "end": max(enc["end"], ref), "fighters": fighters,
+                  "checks": [c for c in enc["checks"] if c["t"] >= ref], "hits": [h for h in enc["hits"] if h["t"] >= ref]}
+
+
+def history_since(history: dict[str, list[dict]], ref: float, current: list[str]) -> dict[str, list[dict]]:
+    """Return the rows from `ref` on, with what still held then: untimed rows, and the latest earlier row of each `current` type.
+
+    Events over before `ref` go entirely, with their outcomes.
+
+    Components
+    ----------
+    - how: What does the viewer still know of the time before its first moment?
+    - how_parent: scripts.build_world_viewer.reference_time
+    """
+    when = lambda c, v: (v.get("start_time") if c in ("speech", "event") else v.get("time")) if isinstance(v, dict) else None
+    out = {}
+    for alias, rows in history.items():
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        if ev and float(ev[-1]["start_time"]) < ref and float(ev[-1]["start_time"]) + float(ev[-1].get("duration") or 0) <= ref + 1e-6:
+            continue
+        before = {}  # each current-value type's latest row before ref
+        for r in rows:
+            for c, v in r.items():
+                if (t := when(c, v)) is not None and float(t) <= ref and c in current and float(t) >= float(when(c, before[c][c]) if c in before else t):
+                    before[c] = r
+        out[alias] = [r for r in rows if all((t := when(c, v)) is None or float(t) >= ref or c == "event" or before.get(c) is r for c, v in r.items())]
+    return out
+
+
 def energy_rows(history: dict[str, list[dict]]) -> dict[str, list[list]]:
     """Return each entity's `character_energy` rows as [time, store, binding, capacity], sorted on time.
 
@@ -893,6 +958,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0)
+    ref = reference_time(save_dir)
+    if enc and ref is not None:
+        enc = encounter_since(enc, ref)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
@@ -938,10 +1006,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
             "energy": energy_rows(kept), "equipment": equipment_rows(kept),
-            "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc)}
+            "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc, ref)}
 
 
-def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -> dict:
+def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, ref: float | None = None) -> dict:
     """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the current-value types and the debug log.
 
     Every line is in one thread, the encounter's ground ("Sparring ground"),
@@ -950,6 +1018,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     only when the player sends or receives them (player_view). Retracted
     lines, events and rows are carried too, marked, for the page to grey
     out; they set no key time and are no part of the state at any time.
+    With `ref`, nothing from before that time shows (history_since).
 
     Components
     ----------
@@ -960,12 +1029,16 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     now = world_now(raw)
     history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in happened(part, now).items()}
                      for part in split_retracted(raw, save_dir))
+    collapse = current_value_types(raw_rows(save_dir / "world"), history)
+    if ref is not None:
+        history, gone = history_since(history, ref, collapse), history_since(gone, ref, [])
     places = {id(r): i for i, r in enumerate(r for part in (history, gone) for rs in part.values() for r in rs)}  # as registry_log lists them
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
     speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in ("god", "player") and a in names}
-    chat = player_view(chat_lines(history, world, speakers, start), speakers)
+    spoke = ref is None or any("speech" in r for rs in history.values() for r in rs)
+    chat = player_view(chat_lines(history, world, speakers, start), speakers) if spoke else []
     said = {a: spoken for a, rs in gone.items() if (spoken := [r for r in rs if "speech" in r])}
     taken_back = player_view(chat_lines(said, world, speakers, start), speakers) if said else []
     keys = {round(float(v["time"]), 4) for rs in history.values() for r in rs for v in r.values() if isinstance(v, dict) and v.get("time") is not None}
@@ -987,10 +1060,12 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     keys |= {round(e["t"] + e["dur"], 4) for e in events if not e.get("retracted") and e["t"] + e["dur"] <= last}
     if now is not None:  # the slider ends where the world has got to
         keys = {k for k in keys if k < now} | {round(now, 4)}
+    if ref is not None:
+        keys = {k for k in keys if k > ref} | {round(ref, 4)}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, places),
-            "collapse": current_value_types(raw_rows(save_dir / "world"), history)}
+            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, places, since=ref),
+            "collapse": collapse}
 
 
 def parse_art(specs: list[str]) -> dict[str, tuple[Path, int, int]]:

@@ -11864,19 +11864,23 @@ dolris_check_in_79:
 - event:
     duration: 0.2498
     start_time: 511.9676
+- outcome:
+    progress: complete
+    value: 'World 512.2174 s: Dolris stays still at the south edge, balance loose
+      in her right hand, and watches the sand. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay still at the south edge, balance loose in my right hand, and
-      watch the sand.\n\ncontinue: dolris in 20.7 s"]'
+      watch the sand.\n\ncontinue: dolris in 20.7 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 512.2174
+- event_state:
+    time: 512.2174
+    value: complete
 - object:
     type: event
 - description:
     time: 509.7781
     value: 'dolris''s check-in 79: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 509.7781
-    value: planned
 - involved_entity: dolris
 dolris_check_in_8:
 - object:
@@ -11995,6 +11999,22 @@ dolris_check_in_8:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_80:
+- event:
+    duration: 20.7
+    start_time: 512.2174
+- object:
+    type: event
+- description:
+    time: 512.2174
+    value: 'dolris''s check-in 80: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 512.2174
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_9:
 - object:
     type: event
@@ -13431,14 +13451,39 @@ instes_check_in_103:
     value: 'instes''s check-in 103: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_104:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- description:
+    time: 512.2174
+    value: 'Instes has just finished her last message. The player has given her the
+      bout at 511.9676 s and set its terms: "you and I will face off in combat. The
+      first time your binding energy is drained you will be duplicated and teleported
+      to the edge of the sparring ground, with both new copies ready to fight and
+      sharing a consciousness and a poll time. Each time your binding energy is depleted
+      the process will repeat, until I am overwhelmed or we cannot continue. I will
+      start with 10x my current energy caps and power." There are no penalties for
+      losing or winning. The player is waiting for her answer.'
 - event:
     duration: 9.85
     start_time: 512.213
+- pending_resolution:
+    answers: '["Instes tightens her grip on the trowel and steps forward from the
+      south edge, out onto the sand.\n\n\"Terms accepted. Then I build live. The first
+      beam goes down where you stand \u2014 a beam that eats the old ground it rises
+      from, so nothing is lost, only moved. When it''s gnawed down to nothing at a
+      joint, it''s already a new beam somewhere else. That''s the frame: it won''t
+      hold still for you to break.\"\n\nShe crouches, laying the trowel flat against
+      the ground.\n\n\"Ten times your cap is a lot of energy to eat through. I''ll
+      start with the beams closest to your feet, and I''ll keep raising them where
+      you step. When a copy falls, it falls to the edge and starts again \u2014 so
+      tell me plain: do the copies come back in at once, or do they wait for a poll?
+      I''ll build around whatever answer you give.\"\n\ncontinue: instes in 4 s"]'
+    is_checkpoint: false
+    time: 522.063
 - object:
     type: event
-- description:
-    time: 512.213
-    value: 'instes''s check-in 104: instes takes in the surroundings and may act.'
 - event_state:
     time: 512.213
     value: planned
@@ -31287,8 +31332,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31298,8 +31343,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -31358,6 +31403,7 @@ simulation_clock:
 - world_clock: 490.4595
 - world_clock: 497.5223
 - world_clock: 495.1223
+- world_clock: 522.063
 - world_clock: 494.07059999999996
 - world_clock: 494.2119
 - world_clock: 495.3068

@@ -19816,11 +19816,48 @@ instes:
 - name_source:
     language: English
     word: termites
+instes_beam_1:
+- object:
+    type: object
+- made_of: hardwood
+- mass:
+    time: 616.4945
+    value: 3.5
+- dimensions:
+    time: 616.4945
+    x: 0.05
+    y: 0.05
+    z: 0.01
+- dimensions:
+    time: 616.6618
+    x: 0.05
+    y: 0.05
+    z: 2.0
+- position:
+    time: 616.4945
+    x: 0.0
+    y: 33.5
+    z: 0.0
+- description:
+    time: 616.4945
+    value: A pale hardwood beam, 5 cm by 5 cm and 2 m tall, 3.5 kg, standing upright
+      in the ground at the south point of the lime ring. Raised by Instes; it stays
+      until she takes it down.
 instes_beam_1_rise:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 616.4945 s: a hardwood beam comes up out of the packed earth at
+      the south point of the lime ring, (0, 33.5), and grows straight up, 5 cm by
+      5 cm, to its full 2 m at world 616.6618 s. It is aimed at nobody and touches
+      nobody; grown, it stands still and solid until Instes takes it down.'
 - pending_resolution:
     answers: '[]'
+    is_checkpoint: false
+    time: 616.4945
+- pending_resolution:
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 616.4945
 - event:
@@ -19829,10 +19866,28 @@ instes_beam_1_rise:
 - event_state:
     time: 615.8717
     value: planned
+- event_state:
+    time: 616.4945
+    value: complete
 - involved_entity: instes
 - description:
     time: 615.8717
     value: Instes stands on the south of the ring with the trowel lifted.
+instes_beam_1_up:
+- object:
+    type: event
+- event:
+    duration: 0.1673
+    start_time: 616.4945
+- event_state:
+    time: 616.6618
+    value: complete
+- involved_entity: instes
+- involved_entity: instes_beam_1
+- description:
+    time: 616.4945
+    value: A pale wooden beam came up out of the ground at the south point of the
+      lime ring, at (0, 33.5), and stands there, 2 m tall. It touched nobody.
 instes_check_in_1:
 - object:
     type: event

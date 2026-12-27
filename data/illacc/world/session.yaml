@@ -2084,9 +2084,22 @@ anhes_check_in_113:
     arrival: true
     wake: true
 anhes_check_in_114:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 0.1849
     start_time: 495.1222
+- pending_resolution:
+    answers: '["I straighten from the blow, one hand pressed to my chest, and let
+      the cord in my other hand fall slack. My feet stay planted where the slide left
+      me.\n\n\"The player calls it paid, and I hold the cord whole \u2014 I''ll not
+      swing it again. Bring the thread back to me, and the bout is closed cleanly,
+      no entry left dangling.\"\n\nI open my hand toward them, cord dangling from
+      my fingers.\n\ncontinue: anhes in 2.3 s"]'
+    is_checkpoint: false
+    time: 495.30710000000005
 - object:
     type: event
 - description:
@@ -16819,22 +16832,42 @@ instes_check_in_96:
 - event:
     duration: 0.1845
     start_time: 495.1223
+- outcome:
+    progress: complete
+    value: 'World 495.3068 s: Instes stays at the south edge, trowel loose in her
+      right hand, and watches the sand settle. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, trowel loose in my right hand,
       and watch the sand settle. The player has called it, so I count it with them.\n\ncontinue:
-      instes in 3.4 s"]'
+      instes in 3.4 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 495.3068
+- event_state:
+    time: 495.3068
+    value: complete
 - object:
     type: event
 - description:
     time: 495.1223
     value: 'instes''s check-in 96: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_97:
+- event:
+    duration: 3.4
+    start_time: 495.3068
+- object:
+    type: event
+- description:
+    time: 495.3068
+    value: 'instes''s check-in 97: instes takes in the surroundings and may act.'
 - event_state:
-    time: 495.1223
+    time: 495.3068
     value: planned
 - involved_entity: instes
 - check_in_attention:
+    arrival: true
     wake: true
 instes_mixing_trough:
 - object:
@@ -30070,8 +30103,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30080,8 +30113,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -30119,6 +30152,7 @@ simulation_clock:
 - world_clock: 494.07059999999996
 - world_clock: 494.2119
 - world_clock: 495.3068
+- world_clock: 495.30710000000005
 - world_clock: 493.68989999999997
 - world_clock: 326.81479999999993
 - world_clock: 325.6207

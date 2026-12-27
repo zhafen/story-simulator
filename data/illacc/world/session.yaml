@@ -453,6 +453,15 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 328.1827
+    text: Instes — the bout is not done yet; the cord stays whole in my hand. Held,
+      and noted. I am stopped at the lip, not over it. Step back a pace and we begin
+      again from the ground — no more reach from me, I will hold my ground and answer
+      you.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 327.7736
     text: Instes — noted, the whole cord when the bout is done. Player — I'm braking,
       not swinging; give me your wrist or let us step apart and start clean.
@@ -525,11 +534,6 @@ anhes:
     x: 0.0
     y: 43.309
     z: 1.1
-- position:
-    time: 328.0741
-    x: 0.0
-    y: 46.4964
-    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.6044
@@ -539,15 +543,6 @@ anhes:
       old beams go to Instes and the reason goes to the How Tree.'
     thread: main
     type: chat
-- velocity:
-    time: 328.0741
-    x: 0.0
-    y: 1.81
-    z: 0.0
-- character_energy:
-    binding: 510.3
-    store: 600.0
-    time: 328.0741
 - speech:
     heard_by: player owzek
     start_time: 304.2656
@@ -555,6 +550,11 @@ anhes:
       — I will not need you to step in.
     thread: main
     type: chat
+- position:
+    time: 328.2332
+    x: 0.0
+    y: 46.7764
+    z: 0.0
 - speech:
     heard_by: player owzek dolris instes
     start_time: 264.7785
@@ -569,6 +569,15 @@ anhes:
       so am I. Whenever you would have us begin, say the word and I will throw.
     thread: main
     type: chat
+- velocity:
+    time: 328.2332
+    x: 0.0
+    y: 1.49
+    z: 0.0
+- character_energy:
+    binding: 510.3
+    store: 522.5
+    time: 328.2332
 - speech:
     heard_by: player owzek
     start_time: 291.4971
@@ -4301,6 +4310,10 @@ anhes_check_in_61:
       push, strike, grab, trip, dodge, or anything else you can think of; say how
       much energy goes into each, and what you say, if anything.'
 anhes_check_in_62:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - description:
     time: 328.0741
     value: 'It is world 328.183 s. Your 20 J reach for the player''s cane wrist slipped
@@ -4326,10 +4339,46 @@ anhes_check_in_62:
 - event:
     duration: 0.1948
     start_time: 327.98789999999997
+- outcome:
+    progress: complete
+    value: 'World 328.1827 s, at (0, 46.693): Anhes plants his feet and brakes with
+      123 J, enough to stop dead. He slides the last 0.26 m evenly, 1.81 m/s to nothing,
+      and comes to rest at the lip, (0, 46.95), at world 328.470 s, the edge at his
+      heels. His right hand closes on the slack loop. Store 600 -> 477 J, refilling
+      at 900 W. He sends in the main thread (proximity text chat, 20 m): "Instes —
+      the bout is not done yet; the cord stays whole in my hand. Held, and noted.
+      I am stopped at the lip, not over it. Step back a pace and we begin again from
+      the ground — no more reach from me, I will hold my ground and answer you." It
+      is received by everyone at the ground.'
+- pending_resolution:
+    answers: '["My feet plant hard and slide to a dead stop at the lip, the edge of
+      the ground at my heels. My right hand closes the slack loop, sore but holding
+      it.\n\n\"Instes \u2014 the bout is not done yet; the cord stays whole in my
+      hand. Held, and noted.\"\n\nMy eyes stay on the player. \"I am stopped at the
+      lip, not over it. Step back a pace and we begin again from the ground \u2014
+      no more reach from me, I will hold my ground and answer you.\"\n\ncontinue:
+      anhes", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 328.18269999999995
+- event_state:
+    time: 328.18269999999995
+    value: complete
 - object:
     type: event
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_63:
+- event:
+    duration: 0.1577
+    start_time: 328.18269999999995
+- object:
+    type: event
+- description:
+    time: 328.18269999999995
+    value: 'anhes''s check-in 63: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 327.98789999999997
+    time: 328.18269999999995
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -11800,6 +11849,23 @@ instes_check_in_56:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_57:
+- event:
+    duration: 0.1794
+    start_time: 328.18269999999995
+- object:
+    type: event
+- description:
+    time: 328.18269999999995
+    value: 'instes''s check-in 57: instes takes in the surroundings and may act.'
+- event_state:
+    time: 328.18269999999995
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    heard_through: 328.1827
+    wake: true
+    woken_by_speech: true
 instes_check_in_6:
 - object:
     type: event
@@ -18145,6 +18211,15 @@ player:
     x: 0.0
     y: 43.934
     z: 1.05
+- position:
+    time: 328.2332
+    x: 0.0
+    y: 46.2302
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 287.9
+    time: 328.2332
 - collision:
     body_part: shield
     damage: 0.0
@@ -18154,15 +18229,6 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
-- position:
-    time: 328.0741
-    x: 0.0
-    y: 46.0409
-    z: 1.0
-- character_energy:
-    binding: 1237.97
-    store: 144.8
-    time: 328.0741
 - collision:
     body_part: shield
     damage: 0.0
@@ -23036,17 +23102,43 @@ player_check_in_78:
 - event:
     duration: 0.17
     start_time: 327.91319999999985
+- outcome:
+    progress: complete
+    value: 'World 328.083 s, at (0, 46.051): the player lets themselves slide on north
+      at 1.19 m/s and spends nothing, saving up energy. Store 153 J, refilling at
+      900 W. Anhes is 0.46 m ahead.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I keep moving as I am and save up as much energy as possible.", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 328.08319999999986
+- event_state:
+    time: 328.08319999999986
+    value: complete
 - object:
     type: event
 - description:
     time: 327.91319999999985
     value: 'player''s check-in 78: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_79:
+- event:
+    duration: 0.15
+    start_time: 328.08319999999986
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 328.23319999999984
+- object:
+    type: event
+- description:
+    time: 328.08319999999986
+    value: 'player''s check-in 79: player takes in the surroundings and may act.'
 - event_state:
-    time: 327.91319999999985
+    time: 328.08319999999986
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -23382,10 +23474,12 @@ simulation_clock:
 - world_clock: 325.9807
 - world_clock: 326.50079999999997
 - world_clock: 327.91319999999985
+- world_clock: 328.23319999999984
 - world_clock: 327.76319999999987
 - world_clock: 325.5181
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
+- world_clock: 328.18269999999995
 - world_clock: 326.9180999999999
 - world_clock: 324.5331
 - world_clock: 324.32079999999996

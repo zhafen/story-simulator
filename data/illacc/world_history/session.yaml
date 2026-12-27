@@ -18241,9 +18241,18 @@ instes_check_in_102:
     arrival: true
     wake: true
 instes_check_in_103:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.2454
     start_time: 511.9676
+- pending_resolution:
+    answers: '["I turn the trowel once in my hand and look up toward the sand.\n\ncontinue:
+      instes in 9.8 s"]'
+    is_checkpoint: false
+    time: 512.213
 - object:
     type: event
 - description:
@@ -26113,21 +26122,50 @@ owzek_check_in_107:
 - event:
     duration: 0.2063
     start_time: 511.9676
+- outcome:
+    progress: complete
+    value: 'World 512.1739 s: Owzek shifts the red ledger under the left arm and marks
+      the player''s terms on the page as they are named. Nothing is sent.'
 - pending_resolution:
     answers: '["I shift the red ledger under my left arm and set the brass stylus
       to the page, marking the terms as the player names them.\n\ncontinue: owzek
       in 2.0 s"]'
     is_checkpoint: false
     time: 512.1739
+- pending_resolution:
+    answers: '["I shift the red ledger under my left arm and set the brass stylus
+      to the page, marking the terms as the player names them.\n\ncontinue: owzek
+      in 2.0 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 512.1739
+- event_state:
+    time: 509.7781
+    value: planned
 - object:
     type: event
 - description:
     time: 509.7781
     value: 'owzek''s check-in 107: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 509.7781
+    time: 512.1739
+    value: complete
+- involved_entity: owzek
+owzek_check_in_108:
+- event:
+    duration: 20.0
+    start_time: 512.1739
+- object:
+    type: event
+- description:
+    time: 512.1739
+    value: 'owzek''s check-in 108: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 512.1739
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_11:
 - object:
     type: event
@@ -42966,8 +43004,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -42977,8 +43015,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -42987,6 +43025,7 @@ simulation_clock:
 - world_clock: 494.981
 - world_clock: 498.67609999999996
 - world_clock: 493.5213
+- world_clock: 512.213
 - world_clock: 498.91270000000003
 - world_clock: 500.0
 - world_clock: 490.3343

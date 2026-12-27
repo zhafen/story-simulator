@@ -200,6 +200,20 @@ story_sim_build_ground:
           value: How do we determine the underlying geography that they are building?
           status: open
 
+story_sim_cosmic_framework:
+    - description: >
+          The world stands on the dark matter distribution of a real
+          cosmological simulation at redshift 0, which is then converted into
+          worlds. First snapshot is OWLS snapshot_033 from the yt sample data,
+          25 Mpc/h across with 128^3 dark matter particles, plotted in
+          docs/images/cosmic_web_z0.png.
+    - solution:
+          value: story_sim_build_ground
+          selected: true
+          date: '2026-12-27'
+          note: Given by the user. How it is converted into worlds is open.
+    - how_parent: story_sim_build_ground
+
 story_sim_build_choice:
     - description: What the builders put on top of the land, and where.
     - how: How is what gets built on top of the geography determined?

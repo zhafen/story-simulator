@@ -15418,6 +15418,19 @@ dolris_check_in_68:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_69:
+- event:
+    duration: 0.2396
+    start_time: 498.6761
+- object:
+    type: event
+- description:
+    time: 498.67609999999996
+    value: 'dolris''s check-in 69: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 498.67609999999996
+    value: planned
+- involved_entity: dolris
 dolris_check_in_7:
 - object:
     type: event
@@ -16298,6 +16311,18 @@ instes:
     heard_by: player owzek anhes dolris instes
     start_time: 481.5197
     text: End it or come round, player — the sand is no place for a frame left open.
+    thread: main
+    type: chat
+- speech:
+    duration: 23.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 498.6761
+    text: 'I''m interested — the constructor, and it''s not idle curiosity. To face
+      many at once you don''t need a bigger blow, you need a frame that holds: beams
+      raised across the ground ahead of their feet, eaten and rebuilt mid-swing, so
+      what answers one is already gone when the second comes. Set the beams where
+      they must step and they trip their own charge. Name the terms — how many foes,
+      where, and what you''ll let me build from — and I''ll build for it.'
     thread: main
     type: chat
 - speech:
@@ -17646,6 +17671,9 @@ instes_check_in_100:
 - event:
     duration: 1.0
     start_time: 497.6911
+- event_state:
+    time: 497.6911
+    value: planned
 - object:
     type: event
 - description:
@@ -17656,7 +17684,23 @@ instes_check_in_100:
       And remind me what magic archetypes you chose." Instes hears it as asked of
       her.'
 - event_state:
-    time: 497.6911
+    time: 498.67609999999996
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_101:
+- event:
+    duration: 25.0
+    start_time: 498.67609999999996
+- object:
+    type: event
+- description:
+    time: 498.67609999999996
+    value: 'instes''s check-in 101: instes takes in the surroundings and may act.'
+- event_state:
+    time: 498.67609999999996
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -22683,6 +22727,11 @@ instes_check_in_94:
 - event:
     duration: 5.4
     start_time: 493.2761
+- outcome:
+    progress: complete
+    value: 'World 498.6761 s: Instes turns the trowel over once in her hand, steps
+      forward from the south edge and answers the player in the main thread (proximity
+      text chat, 20 m). Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I turn the trowel over once in my hand and step forward from the south
       edge.\n\n\"I''m interested \u2014 the constructor, and it''s not idle curiosity.
@@ -22694,14 +22743,28 @@ instes_check_in_94:
       for it.\""]'
     is_checkpoint: false
     time: 498.67609999999996
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand and step forward from the south
+      edge.\n\n\"I''m interested \u2014 the constructor, and it''s not idle curiosity.
+      To face many at once you don''t need a bigger blow, you need a frame that holds:
+      beams raised across the ground ahead of their feet, eaten and rebuilt mid-swing,
+      so what answers one is already gone when the second comes. Set the beams where
+      they must step and they trip their own charge.\n\nName the terms \u2014 how
+      many foes, where, and what you''ll let me build from \u2014 and I''ll build
+      for it.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 498.67609999999996
+- event_state:
+    time: 493.2761
+    value: planned
 - object:
     type: event
 - description:
     time: 493.2761
     value: 'instes''s check-in 94: instes takes in the surroundings and may act.'
 - event_state:
-    time: 493.2761
-    value: planned
+    time: 498.67609999999996
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -22710,14 +22773,17 @@ instes_check_in_95:
 - event:
     duration: 5.1
     start_time: 493.63
+- event_state:
+    time: 493.63
+    value: planned
 - object:
     type: event
 - description:
     time: 493.63
     value: 'instes''s check-in 95: instes takes in the surroundings and may act.'
 - event_state:
-    time: 493.63
-    value: planned
+    time: 498.67609999999996
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -22764,14 +22830,17 @@ instes_check_in_97:
 - event:
     duration: 3.4
     start_time: 495.3068
+- event_state:
+    time: 495.3068
+    value: planned
 - object:
     type: event
 - description:
     time: 495.3068
     value: 'instes''s check-in 97: instes takes in the surroundings and may act.'
 - event_state:
-    time: 495.3068
-    value: planned
+    time: 498.67609999999996
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -25282,6 +25351,31 @@ owzek_check_in_102:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_103:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: true
+- event:
+    duration: 0.2089
+    start_time: 498.6761
+- pending_resolution:
+    answers: '["I stand at the south edge of the sparring ground, the red ledger open
+      against my left arm, brass stylus resting on the page. My eyes go from the player
+      to Instes, then down to the entry I wrote for this bout.\n\nI can''t speak yet
+      \u2014 the line about the open entry is still on my tongue \u2014 so I hold
+      the stylus still and wait.\n\ncontinue: owzek in 4.4 s"]'
+    is_checkpoint: false
+    time: 498.88500000000005
+- object:
+    type: event
+- description:
+    time: 498.67609999999996
+    value: 'owzek''s check-in 103: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 498.67609999999996
+    value: planned
+- involved_entity: owzek
 owzek_check_in_11:
 - object:
     type: event
@@ -42041,8 +42135,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -42051,8 +42145,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -42060,6 +42154,7 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 493.5213
 - world_clock: 490.3343
+- world_clock: 498.88500000000005
 - world_clock: 493.13800000000003
 - world_clock: 494.7389
 - world_clock: 481.5197

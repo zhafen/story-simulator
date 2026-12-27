@@ -30,7 +30,7 @@ ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that si
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
 LEVEL = 0.9  # ground is level where gravity runs this close to straight into it (1 is exactly, 0.9 is 26 degrees off)
 OMEGA, HUBBLE = 0.238, 0.73  # the simulation's matter density and h
-PULL_GRID, ARROW_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
+PULL_GRID, LINE_GRID = 256, 32  # cells for solving gravity, and points across a zoom where the page has it
 LOG_RANGE = (-2.0, 2.0)  # log10 of times the average, as stored in the page
 
 
@@ -186,12 +186,12 @@ def pull_around(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -
     ----------
     - how: How is gravity carried inside a page?
     """
-    line = (np.linspace(-0.5, 0.5, ARROW_GRID)) * across
+    line = (np.linspace(-0.5, 0.5, LINE_GRID)) * across
     where = np.stack(np.meshgrid(*[(line + s) / box * pull.shape[1] - 0.5 for s in spot], indexing="ij"))
     here = np.stack([map_coordinates(part, where, order=1, mode="grid-wrap") for part in pull])
     most = float(np.linalg.norm(here, axis=0).max())
     stored = np.round(here / most * 127).astype(np.int8)
-    return {"most": most, "n": ARROW_GRID, "xyz": base64.b64encode(stored.transpose(3, 2, 1, 0).tobytes()).decode()}
+    return {"most": most, "n": LINE_GRID, "xyz": base64.b64encode(stored.transpose(3, 2, 1, 0).tobytes()).decode()}
 
 
 def packed(field: np.ndarray) -> str:

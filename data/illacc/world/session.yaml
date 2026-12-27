@@ -14365,9 +14365,9 @@ enemy_1_ball_1:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1435
-    x: 0.0
-    y: 37.0
+    time: 638.1405
+    x: 0.1357
+    y: 37.181
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -14375,26 +14375,43 @@ enemy_1_ball_1:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1435
-    x: -46.4705
-    y: -61.9717
+    time: 638.1405
+    x: 13.4506
+    y: 17.9373
     z: 0.0
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 2906.0
+    other: player
+    time: 638.1405
+    x: 0.1357
+    y: 37.15
+    z: 1.4
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_1_ball_1_flight_1:
+- event_state:
+    time: 638.1405
+    value: complete
 - object:
     type: event
 - pending_resolution:
-    answers: '[]'
+    answers: '["resolved; rows written."]'
     is_checkpoint: false
     time: 638.1435
 - event:
     duration: 0.1865
     start_time: 637.957
-- event_state:
-    time: 637.957
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.1405 s: the ball hits the player''s chest, moving with 2906
+      J (enemy_1 spent 300 J), and flies back at 22.4 m/s. The shield on their left
+      arm has no energy behind it and stops nothing. The player''s body absorbs 2586
+      J, by the spring model. Contest with the teleport under way: 4450 J against
+      the 300 J spent, chance 0.937 that the teleport goes on; drew 0.545: it goes
+      on.'
 - involved_entity: enemy_1
 - involved_entity: enemy_1_ball_1
 - involved_entity: player
@@ -14841,6 +14858,10 @@ enemy_2_ball_1:
 enemy_2_ball_1_flight_1:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1537
 - event:
     duration: 0.1531
     start_time: 638.0006
@@ -14923,6 +14944,21 @@ enemy_2_check_in_1:
     value: complete
 - object:
     type: event
+- involved_entity: enemy_2
+- check_in_attention:
+    wake: true
+enemy_2_check_in_2:
+- event:
+    duration: 0.1844
+    start_time: 638.1435
+- object:
+    type: event
+- description:
+    time: 638.1435
+    value: 'enemy_2''s check-in 2: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 638.1435
+    value: planned
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true
@@ -15374,6 +15410,21 @@ enemy_3_check_in_2:
 - involved_entity: enemy_3
 - check_in_attention:
     arrival: true
+    wake: true
+enemy_3_check_in_3:
+- event:
+    duration: 0.1827
+    start_time: 638.1435
+- object:
+    type: event
+- description:
+    time: 638.1435
+    value: 'enemy_3''s check-in 3: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 638.1435
+    value: planned
+- involved_entity: enemy_3
+- check_in_attention:
     wake: true
 enemy_3_stone_1:
 - dimensions:
@@ -30969,10 +31020,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 15000.0
-    store: 1550.0
-    time: 637.7555
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -30995,6 +31042,15 @@ player:
     x: 0.0
     y: 42.42
     z: 1.2
+- collision:
+    body_part: chest
+    damage: 2586.0
+    energy: 2906.0
+    other: enemy_1_ball_1
+    time: 638.1405
+    x: 0.1357
+    y: 37.15
+    z: 1.4
 - collision:
     body_part: cane
     damage: 0.0
@@ -31101,15 +31157,19 @@ player:
     thread: main
     type: chat
 - position:
-    time: 636.4788
+    time: 638.1405
     x: 0.0
     y: 37.0
     z: 1.0
 - velocity:
-    time: 636.4788
-    x: 0.0
-    y: 0.0
+    time: 638.1405
+    x: -0.7398
+    y: -0.9866
     z: 0.0
+- character_energy:
+    binding: 12414.0
+    store: 5015.0
+    time: 638.1405
 - collision:
     body_part: cane
     damage: 0.0
@@ -37708,8 +37768,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -37728,8 +37788,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -37752,8 +37812,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -37763,13 +37823,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -37793,8 +37853,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -37804,8 +37864,8 @@ simulation_clock:
 - world_clock: 509.7781
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -37817,6 +37877,7 @@ simulation_clock:
 - world_clock: 621.7919000000002
 - world_clock: 617.5805000000001
 - world_clock: 616.0781000000001
+- world_clock: 638.1537
 - world_clock: 522.6632999999999
 - world_clock: 493.7061
 - world_clock: 638.1435
@@ -37848,8 +37909,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 637.9707
 - world_clock: 503.285
+- world_clock: 637.9707
 - world_clock: 481.5072
 - world_clock: 623.6328
 - world_clock: 627.2905
@@ -37875,8 +37936,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

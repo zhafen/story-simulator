@@ -20499,11 +20499,6 @@ instes_check_in_126:
 - description:
     time: 570.3023999999999
     value: 'instes''s check-in 126: instes takes in the surroundings and may act.'
-- event:
-    duration: 44.9
-    start_time: 570.3023999999999
-- object:
-    type: event
 - description:
     time: 570.4743
     value: 'instes''s check-in 126. How the bout''s magic works: when a copy''s binding
@@ -20511,6 +20506,18 @@ instes_check_in_126:
       lies where it fell for 5 s, solid but doing nothing, before it vanishes. The
       player is waiting for Instes to answer their message: the duplicates come back
       in immediately, and is her weapon her trowel?'
+- event:
+    duration: 44.9
+    start_time: 570.3023999999999
+- object:
+    type: event
+- description:
+    time: 571.1776
+    value: 'instes''s check-in 126. How the bout''s magic works: when a copy''s binding
+      is drained, two new copies come in at the edge at once, and the drained body
+      lies where it fell for 5 s, solid but doing nothing, before it vanishes. There
+      is no limit on how many copies can stand. The player has asked Instes to summarize
+      her understanding of the bout before it starts, so they can confirm it''s accurate.'
 - event_state:
     time: 570.3023999999999
     value: planned
@@ -36360,6 +36367,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 6.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 571.1776
+    text: Instes, before we start, summarize your understanding of the scenario so
+      I can confirm it’s accurate
+    thread: main
+    type: chat
+- speech:
     duration: 0.4444
     heard_by: player owzek anhes dolris instes
     start_time: 493.4745
@@ -39509,18 +39524,35 @@ player_check_in_113:
 - event:
     duration: 16.2232
     start_time: 554.9544000000001
+- outcome:
+    progress: complete
+    value: 'World 571.1776 s: The player stays on their mark at (0, 37), cane in the
+      right hand and shield on the left arm. Says in the main thread (proximity text
+      chat, 20 m): "Instes, before we start, summarize your understanding of the scenario
+      so I can confirm it’s accurate" Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 571.1776000000001
+- pending_resolution:
+    answers: '["resolved; rows written."]'
+    is_checkpoint: false
+    time: 571.1776000000001
+- pending_resolution:
+    answers: '["resolved; rows written.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 571.1776000000001
+- event_state:
+    time: 554.9544000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 554.9544000000001
     value: 'player''s check-in 113: player takes in the surroundings and may act.'
 - event_state:
-    time: 554.9544000000001
-    value: planned
+    time: 571.1776000000001
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true

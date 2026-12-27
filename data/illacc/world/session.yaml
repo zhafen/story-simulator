@@ -11356,33 +11356,58 @@ dolris_check_in_66:
 - event:
     duration: 0.209
     start_time: 497.5214
+- outcome:
+    progress: complete
+    value: 'World 497.7304 s: Dolris stays at the south edge of the ground, balance
+      in hand, and watches Anhes lower the cord. Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge of the ground, balance in hand,
-      and watch Anhes lower the cord.\n\ncontinue: dolris in 11.0 s"]'
+      and watch Anhes lower the cord.\n\ncontinue: dolris in 11.0 s", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 497.73040000000003
+- event_state:
+    time: 497.73040000000003
+    value: complete
 - object:
     type: event
 - description:
     time: 495.30710000000005
     value: 'dolris''s check-in 66: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 495.30710000000005
-    value: planned
 - involved_entity: dolris
 dolris_check_in_67:
+- description:
+    time: 497.7304
+    value: 'The player has asked Dolris and Instes, in the main thread at 497.5223
+      s and not yet answered: "one of you gets to duel now, and we''ll make a modification
+      to your magic to allow combat where I face many enemies. Who is interested?
+      And remind me what magic archetypes you chose." Dolris hears it as asked of
+      her.'
 - event:
     duration: 0.2086
     start_time: 505.9668
 - object:
     type: event
-- description:
-    time: 497.5396
-    value: 'dolris''s check-in 67: dolris takes in the surroundings and may act.'
 - event_state:
     time: 497.5396
     value: planned
 - involved_entity: dolris
+dolris_check_in_68:
+- event:
+    duration: 11.0
+    start_time: 497.73040000000003
+- object:
+    type: event
+- description:
+    time: 497.73040000000003
+    value: 'dolris''s check-in 68: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 497.73040000000003
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_7:
 - object:
     type: event
@@ -12921,14 +12946,18 @@ instes_check_in_10:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_100:
+- description:
+    time: 497.7304
+    value: 'The player has asked Dolris and Instes, in the main thread at 497.5223
+      s and not yet answered: "one of you gets to duel now, and we''ll make a modification
+      to your magic to allow combat where I face many enemies. Who is interested?
+      And remind me what magic archetypes you chose." Instes hears it as asked of
+      her.'
 - event:
     duration: 1.0
     start_time: 497.6911
 - object:
     type: event
-- description:
-    time: 497.6911
-    value: 'instes''s check-in 100: instes takes in the surroundings and may act.'
 - event_state:
     time: 497.6911
     value: planned
@@ -23434,9 +23463,20 @@ owzek_check_in_98:
 - check_in_attention:
     wake: true
 owzek_check_in_99:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 0.2491
     start_time: 497.5214
+- pending_resolution:
+    answers: '["I stay standing at the south edge with the red ledger tucked under
+      my left arm, my brass stylus stilled between my fingers, and watch the sand
+      between the two of them. Nothing in my book needs mending \u2014 the bout is
+      closed clean where it was written.\n\ncontinue: owzek in 5.5 s"]'
+    is_checkpoint: false
+    time: 497.7705
 - object:
     type: event
 - description:
@@ -30447,8 +30487,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30457,8 +30497,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -30479,6 +30519,7 @@ simulation_clock:
 - world_clock: 493.63
 - world_clock: 494.4894
 - world_clock: 493.7061
+- world_clock: 497.7705
 - world_clock: 485.47799999999995
 - world_clock: 495.2836
 - world_clock: 490.72299999999996

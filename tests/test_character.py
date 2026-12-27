@@ -484,6 +484,37 @@ owzek_walk:
     assert character.news(registrar, "owzek", 10.8, inclusive=True) == ["contact with anhes", "owzek_walk ended"]
 
 
+def test_a_blow_on_a_shield_and_own_lines_are_told_apart_from_news(registrar):
+    """A character sees that its own blow did nothing, and its own past line is
+    kept apart from what it heard, so it can change its mind.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(yaml_strings={SOURCE_KEY: """
+owzek:
+    - speech:
+        start_time: 10.2
+        text: The loop flies for the wrist.
+anhes:
+    - speech:
+        start_time: 10.1
+        text: Is that all?
+player:
+    - collision:
+        time: 10.5
+        other: owzek
+        body_part: shield
+        damage: 0.0
+"""})
+    seen = character.perception(registrar, "owzek", "owzek_check_in_1", 10.6)
+    assert "t 10.5 s: contact with player on their shield, 0 J lost by them" in seen
+    own, heard = seen.split("What you have said lately")[1].split("Speech you heard recently:")
+    assert "loop flies" in own and "loop flies" not in heard
+    assert "The latest message" in heard and "Is that all?" in heard
+
+
 def test_a_wake_check_in_calls_with_nothing_new_unless_superseded(registrar, fake_llm):
     """An asked-for check-in (continue) calls the model with nothing new, but not
     once the god has chosen again since it was scheduled.

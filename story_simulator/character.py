@@ -232,7 +232,7 @@ def _is_whisper(row: dict) -> bool:
     return _speech_type(row) == "whisper"
 
 
-def _heard(registrar, who: str, now: float, positions: dict) -> list[tuple[bool, str]]:
+def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) -> list[tuple[bool, str]]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line).
 
     A line counts when it started strictly before `now` and `_hears`
@@ -253,6 +253,8 @@ def _heard(registrar, who: str, now: float, positions: dict) -> list[tuple[bool,
         if not _hears(row, who, positions):
             continue
         speaker = row["alias"]
+        if (speaker == who) != own:
+            continue
         text = row.get("heard") or row.get("text", "")
         cut = " (cut off)" if row.get("heard") else ""
         if _speech_type(row) == "shout":
@@ -387,6 +389,38 @@ def _contacts(registrar, who: str, since: float, now: float, inclusive: bool) ->
     ]
 
 
+# How many of its own latest lines a character is shown. Shown six, Anhes named the same
+# shielded target again in 17 of 48 replayed answers; shown one, in none of 48.
+OWN_LINES_SHOWN = 1
+
+
+def _contact_lines(registrar, who: str, now: float) -> list[str]:
+    """`who`'s recent contacts, on its own body and on others' by it, oldest first.
+
+    The second kind tells a character how its own action came out: a blow
+    that met a shield shows as 0 J lost there.
+
+    Components
+    ----------
+    - how: How is what a god perceives built from the registry?
+    """
+    since = now - SPEECH_WINDOW_S
+    timed = [
+        r for r in _rows(registrar, "collision", current=False)
+        if r.get("time") is not None and since <= float(r["time"]) < now and who in (r["alias"], r.get("other"))
+    ]
+    lines = []
+    for r in sorted(timed, key=lambda r: float(r["time"])):
+        mine = r["alias"] == who
+        part = f" on your {r['body_part']}" if mine else f" on their {r['body_part']}"
+        lost = f", {float(r['damage']):g} J lost by {'you' if mine else 'them'}" if r.get("damage") is not None else ""
+        lines.append(
+            f"- t {float(r['time']):g} s: contact with {r.get('other', '?') if mine else r['alias']}"
+            + (part if r.get("body_part") else "") + lost
+        )
+    return lines
+
+
 def _ground_motion(registrar, now: float) -> dict[str, tuple[float, float, float]]:
     """(vx, vy, seconds since its position was recorded) per alias moving along the ground.
 
@@ -440,14 +474,15 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
             seen.append(f"- {other}: {distance:.1f} m away, at x {pos[0]:.2f}, y {pos[1]:.2f}{moving}")
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
-    felt = [
-        f"- t {float(r['time']):g} s: contact with {r.get('other', '?')}"
-        + (f" on your {r['body_part']}" if r.get("body_part") else "")
-        + (f", {float(r['damage']):g} J lost" if r.get("damage") is not None else "")
-        for r in sorted(_contacts(registrar, who, now - SPEECH_WINDOW_S, now, False), key=lambda r: float(r["time"]))
-    ]
+    felt = _contact_lines(registrar, who, now)
     if felt:
-        lines.append("Contacts you felt recently:\n" + "\n".join(felt))
+        lines.append("Contacts recently, yours and what your own did to others:\n" + "\n".join(felt))
+    own = [line for _, line in _heard(registrar, who, now, positions, own=True)]
+    if own:
+        lines.append(
+            "What you have said lately (said and done: don't repeat its wording, nor its choice unless it is "
+            "still your best one):\n" + "\n".join(own[-OWN_LINES_SHOWN:])
+        )
     heard = _heard(registrar, who, now, positions)
     latest = heard[-1] if heard else None
     lines.append("Speech you heard recently:\n" + ("\n".join(l for w, l in heard[:-1] if not w) or "- none"))
@@ -479,6 +514,8 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. To shout "
         f"(heard by everyone within {SHOUT_RANGE_M:g} m, strictly), write a line 'shout: \"...\"'. Others' choices "
         "for this same instant are not visible to you yet.\n\n"
+        "If you are in a fight or a contest, try to win it, in your own way: aim where it will tell, and if what "
+        "you tried did nothing, try something else.\n\n"
         "Decide what you do right now. If the latest message asks something of you or of "
         "everyone, respond to that directly before anything else. Answer in a few short sentences, first person: what "
         "you visibly do (or that you wait), and any message you send, in quotes. Only what "

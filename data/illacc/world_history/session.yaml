@@ -2566,12 +2566,22 @@ anhes_check_in_103:
     value: complete
 - involved_entity: anhes
 anhes_check_in_104:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - description:
     time: 486.67799999999994
     value: 'anhes''s check-in 104: anhes takes in the surroundings and may act.'
 - event:
     duration: 0.2195
     start_time: 489.5669
+- pending_resolution:
+    answers: '["I keep the cord loose in my right hand and hold my ground, letting
+      the gold loop hang ready between us. I watch the player''s hands and feet for
+      any sign of a charge or a swing."]'
+    is_checkpoint: false
+    time: 489.78639999999996
 - object:
     type: event
 - description:
@@ -14082,20 +14092,33 @@ dolris_check_in_57:
 - event:
     duration: 0.1612
     start_time: 489.5669
+- outcome:
+    progress: complete
+    value: 'World 489.7281 s: Dolris stands at the south edge, the balance in her
+      right hand, watching the sand. Nothing is sent.'
 - pending_resolution:
     answers: '["I stand at the south edge with my balance in my right hand, watching
       the sand. Nothing on it is mine to weigh yet, so I wait with the rest of the
       frame."]'
     is_checkpoint: false
     time: 489.7281
+- pending_resolution:
+    answers: '["I stand at the south edge with my balance in my right hand, watching
+      the sand. Nothing on it is mine to weigh yet, so I wait with the rest of the
+      frame.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 489.7281
+- event_state:
+    time: 486.67799999999994
+    value: planned
 - object:
     type: event
 - description:
     time: 486.67799999999994
     value: 'dolris''s check-in 57: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 486.67799999999994
-    value: planned
+    time: 489.7281
+    value: complete
 - involved_entity: dolris
 dolris_check_in_58:
 - event:
@@ -39555,6 +39578,7 @@ simulation_clock:
 - world_clock: 486.78970000000004
 - world_clock: 489.7281
 - world_clock: 481.5072
+- world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
 - world_clock: 481.3456
 - world_clock: 326.81479999999993

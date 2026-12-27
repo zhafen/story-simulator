@@ -2113,20 +2113,25 @@ anhes_check_in_113:
 - event:
     duration: 2.6
     start_time: 494.96939999999995
+- outcome:
+    progress: complete
+    value: 'World 497.5694 s: Anhes, already on his one step back to (0, 43.5), lets
+      the cord hang slack in his hand and turns his head toward Dolris and Instes.
+      Nothing is sent.'
 - pending_resolution:
     answers: '["I let the cord fall slack in my hand and step back from the sand,
       giving the player room, then turn my head toward Dolris and Instes.\n\ncontinue:
-      anhes in 8.4 s"]'
+      anhes in 8.4 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 497.5694
+- event_state:
+    time: 497.5694
+    value: complete
 - object:
     type: event
 - description:
     time: 494.96939999999995
     value: 'anhes''s check-in 113: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 494.96939999999995
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -2169,9 +2174,22 @@ anhes_check_in_114:
 - check_in_attention:
     wake: true
 anhes_check_in_115:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 2.3
     start_time: 495.30710000000005
+- pending_resolution:
+    answers: '["I stand slow, feet planted, and coil the cord back around my left
+      wrist, threading the end twice under the loop so it sits whole. Then I face
+      the player square.\n\n\"The bout is paid and closed \u2014 cord whole, entry
+      shut. Preserver is my archetype: I keep what is. If many enemies come, I can
+      hold a line or a thing together long enough for it to matter.\"\n\ncontinue:
+      anhes in 8.4 s"]'
+    is_checkpoint: false
+    time: 497.60710000000006
 - object:
     type: event
 - description:
@@ -2195,6 +2213,22 @@ anhes_check_in_116:
     value: 'anhes''s check-in 116: anhes takes in the surroundings and may act.'
 - event_state:
     time: 497.5396
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_117:
+- event:
+    duration: 8.4
+    start_time: 497.5694
+- object:
+    type: event
+- description:
+    time: 497.5694
+    value: 'anhes''s check-in 117: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 497.5694
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -25115,18 +25149,31 @@ player_check_in_104:
 - event:
     duration: 20.0
     start_time: 497.5223
+- event_state:
+    time: 497.5694
+    value: interrupted
 - object:
     type: event
 - description:
     time: 497.5223
     value: 'player''s check-in 104: player takes in the surroundings and may act.'
-- event_state:
-    time: 497.5223
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_105:
+- event:
+    duration: 0.2087
+    start_time: 497.5694
+- object:
+    type: event
+- description:
+    time: 497.5694
+    value: 'player''s check-in 105: player takes in the surroundings and may act.'
+- event_state:
+    time: 497.5694
+    value: planned
+- involved_entity: player
 player_check_in_11:
 - object:
     type: event
@@ -30338,8 +30385,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30348,8 +30395,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -30373,6 +30420,7 @@ simulation_clock:
 - world_clock: 495.2836
 - world_clock: 490.72299999999996
 - world_clock: 486.78970000000004
+- world_clock: 497.60710000000006
 - world_clock: 497.5694
 - world_clock: 493.4745
 - world_clock: 489.7281

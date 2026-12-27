@@ -3,7 +3,7 @@
 Two parts. Time: an action not finished by its deadline fails, always.
 Energy: one that is in time succeeds with a chance that compares the
 energy put into it with the energy put into resisting it (a guard's
-with the strike's). A dodge is the time part alone: nothing opposes it.
+with the strike's), each weighted by its material's stiffness. A dodge is the time part alone: nothing opposes it.
 
 Components
 ----------
@@ -30,10 +30,16 @@ def action_time(distance: float, mass: float, energy: float) -> float:
     return distance * math.sqrt(2 * mass / energy) if energy > 0 else math.inf
 
 
-def success_chance(time: float, deadline: float, energy: float, opposing: float = 0.0) -> float:
-    """The chance an action taking `time` s succeeds: 0 past `deadline`, else energy / (energy + opposing).
+def success_chance(
+    time: float, deadline: float, energy: float, opposing: float = 0.0,
+    stiffness: float = 1.0, opposing_stiffness: float = 1.0,
+) -> float:
+    """The chance an action taking `time` s succeeds: 0 past `deadline`, else k E / (k E + k_opposing E_opposing).
 
-    Equal energies give 0.5, twice the opposing energy 0.67, no resistance 1.
+    `stiffness` is the material's k in N/m (the `material` component), a
+    guard's against a weapon's; only the ratio counts, so two bodies
+    without weapons can leave both out. With equal k, equal energies give
+    0.5, twice the opposing energy 0.67, no resistance 1.
 
     Components
     ----------
@@ -41,7 +47,8 @@ def success_chance(time: float, deadline: float, energy: float, opposing: float 
     """
     if time > deadline or energy <= 0:
         return 0.0
-    return energy / (energy + max(opposing, 0.0))
+    own, other = stiffness * energy, opposing_stiffness * max(opposing, 0.0)
+    return own / (own + other)
 
 
 def draw(registrar: Registrar, event: str) -> float:
@@ -56,12 +63,16 @@ def draw(registrar: Registrar, event: str) -> float:
     return int.from_bytes(digest[:8], "big") / 2**64
 
 
-def attempt(registrar: Registrar, event: str, time: float, deadline: float, energy: float, opposing: float = 0.0) -> dict:
+def attempt(
+    registrar: Registrar, event: str, time: float, deadline: float, energy: float, opposing: float = 0.0,
+    stiffness: float = 1.0, opposing_stiffness: float = 1.0,
+) -> dict:
     """Settle the action `event`: its `chance`, the number drawn (`draw`) and whether it `succeeds`.
 
     Components
     ----------
     - how: How is a single action settled?
     """
-    chance, drawn = success_chance(time, deadline, energy, opposing), draw(registrar, event)
+    chance = success_chance(time, deadline, energy, opposing, stiffness, opposing_stiffness)
+    drawn = draw(registrar, event)
     return {"chance": chance, "draw": drawn, "succeeds": drawn < chance}

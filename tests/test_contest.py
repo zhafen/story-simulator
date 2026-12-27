@@ -32,6 +32,15 @@ def test_too_late_never_succeeds_and_in_time_compares_energies():
     assert contest.success_chance(0.1, 0.2, 0, 100) == 0.0
 
 
+def test_materials_weigh_the_energies_by_stiffness():
+    """A steel shield stops a rawhide cord far more often than a bare arm stops steel; lateness still fails."""
+    steel, rawhide, body = 5e6, 2e5, 5e4
+    assert contest.success_chance(0.1, 0.2, 50, 400, steel, rawhide) == pytest.approx(0.758, abs=1e-3)
+    assert contest.success_chance(0.1, 0.2, 60, 588, body, steel) == pytest.approx(0.001, abs=1e-4)
+    assert contest.success_chance(0.1, 0.2, 100, 100, steel, steel) == 0.5
+    assert contest.success_chance(0.3, 0.2, 600, 1, steel, body) == 0.0
+
+
 def test_attempts_replay_the_same_and_match_their_chance():
     """The same event draws the same number; over many events the share that succeeds is the chance."""
     r = _seeded(7)

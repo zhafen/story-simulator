@@ -150,4 +150,7 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   time always held). E is the energy put into the guard and E_opposing the
   strike's. Block and parry are one act: much energy makes it a block, little a
   parry. A dodge is the time check alone, since it is really moving out of the
-  way. How materials weigh in is not decided yet.
+  way. Each energy is weighted by its material's stiffness k (N/m, the table
+  above): chance = k_g·E_g / (k_g·E_g + k_s·E_s), g the guard and s the strike.
+  A steel shield with 50 J stops a 400 J rawhide cord 76% of the time; a bare
+  forearm almost never stops steel.

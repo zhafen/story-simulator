@@ -448,12 +448,6 @@ story_sim_defense_outcome:
           block, little a parry. A dodge is really moving out of the way.
     - how: How is a block's success determined?
     - how_parent: story_sim_combat_rules_drafts
-    - question:
-          value: How should materials count when a guard meets a weapon?
-          suggestion: >
-              story_sim_guard_stiffness: weigh each side's energy by how stiff
-              its material is, with the stiffnesses the damage rule already uses.
-          status: open
 
 story_sim_guard_in_time_then_energy:
     - description: >
@@ -466,19 +460,21 @@ story_sim_guard_in_time_then_energy:
           value: story_sim_defense_outcome
           selected: true
           date: '2026-12-27'
-          note: The user's choice, for blocks, parries and dodges alike.
+          note: The user's choice, for blocks, parries and dodges alike; story_sim_guard_stiffness adds materials.
     - how_parent: story_sim_defense_outcome
 
 story_sim_guard_stiffness:
     - description: >
-          A refinement of story_sim_guard_in_time_then_energy, proposed: each
-          side's energy is multiplied by its material's stiffness k, so the
+          A refinement of story_sim_guard_in_time_then_energy: each side's energy is multiplied by its material's stiffness k, so the
           chance is E_guard k_guard / (E_guard k_guard + E_strike k_weapon). A
           steel shield (k 5e6) against a rawhide cord (2e5) counts 25 times: 50 J
           stops a 400 J swing 76% of the time, against 11% without materials.
-          A bare forearm (5e4) against a steel cane counts a hundredth.
+          A bare forearm (5e4) against a steel cane counts a hundredth, so it
+          almost never stops one.
     - solution:
           value: story_sim_defense_outcome
+          selected: true
+          note: Approved by the user.
           date: '2026-12-27'
     - how_parent: story_sim_defense_outcome
 

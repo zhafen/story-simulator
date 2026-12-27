@@ -399,3 +399,12 @@ def test_another_character_s_offense_is_left_out_and_binding_stays():
     assert rows["anhes"] == [{"character_energy": {"time": 1.0, "binding": 493.6}}]
     assert rows["anhes_check_in_1"][1]["outcome"]["value"] == 'He swings with ? J: its speed and landing time not shown. He says "600 J!" Store ? J.'
     assert "anhes_cord_swing_2" not in rows and {"anhes_cord_swing_1", "player_cane_swing_1"} <= set(rows)
+
+
+def test_a_teleport_is_a_jump_not_a_glide():
+    """A body stays put until the instant it teleports; an ordinary move is still drawn as one line."""
+    from build_world_viewer import hold_until_teleports
+
+    walk, start, there = [470.0, 0.0, 30.0, 0, 0, 0], [479.0, 0.0, 37.0, 0, 0, 0], [480.7455, 0.0, 43.5, 0, 0, 0]
+    track = hold_until_teleports([walk, start, there], [480.7455])
+    assert track == [walk, start, [480.7455 - 1e-6, 0.0, 37.0, 0, 0, 0], there]

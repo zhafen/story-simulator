@@ -430,6 +430,26 @@ def split_retracted(history: dict[str, list[dict]], save_dir: Path) -> tuple[dic
     return live, gone
 
 
+def hold_until_teleports(track: list[list[float]], times: list[float]) -> list[list[float]]:
+    """Return `track` with a point just before each teleport, so the page doesn't glide from one place to the other.
+
+    The page draws straight lines between a track's points. A body that
+    teleports stands still while it charges, so it is kept where it was
+    until 1 µs before the new position.
+
+    Components
+    ----------
+    - how: How does the viewer show a teleport as a jump instead of a glide?
+    - how_parent: scripts.build_world_viewer.encounter
+    """
+    held = []
+    for point in track:
+        if held and any(abs(point[0] - t) < 1e-3 for t in times):
+            held.append([point[0] - 1e-6, *held[-1][1:3], 0.0, 0.0, 0.0])
+        held.append(point)
+    return held
+
+
 def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
     """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
 
@@ -437,7 +457,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     involved entity, such as a sparring bout. Its fighters are the bodies
     it involves that have position rows recorded after it starts; their
     tracks come from the save's full history (save_dir/world_history/),
-    one point per recorded position with the velocity recorded with it,
+    one point per recorded position with the velocity recorded with it
+    (and one just before each completed event named `<who>_teleport_<n>`),
     from the last position at or before the start to the latest recorded
     time. Each fighter's `character_energy` rows (store and binding, J) come from the
     same history, for the energy bars; the latest of either kind of row
@@ -478,6 +499,9 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             v = vel[max((tv for tv in vel if tv <= t), default=None)] if any(tv <= t for tv in vel) else {}
             track.append([max(t, start), float(pos[t]["x"]), float(pos[t]["y"]),
                           float(v.get("x") or 0), float(v.get("y") or 0), float(v.get("z") or 0)])
+        jumps = [float(world[e]["event"]["start_time"]) + float(world[e]["event"].get("duration") or 0) for e in events
+                 if "_teleport_" in e and a in involved.get(e, []) and (world[e].get("event_state") or {}).get("value") == "complete"]
+        track = hold_until_teleports(track, jumps)
         sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.

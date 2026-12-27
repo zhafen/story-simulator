@@ -1481,6 +1481,10 @@ anhes_check_in_102:
     value: planned
 - involved_entity: anhes
 anhes_check_in_103:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
 - description:
     time: 481.5072
     value: 'You stand still at (0, 42.42), both feet planted, facing south, holding
@@ -1520,10 +1524,30 @@ anhes_check_in_103:
 - event:
     duration: 0.2006
     start_time: 486.58910000000003
+- pending_resolution:
+    answers: '["I turn on the spot to face the player \u2014 feet still planted at
+      (0, 42.42), cord whole in my hands, 3.4 m of reach now pointed at their back.\n\n\"Owzek,
+      the shelf is quiet; the player is the one I''m waiting on. Player \u2014 I''m
+      round now. End it, or come at me where I can see you.\""]'
+    is_checkpoint: false
+    time: 486.78970000000004
 - object:
     type: event
 - event_state:
     time: 481.47799999999995
+    value: planned
+- involved_entity: anhes
+anhes_check_in_104:
+- event:
+    duration: 0.2195
+    start_time: 489.5669
+- object:
+    type: event
+- description:
+    time: 486.67799999999994
+    value: 'anhes''s check-in 104: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 486.67799999999994
     value: planned
 - involved_entity: anhes
 anhes_check_in_11:
@@ -10289,6 +10313,19 @@ dolris_check_in_56:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_57:
+- event:
+    duration: 0.1612
+    start_time: 489.5669
+- object:
+    type: event
+- description:
+    time: 486.67799999999994
+    value: 'dolris''s check-in 57: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 486.67799999999994
+    value: planned
+- involved_entity: dolris
 dolris_check_in_6:
 - object:
     type: event
@@ -15793,6 +15830,19 @@ instes_check_in_9:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_90:
+- event:
+    duration: 0.1561
+    start_time: 489.5669
+- object:
+    type: event
+- description:
+    time: 486.67799999999994
+    value: 'instes''s check-in 90: instes takes in the surroundings and may act.'
+- event_state:
+    time: 486.67799999999994
+    value: planned
+- involved_entity: instes
 instes_mixing_trough:
 - object:
     type: object
@@ -16013,6 +16063,13 @@ owzek:
     start_time: 481.478
     text: 'The shelf answers nothing — the player does. Player: end it or come round.
       Speak while Anhes stands planted.'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 486.678
+    text: The frame waits on the player's word, Instes. Sand and shelf both.
     thread: main
     type: chat
 - collision:
@@ -21879,22 +21936,44 @@ owzek_check_in_92:
 - event:
     duration: 1.2
     start_time: 485.47799999999995
+- outcome:
+    progress: complete
+    value: 'World 486.678 s: Owzek waits, the stylus resting on the open ledger. Starts
+      saying in the main thread (proximity text chat, 20 m): "The frame waits on the
+      player''s word, Instes. Sand and shelf both." Everyone nearby gets it when the
+      line is done.'
 - pending_resolution:
     answers: '["I wait, stylus resting on the open ledger, and pass it on: \"The frame
-      waits on the player''s word, Instes. Sand and shelf both.\"\n\ncontinue: owzek"]'
+      waits on the player''s word, Instes. Sand and shelf both.\"\n\ncontinue: owzek",
+      "resolved; rows written."]'
     is_checkpoint: false
     time: 486.67799999999994
+- event_state:
+    time: 486.67799999999994
+    value: complete
 - object:
     type: event
 - description:
     time: 485.47799999999995
     value: 'owzek''s check-in 92: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 485.47799999999995
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
+    wake: true
+owzek_check_in_93:
+- event:
+    duration: 0.1594
+    start_time: 486.67799999999994
+- object:
+    type: event
+- description:
+    time: 486.67799999999994
+    value: 'owzek''s check-in 93: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 486.67799999999994
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
     wake: true
 owzek_counting_house:
 - object:
@@ -28469,6 +28548,7 @@ simulation_clock:
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
 - world_clock: 485.47799999999995
+- world_clock: 486.78970000000004
 - world_clock: 481.5072
 - world_clock: 485.46700000000004
 - world_clock: 481.3456

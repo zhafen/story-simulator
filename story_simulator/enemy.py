@@ -33,8 +33,9 @@ MAGIC = {
         "Mover: you push things through the air, any loose thing you can see or your own body, several at once if you like, "
         "each with its own energy out of your one store. Energy E counts ten times: a thing of mass m (kg) covers the D metres "
         "from where it is to where you send it in D*sqrt(2m/(10E)) s, however far, and hits with up to 10E joules (1 kg, 6 m: "
-        "0.27 s at 100 J, 0.11 s at 600 J). If it hits nothing it stops where you sent it and floats there; sending it on, or "
-        "back, is a new push. You can walk and use your hands meanwhile. On another's body, or what they hold, energy counts "
+        "0.27 s at 100 J, 0.11 s at 600 J). If it hits nothing it flies on, straight and at the "
+        "same speed. Stopping it takes as much energy as it took to bring it to that speed; to send it elsewhere, or back, pay "
+        "for the stop and then for a new push. You can walk and use your hands meanwhile. On another's body, or what they hold, energy counts "
         "five times, and they can resist."
     ),
     "teleporter": (
@@ -274,8 +275,11 @@ def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
         lines.append("Last contact:\n" + felt[-1])
     if here is not None and (loose := _loose_things(registrar, here, positions)):
         lines.append("Loose things in sight:\n" + "\n".join(_things(registrar, now, loose)))
+    others = sorted(r["alias"] for r in character._rows(registrar, "object")
+                    if r.get("type") == ENEMY_TYPE and r["alias"] != who)
+    side = f" {' and '.join(others)} {'is' if len(others) == 1 else 'are'} on your side." if others else ""
     return (
-        f"You are {who}, a fighter. The player character is in front of you and is an enemy.\n\n"
+        f"You are {who}, a fighter. The player character is in front of you and is an enemy.{side}\n\n"
         + "\n".join(_body_lines(registrar, who, now)) + "\n\nWhat you perceive:\n" + "\n".join(lines) + "\n\n"
         "Fight to win: aim where it will tell, and if what you tried did nothing, try something else. "
         "Others' choices for this same instant are not visible to you yet.\n\n"

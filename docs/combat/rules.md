@@ -264,9 +264,13 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   - E is spent once, at the start. The caster may walk and use their hands
     meanwhile, and can move several things at once, each with its own E out of
     the one store.
-  - No longest distance, as with a teleport. A thing that hits nothing stops
-    where it was sent; sending it on, or back, is a new push with its own E.
-    It floats there until then, at no cost (provisional).
+  - No longest distance, as with a teleport. A thing that hits nothing flies on,
+    straight and at the same speed, with the energy it has (set by the player,
+    2026-12-27); the magic only bears its weight, at no cost (provisional).
+  - Changing that costs energy too, counted tenfold: a full stop takes
+    m·v²/2, so the same E that brought it to that speed, over a distance D in
+    D·√(2m/(10·E)). Sending it elsewhere is a stop and then a new push, each
+    paid for.
 
 ## Minimal enemies (set by the player, 2026-12-27)
 Enemies have no personality and no history: only their body, what they carry,

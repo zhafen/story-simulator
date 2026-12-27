@@ -274,12 +274,13 @@ def _heard(registrar, who: str, now: float, positions: dict, own: bool = False) 
 _EVERYONE = re.compile(r"\b(everyone|everybody|all of you|you all|y'all|both of you|you two|anyone|anybody)\b", re.IGNORECASE)
 
 
-def _calls_for(row: dict, who: str, types: dict) -> bool:
-    """Whether speech `row` asks for `who`'s answer even mid-exchange.
+def _calls_for(row: dict, types: dict) -> bool:
+    """Whether speech `row` asks its hearers for an answer even mid-exchange.
 
     Yes for a line from the player, a shout, a whisper (only its
-    recipients hear one), a line naming `who` or addressing everyone, and
-    a question or request (a '?' or 'please').
+    recipients hear one), a line addressing everyone, and a question or
+    request (a '?' or 'please'). Merely naming a god is not asking it
+    anything: two gods using each other's names would never stop.
 
     Components
     ----------
@@ -289,7 +290,6 @@ def _calls_for(row: dict, who: str, types: dict) -> bool:
     return (
         types.get(row["alias"]) == "player"
         or _speech_type(row) in ("shout", "whisper")
-        or re.search(rf"\b{re.escape(who)}\b", text, re.IGNORECASE) is not None
         or _EVERYONE.search(text) is not None
         or "?" in text
         or re.search(r"\bplease\b", text, re.IGNORECASE) is not None
@@ -334,7 +334,7 @@ def _waking_speech(registrar, who: str, positions: dict) -> list[dict]:
         key = exchange(row, row["alias"])
         spoke = max(last_spoke.get(key, -math.inf), -math.inf if row.get("thread") else last_spoke.get(("speaker", "*"), -math.inf))
         answered = spoke > -math.inf and spoke >= last_woke.get(key, -math.inf)
-        if not answered or _calls_for(row, who, types):
+        if not answered or _calls_for(row, types):
             last_woke[key] = t
             waking.append(row)
     return waking

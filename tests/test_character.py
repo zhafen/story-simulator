@@ -842,8 +842,8 @@ def _say(registrar, who, t, text, thread="main"):
 
 def test_two_gods_chatting_stop_after_one_reply_each(registrar):
     """A god that has already answered an exchange is not woken by the next
-    plain line in it; a question, its name, everyone, the player or a shout
-    still wake it.
+    plain line in it, even one that names it; a question or request,
+    everyone, the player or a shout still wake it.
 
     Components
     ----------
@@ -865,7 +865,9 @@ def test_two_gods_chatting_stop_after_one_reply_each(registrar):
     _say(registrar, "owzek", 11.0, "Nearly.")
     _say(registrar, "anhes", 11.1, "Good.")
     assert character.news(registrar, "owzek", 11.2) == []
-    _say(registrar, "anhes", 11.3, "Owzek, hold the cord.")
+    _say(registrar, "anhes", 11.25, "Well said, Owzek.")
+    assert character.news(registrar, "owzek", 11.28) == []  # named, but asked nothing
+    _say(registrar, "anhes", 11.3, "Owzek, please hold the cord.")
     assert character.news(registrar, "owzek", 11.4) == ["anhes said something"]
     _chose(registrar, "owzek_check_in_5", 11.4, 0.1)
     _say(registrar, "owzek", 11.5, "Held.")

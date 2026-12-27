@@ -109,6 +109,12 @@ When it's the player's turn, give the state (positions, stores, times, what
 others visibly do) and ask for their move. Don't recommend or hint at one.
 Suggestions stay welcome on everything else, such as rules, code and design.
 
+## Relay what characters say to the player
+
+The player doesn't read most of the characters' chat. After each step, pass
+on whatever was directed at the player (a question, an offer, a request),
+quoted or in short, and leave out the talk among themselves.
+
 ## Three test tiers, by cost
 
 - `uv run pytest` (default, no flags) -- fast (~1s). This suite is

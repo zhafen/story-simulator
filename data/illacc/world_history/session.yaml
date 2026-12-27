@@ -453,6 +453,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 579.6729
+    text: Nothing more from me. Instes, say it back; the terms are yours to close.
+    thread: main
+    type: chat
+- speech:
     duration: 13.3333
     heard_by: player owzek anhes dolris instes
     start_time: 565.5663
@@ -5044,24 +5051,52 @@ anhes_check_in_150:
 - event:
     duration: 0.2043
     start_time: 579.4686000000002
+- outcome:
+    progress: complete
+    value: 'World 579.6729 s: Anhes hangs the loop of gold thread back around his
+      left wrist and looks toward the ground. Says in the main thread (proximity text
+      chat, 20 m): "Nothing more from me. Instes, say it back; the terms are yours
+      to close." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I hang the loop of gold thread back around my left wrist and look
       toward the ground, where the two of them stand to begin.\n\n\"Nothing more from
       me. Instes, say it back; the terms are yours to close.\""]'
     is_checkpoint: false
     time: 579.6729000000001
+- pending_resolution:
+    answers: '["I hang the loop of gold thread back around my left wrist and look
+      toward the ground, where the two of them stand to begin.\n\n\"Nothing more from
+      me. Instes, say it back; the terms are yours to close.\"", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 579.6729000000001
+- event_state:
+    time: 579.4686000000002
+    value: planned
 - object:
     type: event
 - description:
     time: 579.4686000000002
     value: 'anhes''s check-in 150: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 579.4686000000002
-    value: planned
+    time: 579.6729000000001
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+anhes_check_in_151:
+- event:
+    duration: 0.2241
+    start_time: 579.6729000000001
+- object:
+    type: event
+- description:
+    time: 579.6729000000001
+    value: 'anhes''s check-in 151: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 579.6729000000001
+    value: planned
+- involved_entity: anhes
 anhes_check_in_16:
 - object:
     type: event
@@ -20882,14 +20917,32 @@ instes_check_in_128:
     arrival: true
     wake: true
 instes_check_in_129:
-- event:
-    duration: 0.2103
-    start_time: 579.4686000000002
-- object:
-    type: event
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - description:
     time: 579.4686000000002
     value: 'instes''s check-in 129: instes takes in the surroundings and may act.'
+- event:
+    duration: 0.2103
+    start_time: 579.4686000000002
+- pending_resolution:
+    answers: '["I stay planted at the south edge and shift the trowel to my left hand
+      so my right is free to count terms on. My line is still going out; I keep my
+      jaw set and wait for it to finish before I say the rest.\n\ncontinue: instes
+      in 35.5 s"]'
+    is_checkpoint: false
+    time: 579.6789000000001
+- object:
+    type: event
+- description:
+    time: 579.4687
+    value: 'instes''s check-in 129. How the bout''s magic works: when a copy''s binding
+      is drained, two new copies come in at the edge at once, and the drained body
+      lies where it fell for 5 s, solid but doing nothing, before it vanishes. There
+      is no limit on how many copies can stand. The player has asked Instes to summarize
+      her understanding of the bout before it starts, so they can confirm it''s accurate.'
 - event_state:
     time: 579.4686000000002
     value: planned
@@ -46487,8 +46540,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -46499,8 +46552,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -46522,13 +46575,14 @@ simulation_clock:
 - world_clock: 498.91270000000003
 - world_clock: 500.0
 - world_clock: 490.3343
+- world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -46552,8 +46606,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -46597,8 +46651,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

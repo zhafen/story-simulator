@@ -618,6 +618,19 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 440.0
+    text: 'Three held and a fourth named but unwritten — that is a thread lying loose
+      on the table, Owzek. I''ll not let you call the tally closed with one end untied.
+      The sensor sees what stands in front of it; so write it, or say plainly that
+      you will not, and the chain is honest either way. This is the fourth naming
+      for me, and the one I have held in my hand since I read it: the preserver. What
+      should be kept, I keep — and what should be let go, I let go, and I name which
+      is which on the tag. Player, lead on south; I am one step behind and walking
+      still.'
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 329.5342
     text: 'The cord stays whole in my hand, Instes, and it goes to your yard the moment
       we both say the bout is paid — that holds. Player, I am still standing at the
@@ -5512,6 +5525,19 @@ anhes_check_in_88:
 - event:
     duration: 40.0
     start_time: 400.0
+- outcome:
+    progress: complete
+    value: 'World 440.0 s: Anhes sets off south, but the walk is already over: he
+      stands at the Slate with the others, so he takes one step and stops, the cord
+      still looped over his left wrist. Sent in the main thread (proximity text chat,
+      20 m): "Three held and a fourth named but unwritten — that is a thread lying
+      loose on the table, Owzek. I''ll not let you call the tally closed with one
+      end untied. The sensor sees what stands in front of it; so write it, or say
+      plainly that you will not, and the chain is honest either way. This is the fourth
+      naming for me, and the one I have held in my hand since I read it: the preserver.
+      What should be kept, I keep — and what should be let go, I let go, and I name
+      which is which on the tag. Player, lead on south; I am one step behind and walking
+      still." It is received by everyone nearby.'
 - pending_resolution:
     answers: '["I walk south with the rest of them, the gold cord still looped over
       my left wrist, and I keep my stride even so none of us outruns the other.\n\n\"Three
@@ -5522,16 +5548,32 @@ anhes_check_in_88:
       for me, and the one I have held in my hand since I read it: the preserver. What
       should be kept, I keep \u2014 and what should be let go, I let go, and I name
       which is which on the tag. Player, lead on south; I am one step behind and walking
-      still.\"\n\ncontinue: anhes"]'
+      still.\"\n\ncontinue: anhes", "resolved; rows written."]'
     is_checkpoint: false
     time: 440.0
+- event_state:
+    time: 440.0
+    value: complete
 - object:
     type: event
 - description:
     time: 400.0
     value: 'anhes''s check-in 88: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_89:
+- event:
+    duration: 60.0
+    start_time: 440.0
+- object:
+    type: event
+- description:
+    time: 440.0
+    value: 'anhes''s check-in 89: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 400.0
+    time: 440.0
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -14558,9 +14600,22 @@ instes_check_in_83:
       shapes. Works by connecting to the node soul. world warper: Manipulates not
       just space and time, but truly the story and world itself.'
 instes_check_in_84:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 40.0
     start_time: 400.0
+- pending_resolution:
+    answers: '["I set my trowel flat against my palm and look south, toward the Commons.
+      \"Constructor stands written, and I''ll carry it south with me \u2014 a frame
+      never finished, a gap eaten and opened onto the commons. Four named and one
+      blank: I''ll not press you, Owzek; name the sensor when you can write its debt
+      whole, or leave the fifth blank as long as you must. Player, lead on \u2014
+      I''m walking to the shelf with the rest.\"\n\ncontinue: instes"]'
+    is_checkpoint: false
+    time: 440.0
 - object:
     type: event
 - description:

@@ -13836,6 +13836,11 @@ instes:
       before the bout ends.
     thread: main
     type: chat
+- position:
+    time: 617.0778
+    x: -1.9056
+    y: 33.9505
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 327.5008
@@ -13850,6 +13855,11 @@ instes:
     text: There — the loop, the thicker part, not the tail. Write it and we watch.
     thread: main
     type: chat
+- velocity:
+    time: 617.0778
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 322.6568
@@ -14034,11 +14044,6 @@ instes:
       before it frays; send me the worn stretches when it wears.
     thread: main
     type: chat
-- position:
-    time: 541.6964
-    x: -1.565
-    y: 33.87
-    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 329.0212
@@ -14056,11 +14061,6 @@ instes:
       next beam.
     thread: main
     type: chat
-- velocity:
-    time: 541.6964
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 400.0
@@ -16158,23 +16158,48 @@ instes_check_in_141:
 - event:
     duration: 0.2333
     start_time: 616.4945
+- outcome:
+    progress: complete
+    value: 'World 616.7278 s: Instes, the trowel lifted, takes a half-step (0.35 m)
+      straight back from the new beam, to (-1.91, 33.95) by 617.0778 s. She keeps
+      facing the beam, toward (0, 33.5), checking that it stands square. She says
+      nothing new: her last message runs until 651.844 s.'
 - pending_resolution:
     answers: '["I keep my trowel lifted and take a half-step back from the new beam,
       checking it stands square at the south point. The page is open; I say nothing
-      more until my line is done."]'
+      more until my line is done.", "resolved; rows written."]'
     is_checkpoint: false
     time: 616.7278
+- event_state:
+    time: 616.7278
+    value: complete
 - object:
     type: event
 - description:
     time: 616.4945
     value: 'instes''s check-in 141: instes takes in the surroundings and may act.'
-- event_state:
-    time: 616.4945
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_142:
+- check_in_attention:
+    in_sight: anhes dolris owzek player
+    seen: true
+- event:
+    duration: 0.2
+    start_time: 616.7278
+- event_state:
+    time: 616.9278
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: instes carries on; nothing new reached them.
+- description:
+    time: 616.7278
+    value: 'instes''s check-in 142: instes takes in the surroundings and may act.'
+- involved_entity: instes
 instes_check_in_15:
 - object:
     type: event
@@ -29547,6 +29572,10 @@ player_check_in_116:
 - event:
     duration: 1.79
     start_time: 615.6276000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 617.4176000000001
 - object:
     type: event
 - description:
@@ -34738,6 +34767,7 @@ simulation_clock:
 - world_clock: 616.0867000000002
 - world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 615.8717000000001
@@ -34805,6 +34835,7 @@ simulation_clock:
 - world_clock: 481.47799999999995
 - world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
 - world_clock: 547.4419

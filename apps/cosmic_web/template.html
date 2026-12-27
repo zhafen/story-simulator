@@ -45,7 +45,7 @@ const at=(p,k)=>{const R=k===1?D.rows.map((r,i)=>[r[0],D.views[view].inside[i]])
 const VS=`#version 300 es
 in vec2 a;out vec2 q;void main(){q=a;gl_Position=vec4(a,0,1);}`;
 const FS=`#version 300 es
-precision highp float;precision highp sampler3D;in vec2 q;out vec4 o;uniform sampler3D V;uniform float T,S,Z,A;uniform mat3 M;
+precision highp float;precision highp sampler3D;in vec2 q;out vec4 o;uniform sampler3D V;uniform float T,S,Z,A,E;uniform mat3 M;
 float f(vec3 p){return texture(V,p+.5).r;}
 void main(){vec3 e=M*vec3(q*vec2(A,1.)*.5*Z*(A<1.?1./A:1.),2.),d=M*vec3(0,0,-1),b=vec3(.5,.5,S*.5);
  vec3 i=1./d,n=(-b-e)*i,x=(b-e)*i,lo=min(n,x),hi=max(n,x);float t0=max(max(lo.x,lo.y),lo.z),t1=min(min(hi.x,hi.y),hi.z);
@@ -54,7 +54,7 @@ void main(){vec3 e=M*vec3(q*vec2(A,1.)*.5*Z*(A<1.?1./A:1.),2.),d=M*vec3(0,0,-1),
  if(v>0.){col=vec3(.16,.27,.47)*.5;a=.5;}
  for(int k=0;k<340;k++){float u=t+h;if(u>t1||a>.97)break;float w=f(e+d*u)-T;
   if(w*v<0.){float l=t,r=u,vl=v;for(int j=0;j<4;j++){float m=.5*(l+r),g=f(e+d*m)-T;if(g*vl>0.){l=m;}else r=m;}
-   vec3 p=e+d*l;float s=.006;vec3 N=vec3(f(p+vec3(s,0,0))-f(p-vec3(s,0,0)),f(p+vec3(0,s,0))-f(p-vec3(0,s,0)),f(p+vec3(0,0,s))-f(p-vec3(0,0,s)));
+   vec3 p=e+d*l;float s=E;vec3 N=vec3(f(p+vec3(s,0,0))-f(p-vec3(s,0,0)),f(p+vec3(0,s,0))-f(p-vec3(0,s,0)),f(p+vec3(0,0,s))-f(p-vec3(0,0,s)));
    N=normalize(-N+1e-6);if(dot(N,d)>0.)N=-N;float rim=1.-abs(dot(N,d)),L=max(0.,dot(N,normalize(M*vec3(.5,.7,.8))));
    vec3 k2=mix(vec3(.25,.45,.8),vec3(.93,.97,1.),L*.85+.25*rim)*(1.-.45*(l-t0)/(t1-t0+.3));float al=.5+.4*rim;col+=(1.-a)*al*k2;a+=(1.-a)*al;}
   v=w;t=u;}
@@ -65,14 +65,15 @@ const mk=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShade
 const P=gl.createProgram();gl.attachShader(P,mk(gl.VERTEX_SHADER,VS));gl.attachShader(P,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const loc=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const U=n=>gl.getUniformLocation(P,n);
-const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M');
+const uT=U('T'),uS=U('S'),uZ=U('Z'),uA=U('A'),uM=U('M'),uE=U('E');
 const paint=()=>{queued=false;if(!ready)return;terrain();over()};
 let over=()=>{};
 const terrain=()=>{const r=Math.min(devicePixelRatio||1,1.5),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  gl.uniformMatrix3fv(uM,false,[cy,sy,0,-sy*sp,cy*sp,cp,sy*cp,-cy*cp,sp]);
- gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
+ gl.uniform1f(uT,(+$('d').value-D.range[0])/(D.range[1]-D.range[0]));gl.uniform1f(uS,+$('s').value);gl.uniform1f(uZ,zoom);gl.uniform1f(uE,D.views[view].across<1.5?.03:.006);  // wider in close views, where the stored steps would show as ripples
+ gl.uniform1f(uA,w/h);gl.drawArrays(gl.TRIANGLES,0,3)};
 over=()=>{const w=c.width,h=c.height,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  const o=$('x'),W=c.clientWidth,H=c.clientHeight,k0=H/2/(.5*zoom*(W<H?H/W:1)),R=[cy,sy,0],Up=[-sy*sp,cy*sp,cp],B=[sy*cp,-cy*cp,sp];
  if(o.width!==w||o.height!==h){o.width=w;o.height=h}const g=o.getContext('2d');g.setTransform(w/W,0,0,h/H,0,0);g.clearRect(0,0,W,H);

@@ -28,7 +28,7 @@ function makeWater(volume, n, pull, m, level, count) {
   };
   const drops = [];
   for (let tries = 0; drops.length < count && tries < count * 50; tries++) {
-    const p = [random() - 0.5, random() - 0.5, 0.3 + 0.18 * random()];
+    const p = [random() - 0.5, random() - 0.5, random() - 0.5];  // evenly through the open space
     if (density(...p) < level) drops.push({ p, v: [0, 0, 0], state: 'falling', still: 0 });
   }
   const g = [0, 0, 0], normal = [0, 0, 0], e = 1.5 / n;

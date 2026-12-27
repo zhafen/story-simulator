@@ -5567,14 +5567,17 @@ anhes_check_in_89:
 - event:
     duration: 60.0
     start_time: 440.0
+- event_state:
+    time: 479.0932
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Superseded: the second part of the bout begins, so Anhes looks up sooner.'
 - description:
     time: 440.0
     value: 'anhes''s check-in 89: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 440.0
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5652,6 +5655,63 @@ anhes_check_in_9:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_90:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take one slow step forward onto the white sand, the cord gathered
+      in my left hand, and let the loop of it hang loose and ready at my right. The
+      bout is paid in the ledger and the body is paid back whole, so the second part
+      opens clean. \"The tally is closed, Owzek, and nothing hangs loose from it.
+      Now it is only the player and me on the sand, and I will spend what the fight
+      asks and no more than it asks. Player \u2014 I am ready when your feet are.\"\n\ncontinue:
+      anhes"]'
+    is_checkpoint: false
+    time: 479.19320000000005
+- event:
+    duration: 0.1
+    start_time: 479.0932
+- event_state:
+    time: 479.0931999999998
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+- description:
+    time: 479.0931999999998
+    value: 'World 479.1932 s. Everyone is back at the sparring ground and the second
+      part of the bout, with magic, begins now. Health is restored: you and the player
+      each have 1500 J binding energy and a full 600 J store, refilling at 900 W.
+      The player stands still at (0, 37), 6 m south of you, facing you, cane in the
+      right hand (reach about 1 m) and the round shield on the left arm in front of
+      the chest; the shield covers the front of the torso, and the legs, the sides
+      and the back are open. They have said nothing since the walk. You stand at (0,
+      43), holding the whole cord (reach 3.4 m). The rules of magic: a specialty does
+      ten times the work of the energy spent on it, except that freezing another person,
+      or something they hold, does five. You are the preserver: you freeze one thing
+      as it is, unharmed and in place, starting at once. You have to touch it, directly
+      or through something you hold, such as the cord. Your own body stays frozen
+      0.53 s for 100 J, 0.91 s for 300 J, 1.29 s for 600 J; the player with their
+      gear 0.36, 0.62, 0.88 s; the player''s shield 1.77, 3.07, 4.35 s. Anything that
+      would change a frozen thing (a hit, a push, a teleport, its own effort to move)
+      faces a contest that the freeze wins with chance E/(E + the energy against it),
+      counting only the energy spent. If the freeze wins there is no harm and no movement.
+      It can''t undo what has happened, and it can''t push a strike through a guard.
+      While your own body is frozen you can''t act. The player is a teleporter: they,
+      with all they hold, or one thing they touch, can go to any empty spot they can
+      see, there at once with nothing crossed in between, after a charge during which
+      they stand where they are and can be hit: at 600 J, 0.33 s for 2 m, 0.98 s for
+      6 m, 1.63 s for 10 m. A charge doesn''t show, so you can''t tell whether one
+      is under way. What acting in time needs, for you: a cord throw at full 600 J
+      lands 0.40 s after it starts, at 300 J 0.56 s, and only within 3.4 m; a 300
+      J hop moves you at about 2.8 m/s, a 600 J one at 4 m/s. A blow on the shield
+      does no harm. A guard in time holds with chance k_g*E_g/(k_g*E_g + k_s*E_s),
+      stiffness k times energy, guard against strike; steel is far stiffer than a
+      bare arm. You may act, wait or say something; name how much energy you use.'
 anhes_cord:
 - equipment:
     distance: 3.445
@@ -21518,10 +21578,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 479.0932
 - collision:
     body_part: shield
     damage: 0.0
@@ -21575,6 +21631,10 @@ player:
       magic.
     thread: main
     type: chat
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 479.7599
 - collision:
     body_part: shield
     damage: 0.0
@@ -26749,17 +26809,41 @@ player_check_in_87:
 - event:
     duration: 32.0
     start_time: 447.0931999999998
+- outcome:
+    progress: complete
+    value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
+      to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
+      7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
+      they stand at (0, 37) and can be hit. The store refills at 900 W and is full
+      again at 479.7599 s. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I spend my whole 600 J store to teleport behind Anhes, and get ready
+      to strike as soon as I am there.", "resolved; rows written."]'
     is_checkpoint: false
     time: 479.0931999999998
+- event_state:
+    time: 479.0931999999998
+    value: complete
 - object:
     type: event
 - description:
     time: 447.0931999999998
     value: 'player''s check-in 87: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_88:
+- event:
+    duration: 1.144
+    start_time: 479.0931999999998
+- object:
+    type: event
+- description:
+    time: 479.0931999999998
+    value: 'player''s check-in 88: player takes in the surroundings and may act.'
 - event_state:
-    time: 447.0931999999998
+    time: 479.0931999999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -26842,6 +26926,19 @@ player_stop_1:
       s.
 - involved_entity: player
 - involved_entity: sparring_bout
+player_teleport_1:
+- object:
+    type: event
+- event:
+    duration: 1.144
+    start_time: 479.0932
+- event_state:
+    time: 479.0931999999998
+    value: planned
+- involved_entity: player
+- description:
+    time: 479.0932
+    value: The player stands still at (0, 37), cane and shield ready.
 relere:
 - object:
     type: place
@@ -27049,6 +27146,7 @@ simulation_clock:
 - world_clock: 326.06659999999994
 - world_clock: 327.45659999999987
 - world_clock: 327.98789999999997
+- world_clock: 479.19320000000005
 - world_clock: 326.7690999999999
 - world_clock: 326.7819999999999
 - world_clock: 326.0958
@@ -27070,8 +27168,8 @@ simulation_clock:
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 441.0
 - world_clock: 325.0595
+- world_clock: 441.0
 - world_clock: 327.2266999999999
 - world_clock: 328.36209999999994
 - world_clock: 328.50079999999997
@@ -27094,8 +27192,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 330.3952
 - world_clock: 440.0
+- world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27123,8 +27221,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

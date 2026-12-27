@@ -223,7 +223,7 @@ def kept_from_player(alias: str, component: str, value) -> bool:
 
     Components
     ----------
-    - how: How does the viewer keep other characters' whispers and unplayed choices from the player?
+    - how: How do other characters' whispers and unplayed choices stay out of the viewer?
     - how_parent: scripts.build_world_viewer.timeline
     """
     if component.split()[0] == "pending_resolution":

@@ -192,8 +192,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
     is the mass of what is frozen. A 75 kg body: 0.53 s at 100 J, 0.91 s at
     300 J, 1.29 s at 600 J. It starts at once.
   - What: any one thing, the caster's own body and an opponent included. The
-    caster touches it, directly or through something they hold, such as a cord
-    (provisional: whether seeing it is enough is still open).
+    caster has to touch it, directly or through something they hold, such as a
+    cord; seeing it is not enough.
+  - Freezing another person, or something another holds, does only five times
+    the work: 5·E in place of 10·E. An 80 kg opponent with their gear: 0.36 s at
+    100 J, 0.62 s at 300 J, 0.88 s at 600 J.
   - Whatever would change it in that time (a hit, a push, a teleport, its own
     effort to move) faces a pure-energy contest, E / (E + E_change), without
     materials, on the energy actually spent. If the freeze wins, there is no

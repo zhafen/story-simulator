@@ -23419,9 +23419,22 @@ instes_check_in_155:
     arrival: true
     wake: true
 instes_check_in_156:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.1613
     start_time: 625.0328
+- pending_resolution:
+    answers: '["I''m still finishing my last line, so I keep my feet set on the south
+      edge of the ring and my trowel lifted. The bout has changed hands \u2014 the
+      player has named other foes for it, not me \u2014 so my beams stay where they
+      are, two pale posts at the south point, waiting to be eaten back down or built
+      on.\n\nBy the time I''m free to speak, I turn my head toward Dolris.\n\ncontinue:
+      instes in 26.7 s"]'
+    is_checkpoint: false
+    time: 625.1940999999999
 - object:
     type: event
 - description:
@@ -32456,14 +32469,17 @@ owzek_check_in_148:
 - event:
     duration: 3.7
     start_time: 623.6342999999999
+- event_state:
+    time: 623.6342999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 623.6342999999999
     value: 'owzek''s check-in 148: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 623.6342999999999
-    value: planned
+    time: 625.1904999999999
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -32476,19 +32492,31 @@ owzek_check_in_149:
 - event:
     duration: 0.1577
     start_time: 625.0328
+- outcome:
+    progress: complete
+    value: 'World 625.1905 s: Owzek stays where they are, south of the ring, and says
+      nothing.'
 - pending_resolution:
     answers: '["I''m still busy finishing my last line, so I stay where I am and say
       nothing yet.\n\ncontinue: owzek in 2.1 s"]'
     is_checkpoint: false
     time: 625.1904999999999
+- pending_resolution:
+    answers: '["I''m still busy finishing my last line, so I stay where I am and say
+      nothing yet.\n\ncontinue: owzek in 2.1 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 625.1904999999999
+- event_state:
+    time: 625.0328
+    value: planned
 - object:
     type: event
 - description:
     time: 625.0328
     value: 'owzek''s check-in 149: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 625.0328
-    value: planned
+    time: 625.1904999999999
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -32600,6 +32628,22 @@ owzek_check_in_15:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_150:
+- event:
+    duration: 2.1
+    start_time: 625.1904999999999
+- object:
+    type: event
+- description:
+    time: 625.1904999999999
+    value: 'owzek''s check-in 150: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 625.1904999999999
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_16:
 - object:
     type: event
@@ -49560,8 +49604,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 619.0417000000001
@@ -49580,8 +49624,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -49603,8 +49647,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -49614,13 +49658,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 498.88500000000005
 - world_clock: 622.8408000000001
-- world_clock: 493.13800000000003
+- world_clock: 498.88500000000005
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -49642,8 +49686,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -49651,9 +49695,10 @@ simulation_clock:
 - world_clock: 547.4419
 - world_clock: 557.9996
 - world_clock: 509.7781
+- world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -49716,8 +49761,8 @@ simulation_clock:
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223
@@ -50131,6 +50176,19 @@ sparring_cord:
     x: 0.2
     y: 32.2
     z: 0.45
+sparring_gear_cleared:
+- object:
+    type: event
+- event:
+    duration: 0.0
+    start_time: 623.6867
+- event_state:
+    time: 623.6867
+    value: complete
+- description:
+    time: 623.6867
+    value: The two wooden beams and the spare cord were cleared off the sparring ground;
+      none of them is there any more.
 sparring_ground_cleared:
 - object:
     type: event

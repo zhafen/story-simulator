@@ -19859,14 +19859,17 @@ instes_check_in_119:
 - event:
     duration: 15.3
     start_time: 555.0419
+- event_state:
+    time: 555.0419
+    value: planned
 - object:
     type: event
 - description:
     time: 555.0419
     value: 'instes''s check-in 119: instes takes in the surroundings and may act.'
 - event_state:
-    time: 555.0419
-    value: planned
+    time: 556.9808
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -19973,6 +19976,13 @@ instes_check_in_120:
 - event:
     duration: 0.2431
     start_time: 556.7377
+- outcome:
+    progress: complete
+    value: 'World 556.9808 s: Instes runs her eyes over the sand between her boots
+      and the player, draws the trowel''s tip along it once in a clean shallow line,
+      then settles both hands on the handle and holds still. The frame stands open
+      in the air before her, beams thin as sticks, the newest still pale. No beam
+      strikes at anyone.'
 - pending_resolution:
     answers: '["My eyes run over the sand between my boots and the player, and I draw
       the trowel''s tip along it once, a clean shallow line, before I settle both
@@ -19982,18 +19992,46 @@ instes_check_in_120:
       instes in 13.4 s"]'
     is_checkpoint: false
     time: 556.9808
+- pending_resolution:
+    answers: '["My eyes run over the sand between my boots and the player, and I draw
+      the trowel''s tip along it once, a clean shallow line, before I settle both
+      hands on the handle and hold still. I keep the frame open and rising in the
+      air before me, beams thin as sticks, the newest one still pale, and I watch
+      it rather than anyone, letting my last words run out whole before I send another.\n\ncontinue:
+      instes in 13.4 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 556.9808
+- event_state:
+    time: 556.7377
+    value: planned
 - object:
     type: event
 - description:
     time: 556.7377
     value: 'instes''s check-in 120: instes takes in the surroundings and may act.'
 - event_state:
-    time: 556.7377
-    value: planned
+    time: 556.9808
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
     woken_by_speech: true
+instes_check_in_121:
+- event:
+    duration: 13.4
+    start_time: 556.9808
+- object:
+    type: event
+- description:
+    time: 556.9808
+    value: 'instes''s check-in 121: instes takes in the surroundings and may act.'
+- event_state:
+    time: 556.9808
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_13:
 - object:
     type: event
@@ -28296,9 +28334,25 @@ owzek_check_in_123:
     wake: true
     woken_by_speech: true
 owzek_check_in_124:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 1.1
     start_time: 556.8996
+- pending_resolution:
+    answers: '["I stay where I am at the south edge and answer the thing the player
+      asked me directly.\n\n\"The player says unbounded \u2014 then I strike the question
+      from the ledger, not the answer. Anhes: why two in one breath matters is that
+      a mind shared is one mind; strike two in the same heartbeat and the same pain
+      arrives twice. That is a question for the poll, not for me to settle \u2014
+      and the player has now said no poll, so it falls to Instes to say how she counts.\"\n\nI
+      turn the stylus flat against the page.\n\n\"Dolris \u2014 write ''unbounded''
+      and leave the second question open on Instes''s tag. What a copy costs is hers
+      to answer, and it is not mine to answer for her.\"\n\ncontinue: owzek"]'
+    is_checkpoint: false
+    time: 557.9996
 - object:
     type: event
 - description:
@@ -45255,8 +45309,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -45267,8 +45321,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 555.0419
@@ -45289,8 +45343,8 @@ simulation_clock:
 - world_clock: 490.3343
 - world_clock: 503.2705
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -45311,6 +45365,7 @@ simulation_clock:
 - world_clock: 533.3423
 - world_clock: 481.5449
 - world_clock: 547.4419
+- world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
 - world_clock: 533.1283
@@ -45347,8 +45402,8 @@ simulation_clock:
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 490.4157
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 497.5223
 - world_clock: 495.1223
 - world_clock: 522.063

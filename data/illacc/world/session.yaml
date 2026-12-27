@@ -1476,6 +1476,9 @@ anhes_check_in_101:
 - check_in_attention:
     wake: true
 anhes_check_in_102:
+- check_in_attention:
+    in_sight: dolris instes owzek player
+    seen: true
 - description:
     time: 490.3213
     value: 'You stand at (0, 42.42) and have turned round to face north, toward the
@@ -1510,11 +1513,14 @@ anhes_check_in_102:
 - event:
     duration: 0.1813
     start_time: 490.2344
+- event_state:
+    time: 490.4157
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 481.34549999999996
-    value: planned
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
 - involved_entity: anhes
 anhes_check_in_103:
 - check_in_attention:
@@ -10436,20 +10442,24 @@ dolris_check_in_53:
 - event:
     duration: 0.1678
     start_time: 490.2344
+- outcome:
+    progress: complete
+    value: 'World 490.4022 s: Dolris stays at the south edge, the balance in her right
+      hand, watching the sand. She is still saying her line. Nothing is sent.'
 - pending_resolution:
     answers: '["I''m still mid-sentence, so I stay planted on the south edge at (-2.5,
       32) and watch the sand, balance in my right hand, waiting for my line to finish.\n\ncontinue:
-      dolris in 2.7 s"]'
+      dolris in 2.7 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 490.4022
+- event_state:
+    time: 490.4022
+    value: complete
 - object:
     type: event
 - description:
     time: 481.34549999999996
     value: 'dolris''s check-in 53: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 481.34549999999996
-    value: planned
 - involved_entity: dolris
 dolris_check_in_54:
 - check_in_attention:
@@ -10658,6 +10668,22 @@ dolris_check_in_6:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_60:
+- event:
+    duration: 2.7
+    start_time: 490.4022
+- object:
+    type: event
+- description:
+    time: 490.4022
+    value: 'dolris''s check-in 60: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 490.4022
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_7:
 - object:
     type: event
@@ -15992,9 +16018,20 @@ instes_check_in_87:
     wake: true
     woken_by_speech: true
 instes_check_in_88:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.2166
     start_time: 490.2344
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, trowel slack in my right hand,
+      and watch the two on the sand.\n\n\"No holds barred answers the question plainly
+      enough. Player, if you mean it, get round him and swing \u2014 the frame I build
+      by taking the old swing as it comes.\""]'
+    is_checkpoint: false
+    time: 490.451
 - object:
     type: event
 - description:
@@ -28964,6 +29001,7 @@ simulation_clock:
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
+- world_clock: 490.451
 - world_clock: 490.3343
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
@@ -28978,6 +29016,7 @@ simulation_clock:
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
 - world_clock: 481.3456
+- world_clock: 490.4157
 - world_clock: 326.81479999999993
 - world_clock: 325.6207
 - world_clock: 332.34039999999993

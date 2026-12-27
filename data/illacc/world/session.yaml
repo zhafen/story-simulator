@@ -14383,6 +14383,9 @@ enemy_1_ball_1:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
 enemy_1_ball_1_flight_1:
+- event_state:
+    time: 638.1435
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -14392,9 +14395,11 @@ enemy_1_ball_1_flight_1:
 - event:
     duration: 0.1865
     start_time: 637.957
-- event_state:
-    time: 637.957
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.1435 s: the ball goes through the mark, (0, 37), where nobody
+      stands any more, 0.66 m clear of the player at least. The push is over; the
+      ball flies on, straight and level at 77.5 m/s.'
 - involved_entity: enemy_1
 - involved_entity: enemy_1_ball_1
 - involved_entity: player
@@ -14430,11 +14435,20 @@ enemy_1_ball_2_flight_1:
 - event:
     duration: 0.1919
     start_time: 637.957
+- event_state:
+    time: 638.1489
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 637.957
-    value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1489
+- outcome:
+    progress: complete
+    value: 'World 638.1489 s: the ball goes through (0.5, 36.5) and touches nobody;
+      it was never nearer than 0.04 m to the player''s body. The push is over; the
+      ball flies on, straight and level at 77.5 m/s.'
 - involved_entity: enemy_1
 - involved_entity: enemy_1_ball_2
 - description:
@@ -14817,15 +14831,15 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 638.1559
-    x: 0.0
-    y: 37.0
+    time: 638.0006
+    x: 0.4
+    y: 43.0
     z: 1.4
 - made_of: steel
 - velocity:
-    time: 638.1559
-    x: -5.1525
-    y: -77.2881
+    time: 638.0006
+    x: 0.0
+    y: 0.0
     z: 0.0
 - mass:
     time: 637.7555
@@ -14844,6 +14858,10 @@ enemy_2_ball_1_flight_1:
     start_time: 638.0006
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.1559
 - event_state:
     time: 638.0006
     value: planned
@@ -14857,15 +14875,15 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 638.1559
-    x: 0.0
-    y: 37.0
+    time: 638.0006
+    x: -0.4
+    y: 43.0
     z: 1.4
 - made_of: steel
 - velocity:
-    time: 638.1559
-    x: 5.1525
-    y: -77.2881
+    time: 638.0006
+    x: 0.0
+    y: 0.0
     z: 0.0
 - mass:
     time: 637.7555
@@ -15266,25 +15284,25 @@ enemy_3:
 enemy_3_ball_1:
 - object:
     type: object
+- position:
+    time: 637.971
+    x: -3.6672
+    y: 43.2219
+    z: 1.4
 - made_of: steel
+- velocity:
+    time: 637.971
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
-- position:
-    time: 638.1575
-    x: 0.0
-    y: 37.0
-    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- velocity:
-    time: 638.1575
-    x: 39.3314
-    y: -66.7311
-    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -15306,25 +15324,25 @@ enemy_3_ball_1_flight_1:
 enemy_3_ball_2:
 - object:
     type: object
+- position:
+    time: 637.971
+    x: -4.3328
+    y: 42.7781
+    z: 1.4
 - made_of: steel
+- velocity:
+    time: 637.971
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
-- position:
-    time: 638.1575
-    x: 0.0
-    y: 37.0
-    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- velocity:
-    time: 638.1575
-    x: 46.4705
-    y: -61.9717
-    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -37851,6 +37869,7 @@ simulation_clock:
 - world_clock: 617.6208000000001
 - world_clock: 555.1522
 - world_clock: 546.8601999999998
+- world_clock: 638.1559
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
@@ -37991,6 +38010,7 @@ simulation_clock:
 - world_clock: 606.0421000000002
 - world_clock: 556.9808
 - world_clock: 547.0808
+- world_clock: 638.1489
 - world_clock: 522.277
 - world_clock: 585.8085000000002
 - world_clock: 616.3374000000002

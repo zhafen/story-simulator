@@ -279,6 +279,16 @@ story_sim_light_from_voids:
     - description: Light comes from the voids, the emptiest parts of the open space.
     - solution:
           value: story_sim_light
+    - image:
+          value: docs/images/city_light/voids_near.jpg
+          alt: Shore city from the ground, lit by the voids
+          caption: >
+              Shore city, close up.
+    - image:
+          value: docs/images/city_light/voids_wide.jpg
+          alt: Shore city from far off, lit by the voids
+          caption: >
+              The same place from far off.
     - how_parent: story_sim_light
 
 story_sim_light_from_ground:
@@ -305,6 +315,62 @@ story_sim_light_from_spots:
     - solution:
           value: story_sim_light
     - how_parent: story_sim_light
+
+story_sim_light_spot_pattern:
+    - description: The total light is the same in each and as much as the voids give, so only the pattern differs.
+    - how: How is the light shared out among the glowing spots?
+    - how_parent: story_sim_light_from_spots
+
+story_sim_light_spots_few:
+    - description: >
+          A few very bright spots, 1 km wide.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/few_near.jpg
+          alt: Shore city from the ground, lit by a few very bright spots
+          caption: >
+              Shore city, close up. This draw was picked, for its bright spot near the city; most have none so close.
+    - image:
+          value: docs/images/city_light/few_wide.jpg
+          alt: Shore city from far off, lit by a few very bright spots
+          caption: >
+              The same place from far off. This draw was picked, for its bright spot near the city; most have none so close.
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_middle:
+    - description: >
+          Ten times as many spots, 1.8 km wide and dimmer.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/middle_near.jpg
+          alt: Shore city from the ground, lit by a medium number of spots
+          caption: >
+              Shore city, close up.
+    - image:
+          value: docs/images/city_light/middle_wide.jpg
+          alt: Shore city from far off, lit by a medium number of spots
+          caption: >
+              The same place from far off.
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_many:
+    - description: >
+          A hundred times as many spots, broad and dim.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - image:
+          value: docs/images/city_light/many_near.jpg
+          alt: Shore city from the ground, lit by many broad, dim spots
+          caption: >
+              Shore city, close up. An earlier render, still grainy.
+    - image:
+          value: docs/images/city_light/many_wide.jpg
+          alt: Shore city from far off, lit by many broad, dim spots
+          caption: >
+              The same place from far off. An earlier render, still grainy.
+    - how_parent: story_sim_light_spot_pattern
 
 story_sim_render:
     - description: >

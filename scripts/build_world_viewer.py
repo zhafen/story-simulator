@@ -678,7 +678,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
     bodies = gods | {a for a, c in world.items() if (c.get("object") or {}).get("type") == "player"}  # drawn and listed by their sprites
-    placed = {a: c for a, c in world.items() if c.get("position") and not retired(c)}
+    held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
+    placed = {a: c for a, c in world.items() if c.get("position") and not retired(c) and not held(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
     west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6

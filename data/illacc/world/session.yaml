@@ -5990,8 +5990,21 @@ anhes_check_in_95:
     arrival: true
     wake: true
 anhes_check_in_96:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - object:
     type: event
+- pending_resolution:
+    answers: '["The tally is closed, Owzek, and I heard the fifth written whole. But
+      the sand is still under our feet \u2014 the player has just landed a clean blow
+      across my back and I am carried a hand''s breadth south by it. The cord is whole
+      and so am I; the next move is still the player''s to make.\n\nI plant my feet
+      against the push and keep my eyes on the ground where they stood, my left wrist
+      turning so the loop of gold hangs ready.\n\ncontinue: anhes"]'
+    is_checkpoint: false
+    time: 480.9456
 - event:
     duration: 0.0589
     start_time: 480.8867
@@ -21942,6 +21955,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 1500.0
+    store: 130.0
+    time: 480.9455
 - collision:
     body_part: cane
     damage: 0.0
@@ -22009,10 +22026,6 @@ player:
       magic.
     thread: main
     type: chat
-- character_energy:
-    binding: 1500.0
-    store: 127.1
-    time: 480.8867
 - collision:
     body_part: shield
     damage: 0.0
@@ -27320,17 +27333,39 @@ player_check_in_90:
 - event:
     duration: 0.2
     start_time: 480.7455
+- outcome:
+    progress: complete
+    value: 'World 480.9455 s: the player plants their feet at (0, 43.5) and raises
+      the shield with 50 J (store 180 -> 130 J, full again at 481.4677 s). The 50
+      J back the shield for 0.38 s, until 481.3294 s. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I plant my feet and use 50 J to raise my shield.", "resolved; rows
+      written."]'
     is_checkpoint: false
     time: 480.9455
+- event_state:
+    time: 480.9455
+    value: complete
 - object:
     type: event
 - description:
     time: 480.7455
     value: 'player''s check-in 90: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_91:
+- event:
+    duration: 0.2
+    start_time: 480.9455
+- object:
+    type: event
+- description:
+    time: 480.9455
+    value: 'player''s check-in 91: player takes in the surroundings and may act.'
 - event_state:
-    time: 480.7455
+    time: 480.9455
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -27649,8 +27684,8 @@ simulation_clock:
 - world_clock: 480.6932
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 325.0595
 - world_clock: 441.0
+- world_clock: 325.0595
 - world_clock: 480.9455
 - world_clock: 327.2266999999999
 - world_clock: 480.6832
@@ -27675,8 +27710,9 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 440.0
+- world_clock: 480.9456
 - world_clock: 330.3952
+- world_clock: 440.0
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -27706,8 +27742,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 323.00589999999994
 - world_clock: 332.2814999999998
+- world_clock: 323.00589999999994
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

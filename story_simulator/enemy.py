@@ -40,7 +40,7 @@ MAGIC = {
     ),
     "teleporter": (
         "Teleporter: you, or one whole thing you touch, vanish and appear at an empty spot you can see, D metres away, "
-        "D*sqrt(2m/(10E)) s later (you, 2 m, 600 J: 0.32 s). Until then you stand still and can be hit."
+        "D*sqrt(2m/(10E)) s later (you, 2 m, 600 J: 0.32 s). Until then you stand still and can be hit. You can break it off, which loses the energy."
     ),
     "preserver": (
         "Preserver: you freeze one thing you touch, directly or through what you hold, unharmed and in place, for "
@@ -49,7 +49,7 @@ MAGIC = {
     "constructor": (
         "Constructor: a hardwood beam comes up out of the ground at a spot you can see, D metres away, D*sqrt(2m/(10E)) s "
         "later with m your own mass (3.5 m, 600 J: 0.55 s), and grows to 2 m, hitting what is there with up to 10E joules. "
-        "Until it appears you do nothing else."
+        "Until it appears you do nothing else. You can break it off, which loses the energy."
     ),
 }
 

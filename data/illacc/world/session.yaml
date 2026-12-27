@@ -2454,6 +2454,30 @@ anhes_check_in_123:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_124:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1824
+    start_time: 511.9676
+- pending_resolution:
+    answers: '["I stand where I slid to, cord still looped in my hand, and let it
+      settle. The terms the player offers Instes are plainly hers to answer; I listen
+      for the thread of it. I coil the gold loop back around my left wrist, tightening
+      it.\n\ncontinue: anhes in 2.8 s"]'
+    is_checkpoint: false
+    time: 512.15
+- object:
+    type: event
+- description:
+    time: 509.7781
+    value: 'anhes''s check-in 124: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 509.7781
+    value: planned
+- involved_entity: anhes
 anhes_check_in_13:
 - object:
     type: event
@@ -11811,6 +11835,19 @@ dolris_check_in_78:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_79:
+- event:
+    duration: 0.2498
+    start_time: 511.9676
+- object:
+    type: event
+- description:
+    time: 509.7781
+    value: 'dolris''s check-in 79: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 509.7781
+    value: planned
+- involved_entity: dolris
 dolris_check_in_8:
 - object:
     type: event
@@ -13336,6 +13373,19 @@ instes_check_in_102:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_103:
+- event:
+    duration: 0.2454
+    start_time: 511.9676
+- object:
+    type: event
+- description:
+    time: 509.7781
+    value: 'instes''s check-in 103: instes takes in the surroundings and may act.'
+- event_state:
+    time: 509.7781
+    value: planned
+- involved_entity: instes
 instes_check_in_11:
 - object:
     type: event
@@ -18717,6 +18767,19 @@ owzek_check_in_106:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_107:
+- event:
+    duration: 0.2063
+    start_time: 511.9676
+- object:
+    type: event
+- description:
+    time: 509.7781
+    value: 'owzek''s check-in 107: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 509.7781
+    value: planned
+- involved_entity: owzek
 owzek_check_in_11:
 - object:
     type: event
@@ -24887,6 +24950,20 @@ player:
     y: 42.85
     z: 1.0
 - speech:
+    duration: 34.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 511.9676
+    text: Great, instes, it sounds like its yours. The frame language is kind of confusing,
+      but that’s fine. No penalties for losing, nor for winning. What we will do is
+      you and I will face off in combat. The first time your binding energy is drained
+      you will be duplicated and teleported to the edge of the sparring ground, with
+      both new copies ready to fight and sharing a consciousness and a poll time.
+      Each time your binding energy js depleted the process will repeat, until I am
+      overwhelmed or we cannot continue. I will start with 10x my current energy caps
+      and power, to make it fairer and funner.
+    thread: main
+    type: chat
+- speech:
     duration: 14.4444
     heard_by: player owzek anhes dolris instes
     start_time: 497.5223
@@ -25855,6 +25932,19 @@ player_check_in_106:
 - event:
     duration: 12.0
     start_time: 497.7781
+- outcome:
+    progress: complete
+    value: 'World 509.7781 s: the player stays at (0, 42.85) and finishes their last
+      message at 511.967 s, then says in the main thread (proximity text chat, 20
+      m): "Great, instes, it sounds like its yours. The frame language is kind of
+      confusing, but that’s fine. No penalties for losing, nor for winning. What we
+      will do is you and I will face off in combat. The first time your binding energy
+      is drained you will be duplicated and teleported to the edge of the sparring
+      ground, with both new copies ready to fight and sharing a consciousness and
+      a poll time. Each time your binding energy js depleted the process will repeat,
+      until I am overwhelmed or we cannot continue. I will start with 10x my current
+      energy caps and power, to make it fairer and funner." Everyone nearby gets it
+      at once.'
 - pending_resolution:
     answers: '["I say to everyone in chat: Great, instes, it sounds like its yours.
       The frame language is kind of confusing, but that\u2019s fine. No penalties
@@ -25867,13 +25957,29 @@ player_check_in_106:
       "continue: player in 20 s"]'
     is_checkpoint: false
     time: 509.7781
+- event_state:
+    time: 509.7781
+    value: complete
 - object:
     type: event
 - description:
     time: 497.7781
     value: 'player''s check-in 106: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_107:
+- event:
+    duration: 20.0
+    start_time: 509.7781
+- object:
+    type: event
+- description:
+    time: 512.15
+    value: 'player''s check-in 107: player takes in the surroundings and may act.'
 - event_state:
-    time: 497.7781
+    time: 512.15
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -31091,8 +31197,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -31102,8 +31208,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 506.15549999999996
@@ -31149,6 +31255,7 @@ simulation_clock:
 - world_clock: 494.0856
 - world_clock: 503.285
 - world_clock: 481.5072
+- world_clock: 512.15
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
 - world_clock: 497.5396

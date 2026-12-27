@@ -2027,9 +2027,21 @@ anhes_check_in_110:
 - check_in_attention:
     wake: true
 anhes_check_in_111:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 3.1
     start_time: 494.4396
+- pending_resolution:
+    answers: '["I let the cord fall loose to my side and take one step back, giving
+      the sand between us room, then straighten the gold loop on my left wrist.\n\n\"Preserver,
+      player \u2014 that is mine: I keep what is scattered whole, and a thread of
+      it stays bound till it is paid. It served the bout; it serves the commons better.\"\n\ncontinue:
+      anhes in 8.5 s"]'
+    is_checkpoint: false
+    time: 497.5396
 - object:
     type: event
 - description:
@@ -24088,6 +24100,15 @@ player:
     y: 42.5
     z: 1.2
 - speech:
+    duration: 14.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 497.5223
+    text: Anhes, thank you for the duel. Dolris or Instes, one of you gets to duel
+      now, and we’ll make a modification to your magic to allow combat where I face
+      many enemies. Who is interested? And remind me what magic archetypes you chose.
+    thread: main
+    type: chat
+- speech:
     duration: 0.4444
     heard_by: player owzek anhes dolris instes
     start_time: 493.4745
@@ -24982,17 +25003,43 @@ player_check_in_103:
 - event:
     duration: 2.4
     start_time: 495.1223
+- outcome:
+    progress: complete
+    value: 'World 497.5223 s: the player stays standing at (0, 41.65), cane lowered.
+      Says in the main thread (proximity text chat, 20 m): "Anhes, thank you for the
+      duel. Dolris or Instes, one of you gets to duel now, and we’ll make a modification
+      to your magic to allow combat where I face many enemies. Who is interested?
+      And remind me what magic archetypes you chose." Everyone nearby gets it at once.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say to everyone in chat: Anhes, thank you for the duel. Dolris or
+      Instes, one of you gets to duel now, and we''ll make a modification to your
+      magic to allow combat where I face many enemies. Who is interested? And remind
+      me what magic archetypes you chose.", "resolved; rows written."]'
     is_checkpoint: false
     time: 497.5223
+- event_state:
+    time: 497.5223
+    value: complete
 - object:
     type: event
 - description:
     time: 495.1223
     value: 'player''s check-in 103: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_104:
+- event:
+    duration: 20.0
+    start_time: 497.5223
+- object:
+    type: event
+- description:
+    time: 497.5223
+    value: 'player''s check-in 104: player takes in the surroundings and may act.'
 - event_state:
-    time: 495.1223
+    time: 497.5223
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -30209,8 +30256,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -30219,8 +30266,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -30251,6 +30298,7 @@ simulation_clock:
 - world_clock: 481.5072
 - world_clock: 489.78639999999996
 - world_clock: 485.46700000000004
+- world_clock: 497.5396
 - world_clock: 481.3456
 - world_clock: 494.4396
 - world_clock: 490.4157

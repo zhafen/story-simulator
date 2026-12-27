@@ -202,7 +202,9 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   hidden). From the start of a spell that takes time until it takes effect or
   breaks, everybody in sight, the enemies included, sees a glow about the caster:
   that they are casting, not which spell, where to or with how much energy.
-  A mover's push has no cast: the thing moves at once.
+  Channeling shows the same glow: a mover's push has no cast, since the thing
+  moves at once, but the mover glows from the push until the thing reaches the
+  point it was sent to, or hits something first. Once it coasts, the glow stops.
 - **Teleporter: something vanishes and appears elsewhere.**
   - Time: T = D·√(2m/(10·E)), the strike rule with the specialty's factor; m is
     the mass of everything that goes. There is no longest distance. The caster

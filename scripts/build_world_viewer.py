@@ -500,18 +500,18 @@ def until(track: list[list[float]], now: float | None) -> list[list[float]]:
 
 
 def casting(who: str, history: dict[str, list[dict]]) -> list[list[float]]:
-    """Return the [start, end] of each spell `who` spends time casting: its events named for a teleport, a cast or a rise.
+    """Return the [start, end] of each time `who` casts or channels magic: its events named for a teleport, a cast, a rise or a flight.
 
     One that was broken off ends when it was marked interrupted.
 
     Components
     ----------
-    - how: How does the viewer know when someone is casting a spell?
+    - how: How does the viewer know when someone is using magic?
     - how_parent: scripts.build_world_viewer.encounter
     """
     spans = []
     for alias, rows in history.items():
-        if not re.search(r"_(teleport|cast)_\d+$|_rise$", alias) or not any(r.get("involved_entity") == who for r in rows) or not alias.startswith(f"{who}_"):
+        if not re.search(r"_(teleport|cast|flight)_\d+$|_rise$", alias) or not any(r.get("involved_entity") == who for r in rows) or not alias.startswith(f"{who}_"):
             continue
         ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
         if ev:

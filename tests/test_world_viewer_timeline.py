@@ -482,6 +482,7 @@ def test_a_cast_glows_from_its_start_until_it_works_or_breaks():
         "ann_cast_2": [*event("ann", 3.0, 2.0), {"event_state": {"time": 3.5, "value": "interrupted"}}],
         "ann_beam_1_rise": event("ann", 6.0, 1.0),
         "ann_cane_swing_1": event("ann", 8.0, 1.0),
+        "ann_ball_1_flight_1": event("ann", 10.0, 0.2),
         "bob_teleport_1": event("bob", 1.0, 1.0),
     }
-    assert sorted(casting("ann", history)) == [[1.0, 1.5], [3.0, 3.5], [6.0, 7.0]]
+    assert sorted(casting("ann", history)) == [[1.0, 1.5], [3.0, 3.5], [6.0, 7.0], [10.0, 10.2]]

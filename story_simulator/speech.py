@@ -1,10 +1,10 @@
 """How long lines take to say, what was heard of them, and when.
 
-Talking takes time: a line lasts as long as saying it out loud would
-(`speaking_time`), the speaker can't start another until it is done
-(`time_speech`), and a hit on the speaker cuts it off (`spoken`).
-Listeners get the words when the line ends or is cut off. The player and
-the model-driven characters follow the same rule.
+Everyone in reach gets a message the moment it is sent. Its speaker is
+then busy with it for as long as saying it out loud would take
+(`speaking_time`) and can't start another until that is over
+(`time_speech`). The player and the model-driven characters follow the
+same rule.
 
 A `speech` row's duration is filled in as it is written, so rows from
 before this rule (text chat, no duration) stay instant.
@@ -29,7 +29,7 @@ WORDS_PER_S = 3.7
 
 
 class Spoken(NamedTuple):
-    """When a line stopped, the words heard, and whether it was cut off.
+    """When a line's speaker is free to start another, the words heard, and whether it was cut off.
 
     Components
     ----------
@@ -67,39 +67,29 @@ def speaking_time(text: str) -> float:
     return round(syllables(text) / SYLLABLES_PER_S, 4)
 
 
-def spoken(row: dict, collisions: list[dict] = ()) -> Spoken:
-    """How speech `row` came out, given the `collisions` rows (each with its `alias`).
+def spoken(row: dict) -> Spoken:
+    """How speech `row` came out.
 
-    A row with no duration is instant. A recorded `heard` wins; otherwise
-    the first contact that cost the speaker energy (damage above 0) after
-    the line began and before it was done cuts it off there, leaving the
-    whole words said by then. (One at the very start doesn't: a cry at a
-    blow is not cut off by that blow.)
+    A row with no duration keeps its speaker busy for no time. One with a
+    recorded `heard` (a line spoken aloud in an old bout) was cut off there;
+    nothing else cuts a line off, since a message arrives whole at once.
 
     Components
     ----------
-    - how: How does a hit cut a line off?
+    - how: How is it known when a speaker is free to talk again?
     """
     start, text = float(row["start_time"]), str(row.get("text") or "")
     duration = float(row.get("duration") or 0.0)
     if row.get("heard"):
         heard = str(row["heard"])
         return Spoken(start + min(duration, speaking_time(heard)), heard, True)
-    hits = [] if not duration else [
-        float(c["time"]) for c in collisions
-        if c.get("alias") == row.get("alias") and c.get("time") is not None and float(c.get("damage") or 0) > 0
-        and start < float(c["time"]) < start + duration
-    ]
-    if not hits:
-        return Spoken(start + duration, text, False)
-    end, words = min(hits), text.split()
-    return Spoken(end, " ".join(words[: math.floor(len(words) * (end - start) / duration)]), True)
+    return Spoken(start + duration, text, False)
 
 
-def time_speech(yaml_text: str, said: list[dict], collisions: list[dict] = ()) -> str:
+def time_speech(yaml_text: str, said: list[dict]) -> str:
     """`yaml_text` with a duration on each new `speech` row that lacks one.
 
-    `said` and `collisions` are the registry's rows so far (each with its
+    `said` is the registry's speech rows so far (each with its
     `alias`). Raises ValueError if a new line starts while its speaker is
     still saying another, or would still be going when a recorded one
     starts: nothing is written then, so the writer can leave it out or
@@ -137,11 +127,11 @@ def time_speech(yaml_text: str, said: list[dict], collisions: list[dict] = ()) -
     new.sort(key=lambda r: float(r["start_time"]))
     lines = [r for r in said if r.get("start_time") is not None]
     for row in new:
-        start, done = float(row["start_time"]), spoken(row, collisions).end
+        start, done = float(row["start_time"]), spoken(row).end
         for other in lines:
             if other["alias"] != row["alias"]:
                 continue
-            end, began = spoken(other, collisions).end, float(other["start_time"])
+            end, began = spoken(other).end, float(other["start_time"])
             if start < began < done - 1e-6:
                 raise ValueError(
                     f"{row['alias']} would still be saying the line from {start:g} s when their recorded one starts at "

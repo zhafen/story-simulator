@@ -140,8 +140,7 @@ class ViewerRefreshingSessions(RegistrarSessions):
         if registrar is not None and "speech" in (yaml_string or ""):
             from story_simulator.character import _rows
 
-            said, hits = (_rows(registrar, c, current=False) for c in ("speech", "collision"))
-            yaml_string = time_speech(yaml_string, said, hits)
+            yaml_string = time_speech(yaml_string, _rows(registrar, "speech", current=False))
         return super().update_registry(session, yaml_string, *args, **kwargs)
 
     # The tools a client (or an in-process agent) calls, timed; between a pause and its resume these are the host's own.

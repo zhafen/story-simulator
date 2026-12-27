@@ -334,8 +334,8 @@ listeners.push(t=>nowLine(t));
 // ---------- Chat: spoken lines (from check-in outcomes), each shown as heard by the slider's time.
 const heardDur=c=>c.heard?c.dur*Math.max(.05,(c.heard.length+.5)/c.words.length):c.dur;
 function spoken(c,t){const full=c.heard?c.heard+'—':c.words,el=t-c.t,hd=heardDur(c);
- if(el>=hd)return {text:full,live:false};const n=Math.max(1,Math.round(c.words.length*el/c.dur));
- return {text:(c.heard?c.words.slice(0,Math.min(n,c.heard.length)):c.words.slice(0,n))+'…',live:true}}
+ if(el>=hd)return {text:full,live:false};if(!c.heard)return {text:full,live:true,whole:true};const n=Math.max(1,Math.round(c.words.length*el/c.dur));
+ return {text:c.words.slice(0,Math.min(n,c.heard.length))+'…',live:true}}
 const GONE='<span class="tag gone">retracted</span>';
 const face=id=>{const i=byId[id];return i&&i.views?i.views[0][1]:''};
 let thread=(D.threads&&D.threads[0]||{}).id,chatKey='',chatFocus=null;
@@ -542,7 +542,7 @@ function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={
   let b=BUB[who];if(!b){b=BUB[who]=document.createElement('button');b.type='button';b.className='sb';b.innerHTML='<span></span>';box.appendChild(b)}
   const sp=spoken(c,T);b.dataset.i=i;b.classList.toggle('live',sp.live);b.classList.toggle('shout',!!c.shout);b.style.opacity=op;
   const txt='<b>'+esc(c.name)+':</b> '+esc(sp.text);if(b.firstChild.innerHTML!==txt)b.firstChild.innerHTML=txt;
-  if(b.dataset.pan!==String(i)){b.dataset.pan=i;b.pan0=performance.now();b.firstChild.scrollTop=0}if(b.live&&!sp.live)b.pan0=performance.now();b.live=sp.live;
+  if(b.dataset.pan!==String(i)){b.dataset.pan=i;b.pan0=performance.now();b.firstChild.scrollTop=0}const grows=sp.live&&!sp.whole;if(b.live&&!grows)b.pan0=performance.now();b.live=grows;
   b.setAttribute('aria-label',c.name+(c.shout?' shouted: ':' said: ')+sp.text+'. Open in Chat');b.hidden=false;keep.add(who);todo.push([b,ax,ay])}
  for(const [who,b] of Object.entries(BUB))if(!keep.has(who))b.hidden=true;
  todo.sort((p,q)=>q[2]-p[2]);
@@ -551,7 +551,7 @@ function bubbles(){const box=$('bubbles'),wr=wrap.getBoundingClientRect(),last={
   b.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`;b.style.setProperty('--tx',Math.max(10,Math.min(w-10,ax-x))+'px');b.classList.toggle('off',y!==y0);put.push([x,y,x+w,y+h])}}
 // Panning a bubble whose line overflows: hold the start for PAN.hold s, scroll to the end at PAN.wps words a second
 // (its hidden share of the words), hold the end, and loop, in wall time so it reads the same at any play speed.
-// While a line is still being spoken it stays on its newest words. Restarts with each new line; none under reduced motion.
+// A cut-off line still coming in stays on its newest words. Restarts with each new line; none under reduced motion.
 const PAN={wps:3.5,hold:1.5,end:2};
 function panBubbles(now){if(!reduce)for(const b of Object.values(BUB)){if(b.hidden)continue;const sp=b.firstChild,over=sp.scrollHeight-sp.clientHeight;if(over<2)continue;
   if(b.live){sp.scrollTop=over;continue}

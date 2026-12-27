@@ -750,9 +750,9 @@ player:
     scheduled: list[dict] = []
     asyncio.run(core.process_event(registrar, "player_check_in_1", replay, session, scheduled))
     (alias, span), = _pending_check_ins(registrar, "owzek", after=10.0).items()
-    assert span[0] == pytest.approx(11.6001)
+    assert span[0] == pytest.approx(10.1001)
     assert [s["alias"] for s in scheduled] == [alias]
-    assert core.schedule_news_check_ins(registrar, session, 10.2) == []  # already due when the line ends
+    assert core.schedule_news_check_ins(registrar, session, 10.2) == []  # already due
     stamps = registrar.safe_view("event_state.time", alias).to_pandas()["event_state.time"]
     assert list(stamps) == [pytest.approx(10.1)]
     assert character.wants_call(registrar, "owzek", alias, span[1])
@@ -763,10 +763,9 @@ player:
     assert core.schedule_news_check_ins(registrar, session, 12.5) == []
 
 
-def test_a_line_is_heard_when_it_ends_or_is_cut_off(registrar):
-    """While a line is being said its hearers know only that its speaker is
-    speaking; the speaker is told to send nothing; a hit on the speaker makes
-    what was said by then news at once.
+def test_a_line_is_heard_at_once_while_its_speaker_stays_busy(registrar):
+    """A hearer has the whole line as soon as it is sent, and sees who can't
+    send another yet; the speaker is told to send nothing until then.
 
     Components
     ----------
@@ -782,20 +781,18 @@ anhes:
         text: One two three four.
         duration: 2.0
 """})
-    during = character.perception(registrar, "owzek", "owzek_check_in_1", 13.0)
-    assert "One two" not in during
-    assert "Speaking right now, not finished (you get the words when they are): anhes" in during
+    assert character.news(registrar, "owzek", 12.0, inclusive=True) == ["anhes said something"]
+    during = character.perception(registrar, "owzek", "owzek_check_in_1", 12.1)
+    assert 'anhes: "One two three four."' in during
+    assert "can't send another yet: anhes" in during
+    assert "can't send another yet" not in character.perception(registrar, "owzek", "owzek_check_in_1", 14.1)
     assert "for 1.0 s more: send no message now" in character.build_prompt(registrar, session, "anhes", "x", 13.0)
     assert "still saying your last line" not in character.build_prompt(registrar, session, "owzek", "x", 13.0)
-    assert character.next_heard(registrar, "owzek", 13.0) == pytest.approx(14.0)
-    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - collision:\n        time: 13.0\n        other: player\n        damage: 40.0\n"})
-    assert character.news(registrar, "owzek", 13.0, inclusive=True) == ["anhes said something"]
-    assert 'anhes: "One two" (cut off)' in character.perception(registrar, "owzek", "owzek_check_in_1", 13.2)
 
 
-def test_two_lines_at_once_are_news_to_both_speakers(registrar):
-    """Neither of two overlapping lines answers the other, so each wakes the
-    other's speaker; a question cut off before it is asked calls for nothing.
+def test_a_line_sent_while_its_hearer_is_busy_talking_still_wakes_it(registrar):
+    """The reply to a line that arrived mid-line isn't given by the line
+    already under way, so it is news; two sent at one instant answer neither.
 
     Components
     ----------
@@ -805,19 +802,10 @@ def test_two_lines_at_once_are_news_to_both_speakers(registrar):
 owzek:
     - speech: {start_time: 20.0, text: I keep the shelf., duration: 2.0, thread: x}
 anhes:
-    - speech: {start_time: 20.5, text: I hold the cord., duration: 2.0, thread: x}
+    - speech: {start_time: 20.0, text: I hold the cord., duration: 2.0, thread: x}
 """})
-    assert character.next_heard(registrar, "owzek", 21.0) == pytest.approx(22.5)
-    assert character.next_heard(registrar, "anhes", 21.0) == pytest.approx(22.0)
-    registrar.update(yaml_strings={SOURCE_KEY: """
-owzek:
-    - speech: {start_time: 23.0, text: So be it., duration: 1.0, thread: x}
-anhes:
-    - speech: {start_time: 25.0, text: "Then will you come?", duration: 2.0, thread: x}
-"""})
-    assert character.next_heard(registrar, "owzek", 25.5) == pytest.approx(27.0)
-    registrar.update(yaml_strings={SOURCE_KEY: "anhes:\n    - collision: {time: 26.0, other: player, damage: 5.0}\n"})
-    assert character.next_heard(registrar, "owzek", 25.5) is None
+    texts = lambda who: [r["text"] for r in character._waking_speech(registrar, who, character._positions(registrar)) if r["at"] >= 20]
+    assert texts("owzek") == ["I hold the cord."] and texts("anhes") == ["I keep the shelf."]
 
 
 def test_a_god_that_never_chose_still_gets_news_check_ins(registrar):

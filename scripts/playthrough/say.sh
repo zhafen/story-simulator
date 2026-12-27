@@ -4,7 +4,7 @@ cd $SP
 python3 - "$@" <<'P'
 import sys,yaml,shlex,re
 n,a,t,do,sp,plan=sys.argv[1:7]; t=float(t); who=a.split('_check_in_')[0]
-v=f"World {t} s: {do}"+(f' Starts saying in the main thread (proximity text chat, 20 m): "{sp}" Everyone nearby gets it when the line is done.' if sp else ' Nothing is sent.')
+v=f"World {t} s: {do}"+(f' Says in the main thread (proximity text chat, 20 m): "{sp}" Everyone nearby gets it at once.' if sp else ' Nothing is sent.')
 y={a:[{'outcome':{'progress':'complete','value':v}},{'event_state':{'value':'complete'}}]}
 if sp: y[who]=[{'speech':{'start_time':t,'text':sp,'heard_by':'player owzek anhes dolris instes','thread':'main','type':'chat'}}]
 if len(sys.argv)>7:

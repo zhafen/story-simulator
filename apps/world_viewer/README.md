@@ -45,9 +45,10 @@ except Debug, which moves it:
   never while you scroll it. Lines are read from check-in `outcome`
   rows by `scripts/world_viewer_timeline.py` (a quoted line followed by its
   syllable count is a line begun; its speaker is voted across every check-in
-  that retells it). A line still being said shows as much as had been heard
-  (4.5 syllables/s); a line cut off shows only what was heard ("Th—") with
-  what was meant beneath. Lines sit in threads; for now one, the encounter's
+  that retells it). A line shows whole from the moment it is sent, marked
+  "speaking…" while its speaker is busy with it (4.5 syllables/s); a line cut
+  off in an old bout shows only what was heard ("Th—") with what was meant
+  beneath. Lines sit in threads; for now one, the encounter's
   ground, and a line only needs a `thread` to go elsewhere (e.g. per topic).
 - **Events**: every event, oldest first, grouped by start time, each as a
   collapsed card: its name, state then, duration, row count and the start

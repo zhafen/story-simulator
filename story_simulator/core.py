@@ -443,10 +443,9 @@ def schedule_news_check_ins(registrar: Registrar, session, now: float, current: 
     unless it already has a pending check-in due by then (other than
     `current`, the event being processed; past-due ones don't count). Its
     rows are stamped `now`, the instant the input arrived, not the world
-    clock (which can already be further on). A line still being said
-    reaches its hearers when it ends: each god it will wake gets a check-in
-    starting then, unless one is due just after; if the line is cut off
-    first, that is news at once and the later check-in finds nothing new.
+    clock (which can already be further on). A line recorded with
+    a start a little later than `now` gives each god it will wake a check-in
+    starting then, unless one is due just after.
     Players are left out: their check-ins
     always pause and come only from continue lines. A god with no
     check_in_attention row has never chosen: anything new since its last
@@ -805,8 +804,8 @@ async def resolve_event(
             f"update_registry. If anyone speaks (or sends a text-chat "
             f"message), record each line as a `speech` row on its speaker "
             f"when it starts: start_time, text, heard_by, thread, type (its "
-            f"duration, the time saying it takes, is filled in for you, a hit "
-            f"on the speaker cuts it off by itself, and nobody can start a "
+            f"duration, the time saying it takes, is filled in for you; hearers "
+            f"get it at once, but nobody can start a "
             f"line while still saying another) -- see view_entity('speech'). A whisper (a "
             f"character's line 'whisper <alias>: \"...\"') is a speech row "
             f"with type whisper and heard_by its speaker plus the named "

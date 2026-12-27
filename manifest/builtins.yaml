@@ -86,12 +86,12 @@ quirk:
 speech:
     - description: >
         One line the owning entity (the speaker) said, recorded when it is
-        said, aloud or in the proximity text chat. Either takes as long as
-        saying it out loud, the speaker can't start another line until it is
-        done, and damage to the speaker cuts it off. An accumulating log like memory and collision, not a current
+        said, aloud or in the proximity text chat. Hearers get it at
+        once; the speaker is busy for as long as saying it out loud takes
+        and can't start another line until then. An accumulating log like memory and collision, not a current
         value -- a speaker carries one row per line and every row stays
         current, so start_time is not flagged time_dimension. A chat line
-        reaches everyone within earshot (20 m, strict) when it ends or is cut off; a
+        reaches everyone within earshot (20 m, strict); a
         whisper (type whisper) reaches only the recipients its heard_by
         names, each within earshot, and no one else, however close; a
         shout (type shout) reaches everyone strictly within 100 m.
@@ -107,7 +107,7 @@ speech:
             type: str
         duration:
             description: How long speaking the line takes (about 4.5
-                syllables per second), in full. Filled in when the row is
+                syllables per second), which keeps its speaker from starting another. Filled in when the row is
                 written. Empty only on text-chat messages from before
                 2026-12-27, which took no time.
             type: float
@@ -115,9 +115,8 @@ speech:
             units: seconds
         heard:
             description: The part actually heard when the line was cut off
-                (e.g. "Th"). Empty when it was heard in full, or when damage
-                to the speaker (a collision row) cut it off, which is worked
-                out when read.
+                (e.g. "Th"), in bouts from before messages arrived whole at
+                once. Empty when it was heard in full.
             type: str
             nullable: true
         heard_by:

@@ -29,7 +29,6 @@ import json
 import re
 from collections import Counter
 
-from story_simulator.speech import spoken
 
 SYLLABLES_PER_S = 4.5
 LINE = re.compile(r'"([^"]{2,3000}?)"\s*\((\d+) syllables?')  # a 184-syllable line runs past 700 characters
@@ -161,8 +160,7 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
     """Return the save's lines from its `speech` rows, in the shape speech_lines gives; with none, speech_lines' own reading.
 
     A row's owner is its speaker; a row with no duration is an older text-chat
-    message (`chat`, its thread as `topic`), lasting no time; damage to the
-    speaker mid-line cuts it off (`story_simulator.speech.spoken`); a row of
+    message (`chat`, its thread as `topic`), lasting no time; a row of
     type whisper gets its recipients (heard_by but the speaker) as `to`;
     one of type shout gets `shout` set.
 
@@ -173,7 +171,6 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
     """
     out = []
     for who, rows in history.items():
-        hits = [{**c, "alias": who} for r in rows if isinstance(c := r.get("collision"), dict)]
         for r in rows:
             sp = r.get("speech")
             if not isinstance(sp, dict) or sp.get("start_time") is None:
@@ -181,8 +178,6 @@ def chat_lines(history: dict[str, list[dict]], world: dict, names: dict[str, str
             dur = sp.get("duration")
             line = {"who": who, "name": names.get(who, who), "t": float(sp["start_time"]), "words": str(sp.get("text") or ""),
                     "syllables": round(float(dur or 0) * SYLLABLES_PER_S), "dur": float(dur or 0), "heard": sp.get("heard")}
-            if not line["heard"] and (end := spoken({**sp, "alias": who}, hits)).cut:
-                line["heard"] = end.text or "…"
             if dur is None:
                 line |= {"chat": True, "topic": sp.get("thread")}
             elif sp.get("thread"):

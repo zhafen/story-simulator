@@ -579,6 +579,15 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 479.6932
+    text: Five links and the tally closed, Owzek — I have tied nothing to it since
+      the last knot, and I tie nothing now. Player, the sand is between us and I am
+      standing where my feet are; the cord is whole, and it is still your move to
+      make.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 326.0181
     text: Aye, Instes — it frays honest or it holds honest. The cane comes now; I
       meet it with my forearm and 60 J, and we'll see which of the two joinings gives.
@@ -7789,6 +7798,14 @@ anhes_check_in_91:
     speech_only: false
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 479.6932 s: Anhes stands at (0, 42.5), his eyes on the player''s
+      cane wrist and shield arm and his fingers on the cord. Sent in the main thread
+      (proximity text chat, 20 m): "Five links and the tally closed, Owzek — I have
+      tied nothing to it since the last knot, and I tie nothing now. Player, the sand
+      is between us and I am standing where my feet are; the cord is whole, and it
+      is still your move to make." It is received by everyone nearby.'
 - pending_resolution:
     answers: '["I keep my eyes on the player''s cane wrist and shield arm, and my
       fingers on the cord.\n\n\"Five links and the tally closed, Owzek \u2014 I have
@@ -7797,12 +7814,23 @@ anhes_check_in_91:
       is still your move to make.\"\n\ncontinue: anhes in 1 s"]'
     is_checkpoint: false
     time: 479.6932
+- pending_resolution:
+    answers: '["I keep my eyes on the player''s cane wrist and shield arm, and my
+      fingers on the cord.\n\n\"Five links and the tally closed, Owzek \u2014 I have
+      tied nothing to it since the last knot, and I tie nothing now. Player, the sand
+      is between us and I am standing where my feet are; the cord is whole, and it
+      is still your move to make.\"\n\ncontinue: anhes in 1 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 479.6932
 - event:
     duration: 0.5
     start_time: 479.1932
 - event_state:
     time: 479.19320000000005
     value: planned
+- event_state:
+    time: 479.6932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -7884,6 +7912,65 @@ anhes_check_in_92:
     value: complete
 - involved_entity: anhes
 - check_in_attention:
+    wake: true
+anhes_check_in_93:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 479.6932
+- event_state:
+    time: 479.6932
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+- description:
+    time: 479.6932
+    value: 'World 480.6932 s. The second part of the bout is under way. You have stood
+      ready for a second at (0, 42.5), facing south, holding the whole cord (reach
+      3.4 m), with a full 600 J store and 1500 J binding energy. The player still
+      stands at (0, 37), 5.5 m south of you, facing you, cane in the right hand (reach
+      about 1 m) and the round shield on the left arm in front of the chest; the shield
+      covers the front of the torso, and the legs, the sides and the back are open.
+      They haven''t moved since the bout resumed, 1.6 s ago, and haven''t answered
+      you. The rules of magic: a specialty does ten times the work of the energy spent
+      on it, except that freezing another person, or something they hold, does five.
+      You are the preserver: you freeze one thing as it is, unharmed and in place,
+      starting at once. You have to touch it, directly or through something you hold,
+      such as the cord. Your own body stays frozen 0.53 s for 100 J, 0.91 s for 300
+      J, 1.29 s for 600 J; the player with their gear 0.36, 0.62, 0.88 s; the player''s
+      shield 1.77, 3.07, 4.35 s. Anything that would change a frozen thing (a hit,
+      a push, a teleport, its own effort to move) faces a contest that the freeze
+      wins with chance E/(E + the energy against it), counting only the energy spent.
+      If the freeze wins there is no harm and no movement. It can''t undo what has
+      happened, and it can''t push a strike through a guard. While your own body is
+      frozen you can''t act. The player is a teleporter: they, with all they hold,
+      or one thing they touch, can go to any empty spot they can see, there at once
+      with nothing crossed in between, after a charge during which they stand where
+      they are and can be hit: at 600 J, 0.33 s for 2 m, 0.98 s for 6 m, 1.63 s for
+      10 m. A charge doesn''t show, so you can''t tell whether one is under way. What
+      acting in time needs, for you: a cord throw at full 600 J lands 0.40 s after
+      it starts, at 300 J 0.56 s, and only within 3.4 m; a 300 J hop moves you at
+      about 2.8 m/s, a 600 J one at 4 m/s. A blow on the shield does no harm. A guard
+      in time holds with chance k_g*E_g/(k_g*E_g + k_s*E_s), stiffness k times energy,
+      guard against strike; steel is far stiffer than a bare arm. You may act, wait
+      or say something; name how much energy you use.'
+anhes_check_in_94:
+- event:
+    duration: 1.0
+    start_time: 479.6932
+- object:
+    type: event
+- description:
+    time: 479.6932
+    value: 'anhes''s check-in 94: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 479.6932
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
     wake: true
 anhes_cord:
 - description:
@@ -8314,6 +8401,23 @@ anhes_thread_ring:
     x: 8.0
     y: 8.0
     z: 2.0
+anhes_wait_1:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 480.6832
+- event:
+    duration: 0.99
+    start_time: 479.6932
+- event_state:
+    time: 479.6932
+    value: planned
+- involved_entity: anhes
+- description:
+    time: 479.6932
+    value: Anhes stands ready at (0, 42.5), watching the player.
 anhes_wrist_grab_1:
 - object:
     type: event
@@ -36142,10 +36246,11 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
-      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
-      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
-      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
+      have 600 J stores in this bout). While the player keeps on, each touchdown costs
+      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
+      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
+      mark, facing the player.'
 - outcome:
     progress: complete
     value: 'World 322.4958 s: the second bout begins. The player, at the south mark
@@ -36153,11 +36258,10 @@ player_check_in_61:
       cane at the ready in the right hand. Jump movement, cautious approach, low cruise
       speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m.
       Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick
-      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 600 -> 499.8 J (both fighters
-      have 600 J stores in this bout). While the player keeps on, each touchdown costs
-      about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only
-      the start of the walk is recorded so far. Anhes stands 6.0 m away at the north
-      mark, facing the player.'
+      costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While
+      the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick
+      21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded
+      so far. Anhes stands 6.0 m away at the north mark, facing the player.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37283,16 +37387,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
+- outcome:
+    progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -37798,9 +37902,10 @@ simulation_clock:
 - world_clock: 327.4631999999999
 - world_clock: 322.81719999999996
 - world_clock: 427.0931999999998
-- world_clock: 441.0
 - world_clock: 325.0595
+- world_clock: 441.0
 - world_clock: 327.2266999999999
+- world_clock: 480.6832
 - world_clock: 328.36209999999994
 - world_clock: 328.50079999999997
 - world_clock: 335.9529999999998
@@ -37822,8 +37927,8 @@ simulation_clock:
 - world_clock: 335.2974999999998
 - world_clock: 324.4058999999999
 - world_clock: 326.48189999999994
-- world_clock: 330.3952
 - world_clock: 440.0
+- world_clock: 330.3952
 - world_clock: 332.2932999999998
 - world_clock: 328.18269999999995
 - world_clock: 447.0931999999998
@@ -37852,8 +37957,8 @@ simulation_clock:
 - world_clock: 324.6907
 - world_clock: 328.07410000000004
 - world_clock: 329.36209999999994
-- world_clock: 332.2814999999998
 - world_clock: 323.00589999999994
+- world_clock: 332.2814999999998
 - world_clock: 322.8995
 - world_clock: 327.2320999999999
 - world_clock: 335.2503999999998

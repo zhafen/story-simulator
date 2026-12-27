@@ -142,23 +142,27 @@ def _rows(registrar, component: str, who: str | None = None, current: bool = Tru
     """Rows of `component` (for `who`, or all), as dicts keyed by bare field name.
 
     Matches `who` exactly, not by the registry's substring entity match
-    ("ann" would otherwise also match "ann_check_in_1").
+    ("ann" would otherwise also match "ann_check_in_1"). Read once between
+    writes while the event loop runs (`TimedRegistrar.row_cache`).
 
     Components
     ----------
     - how: How does a character's prompt read the registry?
     """
-    view = registrar.safe_view_current if current else registrar.safe_view_live
-    rows = []
-    for record in view(component).to_pandas().to_dict("records"):
-        if who is not None and record.get("entity_id.display_alias") != who:
-            continue
-        row = {"alias": record.get("entity_id.display_alias")}
-        for key, value in record.items():
-            if key.startswith(f"{component}.") and value is not None and value == value:
-                row[key.split(".", 1)[1]] = value
-        rows.append(row)
-    return rows
+    cache = getattr(registrar, "row_cache", None)
+    rows = None if cache is None else cache.get((component, current))
+    if rows is None:
+        view = registrar.safe_view_current if current else registrar.safe_view_live
+        rows = []
+        for record in view(component).to_pandas().to_dict("records"):
+            row = {"alias": record.get("entity_id.display_alias")}
+            for key, value in record.items():
+                if key.startswith(f"{component}.") and value is not None and value == value:
+                    row[key.split(".", 1)[1]] = value
+            rows.append(row)
+        if cache is not None:
+            cache[component, current] = rows
+    return [dict(row) for row in rows if who is None or row["alias"] == who]
 
 
 def _object_type(registrar, who: str) -> str | None:
@@ -337,6 +341,64 @@ def _heard(
 _EVERYONE = re.compile(r"\b(everyone|everybody|all of you|you all|y'all|both of you|you two|anyone|anybody)\b", re.IGNORECASE)
 
 
+def _name_in(who: str) -> re.Pattern:
+    """Finds a line speaking to or of `who`; "the player" only speaks of them, so it doesn't count.
+
+    Components
+    ----------
+    - how: Who is a line of speech meant for?
+    """
+    return re.compile(rf"(?<!\bthe )\b{re.escape(who)}\b", re.IGNORECASE)
+
+
+def _addressed(registrar, lines: list[tuple[float, dict]], types: dict, positions: dict) -> list[set[str] | None]:
+    """Whom each of `lines` (oldest first) is meant for; None for everyone who hears it.
+
+    A whisper is for the ones it names as hearers. Any other line is for
+    the characters it names, and for everyone if it says so. One that does
+    neither is for whoever its speaker is dealing with: the one they last
+    named, or who asked them something by name since, or everyone they have
+    traded blows with since; within SPEECH_WINDOW_S. A shout, or a speaker
+    dealing with nobody who hears the line, reaches everyone.
+
+    Components
+    ----------
+    - how: Who is a line of speech meant for?
+    """
+    names = {who: _name_in(who) for who, kind in types.items() if kind in _CHARACTER_TYPES}
+    blows = sorted(
+        (float(r["time"]), r["alias"], str(r["other"])) for r in _rows(registrar, "collision", current=False)
+        if r.get("time") is not None and r.get("other") in names
+    )
+    dealing: dict[str, tuple[float, set[str]]] = {}
+    found: list[set[str] | None] = []
+    for t, row in lines:
+        speaker, text = row["alias"], str(row.get("text") or "")
+        if _is_whisper(row):
+            found.append(set(str(row.get("heard_by") or "").split()) - {speaker})
+            continue
+        named = {who for who, name in names.items() if who != speaker and name.search(text)}
+        if _EVERYONE.search(text):
+            found.append(None)
+        elif named:
+            found.append(named)
+        elif _speech_type(row) == "shout":
+            found.append(None)
+        else:
+            at, partners = dealing.get(speaker, (-math.inf, set()))
+            since = max(at, t - SPEECH_WINDOW_S)
+            fought = {b if a == speaker else a for when, a, b in blows if since <= when <= t and speaker in (a, b)} - {speaker}
+            partners = fought or (partners if t - at <= SPEECH_WINDOW_S else set())
+            found.append({who for who in partners if _hears(row, who, positions)} or None)
+        if named:
+            dealing[speaker] = (t, named)
+            if "?" in text:
+                dealing.update({who: (t, {speaker}) for who in named})
+        elif found[-1]:
+            dealing[speaker] = (t, found[-1])
+    return found
+
+
 def _calls_for(row: dict, types: dict) -> bool:
     """Whether speech `row` asks its hearers for an answer even mid-exchange.
 
@@ -363,6 +425,8 @@ def _calls_for(row: dict, types: dict) -> bool:
 def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, Spoken]] | None = None) -> list[dict]:
     """The speech rows from others `who` hears that wake it (are news).
 
+    Only a line meant for `who` can (`_addressed`); one meant for somebody
+    else is still heard, and is in what `who` perceives next time.
     A line does not wake `who` in an exchange it has already answered:
     when `who` has spoken, in the same thread (or, unthreaded, to the
     same speaker), since the last line there that woke it and before
@@ -390,16 +454,16 @@ def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, 
     spoke: dict[tuple, list[float]] = {}  # exchange -> when `who` spoke in it
     last_woke: dict[tuple, float] = {}  # exchange -> the last line there that woke `who`
     woken_by: dict[str, float] = {}  # speaker -> their last line that woke `who`
-    named = re.compile(rf"\b{re.escape(who)}\b", re.IGNORECASE)
+    named = _name_in(who)
     waking = []
-    for t, row in timed:
+    for (t, row), meant_for in zip(timed, _addressed(registrar, timed, types, positions)):
         if row["alias"] == who:
             # Unthreaded with no heard_by: it answers whoever was near, so any speaker.
             listeners = [a for a in str(row.get("heard_by") or "").split() if a != who] or ["*"]
             for key in {exchange(row, a) for a in listeners}:
                 spoke.setdefault(key, []).append(t)
             continue
-        if not _hears(row, who, positions):
+        if not _hears(row, who, positions) or (meant_for is not None and who not in meant_for):
             continue
         key = exchange(row, row["alias"])
         mine = spoke.get(key, []) + ([] if row.get("thread") else spoke.get(("speaker", "*"), []))
@@ -945,7 +1009,10 @@ async def choose(
         )
         return await replay.resolve(request, responder="human", session=session)
     # One already asked here (a turn paused before who plays them changed) is replayed as it began.
-    if who in model_characters(session, registrar) or _attention(registrar).get(alias, {}).get("chose"):
+    chose = _attention(registrar).get(alias, {}).get("chose")
+    if chose and replay.call_index < len(replay.answers):
+        return await replay.resolve(JudgmentRequest(prompt="", character=who), responder="keyed_subagent", session=session)
+    if chose or who in model_characters(session, registrar):
         writer = write or (lambda text: _write(registrar, text))
         reasons = _call_reasons(registrar, who, alias, now)
         speech_only = _speech_only(registrar, alias, reasons)
@@ -954,7 +1021,7 @@ async def choose(
             sight = " ".join(_in_sight(registrar, who, _positions(registrar)))
             writer(f"{alias}:\n    - check_in_attention:\n        seen: true\n        in_sight: '{sight}'\n")
             return CAPPED if reasons else CARRIES_ON
-        if not _attention(registrar).get(alias, {}).get("chose"):
+        if not chose:
             sight = " ".join(_in_sight(registrar, who, _positions(registrar)))
             writer(
                 f"{alias}:\n    - check_in_attention:\n        chose: true\n        in_sight: '{sight}'\n"

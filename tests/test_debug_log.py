@@ -218,7 +218,7 @@ class TestDebugTab:
         import gzip
         log_rows = json.loads(gzip.decompress(base64.b64decode(data["log"])))
         wrote = [log_rows[i][:2] for i in step["rows"]]
-        assert ["bell_event", "outcome"] in wrote and ["simulation_clock", "world_clock"] in wrote
+        assert ["bell_event", "outcome"] in wrote and ["simulation_clock", "world_clock"] in [row[:2] for row in log_rows]
         assert not any(component == "pending_resolution" for _, component in wrote)  # holds choices not yet played
         assert ["bell", "position"] not in wrote and "SECRET" not in json.dumps(data["debug"])
 

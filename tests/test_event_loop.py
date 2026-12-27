@@ -525,3 +525,70 @@ def test_plan_step_check_ins_reach_the_exported_save(tmp_path):
     for sub in ("world", "world_history"):
         text = "".join(f.read_text() for f in (tmp_path / "save" / sub).glob("*.yaml"))
         assert "ann_check_in_2" in text, sub
+
+
+def test_a_turn_answered_in_one_go_takes_few_writes_and_leaves_the_same_save(tmp_path, monkeypatch):
+    """Answers given ahead (`then`) end where answering step by step does, in fewer registry updates; nothing stays held.
+
+    Components
+    ----------
+    - tests:
+          value: core.held_writes
+    - tests:
+          value: core.advance_simulation
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    from story_simulator import core
+
+    def play(name, together):
+        """One check-in played to the next; its times, clock and states, and the updates it took."""
+        ctx = _world(tmp_path, name)
+        session = ctx.request_context.session
+        update_registry("simulation_clock:\n    - random_seed:\n        value: 11\nann:\n    - object:\n        type: character\n", ctx=ctx)
+        _schedule_event(ctx, "ann_check_in_1", 0, 0.2)
+        result = asyncio.run(core.advance_simulation(session))
+        _mark_resolved(ctx, "ann_check_in_1")
+        registrar, updates = core.registrar_sessions.get_registrar(session), []
+        real = type(registrar).update
+        with monkeypatch.context() as patched:
+            patched.setattr(type(registrar), "update", lambda self, *a, **kw: (updates.append(1), real(self, *a, **kw))[1])
+            answers = ["Ann looks.", "Ann keeps watching.\ncontinue: ann"]
+            if together:
+                result = asyncio.run(core.advance_simulation(session, result["resume_token"], answers[0], answers[1:]))
+            else:
+                for answer in answers:
+                    result = asyncio.run(core.advance_simulation(session, result["resume_token"], answer))
+        assert id(registrar) not in core._held and id(registrar) not in core._holding
+        event = registrar.view_current(["event.start_time", "event.duration"], "ann_check_in_2").to_pandas().iloc[0]
+        state = [registrar.view_current(f, a).to_scalar() for f, a in (
+            ("event_state.value", "ann_check_in_1"), ("event_state.value", "ann_check_in_2"), ("description.value", "ann_check_in_2"))]
+        exported = (tmp_path / name / "world_history" / "session.yaml").read_text()
+        assert "ann_check_in_2" in exported
+        return (result["step"], result["event"], event["event.start_time"], event["event.duration"],
+                core._next_time_stamp(registrar), state), len(updates)
+
+    apart, many = play("apart", together=False)
+    at_once, few = play("at_once", together=True)
+    assert at_once == apart and at_once[:2] == ("resolve", "ann_check_in_2")
+    assert few < many
+
+
+def test_an_error_mid_step_still_writes_what_was_held(tmp_path):
+    """Rows held back when a step fails are written before the error reaches the caller.
+
+    Components
+    ----------
+    - tests:
+          value: core.held_writes
+    - how_parent: story_sim_loop_ordering_tests
+    """
+    from story_simulator import core
+
+    ctx = _world(tmp_path)
+    registrar = core.registrar_sessions.get_registrar(ctx.request_context.session)
+    with pytest.raises(RuntimeError), core.held_writes(registrar):
+        core._update_and_export(registrar, "rock:\n    - description:\n        value: A grey rock.\n", 4.0)
+        assert id(registrar) in core._held
+        raise RuntimeError
+    row = registrar.view_current(["description.value", "description.time"], "rock").to_pandas().iloc[0]
+    assert (row["description.value"], row["description.time"]) == ("A grey rock.", 4.0)

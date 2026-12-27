@@ -16,9 +16,10 @@ Build the Commons into `$SP/commons` first; the viewer takes `tower.html` from i
 | Script | Use |
 |---|---|
 | `up.sh` | start Postgres and the server (does nothing if they run) |
-| `turn.sh OUT < steps` | run steps, each `s2 TOKEN "answer" [rows.yaml]`; ends OUT with `END`, then runs `after.sh` |
+| `turn.sh OUT < steps` | run steps, each `s2 TOKEN "answer" [rows.yaml\|- ["next answer"...]]`; ends OUT with `END`, then runs `after.sh` |
 | `say.sh N ALIAS TIME "doing" "speech" "plan answer" [rows.yaml]` | carry out a god's choice, resolve and plan in one go |
 | `c.py - none rows.yaml` | only write rows; `c.py - -` advances (never while a god's choice is pending) |
+| `QUIET=0 turn.sh ...` | don't settle quiet turns by rule |
 | `call.py METHOD JSON` | any registry call, e.g. `retract` |
 | `guard.py` | used by `c.py`: refuses check-ins timed by hand and second ones |
 | `dedupe.py T OUT EXCEPT...` | rows closing all but each god's latest check-in; review them before writing |
@@ -33,5 +34,16 @@ speech row, update the page, then reply on the thread in a line and resolve it.
 Outside a pending player choice, or while the player is still speaking, hold it
 for the next one and say so on the thread.
 
-Run `turn.sh` in the background and poll OUT for `^END`; a god's answer takes 10 to 15 s.
+A turn is one line: give the plan answer after the rows, `s2 TOKEN "resolved; rows written." rows.yaml "nothing follows"`,
+rather than a second `s2`. It costs one export and two or three registry writes instead of three and eight.
+When nothing needs rows, `s2 TOKEN "answer" - "plan"`.
+
+After it, turns in which somebody only waits, or says a line to another character, are settled by rule
+(`story_simulator/quiet.py`) and printed as `SETTLED (for the host only) ...`; the next step printed is the first that
+needs you: anything moving, magical, aimed at somebody, or said to the player. Never pass a SETTLED line's doings on to
+the player as something they see.
+
+Who takes turns is a `played_by` row (`model`, `host`, `nobody`) on each character, kept in the save.
+
+Run `turn.sh` in the background and poll OUT for `^END`; a turn takes about 10 s.
 Restart the server after changing `story_simulator/`, only while the player's choice is the one pending.

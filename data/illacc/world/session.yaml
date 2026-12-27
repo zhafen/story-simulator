@@ -23818,8 +23818,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 1500.0
-    store: 226.8
-    time: 494.4894
+    store: 0.0
+    time: 494.981
 - collision:
     body_part: shield
     damage: 0.0
@@ -24542,6 +24542,25 @@ player_cane_swing_5:
 - involved_entity: player
 - involved_entity: anhes
 - involved_entity: player_cane
+player_cane_swing_6:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 495.1222
+- event:
+    duration: 0.1412
+    start_time: 494.981
+- event_state:
+    time: 494.981
+    value: planned
+- involved_entity: player
+- involved_entity: anhes
+- involved_entity: sparring_cane
+- description:
+    time: 494.981
+    value: The player's cane swing at Anhes's body, from in front of him.
 player_check_in_1:
 - object:
     type: event
@@ -24636,19 +24655,44 @@ player_check_in_101:
 - event:
     duration: 0.2421
     start_time: 494.7389
+- outcome:
+    progress: complete
+    value: 'World 494.981 s: the player, still sliding south at 0.69 m/s from (0,
+      41.833), swings the cane at Anhes''s body with everything, 600 J (moving mass
+      5.58 kg): 14.66 m/s at the end, 1.035 m of travel, landing 0.1412 s later at
+      world 495.1222 s. A swing in 0.141 s is over before anyone''s reaction time
+      (at least 0.15 s), so Anhes can''t answer it. Store 600 -> 0 J, refilling at
+      900 W. Nothing is sent.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I swing my cane at his body at full strength, 600 J.", "resolved;
+      rows written."]'
     is_checkpoint: false
     time: 494.981
+- event_state:
+    time: 494.981
+    value: complete
 - object:
     type: event
 - description:
     time: 494.7389
     value: 'player''s check-in 101: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_102:
+- event:
+    duration: 0.1413
+    start_time: 494.981
+- object:
+    type: event
+- description:
+    time: 494.981
+    value: 'player''s check-in 102: player takes in the surroundings and may act.'
 - event_state:
-    time: 494.7389
+    time: 494.981
     value: planned
 - involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_11:
 - object:
     type: event
@@ -29860,17 +29904,18 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
+- world_clock: 495.1222
 - world_clock: 494.2501
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981

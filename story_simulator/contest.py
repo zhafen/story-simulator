@@ -10,7 +10,7 @@ nothing sets them apart, as in a grab, both are 1. A dodge is the time part alon
 Components
 ----------
 - how: How does a grab, push, block, parry or dodge succeed or fail?
-- how_parent: story_sim_in_time_then_energy
+- how_parent: story_sim_weighted_energy_contest
 """
 from __future__ import annotations
 

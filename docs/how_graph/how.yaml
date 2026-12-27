@@ -513,27 +513,42 @@ story_sim_effort_calculated:
 
 story_sim_uncoded_action_outcome:
     - description: >
-          There will always be actions nobody has written a rule for, such as
-          a grab or a push. A general rule settles them, until one of them
-          deserves its own.
-    - how: How is success decided for an action that has no rule yet?
+          There will always be events nobody has written a rule for, such as a
+          grab or a push. A general rule settles them, until one of them
+          deserves its own. Time comes first in every option: an action takes
+          T = D * sqrt(2m/E), and past its deadline it fails, with no wiggle
+          room. The options differ in what happens when it is in time.
+    - how: How are unresolved events resolved?
     - how_parent: story_sim_combat_rules_drafts
 
-story_sim_in_time_then_energy:
+story_sim_straight_energy_contest:
     - description: >
-          Time first: the action takes T = D * sqrt(2m/E), and if that is past
-          its deadline it fails, with no wiggle room. If it is in time, it
-          succeeds with chance w1 E1 / (w1 E1 + w2 E2), the energy put into it
-          against the energy put into resisting it, drawn from the world's
-          seed. The weights are unnormalized probabilities, how likely each
-          outcome is at equal energies: the material's stiffness in a
-          strike, both 1 in a grab, at the world soul's discretion otherwise,
-          to reflect what is likely.
+          Only the energies count: the event succeeds with chance
+          E1 / (E1 + E2), the energy put into it against the energy put into
+          resisting it.
+    - pro: Nothing to judge, the energies alone give the odds.
+    - con: It ignores what is likely, so at equal energies every outcome is as likely as its opposite.
+    - solution:
+          value: story_sim_uncoded_action_outcome
+          selected: false
+    - how_parent: story_sim_uncoded_action_outcome
+
+story_sim_weighted_energy_contest:
+    - description: >
+          A probabilistically weighted energy contest: the event succeeds with
+          chance w1 E1 / (w1 E1 + w2 E2), drawn from the world's seed. The
+          weights are unnormalized probabilities, how likely each outcome is
+          at equal energies: the material's stiffness in a strike, both 1 in a
+          grab, at the world soul's discretion for any other event.
+    - pro: >
+          It can reflect what is likely and not only the energies. For example,
+          blocking should be easier with a shield than with something else,
+          and a larger weight for the shield says so.
     - solution:
           value: story_sim_uncoded_action_outcome
           selected: true
           date: '2026-12-27'
-          note: The user's rule, the general formula with weights included.
+          note: The user's rule.
     - how_parent: story_sim_uncoded_action_outcome
 
 story_sim_defense_outcome:
@@ -547,7 +562,7 @@ story_sim_defense_outcome:
 story_sim_guard_in_time_then_energy:
     - description: >
           The same rule as for actions with no rule yet
-          (story_sim_in_time_then_energy). A guard not in place before the
+          (story_sim_weighted_energy_contest). A guard not in place before the
           strike lands fails; one in time stops the strike with chance
           E_guard / (E_guard + E_strike). A dodge is the time check alone: the
           body is out of the way before the strike lands, or it is hit.

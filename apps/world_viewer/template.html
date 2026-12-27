@@ -506,6 +506,7 @@ function draw(){
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  for(const d of D.scene){
+  if(d.t0>T+1e-3)continue;  // not in the world yet
   if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y,d.iw,h);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
@@ -523,7 +524,7 @@ function draw(){
      const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;lx=nx*off;ly=ny*off;
      ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+lx,G.y+ly);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}
     ctx.strokeStyle='#253a5e';ctx.lineWidth=1.5*px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+lx,G.y+ly);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}ctx.setLineDash([])}
-  for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
+  for(const f of [...E.fighters].sort((a,b)=>a.at.y-b.at.y)){if(!f.el.complete||f.from>T+1e-3)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
    ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
    ctx.drawImage(f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
@@ -654,7 +655,7 @@ if(E){
  const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
  listeners.push(T=>{
   const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
-   if(it)it.rect=[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
+   if(it)it.rect=f.from>T+1e-3?null:[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
   for(const f of E.fighters)f.fl=0;E.live=[];
   for(const h of hitsL){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
    E.live.push({...p,r:hitR(h.energy)*(.8+.4*Math.sqrt(Math.max(0,u))),a:fade,rot:h.t*37});
@@ -663,7 +664,7 @@ if(E){
  // The player's attack-distance ring, and the dotted gap line from the player to whatever the selection box is on (tap an entity on
  // the map, or open #id): its distance centre to centre and the time to close to that distance. Nothing selected, no line.
  E.guideAt=()=>{const st=E.st;if(!st)return;
-  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>esc(f.name)+' '+fmt(st[k].speed)+' m/s').join(' · ');
+  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>f.from>T+1e-3?'':esc(f.name)+' '+fmt(st[k].speed)+' m/s').filter(Boolean).join(' · ');
   if(pk>=0){const f=E.fighters[pk],a=st[pk].m;
    const w=weaponAt(f.id,T);E.guide={x:f.at.gx,y:f.at.gy,ring:w?w.d*D.ppm:0};
    let gapTxt='',plan=null;const ok=sel?E.fighters.findIndex((o,k)=>k!==pk&&o.id===sel.id):-1;

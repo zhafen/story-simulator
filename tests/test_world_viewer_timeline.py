@@ -426,3 +426,22 @@ def test_the_page_leaves_out_what_is_still_ahead_of_the_world():
     assert now == 10.0
     assert set(seen) == {"player_check_in_2", "ann", "ann_step"}
     assert [r for r in seen["ann"]] == [history["ann"][0], history["ann"][2]]
+
+
+def test_a_hidden_event_interrupted_before_it_showed_is_never_named():
+    from build_world_viewer import happened
+
+    event = lambda t, d: {"event": {"start_time": t, "duration": d}}
+    state = lambda t, v: {"event_state": {"time": t, "value": v}}
+    outcome = {"outcome": {"value": "ann starts a hidden beam"}}
+    history = {
+        "ann_check_in_1": [event(1.0, 1.0), {"description": {"value": "a note to ann"}}, outcome],
+        "ann_beam": [event(2.0, 2.0), {"involved_entity": "ann"}, state(2.0, "planned"), state(3.0, "interrupted")],
+        "ann_check_in_2": [event(2.5, 0.5), outcome],
+        "ann_check_in_3": [event(3.5, 0.5), state(3.6, "interrupted"), {"outcome": {"value": "ann waves"}}],
+        "bob_check_in_1": [event(2.0, 0.5), {"outcome": {"value": "bob nods"}}],
+    }
+    seen = happened(history, 10.0)
+    assert "ann_beam" not in seen and "hidden beam" not in str(seen) and "a note" not in str(seen)
+    assert "ann waves" in str(seen["ann_check_in_3"]) and "bob nods" in str(seen["bob_check_in_1"])
+    assert "ann_beam" not in happened(history, 2.8) and "hidden beam" not in str(happened(history, 2.8))

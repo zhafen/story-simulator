@@ -218,6 +218,34 @@ def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, go
     return out
 
 
+def loose_stone(comps: dict) -> bool:
+    """Whether an entity is a stone small enough to pick up (by its description: `made_of` is not carried this far).
+
+    Components
+    ----------
+    - how: Which things are drawn as a small round stone?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    dims = comps.get("dimensions") or {}
+    return (comps.get("object") or {}).get("type") == "object" and "stone" in str(comps.get("description")).lower() and max(float(dims.get("x") or 1), float(dims.get("y") or 1)) < .2
+
+
+def stone_rect(plan: "Plan", comps: dict) -> tuple[float, float, float, float]:
+    """Return a loose stone's rectangle on the map, on the ground the bodies' feet stand on.
+
+    A body's sprite is centred on its position, so its feet are half a
+    sprite (14 px) lower on the map than the spot itself.
+
+    Components
+    ----------
+    - how: How does a stone lie at somebody's feet rather than behind them?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    p, rad = comps["position"], 1.6
+    x, y = plan.X(float(p["x"])), plan.Y(float(p["y"]), float(p.get("z") or 0)) + 14
+    return x - rad, y - rad, x + rad, y + rad
+
+
 def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict]:
     """Draw an entity with no art from what it is: a god's sprite, the great tablet, the Towers from the code, floors, stairs, grounds, boxes.
 
@@ -227,11 +255,14 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     - how_parent: scripts.build_world_viewer.build
     """
     kind = (comps.get("object") or {}).get("type")
-    if kind in ("god", "player") and "sprite" in comps:  # a body stands with its sprite centred over its position
+    if kind in ("god", "player", "enemy") and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
                  "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
     fp = footprint(comps)
+    if loose_stone(comps):
+        w, n, e, s = stone_rect(plan, comps)
+        return [poly([v for k in range(12) for v in ((w + e) / 2 + (e - w) / 2 * math.cos(k * math.pi / 6), (n + s) / 2 + (s - n) / 2 * math.sin(k * math.pi / 6))], STONE[3], INK)]
     z0 = float(comps["position"].get("z") or 0)
     h = float((comps.get("dimensions") or {}).get("z") or 0)
     w, s, e, n = fp
@@ -484,7 +515,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     start = float(world[host]["event"]["start_time"])
     history, _ = split_retracted(raw_rows(save_dir / "world_history"), save_dir)
     fighters = []
-    for a in involved[host]:
+    joined = sorted(a for a in bodies if (world[a].get("object") or {}).get("type") == "enemy" and a not in involved[host])
+    for a in [*involved[host], *joined]:
         if a not in bodies or "sprite" not in world.get(a, {}):
             continue
         pos = {float(r["position"]["time"]): r["position"] for r in history.get(a, []) if "position" in r and r["position"].get("time") is not None}
@@ -510,6 +542,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
         fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track,
+                         "from": 0.0 if before else track[0][0],  # not in the world before this
                          "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)
                                     if t > start or k + 1 == len(energy) or energy[k + 1][0] > start]})
     if not fighters:
@@ -638,6 +671,10 @@ def happened(history: dict[str, list[dict]], now: float | None) -> dict[str, lis
     """Return the history without what lies ahead of `now`: rows stamped later, lines not begun and events not over.
 
     The player's own events stay, so the check-in being waited on shows.
+    Others' events interrupted before they were over never showed, so they
+    stay out for good, and so do the outcomes of their owners' check-ins
+    meanwhile, which tell of them. The description of another's check-in is
+    a note to that character alone. Interrupted check-ins may stay.
 
     Components
     ----------
@@ -647,14 +684,39 @@ def happened(history: dict[str, list[dict]], now: float | None) -> dict[str, lis
     if now is None:
         return history
     ahead = lambda v: isinstance(v, dict) and any(isinstance(v.get(f), (int, float)) and v[f] > now + 1e-3 for f in ("time", "start_time"))
-    out = {}
+    out, hidden = {}, []  # hidden: (who, from, until) of each event kept off the page
     for alias, rows in history.items():
         ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
         begins, ends = (float(ev[-1]["start_time"]), float(ev[-1]["start_time"]) + float(ev[-1].get("duration") or 0)) if ev else (now, now)
         mine = any(r.get("involved_entity") == "player" for r in rows)
-        if begins <= now + 1e-3 and (mine or ends <= now + 1e-3):
+        states = [r["event_state"] for r in rows if isinstance(r.get("event_state"), dict)]
+        state = max(states, key=lambda v: float(v.get("time") or 0), default={})
+        cut = ev and state.get("value") == "interrupted" and "_check_in_" not in alias and float(state.get("time") or begins) < ends
+        if begins <= now + 1e-3 and (mine or (ends <= now + 1e-3 and not cut)):
             out[alias] = [r for r in rows if not any(ahead(v) for v in r.values())]
+        elif ev and "_check_in_" not in alias:
+            until = float(state.get("time") or begins) if cut else now
+            hidden += [(r["involved_entity"], begins, until) for r in rows if isinstance(r.get("involved_entity"), str)]
+    for alias, rows in out.items():
+        who, check_in, _ = alias.partition("_check_in_")
+        if not check_in or who == "player":
+            continue
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        t = float(ev[-1]["start_time"]) + float(ev[-1].get("duration") or 0) if ev else None
+        tells = t is not None and any(who == w and a - 1e-3 <= t <= b + 1e-3 for w, a, b in hidden)
+        out[alias] = [r for r in rows if "description" not in r and not (tells and "outcome" in r)]
     return out
+
+
+def first_placed(rows: list[dict]) -> float:
+    """Return the time of an entity's earliest recorded position, 0 if none has a time.
+
+    Components
+    ----------
+    - how: How does the map leave out a thing at moments before it existed?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    return min((float(r["position"].get("time") or 0) for r in rows if isinstance(r.get("position"), dict)), default=0.0)
 
 
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
@@ -677,7 +739,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
-    bodies = gods | {a for a, c in world.items() if (c.get("object") or {}).get("type") == "player"}  # drawn and listed by their sprites
+    enemies = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "enemy"}
+    bodies = gods | enemies | {a for a, c in world.items() if (c.get("object") or {}).get("type") == "player"}  # drawn and listed by their sprites
     held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
     placed = {a: c for a, c in world.items() if c.get("position") and not retired(c) and not held(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
@@ -697,9 +760,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0)
+    kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
-    flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions")
+    flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not loose_stone(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
     order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1], z0s[a]))  # flat grounds first, then north to south, hung things last
     scene = []
@@ -707,7 +771,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         if a in art:
             scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
         else:
-            scene += shape_layer(plan, a, placed[a], tablets)
+            shapes = shape_layer(plan, a, placed[a], tablets)
+            if (placed[a].get("object") or {}).get("type") == "object" and (born := first_placed(kept.get(a, []))):
+                shapes = [d | {"t0": born} for d in shapes]  # the page draws it from then on
+            scene += shapes
     items = []
     for a, c in placed.items():
         z0 = float(c["position"].get("z") or 0)
@@ -715,6 +782,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             sp = sprite_image(c["sprite"])
             x, y = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"]))
             rect = [round(v, 1) for v in (x - sp.width / 2, y - sp.height / 2, x + sp.width / 2, y + sp.height / 2)]
+        elif loose_stone(c):
+            rect = [round(v, 1) for v in stone_rect(plan, c)]
         else:
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
@@ -729,7 +798,6 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
-    kept = split_retracted(raw_rows(save_dir / "world_history"), save_dir)[0]
     used = {t for rs in kept.values() for r in rs for t in r}
     return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,

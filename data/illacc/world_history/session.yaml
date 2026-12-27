@@ -3002,6 +3002,11 @@ anhes_check_in_108:
 - event:
     duration: 0.2395
     start_time: 498.6732
+- outcome:
+    progress: complete
+    value: 'World 498.9127 s: Anhes stays where he is, winds the cord''s loop back
+      round his left wrist as the player brings him its loose end, and holds his peace.
+      Nothing is sent.'
 - pending_resolution:
     answers: '["I stay planted where the blow left me, still holding the cord, and
       let the player''s word settle it. Instes has answered for the next bout \u2014
@@ -3010,14 +3015,25 @@ anhes_check_in_108:
       anhes in 7.1 s"]'
     is_checkpoint: false
     time: 498.91270000000003
+- pending_resolution:
+    answers: '["I stay planted where the blow left me, still holding the cord, and
+      let the player''s word settle it. Instes has answered for the next bout \u2014
+      that is not mine to take.\n\nI wind the loop back around my left wrist, thread
+      over thread, and hold my peace while the last of my sentence runs out.\n\ncontinue:
+      anhes in 7.1 s", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 498.91270000000003
+- event_state:
+    time: 493.1022
+    value: planned
 - object:
     type: event
 - description:
     time: 493.1022
     value: 'anhes''s check-in 108: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 493.1022
-    value: planned
+    time: 498.91270000000003
+    value: complete
 - involved_entity: anhes
 anhes_check_in_109:
 - check_in_attention:
@@ -3535,6 +3551,22 @@ anhes_check_in_118:
     value: 'anhes''s check-in 118: anhes takes in the surroundings and may act.'
 - event_state:
     time: 497.60710000000006
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_119:
+- event:
+    duration: 7.1
+    start_time: 498.91270000000003
+- object:
+    type: event
+- description:
+    time: 498.91270000000003
+    value: 'anhes''s check-in 119: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 498.91270000000003
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -15431,9 +15463,19 @@ dolris_check_in_68:
     arrival: true
     wake: true
 dolris_check_in_69:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
 - event:
     duration: 0.2396
     start_time: 498.6761
+- pending_resolution:
+    answers: '["I keep my place at the south edge and let the balance hang still in
+      my right hand, pans level, while I turn my eyes from Instes to the player.\n\ncontinue:
+      dolris in 9.8 s"]'
+    is_checkpoint: false
+    time: 498.9157
 - object:
     type: event
 - description:
@@ -42179,8 +42221,8 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -42189,8 +42231,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003
@@ -42219,6 +42261,7 @@ simulation_clock:
 - world_clock: 485.47799999999995
 - world_clock: 495.2836
 - world_clock: 490.72299999999996
+- world_clock: 498.9157
 - world_clock: 486.78970000000004
 - world_clock: 497.60710000000006
 - world_clock: 497.5694

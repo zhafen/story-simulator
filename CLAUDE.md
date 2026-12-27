@@ -115,6 +115,15 @@ The player doesn't read most of the characters' chat. After each step, pass
 on whatever was directed at the player (a question, an offer, a request),
 quoted or in short, and leave out the talk among themselves.
 
+## Put what a character knows on the check-in the game queued
+
+To give a character a fuller picture before it chooses, add a `description`
+to the check-in the game already queued for it. Never add a second check-in
+with a time picked by hand: the two can land almost together, and the
+character then takes two turns in one reaction time. If none is queued,
+write the next one without a time (the game draws it) or ask for one with a
+`continue: <who>` line, not both.
+
 ## Three test tiers, by cost
 
 - `uv run pytest` (default, no flags) -- fast (~1s). This suite is

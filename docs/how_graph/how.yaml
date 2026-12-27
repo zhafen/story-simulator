@@ -328,21 +328,21 @@ story_sim_talk_folded:
           date: '2026-12-27'
     - how_parent: story_sim_talk_length
 
-story_sim_player_chat:
+story_sim_player_voice:
     - description: What carries the player's own words to the people of the world. Two ways side by side, one through the conversation and one through the World Viewer.
     - how: How does the player chat with the NPCs?
-    - how_parent: story_sim_agent_play
+    - how_parent: story_sim_ai_game_master_interface
 
-story_sim_player_chat_orchestrator:
+story_sim_player_voice_orchestrator:
     - description: The player tells the orchestrator what they say, and the orchestrator writes it into the world as a speech row.
     - solution:
-          value: story_sim_player_chat
+          value: story_sim_player_voice
           selected: true
           date: '2026-12-27'
           note: Kept by the user, whatever else is added.
-    - how_parent: story_sim_player_chat
+    - how_parent: story_sim_player_voice
 
-story_sim_player_chat_box_relayed:
+story_sim_player_voice_box_relayed:
     - description: >
           A chat box in the World Viewer's Chat tab. Sending posts the line as
           a comment to Claude on the page, which wakes the orchestrator's
@@ -351,13 +351,13 @@ story_sim_player_chat_box_relayed:
           (apps/world_viewer/template.html). It needs that session to be
           there, and the answer takes as long as a step of the world does.
     - solution:
-          value: story_sim_player_chat
+          value: story_sim_player_voice
           selected: true
           date: '2026-12-27'
           note: Chosen over writing to the world automatically, which can't be done as things are.
-    - how_parent: story_sim_player_chat
+    - how_parent: story_sim_player_voice
 
-story_sim_player_chat_box_automatic:
+story_sim_player_voice_box_automatic:
     - description: >
           A chat box whose lines go into the world data with nobody in between.
           Not feasible as things are: a published page can't reach the registry
@@ -368,10 +368,10 @@ story_sim_player_chat_box_automatic:
           is the small part: the world still has to be moved on for anybody to
           answer.
     - solution:
-          value: story_sim_player_chat
+          value: story_sim_player_voice
           date: '2026-12-27'
           note: Not feasible without hosting the simulation; look again if that ever happens.
-    - how_parent: story_sim_player_chat
+    - how_parent: story_sim_player_voice
 
 story_sim_crowds:
     - description: Many NPCs living and acting at once, without each needing a model call of their own. Open, no solution yet.

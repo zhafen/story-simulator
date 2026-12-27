@@ -443,9 +443,9 @@ anhes:
     store: 600.0
     time: 495.1222
 - position:
-    time: 566.2555
+    time: 619.2919
     x: 4.0
-    y: 31.8
+    y: 31.1
     z: 0.0
 - speech:
     duration: 8.4444
@@ -466,7 +466,7 @@ anhes:
     thread: main
     type: chat
 - velocity:
-    time: 566.2555
+    time: 619.2919
     x: 0.0
     y: 0.0
     z: 0.0
@@ -3619,24 +3619,44 @@ anhes_check_in_158:
 - event:
     duration: 0.2114
     start_time: 618.5805000000001
+- outcome:
+    progress: complete
+    value: 'World 618.7919 s: Anhes steps back a pace, hands loose, to (4, 31.1),
+      and looks from the pale beam to Owzek''s book. He keeps quiet.'
 - pending_resolution:
     answers: '["Confirmed. The page is open and the terms stand. I take my place at
       the edge and watch what holds.\n\nI step back a pace toward the ring''s rim,
       hands loose, and look toward the pale beam just risen at the south point, then
       at Owzek''s book''s edge where it waits. I keep quiet.\n\ncontinue: anhes in
-      3 s"]'
+      3 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 618.7919000000002
+- event_state:
+    time: 618.7919000000002
+    value: complete
 - object:
     type: event
 - description:
     time: 618.5805000000001
     value: 'anhes''s check-in 158: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_159:
+- event:
+    duration: 3.0
+    start_time: 618.7919000000002
+- object:
+    type: event
+- description:
+    time: 618.7919000000002
+    value: 'anhes''s check-in 159: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 618.5805000000001
+    time: 618.7919000000002
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_16:
 - object:
@@ -22529,9 +22549,19 @@ owzek_check_in_138:
     wake: true
     woken_by_speech: true
 owzek_check_in_139:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
 - event:
     duration: 3.0
     start_time: 616.0417000000001
+- pending_resolution:
+    answers: '["I open the ledger to the new page and set the stylus to it, and my
+      eyes go from the page to the beam at the south point of the ring and the player''s
+      mark beyond it.\n\ncontinue: owzek in 2.2 s"]'
+    is_checkpoint: false
+    time: 619.0417000000001
 - object:
     type: event
 - description:
@@ -35094,10 +35124,11 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
+- world_clock: 619.0417000000001
 - world_clock: 493.16700000000003
 - world_clock: 615.8717000000001
 - world_clock: 481.34549999999996
@@ -35110,8 +35141,8 @@ simulation_clock:
 - world_clock: 486.82620000000003
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
 - world_clock: 494.96939999999995
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
@@ -35130,8 +35161,8 @@ simulation_clock:
 - world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 617.6557000000001
 - world_clock: 571.3351000000001
+- world_clock: 617.6557000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -35142,11 +35173,11 @@ simulation_clock:
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
 - world_clock: 498.88500000000005
-- world_clock: 493.13800000000003
 - world_clock: 522.2671
+- world_clock: 493.13800000000003
 - world_clock: 570.3023999999999
-- world_clock: 570.4732
 - world_clock: 494.7389
+- world_clock: 570.4732
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -35166,8 +35197,8 @@ simulation_clock:
 - world_clock: 497.7781
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 503.48490000000004
 - world_clock: 616.4945
+- world_clock: 503.48490000000004
 - world_clock: 616.9278
 - world_clock: 533.3423
 - world_clock: 481.5449
@@ -35175,8 +35206,8 @@ simulation_clock:
 - world_clock: 557.9996
 - world_clock: 509.7781
 - world_clock: 556.8996
-- world_clock: 571.4004000000001
 - world_clock: 571.1776000000001
+- world_clock: 571.4004000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
 - world_clock: 493.63
@@ -35230,8 +35261,8 @@ simulation_clock:
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 579.6613000000001
-- world_clock: 490.4595
 - world_clock: 547.2659
+- world_clock: 490.4595
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

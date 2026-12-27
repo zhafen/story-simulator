@@ -21211,6 +21211,9 @@ instes_check_in_133:
 - event:
     duration: 25.5
     start_time: 589.7559000000002
+- event_state:
+    time: 589.7559000000002
+    value: planned
 - object:
     type: event
 - description:
@@ -21221,8 +21224,8 @@ instes_check_in_133:
       drained body lies where it fell for 5 s, solid but doing nothing, before it
       vanishes.
 - event_state:
-    time: 589.7559000000002
-    value: planned
+    time: 606.0500000000002
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21267,14 +21270,31 @@ instes_check_in_134:
     wake: true
     woken_by_speech: true
 instes_check_in_135:
-- event:
-    duration: 9.2
-    start_time: 606.0421000000002
-- object:
-    type: event
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - description:
     time: 606.0421000000002
     value: 'instes''s check-in 135: instes takes in the surroundings and may act.'
+- event:
+    duration: 9.2
+    start_time: 606.0421000000002
+- pending_resolution:
+    answers: '["I stand where I am, trowel in hand, and wait for the player''s word
+      \u2014 the terms are said, and the first beam waits on \"confirmed.\"\n\ncontinue:
+      instes in 36.7 s"]'
+    is_checkpoint: false
+    time: 615.2421000000003
+- object:
+    type: event
+- description:
+    time: 606.05
+    value: instes's check-in 135. Instes's summary of the bout, which the player asked
+      for, has just gone out as her message; it need not be said again. When a copy's
+      binding is drained, the two new copies come in at the edge at once, and the
+      drained body lies where it fell for 5 s, solid but doing nothing, before it
+      vanishes.
 - event_state:
     time: 606.0421000000002
     value: planned
@@ -30003,22 +30023,56 @@ owzek_check_in_134:
 - event:
     duration: 0.2415
     start_time: 605.8085000000002
+- outcome:
+    progress: complete
+    value: 'World 606.05 s: Owzek stands at the south edge, the red ledger under the
+      left arm, stylus in hand, and waits.'
 - pending_resolution:
     answers: '["I stand at the south edge of the ground with the red ledger under
       my left arm, stylus in hand, and I wait."]'
     is_checkpoint: false
     time: 606.0500000000002
+- pending_resolution:
+    answers: '["I stand at the south edge of the ground with the red ledger under
+      my left arm, stylus in hand, and I wait.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 606.0500000000002
+- event_state:
+    time: 605.8085000000002
+    value: planned
 - object:
     type: event
 - description:
     time: 605.8085000000002
     value: 'owzek''s check-in 134: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 605.8085000000002
-    value: planned
+    time: 606.0500000000002
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
+owzek_check_in_135:
+- check_in_attention:
+    in_sight: anhes dolris instes player
+    seen: true
+- event:
+    duration: 0.2336
+    start_time: 606.0500000000002
+- event_state:
+    time: 606.0500000000002
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: owzek carries on; nothing new reached them.
+- description:
+    time: 606.0500000000002
+    value: 'owzek''s check-in 135: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 606.2836000000002
+    value: complete
+- involved_entity: owzek
 owzek_check_in_14:
 - object:
     type: event
@@ -46974,6 +47028,7 @@ simulation_clock:
 - world_clock: 506.15549999999996
 - world_clock: 506.1201
 - world_clock: 497.73040000000003
+- world_clock: 606.2836000000002
 - world_clock: 579.2874000000002
 - world_clock: 494.981
 - world_clock: 555.1522
@@ -47006,6 +47061,7 @@ simulation_clock:
 - world_clock: 522.2981
 - world_clock: 522.2216999999999
 - world_clock: 571.3686000000001
+- world_clock: 615.2421000000003
 - world_clock: 555.1343
 - world_clock: 494.0707
 - world_clock: 579.7085000000002

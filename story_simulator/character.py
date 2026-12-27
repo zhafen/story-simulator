@@ -391,6 +391,7 @@ def _contacts(registrar, who: str, since: float, now: float, inclusive: bool) ->
 
 # How many of its own latest lines a character is shown. Shown six, Anhes named the same
 # shielded target again in 17 of 48 replayed answers; shown one, in none of 48.
+# Its own whispers are all shown: nothing else tells it who it told what.
 OWN_LINES_SHOWN = 1
 
 
@@ -477,11 +478,12 @@ def perception(registrar, who: str, alias: str, now: float) -> str:
     felt = _contact_lines(registrar, who, now)
     if felt:
         lines.append("Contacts recently, yours and what your own did to others:\n" + "\n".join(felt))
-    own = [line for _, line in _heard(registrar, who, now, positions, own=True)]
+    said = _heard(registrar, who, now, positions, own=True)
+    own = [line for i, (whisper, line) in enumerate(said) if whisper or i >= len(said) - OWN_LINES_SHOWN]
     if own:
         lines.append(
             "What you have said lately (said and done: don't repeat its wording, nor its choice unless it is "
-            "still your best one):\n" + "\n".join(own[-OWN_LINES_SHOWN:])
+            "still your best one):\n" + "\n".join(own)
         )
     heard = _heard(registrar, who, now, positions)
     latest = heard[-1] if heard else None

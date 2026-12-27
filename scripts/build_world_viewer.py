@@ -60,7 +60,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
 from world_viewer_debug import debug_view  # noqa: E402
-from world_viewer_timeline import chat_lines, current_value_types, player_view, registry_log  # noqa: E402
+from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
 # Where component types are defined: emc2p's own, then this project's (which win).
@@ -691,7 +691,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None) -
     - how_parent: scripts.build_world_viewer.build
     """
     raw = raw_rows(save_dir / "world_history")
-    history, gone = split_retracted(raw, save_dir)
+    history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in part.items()}
+                     for part in split_retracted(raw, save_dir))
     places = {id(r): i for i, r in enumerate(r for part in (history, gone) for rs in part.values() for r in rs)}  # as registry_log lists them
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0

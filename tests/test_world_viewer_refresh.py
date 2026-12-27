@@ -110,3 +110,31 @@ def test_the_built_page_carries_the_data_viewer_current_value_types_and_position
     data = json.loads(re.search(r"const D=(.*?);\nconst \$", page, re.S).group(1))
     assert data["collapse"] == ["position"]
     assert next(i for i in data["items"] if i["id"] == "tablet")["pos"] == [1.0, 0.0]
+
+
+def test_one_export_holds_back_exports_and_makes_one_per_save_even_after_an_error(monkeypatch):
+    """Writes inside `one_export`, nested ones too, export each save once at its end; outside it, at once.
+
+    Components
+    ----------
+    - how: How is a turn's many writes becoming one export checked?
+    """
+    from emc2p.mcp_server import RegistrarSessions
+
+    done = []
+    monkeypatch.setattr(RegistrarSessions, "_export_registry", lambda self, registrar, export_dir: done.append(export_dir.name))
+    monkeypatch.delenv("STORY_SIM_VIEWER_OUT", raising=False)
+    sessions = ViewerRefreshingSessions(time_provider=lambda r: 0.0)
+    sessions._export_registry(None, Path("a"))
+    assert done == ["a"]
+    with pytest.raises(ValueError):
+        with sessions.one_export():
+            sessions._export_registry(None, Path("a"))
+            with sessions.one_export():
+                sessions._export_registry(None, Path("b"))
+            sessions._export_registry(None, Path("a"))
+            assert done == ["a"]
+            raise ValueError
+    assert done == ["a", "a", "b"]
+    sessions._export_registry(None, Path("b"))
+    assert done == ["a", "a", "b", "b"]

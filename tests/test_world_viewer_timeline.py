@@ -98,6 +98,22 @@ def test_whispers_are_marked_and_only_the_player_s_own_are_shown():
         ("Psst, Owzek.", "whisper to Owzek"), ("Yes?", "whisper from Owzek"), ("Hello all.", None)]
 
 
+def test_the_page_carries_no_others_whispers_and_no_unplayed_choices(tmp_path):
+    """The rows behind the Events and Data tabs leave out whispers the player is no party to, retracted ones too, and stored answers."""
+    whisper = lambda text, heard_by: {"speech": {"start_time": 1.0, "text": text, "type": "whisper", "heard_by": heard_by}}
+    rows = {"dolris": [whisper("HIDDEN one", "dolris owzek"), whisper("HIDDEN two", "dolris owzek"), whisper("for you", "dolris player")],
+            "dolris_check_in_1": [{"event": {"start_time": 1.0, "duration": 0.2}}, {"pending_resolution": {"answers": '["HIDDEN choice"]'}}]}
+    for name in ("world", "world_history"):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "session.yaml").write_text(yaml.safe_dump(rows))
+    (tmp_path / "retracted.json").write_text(json.dumps(
+        [{"alias": "dolris", "component": "speech", "fields": rows["dolris"][1]["speech"], "n": 0}]))
+    page = timeline(tmp_path, WORLD, [], None)
+    log = gzip.decompress(base64.b64decode(page.pop("log"))).decode()
+    assert "for you" in log and "dolris_check_in_1" in log
+    assert "HIDDEN" not in log and "HIDDEN" not in json.dumps(page) and "pending_resolution" not in json.dumps(page) + log
+
+
 def test_the_template_styles_whispers_and_gives_them_no_scene_bubble():
     """Chat marks a whisper with its label and own style; the scene's speech bubbles skip whispers."""
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()

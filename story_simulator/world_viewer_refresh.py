@@ -33,6 +33,7 @@ import os
 import shlex
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from emc2p.mcp_server import RETRACTED_FILENAME, RegistrarSessions
@@ -143,8 +144,47 @@ class ViewerRefreshingSessions(RegistrarSessions):
         """
         return self._export_dirs.get(session)
 
-    @timed("call")
+    # While `one_export` runs: how many are open, and the exports held back, by save directory.
+    _holding = 0
+    _held: dict = {}
+
+    @contextmanager
+    def one_export(self):
+        """Hold back every export made inside, and make one per save at the end (also after an error).
+
+        An export writes the whole save, and an advance of the event loop
+        writes the registry several times. Postgres has every write at
+        once; only the exported files wait.
+
+        Components
+        ----------
+        - how: How is a save written out once per advance instead of after every write?
+        - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
+        """
+        self._holding += 1
+        try:
+            yield
+        finally:
+            self._holding -= 1
+            if not self._holding:
+                held, self._held = self._held, {}
+                for export_dir, registrar in sorted(held.items()):
+                    self._export_now(registrar, export_dir)
+
     def _export_registry(self, registrar, export_dir: Path) -> None:
+        """Export the save now, or at the end of the `one_export` under way.
+
+        Components
+        ----------
+        - how: How does an export know to wait?
+        - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
+        """
+        if self._holding:
+            self._held = {**self._held, export_dir: registrar}
+        else:
+            self._export_now(registrar, export_dir)
+
+    def _export_now(self, registrar, export_dir: Path) -> None:
         """Export the save as emc2p does, then rebuild the viewer for it (if STORY_SIM_VIEWER_OUT is set).
 
         Components
@@ -152,8 +192,9 @@ class ViewerRefreshingSessions(RegistrarSessions):
         - how: How does an export trigger the viewer's rebuild?
         - how_parent: story_simulator.world_viewer_refresh.ViewerRefreshingSessions
         """
-        super()._export_registry(registrar, export_dir)
-        refresh_viewer(export_dir)
+        with Span("call", "_export_registry"):
+            super()._export_registry(registrar, export_dir)
+            refresh_viewer(export_dir)
 
     def export_registrar(self, registrar) -> None:
         """Re-export every save `registrar` is open as, the way update_registry does after its merge.

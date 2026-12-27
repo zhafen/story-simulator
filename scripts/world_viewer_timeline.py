@@ -217,6 +217,21 @@ def player_view(lines: list[dict], names: dict[str, str], player: str = "player"
     return out
 
 
+def kept_from_player(alias: str, component: str, value) -> bool:
+    """Whether the player may not read this row: a paused turn's stored answers (choices not yet
+    played), or a whisper the player neither sent nor received.
+
+    Components
+    ----------
+    - how: How does the viewer keep other characters' whispers and unplayed choices from the player?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    if component.split()[0] == "pending_resolution":
+        return True
+    return (isinstance(value, dict) and value.get("type") == "whisper" and alias != "player"
+            and "player" not in str(value.get("heard_by") or "").split())
+
+
 def _mark_cutoffs(lines: list[dict], texts: list[tuple[float, str]], ids: dict[str, str], name: re.Pattern, bout_start: float) -> None:
     """Set each line's `heard` to the fragment the outcomes say was all that was heard, if it was cut off.
 

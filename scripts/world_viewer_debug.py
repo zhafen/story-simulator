@@ -25,6 +25,8 @@ from emc2p.registry import row_key
 from emc2p.utils import dhash
 from story_simulator.debug_log import read_log
 
+from world_viewer_timeline import kept_from_player
+
 # How many events, newest first, the page carries.
 LIMIT = 40
 
@@ -184,14 +186,13 @@ def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int
         if entry["entry_id"] in entries:
             for table, names in entry["rows"].get("add", {}).items():
                 written |= {(table, name): entry["entry_id"] for name in names}
-    tables = {table for table, _ in written} - {"pending_resolution"}
+    tables = {table for table, _ in written}
     out, seen = defaultdict(list), Counter()
     for alias, row in ((alias, row) for alias, rows in history.items() for row in rows):
         (component, value), *_ = row.items()
         table, _, modifier = component.partition(" ")
         fields = value if isinstance(value, dict) else {"value": value}
-        private = fields.get("type") == "whisper" and alias != "player" and "player" not in str(fields.get("heard_by") or "").split()
-        if table not in tables or private:
+        if table not in tables or kept_from_player(alias, component, value):
             continue
         content = row_key({"entity": dhash(f"{SOURCE_KEY}:{alias}"), "modifier": modifier or None, "fields": fields})
         if entry := written.get((table, f"{content}#{seen[table, content]}")):

@@ -1332,12 +1332,13 @@ async def advance_simulation(session, resume_token: str | None = None, answer: s
     - how_parent: story_sim_core_simulation
     """
     registrar = registrar_sessions.get_registrar(session)
-    resume_alias, replay = _resolve_args(registrar, resume_token, answer)
-    scheduled: list[dict] = []
-    alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
-        registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled
-    )
-    return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
+    with registrar_sessions.one_export():
+        resume_alias, replay = _resolve_args(registrar, resume_token, answer)
+        scheduled: list[dict] = []
+        alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
+            registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled
+        )
+        return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
 
 
 def _involves(registrar: Registrar, alias: str, who: str) -> bool:
@@ -1439,13 +1440,14 @@ async def advance_until(
     """
     registrar = registrar_sessions.get_registrar(session)
     stop_before = until_condition(registrar, until_time, until_event, until_character)
-    resume_alias, replay = _resolve_args(registrar, resume_token, answer)
-    scheduled: list[dict] = []
-    alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
-        registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled,
-        stop_before=stop_before,
-    )
-    return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
+    with registrar_sessions.one_export():
+        resume_alias, replay = _resolve_args(registrar, resume_token, answer)
+        scheduled: list[dict] = []
+        alias, replay, prompt, responder, is_checkpoint, step = await _run_event_loop(
+            registrar, session, resume_alias=resume_alias, replay=replay, scheduled=scheduled,
+            stop_before=stop_before,
+        )
+        return _wrap_loop_result(registrar, alias, replay, prompt, responder, is_checkpoint, step, scheduled)
 
 
 def check_collisions(session, alias: str, x: float | None = None, y: float | None = None, z: float | None = None) -> dict:

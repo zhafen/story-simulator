@@ -2392,13 +2392,40 @@ anhes_check_in_121:
 - event:
     duration: 0.2394
     start_time: 503.285
+- event_state:
+    time: 503.48490000000004
+    value: interrupted
 - object:
     type: event
 - description:
     time: 503.285
     value: 'anhes''s check-in 121: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+anhes_check_in_122:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2351
+    start_time: 503.48490000000004
+- pending_resolution:
+    answers: '["I let the cord hang loose from my right hand, loop open toward the
+      ground, and take a slow step back north to put a little more room between us.
+      My eyes go to the player''s cane arm, then to the cord, then to the ground between
+      our feet. I am still finishing my last line.\n\ncontinue: anhes in 2.3 s"]'
+    is_checkpoint: false
+    time: 503.72
+- object:
+    type: event
+- description:
+    time: 503.48490000000004
+    value: 'anhes''s check-in 122: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 503.285
+    time: 503.48490000000004
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -7737,6 +7764,18 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 24.2222
+    heard_by: player owzek anhes dolris instes
+    start_time: 508.6588
+    text: 'Instes answered first and answered plainly, so the frame is hers to build.
+      Player — for my part, the gambler''s tag reads: odds asked and weighed before
+      the throw, and no creature taken. If a field of many is what you want, then
+      I want to hear the odds on it before I take a side: how many, how they come
+      at you, and what a bad round would cost. I will not stand in Instes''s way.
+      I will weigh her frame, and I will be glad to be the one who tests it.'
+    thread: main
+    type: chat
+- speech:
     heard_by: player owzek anhes dolris instes
     start_time: 335.2815
     text: 'The pause is written on my side too — the bout''s entry stays open, and
@@ -11348,11 +11387,11 @@ dolris_check_in_62:
 - event:
     duration: 15.5
     start_time: 493.16700000000003
+- event_state:
+    time: 503.48490000000004
+    value: interrupted
 - object:
     type: event
-- event_state:
-    time: 493.16700000000003
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -11635,6 +11674,11 @@ dolris_check_in_73:
 - event:
     duration: 0.1999
     start_time: 503.285
+- outcome:
+    progress: complete
+    value: 'World 503.4849 s: Dolris lifts the balance a little, levels it and weighs
+      what the player asked. She is still busy with her last message until 508.6588
+      s, so her answer goes out then in the main thread.'
 - pending_resolution:
     answers: '["I lift the balance a little, level it, and weigh what the player asked
       of me.\n\n\"Instes answered first and answered plainly, so the frame is hers
@@ -11643,17 +11687,17 @@ dolris_check_in_73:
       you want, then I want to hear the odds on it before I take a side: how many,
       how they come at you, and what a bad round would cost. I will not stand in Instes''s
       way. I will weigh her frame, and I will be glad to be the one who tests it.\"\n\ncontinue:
-      dolris in 5.2 s"]'
+      dolris in 5.2 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 503.48490000000004
+- event_state:
+    time: 503.48490000000004
+    value: complete
 - object:
     type: event
 - description:
     time: 503.285
     value: 'dolris''s check-in 73: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 503.285
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -11662,13 +11706,42 @@ dolris_check_in_74:
 - event:
     duration: 0.2316
     start_time: 505.9668
+- event_state:
+    time: 503.48490000000004
+    value: interrupted
 - object:
     type: event
 - description:
     time: 503.285
     value: 'dolris''s check-in 74: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_75:
+- event:
+    duration: 25.0
+    start_time: 503.48490000000004
+- object:
+    type: event
+- description:
+    time: 503.48490000000004
+    value: 'dolris''s check-in 75: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 503.285
+    time: 503.48490000000004
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_76:
+- event:
+    duration: 0.1618
+    start_time: 505.9668
+- object:
+    type: event
+- description:
+    time: 503.48490000000004
+    value: 'dolris''s check-in 76: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 503.48490000000004
     value: planned
 - involved_entity: dolris
 dolris_check_in_8:
@@ -30927,18 +31000,19 @@ simulation_clock:
 - world_clock: 497.6911
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
+- world_clock: 503.72
 - world_clock: 495.1222
 - world_clock: 494.2501
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 497.73040000000003

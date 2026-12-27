@@ -566,6 +566,15 @@ anhes:
     type: chat
 - speech:
     heard_by: player owzek anhes dolris instes
+    start_time: 480.6932
+    text: The tally is closed, Owzek, and I heard the fifth answer given whole. But
+      the sand is still under our feet; the shelf can wait on the bout. Player, I
+      hold the cord whole and I stand where my feet are — the next move is still yours
+      to make.
+    thread: main
+    type: chat
+- speech:
+    heard_by: player owzek anhes dolris instes
     start_time: 326.4819
     text: Hopping — the cord holds its own momentum. One more touchdown, then the
       loop flies.
@@ -5852,20 +5861,28 @@ anhes_check_in_93:
     speech_only: false
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 480.6932 s: Anhes stands at (0, 42.5), his eyes on the player''s
+      hands and feet across the sand. Sent in the main thread (proximity text chat,
+      20 m): "The tally is closed, Owzek, and I heard the fifth answer given whole.
+      But the sand is still under our feet; the shelf can wait on the bout. Player,
+      I hold the cord whole and I stand where my feet are — the next move is still
+      yours to make." It is received by everyone nearby.'
 - pending_resolution:
     answers: '["I keep my eyes on the player''s hands and feet across the sand. \"The
       tally is closed, Owzek, and I heard the fifth answer given whole. But the sand
       is still under our feet; the shelf can wait on the bout. Player, I hold the
       cord whole and I stand where my feet are \u2014 the next move is still yours
-      to make.\"\n\ncontinue: anhes in 2 s"]'
+      to make.\"\n\ncontinue: anhes in 2 s", "resolved; rows written."]'
     is_checkpoint: false
     time: 480.6932
 - event:
     duration: 1.0
     start_time: 479.6932
 - event_state:
-    time: 479.6932
-    value: planned
+    time: 480.6932
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -5901,9 +5918,21 @@ anhes_check_in_93:
       guard against strike; steel is far stiffer than a bare arm. You may act, wait
       or say something; name how much energy you use.'
 anhes_check_in_94:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - event:
     duration: 1.0
     start_time: 479.6932
+- pending_resolution:
+    answers: '["I stay where my feet are, the loop of cord slack in my right hand,
+      and look along the sand toward the player.\n\n\"Five named and the tally closed,
+      Owzek \u2014 the knot holds. Player: the entry stands open in every ledger at
+      this ground, and the cord is whole in my hand. I take no step until you call
+      it paid or call the next move.\""]'
+    is_checkpoint: false
+    time: 480.6932
 - object:
     type: event
 - description:
@@ -5911,6 +5940,22 @@ anhes_check_in_94:
     value: 'anhes''s check-in 94: anhes takes in the surroundings and may act.'
 - event_state:
     time: 479.6932
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_95:
+- event:
+    duration: 2.0
+    start_time: 480.6932
+- object:
+    type: event
+- description:
+    time: 480.6932
+    value: 'anhes''s check-in 95: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 480.6932
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -27056,16 +27101,16 @@ player_check_in_87:
     start_time: 447.0931999999998
 - outcome:
     progress: complete
-    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
-      and waits until Anhes is ready before starting. (First recorded as starting
-      the teleport here; the player then said they wait.) Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 479.0932 s: the player puts the whole 600 J store into a teleport
       to (0, 44), 1 m behind Anhes, 7 m away, with cane and shield (80.13 kg): T =
       7*sqrt(2*80.13/6000) = 1.144 s, so it goes through at 480.2372 s. Until then
       they stand at (0, 37) and can be hit. The store refills at 900 W and is full
       again at 479.7599 s. Nothing is sent.'
+- outcome:
+    progress: complete
+    value: 'World 479.0932 s: the player stands at (0, 37), cane and shield ready,
+      and waits until Anhes is ready before starting. (First recorded as starting
+      the teleport here; the player then said they wait.) Nothing is sent.'
 - pending_resolution:
     answers: '["I spend my whole 600 J store to teleport behind Anhes, and get ready
       to strike as soon as I am there.", "resolved; rows written."]'

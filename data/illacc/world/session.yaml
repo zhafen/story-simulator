@@ -10548,21 +10548,26 @@ dolris_check_in_56:
 - event:
     duration: 7.7
     start_time: 485.46700000000004
+- outcome:
+    progress: complete
+    value: 'World 493.167 s: Dolris stays at the south edge, the balance loose in
+      her right hand, watching the player and Anhes. She is still saying her line.
+      Nothing is sent.'
 - pending_resolution:
     answers: '["I stay where I am at the south edge, the small balance loose in my
       right hand, and watch the sand between the two of them. My eyes go from Anhes''s
       planted feet to the player behind him at the line.\n\ncontinue: dolris in 15.5
-      s"]'
+      s", "resolved; rows written."]'
     is_checkpoint: false
     time: 493.16700000000003
+- event_state:
+    time: 493.16700000000003
+    value: complete
 - object:
     type: event
 - description:
     time: 485.46700000000004
     value: 'dolris''s check-in 56: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 485.46700000000004
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10767,6 +10772,22 @@ dolris_check_in_61:
     value: 'dolris''s check-in 61: dolris takes in the surroundings and may act.'
 - event_state:
     time: 493.13800000000003
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_62:
+- event:
+    duration: 15.5
+    start_time: 493.16700000000003
+- object:
+    type: event
+- description:
+    time: 493.16700000000003
+    value: 'dolris''s check-in 62: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 493.16700000000003
     value: planned
 - involved_entity: dolris
 - check_in_attention:
@@ -16307,9 +16328,19 @@ instes_check_in_91:
     arrival: true
     wake: true
 instes_check_in_92:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: true
 - event:
     duration: 0.1756
     start_time: 493.1005
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, weight on my heels, trowel held
+      loose and low. My eyes go from Dolris beside me to Owzek, then out to the two
+      on the sand.\n\ncontinue: instes in 5.4 s"]'
+    is_checkpoint: false
+    time: 493.2761
 - object:
     type: event
 - description:
@@ -29154,6 +29185,7 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
+- world_clock: 493.2761
 - world_clock: 490.451
 - world_clock: 490.3343
 - world_clock: 493.13800000000003

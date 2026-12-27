@@ -378,6 +378,17 @@ anhes:
       — I'm round now. End it, or come at me where I can see you.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 493.5213
+    text: Ready. No holds barred, then — so no more standing still for either of us.
+    thread: main
+    type: chat
+- character_energy:
+    binding: 996.8
+    store: 300.0
+    time: 493.5213
 - collision:
     body_part: back
     damage: 503.2
@@ -787,10 +798,6 @@ anhes:
       ask the ground first, and only if it is bare will I hand my loop in as the cord.
     thread: main
     type: chat
-- character_energy:
-    binding: 996.8
-    store: 600.0
-    time: 481.0194
 - speech:
     heard_by: player owzek
     start_time: 295.8645
@@ -1763,18 +1770,26 @@ anhes_check_in_107:
 - event:
     duration: 3.2
     start_time: 490.3213
+- outcome:
+    progress: complete
+    value: 'World 493.5213 s: Anhes keeps his feet planted at (0, 42.42) and flicks
+      the loop of the cord out low at the player''s leading ankle with 300 J (moving
+      mass 4.024 kg, 3.445 m of travel): 12.21 m/s at the end, landing 0.5643 s later
+      at world 494.0856 s. Store 600 -> 300 J, refilling at 900 W. Says in the main
+      thread (proximity text chat, 20 m): "Ready. No holds barred, then — so no more
+      standing still for either of us." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I keep my feet planted and the cord ready in my right hand, the loop
       hanging loose between us.\n\n\"Ready. No holds barred, then \u2014 so no more
       standing still for either of us.\"\n\nI flick the loop out low at the player''s
-      leading ankle, 300 J."]'
+      leading ankle, 300 J.", "resolved; rows written."]'
     is_checkpoint: false
     time: 493.5213
+- event_state:
+    time: 493.5213
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 490.3213
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -6777,6 +6792,22 @@ anhes_cord_swing_3:
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
+anhes_cord_swing_4:
+- object:
+    type: event
+- event:
+    duration: 0.5643
+    start_time: 493.5213
+- event_state:
+    time: 493.5213
+    value: planned
+- involved_entity: anhes
+- involved_entity: player
+- involved_entity: anhes_cord
+- description:
+    time: 493.5213
+    value: Anhes's cord swing, low at the player's leading ankle with 300 J, 12.21
+      m/s at the end, landing at world 494.0856 s.
 anhes_gathering_bench:
 - object:
     type: object
@@ -16408,9 +16439,18 @@ instes_check_in_92:
     value: 'instes''s check-in 92: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_93:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
 - event:
     duration: 0.1736
     start_time: 493.4564
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, trowel loose in my right hand,
+      and watch the sand between them.\n\ncontinue: instes in 5.1 s"]'
+    is_checkpoint: false
+    time: 493.63
 - object:
     type: event
 - description:
@@ -29296,16 +29336,16 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
@@ -29315,6 +29355,7 @@ simulation_clock:
 - world_clock: 490.23449999999997
 - world_clock: 481.47799999999995
 - world_clock: 481.5449
+- world_clock: 493.63
 - world_clock: 485.47799999999995
 - world_clock: 490.72299999999996
 - world_clock: 486.78970000000004

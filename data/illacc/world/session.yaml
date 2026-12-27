@@ -10541,9 +10541,20 @@ dolris_check_in_55:
     value: 'dolris''s check-in 55: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_56:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
 - event:
     duration: 7.7
     start_time: 485.46700000000004
+- pending_resolution:
+    answers: '["I stay where I am at the south edge, the small balance loose in my
+      right hand, and watch the sand between the two of them. My eyes go from Anhes''s
+      planted feet to the player behind him at the line.\n\ncontinue: dolris in 15.5
+      s"]'
+    is_checkpoint: false
+    time: 493.16700000000003
 - object:
     type: event
 - description:
@@ -10591,22 +10602,26 @@ dolris_check_in_58:
 - event:
     duration: 6.3
     start_time: 486.838
+- outcome:
+    progress: complete
+    value: 'World 493.138 s: Dolris''s eyes go from Anhes to the player and back,
+      the balance level at her side. She is still saying her line. Nothing is sent.'
 - pending_resolution:
     answers: '["My eyes go from Anhes planted on the sand to the player behind him,
       then back. My right hand keeps the little slate balance level at my side; my
       left stays loose at my hip. I hold my words until the line I am still speaking
       is finished, and wait for Anhes''s answer to it.\n\ncontinue: dolris in 15.6
-      s"]'
+      s", "resolved; rows written."]'
     is_checkpoint: false
     time: 493.13800000000003
+- event_state:
+    time: 493.13800000000003
+    value: complete
 - object:
     type: event
 - description:
     time: 486.838
     value: 'dolris''s check-in 58: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 486.838
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10737,6 +10752,22 @@ dolris_check_in_60:
 - description:
     time: 490.4022
     value: 'dolris''s check-in 60: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_61:
+- event:
+    duration: 15.6
+    start_time: 493.13800000000003
+- object:
+    type: event
+- description:
+    time: 493.13800000000003
+    value: 'dolris''s check-in 61: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 493.13800000000003
+    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -29118,6 +29149,7 @@ simulation_clock:
 - world_clock: 490.3213
 - world_clock: 490.4022
 - world_clock: 489.72299999999996
+- world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003

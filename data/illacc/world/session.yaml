@@ -1725,8 +1725,12 @@ anhes_check_in_106:
     type: event
 - involved_entity: anhes
 anhes_check_in_107:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
 - description:
-    time: 493.28700000000003
+    time: 493.4745
     value: 'You stand at (0, 42.42) and have turned round to face north, toward the
       player, holding the whole cord (reach 3.4 m). You have 996.8 of 1500 J binding
       energy and a full 600 J store. The player stands at (0, 43.5), 1.1 m in front
@@ -1759,6 +1763,13 @@ anhes_check_in_107:
 - event:
     duration: 3.2
     start_time: 490.3213
+- pending_resolution:
+    answers: '["I keep my feet planted and the cord ready in my right hand, the loop
+      hanging loose between us.\n\n\"Ready. No holds barred, then \u2014 so no more
+      standing still for either of us.\"\n\nI flick the loop out low at the player''s
+      leading ankle, 300 J."]'
+    is_checkpoint: false
+    time: 493.5213
 - object:
     type: event
 - event_state:
@@ -23469,6 +23480,13 @@ player:
     store: 600.0
     time: 490.2344
 - speech:
+    duration: 0.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 493.4745
+    text: Ready?
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 481.3455
@@ -28956,22 +28974,41 @@ player_check_in_94:
 - event:
     duration: 3.24
     start_time: 490.23449999999997
+- outcome:
+    progress: complete
+    value: 'World 493.4745 s: The player stays where they are at (0, 43.5), facing
+      Anhes, shield up with no energy behind it, cane in the right hand, store 600
+      J. Says in the main thread (proximity text chat, 20 m): "Ready?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say \"Ready?\"", "resolved; rows written."]'
     is_checkpoint: false
     time: 493.4745
+- event_state:
+    time: 493.4745
+    value: complete
 - object:
     type: event
 - description:
     time: 490.23449999999997
     value: 'player''s check-in 94: player takes in the surroundings and may act.'
-- event_state:
-    time: 490.23449999999997
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_95:
+- event:
+    duration: 0.231
+    start_time: 493.4745
+- object:
+    type: event
+- description:
+    time: 493.4745
+    value: 'player''s check-in 95: player takes in the surroundings and may act.'
+- event_state:
+    time: 493.4745
+    value: planned
+- involved_entity: player
 player_push_1:
 - object:
     type: event
@@ -29259,16 +29296,17 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 493.28700000000003
 - world_clock: 489.72299999999996
+- world_clock: 493.28700000000003
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 490.451
 - world_clock: 493.2761
+- world_clock: 490.451
+- world_clock: 493.5213
 - world_clock: 490.3343
 - world_clock: 493.13800000000003
 - world_clock: 481.5197

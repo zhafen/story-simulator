@@ -15071,6 +15071,31 @@ dolris_check_in_63:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_64:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1613
+    start_time: 495.1223
+- pending_resolution:
+    answers: '["I stand still at the south edge of the ground, balance in hand, and
+      wait for Anhes to answer the player''s closing word \u2014 the bout is not mine
+      to close.\n\ncontinue: dolris in 13.4 s"]'
+    is_checkpoint: false
+    time: 495.2836
+- object:
+    type: event
+- description:
+    time: 495.1223
+    value: 'dolris''s check-in 64: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 495.1223
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
 dolris_check_in_7:
 - object:
     type: event
@@ -22336,6 +22361,21 @@ instes_check_in_95:
 - involved_entity: instes
 - check_in_attention:
     arrival: true
+    wake: true
+instes_check_in_96:
+- event:
+    duration: 0.1845
+    start_time: 495.1223
+- object:
+    type: event
+- description:
+    time: 495.1223
+    value: 'instes''s check-in 96: instes takes in the surroundings and may act.'
+- event_state:
+    time: 495.1223
+    value: planned
+- involved_entity: instes
+- check_in_attention:
     wake: true
 instes_mixing_trough:
 - object:
@@ -31029,6 +31069,21 @@ owzek_check_in_97:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_98:
+- event:
+    duration: 0.198
+    start_time: 495.1223
+- object:
+    type: event
+- description:
+    time: 495.1223
+    value: 'owzek''s check-in 98: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 495.1223
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
 owzek_counting_house:
 - object:
     type: place
@@ -32128,6 +32183,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 495.1223
+    text: I think that brings our duel to a close.
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 481.3455
@@ -32157,6 +32219,11 @@ player:
     x: 0.0
     y: 37.0
     z: 1.0
+- position:
+    time: 1.35
+    x: 0.0
+    y: 37.21
+    z: 1.0
 - velocity:
     time: 1.0
     x: 0.0
@@ -32177,6 +32244,11 @@ player:
     z: 0.736
 - velocity:
     time: 1.35
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- velocity:
+    time: 1.5
     x: 0.0
     y: 1.4
     z: 0.736
@@ -32262,11 +32334,6 @@ player:
     equipped_to: player
     time: 0.0
 - magic_archetype: allsides_archetype_teleporter
-- position:
-    time: 1.35
-    x: 0.0
-    y: 37.21
-    z: 1.0
 - position:
     time: 1.5
     x: 0.0
@@ -32377,6 +32444,11 @@ player:
     x: 0.0
     y: 39.005
     z: 1.025
+- position:
+    time: 5.05
+    x: 0.0
+    y: 39.071
+    z: 1.0
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 332.0932
@@ -32394,11 +32466,6 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 1.5
-    x: 0.0
-    y: 1.4
-    z: 0.736
-- velocity:
     time: 1.65
     x: 0.0
     y: 1.4
@@ -32410,6 +32477,11 @@ player:
     z: 0.736
 - velocity:
     time: 1.95
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- velocity:
+    time: 2.1
     x: 0.0
     y: 1.4
     z: 0.736
@@ -32491,11 +32563,6 @@ player:
     y: 40.889
     z: 1.05
 - position:
-    time: 5.05
-    x: 0.0
-    y: 39.071
-    z: 1.0
-- position:
     time: 5.0764
     x: 0.0
     y: 39.071
@@ -32530,11 +32597,11 @@ player:
     x: 0.0
     y: 39.0641
     z: 1.0001
-- velocity:
-    time: 2.1
+- position:
+    time: 5.75
     x: 0.0
-    y: 1.4
-    z: 0.736
+    y: 38.7687
+    z: 1.0
 - velocity:
     time: 2.25
     x: 0.0
@@ -32584,6 +32651,11 @@ player:
     time: 3.95
     x: 0.0
     y: -2.633
+    z: 0.736
+- velocity:
+    time: 4.1
+    x: 0.0
+    y: -1.366
     z: 0.736
 - character_energy:
     binding: 1500.0
@@ -32647,11 +32719,6 @@ player:
     y: 42.611
     z: 1.05
 - position:
-    time: 5.75
-    x: 0.0
-    y: 38.7687
-    z: 1.0
-- position:
     time: 5.8
     x: 0.0
     y: 38.6423
@@ -32661,11 +32728,11 @@ player:
     x: 0.0
     y: 38.3893
     z: 1.0
-- velocity:
-    time: 4.1
+- position:
+    time: 6.0
     x: 0.0
-    y: -1.366
-    z: 0.736
+    y: 38.0908
+    z: 1.0245
 - velocity:
     time: 4.25
     x: 0.0
@@ -32686,6 +32753,11 @@ player:
     x: 0.0
     y: 1.329
     z: -0.714
+- velocity:
+    time: 4.9
+    x: 0.0
+    y: 1.329
+    z: 0.736
 - character_energy:
     binding: 1411.15
     store: 160.0
@@ -32753,10 +32825,10 @@ player:
     y: 45.6875
     z: 0.1
 - position:
-    time: 6.0
+    time: 6.05
     x: 0.0
-    y: 38.0908
-    z: 1.0245
+    y: 37.9415
+    z: 1.0
 - speech:
     heard_by: anhes owzek
     start_time: 294.3959
@@ -32766,10 +32838,10 @@ player:
     thread: main
     type: chat
 - position:
-    time: 6.05
+    time: 6.1221
     x: 0.0
-    y: 37.9415
-    z: 1.0
+    y: 37.6977
+    z: 1.0276
 - speech:
     heard_by: anhes owzek dolris instes
     start_time: 295.3958
@@ -32779,10 +32851,10 @@ player:
       will be involved in a combat demo.
     type: shout
 - velocity:
-    time: 4.9
+    time: 5.05
     x: 0.0
-    y: 1.329
-    z: 0.736
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1411.15
     store: 244.4
@@ -32814,25 +32886,25 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 5.05
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 5.0764
     x: 0.0
     y: -0.335
     z: 0.0
-- position:
-    time: 6.1221
+- velocity:
+    time: 5.0864
     x: 0.0
-    y: 37.6977
-    z: 1.0276
+    y: 0.0
+    z: 0.0
 - position:
     time: 6.2
     x: 0.0
     y: 37.4344
     z: 1.0
+- position:
+    time: 6.2001
+    x: 0.0
+    y: 37.434
+    z: 1.0001
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.1748
@@ -32844,14 +32916,14 @@ player:
 - description: The human player. Always in conversation with the narrator (Claude),
     and acts in the world by talking to it.
 - velocity:
-    time: 5.0864
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 5.3731
     x: 0.0
     y: -0.5383
+    z: 0.0
+- velocity:
+    time: 5.3831
+    x: 0.0
+    y: 0.0
     z: 0.0
 - speech:
     duration: 16.0
@@ -33141,11 +33213,6 @@ player:
 - object:
     type: player
 - position:
-    time: 6.2001
-    x: 0.0
-    y: 37.434
-    z: 1.0001
-- position:
     time: 6.35
     x: 0.0
     y: 36.8797
@@ -33160,6 +33227,11 @@ player:
     x: 0.0
     y: 35.7214
     z: 1.0
+- position:
+    time: 6.8
+    x: 0.0
+    y: 35.2203
+    z: 1.0
 - spatial_configuration:
     com_x: '0.0'
     com_y: '37.0'
@@ -33172,9 +33244,9 @@ player:
     hitbox_min_z: '-1.0'
     time: '1.0'
 - velocity:
-    time: 5.3831
+    time: 5.4874
     x: 0.0
-    y: 0.0
+    y: -0.6086
     z: 0.0
 - collision:
     body_part: foot
@@ -33248,11 +33320,6 @@ player:
     store: 0.0
     time: 7.1001
 - position:
-    time: 6.8
-    x: 0.0
-    y: 35.2203
-    z: 1.0
-- position:
     time: 6.95
     x: 0.0
     y: 34.7792
@@ -33266,6 +33333,11 @@ player:
     time: 7.25
     x: 0.0
     y: 34.1225
+    z: 1.0
+- position:
+    time: 7.4
+    x: 0.0
+    y: 33.9651
     z: 1.0
 - sprite:
     back: '....................
@@ -33491,11 +33563,6 @@ player:
       .........kkkkk......'
     time: 1.0
 - velocity:
-    time: 5.4874
-    x: 0.0
-    y: -0.6086
-    z: 0.0
-- velocity:
     time: 5.4974
     x: 0.0
     y: 0.0
@@ -33509,6 +33576,11 @@ player:
     time: 5.75
     x: 0.0
     y: -2.5293
+    z: 0.7358
+- velocity:
+    time: 5.9
+    x: 0.0
+    y: -2.9854
     z: 0.7358
 - character_energy:
     binding: 1237.97
@@ -33565,11 +33637,6 @@ player:
 - form:
     shape: stick figure
 - position:
-    time: 7.4
-    x: 0.0
-    y: 33.9651
-    z: 1.0
-- position:
     time: 7.4001
     x: 0.0
     y: 33.9651
@@ -33584,11 +33651,11 @@ player:
     x: 7.6
     y: 11.0
     z: 1.0
-- velocity:
-    time: 5.9
-    x: 0.0
-    y: -2.9854
-    z: 0.7358
+- position:
+    time: 232.9336
+    x: -6.975
+    y: 1.2
+    z: 1.0
 - velocity:
     time: 6.05
     x: 0.0
@@ -33599,6 +33666,11 @@ player:
     x: 0.0
     y: -3.3805
     z: 0.0
+- velocity:
+    time: 6.2001
+    x: 0.0
+    y: -3.6981
+    z: 0.7358
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -33644,11 +33716,6 @@ player:
     store: 300.0
     time: 81.1918
 - position:
-    time: 232.9336
-    x: -6.975
-    y: 1.2
-    z: 1.0
-- position:
     time: 264.5379
     x: -6.975
     y: 1.2
@@ -33658,11 +33725,11 @@ player:
     x: -0.5
     y: 32.5
     z: 1.0
-- velocity:
-    time: 6.2001
-    x: 0.0
-    y: -3.6981
-    z: 0.7358
+- position:
+    time: 297.3958
+    x: -0.5
+    y: 32.5
+    z: 1.0
 - velocity:
     time: 6.35
     x: 0.0
@@ -33677,6 +33744,11 @@ player:
     time: 6.65
     x: 0.0
     y: -3.3408
+    z: 0.7358
+- velocity:
+    time: 6.8
+    x: 0.0
+    y: -2.9404
     z: 0.7358
 - character_energy:
     binding: 1237.97
@@ -33719,20 +33791,15 @@ player:
     store: 300.0
     time: 124.7171
 - position:
-    time: 297.3958
-    x: -0.5
-    y: 32.5
-    z: 1.0
-- position:
     time: 300.6299
     x: 0.0
     y: 37.0
     z: 1.0
-- velocity:
-    time: 6.8
+- position:
+    time: 322.4958
     x: 0.0
-    y: -2.9404
-    z: 0.7358
+    y: 37.0
+    z: 1.0
 - velocity:
     time: 6.95
     x: 0.0
@@ -33742,6 +33809,11 @@ player:
     time: 7.1
     x: 0.0
     y: -1.9017
+    z: 0.7358
+- velocity:
+    time: 7.25
+    x: 0.0
+    y: -1.0495
     z: 0.7358
 - collision:
     body_part: hand
@@ -33773,11 +33845,6 @@ player:
     store: 600.0
     time: 322.4948
 - position:
-    time: 322.4958
-    x: 0.0
-    y: 37.0
-    z: 1.0
-- position:
     time: 324.2958
     x: 0.0
     y: 39.52
@@ -33802,15 +33869,20 @@ player:
     x: 0.0
     y: 40.6771
     z: 1.0
-- velocity:
-    time: 7.25
+- position:
+    time: 325.4207
     x: 0.0
-    y: -1.0495
-    z: 0.7358
+    y: 41.1494
+    z: 1.0
 - velocity:
     time: 7.4
     x: 0.0
     y: -1.0495
+    z: 0.0
+- velocity:
+    time: 7.4001
+    x: 0.0
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1237.97
@@ -33829,11 +33901,6 @@ player:
     store: 600.0
     time: 324.5331
 - position:
-    time: 325.4207
-    x: 0.0
-    y: 41.1494
-    z: 1.0
-- position:
     time: 325.6207
     x: 0.0
     y: 41.5694
@@ -33843,11 +33910,11 @@ player:
     x: 0.0
     y: 42.3109
     z: 1.0
-- velocity:
-    time: 7.4001
+- position:
+    time: 325.9807
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 42.3196
+    z: 1.0
 - velocity:
     time: 203.1098
     x: 0.4399
@@ -33863,6 +33930,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 264.5379
+    x: -0.305
+    y: 1.3664
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 600.0
@@ -33871,11 +33943,6 @@ player:
     binding: 1237.97
     store: 550.0
     time: 324.6907
-- position:
-    time: 325.9807
-    x: 0.0
-    y: 42.3196
-    z: 1.0
 - position:
     time: 326.1233
     x: 0.0
@@ -33896,11 +33963,11 @@ player:
     x: 0.0
     y: 43.2438
     z: 1.0
-- velocity:
-    time: 264.5379
-    x: -0.305
-    y: 1.3664
-    z: 0.0
+- position:
+    time: 327.0313
+    x: 0.0
+    y: 43.6342
+    z: 1.0
 - velocity:
     time: 290.3958
     x: 0.0
@@ -33916,6 +33983,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 322.4958
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - character_energy:
     binding: 1237.97
     store: 569.0
@@ -33924,11 +33996,6 @@ player:
     binding: 1237.97
     store: 600.0
     time: 325.1948
-- position:
-    time: 327.0313
-    x: 0.0
-    y: 43.6342
-    z: 1.0
 - position:
     time: 327.082
     x: 0.0
@@ -33944,11 +34011,11 @@ player:
     x: 0.0
     y: 44.7492
     z: 1.0
-- velocity:
-    time: 322.4958
+- position:
+    time: 327.4631
     x: 0.0
-    y: 1.4
-    z: 0.736
+    y: 45.01
+    z: 1.0
 - velocity:
     time: 324.2958
     x: 0.0
@@ -33969,6 +34036,11 @@ player:
     x: 0.0
     y: 0.645
     z: 0.0
+- velocity:
+    time: 325.1958
+    x: 0.0
+    y: 2.1
+    z: 0.0
 - collision:
     body_part: forearm
     damage: 19.59
@@ -33986,11 +34058,6 @@ player:
     binding: 1237.97
     store: 566.0
     time: 325.4207
-- position:
-    time: 327.4631
-    x: 0.0
-    y: 45.01
-    z: 1.0
 - position:
     time: 327.532
     x: 0.0
@@ -34011,15 +34078,6 @@ player:
     x: 0.0
     y: 45.5743
     z: 1.0
-- velocity:
-    time: 325.1958
-    x: 0.0
-    y: 2.1
-    z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 600.0
-    time: 325.6207
 - position:
     time: 327.7632
     x: 0.0
@@ -34030,6 +34088,15 @@ player:
     x: 0.0
     y: 1.261
     z: 0.0
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 325.6207
+- position:
+    time: 327.9132
+    x: 0.0
+    y: 45.8494
+    z: 1.0
 - velocity:
     time: 326.2458
     x: 0.0
@@ -34045,6 +34112,11 @@ player:
     x: 0.0
     y: 3.93
     z: 0.74
+- velocity:
+    time: 327.0313
+    x: 0.0
+    y: 2.96
+    z: 0.0
 - collision:
     body_part: hand
     damage: 55.03
@@ -34063,24 +34135,19 @@ player:
     store: 0.0
     time: 325.9807
 - position:
-    time: 327.9132
-    x: 0.0
-    y: 45.8494
-    z: 1.0
-- position:
     time: 328.0741
     x: 0.0
     y: 46.0409
+    z: 1.0
+- position:
+    time: 328.083
+    x: 0.0
+    y: 46.0515
     z: 1.0
 - character_energy:
     binding: 1237.97
     store: 87.0
     time: 326.1233
-- velocity:
-    time: 327.0313
-    x: 0.0
-    y: 2.96
-    z: 0.0
 - velocity:
     time: 327.082
     x: 0.0
@@ -34091,6 +34158,11 @@ player:
     x: 0.0
     y: 1.19
     z: 0.0
+- velocity:
+    time: 328.2333
+    x: 0.0
+    y: -2.39
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 196.4
@@ -34100,14 +34172,14 @@ player:
     store: 117.3
     time: 326.2458
 - position:
-    time: 328.083
-    x: 0.0
-    y: 46.0515
-    z: 1.0
-- position:
     time: 328.2332
     x: 0.0
     y: 46.2302
+    z: 1.0
+- position:
+    time: 328.3832
+    x: 0.0
+    y: 45.8717
     z: 1.0
 - character_energy:
     binding: 1237.97
@@ -34118,14 +34190,14 @@ player:
     store: 0.0
     time: 326.7821
 - velocity:
-    time: 328.2333
+    time: 328.3833
     x: 0.0
     y: -2.39
     z: 0.0
 - velocity:
-    time: 328.3833
+    time: 332.0932
     x: 0.0
-    y: -2.39
+    y: 0.0
     z: 0.0
 - collision:
     body_part: shin
@@ -34141,14 +34213,14 @@ player:
     store: 94.4
     time: 326.932
 - position:
-    time: 328.3832
-    x: 0.0
-    y: 45.8717
-    z: 1.0
-- position:
     time: 329.0212
     x: 0.0
     y: 44.3469
+    z: 1.0
+- position:
+    time: 332.0932
+    x: 0.0
+    y: 37.0
     z: 1.0
 - character_energy:
     binding: 1237.97
@@ -34159,23 +34231,23 @@ player:
     store: 129.4
     time: 327.082
 - velocity:
-    time: 332.0932
-    x: 0.0
-    y: 0.0
+    time: 337.0932
+    x: -0.2037
+    y: -1.3477
     z: 0.0
 - character_energy:
     binding: 1237.97
     store: 244.1
     time: 327.232
 - position:
-    time: 332.0932
-    x: 0.0
-    y: 37.0
+    time: 369.0
+    x: -6.5
+    y: -6.0
     z: 1.0
 - velocity:
-    time: 337.0932
-    x: -0.2037
-    y: -1.3477
+    time: 369.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1237.97
@@ -34186,9 +34258,9 @@ player:
     store: 94.4
     time: 327.382
 - velocity:
-    time: 369.0
-    x: 0.0
-    y: 0.0
+    time: 447.0932
+    x: 0.2037
+    y: 1.3477
     z: 0.0
 - character_energy:
     binding: 1237.97
@@ -34199,23 +34271,23 @@ player:
     store: 117.4
     time: 327.4632
 - position:
-    time: 369.0
-    x: -6.5
-    y: -6.0
+    time: 479.0
+    x: 0.0
+    y: 37.0
     z: 1.0
 - character_energy:
     binding: 1237.97
     store: 138.8
     time: 327.532
 - position:
-    time: 479.0
+    time: 480.7455
     x: 0.0
-    y: 37.0
+    y: 43.5
     z: 1.0
 - velocity:
-    time: 447.0932
-    x: 0.2037
-    y: 1.3477
+    time: 479.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1237.97
@@ -34230,7 +34302,7 @@ player:
     store: 253.4
     time: 327.682
 - velocity:
-    time: 479.0
+    time: 480.7455
     x: 0.0
     y: 0.0
     z: 0.0
@@ -34255,9 +34327,9 @@ player:
     store: 287.9
     time: 328.2332
 - position:
-    time: 480.7455
+    time: 494.0706
     x: 0.0
-    y: 43.5
+    y: 42.0
     z: 1.0
 - character_energy:
     binding: 1237.97
@@ -34272,7 +34344,7 @@ player:
     store: 94.4
     time: 328.3833
 - velocity:
-    time: 480.7455
+    time: 494.0706
     x: 0.0
     y: 0.0
     z: 0.0
@@ -34297,7 +34369,7 @@ player:
     store: 600.0
     time: 479.0932
 - position:
-    time: 494.0706
+    time: 494.7388
     x: 0.0
     y: 42.0
     z: 1.0
@@ -34314,9 +34386,9 @@ player:
     store: 0.0
     time: 479.6832
 - velocity:
-    time: 494.0706
+    time: 494.7388
     x: 0.0
-    y: 0.0
+    y: -0.69
     z: 0.0
 - character_energy:
     binding: 1500.0
@@ -34339,9 +34411,9 @@ player:
     store: 310.0
     time: 481.1455
 - position:
-    time: 494.7388
+    time: 495.1222
     x: 0.0
-    y: 42.0
+    y: 41.735
     z: 1.0
 - character_energy:
     binding: 1500.0
@@ -34356,7 +34428,7 @@ player:
     store: 330.0
     time: 493.7055
 - velocity:
-    time: 494.7388
+    time: 495.1222
     x: 0.0
     y: -0.69
     z: 0.0
@@ -34381,18 +34453,18 @@ player:
     store: 226.8
     time: 494.4894
 - position:
-    time: 495.1222
+    time: 495.3
     x: 0.0
-    y: 41.735
+    y: 41.65
     z: 1.0
 - character_energy:
     binding: 1500.0
     store: 0.0
     time: 494.981
 - velocity:
-    time: 495.1222
+    time: 495.3
     x: 0.0
-    y: -0.69
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1500.0
@@ -34764,17 +34836,53 @@ player_check_in_102:
 - event:
     duration: 0.1413
     start_time: 494.981
+- outcome:
+    progress: complete
+    value: 'World 495.1223 s: the player stops swinging and lets their feet drag to
+      a stop in the sand at (0, 41.65), facing Anhes, cane lowered in the right hand,
+      shield on the left arm with no energy behind it. Says in the main thread (proximity
+      text chat, 20 m): "I think that brings our duel to a close." Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 495.1223
+- pending_resolution:
+    answers: '["I stop fighting and say to Anhes in chat: I think that brings our
+      duel to a close."]'
+    is_checkpoint: false
+    time: 495.1223
+- pending_resolution:
+    answers: '["I stop fighting and say to Anhes in chat: I think that brings our
+      duel to a close.", "resolved; rows written."]'
+    is_checkpoint: false
+    time: 495.1223
+- event_state:
+    time: 494.981
+    value: planned
 - object:
     type: event
 - description:
     time: 494.981
     value: 'player''s check-in 102: player takes in the surroundings and may act.'
 - event_state:
-    time: 494.981
+    time: 495.1223
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_103:
+- event:
+    duration: 2.4
+    start_time: 495.1223
+- object:
+    type: event
+- description:
+    time: 495.1223
+    value: 'player''s check-in 103: player takes in the surroundings and may act.'
+- event_state:
+    time: 495.1223
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -41260,8 +41368,8 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 490.3213
 - world_clock: 490.4022
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 493.31440000000003
 - world_clock: 493.16700000000003
 - world_clock: 481.34549999999996
@@ -41270,8 +41378,8 @@ simulation_clock:
 - world_clock: 486.838
 - world_clock: 486.82620000000003
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 494.212
 - world_clock: 494.981
@@ -41291,6 +41399,7 @@ simulation_clock:
 - world_clock: 494.4894
 - world_clock: 493.7061
 - world_clock: 485.47799999999995
+- world_clock: 495.2836
 - world_clock: 490.72299999999996
 - world_clock: 486.78970000000004
 - world_clock: 493.4745

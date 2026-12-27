@@ -940,6 +940,27 @@ def test_two_gods_chatting_stop_after_one_reply_each(registrar):
     assert character.news(registrar, "owzek", 12.3) == ["anhes said something"]
 
 
+def test_calling_a_god_by_name_wakes_it_once_per_conversation(registrar):
+    """A speaker's first line to a god wakes it if it names it, though the god
+    already spoke in the thread; naming it again soon after doesn't, long after does.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    woke = lambda: [r["text"] for r in character._waking_speech(registrar, "instes", character._positions(registrar))]
+    _say(registrar, "instes", 20.0, "A fine day.", "aside")
+    _say(registrar, "owzek", 20.5, "It is.", "aside")
+    assert "It is." not in woke()
+    _say(registrar, "owzek", 21.0, "Instes!", "aside")
+    assert woke()[-1] == "Instes!"
+    _say(registrar, "instes", 21.5, "Yes, Owzek.", "aside")
+    _say(registrar, "owzek", 22.0, "Good, Instes.", "aside")
+    assert woke()[-1] == "Instes!"
+    _say(registrar, "owzek", 200.0, "Instes, come.", "aside")
+    assert woke()[-1] == "Instes, come."
+
+
 def test_god_speech_wakes_are_capped_between_player_check_ins(registrar, fake_llm, monkeypatch):
     """After MAX_GOD_WAKES_PER_ADVANCE calls woken only by other gods' speech
     since the last player check-in, another such check-in carries on with no

@@ -311,8 +311,9 @@ def _calls_for(row: dict, types: dict) -> bool:
 
     Yes for a line from the player, a shout, a whisper (only its
     recipients hear one), a line addressing everyone, and a question or
-    request (a '?' or 'please'). Merely naming a god is not asking it
-    anything: two gods using each other's names would never stop.
+    request (a '?' or 'please'). Naming a god counts only on a speaker's
+    first line to it (see `_waking_speech`): two gods using each other's
+    names would otherwise never stop.
 
     Components
     ----------
@@ -335,7 +336,8 @@ def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, 
     when `who` has spoken, in the same thread (or, unthreaded, to the
     same speaker), since the last line there that woke it, and was done
     before this line began (two lines at once answer neither) -- unless the
-    line calls for its answer anyway (`_calls_for`). Worked out from the
+    line calls for its answer anyway (`_calls_for`), or names `who` when no
+    line of that speaker's woke it in the last SPEECH_WINDOW_S. Worked out from the
     speech log alone, oldest first, so it needs no state of its own. Each
     row returned has its `end`, when the line reached its hearers.
 
@@ -357,6 +359,8 @@ def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, 
 
     spoke: dict[tuple, list[tuple[float, float]]] = {}  # exchange -> start and end of each line of `who`'s in it
     last_woke: dict[tuple, float] = {}  # exchange -> the last line there that woke `who`
+    woken_by: dict[str, float] = {}  # speaker -> their last line that woke `who`
+    named = re.compile(rf"\b{re.escape(who)}\b", re.IGNORECASE)
     waking = []
     for t, row in timed:
         if row["alias"] == who:
@@ -371,8 +375,9 @@ def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, 
         mine = spoke.get(key, []) + ([] if row.get("thread") else spoke.get(("speaker", "*"), []))
         since, began = last_woke.get(key, -math.inf), float(row["start_time"])
         answered = any(start >= since and end <= began for start, end in mine)
-        if not answered or _calls_for(row, types):
-            last_woke[key] = t
+        first = t - woken_by.get(row["alias"], -math.inf) > SPEECH_WINDOW_S
+        if not answered or _calls_for(row, types) or (first and named.search(row["text"])):
+            last_woke[key] = woken_by[row["alias"]] = t
             waking.append(row)
     return waking
 

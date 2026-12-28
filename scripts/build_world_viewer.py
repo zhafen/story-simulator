@@ -1004,7 +1004,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     drawn = [a for a in placed if a not in inside and a not in moving]
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
-    order = sorted(drawn, key=lambda a: (not flat(a), -fps[a][1], z0s[a]))  # flat grounds first, then north to south, hung things last
+    under = lambda a: [fps[b][1] for b in drawn if b != a and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
+                       and fps[b][0] <= (fps[a][0] + fps[a][2]) / 2 <= fps[b][2] and fps[b][1] <= (fps[a][1] + fps[a][3]) / 2 <= fps[b][3]]
+    order = sorted(drawn, key=lambda a: (not flat(a), -min([fps[a][1], *under(a)]), z0s[a]))  # flat grounds first, then north to south, hung things last
     scene, movers = [], {}
     for a in order:
         if a in art:

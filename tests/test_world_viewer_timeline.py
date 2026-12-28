@@ -536,6 +536,8 @@ def test_a_thing_cleared_away_is_there_until_then_and_an_arrival_from_then(tmp_p
         "soul": [{"object": {"type": "world soul"}}, look, at(9.5, 2.0)],
         "foe_ball": [{"object": {"type": "object"}}, {"description": "A steel ball."}, at(1.0, 3.0), at(8.0, 5.0), size(1.0, **ball), size(9.0)],
         "old_ball": [{"object": {"type": "object"}}, {"description": "A steel ball."}, at(1.0, 3.0), size(1.0, **ball), size(4.0)],
+        "pot": [{"object": {"type": "object"}}, {"position": {"time": 9.0, "x": -4.0, "y": 0.0, "z": .7}}, size(9.0, x=.4, y=.4, z=.2)],
+        "table": [{"object": {"type": "object"}}, at(9.0, -4.0), size(9.0, x=1.4, y=1.4, z=.7)],
         "stone_floor": [{"object": {"type": "place"}}, at(0.0, 0.0), size(0.0, x=20.0, y=20.0, z=0.0)],
         "clock": [{"world_clock": {"time": 10.0}}],
     }
@@ -547,6 +549,8 @@ def test_a_thing_cleared_away_is_there_until_then_and_an_arrival_from_then(tmp_p
     fighters = {f["id"]: f for f in page["encounter"]["fighters"]}
     assert fighters["foe"]["gone"] == 9.0 and "gone" not in fighters["ann"] and fighters["soul"]["from"] == 9.5
     assert {d["m"]: d["t1"] for d in page["scene"] if "t1" in d} == {"foe_ball": 9.0}  # what went before the replay stays off the map
+    solid = [d["b"] for d in page["scene"] if d.get("t0") == 9.0]
+    assert solid[-1][2] - solid[-1][0] < solid[0][2] - solid[0][0]  # the pot is drawn after the table it stands on
     assert {i["id"]: i["gone"] for i in page["items"] if "gone" in i} == {"foe": 9.0, "foe_ball": 9.0}
 
 

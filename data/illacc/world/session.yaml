@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 639.4622
-    x: -0.0668
-    y: 40.8557
+    time: 639.5345
+    x: -0.4934
+    y: 40.5804
     z: 1.0
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 639.4622
-    x: -0.888
-    y: 42.8818
+    time: 639.5345
+    x: -1.1825
+    y: 42.7122
     z: 1.0
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 639.4622
-    x: 1.6402
-    y: 16.8356
+    time: 639.5345
+    x: 1.6938
+    y: 17.2003
     z: 1.4
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 639.4622
-    x: -2.9757
-    y: -14.9576
+    time: 639.5345
+    x: -2.9636
+    y: -14.8504
     z: 1.4
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,12 +15561,12 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 639.4622
-    x: -4.1339
+    time: 639.5345
+    x: -4.1986
     y: 43.0
     z: 1.0
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: -0.8944
     y: 0.0
     z: 0.0
@@ -15892,14 +15892,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 639.4622
-    x: 9.8097
-    y: 23.6127
+    time: 639.5345
+    x: 9.6574
+    y: 23.9208
     z: 1.4
 - velocity:
-    time: 639.4622
-    x: -1.6782
-    y: 3.395
+    time: 639.5345
+    x: -2.5351
+    y: 5.1285
     z: 0.0
 - made_of: steel
 - mass:
@@ -16255,6 +16255,10 @@ enemy_3_check_in_6:
 - check_in_attention:
     wake: true
 enemy_3_check_in_7:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
 - description:
     time: 639.3877
     value: 'The player was casting as they ran into enemy_2''s limp body from behind.
@@ -16266,6 +16270,13 @@ enemy_3_check_in_7:
     start_time: 639.3125
 - object:
     type: event
+- pending_resolution:
+    answers: '["I shove enemy_3_ball_1 back at the player, aiming at where they''ll
+      be at x -3.4, y 43 (they''re 3.2 m away closing at 4.2 m/s): stop it for 173
+      J, then push it the 52 m with 400 J \u2014 it reaches them in about 0.22 s at
+      ~89 m/s. Spends 573 J total."]'
+    is_checkpoint: false
+    time: 639.5345
 - event_state:
     time: 639.3125
     value: planned
@@ -31867,19 +31878,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 639.4622
-    x: -0.6766
-    y: 43.1715
+    time: 639.5345
+    x: -0.9586
+    y: 43.0647
     z: 1.0
 - velocity:
-    time: 639.4622
+    time: 639.5345
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 1575.0
-    time: 639.4622
+    store: 2225.7
+    time: 639.5345
 - collision:
     body_part: chest
     damage: 57.3
@@ -33858,18 +33869,23 @@ player_check_in_133:
 - event:
     duration: 0.0745
     start_time: 639.3877
+- outcome:
+    progress: complete
+    value: 'World 639.4622 s: the player glides on at 4.17 m/s and does nothing else
+      for now; they mean to wait for enemy_3''s ball to come closer. Store 1575 J,
+      refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 639.4621999999999
+- event_state:
+    time: 639.4622
+    value: complete
 - object:
     type: event
 - description:
     time: 639.3877
     value: 'player''s check-in 133: player takes in the surroundings and may act.'
-- event_state:
-    time: 639.3877
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39093,6 +39109,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 639.5345
 - world_clock: 639.3877
 - world_clock: 639.4621999999999
 - world_clock: 639.2871

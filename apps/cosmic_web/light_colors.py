@@ -1,15 +1,17 @@
-"""Path-trace a small made-up place of granite and water, lit by the same glowing spots in each colour under consideration.
+"""Path-trace a small made-up place of rock and water, in each rock and each colour of light under consideration.
 
-    python apps/cosmic_web/light_colors.py OUT_DIR [SAMPLES] [COLOURS] [WIDTH]
+    python apps/cosmic_web/light_colors.py OUT_DIR [SAMPLES] [COLOURS] [WIDTH] [ROCKS]
 
-COLOURS is a list out of golden, daylight, lamp and rainbow, with commas between.
-Every colour gives off the same total light (the average of red, green and blue) and is shown at the same exposure.
+COLOURS is a list out of golden, daylight, lamp, rainbow and plain, with commas between.
+Plain has no glowing spots, but a pale sky and a sun, to judge the rock by.
+ROCKS is one out of granite, plain_granite, limestone, basalt and sandstone; each picture is OUT_DIR/ROCK_COLOUR.jpg.
+Every colour but plain gives off the same total light (the average of red, green and blue) and every picture is shown at the same exposure.
 The place isn't cut from the simulation: it is a few smooth shapes run together, to curve like the ground there.
 Needs mitsuba, pyoidn, scikit-image, scipy and pillow.
 
 Components
 ----------
-- how: How are light colours compared without the whole world?
+- how: How are rocks and light colours compared without the whole world?
 - how_parent: story_sim_light_color
 """
 from __future__ import annotations
@@ -42,6 +44,7 @@ COLOURS = {  # in linear red, green and blue
     "daylight": [1.0, 0.98, 1.0],  # 6500 K
     "lamp": [1.0, 0.40, 0.095],  # a filament at 2700 K
 }
+EXPOSURE = 5.5  # the same in every picture, so a dark rock looks dark
 HUES = [0.09, 0.62, 0.86, 0.40, 0.50, 0.74, 0.0]  # of the rainbow, one for each spot
 
 
@@ -176,37 +179,52 @@ def grain(p: mi.Point3f, salt: int) -> mi.Float:
     return which
 
 
-class Granite(mi.Texture):
-    """The colour of granite at every place: pale feldspar, grey quartz, black mica and some pink, stained in places and darker where wet.
+class Rock(mi.Texture):
+    """The colour of a rock at every place, darker where wet, less what the water above takes from the light.
 
     Components
     ----------
-    - how: What makes the ground read as granite?
+    - how: What makes the ground read as one rock or another?
     """
 
     def __init__(self, props: mi.Properties) -> None:
         mi.Texture.__init__(self, props)
+        self.kind = props["kind"]
+
+    def dry(self, p: mi.Point3f) -> mi.Color3f:
+        """The colour out of the water."""
+        stain = cloudy(p * mi.Point3f(1.3, 1.3, 0.5), 30) * 0.6 + cloudy(p * mi.Point3f(5, 5, 1.2), 31) * 0.4
+        if self.kind == "plain_granite":  # one solid colour, the average of the grains
+            return mi.Color3f(0.43, 0.41, 0.395)
+        if self.kind == "granite":  # pale feldspar, grey quartz, black mica and some pink
+            out = mi.Color3f(0)
+            for size, salt, part in ((0.030, 10, 0.6), (0.075, 20, 0.4)):  # fine grains and coarse ones
+                kind = grain(p / size, salt)
+                out += part * dr.select(kind < 0.13, mi.Color3f(0.06, 0.06, 0.065), dr.select(kind < 0.42, mi.Color3f(0.34, 0.34, 0.35),
+                                        dr.select(kind < 0.58, mi.Color3f(0.55, 0.43, 0.38), mi.Color3f(0.60, 0.58, 0.55))))
+            return out * (0.72 + 0.5 * stain)
+        if self.kind == "limestone":  # cream, with grey streaks where water ran down
+            streak = cloudy(p * mi.Point3f(4, 4, 0.7), 40)
+            return dr.lerp(mi.Color3f(0.66, 0.58, 0.45), mi.Color3f(0.42, 0.40, 0.36), dr.clip((streak - 0.5) * 2, 0, 1)) * (0.88 + 0.24 * stain)
+        if self.kind == "basalt":  # nearly black, a little rusty in places
+            return dr.lerp(mi.Color3f(0.052, 0.052, 0.056), mi.Color3f(0.095, 0.072, 0.055), dr.clip((stain - 0.55) * 4, 0, 1)) * (0.8 + 0.4 * cloudy(p * 30, 41))
+        layer = p.z + 0.25 * cloudy(p * 0.6, 42) + 0.10 * p.x  # sandstone: tilted, wavy layers of orange, red and tan
+        band = 0.6 * cloudy(mi.Point3f(0, 0, layer * 5), 43) + 0.4 * cloudy(mi.Point3f(0, 0, layer * 17), 44)
+        return dr.lerp(mi.Color3f(0.40, 0.145, 0.065), mi.Color3f(0.66, 0.40, 0.23), dr.clip(band * 1.8 - 0.4, 0, 1)) * (0.85 + 0.3 * stain)
 
     def eval(self, si: mi.SurfaceInteraction3f, active: bool = True) -> mi.Color3f:
         """The colour at a place on the surface."""
-        out = mi.Color3f(0)
-        for size, salt, part in ((0.030, 10, 0.6), (0.075, 20, 0.4)):  # fine grains and coarse ones
-            kind = grain(si.p / size, salt)
-            out += part * dr.select(kind < 0.13, mi.Color3f(0.06, 0.06, 0.065), dr.select(kind < 0.42, mi.Color3f(0.34, 0.34, 0.35),
-                                    dr.select(kind < 0.58, mi.Color3f(0.55, 0.43, 0.38), mi.Color3f(0.60, 0.58, 0.55))))
-        stain = cloudy(si.p * mi.Point3f(1.3, 1.3, 0.5), 30) * 0.6 + cloudy(si.p * mi.Point3f(5, 5, 1.2), 31) * 0.4
-        out *= 0.72 + 0.5 * stain
         deep = WATER - si.p.z
-        out *= dr.select(deep > -0.03, 0.62, 1.0)  # wet
-        return out * dr.exp(-dr.maximum(deep, 0) * 2 * mi.Color3f(1.1, 0.35, 0.22))  # what the water above takes, down and up again
+        wet = dr.select((deep > -0.03) & (self.kind != "plain_granite"), 0.62, 1.0)
+        return self.dry(si.p) * wet * dr.exp(-dr.maximum(deep, 0) * 2 * mi.Color3f(1.1, 0.35, 0.22))  # down and up again
 
     def mean(self) -> mi.Float:
         """About how pale it is."""
-        return mi.Float(0.42)
+        return mi.Float(0.4)
 
     def to_string(self) -> str:
         """Its name."""
-        return "Granite[]"
+        return f"Rock[{self.kind}]"
 
 
 class Glow(mi.Texture):
@@ -267,7 +285,7 @@ class Mirrored(mi.Texture):
         return "Mirrored[]"
 
 
-for name_, kind_ in (("granite", Granite), ("glow", Glow), ("mirrored", Mirrored)):
+for name_, kind_ in (("rock", Rock), ("glow", Glow), ("mirrored", Mirrored)):
     mi.register_texture(name_, lambda props, kind=kind_: kind(props))
 
 
@@ -308,31 +326,34 @@ def pool() -> dict:
                  {"bsdf": {"type": "mask", "opacity": {"type": "mirrored"}, "b": mirror}})
 
 
-def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,rainbow", width: str = "1280") -> None:
-    """Render the place in each colour.
+def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,rainbow", width: str = "1280", rocks: str = "granite") -> None:
+    """Render the place in each rock and colour.
 
     Components
     ----------
-    - how: How are light colours shown side by side?
+    - how: What stays the same between one picture and the next?
     """
     size = (int(width), int(width) * 9 // 16)
     corners, faces, normals, volume = rock()
+    water = pool()
     middles = [landed(volume, start, way) for start, way, _, _ in SPOTS]
     centres, where = corners[faces].mean(axis=1), np.full(len(faces), -1)
     for k, (middle, (_, _, reach, _)) in enumerate(zip(middles, SPOTS)):
         where[np.linalg.norm(centres - middle, axis=1) < reach + 2 * CELL] = k
     print(f"{len(faces)} faces of rock; spots at", [np.round(m, 1).tolist() for m in middles], flush=True)
-    granite = {"type": "twosided", "b": {"type": "principled", "base_color": {"type": "granite"}, "roughness": 0.6, "specular": 0.35}}
-    still = {"type": "scene", "rock": solid("rock", corners, faces[where < 0], normals, {"bsdf": granite}), "pool": pool()}
-    patches = [solid(f"spot{k}", corners, faces[where == k], normals, {"bsdf": granite}) for k in range(len(SPOTS))]
     sensor = mi.load_dict({"type": "perspective", "fov": FOV, "to_world": mi.ScalarTransform4f().look_at(origin=EYE, target=TARGET, up=[0, 0, 1]),
                            "film": {"type": "hdrfilm", "width": size[0], "height": size[1], "rfilter": {"type": "box"}}, "sampler": {"type": "independent"}})
-    exposure = None
-    for name in colours.split(","):
+    for kind, name in ((k, c) for k in rocks.split(",") for c in colours.split(",")):
         start = time.time()
+        stone = {"type": "twosided", "b": {"type": "principled", "base_color": {"type": "rock", "kind": kind}, "roughness": 0.6, "specular": 0.35}}
+        still = {"type": "scene", "rock": solid("rock", corners, faces[where < 0], normals, {"bsdf": stone}), "pool": water}
+        patches = [solid(f"spot{k}", corners, faces[where == k], normals, {"bsdf": stone}) for k in range(len(SPOTS))]
         tints = [np.array(COLOURS[name]) if name in COLOURS else np.array(colorsys.hsv_to_rgb(hue, 0.88, 1)) ** 1.6 for hue in HUES]
         lights = {f"spot{k}": patch | {"emitter": {"type": "area", "radiance": {"type": "glow", "middle": mi.ScalarPoint3f(*middle), "reach": reach, "colour": mi.ScalarColor3f(*(tint / tint.mean() * bright))}}}
                   for k, (patch, middle, (_, _, reach, bright), tint) in enumerate(zip(patches, middles, SPOTS, tints))}
+        if name == "plain":
+            lights = {f"spot{k}": patch for k, patch in enumerate(patches)} | {"sky": {"type": "constant", "radiance": {"type": "rgb", "value": 0.09}},
+                      "sun": {"type": "directional", "direction": [0.55, 0.65, -0.75], "irradiance": {"type": "rgb", "value": 0.62}}}
         scene = mi.load_dict(still | lights)
         layers = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "aov", "aovs": "albedo:albedo,normal:sh_normal"}), spp=64)))[..., -6:].astype("f4")
         guides = {"albedo": np.ascontiguousarray(layers[..., :3].clip(0, 1)), "normal": np.ascontiguousarray(layers[..., 3:])}
@@ -342,15 +363,13 @@ def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,ra
             part = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "volpath", "max_depth": 9}), spp=each, seed=seed)))[..., :3]
             total = total + np.minimum(part, 60)  # a single bright speck may not outshine a spot
         image = np.asarray(pyoidn.denoise(np.ascontiguousarray((total / parts).astype("f4")), **guides, hdr=True))
-        if exposure is None:
-            exposure = 0.32 / max(float(np.percentile(image.mean(axis=-1), 72)), 1e-6)
-        shown = image * exposure
+        shown = image * EXPOSURE
         shown = 0.93 * shown + 0.07 * gaussian_filter(np.minimum(shown, 30), (size[1] / 28, size[1] / 28, 0))  # the haze an eye sees around bright things
         shown = shown * (1 + shown / 36) / (1 + shown)  # bright parts fade towards white
-        mi.util.write_bitmap(f"{out}/{name}.png", mi.TensorXf(shown.clip(0, 1).astype("f4")), write_async=False)
-        Image.open(f"{out}/{name}.png").convert("RGB").save(f"{out}/{name}.jpg", quality=88, optimize=True)
-        print(f"{name}: {time.time() - start:.0f} s, exposure {exposure:.3f}", flush=True)
+        mi.util.write_bitmap(f"{out}/{kind}_{name}.png", mi.TensorXf(shown.clip(0, 1).astype("f4")), write_async=False)
+        Image.open(f"{out}/{kind}_{name}.png").convert("RGB").save(f"{out}/{kind}_{name}.jpg", quality=88, optimize=True)
+        print(f"{kind}, {name}: {time.time() - start:.0f} s", flush=True)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

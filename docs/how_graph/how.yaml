@@ -220,18 +220,20 @@ story_sim_world_shapes:
     - how_parent: story_sim_cosmic_framework
 
 story_sim_world_constitution:
-    - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with. Open, four candidates.
+    - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with.
     - how: How is the material of the ground decided?
     - how_parent: story_sim_cosmic_framework
-    - question:
-          value: Which rock are the worlds made of?
-          status: open
 
 story_sim_rock_limestone:
     - description: >
           Limestone: pale grey to cream, laid down in water and dissolved by it into caves, arches and columns.
     - solution:
           value: story_sim_world_constitution
+    - image:
+          value: docs/images/rocks/limestone_render.jpg
+          alt: A made-up arch over a pool, of smooth cream rock with greyish streaks
+          caption: >
+              As rendered, in plain light, on a small made-up arch and pool.
     - image:  # https://commons.wikimedia.org/wiki/File:Limestone_rock_arch_on_the_island_of_Zakynthos_(45746816044).jpg
           value: docs/images/rocks/limestone_arch.jpg
           alt: A cream limestone arch standing in the sea
@@ -253,6 +255,11 @@ story_sim_rock_basalt:
           Basalt: dark grey to black lava rock, sometimes split into six-sided columns, with tunnels where lava drained away.
     - solution:
           value: story_sim_world_constitution
+    - image:
+          value: docs/images/rocks/basalt_render.jpg
+          alt: A made-up arch over a pool, of nearly black rock
+          caption: >
+              As rendered, in plain light, on a small made-up arch and pool.
     - image:  # https://commons.wikimedia.org/wiki/File:Giant%27s_Causeway_Basalt_Columns.jpg
           value: docs/images/rocks/basalt_columns.jpg
           alt: The tops of dark, wet six-sided basalt columns, packed together
@@ -270,9 +277,17 @@ story_sim_rock_basalt:
 
 story_sim_rock_granite:
     - description: >
-          Granite: speckled light grey to pink, cooled slowly deep down, and worn into rounded domes and boulders.
+          Granite: speckled light grey to pink, with grains that show, cooled slowly deep down, and worn into rounded domes and boulders.
     - solution:
           value: story_sim_world_constitution
+          selected: true
+          date: '2026-12-28'
+          note: Picked by the user.
+    - image:
+          value: docs/images/rocks/granite_render.jpg
+          alt: A made-up arch over a pool, of pale grey rock speckled with black and pink
+          caption: >
+              As rendered, in plain light, on a small made-up arch and pool.
     - image:  # https://commons.wikimedia.org/wiki/File:Half_Dome_(Sierra_Nevada_Mountains,_California,_USA)_26.jpg
           value: docs/images/rocks/granite_dome.jpg
           alt: A tall, pale grey dome with one sheer side
@@ -289,11 +304,31 @@ story_sim_rock_granite:
     - con: Hard to cut and carve.
     - how_parent: story_sim_world_constitution
 
+story_sim_rock_granite_plain:
+    - description: >
+          Unspeckled granite: the same rock in one solid grey, the average of its grains, as it looks from far enough away.
+    - solution:
+          value: story_sim_world_constitution
+    - image:
+          value: docs/images/rocks/granite_plain_render.jpg
+          alt: A made-up arch over a pool, of one solid pale grey
+          caption: >
+              As rendered, in plain light, on a small made-up arch and pool.
+    - pro: Calm, so shapes and the colour of the light are what shows.
+    - pro: Right for views of whole worlds, where no grain could be seen.
+    - con: Close up, it could pass for concrete or clay.
+    - how_parent: story_sim_world_constitution
+
 story_sim_rock_sandstone:
     - description: >
           Sandstone: red, orange or tan sand pressed into stone, in visible layers, and carved by wind and water into arches.
     - solution:
           value: story_sim_world_constitution
+    - image:
+          value: docs/images/rocks/sandstone_render.jpg
+          alt: A made-up arch over a pool, of orange, red and tan rock in wavy layers
+          caption: >
+              As rendered, in plain light, on a small made-up arch and pool.
     - image:  # https://commons.wikimedia.org/wiki/File:Parque_Nacional_de_los-Arcos-Utah2508.JPG
           value: docs/images/rocks/sandstone_arches.jpg
           alt: Glowing orange sandstone in smooth layers, seen through one arch towards another
@@ -475,6 +510,71 @@ story_sim_light_spots_many:
           caption: >
               The same place from far off.
     - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_color:
+    - description: The colour of the light itself, wherever it comes from. The pictures share one small made-up place of granite and water, with the same spots and the same total light.
+    - how: How is the colour of the light decided?
+    - how_parent: story_sim_light
+    - question:
+          value: Which colour is the light?
+          status: open
+
+story_sim_light_color_golden:
+    - description: >
+          Golden: deep yellow, like the sun low in the sky.
+    - solution:
+          value: story_sim_light_color
+    - image:
+          value: docs/images/light_color/golden.jpg
+          alt: A granite arch over a pool, lit in golden light
+          caption: >
+              A made-up granite arch and pool, not a place cut from the simulation.
+    - pro: "Warm, and it makes plain rock look rich."
+    - con: "Whites and blues are hard to tell apart in it."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_daylight:
+    - description: >
+          Daylight: white, like the sky at noon (6500 K).
+    - solution:
+          value: story_sim_light_color
+    - image:
+          value: docs/images/light_color/daylight.jpg
+          alt: A granite arch over a pool, lit in white light
+          caption: >
+              A made-up granite arch and pool, not a place cut from the simulation.
+    - pro: "Everything shows its own colour, the grey and pink of granite and the blue of water included."
+    - con: "The least moody of the four: grey rock stays grey."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_lamp:
+    - description: >
+          Classic lamp: orange-white, like an old filament bulb (2700 K).
+    - solution:
+          value: story_sim_light_color
+    - image:
+          value: docs/images/light_color/lamp.jpg
+          alt: A granite arch over a pool, lit in the orange-white of an old bulb
+          caption: >
+              A made-up granite arch and pool, not a place cut from the simulation.
+    - pro: "Homely, and the colour people already link with a lit place in the dark."
+    - con: "Lit windows in the same colour would hardly stand out from it."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_rainbow:
+    - description: >
+          Rainbow: each source has a colour of its own, so the light mixes where their reach overlaps.
+    - solution:
+          value: story_sim_light_color
+    - image:
+          value: docs/images/light_color/rainbow.jpg
+          alt: A granite arch over a pool, lit by seven spots, each in a colour of its own
+          caption: >
+              A made-up granite arch and pool, not a place cut from the simulation.
+    - pro: "The colour of the light tells a place apart and shows the way."
+    - pro: "Shadows and overlaps take on colours of their own."
+    - con: "Things look different from place to place, so their true colour is hard to know."
+    - how_parent: story_sim_light_color
 
 story_sim_render:
     - description: >

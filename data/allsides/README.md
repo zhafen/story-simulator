@@ -8,7 +8,8 @@ key starts with `allsides_`, so entities copied into another world (as
 Illacc's copy of the magic tables is) keep the same keys and can't collide
 with that world's own entities.
 
-The table files are written by `scripts/extract_allsides.py`; `scenario.yaml`
+The table files are written by `scripts/extract_allsides.py` (traits and quirks:
+`scripts/extract_personality_tables.py`, spelling kept as in the source); `scenario.yaml`
 and this README are hand-written.
 
 Each row becomes:
@@ -33,6 +34,8 @@ Each row becomes:
 | `secrets.yaml` | `secrets.xlsx` | 2 world secrets, plus Secrecy |
 | `languages.yaml` | `languages/languages.xlsx` | 4 constructed languages: phoneme counts, phoneme lists, consonant/vowel chains |
 | `settings.yaml` | `settings/nodes.xlsx`, `settings/Lightblood/zones.xlsx` | 1 node (Lightblood) and its 7 zones. Each zone has `parent` set to the node, since a zone is spatially bound to it. X/Y/Z/DX/DY/DZ, Population and Founding/Ending Time are reference values with no units, because the source gives none. They are not `position`/`dimensions`, because Allsides coordinates are not on Illacc's map. |
+| `personality_traits.yaml` | `character_traits.xlsx`, from this repository's own history | 340 personality traits, plus Positivity / Strength |
+| `quirks.yaml` | `character_quirks.xlsx`, likewise | 68 quirks |
 | `magic_reference_values.yaml` | `magic/magic.ipynb` (printed output), `magic/physics.py` | 6 characteristic magic-output energies (J) and 2 specific heat capacities (J/g/K) |
 
 ## Left out

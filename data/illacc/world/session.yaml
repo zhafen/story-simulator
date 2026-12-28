@@ -14107,6 +14107,11 @@ enemy_1:
 - played_by:
     time: 637.7555
     value: model
+- position:
+    time: 638.5433
+    x: 3.9494
+    y: 43.0063
+    z: 1.0
 - description:
     time: 633.171
     value: A person.
@@ -14333,6 +14338,11 @@ enemy_1:
 
       .........kkkkk......'
     time: 637.7555
+- velocity:
+    time: 638.5433
+    x: -0.5241
+    y: 0.3973
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -14347,16 +14357,6 @@ enemy_1:
     z: 1.8
     z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
-- position:
-    time: 638.4651
-    x: 3.9788
-    y: 42.984
-    z: 1.0
-- velocity:
-    time: 638.4651
-    x: -0.2293
-    y: 0.1738
-    z: 0.0
 enemy_1_ball_1:
 - object:
     type: object
@@ -14617,6 +14617,22 @@ enemy_1_check_in_3:
     time: 638.4043
 - involved_entity: enemy_1
 - check_in_attention:
+    wake: true
+enemy_1_check_in_4:
+- event:
+    duration: 0.3392
+    start_time: 638.4651
+- object:
+    type: event
+- description:
+    time: 638.4651
+    value: 'enemy_1''s check-in 4: enemy_1 takes in the surroundings and may act.'
+- event_state:
+    time: 638.4651
+    value: planned
+- involved_entity: enemy_1
+- check_in_attention:
+    arrival: true
     wake: true
 enemy_1_stone_1:
 - dimensions:
@@ -14919,7 +14935,7 @@ enemy_2:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 638.8685
+    time: 639.1385
 - mass:
     time: 633.171
     value: 75.0
@@ -14947,21 +14963,11 @@ enemy_2_ball_1:
 - mass:
     time: 637.7555
     value: 1.0
-- position:
-    time: 638.2286
-    x: 0.3528
-    y: 31.7855
-    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- velocity:
-    time: 638.2286
-    x: 3.4494
-    y: -60.8732
-    z: 0.0
 - collision:
     body_part: side
     damage: 0.0
@@ -14971,6 +14977,16 @@ enemy_2_ball_1:
     x: 0.0
     y: 37.465
     z: 1.4
+- position:
+    time: 639.9987
+    x: 1.1
+    y: 37.0
+    z: 1.4
+- velocity:
+    time: 639.9987
+    x: -0.4307
+    y: 33.799
+    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -15021,6 +15037,22 @@ enemy_2_ball_1_flight_2:
 - description:
     time: 638.2018
     value: A steel ball of enemy_2's slows down as it flies on south.
+enemy_2_ball_1_flight_3:
+- object:
+    type: event
+- event:
+    duration: 1.5269
+    start_time: 638.4718
+- event_state:
+    time: 638.4718
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_1
+- involved_entity: player
+- description:
+    time: 638.4718
+    value: A steel ball of enemy_2's, far off to the south, slows down, stops in the
+      air and starts back north.
 enemy_2_ball_2:
 - object:
     type: object
@@ -15166,6 +15198,10 @@ enemy_2_check_in_2:
 - check_in_attention:
     wake: true
 enemy_2_check_in_3:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_1 enemy_3 player
+    speech_only: false
 - description:
     time: 638.2478
     value: 'The player stands at (1.1, 37), 6.1 m from you, and still glows: they
@@ -15177,13 +15213,43 @@ enemy_2_check_in_3:
 - event:
     duration: 0.2432
     start_time: 638.2286
+- outcome:
+    progress: complete
+    value: 'World 638.4718 s: enemy_2 stops its ball 1 with 186 J and sends it back
+      at (1.1, 37), where the player stands casting, with the 57 J left. The ball
+      stops at (1.40, 13.26) at world 638.594 s and gets to that spot at 639.9987
+      s, 23.7 m, moving at 33.8 m/s. It glows until then. The step toward (-2, 43)
+      with 0 J moves it nowhere. Store 243 -> 0 J.'
+- event_state:
+    time: 638.4718
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["Stop ball 1 (186 J) and send it back at the player at (1.1, 37) with
+      57 J\u2014it will arrive in about 4.1 s and hit for up to 570 J. Meanwhile step
+      sideways toward (-2, 43) with 0 J, so my store refills. Continue: enemy_2 in
+      0.5 s."]'
+    is_checkpoint: false
+    time: 638.4718
+- involved_entity: enemy_2
+- check_in_attention:
+    wake: true
+enemy_2_check_in_4:
+- event:
+    duration: 0.5
+    start_time: 638.4718
+- object:
+    type: event
+- description:
+    time: 638.4718
+    value: 'enemy_2''s check-in 4: enemy_2 takes in the surroundings and may act.'
 - event_state:
-    time: 638.2286
+    time: 638.4718
     value: planned
 - involved_entity: enemy_2
 - check_in_attention:
+    arrival: true
     wake: true
 enemy_2_stone_1:
 - dimensions:
@@ -15486,7 +15552,7 @@ enemy_3:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 638.8668
+    time: 639.1482
 - mass:
     time: 633.171
     value: 75.0
@@ -15587,21 +15653,11 @@ enemy_3_ball_2:
 - mass:
     time: 637.7555
     value: 1.0
-- position:
-    time: 638.2373
-    x: 2.8572
-    y: 32.132
-    z: 1.4
 - dimensions:
     time: 637.7555
     x: 0.062
     y: 0.062
     z: 0.062
-- velocity:
-    time: 638.2373
-    x: 30.3334
-    y: -50.501
-    z: 0.0
 - collision:
     body_part: side
     damage: 0.0
@@ -15611,6 +15667,16 @@ enemy_3_ball_2:
     x: -0.3099
     y: 37.4649
     z: 1.4
+- position:
+    time: 639.8084
+    x: 1.1
+    y: 37.0
+    z: 1.4
+- velocity:
+    time: 639.8084
+    x: -19.0969
+    y: 35.072
+    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -15657,6 +15723,22 @@ enemy_3_ball_2_flight_2:
 - description:
     time: 638.2001
     value: A steel ball of enemy_3's slows down as it flies on south.
+enemy_3_ball_2_flight_3:
+- object:
+    type: event
+- event:
+    duration: 1.3269
+    start_time: 638.4815
+- event_state:
+    time: 638.4815
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
+- description:
+    time: 638.4815
+    value: A steel ball of enemy_3's, far off to the south, slows down, stops in the
+      air and starts back north.
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -15744,6 +15826,10 @@ enemy_3_check_in_3:
 - check_in_attention:
     wake: true
 enemy_3_check_in_4:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_1 enemy_2 player
+    speech_only: false
 - description:
     time: 638.2478
     value: 'The player stands at (1.1, 37), 7.9 m from you, and still glows: they
@@ -15755,11 +15841,22 @@ enemy_3_check_in_4:
 - event:
     duration: 0.2442
     start_time: 638.2373
+- outcome:
+    progress: complete
+    value: 'World 638.4815 s: enemy_3 stops its ball 2 with 174 J and sends it back
+      at (1.1, 37), where the player stands casting, with the 80 J left. The ball
+      stops at (12.42, 16.22) at world 638.6233 s and gets to that spot at 639.8084
+      s, 23.7 m, moving at 39.9 m/s. It glows until then. Store 253 -> 0 J.'
+- event_state:
+    time: 638.4815
+    value: complete
 - object:
     type: event
-- event_state:
-    time: 638.2373
-    value: planned
+- pending_resolution:
+    answers: '["Stop ball 2 (174 J), then send it back at the player''s spot (1.1,
+      37): 79 J, arriving in about 0.48 s."]'
+    is_checkpoint: false
+    time: 638.4815
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -31359,8 +31456,8 @@ owzek_strongbox:
 player:
 - character_energy:
     binding: 15000.0
-    store: 2426.4
-    time: 638.4651
+    store: 3130.2
+    time: 638.5433
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -33002,17 +33099,39 @@ player_check_in_126:
 - event:
     duration: 0.0608
     start_time: 638.4043
+- outcome:
+    progress: complete
+    value: 'World 638.4651 s: the player keeps the teleport going and does nothing
+      else. It arrives at world 638.6702 s. Store 2426 J, refilling at 9000 W. Nothing
+      is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.4651
+- event_state:
+    time: 638.4651
+    value: complete
 - object:
     type: event
 - description:
     time: 638.4043
     value: 'player''s check-in 126: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_127:
+- event:
+    duration: 0.0715
+    start_time: 638.4718
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.5433
+- object:
+    type: event
+- description:
+    time: 638.4718
+    value: 'player''s check-in 127: player takes in the surroundings and may act.'
 - event_state:
-    time: 638.4043
+    time: 638.4718
     value: planned
 - involved_entity: player
 player_check_in_13:
@@ -38234,8 +38353,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 638.1393999999999
@@ -38257,8 +38376,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -38269,6 +38388,7 @@ simulation_clock:
 - world_clock: 533.0554
 - world_clock: 494.212
 - world_clock: 506.15549999999996
+- world_clock: 638.5433
 - world_clock: 506.1201
 - world_clock: 623.0703000000001
 - world_clock: 497.73040000000003
@@ -38279,12 +38399,12 @@ simulation_clock:
 - world_clock: 617.6208000000001
 - world_clock: 555.1522
 - world_clock: 546.8601999999998
-- world_clock: 498.67609999999996
 - world_clock: 638.1559
+- world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -38294,13 +38414,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -38317,6 +38437,7 @@ simulation_clock:
 - world_clock: 633.1719999999999
 - world_clock: 571.3686000000001
 - world_clock: 615.2421000000003
+- world_clock: 638.4815
 - world_clock: 555.1343
 - world_clock: 494.0707
 - world_clock: 616.0417000000001
@@ -38325,8 +38446,8 @@ simulation_clock:
 - world_clock: 638.2286
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -38337,8 +38458,8 @@ simulation_clock:
 - world_clock: 638.4651
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -38382,8 +38503,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 503.285
 - world_clock: 637.9707
+- world_clock: 503.285
 - world_clock: 638.1954999999999
 - world_clock: 638.207
 - world_clock: 481.5072
@@ -38406,15 +38527,16 @@ simulation_clock:
 - world_clock: 638.2000999999999
 - world_clock: 616.275
 - world_clock: 622.5812000000001
-- world_clock: 638.2365
 - world_clock: 637.7565
+- world_clock: 638.2365
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
+- world_clock: 638.4718
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

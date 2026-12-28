@@ -102,7 +102,6 @@ details.ev h4 span{color:var(--soft);font-weight:400}
 details.ev .row{background:var(--deep);border-radius:8px;padding:4px 8px;margin:0 0 4px}
 details.ev .row .hd::before{content:none}
 /* Debug: one card per event, its steps indented; bars share one scale inside a card, blue steps, brass answers, green calls. */
-details.kept>summary{padding:12px 0;cursor:pointer;font-weight:700}
 details.dbg,#dbgsum{scroll-margin-top:calc(var(--toph,190px) + 8px)}
 .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
 .ln span{overflow-wrap:anywhere}.ln b{white-space:nowrap;font-weight:600}
@@ -475,10 +474,9 @@ const barHtml=(ms,max,c)=>'<i class="tb '+c+'"><i style="width:'+(ms?Math.max(.5
 function spanHtml(k,max,d=0){return '<div class="sp" style="--d:'+d+'"><div class="ln"><span>'+esc(k.name)+(k.n>1?' ×'+k.n:'')+(k.status==='ok'?'':' <em>'+esc(k.error||k.status)+'</em>')+
   (k.step||k.model||k.tokens_in?' <small>'+esc([k.step,k.model,k.tokens_in?k.tokens_in+' → '+(k.tokens_out||0)+' tokens':''].filter(Boolean).join(' · '))+'</small>':'')+'</span><b>'+dur(k.ms)+'</b></div>'+barHtml(k.ms,max,k.kind)+'</div>'+
   (k.kids||[]).map(c=>spanHtml(c,max,d+1)).join('')}
-function dbgBody(s){const rs=ROWS?s.rows.map(i=>ROWS[i]).sort((a,b)=>(a[2]??Infinity)-(b[2]??Infinity)||0):[],max=Math.max(1,...s.kids.map(k=>k.ms||0));
+function dbgBody(s){const rs=[...(ROWS?s.rows.map(i=>ROWS[i]):[]),...(s.kept||[])].sort((a,b)=>(a[2]??Infinity)-(b[2]??Infinity)||0),max=Math.max(1,...s.kids.map(k=>k.ms||0));
  return s.kids.map(k=>spanHtml(k,max)).join('')+(s.t==null?'':'<button class="wide" type="button" data-state>All data at world '+fmt(s.t)+' s →</button>')+
-  '<h4>'+rs.length+' row'+(rs.length===1?'':'s')+' written</h4>'+rowsHtml(rs,200)+
-  (s.kept?'<details class="kept"><summary>'+s.kept.length+' more, which the player does not see</summary>'+rowsHtml([...s.kept].sort((a,b)=>(a[2]??Infinity)-(b[2]??Infinity)||0),200)+'</details>':'')}
+  '<h4>'+rs.length+' row'+(rs.length===1?'':'s')+' written</h4>'+rowsHtml(rs,200)}
 function buildDebug(){const p=$('p-debug');if(!DBG){p.innerHTML='<p class="muted">This save has no debug log: the simulation has not run on it since timing was added.</p>';return}
  const own=rs=>rs.reduce((a,r)=>a+r.own,0),few=own(DBG.summary.filter(r=>r.kind!=='agent'))/100;
  const S=DBG.steps,max=Math.max(1,...S.map(s=>s.ms)),when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});

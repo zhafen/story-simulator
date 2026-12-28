@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.3114
-    x: -5.0775
-    y: 37.6221
+    time: 640.3477
+    x: -5.2917
+    y: 37.4839
     z: 1.0
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,24 +14761,15 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.3114
-    x: -4.3471
-    y: 40.8901
+    time: 640.3477
+    x: -4.495
+    y: 40.805
     z: 1.0
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: -4.0734
     y: -2.3453
     z: 0.0
-- collision:
-    body_part: back
-    damage: 57.3
-    energy: 126.0
-    other: player
-    time: 639.3877
-    x: -0.4852
-    y: 43.169
-    z: 1.2
 - collision:
     body_part: chest
     damage: 2870.4
@@ -14787,6 +14778,15 @@ enemy_2:
     time: 639.231
     x: -0.0139
     y: 43.325
+    z: 1.2
+- collision:
+    body_part: back
+    damage: 57.3
+    energy: 126.0
+    other: player
+    time: 639.3877
+    x: -0.4852
+    y: 43.169
     z: 1.2
 - character_energy:
     binding: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.3114
-    x: 2.2694
-    y: 21.1195
+    time: 640.3477
+    x: 2.2963
+    y: 21.3026
     z: 1.4
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.3114
-    x: -2.8329
-    y: -13.6986
+    time: 640.3477
+    x: -2.8268
+    y: -13.6448
     z: 1.4
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,21 +15561,30 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.3114
-    x: -4.8934
+    time: 640.3477
+    x: -4.9634
     y: 43.0
     z: 1.0
 - velocity:
-    time: 640.3114
-    x: -1.9272
-    y: 0.0
+    time: 640.3477
+    x: 0.3265
+    y: -0.2056
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 640.6893
+- collision:
+    body_part: back
+    damage: 1455.6
+    energy: 1615.6
+    other: sparring_cane
+    time: 640.3477
+    x: -5.1127
+    y: 43.0136
+    z: 1.2
 - object:
     type: enemy
+- character_energy:
+    binding: 44.4
+    store: 600.0
+    time: 640.6893
 - played_by:
     time: 637.7555
     value: model
@@ -15819,12 +15828,12 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.3114
-    x: 75.8395
-    y: -65.8076
+    time: 640.3477
+    x: 77.1075
+    y: -67.5281
     z: 1.4
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: 34.9304
     y: -47.3959
     z: 0.0
@@ -15892,14 +15901,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.3114
-    x: -3.5146
-    y: 43.4016
+    time: 640.3477
+    x: -4.5794
+    y: 44.9756
     z: 1.4
 - velocity:
-    time: 640.3114
-    x: -33.5535
-    y: 49.6
+    time: 640.3477
+    x: -25.1126
+    y: 37.1224
     z: 0.0
 - made_of: steel
 - mass:
@@ -16368,6 +16377,21 @@ enemy_3_check_in_8:
       distance."]'
     is_checkpoint: false
     time: 640.3113999999999
+- involved_entity: enemy_3
+- check_in_attention:
+    wake: true
+enemy_3_check_in_9:
+- event:
+    duration: 0.1516
+    start_time: 640.3477
+- object:
+    type: event
+- description:
+    time: 640.3477
+    value: 'enemy_3''s check-in 9: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 640.3477
+    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -31966,19 +31990,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.3114
-    x: -5.796
-    y: 43.1425
+    time: 640.3477
+    x: -5.9376
+    y: 43.0889
     z: 1.0
 - velocity:
-    time: 640.3114
+    time: 640.3477
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 960.2
-    time: 640.3114
+    store: 1286.9
+    time: 640.3477
 - collision:
     body_part: chest
     damage: 57.3
@@ -32899,6 +32923,17 @@ player_cane_swing_8:
 player_cane_swing_9:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 640.3477 s: the cane lands square on enemy_3''s back, 0.98 m from
+      the player, middle to middle. It set nothing against the cane, so there is no
+      guard and no contest. Closing speed 24.94 m/s (cane 26.77 - the player''s 3.75
+      away + enemy_3''s 1.92 toward them), moving mass 5.58 kg against its whole body
+      (75 kg): W_c = 1615.6 J, e = 0.31. The body absorbs 1455.6 J: binding 1500 ->
+      44 J, so enemy_3 is still up. The steel absorbs 4.5 J. The impulse, 169.7 N
+      s, takes its 1.93 m/s westward and leaves it drifting east-south-east at 0.39
+      m/s. Its push on its ball goes on. The cane rebounds and stays in the player''s
+      hand.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -32907,14 +32942,14 @@ player_cane_swing_9:
     duration: 0.0773
     start_time: 640.2704
 - event_state:
-    time: 640.2704
-    value: planned
+    time: 640.3477
+    value: complete
+- description:
+    time: 640.3477
+    value: The player's cane hit enemy_3 square on the back; it is still up.
 - involved_entity: player
 - involved_entity: enemy_3
 - involved_entity: sparring_cane
-- description:
-    time: 640.2704
-    value: The player, right behind enemy_3, swings the cane at it.
 player_check_in_1:
 - object:
     type: event
@@ -34045,6 +34080,23 @@ player_check_in_135:
 - description:
     time: 640.217
     value: 'player''s check-in 135: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_136:
+- event:
+    duration: 0.0516
+    start_time: 640.3477
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.3993
+- object:
+    type: event
+- description:
+    time: 640.3477
+    value: 'player''s check-in 136: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.3477
+    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39294,6 +39346,7 @@ simulation_clock:
 - world_clock: 639.5345
 - world_clock: 640.2704
 - world_clock: 640.3477
+- world_clock: 640.3993
 - world_clock: 639.3877
 - world_clock: 640.3113999999999
 - world_clock: 639.4621999999999
@@ -39842,6 +39895,14 @@ sparring_bout:
 - involved_entity: dolris
 - involved_entity: instes
 sparring_cane:
+- collision:
+    damage: 0.0
+    energy: 1615.6
+    other: enemy_3
+    time: 640.3477
+    x: -5.1127
+    y: 43.0136
+    z: 1.2
 - collision:
     damage: 0.0
     energy: 3185.8

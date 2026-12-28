@@ -43,6 +43,10 @@ section[hidden],.tlrow[hidden],#speed[hidden],#now[hidden],.chips[hidden],#say[h
 #chat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .msg{display:flex;gap:8px;align-items:flex-end;max-width:100%}
 .msg.me{flex-direction:row-reverse}
+.msg.cont{margin-top:-7px}
+.msg.cont img{visibility:hidden;height:0}
+.msg.cont .who b{display:none}
+.msg.cont .who{float:right;margin-left:10px;font-size:11px}
 .msg img{flex:none;width:40px;height:56px;image-rendering:pixelated;background:var(--deep);border-radius:8px}
 .bub{background:var(--card);border-radius:14px 14px 14px 4px;padding:8px 12px;max-width:min(78%,560px)}
 .me .bub{background:#3b4f37;border-radius:14px 14px 4px 14px}
@@ -68,13 +72,15 @@ section[hidden],.tlrow[hidden],#speed[hidden],#now[hidden],.chips[hidden],#say[h
 /* Chat and Events list everything; the slider's time scrolls to its line (marked) and dims what comes after. */
 .msg{scroll-margin-top:calc(var(--toph,190px) + 8px)}
 .msg.later{opacity:.45}
-/* Story: the narration as running prose, each passage under its time. */
-#story{list-style:none;margin:0 auto;padding:0;max-width:62ch}
-#story li{padding:4px 0 14px 14px;border-left:3px solid var(--card)}
-#story li.now{border-color:var(--brass)}
-#story li.later{opacity:.45}
-#story span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-#story p{margin:4px 0 0;font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+/* Story: the narration as the pages of a book; a small ornament between passages, the passage reached by the slider marked at its edge. */
+#p-story{background:var(--ink);color:var(--deep);border-radius:6px;margin:0 auto;max-width:40rem;padding:28px clamp(20px,7vw,56px) 40px}
+#story{list-style:none;margin:0;padding:0;font:18px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif}
+#story li+li::before{content:"\2042";display:block;text-align:center;margin:18px 0;opacity:.55}
+#story li.later{opacity:.35}
+#story p{margin:0;hyphens:auto;overflow-wrap:anywhere}
+#story p+p{text-indent:1.5em}
+#story li.now p{box-shadow:-14px 0 0 var(--ink),-16px 0 0 var(--brass)}
+#story li:first-child p:first-child::first-letter{float:left;font-size:3.3em;line-height:.82;padding:.06em .09em 0 0}
 .msg.now .bub{box-shadow:0 0 0 2px var(--brass)}
 .grp{scroll-margin-top:var(--toph,190px)}
 .grp.later{opacity:.5}
@@ -362,10 +368,11 @@ $('threads').replaceChildren(...(D.threads||[]).map(th=>{const b=document.create
  b.setAttribute('aria-pressed',th.id===thread);b.onclick=()=>{thread=th.id;[...$('threads').children].forEach(x=>x.setAttribute('aria-pressed',x===b));chatKey='';render()};return b}));
 // Every line of the thread, oldest first: the last begun by the slider's time is marked (as heard so far), later ones dimmed.
 let storyKey=null;
+const curly=s=>s.replace(/(^|[\s(\u2014])"/g,'$1\u201c').replace(/"/g,'\u201d').replace(/(^|[\s(\u201c])'/g,'$1\u2018').replace(/'/g,'\u2019');
 function renderStory(){const S=D.story||[];let at=-1;S.forEach((n,k)=>{if(n.t<=T+1e-4)at=k});
  if(at!==storyKey){storyKey=at;
   $('story').replaceChildren(...S.map((n,k)=>{const li=document.createElement('li');li.className=k===at?'now':k>at?'later':'';
-   li.innerHTML='<span title="world '+fmt(n.t)+' s">'+esc(bout(n.t))+'</span>'+n.text.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('');return li}));
+   li.title=bout(n.t)+', world '+fmt(n.t)+' s';li.innerHTML=curly(n.text).split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('');return li}));
   $('storynote').textContent=S.length?'':'Nothing has been narrated yet.'}
  const to=jump&&($('story').querySelector('.now')||$('story').firstElementChild);
  if(to){to.style.scrollMarginTop=($('top').offsetHeight+8)+'px';to.scrollIntoView({block:'start'})}}
@@ -373,7 +380,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  lines.forEach(([c],k)=>{if(!c.retracted&&c.t<=T+1e-6)at=k});
  const states=lines.map(([c],k)=>k<=at&&!c.retracted?spoken(c,T):spoken(c,Infinity));const key=thread+'|'+at+'|'+states.map(s=>s.text.length).join(',');
  if(key!==chatKey){chatKey=key;
-  $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'')+(c.retracted?' retracted':'');li.dataset.i=i;
+  $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'')+(c.retracted?' retracted':'')+(k&&lines[k-1][0].who===c.who&&lines[k-1][0].whisper===c.whisper&&c.t-lines[k-1][0].t<60?' cont':'');li.dataset.i=i;
    li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+(c.shout?' shout':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+(c.retracted?GONE:'')+
     '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
   $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):(D.chat||[]).length?'No lines in this thread.':'Nothing has been said yet.'}

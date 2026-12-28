@@ -474,6 +474,29 @@ story_sim_water_collides:
     - how: How does water that collects become a sea?
     - how_parent: story_sim_water
 
+story_sim_ocean_measure:
+    - description: Depth is followed from the ground up against gravity, bending with it, and averaged over the wet ground.
+    - how: How are seas of drops measured?
+    - how_parent: story_sim_water_collides
+
+story_sim_water_ocean_depth:
+    - description: >
+          As much water as makes the seas 4.28 km deep on average, the mean depth of the Pacific Ocean, as the user asked. That is about
+          760 (Mpc/h)^3, or 95,000 km^3: 35 times the water of the first try, 5% of all open space. Its seas are 4.3 to 4.5 km deep on
+          average and wet a fifth of the ground. 323,000 drops of 0.15 Mpc/h, a fifth too many, were let fall to find which sea gets how
+          much; 0.8 of that was then filled in level and laid out in drops of 0.05. Shore, Plain and Heights city lie 7 to 11 km under it.
+    - solution:
+          value: story_sim_water_collides
+    - known_problem:
+          value: >
+              Falling drops squash under their own weight, the more so the finer they are (0.075 Mpc/h lost 40% of its room), and stop
+              before their surface is level, by one or two km in the largest sea. How much each sea gets also depends on the drops' width.
+          workaround: apps/cosmic_web/ocean.py settles the seas level and unsquashed, and only then lays finer drops.
+    - citation:
+          title: Mean depth of the Pacific Ocean, 4,280 m, UNESCO Ocean Literacy
+          url: https://oceanliteracy.unesco.org/pacific-ocean
+    - how_parent: story_sim_water_collides
+
 story_sim_world_constitution:
     - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with.
     - how: How is the material of the ground decided?

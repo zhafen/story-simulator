@@ -19683,6 +19683,12 @@ enemy_1_check_in_2:
     value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I hurl both balls back at the player''s spot (1.1, 37): stop each
+      (300 J) and re-push with 100 J each, total 800 J, so they arrive in about 0.30
+      s."]'
+    is_checkpoint: false
+    time: 638.207
 - description:
     time: 638.1955
     value: 'The player vanished from (0, 37) and at the same instant stood at (1.1,
@@ -19838,6 +19844,10 @@ enemy_2:
     binding: 1500.0
     store: 600.0
     time: 633.171
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.0005
 - object:
     type: enemy
 - played_by:
@@ -19853,8 +19863,12 @@ enemy_2:
     z: 1.0
 - character_energy:
     binding: 1500.0
+    store: 0.0
+    time: 638.0006
+- character_energy:
+    binding: 1500.0
     store: 600.0
-    time: 638.0005
+    time: 638.6673
 - description:
     time: 633.171
     value: A person.
@@ -20088,8 +20102,12 @@ enemy_2:
     z: 0.0
 - character_energy:
     binding: 1500.0
+    store: 181.1
+    time: 638.2017
+- character_energy:
+    binding: 1500.0
     store: 0.0
-    time: 638.0006
+    time: 638.2018
 - mass:
     time: 633.171
     value: 75.0
@@ -20113,7 +20131,7 @@ enemy_2:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 638.6673
+    time: 638.8685
 - position:
     time: 636.6662
     x: 0.0
@@ -20147,6 +20165,11 @@ enemy_2_ball_1:
     x: 0.031
     y: 37.168
     z: 1.4
+- position:
+    time: 638.1559
+    x: 0.0
+    y: 37.0
+    z: 1.4
 - made_of: steel
 - velocity:
     time: 637.7555
@@ -20168,18 +20191,28 @@ enemy_2_ball_1:
     x: 0.5365
     y: 21.132
     z: 0.0
+- velocity:
+    time: 638.1559
+    x: -5.1525
+    y: -77.2881
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1559
-    x: 0.0
-    y: 37.0
-    z: 1.4
-- position:
     time: 638.1496
     x: 0.0315
     y: 37.4724
+    z: 1.4
+- position:
+    time: 638.1497
+    x: 0.031
+    y: 37.465
+    z: 1.4
+- position:
+    time: 638.2018
+    x: 0.2502
+    y: 33.5975
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -20187,13 +20220,18 @@ enemy_2_ball_1:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1559
-    x: -5.1525
-    y: -77.2881
-    z: 0.0
-- velocity:
     time: 638.1496
     x: -4.9489
+    y: -74.2331
+    z: 0.0
+- velocity:
+    time: 638.1497
+    x: 4.2065
+    y: -74.2331
+    z: 0.0
+- velocity:
+    time: 638.2018
+    x: 4.2065
     y: -74.2331
     z: 0.0
 - collision:
@@ -20215,14 +20253,14 @@ enemy_2_ball_1:
     y: 37.137
     z: 1.4
 - position:
-    time: 638.1497
-    x: 0.031
-    y: 37.465
+    time: 638.2286
+    x: 0.3528
+    y: 31.7855
     z: 1.4
 - velocity:
-    time: 638.1497
-    x: 4.2065
-    y: -74.2331
+    time: 638.2286
+    x: 3.4494
+    y: -60.8732
     z: 0.0
 - description:
     time: 637.7555
@@ -20277,6 +20315,20 @@ enemy_2_ball_1_flight_1:
 - description:
     time: 638.0006
     value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
+enemy_2_ball_1_flight_2:
+- object:
+    type: event
+- event:
+    duration: 0.0268
+    start_time: 638.2018
+- event_state:
+    time: 638.2018
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_1
+- description:
+    time: 638.2018
+    value: A steel ball of enemy_2's slows down as it flies on south.
 enemy_2_ball_2:
 - object:
     type: object
@@ -20300,6 +20352,11 @@ enemy_2_ball_2:
     x: -0.031
     y: 37.168
     z: 1.4
+- position:
+    time: 638.1559
+    x: 0.0
+    y: 37.0
+    z: 1.4
 - made_of: steel
 - velocity:
     time: 637.7555
@@ -20321,18 +20378,28 @@ enemy_2_ball_2:
     x: -2.5422
     y: 19.5576
     z: 0.0
+- velocity:
+    time: 638.1559
+    x: 5.1525
+    y: -77.2881
+    z: 0.0
 - mass:
     time: 637.7555
     value: 1.0
 - position:
-    time: 638.1559
-    x: 0.0
-    y: 37.0
-    z: 1.4
-- position:
     time: 638.1496
     x: -0.0315
     y: 37.4724
+    z: 1.4
+- position:
+    time: 638.1497
+    x: -0.031
+    y: 37.465
+    z: 1.4
+- position:
+    time: 638.2018
+    x: -0.2502
+    y: 33.5975
     z: 1.4
 - dimensions:
     time: 637.7555
@@ -20340,13 +20407,18 @@ enemy_2_ball_2:
     y: 0.062
     z: 0.062
 - velocity:
-    time: 638.1559
-    x: 5.1525
-    y: -77.2881
-    z: 0.0
-- velocity:
     time: 638.1496
     x: 4.9489
+    y: -74.2331
+    z: 0.0
+- velocity:
+    time: 638.1497
+    x: -4.2065
+    y: -74.2331
+    z: 0.0
+- velocity:
+    time: 638.2018
+    x: -4.2065
     y: -74.2331
     z: 0.0
 - collision:
@@ -20368,14 +20440,14 @@ enemy_2_ball_2:
     y: 37.465
     z: 1.4
 - position:
-    time: 638.1497
-    x: -0.031
-    y: 37.465
+    time: 638.2286
+    x: -0.3528
+    y: 31.7855
     z: 1.4
 - velocity:
-    time: 638.1497
-    x: -4.2065
-    y: -74.2331
+    time: 638.2286
+    x: -3.4494
+    y: -60.8732
     z: 0.0
 - description:
     time: 637.7555
@@ -20418,6 +20490,20 @@ enemy_2_ball_2_flight_1:
 - description:
     time: 638.0006
     value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
+enemy_2_ball_2_flight_2:
+- object:
+    type: event
+- event:
+    duration: 0.0268
+    start_time: 638.2018
+- event_state:
+    time: 638.2018
+    value: planned
+- involved_entity: enemy_2
+- involved_entity: enemy_2_ball_2
+- description:
+    time: 638.2018
+    value: A steel ball of enemy_2's slows down as it flies on south.
 enemy_2_check_in_1:
 - check_in_attention:
     chose: true
@@ -20501,6 +20587,17 @@ enemy_2_check_in_2:
 - event:
     duration: 0.1844
     start_time: 638.0174
+- outcome:
+    progress: complete
+    value: 'World 638.2018 s: enemy_2 turns its magic on both its balls to stop them
+      and send them back at the player. That takes 276 J each for the stop alone,
+      and its store holds 181 J: it spends all of it, 91 J on each ball, as evenly
+      as it asked. The balls only slow down, from 74.4 to 61.0 m/s by world 638.2286
+      s, and fly on south; nothing is sent back. It glows until then. Store 181 ->
+      0 J.'
+- event_state:
+    time: 638.1435
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -20526,11 +20623,11 @@ enemy_2_check_in_2:
       J, 0.16 s with 300 J or 0.11 s with 600 J. Your balls fly on south, away from
       you, at about 74 m/s; stopping one takes about 300 J.'
 - event_state:
-    time: 638.1435
-    value: planned
-- event_state:
     time: 638.0174
     value: planned
+- event_state:
+    time: 638.2017999999999
+    value: complete
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true

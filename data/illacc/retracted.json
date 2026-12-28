@@ -600,6 +600,26 @@
   "n": 0
  },
  {
+  "alias": "player",
+  "component": "character_energy",
+  "fields": {
+   "binding": 14732.3,
+   "store": 2273.5,
+   "time": 640.2351
+  },
+  "n": 0
+ },
+ {
+  "alias": "player",
+  "component": "character_energy",
+  "fields": {
+   "binding": 14732.3,
+   "store": 2754.1,
+   "time": 640.2885
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_check_in_8",
   "component": "check_in_attention",
   "fields": {
@@ -1123,6 +1143,33 @@
   "n": 0
  },
  {
+  "alias": "player_teleport_10",
+  "component": "description",
+  "fields": {
+   "time": 640.2351,
+   "value": "The player vanished and stood on the far side of enemy_3."
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_check_in_8",
+  "component": "description",
+  "fields": {
+   "time": 640.2351,
+   "value": "The player glowed, then vanished from in front of you a moment ago and stood right behind you, west of you, their glow gone. They glide on west-south-west at 4.2 m/s, away from you."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_135",
+  "component": "description",
+  "fields": {
+   "time": 640.2351,
+   "value": "player's check-in 135: player takes in the surroundings and may act."
+  },
+  "n": 0
+ },
+ {
   "alias": null,
   "component": "entity_id",
   "fields": {
@@ -1441,6 +1488,15 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_135",
+  "component": "event",
+  "fields": {
+   "duration": 0.0534,
+   "start_time": 640.2351
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_check_in_9",
   "component": "event",
   "fields": {
@@ -1509,6 +1565,15 @@
   "fields": {
    "duration": 2.0627,
    "start_time": 640.2698
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_teleport_10",
+  "component": "event",
+  "fields": {
+   "duration": 0.1416,
+   "start_time": 640.0935
   },
   "n": 0
  },
@@ -2053,6 +2118,24 @@
   "n": 0
  },
  {
+  "alias": "player_teleport_10",
+  "component": "event_state",
+  "fields": {
+   "time": 640.2351,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_135",
+  "component": "event_state",
+  "fields": {
+   "time": 640.2351,
+   "value": "planned"
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_check_in_13",
   "component": "involved_entity",
   "fields": {
@@ -2553,11 +2636,29 @@
   "n": 0
  },
  {
+  "alias": "player_teleport_10",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 640.2351 s: the player vanishes from (-3.69, 42.03) and stands at (-5.77, 43.43), 1.04 m from enemy_3, middle to middle, on the far side of it, gliding on west-south-west at 4.17 m/s as before."
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_keeps_watch_1",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 640.2698 s: enemy_3 keeps its eyes on the player and its ball, and means to act again soon."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_134",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 640.0935 s: the player starts a teleport of themselves with cane and shield (80 kg), with 5000 J, to (-5.77, 43.43), 1.035 m past enemy_3 on the line from them through it. They coast on at 4.17 m/s while casting, so it counts from where they will be on leaving, (-3.69, 42.03): 2.503 m, 0.1416 s, arriving at world 640.2351 s with their speed and direction kept. Until then they can be hit and can do nothing else but break it off. Store 6000 -> 1000 J, refilling at 9000 W. Nothing is said."
   },
   "n": 0
  },
@@ -2893,6 +2994,26 @@
    "answers": "[]",
    "is_checkpoint": false,
    "time": 640.6989000000001
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_teleport_10",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[]",
+   "is_checkpoint": false,
+   "time": 640.2351
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_135",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[]",
+   "is_checkpoint": false,
+   "time": 640.2885
   },
   "n": 0
  },
@@ -3992,6 +4113,182 @@
    "time": 640.6989,
    "x": -7.3639,
    "y": 36.1466,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": 2.2128,
+   "y": 20.7346,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": 73.1744,
+   "y": -62.1913,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -2.8457,
+   "y": -13.8117,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -4.8252,
+   "y": 43.0,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -4.0363,
+   "y": 41.0691,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -1.0239,
+   "y": 39.7197,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "player",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -5.7686,
+   "y": 43.4257,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2351,
+   "x": -4.6273,
+   "y": 37.9127,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": 2.2524,
+   "y": 21.004,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": 75.0396,
+   "y": -64.7222,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -2.8367,
+   "y": -13.7326,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -4.8729,
+   "y": 43.0,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -4.2538,
+   "y": 40.9439,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_2",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -2.7466,
+   "y": 42.2663,
+   "z": 1.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "player",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -5.9769,
+   "y": 43.3468,
+   "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_1",
+  "component": "position",
+  "fields": {
+   "time": 640.2885,
+   "x": -4.9424,
+   "y": 37.7093,
    "z": 1.0
   },
   "n": 0
@@ -5280,6 +5577,182 @@
   "n": 0
  },
  {
+  "alias": "enemy_2_ball_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": 0.7409,
+   "y": 5.0446,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": 34.9304,
+   "y": -47.3959,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": 0.1682,
+   "y": 1.4826,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": -0.8944,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": -4.0734,
+   "y": -2.3453,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": -31.0535,
+   "y": 45.9044,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "player",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": -3.9006,
+   "y": -1.4767,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2351,
+   "x": -5.9005,
+   "y": -3.8078,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": 0.7409,
+   "y": 5.0446,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": 34.9304,
+   "y": -47.3959,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2_ball_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": 0.1682,
+   "y": 1.4826,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": -0.8944,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": -4.0734,
+   "y": -2.3453,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_2",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": -33.468,
+   "y": 49.4736,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "player",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": -3.9006,
+   "y": -1.4767,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_1",
+  "component": "velocity",
+  "fields": {
+   "time": 640.2885,
+   "x": -5.9005,
+   "y": -3.8078,
+   "z": 0.0
+  },
+  "n": 0
+ },
+ {
   "alias": "simulation_clock",
   "component": "world_clock",
   "fields": {
@@ -5307,6 +5780,14 @@
   "alias": "simulation_clock",
   "component": "world_clock",
   "fields": {
+   "value": 640.2351
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "world_clock",
+  "fields": {
    "value": 639.7524
   },
   "n": 0
@@ -5316,6 +5797,14 @@
   "component": "world_clock",
   "fields": {
    "value": 639.8256
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "world_clock",
+  "fields": {
+   "value": 640.2885
   },
   "n": 0
  },

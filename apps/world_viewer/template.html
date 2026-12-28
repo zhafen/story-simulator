@@ -547,8 +547,8 @@ function draw(){
   for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.ih/2})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
    if(!f.el.complete||f.from>T+1e-3)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
    ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
-   if((f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
-   ctx.drawImage(f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
+   const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
+   ctx.drawImage(out&&f.gr||f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
  else for(const o of moving)moverDraw(o.d);
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
@@ -635,7 +635,12 @@ listeners.push(energyPanels);
 if(E){
  const g=9.81;
  for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const x=c.getContext('2d');
-  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,f.iw,f.ih);f.wh=c;draw()};f.el.src=f.img}
+  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,f.iw,f.ih);f.wh=c;
+  // Defeated (binding used up, for good) from `down` on: drawn grey, and no glow. By pixel, since Safari's canvas has no filter.
+  if(f.down<Infinity){const q=document.createElement('canvas');q.width=f.iw;q.height=f.ih;const y=q.getContext('2d');y.drawImage(f.el,0,0);
+   const d=y.getImageData(0,0,f.iw,f.ih),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=70+.6*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);y.putImageData(d,0,0);f.gr=q}
+  draw()};
+  let n=f.energy.length;while(n&&f.energy[n-1][2]!==null&&f.energy[n-1][2]<=0)n--;f.down=n<f.energy.length?f.energy[n][0]:Infinity;f.el.src=f.img}
  // Hits: for HIT s of bout time from each contact, a starburst whose area grows with the strike's energy
  // (radius 10 map px at 1000 J, about a third of a full strike by the player), and a flash on each fighter struck, stronger with the damage taken.
  const HIT=.22,hitsL=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/1000),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;

@@ -25380,12 +25380,12 @@ enemy_3_ball_2_flight_8:
 - object:
     type: event
 - outcome:
+    progress: complete
+    value: 'World 640.0898 s: enemy_3 breaks this push off for a new one.'
+- outcome:
     progress: interrupted
     value: 'World 640.5071 s: the push ends with enemy_3''s defeat. The ball coasts
       on south-south-west at 15.5 m/s.'
-- outcome:
-    progress: complete
-    value: 'World 640.0898 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 0.8219
     start_time: 639.904
@@ -31205,11 +31205,22 @@ instes_check_in_160:
     arrival: true
     wake: true
 instes_check_in_161:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2439
     start_time: 684.2995999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn from the three nameless things still standing where the fight
+      left them and start south-east toward the table, trowel in hand.\n\n\"Coming.
+      I''ll take my chair on the south side \u2014 and I want to see what the world
+      soul built before I eat anything of it.\""]'
+    is_checkpoint: false
+    time: 684.5435
 - description:
     time: 684.2995999999999
     value: 'instes''s check-in 161: instes takes in the surroundings and may act.'
@@ -36076,14 +36087,32 @@ owzek:
 - played_by:
     time: 633.171
     value: nobody
-- played_by:
-    time: 684.2996
-    value: model
 - position:
     time: 0.0
     x: 9.0
     y: 1.875
     z: 0.0
+- played_by:
+    time: 684.2996
+    value: model
+- velocity:
+    time: 1.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 0.0
+    x: -13.0
+    y: 6.0
+    z: 0.0
+- speech:
+    duration: 5.1111
+    heard_by: anhes dolris instes
+    start_time: 684.5035
+    text: Coming. A chair and a page both wait for me — it would be poor practice
+      to keep either standing.
+    thread: main
+    type: chat
 - speech:
     duration: 10.8889
     heard_by: player owzek anhes dolris instes
@@ -36209,28 +36238,28 @@ owzek:
     y: 39.91
     z: 0.45
 - velocity:
-    time: 1.0
+    time: 1.2
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: -1.587
+    z: 0.736
 - equipment:
     distance: 1.0
     equipped_to: owzek
     time: 0.0
 - position:
-    time: 0.0
-    x: -13.0
-    y: 6.0
+    time: 1.0
+    x: 0.0
+    y: 43.0
     z: 0.0
 - position:
     time: 1.0
     x: 0.0
     y: 43.0
-    z: 0.0
+    z: 1.0
 - velocity:
-    time: 1.2
+    time: 1.35
     x: 0.0
-    y: -1.587
+    y: -2.0
     z: 0.736
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -36350,11 +36379,6 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 1.35
-    x: 0.0
-    y: -2.0
-    z: 0.736
-- velocity:
     time: 1.5
     x: 0.0
     y: -2.0
@@ -36364,12 +36388,12 @@ owzek:
     x: 0.0
     y: -2.0
     z: 0.736
-- magic_archetype: allsides_archetype_sensor
-- position:
-    time: 1.0
+- velocity:
+    time: 1.8
     x: 0.0
-    y: 43.0
-    z: 1.0
+    y: -2.0
+    z: 0.736
+- magic_archetype: allsides_archetype_sensor
 - position:
     time: 1.2
     x: 0.0
@@ -36379,6 +36403,11 @@ owzek:
     time: 1.35
     x: 0.0
     y: 42.762
+    z: 1.0
+- position:
+    time: 1.5
+    x: 0.0
+    y: 42.462
     z: 1.0
 - speech:
     heard_by: player anhes dolris instes
@@ -36390,7 +36419,7 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 1.8
+    time: 1.95
     x: 0.0
     y: -2.0
     z: 0.736
@@ -36402,12 +36431,12 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 1.95
+    time: 2.1
     x: 0.0
     y: -2.0
     z: 0.736
 - velocity:
-    time: 2.1
+    time: 2.25
     x: 0.0
     y: -2.0
     z: 0.736
@@ -36467,11 +36496,6 @@ owzek:
       they pass.
     time: 322.4958
 - position:
-    time: 1.5
-    x: 0.0
-    y: 42.462
-    z: 1.0
-- position:
     time: 1.65
     x: 0.0
     y: 42.162
@@ -36490,6 +36514,11 @@ owzek:
     time: 2.1
     x: 0.0
     y: 41.262
+    z: 1.0
+- position:
+    time: 2.25
+    x: 0.0
+    y: 40.962
     z: 1.0
 - speech:
     duration: 2.0
@@ -36510,11 +36539,6 @@ owzek:
     assigned yet. The name is a blend of two random tokenizer words: owing and verzek
     (Dutch, "to insure").'
 - velocity:
-    time: 2.25
-    x: 0.0
-    y: -2.0
-    z: 0.736
-- velocity:
     time: 2.4
     x: 0.0
     y: -2.0
@@ -36533,6 +36557,11 @@ owzek:
     time: 2.889
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 3.8
+    x: 0.0
+    y: 0.61
     z: 0.0
 - quirk:
     kind: grudge
@@ -36868,11 +36897,6 @@ owzek:
 - object:
     type: god
 - position:
-    time: 2.25
-    x: 0.0
-    y: 40.962
-    z: 1.0
-- position:
     time: 2.4
     x: 0.0
     y: 40.662
@@ -36912,6 +36936,11 @@ owzek:
     x: 0.0
     y: 39.695
     z: 1.025
+- position:
+    time: 4.8978
+    x: 0.0
+    y: 39.513
+    z: 1.002
 - spatial_configuration:
     com_x: '0.0'
     com_y: '43.0'
@@ -37273,9 +37302,9 @@ owzek:
       .......sstssss......'
     time: 2.0
 - velocity:
-    time: 3.8
+    time: 3.817
     x: 0.0
-    y: 0.61
+    y: 0.0
     z: 0.0
 - collision:
     body_part: belly
@@ -37367,12 +37396,12 @@ owzek:
       and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
       his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
 - position:
-    time: 4.8978
-    x: 0.0
-    y: 39.513
-    z: 1.002
-- position:
     time: 4.9
+    x: 0.0
+    y: 39.51
+    z: 1.0
+- position:
+    time: 5.2
     x: 0.0
     y: 39.51
     z: 1.0
@@ -37607,11 +37636,6 @@ owzek:
       .........sssss......'
     time: 3.0
 - velocity:
-    time: 3.817
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 4.6
     x: 0.0
     y: -1.86
@@ -37636,6 +37660,11 @@ owzek:
     x: 0.0
     y: 0.5086
     z: 0.7358
+- velocity:
+    time: 5.35
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1369.05
     store: 150.0
@@ -37696,11 +37725,6 @@ owzek:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
 - position:
-    time: 5.2
-    x: 0.0
-    y: 39.51
-    z: 1.0
-- position:
     time: 5.35
     x: 0.0
     y: 39.5863
@@ -37710,13 +37734,18 @@ owzek:
     x: 0.0
     y: 39.5863
     z: 1.0
+- position:
+    time: 5.3831
+    x: 0.0
+    y: 39.589
+    z: 1.0
 - sprite:
     palette: k=#111111
     pixels: ..k.. .kkk. k.k.k ..k.. .k.k.
 - velocity:
-    time: 5.35
+    time: 5.3731
     x: 0.0
-    y: 0.0
+    y: 0.5383
     z: 0.0
 - character_energy:
     binding: 1219.65
@@ -37757,20 +37786,15 @@ owzek:
 - memory:
     content: My name is Owzek, from owing and verzek.
 - position:
-    time: 5.3831
-    x: 0.0
-    y: 39.589
-    z: 1.0
-- position:
     time: 5.6001
     x: 0.0
     y: 39.5891
     z: 1.0001
-- velocity:
-    time: 5.3731
+- position:
+    time: 5.75
     x: 0.0
-    y: 0.5383
-    z: 0.0
+    y: 39.6977
+    z: 1.0
 - velocity:
     time: 5.3831
     x: 0.0
@@ -37781,6 +37805,11 @@ owzek:
     x: 0.0
     y: 0.7248
     z: 0.7358
+- velocity:
+    time: 5.75
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - collision:
     body_part: foot
     damage: 19.59
@@ -37816,11 +37845,6 @@ owzek:
 
       '
 - position:
-    time: 5.75
-    x: 0.0
-    y: 39.6977
-    z: 1.0
-- position:
     time: 124.7168
     x: 0.0
     y: 39.6977
@@ -37830,15 +37854,20 @@ owzek:
     x: -9.5
     y: 9.0
     z: 1.0
-- velocity:
-    time: 5.75
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 167.6697
+    x: -9.5
+    y: -9.0
+    z: 1.0
 - velocity:
     time: 124.7168
     x: -0.4139
     y: -1.3374
+    z: 0.0
+- velocity:
+    time: 147.6697
+    x: 0.0
+    y: -0.9
     z: 0.0
 - collision:
     body_part: face
@@ -37874,15 +37903,10 @@ owzek:
     meaning: being in debt
     word: owing
 - position:
-    time: 167.6697
-    x: -9.5
-    y: -9.0
-    z: 1.0
-- velocity:
-    time: 147.6697
+    time: 203.1095
     x: 0.0
-    y: -0.9
-    z: 0.0
+    y: 39.6977
+    z: 1.0
 - velocity:
     time: 167.6697
     x: 0.2681
@@ -37892,6 +37916,11 @@ owzek:
     time: 203.1095
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 203.1098
+    x: -0.3151
+    y: -1.3641
     z: 0.0
 - collision:
     body_part: foot
@@ -37919,19 +37948,19 @@ owzek:
     meaning: fragment of verzekeren, "to insure"
     word: verzek
 - position:
-    time: 203.1095
+    time: 203.1098
     x: 0.0
     y: 39.6977
     z: 1.0
 - velocity:
-    time: 203.1098
-    x: -0.3151
-    y: -1.3641
-    z: 0.0
-- velocity:
     time: 217.5501
     x: -0.1911
     y: -1.3869
+    z: 0.0
+- velocity:
+    time: 230.2403
+    x: 0.0
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1112.02
@@ -37942,31 +37971,12 @@ owzek:
     store: 300.0
     time: 6.0
 - position:
-    time: 203.1098
-    x: 0.0
-    y: 39.6977
-    z: 1.0
-- position:
     time: 217.5501
     x: -4.55
     y: 20.0
     z: 1.0
-- velocity:
-    time: 230.2403
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 6.2
 - position:
     time: 230.2403
-    x: -6.975
-    y: 2.4
-    z: 1.0
-- position:
-    time: 264.4231
     x: -6.975
     y: 2.4
     z: 1.0
@@ -37975,25 +37985,25 @@ owzek:
     x: 1.4
     y: 0.0
     z: 0.0
-- velocity:
-    time: 264.6355
-    x: 0.0068
-    y: 1.4
-    z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 290.0
-    time: 6.2001
+    store: 300.0
+    time: 6.2
+- position:
+    time: 264.4231
+    x: -6.975
+    y: 2.4
+    z: 1.0
 - position:
     time: 264.6355
     x: -6.6778
     y: 2.4
     z: 1.0
-- position:
-    time: 289.5872
-    x: 0.5
-    y: 32.5
-    z: 1.0
+- velocity:
+    time: 264.6355
+    x: 0.0068
+    y: 1.4
+    z: 0.0
 - velocity:
     time: 289.5872
     x: 0.0
@@ -38001,8 +38011,13 @@ owzek:
     z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 300.0
-    time: 6.2112
+    store: 290.0
+    time: 6.2001
+- position:
+    time: 289.5872
+    x: 0.5
+    y: 32.5
+    z: 1.0
 - position:
     time: 295.6268
     x: 0.5
@@ -38013,20 +38028,20 @@ owzek:
     x: 0.0
     y: -1.4
     z: 0.0
-- velocity:
-    time: 296.0419
-    x: 0.0
-    y: -1.4
-    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 7.4
+    time: 6.2112
 - position:
     time: 296.0419
     x: 0.5
     y: 31.8
     z: 1.0
+- velocity:
+    time: 296.0419
+    x: 0.0
+    y: -1.4
+    z: 0.0
 - velocity:
     time: 296.5419
     x: 0.0
@@ -38035,7 +38050,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 9.1779
+    time: 7.4
 - position:
     time: 296.5419
     x: 0.5
@@ -38049,7 +38064,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 15.4001
+    time: 9.1779
 - position:
     time: 337.0932
     x: 0.5
@@ -38063,7 +38078,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 17.6223
+    time: 15.4001
 - position:
     time: 369.0
     x: -8.2
@@ -38077,7 +38092,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 18.5112
+    time: 17.6223
 - position:
     time: 479.0
     x: 0.5
@@ -38087,6 +38102,20 @@ owzek:
     time: 447.0932
     x: 0.2727
     y: 1.2317
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 18.5112
+- position:
+    time: 622.9924
+    x: 0.5
+    y: 31.1
+    z: 1.0
+- velocity:
+    time: 479.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - collision:
     body_part: chest
@@ -38102,24 +38131,6 @@ owzek:
     store: 300.0
     time: 23.4001
 - velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 23.6
-- position:
-    time: 622.9924
-    x: 0.5
-    y: 31.1
-    z: 1.0
-- character_energy:
-    binding: 1112.02
-    store: 290.0
-    time: 23.6001
-- velocity:
     time: 622.9924
     x: 0.0
     y: -1.4
@@ -38127,9 +38138,27 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 23.6112
+    time: 23.6
 - position:
     time: 624.0638
+    x: 0.5
+    y: 29.6
+    z: 1.0
+- character_energy:
+    binding: 1112.02
+    store: 290.0
+    time: 23.6001
+- velocity:
+    time: 624.0638
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 23.6112
+- position:
+    time: 684.5035
     x: 0.5
     y: 29.6
     z: 1.0
@@ -38138,9 +38167,9 @@ owzek:
     store: 300.0
     time: 28.7112
 - velocity:
-    time: 624.0638
-    x: 0.0
-    y: 0.0
+    time: 684.5035
+    x: 0.263
+    y: -1.3751
     z: 0.0
 - character_energy:
     binding: 1112.02
@@ -40363,6 +40392,15 @@ owzek_check_in_151:
 - event:
     duration: 0.2039
     start_time: 684.2995999999999
+- outcome:
+    progress: complete
+    value: 'World 684.5035 s: Owzek turns from the sparring ground and walks south
+      toward the commons, the red ledger tucked under their left arm, brass stylus
+      in their right hand. Says: "Coming. A chair and a page both wait for me — it
+      would be poor practice to keep either standing."'
+- event_state:
+    time: 684.2995999999999
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -40376,9 +40414,25 @@ owzek_check_in_151:
     time: 684.2995999999999
     value: 'owzek''s check-in 151: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 684.2995999999999
+    time: 684.5035
+    value: complete
+- involved_entity: owzek
+owzek_check_in_152:
+- event:
+    duration: 21.72
+    start_time: 684.5034999999999
+- object:
+    type: event
+- description:
+    time: 684.5034999999999
+    value: 'owzek''s check-in 152: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 684.5034999999999
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_16:
 - object:
     type: event
@@ -47321,6 +47375,20 @@ owzek_strongbox:
 - sprite:
     palette: g=#6e6e6e y=#d4af37
     pixels: gggg gyyg gggg gggg
+owzek_walk_to_table_1:
+- object:
+    type: event
+- event:
+    duration: 21.6716
+    start_time: 684.5035
+- event_state:
+    time: 684.5035
+    value: planned
+- involved_entity: owzek
+- description:
+    time: 684.5035
+    value: Owzek walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 706.2 s.
 player:
 - character_energy:
     binding: 1500.0
@@ -59394,6 +59462,7 @@ simulation_clock:
 - world_clock: 639.1063
 - world_clock: 640.5771
 - world_clock: 639.3125
+- world_clock: 684.5435
 - world_clock: 640.2904
 - world_clock: 673.8551
 - world_clock: 640.2697999999999

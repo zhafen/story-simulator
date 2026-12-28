@@ -20247,11 +20247,22 @@ instes_check_in_160:
     arrival: true
     wake: true
 instes_check_in_161:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2439
     start_time: 684.2995999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn from the three nameless things still standing where the fight
+      left them and start south-east toward the table, trowel in hand.\n\n\"Coming.
+      I''ll take my chair on the south side \u2014 and I want to see what the world
+      soul built before I eat anything of it.\""]'
+    is_checkpoint: false
+    time: 684.5435
 - description:
     time: 684.2995999999999
     value: 'instes''s check-in 161: instes takes in the surroundings and may act.'
@@ -24127,6 +24138,24 @@ owzek:
 - played_by:
     time: 684.2996
     value: model
+- position:
+    time: 684.5035
+    x: 0.5
+    y: 29.6
+    z: 1.0
+- velocity:
+    time: 684.5035
+    x: 0.263
+    y: -1.3751
+    z: 0.0
+- speech:
+    duration: 5.1111
+    heard_by: anhes dolris instes
+    start_time: 684.5035
+    text: Coming. A chair and a page both wait for me — it would be poor practice
+      to keep either standing.
+    thread: main
+    type: chat
 - speech:
     duration: 10.8889
     heard_by: player owzek anhes dolris instes
@@ -24923,16 +24952,6 @@ owzek:
     x: 0.0
     y: 39.4363
     z: 1.35
-- position:
-    time: 624.0638
-    x: 0.5
-    y: 29.6
-    z: 1.0
-- velocity:
-    time: 624.0638
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -26681,6 +26700,15 @@ owzek_check_in_151:
 - event:
     duration: 0.2039
     start_time: 684.2995999999999
+- outcome:
+    progress: complete
+    value: 'World 684.5035 s: Owzek turns from the sparring ground and walks south
+      toward the commons, the red ledger tucked under their left arm, brass stylus
+      in their right hand. Says: "Coming. A chair and a page both wait for me — it
+      would be poor practice to keep either standing."'
+- event_state:
+    time: 684.5035
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -26693,10 +26721,23 @@ owzek_check_in_151:
 - description:
     time: 684.2995999999999
     value: 'owzek''s check-in 151: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+owzek_check_in_152:
+- event:
+    duration: 21.72
+    start_time: 684.5034999999999
+- object:
+    type: event
+- description:
+    time: 684.5034999999999
+    value: 'owzek''s check-in 152: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 684.2995999999999
+    time: 684.5034999999999
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_16:
 - object:
     type: event
@@ -32418,6 +32459,20 @@ owzek_strongbox:
     time: 0.0
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
+owzek_walk_to_table_1:
+- object:
+    type: event
+- event:
+    duration: 21.6716
+    start_time: 684.5035
+- event_state:
+    time: 684.5035
+    value: planned
+- involved_entity: owzek
+- description:
+    time: 684.5035
+    value: Owzek walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 706.2 s.
 player:
 - character_energy:
     binding: 14732.3
@@ -40021,6 +40076,7 @@ simulation_clock:
 - world_clock: 639.1063
 - world_clock: 640.5771
 - world_clock: 639.3125
+- world_clock: 684.5435
 - world_clock: 640.2904
 - world_clock: 673.8551
 - world_clock: 497.6911

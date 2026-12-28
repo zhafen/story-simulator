@@ -314,6 +314,8 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
             return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], STONE[2]), poly(ring, None, STONE[2], 2)]
         ground = comps["sprite"]["palette"].split()[0].split("=")[1] if "sprite" in comps else STONE[1]  # bare earth, say
         return [poly(plan.box(fp, 0, 0, ground, ground)[0]["p"], ground, None)]
+    if kind == "water":  # its surface alone, in its own colour
+        return [poly(plan.box(fp, z0 + h, 0, "", "")[0]["p"], comps["sprite"]["palette"].split()[0].split("=")[1] if "sprite" in comps else "#4f8fba", None)]
     if alias.endswith("_tree"):
         return tree_layer(plan, fp, z0, h)
     if "slate" in alias:

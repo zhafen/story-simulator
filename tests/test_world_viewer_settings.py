@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_world_viewer import PAGE, settings, write_viewer  # noqa: E402
+from build_world_viewer import PAGE, Plan, settings, shape_layer, write_viewer  # noqa: E402
 
 WORLD = """
 field:
@@ -54,6 +54,14 @@ def test_a_world_in_which_nothing_happened_shows_its_ground_and_the_person_on_it
     assert data["keys"] == [0.0] and not data["chat"] and not data["events"]
     ground, body = data["scene"]
     assert ground["f"] == "#958979" and body["img"].startswith("data:image/png")
+
+
+def test_water_is_drawn_as_a_flat_surface_that_ends_at_the_shore():
+    plan = Plan(-40, 40, 16, 40)
+    water = {"object": {"type": "water"}, "position": {"x": 0, "y": 20, "z": -3.2}, "dimensions": {"x": 80, "y": 40, "z": 3}, "sprite": {"palette": "w=#4f8fba", "pixels": "w"}}
+    surface, = shape_layer(plan, "sea", water, {})
+    assert (surface["f"], surface["s"]) == ("#4f8fba", None)
+    assert surface["b"] == [0, round(plan.Y(40, -.2), 1), 80 * 16, round(plan.Y(0, -.2), 1)]
 
 
 def test_each_save_has_its_own_port_and_files():

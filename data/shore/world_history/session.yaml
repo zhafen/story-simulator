@@ -242,7 +242,7 @@ settler:
     z_offset: -1.0
 - position:
     x: 0.0
-    y: 0.0
+    y: -8.0
     z: 1.0
 - velocity:
     x: 0.0
@@ -261,14 +261,15 @@ shore_ground:
 - object:
     type: place
 - description: 'Empty ground: 80 m by 80 m, bare and level, where the settlement will
-    be. Its middle is the origin of this world''s coordinates (x east-like, y north-like,
-    z up), at the shore site. Only the place is taken from the simulation. That it
-    is level, bare and earth-coloured, and its size, are assumed: in the simulation
-    the land here slopes about 8 degrees, 11 m over this width, and goes on past the
-    edges. The nearest water is about 800 m away.'
+    be, with the sea along its north-like edge. The middle of that edge is the origin
+    of this world''s coordinates (x east-like along the shore, y north-like out to
+    sea, z up), at the shore site. Only the place is taken from the simulation. That
+    it is level, bare and earth-coloured, its size and its straight edge are assumed:
+    in the simulation the land here slopes about 9 degrees down to the water, 13 m
+    over this width, and goes on past the edges.'
 - position:
     x: 0.0
-    y: 0.0
+    y: -40.0
     z: 0.0
 - dimensions:
     x: 80.0
@@ -277,25 +278,53 @@ shore_ground:
 - sprite:
     palette: g=#958979
     pixels: g
+shore_sea:
+- object:
+    type: water
+- description: 'The sea: the first 40 m of it off the settlement''s ground. It goes
+    on far past the edges shown. That a deep sea lies here is taken from the simulation.
+    Assumed: a straight shoreline, a level surface 0.2 m below the ground, no waves,
+    and a depth of 3 m, about the average if the land''s slope goes on under it.'
+- position:
+    x: 0.0
+    y: 20.0
+    z: -3.2
+- dimensions:
+    x: 80.0
+    y: 40.0
+    z: 3.0
+- sprite:
+    palette: w=#4f8fba
+    pixels: w
 shore_site:
 - object:
     type: place
-- description: 'The place this world stands for: the "Shore city" spot in the simulated
-    cosmic web, on the surface where matter is twice as dense as average, near a sea.
-    Each reference value says what is taken or derived from the simulation and what
-    is only assumed. The simulation shows nothing smaller than about 1 km, so it gives
-    where the place is, which way is down, the lie of the land and the water, and
-    nothing about the ground underfoot.'
+- description: 'The place this world stands for: a sea''s edge in the simulated cosmic
+    web, 2.9 km from the "Shore city" spot, on the surface where matter is twice as
+    dense as average. Each reference value says what is taken or derived from the
+    simulation and what is only assumed. The simulation shows nothing smaller than
+    about 700 m, so it gives where the place is, which way is down, the lie of the
+    land and the water, and nothing about the ground underfoot.'
 - citation:
     title: 'Dark matter: snapshot_033 of the yt project''s sample data (OWLS, 128^3
       particles, 25 Mpc/h box, redshift 0)'
     url: https://yt-project.org/data/snapshot_033.tar.gz
 - reference_value:
-    method: 'The box repeats every 25 Mpc/h. Spot 0 in the build''s saved towns: `cities`
-      picks it, `footing` then moves it to where a whole city stands flattest (apps/cosmic_web/build.py).'
-    quantity: Middle of the ground in the simulation box
-    text: 6.8622, 12.2629, 6.6307
+    method: The box repeats every 25 Mpc/h. The nearest shore to the Shore city spot
+      (apps/cosmic_web/build.py, `cities` and `footing`) that has at least 120 m of
+      water within 450 m of it and dry land sloping under 10 degrees, on the ground
+      the water run used and on the finer ground of the pictures alike.
+    quantity: Middle of the shoreline in the simulation box
+    text: 6.8337, 12.1350, 6.0584
     units: Mpc/h
+    verification: derived from the simulation
+- reference_value:
+    method: Straight line to the spot at 6.8622, 12.2629, 6.6307 Mpc/h.
+    notes: The shore just below that spot, 1 km or so from it, slopes 13 to 25 degrees.
+    quantity: Distance from the Shore city spot
+    text: 2.9 km
+    units: m
+    value: 2936.0
     verification: derived from the simulation
 - reference_value:
     method: SCALE in apps/cosmic_web/build.py.
@@ -308,69 +337,74 @@ shore_site:
     value: 5.0
     verification: assumed
 - reference_value:
-    method: Along the ground, square to up; which level direction counts as east is
-      a convention (`upright`).
+    method: 'Along the shoreline: y crossed with up.'
     quantity: Direction of x (east-like)
-    text: 0.57221, -0.82011, 0.00000
+    text: -0.27126, 0.52779, 0.80490
     units: unit vector along the box's axes
-    verification: up from the simulation, the turn around it assumed
+    verification: derived from the simulation
 - reference_value:
-    method: Up crossed with x.
+    method: Level, straight out from the land toward the water, judged within 300
+      m.
+    notes: That this counts as north is a convention, so that the sea lies at the
+      top of the map.
     quantity: Direction of y (north-like)
-    text: 0.26179, 0.18266, 0.94768
+    text: -0.65191, 0.51449, -0.55706
     units: unit vector along the box's axes
-    verification: up from the simulation, the turn around it assumed
+    verification: derived from the simulation
 - reference_value:
     method: Straight against the average pull of the simulated matter in a cube 0.1
       Mpc/h (500 m) wide around the spot.
     notes: Down is the other way.
     quantity: Direction of z (up)
-    text: -0.77720, -0.54227, 0.31921
+    text: -0.70812, -0.67583, 0.20451
     units: unit vector along the box's axes
     verification: derived from the simulation
 - reference_value:
-    method: Angle between the surface of twice the average density and level. A plane
-      through a ring 40 m out slopes 7.9 degrees, 100 m out 9.1, 500 m out 11.
-    notes: Over 80 m that is about 11 m of height. The ground in this save is laid
-      level instead.
-    quantity: Slope of the ground at the spot
-    text: about 8 degrees, rising to the east-northeast
+    method: 'Planes through the land within 150 m of the spot: 9.3 degrees on the
+      ground the water run used, falling to the water; 8.4 on the finer ground of
+      the pictures.'
+    notes: Over 80 m that is about 13 m of height. The ground in this save is laid
+      level instead. The two grounds lie 50 m apart in height here.
+    quantity: Slope of the land at the shore
+    text: about 9 degrees
     units: degrees
-    value: 8.0
+    value: 9.0
     verification: derived from the simulation
 - reference_value:
-    method: Heights of the same surface, highest to the northeast, lowest to the southwest.
-    quantity: Ground around the spot
-    text: from 74 m above to 176 m below the spot, on a ring 500 m out
+    method: Water more than half a drop deep that hangs together, within 4.5 km of
+      the Shore city spot; 19 km^2 of it is over 120 m deep.
+    notes: The sea to the southwest of the Shore city spot. It goes on past where
+      it was measured.
+    quantity: The sea
+    text: at least 27 km^2 and 8 km^3
+    units: km^2
+    value: 27.0
+    verification: derived from the simulation
+- reference_value:
+    method: Drops of water (62.5 m wide) piled on the ground, smoothed over about
+      80 m.
+    notes: 1829 drops lie within 1 km of the spot.
+    quantity: Depth of the sea going out from the shore
+    text: 60 m at 200 m out, 120 m at 500 m, 210 m at 1 km
     units: m
     verification: derived from the simulation
 - reference_value:
-    method: 'The closest drop of the simulated water run (drops 62.5 m wide near the
-      cities): 458 m west, 525 m south, 396 m down.'
-    notes: 'No water within 500 m: far outside the ground of this save, so none is
-      drawn.'
-    quantity: Nearest water
-    text: about 800 m to the southwest, 400 m lower
+    method: Where the water is half a drop deep.
+    notes: 'Further along, the shore bends back on both sides: the land is a broad
+      headland, dry for about 500 m behind the spot.'
+    quantity: Shape of the shoreline
+    text: straight to within about 10 m over 100 m
     units: m
-    value: 802.0
-    verification: derived from the simulation
-- reference_value:
-    method: Counted in the same run. Most lie to the southwest and west, 370 to 1350
-      m lower.
-    notes: The sea the place is named for.
-    quantity: Water further out
-    text: 72 drops within 1 km, 1681 within 1.5 km, 7447 within 2 km
-    units: drops 62.5 m wide
     verification: derived from the simulation
 - reference_value:
     method: The distance over which the simulated particles nearest the spot are blurred
-      (0.21 Mpc/h, to their 16th neighbour).
-    notes: Everything smaller, such as soil, stones, plants and the shape of this
-      ground, is not in the simulation.
+      (0.14 Mpc/h, to their 16th neighbour).
+    notes: Everything smaller, such as the exact shoreline, a beach, soil, stones,
+      plants and waves, is not in the simulation.
     quantity: Finest detail of the simulation
-    text: about 1 km
+    text: about 700 m
     units: m
-    value: 1050.0
+    value: 715.0
     verification: from the simulation
 - reference_value:
     method: The usual value on Earth.

@@ -9082,6 +9082,24 @@ dolris:
 - played_by:
     time: 684.2996
     value: model
+- position:
+    time: 684.4568
+    x: -2.5
+    y: 29.8
+    z: 0.0
+- velocity:
+    time: 684.4568
+    x: 0.4716
+    y: -1.3182
+    z: 0.0
+- speech:
+    duration: 5.3333
+    heard_by: owzek anhes instes
+    start_time: 684.4568
+    text: Dolris, coming. And I'm bringing my scales — a refreshment's worth gets
+      weighed like anything else.
+    thread: main
+    type: chat
 - speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes
@@ -9662,11 +9680,6 @@ dolris:
       out of my eyes, a green dress for the colour of dollars and of growing things,
       a pale band at the waist like the mark on a measure, and a small balance in
       my right hand, because I do not know a thing''s worth yet, so I weigh it.'
-- position:
-    time: 624.6615
-    x: -2.5
-    y: 29.8
-    z: 0.0
 - memory:
     content: My room is 6 m by 5 m with waist-high walls, low because worth is learned
       by comparing and I want to see out to the others. A weighing table in the centre
@@ -9677,11 +9690,6 @@ dolris:
 - name_source:
     language: English
     word: dollars
-- velocity:
-    time: 624.6615
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - name_source:
     language: French
     meaning: learned, taught
@@ -10029,6 +10037,15 @@ dolris_check_in_106:
 - event:
     duration: 0.1572
     start_time: 684.2995999999999
+- outcome:
+    progress: complete
+    value: 'World 684.4568 s: Dolris turns from the empty ground and walks toward
+      the table, the little balance still in her hand. Says: "Dolris, coming. And
+      I''m bringing my scales — a refreshment''s worth gets weighed like anything
+      else."'
+- event_state:
+    time: 684.4568
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10040,10 +10057,23 @@ dolris_check_in_106:
 - description:
     time: 684.2995999999999
     value: 'dolris''s check-in 106: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_107:
+- event:
+    duration: 25.49
+    start_time: 684.4567999999999
+- object:
+    type: event
+- description:
+    time: 684.4567999999999
+    value: 'dolris''s check-in 107: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 684.2995999999999
+    time: 684.4567999999999
     value: planned
 - involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_11:
 - object:
     type: event
@@ -14276,6 +14306,62 @@ dolris_tag_chest:
     x: 0.8
     y: 0.5
     z: 0.5
+dolris_walk_to_table_1:
+- object:
+    type: event
+- event:
+    duration: 16.5381
+    start_time: 684.4568
+- event_state:
+    time: 684.4568
+    value: planned
+- involved_entity: dolris
+- description:
+    time: 684.4568
+    value: Dolris walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 709.9 s.
+dolris_walk_to_table_2:
+- object:
+    type: event
+- event:
+    duration: 5.5462
+    start_time: 700.9949
+- event_state:
+    time: 700.9949
+    value: planned
+- involved_entity: dolris
+- description:
+    time: 700.9949
+    value: Dolris walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 709.9 s.
+dolris_walk_to_table_3:
+- object:
+    type: event
+- event:
+    duration: 2.0727
+    start_time: 706.5411
+- event_state:
+    time: 706.5411
+    value: planned
+- involved_entity: dolris
+- description:
+    time: 706.5411
+    value: Dolris walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 709.9 s.
+dolris_walk_to_table_4:
+- object:
+    type: event
+- event:
+    duration: 1.2857
+    start_time: 708.6138
+- event_state:
+    time: 708.6138
+    value: planned
+- involved_entity: dolris
+- description:
+    time: 708.6138
+    value: Dolris walks from the sparring ground to the chair kept for them at the
+      round table on the commons, arriving at world 709.9 s.
 dolris_weighing_stone:
 - object:
     type: object
@@ -26588,11 +26674,22 @@ owzek_check_in_150:
     arrival: true
     wake: true
 owzek_check_in_151:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.2039
     start_time: 684.2995999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn from the sparring ground and walk south toward the commons,
+      the red ledger tucked under my left arm, brass stylus in my right hand.\n\n\"Coming.
+      A chair and a page both wait for me \u2014 it would be poor practice to keep
+      either standing.\""]'
+    is_checkpoint: false
+    time: 684.5034999999999
 - description:
     time: 684.2995999999999
     value: 'owzek''s check-in 151: owzek takes in the surroundings and may act.'
@@ -32326,6 +32423,14 @@ player:
     binding: 14732.3
     store: 6000.0
     time: 673.8551
+- speech:
+    duration: 7.7778
+    heard_by: world_soul
+    start_time: 686.9664
+    text: I'd just like to chat, get to know everyone, get us a little relaxed and
+      making pleasant conversation. We can debrief after that.
+    thread: main
+    type: chat
 - speech:
     duration: 2.6667
     heard_by: world_soul owzek anhes dolris instes
@@ -39891,6 +39996,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 640.5070999999999
+- world_clock: 684.5034999999999
 - world_clock: 639.5345
 - world_clock: 661.9104
 - world_clock: 640.2704
@@ -41166,6 +41272,14 @@ world_soul:
     x: 8.0
     y: -1.4
     z: 1.0
+- speech:
+    duration: 6.0
+    heard_by: player
+    start_time: 694.9
+    text: I'd like that. No ledgers and no scores for a while, then, just tea and
+      good company. The debrief will keep.
+    thread: main
+    type: chat
 - speech:
     duration: 10.4444
     heard_by: player

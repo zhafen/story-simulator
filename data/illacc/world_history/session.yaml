@@ -21865,6 +21865,11 @@ enemy_3:
     binding: 1500.0
     store: 0.0
     time: 637.971
+- position:
+    time: 633.171
+    x: -1.123
+    y: 38.9233
+    z: 1.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -21873,6 +21878,11 @@ enemy_3:
     binding: 1500.0
     store: 206.2
     time: 638.2
+- velocity:
+    time: 633.171
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 0.0
@@ -21885,6 +21895,18 @@ enemy_3:
     binding: 1500.0
     store: 253.3
     time: 638.4814
+- character_energy:
+    binding: 1500.0
+    store: 0.0
+    time: 638.4815
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 639.1482
+- character_energy:
+    binding: 1500.0
+    store: 350.28
+    time: 638.8706
 - object:
     type: enemy
 - played_by:
@@ -21900,20 +21922,20 @@ enemy_3:
     z: 1.0
 - character_energy:
     binding: 1500.0
-    store: 0.0
-    time: 638.4815
+    store: 50.28
+    time: 638.8707
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 639.1482
+    time: 639.4815
 - character_energy:
     binding: 1500.0
-    store: 350.28
-    time: 638.8706
+    store: 262.3
+    time: 639.1063
 - character_energy:
     binding: 1500.0
-    store: 50.28
-    time: 638.8707
+    store: 147.9
+    time: 639.1064
 - description:
     time: 633.171
     value: A person.
@@ -22142,28 +22164,28 @@ enemy_3:
     time: 637.7555
 - velocity:
     time: 633.171
-    x: 0.0
-    y: 0.0
+    x: -0.8072
+    y: 1.1439
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 639.4815
+    time: 639.6087
 - character_energy:
     binding: 1500.0
-    store: 262.3
-    time: 639.1063
+    store: 333.4
+    time: 639.3125
 - character_energy:
     binding: 1500.0
-    store: 147.9
-    time: 639.1064
+    store: 242.4
+    time: 639.3126
 - mass:
     time: 633.171
     value: 75.0
 - position:
-    time: 633.171
-    x: -1.123
-    y: 38.9233
+    time: 636.735
+    x: -4.0
+    y: 43.0
     z: 1.0
 - dimensions:
     time: 633.171
@@ -22172,23 +22194,23 @@ enemy_3:
     z: 1.8
     z_offset: -1.0
 - velocity:
-    time: 633.171
-    x: -0.8072
-    y: 1.1439
+    time: 636.735
+    x: 0.0
+    y: 0.0
     z: 0.0
 - magic_archetype: allsides_archetype_mover
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 639.6087
+    time: 639.7098
 - position:
-    time: 636.735
+    time: 639.3125
     x: -4.0
     y: 43.0
     z: 1.0
 - velocity:
-    time: 636.735
-    x: 0.0
+    time: 639.3125
+    x: -0.8944
     y: 0.0
     z: 0.0
 enemy_3_ball_1:
@@ -22728,12 +22750,18 @@ enemy_3_ball_2_flight_4:
 enemy_3_ball_2_flight_5:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.3125 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 1.3279
     start_time: 639.1063
 - event_state:
     time: 639.1063
     value: planned
+- event_state:
+    time: 639.3125
+    value: complete
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -22741,6 +22769,22 @@ enemy_3_ball_2_flight_5:
     time: 639.1063
     value: A steel ball of enemy_3's, far off to the south-east, slows down, stops
       in the air and starts back north-west.
+enemy_3_ball_2_flight_6:
+- object:
+    type: event
+- event:
+    duration: 1.3033
+    start_time: 639.3125
+- event_state:
+    time: 639.3125
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
+- description:
+    time: 639.3125
+    value: A steel ball of enemy_3's, far off to the south-east, stops in the air
+      and starts north-west again, more to the west.
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -23014,6 +23058,17 @@ enemy_3_check_in_6:
 - event:
     duration: 0.2062
     start_time: 639.1063
+- outcome:
+    progress: complete
+    value: 'World 639.3125 s: enemy_3 stops its ball 2, which had only just started
+      back at 3.4 m/s, with 1 J, and sends it with 60 J at the player, at (-0.01,
+      43.48) now. The ball stops at (9.93, 23.37) at world 639.3206 s and gets to
+      that spot at 640.6158 s, 22.4 m, moving at 34.6 m/s. enemy_3 glows until then.
+      It steps back west with 30 J, 0.89 m/s, its 1.5 m done at world 640.9895 s.
+      Its ball 1 flies on. Store 333 -> 242 J.'
+- event_state:
+    time: 639.1063
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -23029,7 +23084,22 @@ enemy_3_check_in_6:
       body, and glows: they are casting. Your ball 2 has come to a stop far off, starts
       back toward (1.86, 42.56), and glows. Your ball 1 flies on away from the player.'
 - event_state:
-    time: 639.1063
+    time: 639.3125
+    value: complete
+- involved_entity: enemy_3
+- check_in_attention:
+    wake: true
+enemy_3_check_in_7:
+- event:
+    duration: 0.222
+    start_time: 639.3125
+- object:
+    type: event
+- description:
+    time: 639.3125
+    value: 'enemy_3''s check-in 7: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 639.3125
     value: planned
 - involved_entity: enemy_3
 - check_in_attention:
@@ -54481,6 +54551,10 @@ player_push_1:
 player_run_in_1:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 639.3877
 - event:
     duration: 0.1006
     start_time: 639.2871
@@ -55049,6 +55123,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 639.3877
 - world_clock: 639.2871
 - world_clock: 639.231
 - world_clock: 639.1084

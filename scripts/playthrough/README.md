@@ -2,7 +2,10 @@
 
 These scripts run a save's event loop through `story_simulator.core` over a
 small local server (port 8799) and write their files to `$SP`, the session's
-scratchpad. They are set to `data/illacc` and its four gods.
+scratchpad. They are set to `data/illacc` and its four gods, unless told another
+save: `export STORY_SAVE=data/shore` works on the second world, on its own port
+(8798) and with its own files (`$SP/shore_viewer.html`; see `which.py`). Set it for
+every call that is for that world.
 
 Set up once per session:
 
@@ -23,6 +26,7 @@ Build the Commons into `$SP/commons` first; the viewer takes `tower.html` from i
 | `call.py METHOD JSON` | any registry call, e.g. `retract` |
 | `guard.py` | used by `c.py`: refuses check-ins timed by hand and second ones |
 | `dedupe.py T OUT EXCEPT...` | rows closing all but each god's latest check-in; review them before writing |
+| `view.sh` | only rebuild the viewer page |
 | `after.sh` | save the world to git, rebuild `$SP/viewer.html`, check it for leaks |
 | `check_commons.js PAGE` | open the Commons at two widths, report errors and overflow |
 

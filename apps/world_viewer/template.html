@@ -33,7 +33,7 @@ h1{font:700 20px/1.1 var(--px);margin:0;letter-spacing:.5px;color:var(--brass)}
 .tabs button{min-height:46px;border:0;border-radius:10px 10px 0 0;background:var(--card);font-weight:600;font-size:15px;color:var(--soft)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--deep)}
 section[role=tabpanel]{padding-top:10px}
-section[hidden]{display:none}
+section[hidden],.tlrow[hidden],#speed[hidden],#now[hidden],.chips[hidden],#say[hidden],.wide[hidden]{display:none}
 .muted{color:var(--soft);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .chips button{min-height:40px;padding:0 14px;border-radius:20px;border:2px solid var(--card);background:transparent;font-weight:600;font-size:14px}
@@ -262,7 +262,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 <section id="p-debug" role="tabpanel" aria-labelledby="t-debug" hidden></section>
 <section id="p-map" role="tabpanel" aria-labelledby="t-map">
  <details id="mapbox" open><summary>Scene</summary>
- <div id="wrap"><canvas id="map" role="img" aria-label="Relere in a 3/4 view"></canvas>
+ <div id="wrap"><canvas id="map" role="img" aria-label="The world in a 3/4 view"></canvas>
   <div class="zoom" role="group" aria-label="Zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" class="txt" aria-label="Show everything">All</button></div>
   <div id="scale" aria-hidden="true"></div><div id="bubbles"></div>
   <div class="en l" id="enme" hidden role="group"></div><div class="en r" id="ensel" hidden role="group"></div></div>
@@ -284,6 +284,7 @@ const $=i=>document.getElementById(i),wrap=$('wrap'),cv=$('map'),ctx=cv.getConte
 const byId=Object.fromEntries(D.items.map(i=>[i.id,i]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.title=D.title+' · World Viewer';
 const fmt=v=>v.toFixed(3),E=D.encounter,P=D.plan,B0=E?E.start:0;
 const bout=t=>E?'bout '+fmt(t-B0)+' s':'world '+fmt(t)+' s';
 // ---------- Time: one slider over every recorded moment. Long quiet gaps are squeezed to GAP s of slider
@@ -296,6 +297,8 @@ function tToU(t){let i=0;while(i<KEYS.length-2&&KEYS[i+1]<=t)i++;const a=KEYS[i]
  const f=b>a?Math.max(0,Math.min(1,(t-a)/(b-a))):0;return (CUM[i]+f*(CUM[i+1]-CUM[i]))/UMAX*10000}
 function uToT(u){const c=u/10000*UMAX;let i=0;while(i<CUM.length-2&&CUM[i+1]<=c)i++;const w=CUM[i+1]-CUM[i];
  return KEYS[i]+(w>0?(c-CUM[i])/w:0)*((KEYS[i+1]??KEYS[i])-KEYS[i])}
+// A world in which nothing has happened yet has one moment: no slider, play or current event.
+if(T1<=T0)for(const e of [$('speed'),document.querySelector('.tlrow'),$('now')])e.hidden=true;
 // jump: this redraw follows a change of the slider's time, so the Chat and Events lists scroll to it (never otherwise).
 let T=T1,play=null,jump=false,speed=1;const listeners=[];
 function setT(t,fromRange){T=Math.max(T0,Math.min(T1,t));if(!fromRange)rng.value=Math.round(tToU(T));
@@ -353,7 +356,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
   $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'')+(c.retracted?' retracted':'');li.dataset.i=i;
    li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+(c.shout?' shout':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+(c.retracted?GONE:'')+
     '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
-  $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):'No lines in this thread.'}
+  $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):(D.chat||[]).length?'No lines in this thread.':'Nothing has been said yet.'}
  const to=chatFocus!==null?$('chat').querySelector('[data-i="'+chatFocus+'"]'):jump?($('chat').querySelector('.now')||$('chat').firstElementChild):null;
  chatFocus=null;if(!to)return;
  // Clear of the top bar and the chat box; a line too tall for the room between shows its start.
@@ -361,6 +364,8 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  to.scrollIntoView({block:to.offsetHeight>innerHeight-$('top').offsetHeight-8-say?'start':'center'})}
 // ---------- The chat box: a line goes to the orchestrator's Claude session as a comment on this page (how: story_sim_player_voice_box_relayed).
 // It writes the line into the world, so the line shows above only once the page is updated.
+if(!(D.chat||[]).length)$('threads').hidden=true;
+if(!byId.player)$('say').hidden=true;  // nobody for the reader to speak as
 (()=>{const box=$('say'),to=$('sayto'),text=$('saytext'),send=$('saysend'),note=$('saynote');let comments=null,threadId=null,busy=false,ready=false,state='Connecting…';
  const people=[...new Map((D.chat||[]).filter(c=>c.who!=='player').map(c=>[c.who,c.name]))];
  for(const [v,l] of [['chat','Everyone within 20 m'],['shout','Shout (100 m)'],...people.map(([id,n])=>['whisper '+id,'Whisper to '+n])]){const o=document.createElement('option');o.value=v;o.textContent=l;to.append(o)}
@@ -408,7 +413,7 @@ async function inflate(){try{const bin=Uint8Array.from(atob(D.log),c=>c.charCode
  $('fcomp').innerHTML='<option value="">All components ('+comps.length+')</option>'+comps.map(e=>'<option>'+esc(e)+'</option>').join('');
  evKey='';
  // The Data tab: the registry as of the slider's time, by emc2p's shared registry data viewer (data_viewer.js).
- DV=DataViewer.mount($('dv'),DataViewer.treeFromRows(ROWS,{name:'Relere (world registry)',collapse:D.collapse||[],
+ DV=DataViewer.mount($('dv'),DataViewer.treeFromRows(ROWS,{name:D.title+' (world registry)',collapse:D.collapse||[],
   description:'The registry as of the slider\'s time, from the save\'s full history: each current-value component (a position, a description) at its latest row, as world/ keeps it, or every row recorded so far with Show all history.'}),
   {timeLabel:t=>'world '+fmt(t)+' s'+(E?' ('+bout(t)+')':'')});
  // Under the filter chips, what each selected component type is: its description and fields.
@@ -453,7 +458,7 @@ function renderEvents(){if(!ROWS){$('evlist').innerHTML='<p class="muted">Unpack
   const evs=EV.filter(e=>!fOn()||evRows(e.id).shown.length);
   const by=new Map();for(const e of evs){const k=+e.t.toFixed(4);if(!by.has(k))by.set(k,[]);by.get(k).push(e)}
   const gs=[...by.entries()].sort((a,b)=>a[0]-b[0]),un=unRows(),uop=OPEN.has('#unplaced'),nowT=gs.filter(([t,es])=>t<=T+1e-6&&es.some(e=>!e.retracted)).map(([t])=>t).pop();
-  $('evsum').textContent=evs.length+' event'+(evs.length===1?'':'s')+(fOn()?' with matching rows':'')+', '+begun+' begun by world '+fmt(T)+' s. Tap one to see the rows it wrote.';
+  $('evsum').textContent=!EV.length?'Nothing has happened yet. Unplaced holds the rows the world starts from.':evs.length+' event'+(evs.length===1?'':'s')+(fOn()?' with matching rows':'')+', '+begun+' begun by world '+fmt(T)+' s. Tap one to see the rows it wrote.';
   $('evlist').innerHTML=(fOn()&&!un.shown.length?'':'<details class="card ev un" data-id="#unplaced"'+(uop?' open':'')+'><summary><div class="hd"><b>Unplaced</b>'+countTag(un)+'</div><div class="pv">Rows no event could be matched to: setup before any event, rows with no time, things no event involves or names.</div></summary><div class="body">'+(uop?bodyHtml('#unplaced'):'')+'</div></details>')+
    (gs.length?'':'<p class="muted">'+(fOn()?'No event has rows matching the filter.':'No events recorded.')+'</p>')+
    gs.map(([t,es])=>'<div class="grp'+(t===nowT?' now':'')+(t>T+1e-6?' later':'')+'"><h3>'+esc(bout(t))+' <span>· world '+fmt(t)+' s · '+es.length+' event'+(es.length>1?'s':'')+'</span></h3>'+es.map(card).join('')+'</div>').join('')}
@@ -513,7 +518,7 @@ listeners.push(t=>{for(const [id,m] of Object.entries(MOV)){m.at=moverAt(m.tr,t)
  if(it&&m.rect)it.rect=t<m.from-1e-3?null:m.rect.map((v,k)=>v+(k%2?dy:dx))}});
 function draw(){
  if(!W||tab!=='map')return;clampView();
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=D.background;ctx.fillRect(0,0,W,H);
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  const moverDraw=d=>{const m=MOV[d.m];ctx.save();ctx.translate(m.at[0]-m.end[1],m.at[1]-m.end[2]);
@@ -705,16 +710,17 @@ if(E){
 };
 }
 function guide(){if(E&&E.guideAt)E.guideAt()}
-// Following the player: the view stays centred on them as the slider moves, until a pan or zoom; Recenter snaps back.
+// Following the player, or in a world without one the person D.follow names: the view stays centred on them as the slider moves, until a pan or zoom; Recenter snaps back.
 let follow=true;
-const playerAt=()=>{const p=byId.player;if(!p||!p.rect)return null;const [x0,y0,x1,y1]=p.rect;return [(x0+x1)/2,(y0+y1)/2]};
-function setFollow(on){follow=on;const b=$('recenter');b.setAttribute('aria-pressed',on);b.textContent=on?'Following the player':'Recenter on player'}
+const whom=D.follow==='player'?'the player':D.follow?byId[D.follow].name:'';
+const playerAt=()=>{const p=byId[D.follow];if(!p||!p.rect)return null;const [x0,y0,x1,y1]=p.rect;return [(x0+x1)/2,(y0+y1)/2]};
+function setFollow(on){follow=on;const b=$('recenter');b.setAttribute('aria-pressed',on);b.hidden=!whom;b.textContent=on?'Following '+whom:'Recenter on '+whom.replace(/^the /,'')}
 function centre(){const c=playerAt();if(c&&W){ox=c[0]-W/2/s;oy=c[1]-H/2/s}}
 // The view's home: on the player, close enough to see the encounter's fighters; else the commons; else everything.
 function fitRect(x0,y0,x1,y1,cap){s=Math.min(W/Math.max(x1-x0,1),H/Math.max(y1-y0,1),cap);ox=(x0+x1)/2-W/2/s;oy=(y0+y1)/2-H/2/s}
 function home(){if(E&&E.fighters[0].at){const pad=2.5*D.ppm,xs=E.fighters.flatMap(f=>[f.at.x-f.iw/2,f.at.x+f.iw/2]),ys=E.fighters.flatMap(f=>[f.at.y-f.ih/2,f.at.gy]);
   fitRect(Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)+pad,Math.max(...ys)+pad,4.5);centre();return}
- if(playerAt()){s=Math.min(4,MAXS);centre();return}
+ if(playerAt()){s=D.follow==='player'?4:2;centre();return}
  const c=byId.relere_commons;if(c&&c.rect){const [x0,y0,x1,y1]=c.rect,w=x1-x0,h=y1-y0;fitRect(x0-w,y0-h,x1+w,y1+h,8);return}
  s=minS()/.9;ox=(D.w-W/s)/2;oy=(D.h-H/s)/2}
 function zoomAt(f,sx=W/2,sy=H/2){setFollow(false);const mx=ox+sx/s,my=oy+sy/s;s=Math.max(minS(),Math.min(MAXS,s*f));ox=mx-sx/s;oy=my-sy/s;draw()}
@@ -724,7 +730,7 @@ function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(
   s=Math.exp(Math.log(s0)+(Math.log(ts)-Math.log(s0))*e);const cx=cx0+(tx-cx0)*e,cy=cy0+(ty-cy0)*e;ox=cx-W/2/s;oy=cy-H/2/s;draw();
   if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
-function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of Relere';$('imeta').textContent=i?i.meta:'the gods\' home';
+function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of '+D.title;$('imeta').textContent=i?i.meta:D.about;
  $('itext').textContent=i?i.text:'Every placed thing in the save. Tap anything on the map to read it.';$('iid').textContent=i?'#'+i.id:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);

@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import base64
 import gzip
+import html
 import io
 import json
 import math
@@ -67,6 +68,7 @@ TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.ht
 DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Path(__file__).parent.parent / "manifest" / "builtins.yaml"]
 INK, GOLD = "#10141f", "#e8c170"
 SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
+BODIES = ("god", "player", "enemy", "person")  # object types drawn and listed by their sprites
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
 
 
@@ -255,7 +257,7 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     - how_parent: scripts.build_world_viewer.build
     """
     kind = (comps.get("object") or {}).get("type")
-    if kind in ("god", "player", "enemy") and "sprite" in comps:  # a body stands with its sprite centred over its position
+    if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
                  "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
@@ -310,7 +312,8 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
             r = (e - w) / 2 - 2
             ring = [v for k in range(40) for v in (plan.X((w + e) / 2 + r * math.cos(k * .157)), plan.Y((s + n) / 2 + r * math.sin(k * .157)))]
             return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], STONE[2]), poly(ring, None, STONE[2], 2)]
-        return [poly(plan.box(fp, 0, 0, STONE[1], STONE[1])[0]["p"], STONE[1], None)]
+        ground = comps["sprite"]["palette"].split()[0].split("=")[1] if "sprite" in comps else STONE[1]  # bare earth, say
+        return [poly(plan.box(fp, 0, 0, ground, ground)[0]["p"], ground, None)]
     if alias.endswith("_tree"):
         return tree_layer(plan, fp, z0, h)
     if "slate" in alias:
@@ -628,18 +631,33 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             "hits": [hits[k] for k in sorted(hits)]}
 
 
+# What a page says and looks like unless its save's viewer.yaml sets it otherwise: the first world's.
+PAGE = {"title": "Relere", "about": "the gods' home", "background": "#fff"}
+
+
+def settings(save_dir: Path) -> dict[str, str]:
+    """Return the save's viewer settings by key: the `config` rows in save_dir/viewer.yaml, the last of each winning.
+
+    Components
+    ----------
+    - how: How does each world's page get its own title and look?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    f = Path(save_dir) / "viewer.yaml"
+    rows = (load_yaml(f) or {}).get("world_viewer", []) if f.is_file() else []
+    return {r["config"]["key"]: r["config"]["value"] for r in rows if r.get("config")}
+
+
 def reference_time(save_dir: Path) -> float | None:
-    """Return the world time the page starts from: the `reference_time` config row in save_dir/viewer.yaml, or None for all of it.
+    """Return the world time the page starts from: the `reference_time` setting, or None for all of it.
 
     Components
     ----------
     - how: How is the earliest moment the viewer shows chosen?
     - how_parent: scripts.build_world_viewer.build
     """
-    f = Path(save_dir) / "viewer.yaml"
-    rows = (load_yaml(f) or {}).get("world_viewer", []) if f.is_file() else []
-    values = [r["config"]["value"] for r in rows if (r.get("config") or {}).get("key") == "reference_time"]
-    return float(values[-1]) if values else None
+    value = settings(save_dir).get("reference_time")
+    return None if value is None else float(value)
 
 
 def encounter_since(enc: dict, ref: float) -> dict:
@@ -937,8 +955,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 del c["position"]
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
-    enemies = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "enemy"}
-    bodies = gods | enemies | {a for a, c in world.items() if (c.get("object") or {}).get("type") == "player"}  # drawn and listed by their sprites
+    bodies = {a for a, c in world.items() if (c.get("object") or {}).get("type") in BODIES}
     held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
     placed = {a: c for a, c in world.items() if c.get("position") and not retired(c) and not held(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
@@ -1003,7 +1020,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
     used = {t for rs in kept.values() for r in rs for t in r}
-    return {"w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
+    followed = "player" if "player" in world else min(bodies & placed.keys(), default=None)  # whom the scene keeps in the middle
+    return {**{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
             "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
             "energy": energy_rows(kept), "equipment": equipment_rows(kept),
             "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc, ref)}
@@ -1039,7 +1057,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
-    speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in ("god", "player") and a in names}
+    speakers = {a: names[a] for a, c in world.items() if (c.get("object") or {}).get("type") in BODIES and c["object"]["type"] != "enemy" and a in names}
     spoke = ref is None or any("speech" in r for rs in history.values() for r in rs)
     chat = player_view(chat_lines(history, world, speakers, start), speakers) if spoke else []
     said = {a: spoken for a, rs in gone.items() if (spoken := [r for r in rs if "speech" in r])}
@@ -1126,7 +1144,8 @@ def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dic
     page = build(Path(save_dir), art or {}, Path(towers) if towers else None, ppm, angle)
     data = json.dumps(page, separators=(",", ":")).replace("</", "<\\/")
     tmp = out.with_name(f".{out.name}.tmp")
-    tmp.write_text(TEMPLATE.read_text().replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*DATA*/null", data))
+    template = TEMPLATE.read_text().replace("<h1>Relere</h1>", f"<h1>{html.escape(page['title'])}</h1>", 1)
+    tmp.write_text(template.replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*DATA*/null", data))
     tmp.replace(out)
     rows = len(json.loads(gzip.decompress(base64.b64decode(page["log"]))))
     return {"world_time": max(page["keys"], default=0.0), "rows": rows, "bytes": out.stat().st_size}

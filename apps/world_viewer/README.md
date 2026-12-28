@@ -245,3 +245,12 @@ to either variable.
 A rebuild of the Illacc save (about 3,000 history rows, five art places and
 the towers) takes about 0.6 s; the save's yaml is read with libyaml's C
 parser, without which it took about 4 s.
+
+## Settings of one save's page
+
+`viewer.yaml` in the save holds `config` rows (`key`, `value`): `title` (the
+heading), `about` (the line under "All of ..."), `background` (the colour around
+everything drawn) and `reference_time` (the world time the page starts from).
+Left out, the first three are Relere's. In a world without a player the scene
+follows its first person, and the chat box, and the slider while nothing has
+happened yet, are left out.

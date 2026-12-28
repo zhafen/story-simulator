@@ -1,6 +1,7 @@
 """Refuse hand-timed check-ins, and a second planned check-in for someone who already has one."""
 import re,sys,yaml
-W=__file__.rsplit('/',1)[0]+'/../../data/illacc/world/session.yaml'
+import which
+W=__file__.rsplit('/',1)[0]+'/../../'+which.SAVE+'/world/session.yaml'
 def merged(rows):
     g={}
     for c in rows:

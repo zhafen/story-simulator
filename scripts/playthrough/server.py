@@ -1,14 +1,15 @@
 import asyncio, contextlib, fcntl, json, os, sys, traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from story_simulator import core, quiet
+import which
 class S: pass
-SAVE,PORT=sys.argv[1:] or ("data/illacc","8799")
+SAVE,PORT=sys.argv[1:] or (which.SAVE,which.PORT)
 s=S(); core.start_world(s,SAVE); loop=asyncio.new_event_loop()
-core.character.configure(s,["owzek","anhes","dolris","instes"],None)
+core.character.configure(s,["owzek","anhes","dolris","instes"] if SAVE=="data/illacc" else [],None)  # elsewhere `played_by` rows alone say who
 @contextlib.contextmanager
 def files():
     """The save's files are written once per request, at its end, and never while after.sh is committing them."""
-    with open(os.environ["SP"]+"/save.lock" if os.environ.get("SP") else os.devnull,"w") as f:
+    with open(which.files(SAVE)+"save.lock" if os.environ.get("SP") else os.devnull,"w") as f:
         if os.environ.get("SP"): fcntl.flock(f,fcntl.LOCK_EX)
         with core.registrar_sessions.one_export(): yield
 class H(BaseHTTPRequestHandler):

@@ -374,6 +374,9 @@ anhes:
     binding: 1500.0
     store: 600.0
     time: 322.4948
+- played_by:
+    time: 633.171
+    value: nobody
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -397,8 +400,8 @@ anhes:
     y: 42.42
     z: 1.2
 - played_by:
-    time: 633.171
-    value: nobody
+    time: 684.2996
+    value: model
 - position:
     time: 0.0
     x: 9.0
@@ -12086,6 +12089,9 @@ dolris:
 - played_by:
     time: 633.171
     value: nobody
+- played_by:
+    time: 684.2996
+    value: model
 - position:
     time: 0.0
     x: 10.0
@@ -26406,6 +26412,9 @@ instes:
     binding: 1500.0
     store: 600.0
     time: 522.063
+- played_by:
+    time: 633.171
+    value: nobody
 - character_energy:
     binding: 1500.0
     store: 500.0
@@ -26418,8 +26427,8 @@ instes:
     assigned yet. The name is a blend of two random tokenizer words: instituciones
     (Spanish, "institutions") and termites.'
 - played_by:
-    time: 633.171
-    value: nobody
+    time: 684.2996
+    value: model
 - position:
     time: 0.0
     x: 22.7
@@ -35853,6 +35862,9 @@ owzek:
 - played_by:
     time: 633.171
     value: nobody
+- played_by:
+    time: 684.2996
+    value: model
 - position:
     time: 0.0
     x: 9.0
@@ -47265,6 +47277,13 @@ player:
     x: 0.0
     y: 39.0643
     z: 1.0
+- speech:
+    duration: 2.6667
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 684.2996
+    text: Dolris, Instes, Anhes, Owzek, please come join us!
+    thread: main
+    type: shout
 - velocity:
     time: 1.0
     x: 0.0
@@ -52374,6 +52393,10 @@ player_check_in_138:
 - event:
     duration: 0.0672
     start_time: 673.0536999999999
+- outcome:
+    progress: complete
+    value: 'World 673.9223 s: the player stays in their chair and hears the world
+      soul out before calling the four gods over.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -52382,6 +52405,13 @@ player_check_in_138:
     answers: '[]'
     is_checkpoint: false
     time: 673.9223
+- pending_resolution:
+    answers: '["resolved; rows written.", "nothing follows"]'
+    is_checkpoint: false
+    time: 673.9223
+- event_state:
+    time: 673.0536999999999
+    value: planned
 - object:
     type: event
 - description:
@@ -52391,11 +52421,11 @@ player_check_in_138:
     time: 673.8551
     value: 'player''s check-in 138: player takes in the surroundings and may act.'
 - event_state:
-    time: 673.0536999999999
-    value: planned
-- event_state:
     time: 673.8551
     value: planned
+- event_state:
+    time: 673.9223
+    value: complete
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -58255,6 +58285,54 @@ player_check_in_99:
     time: 494.4894
     value: complete
 - involved_entity: player
+player_hears_world_soul_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 684.2996 s: the world soul has finished; the player turns north
+      and shouts to the sparring ground: "Dolris, Instes, Anhes, Owzek, please come
+      join us!"'
+- event:
+    duration: 10.3773
+    start_time: 673.9223
+- event_state:
+    time: 673.9223
+    value: planned
+- event_state:
+    time: 684.2996
+    value: complete
+- involved_entity: player
+- involved_entity: world_soul
+- description:
+    time: 673.9223
+    value: The player listens to the world soul to the end of the line, about to call
+      the four gods to the table.
+player_invites_gods_1:
+- object:
+    type: event
+- event:
+    duration: 0.0
+    start_time: 684.2996
+- event_state:
+    time: 684.2996
+    value: complete
+- involved_entity: player
+- involved_entity: world_soul
+- involved_entity: owzek
+- involved_entity: anhes
+- involved_entity: dolris
+- involved_entity: instes
+- description:
+    time: 684.2996
+    value: 'The duel against the three enemies is over and the player won. The player
+      and the world soul now sit at a round table the world soul made on the commons,
+      just east of the How Tree, about 31 to 40 m south of the sparring ground, with
+      tea, water, bread and fruit. Six chairs stand at it: the player on the west
+      side, the world soul on the east side, and one kept for each god: Owzek and
+      Anhes on the north side, Dolris and Instes on the south side. The walk there
+      takes under half a minute. The player has just shouted for all four gods to
+      come and join them.'
 player_jump_1:
 - object:
     type: event

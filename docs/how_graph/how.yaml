@@ -552,26 +552,12 @@ story_sim_light_spots_many:
     - how_parent: story_sim_light_spot_pattern
 
 story_sim_light_color:
-    - description: The colour of the light itself, wherever it comes from. The pictures share one small made-up place of granite and water, with the same spots and the same total light.
+    - description: The colour of the light itself, wherever it comes from. The pictures share one small made-up place of granite and water, with the same total light from one very bright spot and two wide, dim ones, as different in strength as in the mixed pattern but closer together.
     - how: How is the colour of the light decided?
     - how_parent: story_sim_light
     - question:
           value: Which colour is the light?
           status: open
-
-story_sim_light_color_golden:
-    - description: >
-          Golden: deep yellow, like the sun low in the sky.
-    - solution:
-          value: story_sim_light_color
-    - image:
-          value: docs/images/light_color/golden.jpg
-          alt: A granite arch over a pool, lit in golden light
-          caption: >
-              A made-up granite arch and pool, not a place cut from the simulation.
-    - pro: "Warm, and it makes plain rock look rich."
-    - con: "Whites and blues are hard to tell apart in it."
-    - how_parent: story_sim_light_color
 
 story_sim_light_color_daylight:
     - description: >
@@ -608,12 +594,95 @@ story_sim_light_color_rainbow:
           value: story_sim_light_color
     - image:
           value: docs/images/light_color/rainbow.jpg
-          alt: A granite arch over a pool, lit by seven spots, each in a colour of its own
+          alt: A granite arch over a pool, lit by a very bright yellow spot and dim blue and pink ones
           caption: >
               A made-up granite arch and pool, not a place cut from the simulation.
     - pro: "The colour of the light tells a place apart and shows the way."
     - pro: "Shadows and overlaps take on colours of their own."
     - con: "Things look different from place to place, so their true colour is hard to know."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_palette:
+    - description: World Viewer colours, bright ones of Apollo, the palette its sprites are drawn in.
+    - solution:
+          value: story_sim_light_color
+    - pro: Matches the World Viewer, so the world and its map look like one place.
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_palette_use:
+    - how: How are the palette's colours shared among the glowing spots?
+    - how_parent: story_sim_light_color_palette
+
+story_sim_light_color_palette_trio:
+    - description: >
+          Apricot (#da863e) for the very bright spot, sky blue (#73bed3) and pink (#df84a5) for the dim ones.
+    - solution:
+          value: story_sim_light_color_palette_use
+    - image:
+          value: docs/images/light_color/palette.jpg
+          alt: A granite arch over a pool, lit apricot by a very bright spot, with dim sky blue and pink ones
+          caption: >
+              A made-up granite arch and pool, not a place cut from the simulation.
+    - pro: Warm overall, while the softer blue and pink keep places apart.
+    - con: Things still look different from place to place, though less than with the rainbow.
+    - how_parent: story_sim_light_color_palette_use
+
+story_sim_light_color_palette_single:
+    - description: One of the seven brightest colours, the lightest of each of Apollo's ramps, for every spot.
+    - solution:
+          value: story_sim_light_color_palette_use
+    - image:
+          value: docs/images/light_color/ice.jpg
+          alt: A granite arch over a pool, lit in pale blue
+          caption: >
+              Pale blue, #a4dddb.
+    - image:
+          value: docs/images/light_color/leaf.jpg
+          alt: A granite arch over a pool, lit in pale green
+          caption: >
+              Pale green, #d0da91.
+    - image:
+          value: docs/images/light_color/cream.jpg
+          alt: A granite arch over a pool, lit in cream
+          caption: >
+              Cream, #e7d5b3.
+    - image:
+          value: docs/images/light_color/yellow.jpg
+          alt: A granite arch over a pool, lit in yellow
+          caption: >
+              Yellow, #e8c170.
+    - image:
+          value: docs/images/light_color/apricot.jpg
+          alt: A granite arch over a pool, lit in apricot
+          caption: >
+              Apricot, #da863e.
+    - image:
+          value: docs/images/light_color/pink.jpg
+          alt: A granite arch over a pool, lit in pink
+          caption: >
+              Pink, #df84a5.
+    - image:
+          value: docs/images/light_color/white.jpg
+          alt: A granite arch over a pool, lit in off-white
+          caption: >
+              Off-white, #ebede9.
+    - pro: Calm, and the whole place takes on one mood.
+    - con: The colour tells no two places apart.
+    - how_parent: story_sim_light_color_palette_use
+
+story_sim_light_color_dark:
+    - description: >
+          Dark light: under an even, bright sky, the spots take light away instead of giving it, so what is near them darkens. No real
+          light can do that; the picture is the place in even light, less what the spots would have added.
+    - solution:
+          value: story_sim_light_color
+    - image:
+          value: docs/images/light_color/dark.jpg
+          alt: A granite arch over a pool, under a pale sky, with black spots that darken the rock around them
+          caption: >
+              A made-up granite arch and pool. The spots are as strong as in the other pictures, but take that light away.
+    - pro: Unlike anything real, so a place lit this way is unmistakable.
+    - con: Needs light from elsewhere to take away; among glowing spots alone it would hardly show.
     - how_parent: story_sim_light_color
 
 story_sim_render:

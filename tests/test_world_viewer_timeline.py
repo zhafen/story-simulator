@@ -517,3 +517,12 @@ def test_a_reference_time_leaves_out_what_came_before(tmp_path):
     enc = encounter_since({"start": 0.0, "end": 6.0, "fighters": [fighter], "checks": [{"t": 1}, {"t": 5.5}], "hits": [{"t": 2}]}, 5.0)
     assert enc["fighters"][0] == {"track": [[5.0, 1, 2, 0, 0, 0], [6, 2, 4, 0, 0, 0]], "energy": [[5.0, 5, 9]], "casts": [[5.0, 6]]}
     assert (enc["start"], enc["checks"], enc["hits"]) == (5.0, [{"t": 5.5}], [])
+
+
+def test_an_enemys_turn_keeps_its_intent_off_the_page():
+    from world_viewer_timeline import kept_from_player
+
+    note = {"progress": "complete", "value": "enemy_1 wants to send its ball back, but can't pay for it."}
+    assert kept_from_player("enemy_1_check_in_2", "outcome", note)
+    assert not kept_from_player("enemy_1_ball_1_flight_1", "outcome", note)
+    assert not kept_from_player("player_check_in_2", "outcome", note)

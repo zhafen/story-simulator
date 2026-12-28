@@ -220,7 +220,8 @@ def player_view(lines: list[dict], names: dict[str, str], player: str = "player"
 
 def kept_from_player(alias: str, component: str, value) -> bool:
     """Whether the player may not read this row: a paused turn's stored answers (choices not yet
-    played), or a whisper the player neither sent nor received.
+    played), a whisper the player neither sent nor received, or the host's
+    note on an enemy's turn, which tells what it was after and could not pay for.
 
     Components
     ----------
@@ -228,6 +229,8 @@ def kept_from_player(alias: str, component: str, value) -> bool:
     - how_parent: scripts.build_world_viewer.timeline
     """
     if component.split()[0] == "pending_resolution":
+        return True
+    if component.split()[0] == "outcome" and alias.startswith("enemy_") and "_check_in_" in alias:
         return True
     return (isinstance(value, dict) and value.get("type") == "whisper" and alias != "player"
             and "player" not in str(value.get("heard_by") or "").split())

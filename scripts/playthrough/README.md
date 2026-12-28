@@ -2,7 +2,7 @@
 
 These scripts run a save's event loop through `story_simulator.core` over a
 small local server (port 8799) and write their files to `$SP`, the session's
-scratchpad. They are set to `data/illacc` and its four gods, unless told another
+scratchpad. They are set to `data/allsides` and its four gods, unless told another
 save: `export STORY_SAVE=data/shore` works on the second world, on its own port
 (8798) and with its own files (`$SP/shore_viewer.html`; see `which.py`). Set it for
 every call that is for that world.

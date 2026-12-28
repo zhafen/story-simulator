@@ -1,7 +1,7 @@
 """dedupe.py T OUT EXCEPT: close every god's planned check-ins but the latest per god; writes rows to OUT."""
 import sys,yaml
 t=float(sys.argv[1]); ex=set(sys.argv[3:])
-d=yaml.load(open(__file__.rsplit('/',1)[0]+'/../../data/illacc/world/session.yaml'),Loader=yaml.CSafeLoader); G={}
+d=yaml.load(open(__file__.rsplit('/',1)[0]+'/../../data/allsides/world/session.yaml'),Loader=yaml.CSafeLoader); G={}
 for k,v in d.items():
     if '_check_in_' in k and not k.startswith('player'):
         g={}

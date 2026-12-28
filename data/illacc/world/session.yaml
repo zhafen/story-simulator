@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 639.1603
-    x: 1.7146
-    y: 42.0053
+    time: 639.231
+    x: 1.2974
+    y: 41.7361
     z: 1.0
 - velocity:
-    time: 639.1603
+    time: 639.231
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,20 +14761,33 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 639.1603
-    x: -0.0844
-    y: 43.1519
+    time: 639.231
+    x: -0.1238
+    y: 43.2229
     z: 1.0
 - velocity:
-    time: 639.1603
-    x: -0.5047
-    y: 0.9085
+    time: 639.231
+    x: -2.9404
+    y: -1.0616
     z: 0.0
+- collision:
+    body_part: chest
+    damage: 2870.4
+    energy: 3185.8
+    other: sparring_cane
+    time: 639.231
+    x: -0.0139
+    y: 43.325
+    z: 1.2
+- character_energy:
+    binding: 0.0
+    store: 0.0
+    time: 639.231
 - object:
     type: enemy
 - played_by:
-    time: 637.7555
-    value: model
+    time: 639.231
+    value: nobody
 - description:
     time: 633.171
     value: A person.
@@ -15011,22 +15024,18 @@ enemy_2:
     z: 1.8
     z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 639.614
 enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 639.1603
-    x: 1.4242
-    y: 15.3649
+    time: 639.231
+    x: 1.4689
+    y: 15.6693
     z: 1.4
 - velocity:
-    time: 639.1603
-    x: 0.5236
-    y: 3.5647
+    time: 639.231
+    x: 0.7409
+    y: 5.0446
     z: 0.0
 - made_of: steel
 - mass:
@@ -15118,12 +15127,16 @@ enemy_2_ball_1_flight_3:
 enemy_2_ball_1_flight_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.2310 s: the push ends as enemy_2 is struck down. The ball coasts
+      on north at 5.1 m/s.'
 - event:
     duration: 1.6544
     start_time: 638.9718
 - event_state:
-    time: 638.9718
-    value: planned
+    time: 639.231
+    value: complete
 - involved_entity: enemy_2
 - involved_entity: enemy_2_ball_1
 - involved_entity: player
@@ -15135,14 +15148,14 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 639.1603
-    x: -3.0237
-    y: -15.3807
+    time: 639.231
+    x: -3.0146
+    y: -15.3004
     z: 1.4
 - velocity:
-    time: 639.1603
-    x: 0.0894
-    y: 0.7879
+    time: 639.231
+    x: 0.1682
+    y: 1.4826
     z: 0.0
 - made_of: steel
 - mass:
@@ -15229,12 +15242,16 @@ enemy_2_ball_2_flight_3:
 enemy_2_ball_2_flight_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.2310 s: the push ends as enemy_2 is struck down. The ball coasts
+      on north at 1.5 m/s.'
 - event:
     duration: 3.5566
     start_time: 638.9718
 - event_state:
-    time: 638.9718
-    value: planned
+    time: 639.231
+    value: complete
 - involved_entity: enemy_2
 - involved_entity: enemy_2_ball_2
 - involved_entity: player
@@ -15245,12 +15262,15 @@ enemy_2_ball_2_flight_4:
 enemy_2_body_flight_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.2310 s: the push ends as enemy_2 is struck down.'
 - event:
     duration: 1.82
     start_time: 638.8259
 - event_state:
-    time: 638.8259
-    value: planned
+    time: 639.231
+    value: complete
 - involved_entity: enemy_2
 - description:
     time: 638.8259
@@ -15450,14 +15470,17 @@ enemy_2_check_in_6:
 - event:
     duration: 0.2239
     start_time: 639.1063
+- event_state:
+    time: 639.231
+    value: interrupted
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: enemy_2 is defeated before it could act.
 - description:
     time: 639.1063
     value: 'enemy_2''s check-in 6: enemy_2 takes in the surroundings and may act.'
-- event_state:
-    time: 639.1063
-    value: planned
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true
@@ -15860,14 +15883,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 639.1603
-    x: 10.0629
-    y: 23.0151
+    time: 639.231
+    x: 10.0055
+    y: 23.189
     z: 1.4
 - velocity:
-    time: 639.1603
-    x: -3.4484
-    y: 10.9242
+    time: 639.231
+    x: -0.4525
+    y: 1.0763
     z: 0.0
 - made_of: steel
 - mass:
@@ -16168,14 +16191,19 @@ enemy_3_check_in_5:
     time: 639.1063
 - involved_entity: enemy_3
 enemy_3_check_in_6:
+- description:
+    time: 639.231
+    value: The player vanished from beside enemy_1 a moment ago and stood by enemy_2,
+      their glow gone; their cane has just struck enemy_2 on the body, hard. enemy_1
+      and enemy_2 are both limp and slide south-west. The player glides on toward
+      you, west-south-west at 5.6 m/s. Your ball 2 has come to a stop far off at (10.02,
+      23.17) and starts back toward (1.86, 42.56), glowing. Your ball 1 flies on away
+      from the player.
 - event:
     duration: 0.2062
     start_time: 639.1063
 - object:
     type: event
-- description:
-    time: 639.1063
-    value: 'enemy_3''s check-in 6: enemy_3 takes in the surroundings and may act.'
 - event_state:
     time: 639.1063
     value: planned
@@ -31777,19 +31805,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 639.1603
-    x: 0.7424
-    y: 43.8909
+    time: 639.231
+    x: 0.3915
+    y: 43.7014
     z: 1.0
 - velocity:
-    time: 639.1603
+    time: 639.231
     x: -4.9628
     y: -2.6802
     z: 0.0
 - character_energy:
     binding: 14789.6
-    store: 2389.4
-    time: 639.1603
+    store: 635.4
+    time: 639.231
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -32667,6 +32695,37 @@ player_cane_swing_7:
     time: 638.8241
     value: 'The player''s cane hit enemy_1 square on the body and took all its binding
       energy: enemy_1 is defeated.'
+player_cane_swing_8:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 639.2310 s: the cane lands square on the front of enemy_2''s body,
+      0.70 m from the player, middle to middle. It set nothing against the cane, so
+      there is no guard and no contest. Closing speed 35.03 m/s (cane 29.26 + the
+      player''s 5.46 + enemy_2''s 0.30 toward them), moving mass 5.58 kg against its
+      whole body (75 kg): W_c = 3185.8 J, e = 0.31. The body absorbs 2870.4 J, more
+      than its binding of 1500 J: 1500 -> 0 J, enemy_2 is defeated. The steel absorbs
+      8.8 J. The impulse, 238.4 N s, throws the body south-west at 3.13 m/s; its magic
+      ends with it, and its balls coast on. The cane rebounds and stays in the player''s
+      hand.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 639.231
+- event:
+    duration: 0.0707
+    start_time: 639.1603
+- event_state:
+    time: 639.231
+    value: complete
+- description:
+    time: 639.231
+    value: 'The player''s cane hit enemy_2 square on the body and took all its binding
+      energy: enemy_2 is defeated.'
+- involved_entity: player
+- involved_entity: enemy_2
+- involved_entity: sparring_cane
 player_check_in_1:
 - object:
     type: event
@@ -33678,17 +33737,40 @@ player_check_in_131:
 - event:
     duration: 0.0519
     start_time: 639.1084
+- outcome:
+    progress: complete
+    value: 'World 639.1603 s: the player glides on at 5.64 m/s, which already takes
+      them at enemy_2, turns to it and swings the cane at it with all 2389.4 J in
+      their store: 5.58 kg over 1.035 m, 29.3 m/s at the end, there 0.0707 s later
+      at world 639.2310 s. Store 2389 -> 0 J, refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 639.1603
+- event_state:
+    time: 639.1603
+    value: complete
 - object:
     type: event
 - description:
     time: 639.1084
     value: 'player''s check-in 131: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_132:
+- event:
+    duration: 0.0561
+    start_time: 639.231
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 639.2871
+- object:
+    type: event
+- description:
+    time: 639.231
+    value: 'player''s check-in 132: player takes in the surroundings and may act.'
 - event_state:
-    time: 639.1084
+    time: 639.231
     value: planned
 - involved_entity: player
 player_check_in_14:
@@ -38866,6 +38948,8 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 639.2871
+- world_clock: 639.231
 - world_clock: 639.1084
 - world_clock: 639.1603
 - world_clock: 639.1063
@@ -39405,6 +39489,14 @@ sparring_bout:
 - involved_entity: dolris
 - involved_entity: instes
 sparring_cane:
+- collision:
+    damage: 0.0
+    energy: 3185.8
+    other: enemy_2
+    time: 639.231
+    x: -0.0139
+    y: 43.325
+    z: 1.2
 - collision:
     damage: 0.0
     energy: 3148.7966

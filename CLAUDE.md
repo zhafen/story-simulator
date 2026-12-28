@@ -107,9 +107,10 @@ Also record each passage in the world, as a `narration` row (`time`, `text`)
 on `world_soul`, before updating the World Viewer: its Story tab shows them
 (`scripts/playthrough/narrate.py TIME < text`). The story is a living
 document: running it again for the same time adds an edit, which is what the
-tab shows, and the earlier wordings stay. Quote what characters say, word
-for word from their `speech` rows and only what the player could hear, where
-it makes the scene, above all where it is funny or telling.
+tab shows, and the earlier wordings stay. Quote what characters and the player
+say, word for word from their `speech` rows (never invent or paraphrase inside
+quote marks) and only what the player could hear, where it makes the scene,
+above all where it is funny or telling.
 
 ## Don't suggest gameplay actions to the player
 

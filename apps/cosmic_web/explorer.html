@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Render explorer</title>
-<meta name="claude:search" content="Mix and match choices for how a simulated world looks, such as its rock and the colour of its light, and see the test render of each mix. Mixes never rendered show an empty space with their name. One large picture with buttons above it, and a grid of every mix below.">
+<meta name="claude:search" content="Mix and match choices for how a simulated world looks, such as its rock and the colour of its light, and see the test render of each mix. Mixes never rendered show an empty space with their name. One large picture with buttons above it, photos of each rock in nature, and a grid of every mix below.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
 <style>
@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 fieldset button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
 fieldset button[aria-pressed=true]{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:600}
 fieldset button.none:not([aria-pressed=true]){border-style:dashed;color:var(--soft);background:none}
-figure{margin:18px 0 0}figcaption{padding-top:8px;font-weight:600}
+figure{margin:18px 0 0}#photos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}#photos figcaption,#big small{font-weight:400;font-size:14px;color:var(--soft)}#big small{display:block}figcaption{padding-top:8px;font-weight:600}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .gap{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:10px;display:grid;place-content:center;text-align:center;padding:12px;color:var(--soft)}
 #all{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-top:12px}
@@ -26,6 +26,7 @@ img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10
 <p>Pick a mix to see its render. A dashed choice has no render with the others you picked; comment on the empty space to ask for one.</p>
 <div id="pick"></div>
 <figure id="big"></figure>
+<section id="nature" hidden><h2>In nature</h2><div id="photos"></div></section>
 <h2>Every mix</h2>
 <p id="note"></p>
 <div id="all"></div>
@@ -40,7 +41,9 @@ function draw(){
   const s=D.scenes[at.scene],m=at.mix[at.scene];
   $('pick').innerHTML=`<fieldset><legend>Scene</legend>${D.scenes.map((x,i)=>chip(x.name,i===at.scene,false,`data-scene="${i}"`)).join('')}</fieldset>`+
     s.choices.map((c,j)=>`<fieldset><legend>${c[0]}</legend>${c[1].map(([k,t])=>chip(t,k===m[j],!s.pictures[m.map((v,i)=>i===j?k:v).join('|')],`data-j="${j}" data-k="${k}"`)).join('')}</fieldset>`).join('');
-  $('big').innerHTML=(s.pictures[m.join('|')]?view(s,m):`<div class="gap">No render yet:<br><b>${s.name}, ${name(s,m)}</b></div>`)+`<figcaption>${s.name}: ${name(s,m)}</figcaption>`;
+  $('big').innerHTML=(s.pictures[m.join('|')]?view(s,m):`<div class="gap">No render yet:<br><b>${s.name}, ${name(s,m)}</b></div>`)+`<figcaption>${s.name}: ${name(s,m)}${s.notes[m.join('|')]?`<small>${s.notes[m.join('|')]}</small>`:''}</figcaption>`;
+  const P=s.photos[m[0]]||[];$('nature').hidden=!P.length;
+  $('photos').innerHTML=P.map(x=>`<figure><img src="${x.src}" alt="${x.alt}"><figcaption>${x.caption} <a href="${x.page}">${x.credit}</a></figcaption></figure>`).join('');
   $('note').textContent=`${s.name}: ${Object.keys(s.pictures).length} of ${s.choices[0][1].length*s.choices[1][1].length} mixes rendered. ${s.note}`;
   $('all').innerHTML=s.choices[0][1].flatMap(([a])=>s.choices[1][1].map(([b])=>`<button type="button" data-a="${a}" data-b="${b}" aria-pressed="${m[0]===a&&m[1]===b}">${view(s,[a,b])}<span>${name(s,[a,b])}</span></button>`)).join('');
   try{localStorage.setItem(KEY,JSON.stringify(at))}catch{}

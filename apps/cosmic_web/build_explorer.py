@@ -3,7 +3,8 @@
     python apps/cosmic_web/build_explorer.py OUT.html [--back LABEL=HREF]
 
 Only pictures already in docs/images are shown; nothing is rendered. A new render of the arch and pool goes in
-docs/images/renders/ROCK_LIGHT.jpg and shows up at the next build.
+docs/images/renders/ROCK_LIGHT.jpg and shows up at the next build. Photos of each rock in nature, with
+their credits, are listed in rock_photos.json. The pictures live on this page alone, to keep the Commons small.
 
 Components
 ----------
@@ -31,6 +32,20 @@ SCENES = [
 ]
 
 
+PICKED = "This draw of the spots was picked for a bright one near the city; most have none so close."
+NOTES = {f"{light}|{view}": PICKED for light in ("few", "mixed") for view in ("near", "wide")}  # what to know about a Shore city picture
+
+
+def uri(path: Path) -> str:
+    """A JPEG as a data URI.
+
+    Components
+    ----------
+    - how: How does a picture travel inside a page?
+    """
+    return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode()
+
+
 def picture(scene: str, first: str, second: str) -> str | None:
     """The picture of one mix as a data URI, or None when it was never rendered.
 
@@ -43,7 +58,7 @@ def picture(scene: str, first: str, second: str) -> str | None:
     else:
         places = [f"renders/{first}_{second}.jpg"] + [f"rocks/{first}_render.jpg"] * (second == "plain") + [f"light_color/{second}.jpg"] * (first == "granite")
     found = next((IMAGES / p for p in places if (IMAGES / p).exists()), None)
-    return found and "data:image/jpeg;base64," + base64.b64encode(found.read_bytes()).decode()
+    return found and uri(found)
 
 
 def main(out: str, *more: str) -> None:
@@ -53,11 +68,15 @@ def main(out: str, *more: str) -> None:
     ----------
     - how: How are mixes without a render kept visible?
     """
+    photos = {rock: [photo | {"src": uri(IMAGES / photo["file"])} for photo in some]
+              for rock, some in json.loads(Path(__file__).with_name("rock_photos.json").read_text()).items()}
+    photos["granite_plain"] = photos["granite"]
     scenes = []
     for scene in SCENES:
         (one, firsts), (two, seconds) = scene["choices"]
         pictures = {f"{a}|{b}": src for a, b in itertools.product(firsts, seconds) if (src := picture(scene["name"], a, b))}
-        scenes.append({"name": scene["name"], "note": scene["note"], "choices": [[one, list(firsts.items())], [two, list(seconds.items())]], "pictures": pictures})
+        scenes.append({"name": scene["name"], "note": scene["note"], "choices": [[one, list(firsts.items())], [two, list(seconds.items())]], "pictures": pictures,
+                       "notes": NOTES if scene["name"] == "Shore city" else {}, "photos": photos if scene["name"] != "Shore city" else {}})
         print(f"{scene['name']}: {len(pictures)} of {len(firsts) * len(seconds)} rendered")
     back = more[1].split("=", 1) if more[:1] == ("--back",) else None
     page = Path(__file__).with_name("explorer.html").read_text()

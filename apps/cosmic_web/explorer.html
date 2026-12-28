@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Render explorer</title>
+<meta name="claude:search" content="Mix and match choices for how a simulated world looks, such as its rock and the colour of its light, and see the test render of each mix. Mixes never rendered show an empty space with their name. One large picture with buttons above it, and a grid of every mix below.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#edf0f6,#12151c);--card:light-dark(#fff,#1b202b);--ink:light-dark(#1b2230,#e8ebf2);--soft:light-dark(#565f70,#a3abbb);--line:light-dark(#d3d9e4,#333b4a);--on:light-dark(#2f49c8,#a9b8ff);--onbg:light-dark(#e1e7ff,#2b3560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0 auto;max-width:1100px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--on)}h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}h1{font-size:30px}h2{font-size:21px;margin-top:32px}p{margin:6px 0;color:var(--soft)}
+fieldset{border:0;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{padding:0 0 4px;font-weight:600;font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+fieldset button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+fieldset button[aria-pressed=true]{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:600}
+fieldset button.none:not([aria-pressed=true]){border-style:dashed;color:var(--soft);background:none}
+figure{margin:18px 0 0}figcaption{padding-top:8px;font-weight:600}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.gap{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:10px;display:grid;place-content:center;text-align:center;padding:12px;color:var(--soft)}
+#all{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));margin-top:12px}
+#all button{display:flex;flex-direction:column;align-items:stretch;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;font-size:14px;line-height:1.35}
+#all button[aria-pressed=true]{border-color:var(--on);box-shadow:0 0 0 1px var(--on)}#all img,#all .gap{border-radius:7px}#all .gap{font-size:13px}#all span{display:block;padding:6px 2px 0}
+</style></head><body>
+<p id="back"></p>
+<h1>Render explorer</h1>
+<p>Pick a mix to see its render. A dashed choice has no render with the others you picked; comment on the empty space to ask for one.</p>
+<div id="pick"></div>
+<figure id="big"></figure>
+<h2>Every mix</h2>
+<p id="note"></p>
+<div id="all"></div>
+<script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),KEY='render-explorer';
+let at={scene:0,mix:D.scenes.map(s=>s.choices.map(c=>c[1][0][0]))};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(D.scenes[o.scene]&&D.scenes.every((s,i)=>s.choices.every((c,j)=>c[1].some(x=>x[0]===o.mix[i][j]))))at=o}catch{}
+const name=(s,m)=>s.choices.map((c,j)=>c[1].find(x=>x[0]===m[j])[1]).join(', ');
+const view=(s,m)=>{const src=s.pictures[m.join('|')];return src?`<img src="${src}" alt="${s.name}: ${name(s,m)}">`:`<div class="gap">No render yet</div>`};
+const chip=(what,on,none,data)=>`<button type="button" aria-pressed="${on}" class="${none?'none':''}" ${data}>${what}</button>`;
+function draw(){
+  const s=D.scenes[at.scene],m=at.mix[at.scene];
+  $('pick').innerHTML=`<fieldset><legend>Scene</legend>${D.scenes.map((x,i)=>chip(x.name,i===at.scene,false,`data-scene="${i}"`)).join('')}</fieldset>`+
+    s.choices.map((c,j)=>`<fieldset><legend>${c[0]}</legend>${c[1].map(([k,t])=>chip(t,k===m[j],!s.pictures[m.map((v,i)=>i===j?k:v).join('|')],`data-j="${j}" data-k="${k}"`)).join('')}</fieldset>`).join('');
+  $('big').innerHTML=(s.pictures[m.join('|')]?view(s,m):`<div class="gap">No render yet:<br><b>${s.name}, ${name(s,m)}</b></div>`)+`<figcaption>${s.name}: ${name(s,m)}</figcaption>`;
+  $('note').textContent=`${s.name}: ${Object.keys(s.pictures).length} of ${s.choices[0][1].length*s.choices[1][1].length} mixes rendered. ${s.note}`;
+  $('all').innerHTML=s.choices[0][1].flatMap(([a])=>s.choices[1][1].map(([b])=>`<button type="button" data-a="${a}" data-b="${b}" aria-pressed="${m[0]===a&&m[1]===b}">${view(s,[a,b])}<span>${name(s,[a,b])}</span></button>`)).join('');
+  try{localStorage.setItem(KEY,JSON.stringify(at))}catch{}
+}
+if(D.back){const a=document.createElement('a');a.href=D.back[1];a.textContent='‹ '+D.back[0];$('back').append(a)}
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.scene)at.scene=+d.scene;else if(d.k)at.mix[at.scene][+d.j]=d.k;else at.mix[at.scene]=[d.a,d.b];
+  draw();
+  if(d.a)$('big').scrollIntoView({block:'center'});
+  document.querySelector(d.scene?`[data-scene="${d.scene}"]`:d.k?`[data-j="${d.j}"][data-k="${d.k}"]`:`[data-a="${d.a}"][data-b="${d.b}"]`)?.focus({preventScroll:true})});
+draw();
+}</script></body></html>

@@ -14104,6 +14104,11 @@ enemies_appear:
 enemy_1:
 - object:
     type: enemy
+- position:
+    time: 638.8462
+    x: 3.568
+    y: 43.2013
+    z: 1.0
 - character_energy:
     binding: 0.0
     store: 0.0
@@ -14334,11 +14339,20 @@ enemy_1:
 - mass:
     time: 633.171
     value: 75.0
-- position:
-    time: 638.8241
-    x: 3.6517
-    y: 43.2299
-    z: 1.0
+- velocity:
+    time: 638.8462
+    x: -5.9005
+    y: -3.8078
+    z: 0.0
+- collision:
+    body_part: chest
+    damage: 210.45
+    energy: 462.5274
+    other: player
+    time: 638.8462
+    x: 3.6643
+    y: 43.3163
+    z: 1.2
 - dimensions:
     time: 633.171
     x: 0.45
@@ -14346,11 +14360,6 @@ enemy_1:
     z: 1.8
     z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
-- velocity:
-    time: 638.8241
-    x: -3.7947
-    y: -1.293
-    z: 0.0
 - played_by:
     time: 638.8241
     value: nobody
@@ -15179,6 +15188,10 @@ enemy_2_ball_2_flight_2:
 enemy_2_ball_2_flight_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 638.8398 s: the magic on the ball is spent. It flies on south, straight
+      and level at 54.0 m/s, and touches nobody.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -15187,8 +15200,8 @@ enemy_2_ball_2_flight_3:
     duration: 0.0139
     start_time: 638.8259
 - event_state:
-    time: 638.8259
-    value: planned
+    time: 638.8398
+    value: complete
 - involved_entity: enemy_2
 - involved_entity: enemy_2_ball_2
 - description:
@@ -15894,14 +15907,34 @@ enemy_3_check_in_1:
 - check_in_attention:
     wake: true
 enemy_3_check_in_2:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_2 player
+    speech_only: false
+- description:
+    time: 638.8462
+    value: 'The player vanished from (1.1, 37) and stood by enemy_1, their glow gone;
+      then they leapt at enemy_1 and struck it on the body with their cane, hard.
+      enemy_1 went limp, its glow is gone, and it is flung toward the south-west;
+      the player ran into it in mid-leap and follows it in the air at about 6 m/s.
+      They are at (3.6, 43.4), 7.6 m from you, middle to middle; enemy_1''s body is
+      at (3.4, 43.1). enemy_2 glows and begins to glide off north-west. Your store
+      holds 350 J now, and what you do can''t cost more than that. Your ball 2 is
+      on its way back north toward (1.1, 37), where the player no longer is: it is
+      at y 17, moving at 8 m/s, and gets there in 0.94 s. Your ball 1 is 46 m from
+      the player, flying away south at 59 m/s, and stopping it takes 173 J, and your
+      store covers that.'
 - event:
     duration: 0.9
     start_time: 637.9707
 - object:
     type: event
-- description:
-    time: 637.9707
-    value: 'enemy_3''s check-in 2: enemy_3 takes in the surroundings and may act.'
+- pending_resolution:
+    answers: '["I hurl ball 2 straight at the player with 300 J \u2014 it''s already
+      at (1.1, 37), 7.6 m from them, so it reaches them in about 0.05 s moving ~77
+      m/s, hitting for up to 3000 J. That leaves 50 J in store."]'
+    is_checkpoint: false
+    time: 638.8706999999999
 - event_state:
     time: 637.9707
     value: planned
@@ -31577,6 +31610,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 14789.55
+    store: 894.4549
+    time: 638.8462
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -31608,11 +31645,6 @@ player:
     x: 0.0
     y: 42.5
     z: 1.2
-- position:
-    time: 638.8241
-    x: 3.9137
-    y: 43.5425
-    z: 1.0
 - speech:
     duration: 34.8889
     heard_by: player owzek anhes dolris instes
@@ -31709,15 +31741,25 @@ player:
       be no holds barred, not a regulated exchange of blows. That creates false exchanges.
     thread: main
     type: chat
+- position:
+    time: 638.8462
+    x: 3.7606
+    y: 43.4313
+    z: 1.0
 - velocity:
-    time: 638.8241
-    x: -6.937
-    y: -5.0378
+    time: 638.8462
+    x: -4.9628
+    y: -2.6802
     z: 0.0
-- character_energy:
-    binding: 15000.0
-    store: 0.0
-    time: 638.7469
+- collision:
+    body_part: chest
+    damage: 210.45
+    energy: 462.5274
+    other: enemy_1
+    time: 638.8462
+    x: 3.6643
+    y: 43.3163
+    z: 1.2
 - collision:
     body_part: cane
     damage: 0.0
@@ -38151,17 +38193,30 @@ player_check_in_99:
 player_jump_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 638.8462 s: still in the air, the player runs into enemy_1''s limp
+      body, front to front, at (3.66, 43.32). Closing speed 4.89 m/s, 80 kg against
+      75 kg: W_c = 462.5 J, body on body, e = 0.3. Each absorbs 210.4 J: the player''s
+      binding 15000 -> 14789.6 J, enemy_1''s stays 0. The impulse, 246.0 N s, slows
+      the player from 8.57 to 5.64 m/s and speeds the body up to 7.02 m/s, both toward
+      the south-west. The player comes down at world 638.8968 s.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.8462
 - event:
     duration: 0.0994
     start_time: 638.7468
 - event_state:
-    time: 638.7468
-    value: planned
+    time: 638.8462
+    value: complete
+- description:
+    time: 638.8462
+    value: The player, in mid-leap, ran into enemy_1's limp body and pushed it on
+      ahead of them.
 - involved_entity: player
 - involved_entity: enemy_1
-- description:
-    time: 638.7468
-    value: The player leaps south-west, low and fast.
 player_push_1:
 - object:
     type: event
@@ -38620,9 +38675,11 @@ simulation_clock:
 - world_clock: 617.6208000000001
 - world_clock: 555.1522
 - world_clock: 638.8398000000001
+- world_clock: 638.8462
 - world_clock: 546.8601999999998
 - world_clock: 638.1559
 - world_clock: 498.67609999999996
+- world_clock: 638.8706999999999
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
 - world_clock: 617.6557000000001

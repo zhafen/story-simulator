@@ -5,7 +5,7 @@ its body, what it holds, its energy and magic, what it sees now, and that
 the player character is in front of it and is an enemy; it answers with
 one action. It neither speaks nor hears, and its model is called when
 something it sees changes (a character it fights moves, comes into or
-leaves sight, or starts something at it), at a contact, and when an
+leaves sight, or starts something at it; going on along the same course is no change), at a contact, and when an
 action of its own ends. The rules it plays by are in docs/combat/rules.md.
 
 Components
@@ -26,6 +26,10 @@ ENEMY_TYPE = "enemy"
 BODY_KG, ARM_KG, POWER_W, BARE_REACH_M = 75.0, 3.75, 900.0, 1.0
 # How far off a loose thing is still listed, and how many at most.
 LOOSE_RANGE_M, LOOSE_SHOWN = 20.0, 8
+# How far off its course (m), or its velocity (m/s), somebody seen has to be to have moved, past rounding.
+COURSE_TOLERANCE = 0.05
+# How many outcomes of its own last actions an enemy is told.
+OUTCOMES_SHOWN = 2
 
 # docs/combat/rules.md, "Magic", in one line per specialty; any other shows its own description.
 MAGIC = {
@@ -35,7 +39,7 @@ MAGIC = {
         "from where it is to where you send it in D*sqrt(2m/(10E)) s, however far, and hits with up to 10E joules (1 kg, 6 m: "
         "0.27 s at 100 J, 0.11 s at 600 J). If it hits nothing it flies on, straight and at the "
         "same speed. Stopping it takes as much energy as it took to bring it to that speed; to send it elsewhere, or back, pay "
-        "for the stop and then for a new push. You can walk and use your hands meanwhile. On another's body, or what they hold, energy counts "
+        "for the stop and then for a new push, which starts from rest again: the time already flown is lost. You can walk and use your hands meanwhile. On another's body, or what they hold, energy counts "
         "five times, and they can resist."
     ),
     "teleporter": (
@@ -249,10 +253,128 @@ def _loose_things(registrar, here: tuple, positions: dict) -> list[str]:
     return [a for d, a in near[:LOOSE_SHOWN] if d <= LOOSE_RANGE_M]
 
 
+def _changed_course(registrar, who: str, within) -> bool:
+    """Whether a row of `who`'s `within` the time puts it off the course its earlier rows gave it.
+
+    Components
+    ----------
+    - how: When does an enemy get to act?
+    """
+    def timed(kind: str) -> list[tuple[float, tuple[float, ...]]]:
+        return sorted(
+            (float(r["time"]), tuple(float(r.get(axis) or 0.0) for axis in "xyz"))
+            for r in character._rows(registrar, kind, who, current=False) if r.get("time") is not None
+        )
+
+    places, speeds = timed("position"), timed("velocity")
+    still = (0.0, 0.0, 0.0)
+    for i, (t, v) in enumerate(speeds):
+        if within(t) and math.dist(v, speeds[i - 1][1] if i else still) > COURSE_TOLERANCE:
+            return True
+    for i, (t, place) in enumerate(places):
+        if not within(t):
+            continue
+        if not i:
+            return True
+        start, before = places[i - 1]
+        v = next((v for at, v in reversed(speeds) if at <= start), still)
+        # A change of velocity in between is caught above; here the straight course from the last place.
+        if math.dist(place[:2], [before[k] + v[k] * (t - start) for k in (0, 1)]) > COURSE_TOLERANCE:
+            return True
+    return False
+
+
+def led_shot(
+    start: tuple, mass: float, joules: float, target: tuple, velocity: tuple,
+) -> tuple[float, tuple[float, float]] | None:
+    """How long a push of `joules` from rest takes to meet a target that keeps its velocity, and where; None if it never does.
+
+    The push covers D metres in D*sqrt(2m/(10E)) s, so it is as fast on
+    average as a steady 1/sqrt(2m/(10E)): the meeting is where a circle
+    growing at that rate reaches the target.
+
+    Components
+    ----------
+    - how: How is a fighter told how long its shots take?
+    """
+    if joules <= 0:
+        return None
+    pace = 10 * joules / (2 * mass)
+    dx, dy, (vx, vy) = target[0] - start[0], target[1] - start[1], velocity[:2]
+    a, b, c = pace - vx * vx - vy * vy, dx * vx + dy * vy, dx * dx + dy * dy
+    if a <= 0:
+        return None
+    t = (b + math.sqrt(b * b + a * c)) / a
+    return t, (target[0] + vx * t, target[1] + vy * t)
+
+
+def _foes(registrar, who: str, now: float) -> dict[str, tuple[tuple[float, float], tuple[float, float]]]:
+    """Where each character `who` sees and fights is by `now`, and its velocity; those sitting out aside.
+
+    Components
+    ----------
+    - how: How is a fighter told how long its shots take?
+    """
+    positions, motion = character._positions(registrar), character._ground_motion(registrar, now)
+    aside = character.sitting_out(registrar)
+    foes = {}
+    for a in character._in_sight(registrar, who, positions):
+        if a in aside or is_enemy(registrar, a):
+            continue
+        vx, vy, elapsed = motion.get(a, (0.0, 0.0, 0.0))
+        foes[a] = ((positions[a][0] + vx * elapsed, positions[a][1] + vy * elapsed), (vx, vy))
+    return foes
+
+
+def _shot_lines(registrar, who: str, now: float, balls: list[str]) -> list[str]:
+    """Per ball and foe, when and where a new push would meet it, with all the store holds and with half.
+
+    Plain numbers, no advice; the stop is paid for first.
+
+    Components
+    ----------
+    - how: How is a fighter told how long its shots take?
+    """
+    left = energy(registrar, who, now)
+    if left is None:
+        return []
+    masses, positions, motion = _masses(registrar), character._positions(registrar), character._ground_motion(registrar, now)
+    lines = []
+    for ball in balls:
+        vx, vy, elapsed = motion.get(ball, (0.0, 0.0, 0.0))
+        here, mass = (positions[ball][0] + vx * elapsed, positions[ball][1] + vy * elapsed), masses.get(ball, 1.0)
+        stop = mass * (vx * vx + vy * vy) / 20
+        for foe, (place, velocity) in _foes(registrar, who, now).items():
+            told = []
+            for total in (left[0], left[0] / 2):
+                if total - stop >= 1 and (shot := led_shot(here, mass, total - stop, place, velocity)):
+                    t, (x, y) = shot
+                    told.append(f"{total:.0f} J, stop included, get there in {t:.2f} s, at ({x:.2f}, {y:.2f}), with {10 * (total - stop):.0f} J")
+            if told:
+                lines.append(f"- {ball} to {foe}, led for their present course: {'; '.join(told)}")
+    return lines
+
+
+def _last_outcomes(registrar, who: str, now: float) -> list[str]:
+    """What came of `who`'s last few choices, oldest first.
+
+    Components
+    ----------
+    - how: How does a fighter know what its last actions did?
+    """
+    ends = character._event_ends(registrar)
+    said = sorted(
+        (ends[r["alias"]][1], str(r["value"]).strip()) for r in character._rows(registrar, "outcome")
+        if r["alias"].startswith(f"{who}_check_in_") and r.get("value") and r["alias"] in ends and ends[r["alias"]][1] < now
+    )
+    return [f"- {text}" for _, text in said[-OUTCOMES_SHOWN:]]
+
+
 def seen_news(registrar, who: str, within) -> list[str]:
     """What `who` sees that is new: somebody it fights moved, or started something at it.
 
     `within` says whether a time is after its last choice and by now.
+    Going on along the same course, however often it is recorded, isn't moving.
     Other enemies' moves don't count, or a group would keep waking itself.
 
     Components
@@ -260,10 +382,7 @@ def seen_news(registrar, who: str, within) -> list[str]:
     - how: When does an enemy get to act?
     """
     foes = {a for a in character._in_sight(registrar, who, character._positions(registrar)) if not is_enemy(registrar, a)}
-    moved = {
-        r["alias"] for kind in ("position", "velocity") for r in character._rows(registrar, kind)
-        if r["alias"] in foes and r.get("time") is not None and within(float(r["time"]))
-    }
+    moved = {a for a in foes if _changed_course(registrar, a, within)}
     ends = character._event_ends(registrar)
     states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
     involved = {r["alias"] for r in character._rows(registrar, "involved_entity", current=False) if r.get("value") == who}
@@ -273,6 +392,17 @@ def seen_news(registrar, who: str, within) -> list[str]:
         and e in ends and within(ends[e][0])
     ]
     return [f"{a} moved" for a in sorted(moved)] + [f"{e} began" for e in begun]
+
+
+def _done_in(left: float, foes: dict) -> str:
+    """When something under way is done, and where each foe on a steady course is by then.
+
+    Components
+    ----------
+    - how: How is a fighter told how long its shots take?
+    """
+    then = " and ".join(f"{a} is then at ({x + vx * left:.2f}, {y + vy * left:.2f})" for a, ((x, y), (vx, vy)) in foes.items())
+    return f" Done in {left:.2f} s" + (f"; on their present course {then}." if then else ".")
 
 
 def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
@@ -290,14 +420,27 @@ def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
     moment = next((str(r.get("value")) for r in character._rows(registrar, "description", alias)), "")
     if moment and "takes in the surroundings and may act" not in moment:
         lines.append(f"This moment: {character._undrawn(moment.strip())}")
-    lines.append("In sight:\n" + ("\n".join(character._seen_lines(registrar, who, now, positions)) or "- nobody"))
+    foes = _foes(registrar, who, now)
+    seen = character._seen_lines(registrar, who, now, positions)
+    for foe, (_, (vx, vy)) in foes.items():
+        if vx or vy:
+            seen = [line + f", velocity ({vx:.2f}, {vy:.2f}) m/s" if line.startswith(f"- {foe}:") else line for line in seen]
+    lines.append("In sight:\n" + ("\n".join(seen) or "- nobody"))
     if balls := _own_balls(registrar, who):
         told = zip(_things(registrar, now, balls), _stopping(registrar, who, now, balls))
         lines.append("Your balls:\n" + "\n".join(line + note for line, note in told))
+        if shots := _shot_lines(registrar, who, now, balls):
+            lines.append("What a new push would take now:\n" + "\n".join(shots))
     running = under_way(registrar, who, now)
+    ends = character._event_ends(registrar)
     for own, title in ((False, "Under way, involving you"), (True, "What you are still doing")):
-        if told := [f"- since t {start:g} s: {text}" for _, start, text, mine in running if mine == own]:
+        if told := [
+            f"- since t {start:g} s: {text}" + (_done_in(ends[e][1] - now, foes) if own else "")
+            for e, start, text, mine in running if mine == own
+        ]:
             lines.append(f"{title}:\n" + "\n".join(told))
+    if did := _last_outcomes(registrar, who, now):
+        lines.append("What came of your last actions:\n" + "\n".join(did))
     if felt := character._contact_lines(registrar, who, now):
         lines.append("Last contact:\n" + felt[-1])
     if here is not None and (loose := _loose_things(registrar, here, positions)):

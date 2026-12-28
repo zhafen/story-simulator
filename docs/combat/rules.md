@@ -301,6 +301,9 @@ steel balls of 1 kg (6.2 cm across; size and steel are the world soul's), which
 they move by their magic, at the rate anything of that mass moves, with the
 tenfold work of a specialty. From 6 m a ball lands in 0.27 s at 100 J and 0.11 s
 at 600 J; at 600 J a free 75 kg body absorbs about 5300 J, at 100 J about 890 J.
+An enemy gets a turn when somebody it fights changes course, not while they go on
+steadily, and is told their velocity, when its pushes are done and where they will be by
+then, and how long a new push, led for their course, would take (set by the player, 2026-12-28).
 The gods stand at the edge of the combat ground
 and take no turns while the fight lasts. Stray balls pass through them without
 touching them (the world soul's ruling, 2026-12-27, for this fight only).

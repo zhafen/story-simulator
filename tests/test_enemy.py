@@ -233,3 +233,60 @@ def test_a_ball_too_costly_to_stop_now_says_what_is_missing(monkeypatch):
     a, b, c = enemy._stopping(None, "enemy_1", 0.0, ["a", "b", "c"])
     assert "takes 180 J, 90 J more than your store holds now" in a and "regains 90 J in 0.10 s" in a
     assert b == "; stopping it takes 20 J" and c == ""
+
+
+def test_a_steady_glide_wakes_no_enemy(registrar):
+    """Rows that only follow the player along the same course are no news; a changed velocity, or a place off it, is.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    def rows(y, vy, t):
+        return (f"player:\n    - position: {{x: 0.0, y: {y}, z: 0.0, time: {t}}}\n"
+                f"    - velocity: {{x: 0.0, y: {vy}, z: 0.0, time: {t}}}\n")
+
+    _write(registrar, _check_in("enemy_1", 1, 10.0, chose=True) + rows(3.6, -2.0, 10.2))
+    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.1) == []
+    _write(registrar, rows(3.4, -4.0, 10.3))
+    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.1) == ["player moved"]
+    _write(registrar, rows(9.0, -4.0, 10.4))
+    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.35) == ["player moved"]
+
+
+def test_an_enemy_is_told_what_its_shots_take(registrar):
+    """The player's velocity, a push under way against where the player will be, led shots, and its last outcome.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    _write(registrar, _check_in("enemy_1", 1, 9.8, chose=True) + """    - outcome: {progress: complete, value: The ball goes north.}
+enemy_1_ball_1_flight_1:
+    - object: {type: event}
+    - event: {start_time: 9.9, duration: 0.6}
+    - event_state: {value: planned, time: 9.9}
+    - description: {value: A ball goes north., time: 9.9}
+    - involved_entity: enemy_1
+    - involved_entity: enemy_1_ball_1
+""")
+    prompt = character.build_prompt(registrar, MagicMock(), "enemy_1", "enemy_1_check_in_2", 10.0)
+    for part in (
+        "toward you, velocity (0.00, -2.00) m/s", "A ball goes north. Done in 0.50 s; on their present course player is then at (0.00, 3.00).",
+        "starts from rest again", "What came of your last actions:\n- The ball goes north.",
+        "- enemy_1_ball_1 to player, led for their present course: ",
+    ):
+        assert part in prompt, part
+
+
+def test_a_led_shot_meets_what_it_is_aimed_at():
+    """The time is the push's own for the distance to where the target then is.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    t, (x, y) = enemy.led_shot((0.0, 0.0), 1.0, 100.0, (6.0, 0.0), (3.0, 0.0))
+    assert (x, y) == pytest.approx((6.0 + 3.0 * t, 0.0))
+    assert t == pytest.approx(x * (2 / 1000) ** 0.5)
+    assert enemy.led_shot((0.0, 0.0), 1.0, 1.0, (6.0, 0.0), (30.0, 0.0)) is None

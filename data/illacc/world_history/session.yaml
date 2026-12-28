@@ -18991,6 +18991,10 @@ enemy_1:
     binding: 1500.0
     store: 0.0
     time: 638.0126
+- character_energy:
+    binding: 1500.0
+    store: 175.0
+    time: 638.207
 - object:
     type: enemy
 - played_by:
@@ -19022,15 +19026,19 @@ enemy_1:
 - character_energy:
     binding: 1500.0
     store: 175.0
-    time: 638.207
-- character_energy:
-    binding: 1500.0
-    store: 175.0
     time: 638.2069
 - character_energy:
     binding: 1500.0
     store: 0.0
     time: 638.207
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 638.8737
+- character_energy:
+    binding: 1500.0
+    store: 0.0
+    time: 638.2071
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -19283,16 +19291,16 @@ enemy_1:
     z: 0.0
 - character_energy:
     binding: 1500.0
+    store: 177.5
+    time: 638.4042
+- character_energy:
+    binding: 1500.0
     store: 0.0
-    time: 638.2071
+    time: 638.4043
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 638.8737
-- character_energy:
-    binding: 1500.0
-    store: 177.5
-    time: 638.4042
+    time: 639.071
 - mass:
     time: 633.171
     value: 75.0
@@ -19311,10 +19319,15 @@ enemy_1:
     x: 3.9858
     y: 42.9787
     z: 1.0
+- position:
+    time: 638.4651
+    x: 3.9788
+    y: 42.984
+    z: 1.0
 - character_energy:
     binding: 1500.0
-    store: 0.0
-    time: 638.4043
+    store: 360.0
+    time: 638.8042
 - dimensions:
     time: 633.171
     x: 0.45
@@ -19322,14 +19335,14 @@ enemy_1:
     z: 1.8
     z_offset: -1.0
 - position:
-    time: 638.4651
-    x: 3.9788
-    y: 42.984
-    z: 1.0
-- position:
     time: 638.5433
     x: 3.9494
     y: 43.0063
+    z: 1.0
+- position:
+    time: 638.6702
+    x: 3.8525
+    y: 43.0798
     z: 1.0
 - velocity:
     time: 638.207
@@ -19346,40 +19359,45 @@ enemy_1:
     x: 0.0
     y: 0.0
     z: 0.0
-- magic_archetype: allsides_archetype_mover
 - velocity:
     time: 638.4651
     x: -0.2293
     y: 0.1738
     z: 0.0
+- magic_archetype: allsides_archetype_mover
 - velocity:
     time: 638.5433
     x: -0.5241
     y: 0.3973
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 639.071
-- position:
-    time: 638.6702
-    x: 3.8525
-    y: 43.0798
-    z: 1.0
-- position:
-    time: 638.7468
-    x: 3.7647
-    y: 43.1464
-    z: 1.0
 - velocity:
     time: 638.6702
     x: -1.0026
     y: 0.76
     z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 0.0
+    time: 638.8043
+- position:
+    time: 638.7468
+    x: 3.7647
+    y: 43.1464
+    z: 1.0
+- position:
+    time: 638.8043
+    x: 3.6842
+    y: 43.2074
+    z: 1.0
 - velocity:
     time: 638.7468
     x: -1.2914
     y: 0.9789
+    z: 0.0
+- velocity:
+    time: 638.8043
+    x: -1.5082
+    y: 1.1432
     z: 0.0
 enemy_1_ball_1:
 - object:
@@ -19721,17 +19739,37 @@ enemy_1_ball_2_flight_2:
 enemy_1_body_flight_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 638.8043 s: enemy_1 breaks this push off for a new one, at (3.68,
+      43.21), moving at 1.89 m/s north-west.'
 - event:
     duration: 1.454
     start_time: 638.4043
 - event_state:
     time: 638.4043
     value: planned
+- event_state:
+    time: 638.8043
+    value: complete
 - involved_entity: enemy_1
 - description:
     time: 638.4043
     value: 'enemy_1''s magic pushes its own body: it glides off north-west, faster
       and faster.'
+enemy_1_body_flight_2:
+- object:
+    type: event
+- event:
+    duration: 0.6505
+    start_time: 638.8043
+- event_state:
+    time: 638.8043
+    value: planned
+- involved_entity: enemy_1
+- description:
+    time: 638.8043
+    value: enemy_1's magic pushes its own body, now toward the west.
 enemy_1_check_in_1:
 - check_in_attention:
     chose: true
@@ -19937,6 +19975,15 @@ enemy_1_check_in_4:
 - event:
     duration: 0.3392
     start_time: 638.4651
+- outcome:
+    progress: complete
+    value: 'World 638.8043 s: enemy_1 turns to the player, breaks off its old push
+      and pushes its own body toward enemy_2 at (0, 43) with all 360 J: 75 kg, 13.0
+      m/s² over 3.69 m, on top of the 1.89 m/s it already has. It would be there at
+      world 639.4548 s and glows until then. Store 360 -> 0 J.'
+- event_state:
+    time: 638.4651
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -19954,8 +20001,8 @@ enemy_1_check_in_4:
       about 0.1 m further before that. Your two balls are more than 45 m away and
       still flying off. You are still gliding toward where you sent yourself.'
 - event_state:
-    time: 638.4651
-    value: planned
+    time: 638.8043
+    value: complete
 - involved_entity: enemy_1
 - check_in_attention:
     arrival: true
@@ -46007,6 +46054,10 @@ player_cane_swing_6:
 player_cane_swing_7:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.8241
 - event:
     duration: 0.0773
     start_time: 638.7468
@@ -53669,8 +53720,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 638.1393999999999
@@ -53692,8 +53743,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -53715,12 +53766,12 @@ simulation_clock:
 - world_clock: 617.6208000000001
 - world_clock: 555.1522
 - world_clock: 546.8601999999998
-- world_clock: 498.67609999999996
 - world_clock: 638.1559
+- world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -53731,13 +53782,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -53764,8 +53815,8 @@ simulation_clock:
 - world_clock: 638.2286
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -53776,8 +53827,8 @@ simulation_clock:
 - world_clock: 638.4651
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -53823,8 +53874,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 503.285
 - world_clock: 637.9707
+- world_clock: 503.285
 - world_clock: 638.1954999999999
 - world_clock: 638.207
 - world_clock: 481.5072
@@ -53848,16 +53899,17 @@ simulation_clock:
 - world_clock: 638.2000999999999
 - world_clock: 616.275
 - world_clock: 622.5812000000001
-- world_clock: 638.2365
 - world_clock: 637.7565
+- world_clock: 638.2365
+- world_clock: 638.8241
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
 - world_clock: 638.4718
-- world_clock: 547.2659
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

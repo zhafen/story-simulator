@@ -334,9 +334,12 @@ def schedule_next_check_in(
     return alias
 
 
-# A request to give characters another check-in: a line
-# `continue: <who>[ in <N> s][, <who>...]`, anywhere in the answer, case-insensitive.
-_CONTINUE_LINE = re.compile(r"^\s*continue:\s*(?P<who>.+?)\s*$", re.IGNORECASE | re.MULTILINE)
+# A request to give characters another check-in: `continue: <who>[ in <N> s][, <who>...]`, case-insensitive,
+# on a line of its own anywhere in the answer, or ending a line after a full sentence.
+_CONTINUE_WHO = r"\w+(?:\s+in\s+\d+(?:\.\d+)?\s*s(?:ec(?:ond)?s?)?)?"
+_CONTINUE_LINE = re.compile(
+    rf"(?:^\s*|(?<=[.!?\"'”’)])[ \t]+(?=continue:[ \t]*{_CONTINUE_WHO}(?:,[ \t]*{_CONTINUE_WHO})*[ \t.]*$))"
+    r"continue:\s*(?P<who>.+?)[\s.]*$", re.IGNORECASE | re.MULTILINE)
 _CONTINUE_ITEM = re.compile(r"^(?P<who>.+?)(?:\s+in\s+(?P<delay>\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?)?$", re.IGNORECASE)
 
 
@@ -345,7 +348,8 @@ def continue_requests(answer: str) -> dict[str, float | None]:
 
     `continue: owzek in 5 s` gives owzek a check-in ending 5 s from now
     (e.g. a walk's arrival); a bare `continue: owzek` one after a drawn
-    reaction time. The first request per character wins.
+    reaction time. The first request per character wins. It may end a
+    line, after a full sentence, as well as stand on its own.
 
     Components
     ----------

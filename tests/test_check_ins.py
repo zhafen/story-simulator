@@ -217,6 +217,25 @@ def test_continue_lines_name_the_characters_to_keep_polling():
     assert core.continue_characters("continue: ann\ncontinue: ann") == ["ann"]
 
 
+@pytest.mark.parametrize("answer, asked", [
+    ("It hits with up to 200 J. continue: enemy_3 in 0.22 s", {"enemy_3": 0.22}),
+    ("I step sideways, so my store refills. Continue: enemy_2 in 0.5 s.", {"enemy_2": 0.5}),
+    ('"I wait." continue: ann, bob in 2 s\nThen more.', {"ann": None, "bob": 2.0}),
+    ("continue: ann in 0.4 s.", {"ann": 0.4}),
+    ("It kept him polling (continue: ann), so nothing changed.", {}),
+    ("They want to continue: ann", {}),
+    ("The duel is over. Continue: the walk goes on", {}),
+])
+def test_continue_is_also_read_at_the_end_of_a_line_after_a_sentence(answer, asked):
+    """An answer often puts its `continue:` right after its last sentence; mid-sentence mentions stay words.
+
+    Components
+    ----------
+    - how: How is a request to keep polling found when it isn't on its own line?
+    """
+    assert core.continue_requests(answer) == asked
+
+
 @pytest.mark.slow
 def test_schedule_next_check_in_writes_description_state_and_involved_entity():
     """A code-created check-in is complete on its own: description,

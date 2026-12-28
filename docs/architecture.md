@@ -111,8 +111,8 @@ Two writes are code's own, not a responder's: `process_event` records
 the popped event's end_time as the new `world_clock` value, and, once plan
 has answered, it schedules check-ins. A check-in is an event named
 `<character>_check_in_<n>`. To keep a character polling, the plan answer
-just includes a line `continue: <character>` (or `continue: <a>, <b>`;
-`continue_characters` reads them): code creates
+just includes a line `continue: <character>` (or `continue: <a>, <b>`), on its
+own or ending a line after a sentence (`continue_characters` reads them): code creates
 `<character>_check_in_<n+1>` itself (`schedule_next_check_in`: a generic
 description, event_state planned, the character as involved_entity, n one
 past its highest). A check-in the answer created by hand with no `event`

@@ -260,16 +260,6 @@
   "n": 0
  },
  {
-  "alias": "player",
-  "component": "character_energy",
-  "fields": {
-   "binding": 14732.3,
-   "store": 2225.7,
-   "time": 639.5345
-  },
-  "n": 0
- },
- {
   "alias": "enemy_3",
   "component": "character_energy",
   "fields": {
@@ -641,16 +631,6 @@
  },
  {
   "alias": "enemy_3_check_in_13",
-  "component": "check_in_attention",
-  "fields": {
-   "chose": true,
-   "in_sight": "player",
-   "speech_only": false
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_check_in_7",
   "component": "check_in_attention",
   "fields": {
    "chose": true,
@@ -1786,15 +1766,6 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_133",
-  "component": "event_state",
-  "fields": {
-   "time": 639.4622,
-   "value": "complete"
-  },
-  "n": 0
- },
- {
   "alias": "enemy_3_check_in_7",
   "component": "event_state",
   "fields": {
@@ -2636,56 +2607,11 @@
   "n": 0
  },
  {
-  "alias": "enemy_3_check_in_7",
+  "alias": "enemy_3_ball_2_flight_8",
   "component": "outcome",
   "fields": {
    "progress": "complete",
-   "value": "World 639.5345 s: enemy_3 stops its ball 1, flying off at 58.9 m/s, with 173 J, and sends it at (-3.4, 43), where it takes the player to be going. It has 442 J in its store, not the 573 J it means to spend, so 269 J are left for the push. The ball is at (48.70, -28.99), stops at (51.18, -32.35) at world 639.6764 s and gets to that spot at 642.2143 s, 93.0 m, moving at 73.3 m/s, not in the 0.22 s enemy_3 has in mind. enemy_3 glows until then. Its ball 2 goes on as sent, and it keeps stepping back. Store 442 -> 0 J."
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_check_in_13",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 640.4368 s: enemy_3 pushes its own body with 180 J from (-5.55, 43.42), drifting at 2.74 m/s, toward (-2.6, 44.2): 75 kg over 3.05 m, there at world 641.6829 s, moving at 7.25 m/s. Its balls go on as sent. enemy_3 glows until all have arrived. Store 194 -> 14 J."
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_check_in_11",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 640.0898 s: enemy_3 kicks off with 60 J, straight away from the player, 1.81 m off: 1.26 m/s on top of its drift, 2.13 m/s west-north-west now. 110 J go to its ball 2, at (8.13, 26.69) at 10.8 m/s: 5.8 J stop it at (8.06, 26.81) at world 640.1158 s, and 104.2 J send it at (-2.3, 42.7), 19.0 m, there at 640.9470 s, moving at 45.6 m/s. The player passed there a little while ago. Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store 181 -> 11 J."
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_ball_2_flight_6",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 639.7524 s: enemy_3 breaks this push off for a new one."
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_check_in_9",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 639.9040 s: enemy_3 sends its ball 2 at the player's place now, (-2.4, 42.5), with 120 J: 0.3 J stop it at (8.67, 25.88) at world 639.9096 s, and 119.7 J send it 20.0 m, there at 640.7259 s, moving at 48.9 m/s with 1197 J. It breaks off the push on its own body and puts 4 J against its glide of 1.35 m/s: stopping dead would take 6.8 J, so it only slows, to 0.87 m/s by world 639.9907 s, and drifts on west-north-west. Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store 138 -> 14 J."
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_body_flight_1",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 639.9040 s: enemy_3 breaks this push off and slows itself."
+   "value": "World 640.0898 s: enemy_3 breaks this push off for a new one."
   },
   "n": 0
  },
@@ -2699,20 +2625,20 @@
   "n": 0
  },
  {
-  "alias": "enemy_3_ball_2_flight_8",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 640.0898 s: enemy_3 breaks this push off for a new one."
-  },
-  "n": 0
- },
- {
   "alias": "enemy_3_check_in_10",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 640.2040 s: enemy_3 stops its ball 2, at (7.94, 26.99) at 4.8 m/s, which takes 1.2 J, not 6, at world 640.2157 s, and sends it with 94 J at (-5.8, 41.6), where it takes the player to be going: 20.0 m, there at 641.1396 s, 0.94 s from now and not the 0.5 s it has in mind, moving at 43.4 m/s with 940 J. It kicks off again with 14 J, west-north-west, 2.74 m/s now. Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store 114 -> 5 J."
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_check_in_7",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 639.5345 s: enemy_3 stops its ball 1, flying off at 58.9 m/s, with 173 J, and sends it at (-3.4, 43), where it takes the player to be going. It has 442 J in its store, not the 573 J it means to spend, so 269 J are left for the push. The ball is at (48.70, -28.99), stops at (51.18, -32.35) at world 639.6764 s and gets to that spot at 642.2143 s, 93.0 m, moving at 73.3 m/s, not in the 0.22 s enemy_3 has in mind. enemy_3 glows until then. Its ball 2 goes on as sent, and it keeps stepping back. Store 442 -> 0 J."
   },
   "n": 0
  },
@@ -2735,6 +2661,15 @@
   "n": 0
  },
  {
+  "alias": "enemy_3_check_in_13",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 640.4368 s: enemy_3 pushes its own body with 180 J from (-5.55, 43.42), drifting at 2.74 m/s, toward (-2.6, 44.2): 75 kg over 3.05 m, there at world 641.6829 s, moving at 7.25 m/s. Its balls go on as sent. enemy_3 glows until all have arrived. Store 194 -> 14 J."
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_ball_2_flight_9",
   "component": "outcome",
   "fields": {
@@ -2749,6 +2684,33 @@
   "fields": {
    "progress": "complete",
    "value": "World 639.9040 s: enemy_3 breaks this push off for a new one."
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_body_flight_1",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 639.9040 s: enemy_3 breaks this push off and slows itself."
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_check_in_11",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 640.0898 s: enemy_3 kicks off with 60 J, straight away from the player, 1.81 m off: 1.26 m/s on top of its drift, 2.13 m/s west-north-west now. 110 J go to its ball 2, at (8.13, 26.69) at 10.8 m/s: 5.8 J stop it at (8.06, 26.81) at world 640.1158 s, and 104.2 J send it at (-2.3, 42.7), 19.0 m, there at 640.9470 s, moving at 45.6 m/s. The player passed there a little while ago. Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store 181 -> 11 J."
+  },
+  "n": 0
+ },
+ {
+  "alias": "enemy_3_ball_2_flight_6",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 639.7524 s: enemy_3 breaks this push off for a new one."
   },
   "n": 0
  },
@@ -2771,6 +2733,15 @@
   "n": 0
  },
  {
+  "alias": "enemy_3_check_in_9",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 639.9040 s: enemy_3 sends its ball 2 at the player's place now, (-2.4, 42.5), with 120 J: 0.3 J stop it at (8.67, 25.88) at world 639.9096 s, and 119.7 J send it 20.0 m, there at 640.7259 s, moving at 48.9 m/s with 1197 J. It breaks off the push on its own body and puts 4 J against its glide of 1.35 m/s: stopping dead would take 6.8 J, so it only slows, to 0.87 m/s by world 639.9907 s, and drifts on west-north-west. Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store 138 -> 14 J."
+  },
+  "n": 0
+ },
+ {
   "alias": "enemy_3_ball_2_flight_11",
   "component": "outcome",
   "fields": {
@@ -2780,20 +2751,20 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_108",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 522.2217 s: the player turns south and walks at 1.4 m/s from (0, 42.85) to their starting mark at (0, 37), cane in the right hand and shield on the left arm, arriving at 526.4003 s. They are still busy with their last message until 546.86 s, so their next goes out then in the main thread, to Instes: \"All right, let's get to it.\""
-  },
-  "n": 0
- },
- {
   "alias": "player_check_in_61",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 322.4958 s: the second bout begins. The player, at the south mark (x 0, y 37.0000), sets off north toward Anhes, shield raised on the left arm, cane at the ready in the right hand. Jump movement, cautious approach, low cruise speed 1.4 m/s: small hops of 0.15 s, 0.21 m each, rising and falling 0.028 m. Moving mass 80.13 kg (75 kg body, 1.83 kg cane, 3.3 kg shield). The first kick costs 100.2 J (+1.4 m/s forward, 0.736 m/s up), store 300 -> 199.8 J. While the player keeps on, each touchdown costs about 43.4 J (absorb 21.7 J, kick 21.7 J) against 135 J refilled per hop. Only the start of the walk is recorded so far. Anhes stands 6.0 m away at the north mark, facing the player."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_108",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 522.2217 s: the player turns south and walks at 1.4 m/s from (0, 42.85) to their starting mark at (0, 37), cane in the right hand and shield on the left arm, arriving at 526.4003 s. They are still busy with their last message until 546.86 s, so their next goes out then in the main thread, to Instes: \"All right, let's get to it.\""
   },
   "n": 0
  },
@@ -3364,94 +3335,6 @@
    "time": 638.3486,
    "x": 0.02,
    "y": 36.31,
-   "z": 1.4
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2_ball_1",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": 1.6938,
-   "y": 17.2003,
-   "z": 1.4
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2_ball_2",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": -2.9636,
-   "y": -14.8504,
-   "z": 1.4
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": -4.1986,
-   "y": 43.0,
-   "z": 1.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": -1.1825,
-   "y": 42.7122,
-   "z": 1.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_ball_2",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": 9.6574,
-   "y": 23.9208,
-   "z": 1.4
-  },
-  "n": 0
- },
- {
-  "alias": "player",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": -0.9586,
-   "y": 43.0647,
-   "z": 1.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_1",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": -0.4934,
-   "y": 40.5804,
-   "z": 1.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_ball_1",
-  "component": "position",
-  "fields": {
-   "time": 639.5345,
-   "x": 48.7021,
-   "y": -28.9857,
    "z": 1.4
   },
   "n": 0
@@ -4743,94 +4626,6 @@
   "alias": "enemy_2_ball_1",
   "component": "velocity",
   "fields": {
-   "time": 639.5345,
-   "x": 0.7409,
-   "y": 5.0446,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2_ball_2",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": 0.1682,
-   "y": 1.4826,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": -0.8944,
-   "y": 0.0,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": -4.0734,
-   "y": -2.3453,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_ball_2",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": -2.5351,
-   "y": 5.1285,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "player",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": -3.9006,
-   "y": -1.4767,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_1",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": -5.9005,
-   "y": -3.8078,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_3_ball_1",
-  "component": "velocity",
-  "fields": {
-   "time": 639.5345,
-   "x": 34.9304,
-   "y": -47.3959,
-   "z": 0.0
-  },
-  "n": 0
- },
- {
-  "alias": "enemy_2_ball_1",
-  "component": "velocity",
-  "fields": {
    "time": 639.7524,
    "x": 0.7409,
    "y": 5.0446,
@@ -5640,14 +5435,6 @@
   "component": "world_clock",
   "fields": {
    "value": 640.6989000000001
-  },
-  "n": 0
- },
- {
-  "alias": "simulation_clock",
-  "component": "world_clock",
-  "fields": {
-   "value": 639.5345
   },
   "n": 0
  },

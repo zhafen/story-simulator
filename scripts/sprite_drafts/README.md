@@ -1,6 +1,6 @@
 # Sprite drafts
 
-The scripts behind the pixel-art body drafts for the Illacc gods, kept in
+The scripts behind the pixel-art body drafts for the Allsides gods, kept in
 the order they were tried. Each writes a PNG sheet into the current
 directory. `ff_flat.py` is the current direction (flat chibi figures in the
 style of 16-bit JRPG field sprites, and Owzek's variants in Owzek's own

@@ -75,7 +75,7 @@ except Debug, which moves it:
   over the bout around it); (3) else the same among events whose own rows
   name the entity's id (a tree a check-in planted); (4) else, in a gap
   between the entity's events, the last one to end before it (a hop's
-  positions between polls). In the Illacc save that places about 78% of
+  positions between polls). In the Allsides save that places about 78% of
   rows; the rest are Unplaced.
   Retracted rows (taken back with `retract` or `rewind`; each export lists
   them in the save's `retracted.json`) stay in the list, greyed out, struck
@@ -198,12 +198,12 @@ built infrastructure-tower page, and stand out of recesses in the great
 tablet's face. An entity whose current dimensions have no size (the dropped
 mountain and cliff) is left off the map.
 
-Current build for the Illacc save (sibling checkouts of emc2p and iacs):
+Current build for the Allsides save (sibling checkouts of emc2p and iacs):
 
 ```bash
 (cd ../emc2p && uv run python apps/infra_tower/build.py /tmp/tower.html . ../iacs ../story-simulator)
 A=apps/world_viewer/art
-uv run python scripts/build_world_viewer.py data/illacc OUT.html --towers /tmp/tower.html \
+uv run python scripts/build_world_viewer.py data/allsides OUT.html --towers /tmp/tower.html \
   --art owzek_counting_house=$A/owzek_counting_house.png@24,48 \
   --art anhes_room=$A/anhes_room.png@24,48 \
   --art dolris_room=$A/dolris_room.png@24,48 \
@@ -242,7 +242,7 @@ read from the sim's working directory, so absolute ones are safer. Restart
 `story-simulator-mcp` (`pkill -f story-simulator-mcp`) for it to see a change
 to either variable.
 
-A rebuild of the Illacc save (about 3,000 history rows, five art places and
+A rebuild of the Allsides save (about 3,000 history rows, five art places and
 the towers) takes about 0.6 s; the save's yaml is read with libyaml's C
 parser, without which it took about 4 s.
 

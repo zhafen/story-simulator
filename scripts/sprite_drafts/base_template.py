@@ -12,7 +12,7 @@ a ``sprite`` component holds, for each view.
 Components
 ----------
 - how: How does every new character's sprite start from one shared body?
-- how_parent: story_sim_sprite_drafts
+- how_parent: story_sim_sprite_making
 """
 PALETTE = 'k=#2b2d3a h=#577277 s=#c7cfcc e=#090a14 c=#a8b5b2 d=#819796 b=#394a50'
 FRONT = """\

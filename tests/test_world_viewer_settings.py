@@ -68,6 +68,6 @@ def test_each_save_has_its_own_port_and_files():
     def which(**env):
         return subprocess.run([sys.executable, ROOT / "scripts/playthrough/which.py"], env={**os.environ, "STORY_SAVE": "", "STORY_PORT": "", "SP": "/tmp/sp", **env}, capture_output=True, text=True)
 
-    assert which().stdout.split()[1:] == ["STORY_SAVE=data/illacc", "STORY_PORT=8799", "OUR=/tmp/sp/"]
+    assert which().stdout.split()[1:] == ["STORY_SAVE=data/allsides", "STORY_PORT=8799", "OUR=/tmp/sp/"]
     assert which(STORY_SAVE="data/shore").stdout.split()[1:] == ["STORY_SAVE=data/shore", "STORY_PORT=8798", "OUR=/tmp/sp/shore_"]
     assert which(STORY_SAVE="data/other").returncode != 0

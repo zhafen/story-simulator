@@ -1,0 +1,716 @@
+# How the first world, Allsides, is made: its land, its gods and their home, its magic and its saves.
+#
+# Everything here is about this one world. What any world can use (the event loop, physics, the domain
+# model's rules, the viewers) is in the other files, and nothing there should have a parent here, so that
+# this world can become a repository of its own later. Its code and data:
+# apps/cosmic_web, data/allsides, data/shore, docs/images, playtests/sparring_council, scripts/sprite_drafts,
+# scripts/music_drafts, apps/world_viewer/art, scripts/plot_cosmic_web.py, scripts/plot_density_lines.py,
+# scripts/relere_towers.py, scripts/generate_god_names.py and scripts/extract_allsides.py.
+
+story_sim_allsides:
+    - description: Allsides, the first world made with story-simulator, on the dark matter of the cosmic web. Kept apart from the parts any world can use, as it may move to a repository of its own.
+    - how: How is the first world made?
+    - known_problem:
+          value: >
+              Some general code still knows this world: the World Viewer's fallback title and first view (Relere and its commons) and
+              its Towers drawing, and the playthrough scripts' default save, place pictures and hearers.
+          workaround: Turn these into settings of each save (its viewer.yaml) before a split.
+    - how_parent: story_sim_mission
+
+story_sim_build_ground:
+    - description: The land the world's builders start from and shape, before anything stands on it. Making the features themselves is story_sim_terrain. Starting point is docs/research/map_generation_review.md.
+    - how: How is the underlying geography determined?
+    - how_parent: story_sim_allsides
+    - question:
+          value: How do we determine the underlying geography that they are building?
+          status: open
+
+story_sim_cosmic_framework:
+    - description: >
+          The world stands on the dark matter distribution of a real
+          cosmological simulation at redshift 0, which is then converted into
+          worlds. First snapshot is OWLS snapshot_033 from the yt sample data,
+          25 Mpc/h across with 128^3 dark matter particles, plotted in
+          docs/images/cosmic_web_z0.png.
+    - solution:
+          value: story_sim_build_ground
+          selected: true
+          date: '2026-12-27'
+          note: Given by the user. How it is converted into worlds is open.
+    - how_parent: story_sim_build_ground
+
+story_sim_world_shapes:
+    - description: Turning the dark matter distribution into places with ground to stand on, joined to each other.
+    - how: How is the dark matter distribution converted into worlds?
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_density_surfaces:
+    - description: >
+          A surface of constant density is the ground. Denser matter is inside
+          the worlds and open space lies between them; the nodes of the web are
+          the worlds and its filaments the connections. The most common density
+          by volume, 0.15 times the average, joins everything but holds 66% of
+          space. Twice the average holds 5% and still joins 98% of the densest
+          halo regions in one piece. Drawn in docs/images/density_lines_z0.png
+          and, in three dimensions, by apps/cosmic_web.
+    - solution:
+          value: story_sim_world_shapes
+          selected: true
+          date: '2026-12-27'
+          note: Given by the user.
+    - question:
+          value: Which density is the surface of the worlds?
+          answer: Twice the average.
+          status: answered
+    - question:
+          value: Which solution for the length scale of the world is selected?
+          status: open
+    - how_parent: story_sim_world_shapes
+
+story_sim_civilization_site:
+    - description: Somewhere people can build steadily, so gravity has to run close to straight into the ground.
+    - how: How is a place for a civilization chosen?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_most_level_ground:
+    - description: >
+          At every point of the surface, take the dot product of the
+          directions of gravity and of the inward normal. Ground is level
+          above 0.9, within 26 degrees. Slide a cube 3 Mpc/h across over the
+          whole box, which repeats, and keep the one with the most level
+          ground. Built in apps/cosmic_web/build.py.
+    - solution:
+          value: story_sim_civilization_site
+          selected: true
+          date: '2026-12-27'
+          note: The user's method; the 0.9 cutoff is a first try.
+    - how_parent: story_sim_civilization_site
+
+story_sim_one_side_map:
+    - description: >
+          Cut the chosen 3 Mpc/h piece through the middle of its matter,
+          across the line its level ground faces along the most. Keep the
+          side with more level ground, in a box 2 Mpc/h across, turned so
+          that up is straight against the average gravity on its ground.
+    - how: How does a piece of filament become a map with one ground and one sky?
+    - how_parent: story_sim_most_level_ground
+
+story_sim_valley_with_water:
+    - description: >
+          Let 200,000 drops go evenly through the open space of the whole
+          repeating box, let them settle, and take the place near the most
+          level ground where most of them lie. Every zoom is centred on
+          it, with up against the average gravity there.
+    - how: Which part of the one-sided map is built out first?
+    - how_parent: story_sim_one_side_map
+
+story_sim_light:
+    - description: What lights the worlds, by day or at all. The solutions can be blended.
+    - how: How is it determined where light comes from?
+    - citation:
+          title: Pictures in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_density_surfaces
+
+story_sim_light_from_voids:
+    - description: Light comes from the voids, the emptiest parts of the open space.
+    - solution:
+          value: story_sim_light
+    - how_parent: story_sim_light
+
+story_sim_light_placed:
+    - description: All is dark until characters place lights.
+    - solution:
+          value: story_sim_light
+          selected: false
+          date: '2026-12-27'
+          note: Not selected for now, by the user.
+    - how_parent: story_sim_light
+
+story_sim_light_from_spots:
+    - description: >
+          Light comes from glowing spots at random places on the ground,
+          bare or under water. The pattern can go from a few very bright
+          spots to many broad, dim ones, with the same total light in each
+          and as much as the voids give, so that only the pattern differs.
+    - solution:
+          value: story_sim_light
+          selected: true
+    - how_parent: story_sim_light
+
+story_sim_light_spot_pattern:
+    - description: The total light is the same in each and as much as the voids give, so only the pattern differs.
+    - how: How is the light shared out among the glowing spots?
+    - citation:
+          title: Pictures in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_light_from_spots
+
+story_sim_light_spots_few:
+    - description: >
+          A few very bright spots, 1 km wide.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_middle:
+    - description: >
+          Ten times as many spots, 1.8 km wide and dimmer.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_mixed:
+    - description: >
+          Half the light from a few very bright spots, half from many smaller, dimmer ones.
+    - solution:
+          value: story_sim_light_spot_pattern
+          selected: true
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_spots_many:
+    - description: >
+          A hundred times as many spots, broad and dim.
+    - solution:
+          value: story_sim_light_spot_pattern
+    - how_parent: story_sim_light_spot_pattern
+
+story_sim_light_color:
+    - description: The colour of the light itself, wherever it comes from. The renders share one small made-up place of granite and water, with the same total light from one very bright spot and two wide, dim ones, as different in strength as in the mixed pattern but closer together.
+    - how: How is the colour of the light decided?
+    - citation:
+          title: Pictures in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_light
+    - question:
+          value: Which colour is the light?
+          status: open
+
+story_sim_light_color_daylight:
+    - description: >
+          Daylight: white, like the sky at noon (6500 K).
+    - solution:
+          value: story_sim_light_color
+    - pro: "Everything shows its own colour, the grey and pink of granite and the blue of water included."
+    - con: "The least moody of the four: grey rock stays grey."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_lamp:
+    - description: >
+          Classic lamp: orange-white, like an old filament bulb (2700 K).
+    - solution:
+          value: story_sim_light_color
+    - pro: "Homely, and the colour people already link with a lit place in the dark."
+    - con: "Lit windows in the same colour would hardly stand out from it."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_rainbow:
+    - description: >
+          Rainbow: each source has a colour of its own, so the light mixes where their reach overlaps.
+    - solution:
+          value: story_sim_light_color
+    - pro: "The colour of the light tells a place apart and shows the way."
+    - pro: "Shadows and overlaps take on colours of their own."
+    - con: "Things look different from place to place, so their true colour is hard to know."
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_palette:
+    - description: World Viewer colours, bright ones of Apollo, the palette its sprites are drawn in.
+    - solution:
+          value: story_sim_light_color
+    - pro: Matches the World Viewer, so the world and its map look like one place.
+    - how_parent: story_sim_light_color
+
+story_sim_light_color_palette_use:
+    - how: How are the palette's colours shared among the glowing spots?
+    - how_parent: story_sim_light_color_palette
+
+story_sim_light_color_palette_trio:
+    - description: >
+          Apricot (#da863e) for the very bright spot, sky blue (#73bed3) and pink (#df84a5) for the dim ones.
+    - solution:
+          value: story_sim_light_color_palette_use
+    - pro: Warm overall, while the softer blue and pink keep places apart.
+    - con: Things still look different from place to place, though less than with the rainbow.
+    - how_parent: story_sim_light_color_palette_use
+
+story_sim_light_color_palette_single:
+    - description: One of the seven brightest colours, the lightest of each of Apollo's ramps, for every spot.
+    - solution:
+          value: story_sim_light_color_palette_use
+    - pro: Calm, and the whole place takes on one mood.
+    - con: The colour tells no two places apart.
+    - how_parent: story_sim_light_color_palette_use
+
+story_sim_light_color_dark:
+    - description: >
+          Dark light: under an even, bright sky, the spots take light away instead of giving it, so what is near them darkens. No real
+          light can do that; its render is the place in even light, less what the spots would have added.
+    - solution:
+          value: story_sim_light_color
+    - pro: Unlike anything real, so a place lit this way is unmistakable.
+    - con: Needs light from elsewhere to take away; among glowing spots alone it would hardly show.
+    - how_parent: story_sim_light_color
+
+story_sim_render:
+    - description: >
+          What draws the worlds as people would see them. It has to show the
+          ground and light, and work with gravity that points a different
+          way at every place.
+    - how: How are the worlds rendered?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_render_mitsuba:
+    - description: >
+          Mitsuba 3, a path tracer that runs without a screen from Python.
+          Tried in apps/cosmic_web/render.py, on meshes cut from the density.
+    - solution:
+          value: story_sim_render
+          selected: true
+          date: '2026-12-27'
+          note: Approved by the user, for stills now.
+    - pro: Light behaves as it does in reality, from any source, so ways of lighting can be compared fairly.
+    - pro: It runs here, and gravity is no concern, as a picture only needs its own up.
+    - con: Stills only; nobody can walk around in it.
+    - how_parent: story_sim_render
+
+story_sim_render_godot:
+    - description: Godot 4 with the Voxel Tools module, which meshes smooth ground from a distance field.
+    - solution:
+          value: story_sim_render
+          selected: true
+          date: '2026-12-27'
+          note: Approved by the user, for when the worlds are to be walked in.
+    - pro: Free and open source, and the ground can have caves and overhangs and be dug while playing.
+    - pro: Areas can each have a gravity of their own, and a character can be told which way is up.
+    - con: Light is approximate, and the module's own planet demo warns of physics bugs on planets.
+    - how_parent: story_sim_render
+
+story_sim_render_unreal:
+    - description: Unreal Engine 5 with Voxel Plugin 2, using its built-in Lumen lighting.
+    - solution:
+          value: story_sim_render
+    - pro: Likely the best looking in real time, and since 5.4 a character can have gravity in any direction.
+    - con: Heavy, the plugin costs money, and a user reports custom gravity works for walking but not for flying.
+    - how_parent: story_sim_render
+
+story_sim_render_browser:
+    - description: Our own page, or three.js with three-gpu-pathtracer for light.
+    - solution:
+          value: story_sim_render
+    - pro: Opens from a link on any device, and the World Viewer is already a page.
+    - con: Ground in levels of detail, gravity and walking would all be ours to build.
+    - how_parent: story_sim_render
+
+story_sim_length_scale:
+    - description: >
+          How many metres in play a Mpc/h of the simulation becomes. The box
+          is 25 Mpc/h across, a view of the sea 1 Mpc/h, and the ground has
+          no shape of its own below about 0.25 Mpc/h. The strength of
+          gravity is set apart from this, to suit people.
+    - how: How do lengths in the simulation become lengths in the virtual world?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_scale_true:
+    - description: >
+          The simulation's own scale: 1 Mpc/h is 4.2e19 km, as it was
+          simulated. One extreme, and an unlikely choice.
+    - solution:
+          value: story_sim_length_scale
+    - con: Light takes millions of years to cross a view, so no one ever gets anywhere.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_5_km:
+    - description: >
+          1 Mpc/h becomes 5 km, chosen by eye with the page's Scale slider.
+          The finest bumps are 1.25 km wide, hills more than mountains, the
+          sea's view is 5 km across and the whole box 125 km.
+    - solution:
+          value: story_sim_length_scale
+          selected: true
+    - pro: A city takes up a good part of the land around it, so the curve of the ground and the sea are part of living there.
+    - pro: The whole box can be crossed on foot in a few days, and distances always agree.
+    - con: There is room for only a few cities on each stretch of land.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_from_detail:
+    - description: >
+          The other extreme: a mountainous bump of the ground is the size of
+          an average mountain. The finest bumps, 0.25 Mpc/h, become 10 km.
+          The sea's view is then 40 km across, a day's walk, and the whole
+          box 1000 km.
+    - solution:
+          value: story_sim_length_scale
+    - pro: The land people see and walk is the simulation's own; a generator only adds what is smaller than a hill.
+    - pro: Every place in the box can be reached, and distances always agree.
+    - con: A whole world is the size of a large country, so there is room for few peoples.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_from_world:
+    - description: >
+          One fixed scale, set so that the whole box is as wide as the Earth
+          is round: 25 Mpc/h becomes 40,000 km. The sea's view is then
+          1600 km across, about 40 days' walk, and the finest detail 400 km.
+    - solution:
+          value: story_sim_length_scale
+    - pro: Room for continents, oceans and many peoples.
+    - con: Nothing within some days' walk of a town comes from the simulation; a generator makes all of it.
+    - how_parent: story_sim_length_scale
+
+story_sim_scale_by_level:
+    - description: >
+          Two scales. Towns and their surroundings are at true size, made
+          by a generator that follows the slope and water at their place.
+          The land between them is the simulation's, shrunk, and is
+          crossed on a map.
+    - solution:
+          value: story_sim_length_scale
+    - pro: Towns and journeys can each have the size that plays best.
+    - con: Distances don't agree between the two, so one clock and one physics can't cover both.
+    - how_parent: story_sim_length_scale
+
+story_sim_water:
+    - description: Where water comes from, which way it runs and where it ends up, on ground cut from the density surfaces.
+    - how: How do rivers and water work?
+    - how_parent: story_sim_density_surfaces
+
+story_sim_water_against_gravity:
+    - description: >
+          Rivers start inside the ground and flow outwards, in the
+          direction opposite gravity.
+    - solution:
+          value: story_sim_water
+    - how_parent: story_sim_water
+
+story_sim_water_condenses:
+    - description: >
+          Water condenses from the air, falls along gravity, runs over the
+          ground and pools where it can go no lower. Tried as drops in
+          apps/cosmic_web/flood.c: they don't bounce, they roll, and they
+          push each other apart.
+    - solution:
+          value: story_sim_water
+          selected: true
+          date: '2026-12-27'
+          note: Chosen by the user.
+    - how_parent: story_sim_water
+
+story_sim_water_collides:
+    - description: >
+          Drops have a size (0.05 Mpc/h) and are pushed apart wherever they
+          overlap, without bouncing, so a pool fills up and spreads into a
+          sea. The whole box is run at once, and it repeats, so no water
+          is lost at the edge of a view; the views show what lies in them.
+    - how: How does water that collects become a sea?
+    - how_parent: story_sim_water
+
+story_sim_world_constitution:
+    - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with.
+    - how: How is the material of the ground decided?
+    - citation:
+          title: Pictures in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_rock_limestone:
+    - description: >
+          Limestone: pale grey to cream, laid down in water and dissolved by it into caves, arches and columns.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Water carves it into the arches, hollows and pillars this ground already has.
+    - pro: Pale, so it passes on much of the light that reaches it.
+    - pro: Fine-grained and soft to cut, a common building stone.
+    - con: On Earth it is mostly made of shells, so it suggests a sea full of life came first.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_basalt:
+    - description: >
+          Basalt: dark grey to black lava rock, sometimes split into six-sided columns, with tunnels where lava drained away.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: The most common rock of planet crusts and sea floors, and it needs no life to form.
+    - pro: Lit spots and windows stand out against it.
+    - con: Takes in most of the light, so the worlds would be dark away from the lights.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_granite:
+    - description: >
+          Granite: speckled light grey to pink, with grains that show, cooled slowly deep down, and worn into rounded domes and boulders.
+    - solution:
+          value: story_sim_world_constitution
+          selected: true
+          date: '2026-12-28'
+          note: Picked by the user.
+    - pro: Weathers into the smooth, rounded shapes this ground already has.
+    - pro: Strong enough for tall towers to stand on.
+    - con: Rarely forms arches or caves.
+    - con: Hard to cut and carve.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_granite_plain:
+    - description: >
+          Unspeckled granite: the same rock in one solid grey, the average of its grains, as it looks from far enough away.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Calm, so shapes and the colour of the light are what shows.
+    - pro: Right for views of whole worlds, where no grain could be seen.
+    - con: Close up, it could pass for concrete or clay.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_sandstone:
+    - description: >
+          Sandstone: red, orange or tan sand pressed into stone, in visible layers, and carved by wind and water into arches.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Known for natural arches and smooth, flowing canyon walls.
+    - pro: Its layers and warm colour make places easy to tell apart.
+    - con: Needs an older rock to be ground into sand first.
+    - con: Near the orange light of the glowing spots, its own colour hardly shows.
+    - how_parent: story_sim_world_constitution
+
+story_sim_look_explorers:
+    - description: >
+          Pages of their own, outside the Commons, made to look around and pick from what the worlds could be.
+    - how: How can people try out candidate worlds?
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_matter_explorer:
+    - description: >
+          The dark matter explorer, "Dark matter surfaces" (https://claude.ai/artifact/Lib915sQbw2BsEgceNxgNY): the simulated dark
+          matter in 3D, to turn and zoom. The density of the surface, the depth of the slab and the scale can be set, and it shows
+          which ground is level, where water collects and where cities could stand.
+    - how: How can people walk through the simulation the worlds are cut from?
+    - how_parent: story_sim_look_explorers
+    - source_file: apps/cosmic_web/template.html
+    - source_file: apps/cosmic_web/flood.c
+
+story_sim_matter_explorer_density:
+    - how: How are the full and empty parts of the simulation told apart?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_ground:
+    - how: How is good land for people found?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_water:
+    - how: How does low land fill up?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_cities:
+    - how: How are places to live picked and prepared?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_render_explorer:
+    - description: >
+          The render explorer: pick a scene, rock, light and view, and see the test render of that mix. It never renders; a mix without
+          a render is an empty space, and a comment on it asks for one.
+    - how: How can people mix and match the choices the test pictures were made with?
+    - citation:
+          title: Pictures in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_look_explorers
+    - source_file: apps/cosmic_web/explorer.html
+    - source_file: apps/cosmic_web/rock_photos.json
+
+story_sim_allsides_home:
+    - description: Relere, where the gods live, and what lies beyond it.
+    - source_file: apps/world_viewer/art
+    - how: How is the gods' home laid out?
+    - how_parent: story_sim_allsides
+
+story_sim_rule_tower_size_from_code:
+    - description: >
+          Relere's Towers are the in-world form of the code: one stone
+          tablet per repository, one spire per Python file, tiered by
+          import depth, as on emc2p's infrastructure tower page. Their
+          dimensions are not chosen but measured from the code's line
+          counts at 2.5 cm per character of a line's width (a typical
+          72-character line is 1.8 m) and 5 cm per line of height (two
+          character widths); a tier is as tall as its tallest file and a
+          tablet as wide as its widest tier. scripts/relere_towers.py
+          does the measuring. The Towers are set into the south face of
+          one far larger stone tablet, the great tablet, sized to frame
+          them with a wide margin of plain stone on every side and
+          above. As the code grows or shrinks the Towers, and the great
+          tablet framing them, change with it: their recorded sizes are
+          a snapshot to be remeasured, like any size in Relere.
+    - how: How are the sizes of things that stand for code decided?
+    - how_parent: story_sim_allsides_home
+
+story_sim_rule_floors_walkable_at_human_scale:
+    - description: >
+          However large a thing is, a place in it meant to be stood on is
+          built at human scale. Each tier of a Tower is a storey: its
+          height still comes from the code (as tall as its tallest file),
+          but along its foot runs a real stone floor a 1.8 m person can
+          walk, a gallery a few metres deep with a parapet, and stairs
+          with ordinary steps (about 18 cm high, 28 cm deep, landings
+          every flight) climb between the floors. Each floor and stair is
+          its own entity, so it can be found, stood on and talked about.
+    - how: How are the places in huge structures made usable by a person?
+    - how_parent: story_sim_allsides_home
+
+story_sim_rule_mortals_live_beyond_relere:
+    - description: >
+          Mortals live in Allsides beyond Relere, not in it. Their places
+          share Relere's map (metres from the commons table at the
+          origin, x east, y north) but lie far outside its span (about x
+          -300..300, y -20..600), kilometres away (the one test of this,
+          Pisloop about 25 km south-east, was never part of Allsides and is
+          kept only as playtests/pisloop_ordinary_morning/record.md).
+          Nothing in a mortal place is part of
+          Relere, and a mortal place's things are written like Relere's,
+          at human scale with real positions and sizes. A mortal's
+          description says where they live and what they look like;
+          their gender and orientation are drawn from the character
+          demographics with a recorded seed, and repeats among mortals
+          are allowed (the no-repeat redraw was for the gods only).
+    - how: How do the places and people of the mortal world relate to the gods' home?
+    - how_parent: story_sim_allsides_home
+
+story_sim_allsides_gods:
+    - description: The four gods, their looks and music, and the world soul who runs the world.
+    - how: How are the gods made?
+    - how_parent: story_sim_allsides
+
+story_sim_rule_personality_from_namesake:
+    - description: >
+          A new god's personality is seeded as its first memory after its
+          naming memory, drawn from its name's source words (name_source):
+          a few personality options are written from what those words
+          suggest, the user picks or blends one, and it is recorded as a
+          first-person memory row, in the present tense: a first memory
+          has no past to recall. The randomness is the name's words, so
+          the personality needs no further random draw.
+    - how: How does a newly named god gain a personality?
+    - how_parent: story_sim_allsides_gods
+
+story_sim_rule_gods_born_as_their_gender:
+    - description: >
+          Relere is an ideal state for the gods: each god is born as the
+          gender they are, with no mismatch between sex and gender. A
+          god's gender is sampled like anyone's, but a transgender draw
+          records only the gender (a trans woman god is a woman); there
+          is no separate sex assigned at birth for a god.
+    - how: How does a god's gender relate to a god's sex at birth?
+    - how_parent: story_sim_allsides_gods
+
+story_sim_rule_orchestrator_is_the_world_soul:
+    - description: >
+          In-world, the orchestrating Claude (the narrator and keeper of the
+          world, who runs the simulation and talks with the newcomer) is
+          known as the world soul. Characters can DM the world soul at any
+          distance; a DM reaches only the world soul, not anyone in earshot.
+          The world soul works with the newcomer to synthesize and decide
+          what the characters raise. Named by the user at the Open Slate
+          (bout t = 237.35 s).
+          Since world 661.9 s it also has an avatar, the `world_soul` entity's own
+          body, made at the player's request, so it can sit and talk in person.
+    - how: How do the world's characters know and reach the orchestrator?
+    - how_parent: story_sim_allsides_gods
+
+story_sim_sprite_drafts:
+    - description: Throwaway scripts that drew the pixel-art body drafts for the gods, in the order they were tried.
+    - source_file: scripts/sprite_drafts
+    - how: How were the candidate body sprites for the gods drawn?
+    - how_parent: story_sim_allsides_gods
+
+story_sim_music_drafts:
+    - description: Throwaway scripts that synthesize first sketches of music for the gods, chiptune style to suit the pixel art.
+    - source_file: scripts/music_drafts
+    - how: How is music for the gods sketched?
+    - how_parent: story_sim_sprite_drafts
+
+story_sim_chiptune_voices:
+    - description: The synthesized instrument sounds the music sketches are built from.
+    - how: How are the chiptune instrument sounds synthesized?
+    - how_parent: story_sim_music_drafts
+
+story_sim_allsides_magic:
+    - description: What the magic archetypes of Allsides can do. Only movers' pushes are worked out so far.
+    - how: How does magic work in the first world?
+    - how_parent: story_sim_allsides
+
+story_sim_push_at_a_distance:
+    - description: >
+          Movers push loose things through the air at a distance, with the
+          energy they spend counting ten times (docs/combat/rules.md, Magic).
+          What is open is how a thing moves once the push is over.
+    - how: How is magic for movers implemented?
+    - how_parent: story_sim_allsides_magic
+
+story_sim_mover_flies_on:
+    - description: >
+          A pushed thing that hits nothing continues onwards, straight and at
+          the same speed, until it hits something or energy is spent on
+          stopping it.
+    - solution:
+          value: story_sim_push_at_a_distance
+          selected: true
+          date: '2026-12-27'
+          note: Chosen by the user, as projectile motion would probably complicate things.
+    - pro: Where a thing is at any time takes one line of arithmetic, and a fighter can judge it by eye.
+    - con: Things that miss never come down.
+    - how_parent: story_sim_push_at_a_distance
+
+story_sim_mover_projectile:
+    - description: >
+          Once the push is over, gravity takes hold and the thing flies as a
+          projectile, on a falling arc, until it lands.
+    - solution:
+          value: story_sim_push_at_a_distance
+    - pro: It moves as any thrown thing does.
+    - con: Every shot needs its drop aimed for, and landing, bouncing and rolling need rules of their own.
+    - how_parent: story_sim_push_at_a_distance
+
+story_sim_allsides_saves:
+    - description: The saves of the first world, and what they were started from.
+    - source_file: data/allsides
+    - how: How is play in the first world kept?
+    - how_parent: story_sim_allsides
+
+story_sim_allsides_scenario:
+    - description: A fresh seed of Allsides, the gods' home, four unassigned gods and the player.
+    - source_file: data/allsides/scenario.yaml
+    - how: How does a world begin from the gods' home?
+    - how_parent: story_sim_allsides_saves
+
+story_sim_allsides_current:
+    - description: The Allsides playthrough's current state, collapsed to the current row per entity.
+    - source_file: data/allsides/world/session.yaml
+    - how: How is the gods' world kept in the present?
+    - how_parent: story_sim_allsides_scenario
+
+story_sim_allsides_history:
+    - description: Every row the Allsides playthrough has recorded, uncollapsed.
+    - source_file: data/allsides/world_history/session.yaml
+    - how: How is every change to the gods' world kept?
+    - how_parent: story_sim_allsides_scenario
+
+story_sim_allsides_tables:
+    - description: >
+          Tables of the original Allsides (magic archetypes, spells, creatures, settings, ...), taken from
+          zhafen/stories' allsides/world/, one yaml per table. Only the magic ones are in play so far.
+    - source_file: data/allsides/source_tables
+    - how: How are the original stories' tables brought in?
+    - how_parent: story_sim_allsides_saves
+
+story_sim_shore_scenario:
+    - description: >
+          A place in Allsides kept as a save of its own, the experiment in how building a civilization plays out: empty ground at a
+          sea's edge in the cosmic web, near the Shore city spot, and one stand-in person. What is taken from the simulation and what is only
+          assumed is on its shore_site entity.
+    - source_file: data/shore
+    - how: How does a save begin from bare ground, to see a civilization grow?
+    - how_parent: story_sim_allsides_saves
+
+story_sim_sparring_council_playtest:
+    - description: >
+          Word-for-word record of the gods' sparring council (who spars
+          with the player, where Relere's sparring ground goes, the terms
+          of a bout) and of each fighter's stated intention at the bout's
+          check-ins. One subagent speaks per god; the fight itself is
+          worked out step by step with the user, never generated.
+    - source_file: playtests/sparring_council/transcript.md
+    - how: How are the gods' own words on sparring kept word for word?
+    - how_parent: story_sim_allsides_saves

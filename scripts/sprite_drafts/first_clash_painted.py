@@ -1,4 +1,4 @@
-"""The first clash of the Illacc sparring bout, as a painterly vector illustration.
+"""The first clash of the Allsides sparring bout, as a painterly vector illustration.
 
 The same moment as ``first_clash.py`` (bout time t = 2.533 s on Relere's
 sparring ground): the player's kick at Owzek's legs meets Owzek's lifted,
@@ -13,7 +13,7 @@ The fighters are posed from joint positions in metres (side-on, seen from a
 little above, never top-down) at natural adult proportions, so the real
 spacing holds: the player stands at x = 0, Owzek at x = 0.75 m. Faces carry
 eyes and brows only, never a mouth. Colours are the fighters' and watchers'
-own sprite palettes (data/illacc/world/session.yaml); the watchers are the
+own sprite palettes (data/allsides/world/session.yaml); the watchers are the
 three other gods at their edges (Instes far west with a rake, Anhes at the
 north edge, Dolris on the near edge, from behind), and the background is the
 sparring ground: raked earth, white plank edges, pale beam frames, the
@@ -46,7 +46,7 @@ W, H = 1600, 900
 S, X0, Y0 = 365.0, 600.0, 830.0
 LIGHT = (0.75, -0.66)  # screen-space direction toward the sun (up and to the right, behind Owzek)
 
-# Sprite palettes (data/illacc/world/session.yaml), with painted shade/light steps added.
+# Sprite palettes (data/allsides/world/session.yaml), with painted shade/light steps added.
 PLAYER = {"skin": ("#8f9c9b", "#c7cfcc", "#eef1ec"), "hair": ("#2c3b40", "#577277", "#8aa3a3"),
           "shirt": ("#6f7f80", "#a8b5b2", "#e3e7e1"), "trou": ("#1f2a30", "#394a50", "#6a7e80"),
           "shoe": ("#14151d", "#2b2d3a", "#5a5d70"), "eye": "#090a14"}

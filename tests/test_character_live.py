@@ -1,5 +1,5 @@
 """Live smoke test: one god answers one check-in choice through the real
-character model (DeepSeek by default), on a scratch copy of the illacc
+character model (DeepSeek by default), on a scratch copy of the allsides
 save -- never the live save. The scratch schema is dropped afterwards.
 
 Components
@@ -24,7 +24,7 @@ from story_simulator.config import registry_schema_name, resolve_database_dsn
 
 pytestmark = [pytest.mark.live, pytest.mark.slow]
 
-ILLACC = Path(__file__).parent.parent / "data" / "illacc"
+ALLSIDES = Path(__file__).parent.parent / "data" / "allsides"
 
 
 def test_one_god_answers_one_check_in(tmp_path):
@@ -34,8 +34,8 @@ def test_one_god_answers_one_check_in(tmp_path):
     ----------
     - how_parent: story_sim_judgment_tests
     """
-    save_dir = tmp_path / "illacc_scratch"
-    shutil.copytree(ILLACC, save_dir)
+    save_dir = tmp_path / "allsides_scratch"
+    shutil.copytree(ALLSIDES, save_dir)
     session = MagicMock()
     try:
         core.start_world(session, str(save_dir))

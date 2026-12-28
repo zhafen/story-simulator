@@ -15,7 +15,7 @@ distinct words are drawn with a seeded NumPy RNG, and each pair is blended
 as the first half of one word (at least two letters) plus the second half
 of the other, capitalized.
 
-Seed 19 with o200k_base gives the four gods of data/illacc/scenario.yaml:
+Seed 19 with o200k_base gives the four gods of data/allsides/scenario.yaml:
 owing + verzek -> Owzek, anois + cohes -> Anhes, dollars + appris ->
 Dolris, instituciones + termites -> Institites. The last was then shortened
 by hand to Instes, the name actually used.
@@ -27,7 +27,7 @@ alone, not as project dependencies. The vocabulary is downloaded on first use.)
 Components
 ----------
 - how: How were the gods' names drawn at random?
-- how_parent: story_sim_illacc_scenario
+- how_parent: story_sim_allsides_gods
 """
 
 from __future__ import annotations

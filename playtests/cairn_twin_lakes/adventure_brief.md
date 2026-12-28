@@ -754,23 +754,23 @@ The harvest is just in.
 No one is taken tonight (Day 1). Fasha takes his first victim tomorrow
 evening.
 
-## WARDEN ONLY 13 — Optional: placing Twin Lakes in Illacc later
+## WARDEN ONLY 13 — Optional: placing Twin Lakes in Allsides later
 
 This is for a later run only; this playtest uses Vald as written. The
 adventure "can be easily incorporated into any low-fantasy setting." To
-move it into Illacc:
+move it into Allsides:
 
-- **Vald → Illacc.** Drop the "Vald Lore" framing and keep the region
-  self-contained, somewhere in Illacc's mortal lands well away from
+- **Vald → Allsides.** Drop the "Vald Lore" framing and keep the region
+  self-contained, somewhere in Allsides's mortal lands well away from
   Relere.
 - **The Cities:** a distant lowland power that collects tithes. Keep the
   name, unnamed beyond that, until the world defines one.
-- **Rivulus and the Tideborn:** Illacc's gods are the ones at Relere.
+- **Rivulus and the Tideborn:** Allsides's gods are the ones at Relere.
   Treat the Tideborn as a mortal folk cult of a river power that no
   Relere god has claimed. Don't make a Relere god their deity without
   the user's say.
-- **The Roots and Gates:** Illacc's deep under-realm. If play ever
-  reaches the "Gate opened" ending in an Illacc save, record it in the
+- **The Roots and Gates:** Allsides's deep under-realm. If play ever
+  reaches the "Gate opened" ending in an Allsides save, record it in the
   world as a world-changing event.
 - **The Order of Nine, Marchguard and similar outsiders:** keep or drop.
   Neither mystery needs them.

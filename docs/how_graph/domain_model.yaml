@@ -21,7 +21,7 @@ story_sim_size_rules:
     - how_parent: story_sim_data_modeling_rules
 
 story_sim_people_rules:
-    - description: Rules for the people of the world, gods and mortals alike.
+    - description: Rules for the people of any world.
     - how: How are the world's people made and placed?
     - how_parent: story_sim_data_modeling_rules
 
@@ -58,28 +58,6 @@ story_sim_rule_parent_spatially_bound:
     - how: How is one entity recorded as part of another?
     - how_parent: story_sim_data_modeling_rules
 
-story_sim_rule_personality_from_namesake:
-    - description: >
-          A new god's personality is seeded as its first memory after its
-          naming memory, drawn from its name's source words (name_source):
-          a few personality options are written from what those words
-          suggest, the user picks or blends one, and it is recorded as a
-          first-person memory row, in the present tense: a first memory
-          has no past to recall. The randomness is the name's words, so
-          the personality needs no further random draw.
-    - how: How does a newly named god gain a personality?
-    - how_parent: story_sim_people_rules
-
-story_sim_rule_gods_born_as_their_gender:
-    - description: >
-          Relere is an ideal state for the gods: each god is born as the
-          gender they are, with no mismatch between sex and gender. A
-          god's gender is sampled like anyone's, but a transgender draw
-          records only the gender (a trans woman god is a woman); there
-          is no separate sex assigned at birth for a god.
-    - how: How does a god's gender relate to a god's sex at birth?
-    - how_parent: story_sim_people_rules
-
 story_sim_rule_bodies_as_particles:
     - description: >
           A person's body has real human dimensions (about 1.8 m tall,
@@ -94,70 +72,6 @@ story_sim_rule_bodies_as_particles:
           centre of mass with dimensions.z_offset.
     - how: How is a body simplified for drawing and physics?
     - how_parent: story_sim_size_rules
-
-story_sim_rule_tower_size_from_code:
-    - description: >
-          Relere's Towers are the in-world form of the code: one stone
-          tablet per repository, one spire per Python file, tiered by
-          import depth, as on emc2p's infrastructure tower page. Their
-          dimensions are not chosen but measured from the code's line
-          counts at 2.5 cm per character of a line's width (a typical
-          72-character line is 1.8 m) and 5 cm per line of height (two
-          character widths); a tier is as tall as its tallest file and a
-          tablet as wide as its widest tier. scripts/relere_towers.py
-          does the measuring. The Towers are set into the south face of
-          one far larger stone tablet, the great tablet, sized to frame
-          them with a wide margin of plain stone on every side and
-          above. As the code grows or shrinks the Towers, and the great
-          tablet framing them, change with it: their recorded sizes are
-          a snapshot to be remeasured, like any size in Relere.
-    - how: How are the sizes of things that stand for code decided?
-    - how_parent: story_sim_size_rules
-
-story_sim_rule_floors_walkable_at_human_scale:
-    - description: >
-          However large a thing is, a place in it meant to be stood on is
-          built at human scale. Each tier of a Tower is a storey: its
-          height still comes from the code (as tall as its tallest file),
-          but along its foot runs a real stone floor a 1.8 m person can
-          walk, a gallery a few metres deep with a parapet, and stairs
-          with ordinary steps (about 18 cm high, 28 cm deep, landings
-          every flight) climb between the floors. Each floor and stair is
-          its own entity, so it can be found, stood on and talked about.
-    - how: How are the places in huge structures made usable by a person?
-    - how_parent: story_sim_size_rules
-
-story_sim_rule_mortals_live_beyond_relere:
-    - description: >
-          Mortals live in Illacc beyond Relere, not in it. Their places
-          share Relere's map (metres from the commons table at the
-          origin, x east, y north) but lie far outside its span (about x
-          -300..300, y -20..600), kilometres away (the one test of this,
-          Pisloop about 25 km south-east, was never part of Illacc and is
-          kept only as playtests/pisloop_ordinary_morning/record.md).
-          Nothing in a mortal place is part of
-          Relere, and a mortal place's things are written like Relere's,
-          at human scale with real positions and sizes. A mortal's
-          description says where they live and what they look like;
-          their gender and orientation are drawn from the character
-          demographics with a recorded seed, and repeats among mortals
-          are allowed (the no-repeat redraw was for the gods only).
-    - how: How do the places and people of the mortal world relate to the gods' home?
-    - how_parent: story_sim_people_rules
-
-story_sim_rule_orchestrator_is_the_world_soul:
-    - description: >
-          In-world, the orchestrating Claude (the narrator and keeper of the
-          world, who runs the simulation and talks with the newcomer) is
-          known as the world soul. Characters can DM the world soul at any
-          distance; a DM reaches only the world soul, not anyone in earshot.
-          The world soul works with the newcomer to synthesize and decide
-          what the characters raise. Named by the user at the Open Slate
-          (bout t = 237.35 s).
-          Since world 661.9 s it also has an avatar, the `world_soul` entity's own
-          body, made at the player's request, so it can sit and talk in person.
-    - how: How do the world's characters know and reach the orchestrator?
-    - how_parent: story_sim_people_rules
 
 story_sim_rule_speech_recorded_as_data:
     - description: >

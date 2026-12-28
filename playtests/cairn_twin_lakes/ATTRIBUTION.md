@@ -34,5 +34,5 @@ verbatim. Any character sheets later added here are made with Cairn 2e's
 rules and tables. All of these derived files are shared under
 **CC-BY-SA 4.0** as well, with the credit above. Changes: the text was
 condensed and reorganized for AI-agent play, and `adventure_brief.md`
-adds notes on placing the adventure in the world of Illacc instead of
+adds notes on placing the adventure in the world of Allsides instead of
 Vald. No endorsement by the original authors is implied.

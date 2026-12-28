@@ -1,4 +1,4 @@
-# Research: LLMs for acting gods, and image models for illustrating Illacc
+# Research: LLMs for acting gods, and image models for illustrating Allsides
 
 Compiled 2026-12-23 for story-simulator (an LLM game master whose gods, e.g.
 Owzek in `playtests/sparring_council/transcript.md`, are LLM-played personas).

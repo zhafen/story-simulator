@@ -1,4 +1,4 @@
-"""The four Illacc gods' front views, redrawn from the base character as sprite text.
+"""The four Allsides gods' front views, redrawn from the base character as sprite text.
 
 Each god starts from ``base_template.FRONT`` (same body, head, arm lines,
 eye columns and leg layout) and adds that god's own features in the base's

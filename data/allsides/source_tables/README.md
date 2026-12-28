@@ -1,16 +1,11 @@
-# Allsides
+# Source tables of the original Allsides
 
-The Allsides world as its own story-simulator save: the reusable source
-tables of the `allsides/world/` folder of the `zhafen/stories` repository,
-written as emc2p EC yaml. One entity per table row, one yaml per source
-table, plus `scenario.yaml`, the world entity `allsides` itself. Every entity
-key starts with `allsides_`, so entities copied into another world (as
-Illacc's copy of the magic tables is) keep the same keys and can't collide
-with that world's own entities.
+The reusable source tables of the `allsides/world/` folder of the `zhafen/stories`
+repository, written as emc2p EC yaml. One entity per table row, one yaml per source
+table. Every entity key starts with `allsides_`.
 
-The table files are written by `scripts/extract_allsides.py` (traits and quirks:
-`scripts/extract_personality_tables.py`, spelling kept as in the source); `scenario.yaml`
-and this README are hand-written.
+The files are written by `scripts/extract_allsides.py`; this README is hand-written.
+The trait and quirk tables, which any world can use, are in `data/personality`.
 
 Each row becomes:
 - `description`: `Name: Description`, as the source writes them.
@@ -24,7 +19,6 @@ Each row becomes:
 
 | File | Source | Entities |
 |---|---|---|
-| `scenario.yaml` | (hand-written) | the world entity `allsides` (`object.type: world`) |
 | `archetypes.yaml` | `magic/archetypes.xlsx` | 25 magic archetypes |
 | `spells.yaml` | `magic/{exciter,hefter,mover,water_sculptor}/spells.xlsx` | 11 spells, each linked to its archetype with `magic_archetype` (new component type, a directed_relation) |
 | `creatures.yaml` | `creatures/creatures.xlsx` | 2 creatures (Zher, Puppeh), plus Food Chain Rank |
@@ -33,9 +27,7 @@ Each row becomes:
 | `artifacts.yaml` | `artifacts/artifacts.xlsx` | 4 magical artifacts |
 | `secrets.yaml` | `secrets.xlsx` | 2 world secrets, plus Secrecy |
 | `languages.yaml` | `languages/languages.xlsx` | 4 constructed languages: phoneme counts, phoneme lists, consonant/vowel chains |
-| `settings.yaml` | `settings/nodes.xlsx`, `settings/Lightblood/zones.xlsx` | 1 node (Lightblood) and its 7 zones. Each zone has `parent` set to the node, since a zone is spatially bound to it. X/Y/Z/DX/DY/DZ, Population and Founding/Ending Time are reference values with no units, because the source gives none. They are not `position`/`dimensions`, because Allsides coordinates are not on Illacc's map. |
-| `personality_traits.yaml` | `character_traits.xlsx`, from this repository's own history | 340 personality traits, plus Positivity / Strength |
-| `quirks.yaml` | `character_quirks.xlsx`, likewise | 68 quirks |
+| `settings.yaml` | `settings/nodes.xlsx`, `settings/Lightblood/zones.xlsx` | 1 node (Lightblood) and its 7 zones. Each zone has `parent` set to the node, since a zone is spatially bound to it. X/Y/Z/DX/DY/DZ, Population and Founding/Ending Time are reference values with no units, because the source gives none. They are not `position`/`dimensions`, because these coordinates are not on the map of the world being played. |
 | `magic_reference_values.yaml` | `magic/magic.ipynb` (printed output), `magic/physics.py` | 6 characteristic magic-output energies (J) and 2 specific heat capacities (J/g/K) |
 
 ## Left out
@@ -56,26 +48,9 @@ Each row becomes:
   `physics.py` were kept. `TheFirstMagic`'s three 100 h knowledge scales were
   left with the equation they belong to.
 
-## Loading
+## In play
 
-This directory is a pristine, never-yet-opened save: it has neither
-`world_history/` nor `world/`, so `start_world`'s first-open loader falls
-back to reading every yaml under it (recursively) as one source. Open it as
-the save directory itself, with no separate `scenario_dir`:
-
-    start_world(save_dir="data/allsides")
-
-The first open creates its Postgres schema and, from the first
-`update_registry` on, writes `world/` and `world_history/` exports here,
-which then take precedence over the table files. To keep this directory a
-pristine template instead, pass it as `scenario_dir` with a new, empty
-`save_dir`; it is copied there first.
-
-## Copied into Illacc
-
-Illacc (`data/illacc`) holds a copy of the magic tables only: the
-archetypes, the spells (with their `magic_archetype` links) and
-`magic_reference_values.yaml`, under the same `allsides_` keys. They were
-loaded into its registry with `update_registry` (no positions or parents:
-they are abstract reference data) and live in its `world/`
-and `world_history/` exports, not as separate files.
+The save (`data/allsides`) holds a copy of the magic tables only: the archetypes, the
+spells (with their `magic_archetype` links) and `magic_reference_values.yaml`, under the
+same keys, in its `world/` and `world_history/` exports. The other tables are not loaded:
+`start_world` reads only `world_history/`.

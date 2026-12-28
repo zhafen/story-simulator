@@ -1,4 +1,4 @@
-"""Side and back views of the base character and the four Illacc gods, in the base style.
+"""Side and back views of the base character and the four Allsides gods, in the base style.
 
 Each god has two side views, since the gods are asymmetric: ``*_SIDE`` faces
 right (the character's own right side is the near one) and ``*_SIDE_LEFT``

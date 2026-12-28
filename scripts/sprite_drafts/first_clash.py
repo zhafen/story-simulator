@@ -1,4 +1,4 @@
-"""The first clash of the Illacc sparring bout, as a pixel-art illustration.
+"""The first clash of the Allsides sparring bout, as a pixel-art illustration.
 
 Bout time t = 2.533 s on Relere's sparring ground: the player's 100 J kick
 at Owzek's legs meets Owzek's lifted, turned-out shin, 0.75 m apart centre
@@ -37,7 +37,7 @@ from render_top_down import sprite_image  # noqa: E402
 
 W, H, SCALE = 320, 180, 4
 OUT = os.path.join(ROOT, "docs", "combat", "art", "first_clash.png")
-WORLD = os.path.join(ROOT, "data", "illacc", "world", "session.yaml")
+WORLD = os.path.join(ROOT, "data", "allsides", "world", "session.yaml")
 
 # Apollo (lospec) colours used here, by name.
 A = {
@@ -49,7 +49,7 @@ A = {
     "g5": "#a8b5b2", "g6": "#c7cfcc", "white": "#ebede9",
 }
 
-# The fighters' own sprite palettes (data/illacc/world/session.yaml).
+# The fighters' own sprite palettes (data/allsides/world/session.yaml).
 PLAYER = {"k": "#2b2d3a", "h": "#577277", "s": "#c7cfcc", "e": "#090a14", "c": "#a8b5b2", "d": "#819796", "b": "#394a50",
           "bd": "#202e37"}  # bd: the trousers' darker mid-tone, splitting the two legs
 OWZEK = {"s": "#819796", "t": "#577277", "e": "#090a14", "c": "#253a5e", "d": "#172038", "w": "#4d2b32", "g": "#de9e41",

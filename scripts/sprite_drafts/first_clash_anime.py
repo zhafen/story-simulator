@@ -1,4 +1,4 @@
-"""The first clash of the Illacc sparring bout, as an anime impact frame.
+"""The first clash of the Allsides sparring bout, as an anime impact frame.
 
 The same moment as ``first_clash.py`` and ``first_clash_painted.py`` (bout
 time t = 2.533 s): the player's kick at Owzek's legs meets Owzek's lifted,

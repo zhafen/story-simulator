@@ -227,6 +227,10 @@ domain model, `docs/how_graph/domain_model.yaml`, one entity per rule.
 Read it before authoring world data, and add new rules there rather than
 here.
 
+Rules, looks and lore of one world only are not general rules: for Allsides, the first world, they
+go in `docs/how_graph/allsides.yaml`, under `story_sim_allsides`. It may become a repository of its
+own, so keep it apart: nothing general should have a parent there, or need its data.
+
 ## Define a component type's schema before improvising one through gameplay YAML
 
 emc2p doesn't require pre-registering a component type — `update_registry`

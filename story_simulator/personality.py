@@ -22,7 +22,7 @@ from emc2p.workflows import CreativeProcess
 from emc2p.workflows.base import arg
 from emc2p.workflows.creative import GenerateArgs, SelectArgs
 
-TABLES = Path(__file__).parents[1] / "data" / "allsides"
+TABLES = Path(__file__).parents[1] / "data" / "personality"
 
 
 @dataclass(kw_only=True)

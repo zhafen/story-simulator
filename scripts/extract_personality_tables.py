@@ -3,18 +3,18 @@
 The spreadsheets were removed from the working tree but are still in this
 repository's git history; they are read from there, so no file is needed.
 
-Usage: uv run --with openpyxl scripts/extract_personality_tables.py [data/allsides]
+Usage: uv run --with openpyxl scripts/extract_personality_tables.py [data/personality]
 
 Components
 ----------
-- how: How did the personality trait and quirk spreadsheets become part of a world?
-- how_parent: story_sim_allsides_scenario
+- how: How did the trait and quirk spreadsheets become tables?
+- how_parent: story_sim_personality_tables
 """
 import io, re, subprocess, sys
 from pathlib import Path
 import pandas as pd, yaml
 
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "data/allsides")
+OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "data/personality")
 TABLES = [
     ("personality_traits.yaml", "c8d7c48", "story_simulator/data/character_traits.xlsx", "personality_trait"),
     ("quirks.yaml", "3b2609a", "story_simulator/data/character_quirks.xlsx", "quirk"),

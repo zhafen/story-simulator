@@ -1,15 +1,15 @@
 """Extract the Allsides world's source tables into EC yaml, one file per table.
 
-Writes everything in data/allsides/ except scenario.yaml (the world entity)
-and README.md, which are hand-written. Character tables are deliberately
-not read; see data/allsides/README.md for what is left out and why.
+Writes everything in data/allsides/source_tables/ except README.md, which is
+hand-written. Character tables are deliberately
+not read; see data/allsides/source_tables/README.md for what is left out and why.
 
-Usage: uv run --with openpyxl scripts/extract_allsides.py PATH/TO/stories/allsides data/allsides
+Usage: uv run --with openpyxl scripts/extract_allsides.py PATH/TO/stories/allsides data/allsides/source_tables
 
 Components
 ----------
 - how: How were the Allsides source tables turned into a world?
-- how_parent: story_sim_allsides_scenario
+- how_parent: story_sim_allsides_tables
 """
 import re, sys, math
 from pathlib import Path

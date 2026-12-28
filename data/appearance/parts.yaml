@@ -1,0 +1,876 @@
+# The parts a person's looks are put together from: all data, no logic.
+# story_simulator/appearance.py and apps/appearance/template.html draw from this one file.
+#
+# A sprite is 20 x 28 pixels, one letter per pixel, "." for nothing there; 28 rows are 1.8 m.
+# Layers are painted in this order: base, the clothes worn (rags or formal), hair, extra.
+# A layer lists only the rows it touches (row number: 20 letters). Views: front, side (facing
+# right), back, and left (facing left) only where that differs from side mirrored.
+# Letters: s skin, t skin shade, l lashes, W white of the eye, e eyes, h hair, m hair shade, c/d cloth and its shade
+# when formal, f/g the same cloth faded in rags, a trim, p patch; the rest are fixed by the piece itself.
+# Nobody ever gets a mouth.
+
+canvas: {width: 20, height: 28, body_from: 16}  # body_from: the first row a body's build widens or narrows
+
+base:
+  palette: {l: "#10141f", W: "#ebede9"}  # W: the white of the eye, so dark eyes show on dark skin
+  front:
+    3:  ".......ssssss......."
+    4:  ".....ssssssssss....."
+    5:  "....ssssssssssss...."
+    6:  "....ssssssssssss...."
+    7:  "....sssmmmsmmsss...."
+    8:  "....sssllssllsss...."
+    9:  "....sssWessWesss...."
+    10: "....sssWessWesss...."
+    11: ".....ssssssssss....."
+    12: ".....ssssssssss....."
+    13: ".....ssssssssss....."
+    14: ".......ssssss......."
+    15: "........ssss........"
+    22: "....ss........ss...."
+  side:
+    3:  "........ssssss......"
+    4:  ".......ssssssss....."
+    5:  "......ssssssssss...."
+    6:  "......ssssssssss...."
+    7:  "......sssssssmms...."
+    8:  "......ssssssslls...."
+    9:  "......sssstssWes...."
+    10: "......sssstssWes...."
+    11: "......ssssssssss...."
+    12: "......ssssssssss...."
+    13: ".......sssssssss...."
+    14: "........sssssss....."
+    22: ".........ssss......."
+  back:
+    3:  ".......ssssss......."
+    4:  ".....ssssssssss....."
+    5:  "....ssssssssssss...."
+    6:  "....ssssssssssss...."
+    7:  "....ssssssssssss...."
+    8:  "....ssssssssssss...."
+    9:  "....tsssssssssst...."
+    10: "....tsssssssssst...."
+    11: ".....ssssssssss....."
+    12: ".....ssssssssss....."
+    13: ".......ssssss......."
+    14: ".......ssssss......."
+    22: "....ss........ss...."
+
+parts:
+  hair:
+    label: Hair
+    choices:
+      shaven:
+        text: a shaven head
+      cropped:
+        text: short cropped hair
+        front:
+          2:  "........hhhh........"
+          3:  "......hhhhhhhh......"
+          4:  ".....hhhhhhhhhh....."
+          5:  "....hhhmmmmmmhhh...."
+          6:  "....hm........mh...."
+          7:  "....h..........h...."
+          8:  "....h..........h...."
+          9:  "....h..........h...."
+          10: "....h..........h...."
+        side:
+          2:  "........hhhhhh......"
+          3:  ".......hhhhhhhh....."
+          4:  "......hhhhhhhhhh...."
+          5:  "......hhhhhhhmmm...."
+          6:  "......hhhhhm........"
+          7:  "......hhhm.........."
+          8:  "......hhhm.........."
+          9:  "......hhhm.........."
+          10: "......hhm..........."
+          11: "......hm............"
+        back:
+          2:  "........hhhh........"
+          3:  "......hhhhhhhh......"
+          4:  ".....hhhhhhhhhh....."
+          5:  "....hhhhhhhhhhhh...."
+          6:  "....hhhhhhhhhhhh...."
+          7:  "....hhhhhhhhhhhh...."
+          8:  "....hhhhhhhhhhhh...."
+          9:  "....hhhhhhhhhhhh...."
+          10: "....hhhhhhhhhhhh...."
+          11: ".....mmmmmmmmmm....."
+      swept:
+        text: hair swept over to one side, falling across one brow
+        front:
+          1:  ".........hhhhh......"
+          2:  ".......hhhhhhhhh...."
+          3:  ".....hhhhhhhhhhhh..."
+          4:  "....hhmhhhhhhhhhh..."
+          5:  "....hmhhhhhhhhhhhh.."
+          6:  "....h..mmhhhhhhhhh.."
+          7:  "....h.....mmhhhhhh.."
+          8:  "....h........mhhh..."
+          9:  "....h.........mhh..."
+          10: "....h..........hh..."
+          11: "...............h...."
+        side:
+          1:  ".........hhhhh......"
+          2:  ".......hhhhhhhhh...."
+          3:  "......hhhhhhhhhhh..."
+          4:  "......hhhhhhhhhhh..."
+          5:  "......hhhhhhmmmm...."
+          6:  "......hhhhm........."
+          7:  "......hhhm.........."
+          8:  "......hhhm.........."
+          9:  "......hhhm.........."
+          10: "......hhhm.........."
+          11: "......hhm..........."
+          12: "......hm............"
+        left:
+          1:  "......hhhhh........."
+          2:  "....hhhhhhhhh......."
+          3:  "...hhhhhhhhhhh......"
+          4:  "...hhhhhhhhhhh......"
+          5:  "..hhhhhhhhhhhh......"
+          6:  "..hhhhhhhhhhhh......"
+          7:  "...hhhhhhhhhhh......"
+          8:  "......mhhhhhhh......"
+          9:  ".......mhhhhhh......"
+          10: "........mhhhhh......"
+          11: ".........mhhhh......"
+          12: "...........mhh......"
+        back:
+          1:  "......hhhhh........."
+          2:  "....hhhhhhhhh......."
+          3:  "...hhhhhhhhhhhh....."
+          4:  "...hhhhhhhhhhmhh...."
+          5:  "..hhhhhhhhhhhhmh...."
+          6:  "..hhhhhhhhhhhhhh...."
+          7:  "..hhhhhhhhhhhhhh...."
+          8:  "...hhhhhhhhhhhhh...."
+          9:  "...hhhhhhhhhhhhh...."
+          10: "...hhhhhhhhhhhhh...."
+          11: "....hhhhhhhhhhh....."
+          12: "......mmmmmmmm......"
+      curls:
+        text: a mop of loose curls
+        front:
+          1:  "......hhh..hhh......"
+          2:  "....hhhhhhhhhhhh...."
+          3:  "...hhmhhhmmhhhmhh..."
+          4:  "...hhhhmhhhhmhhhh..."
+          5:  "..hhmhhhhmmhhhhmhh.."
+          6:  "..hhhhmm.hh.mmhhhh.."
+          7:  "...hhm........mhh..."
+          8:  "..hhh..........hhh.."
+          9:  "..hmh..........hmh.."
+          10: "...hh..........hh..."
+          11: "....h..........h...."
+        side:
+          1:  "........hhh.hhh....."
+          2:  "......hhhhhhhhhh...."
+          3:  ".....hhmhhhmhhhmh..."
+          4:  "....hhhhhmhhhmhhh..."
+          5:  "....hmhhhhhmhhhhm..."
+          6:  "....hhhmhhhhm.hh...."
+          7:  "....hhhhhmhm........"
+          8:  "....hmhhhhh........."
+          9:  "....hhhmhhm........."
+          10: ".....hhhhh.........."
+          11: ".....hmhhm.........."
+          12: "......hhh..........."
+        back:
+          1:  "......hhh..hhh......"
+          2:  "....hhhhhhhhhhhh...."
+          3:  "...hhmhhhmmhhhmhh..."
+          4:  "...hhhhmhhhhmhhhh..."
+          5:  "..hhmhhhhmmhhhhmhh.."
+          6:  "..hhhhmhhhhhhmhhhh.."
+          7:  "...hmhhhmhhmhhhmh..."
+          8:  "..hhhhmhhhhhhmhhhh.."
+          9:  "..hmhhhhhmmhhhhhmh.."
+          10: "...hhhmhhhhhhmhhh..."
+          11: "....hhhhmhhmhhhh...."
+          12: ".....hh.hhhh.hh....."
+      coils:
+        text: a big round cloud of tight coils
+        front:
+          0:  ".......hhhhhh......."
+          1:  ".....hhhhhhhhhh....."
+          2:  "...hhhhhmhhhhmhhh..."
+          3:  "..hhhmhhhhhmhhhhhh.."
+          4:  "..hhhhhhmhhhhhmhhh.."
+          5:  ".hhhmhhmmmmmmhhhhhh."
+          6:  ".hhhhm........mhmhh."
+          7:  ".hhmh..........hhhh."
+          8:  ".hhhh..........hhmh."
+          9:  ".hhhm..........hhhh."
+          10: "..hhh..........hhh.."
+          11: "...hh..........hh..."
+        side:
+          0:  "........hhhhhh......"
+          1:  "......hhhhhhhhhh...."
+          2:  "....hhhhhmhhhhmhh..."
+          3:  "...hhhmhhhhhmhhhhh.."
+          4:  "...hhhhhhmhhhhhmhh.."
+          5:  "..hhhmhhhhhhmmmmm..."
+          6:  "..hhhhhhmhhm........"
+          7:  "..hhmhhhhhm........."
+          8:  "..hhhhhmhhm........."
+          9:  "..hhhmhhhhm........."
+          10: "...hhhhhhm.........."
+          11: "....hhmhh..........."
+          12: ".....hhh............"
+        back:
+          0:  ".......hhhhhh......."
+          1:  ".....hhhhhhhhhh....."
+          2:  "...hhhhhmhhhhmhhh..."
+          3:  "..hhhmhhhhhmhhhhhh.."
+          4:  "..hhhhhhmhhhhhmhhh.."
+          5:  ".hhhmhhhhhmhhhhhhhh."
+          6:  ".hhhhhmhhhhhhmhhmhh."
+          7:  ".hhmhhhhhmhhhhhhhhh."
+          8:  ".hhhhhhmhhhhhmhhhmh."
+          9:  ".hhhmhhhhhhmhhhhhhh."
+          10: "..hhhhhmhhhhhhmhhh.."
+          11: "...hhhhhhhmhhhhhh..."
+          12: ".....hhhhhhhhhh....."
+      bob:
+        text: a jaw-length bob with a straight fringe
+        front:
+          2:  "........hhhh........"
+          3:  "......hhhhhhhh......"
+          4:  ".....hhhhhhhhhh....."
+          5:  "....hhhhhhhhhhhh...."
+          6:  "...hhhmmmmmmmmhhh..."
+          7:  "...hhm........mhh..."
+          8:  "...hhm........mhh..."
+          9:  "...hhm........mhh..."
+          10: "...hhm........mhh..."
+          11: "...hhm........mhh..."
+          12: "...hhhm......mhhh..."
+          13: "...hhm........mhh..."
+        side:
+          2:  "........hhhhhh......"
+          3:  ".......hhhhhhhh....."
+          4:  "......hhhhhhhhhh...."
+          5:  "......hhhhhhhhhh...."
+          6:  "......hhhhhhmmmm...."
+          7:  "......hhhhhm........"
+          8:  "......hhhhhm........"
+          9:  "......hhhhhm........"
+          10: ".....hhhhhhm........"
+          11: ".....hhhhhhm........"
+          12: ".....hhhhhhhm......."
+          13: ".....hhhhhhm........"
+        back:
+          2:  "........hhhh........"
+          3:  "......hhhhhhhh......"
+          4:  ".....hhhhhhhhhh....."
+          5:  "....hhhhhhhhhhhh...."
+          6:  "....hhhhhhhhhhhh...."
+          7:  "...hhhhhhhhhhhhhh..."
+          8:  "...hhhhhhhhhhhhhh..."
+          9:  "...hhhhhhhhhhhhhh..."
+          10: "...hhhhhhhhhhhhhh..."
+          11: "...hhhhhhhhhhhhhh..."
+          12: "...hhhhhhhhhhhhhh..."
+          13: "...mmmmmmmmmmmmmm..."
+      long:
+        text: long straight hair, parted in the middle and falling past the shoulders
+        front:
+          2:  "........hhhh........"
+          3:  "......hhhmhhhh......"
+          4:  ".....hhhhmhhhhh....."
+          5:  "....hhhhmmmhhhhh...."
+          6:  "....hhmm....mmhh...."
+          7:  "...hhm........mhh..."
+          8:  "...hh..........hh..."
+          9:  "...hh..........hh..."
+          10: "...hh..........hh..."
+          11: "...hh..........hh..."
+          12: "...hhm........mhh..."
+          13: "...hhm........mhh..."
+          14: "...hhhm......mhhh..."
+          15: "...hhhm......mhhh..."
+          16: "...hhhm......mhhh..."
+          17: "...hhhm......mhhh..."
+          18: "...hhm........mhh..."
+          19: "...hhm........mhh..."
+          20: "....m..........m...."
+        side:
+          2:  "........hhhhhh......"
+          3:  ".......hhhhhhhh....."
+          4:  "......hhhhhhhhhh...."
+          5:  "......hhhhhhhhmm...."
+          6:  "......hhhhhhhm......"
+          7:  "......hhhhhm........"
+          8:  "......hhhhm........."
+          9:  "......hhhhm........."
+          10: ".....hhhhhm........."
+          11: ".....hhhhhm........."
+          12: ".....hhhhhm........."
+          13: ".....hhhhhm........."
+          14: ".....hhhhhm........."
+          15: ".....hhhhhm........."
+          16: ".....hhhhm.........."
+          17: ".....hhhhm.........."
+          18: ".....hhhm..........."
+          19: ".....hhhm..........."
+          20: "......mm............"
+        back:
+          2:  "........hhhh........"
+          3:  "......hhhmhhhh......"
+          4:  ".....hhhhmhhhhh....."
+          5:  "....hhhhhmhhhhhh...."
+          6:  "....hhhhhhhhhhhh...."
+          7:  "....hhhhhhhhhhhh...."
+          8:  "...hhhhhhhhhhhhhh..."
+          9:  "...hhhhhhhhhhhhhh..."
+          10: "...hhhhhhhhhhhhhh..."
+          11: "...hhhhhhhhhhhhhh..."
+          12: "...hhhhhhhhhhhhhh..."
+          13: "...hhmhhhhhhhhmhh..."
+          14: "...hhmhhhmhhhhmhh..."
+          15: "...hhmhhhmhhhhmhh..."
+          16: "...hhmhhhmhhhhmhh..."
+          17: "...hhmhhhmhhhhmhh..."
+          18: "...hhhhhhmhhhhhhh..."
+          19: "....hhhhhhhhhhhh...."
+          20: "....mm.mmmmmm.mm...."
+      topknot:
+        text: hair pulled up into a knot on top of the head
+        front:
+          0:  "........hhhh........"
+          1:  ".......hhhhhh......."
+          2:  ".......hhhhhh......."
+          3:  "......hhmmmmhh......"
+          4:  ".....hhmhhhhmhh....."
+          5:  "....hmmmmmmmmmmh...."
+          6:  "....h..........h...."
+          7:  "....h..........h...."
+          8:  "....h..........h...."
+        side:
+          0:  ".......hhhh........."
+          1:  "......hhhhhh........"
+          2:  "......hhhhhh........"
+          3:  ".......mmmmhhh......"
+          4:  ".......hmhhmhhh....."
+          5:  "......hhhmhhmmmm...."
+          6:  "......hhhhhm........"
+          7:  "......hhhm.........."
+          8:  "......hhm..........."
+          9:  "......hm............"
+          10: "......m............."
+        back:
+          0:  "........hhhh........"
+          1:  ".......hhhhhh......."
+          2:  ".......hhhhhh......."
+          3:  "......hmmmmmmh......"
+          4:  ".....hhmhhhhmhh....."
+          5:  "....hhmhhhhhhmhh...."
+          6:  "....hhmhhhhhhmhh...."
+          7:  "....hmhhhmmhhhmh...."
+          8:  "....hmhhhmmhhhmh...."
+          9:  "....hhhhhmmhhhhh...."
+          10: ".....mhhhhhhhhm....."
+          11: ".......mmmmmm......."
+      braids:
+        text: two long braids hanging in front of the shoulders
+        front:
+          2:  "........hhhh........"
+          3:  "......hhhmhhhh......"
+          4:  ".....hhhhmhhhhh....."
+          5:  "....hhhhmmmhhhhh...."
+          6:  "....hhmm....mmhh...."
+          7:  "....h..........h...."
+          8:  "....h..........h...."
+          9:  "...hh..........hh..."
+          10: "...hh..........hh..."
+          11: "...mhh........hhm..."
+          12: "...hhm........mhh..."
+          13: "...mhh........hhm..."
+          14: "...hhm........mhh..."
+          15: "...mhh........hhm..."
+          16: "...hhm........mhh..."
+          17: "...mhh........hhm..."
+          18: "...hhm........mhh..."
+          19: "...mhh........hhm..."
+          20: "...aaa........aaa..."
+          21: "....h..........h...."
+        side:
+          2:  "........hhhhhh......"
+          3:  ".......hhhhhhhh....."
+          4:  "......hhhhhhhhhh...."
+          5:  "......hhhhhhhhmm...."
+          6:  "......hhhhhhhm......"
+          7:  "......hhhhhm........"
+          8:  "......hhhhm........."
+          9:  "......hhhhm........."
+          10: "......hhhhhm........"
+          11: "......hhhhhh........"
+          12: ".......mmhhm........"
+          13: ".........mhh........"
+          14: ".........hhm........"
+          15: ".........mhh........"
+          16: ".........hhm........"
+          17: ".........mhh........"
+          18: ".........hhm........"
+          19: ".........mhh........"
+          20: ".........aaa........"
+          21: "..........h........."
+        back:
+          2:  "........hhhh........"
+          3:  "......hhhmhhhh......"
+          4:  ".....hhhhmhhhhh....."
+          5:  "....hhhhhmhhhhhh...."
+          6:  "....hhhhhmhhhhhh...."
+          7:  "....hhhhhmhhhhhh...."
+          8:  "....hhhhhmhhhhhh...."
+          9:  "....hhhhhmhhhhhh...."
+          10: "...hhhhhhmhhhhhhh..."
+          11: "...mhhhhm..mhhhhm..."
+          12: "...hhm........mhh..."
+          13: "...mh..........hm..."
+          14: "...hh..........hh..."
+          15: "...mh..........hm..."
+
+  hairc:
+    label: Hair colour
+    choices:
+      black:     {text: black,        palette: {h: "#151d28", m: "#090a14"}}
+      darkbrown: {text: dark brown,   palette: {h: "#341c27", m: "#241527"}}
+      chestnut:  {text: chestnut,     palette: {h: "#602c2c", m: "#341c27"}}
+      brown:     {text: light brown,  palette: {h: "#7a4841", m: "#4d2b32"}}
+      copper:    {text: copper,       palette: {h: "#cf573c", m: "#884b2b"}}
+      blonde:    {text: blonde,       palette: {h: "#e8c170", m: "#be772b"}}
+      grey:      {text: grey,         palette: {h: "#819796", m: "#577277"}}
+      white:     {text: white,        palette: {h: "#ebede9", m: "#a8b5b2"}}
+
+  skin:
+    label: Skin
+    choices:
+      pale:   {text: pale skin,        palette: {s: "#e7d5b3", t: "#d7b594"}}
+      fair:   {text: fair skin,        palette: {s: "#d7b594", t: "#c09473"}}
+      olive:  {text: olive skin,       palette: {s: "#c09473", t: "#ad7757"}}
+      tan:    {text: tan skin,         palette: {s: "#ad7757", t: "#884b2b"}}
+      brown:  {text: warm brown skin,  palette: {s: "#884b2b", t: "#602c2c"}}
+      umber:  {text: deep brown skin,  palette: {s: "#7a4841", t: "#4d2b32"}}
+      dark:   {text: very dark skin,   palette: {s: "#4d2b32", t: "#341c27"}}
+
+  eyes:
+    label: Eyes
+    choices:
+      dark:   {text: nearly black eyes, palette: {e: "#10141f"}}
+      brown:  {text: brown eyes,        palette: {e: "#602c2c"}}
+      amber:  {text: amber eyes,        palette: {e: "#be772b"}}
+      green:  {text: green eyes,        palette: {e: "#468232"}}
+      blue:   {text: blue eyes,         palette: {e: "#4f8fba"}}
+      grey:   {text: grey eyes,         palette: {e: "#577277"}}
+
+  # height in m and mass in kg; the sprite loses or repeats whole rows and columns to match.
+  body:
+    label: Build
+    choices:
+      small:  {text: small and slight,     height: 1.60, mass: 50,  drop_rows: [18, 23, 24], drop_columns: {front: [7, 12], back: [7, 12], side: [9]}}
+      stocky: {text: short and stocky,     height: 1.67, mass: 80,  drop_rows: [18, 24], repeat_columns: {front: [7, 12], back: [7, 12], side: [9, 12]}}
+      medium: {text: middling in height and build, height: 1.74, mass: 70, drop_rows: [24]}
+      lean:   {text: tall and lean,        height: 1.86, mass: 68,  repeat_rows: [24], drop_columns: {front: [7, 12], back: [7, 12], side: [9]}}
+      strong: {text: tall and broad,       height: 1.86, mass: 100, repeat_rows: [24], repeat_columns: {front: [7, 12], back: [7, 12], side: [9, 12]}}
+      average: {text: fairly tall with an ordinary build, height: 1.80, mass: 75}
+
+  rags:
+    label: Rags
+    outfit: true
+    choices:
+      patched:
+        text: a much-patched tunic with a torn hem, belted with rope, and bare feet
+        palette: {r: "#e8c170", b: "#394a50", i: "#202e37"}
+        front:
+          15: ".....ffgssssgff....."
+          16: "....fffffggfffff...."
+          17: "....fffgffffgfff...."
+          18: "....ffgpppfffgff...."
+          19: "....ffgpppfffgff...."
+          20: "....ffgrrrrrrgff...."
+          21: "....gsgffrffpgsg...."
+          22: "......gffrfppg......"
+          23: ".....fffffpppff....."
+          24: ".....fgffffppgf....."
+          25: ".....fsgff.fgsg....."
+          26: "......sss..sss......"
+          27: "......sss..sss......"
+        side:
+          15: ".........fffg......."
+          16: "........ffffff......"
+          17: "........fgffgf......"
+          18: "........fgffgf......"
+          19: "........fgppgf......"
+          20: "........rgppgr......"
+          21: "........fgssgf......"
+          22: "........gssssg......"
+          23: "........fffffg......"
+          24: "........fgffpf......"
+          25: "........gsfgsf......"
+          26: ".........ssss......."
+          27: ".........sssss......"
+        back:
+          14: ".......ffffff......."
+          15: ".....ffffffffff....."
+          16: "....ffffffffffff...."
+          17: "....fffgffffgfff...."
+          18: "....ffgffffffgff...."
+          19: "....ffgfffpppgff...."
+          20: "....ffgrrrrrrgff...."
+          21: "....gsgfffpppgsg...."
+          22: "......gffffffg......"
+          23: ".....ffpppfffff....."
+          24: ".....fgpppffffg....."
+          25: ".....gsgf.ffgsf....."
+          26: "......sss..sss......"
+          27: "......sss..sss......"
+      sack:
+        text: a grain sack with holes cut for the head and arms, tied with rope, and feet wrapped in strips of cloth
+        palette: {r: "#e8c170", u: "#a8b5b2", i: "#577277"}
+        front:
+          15: "......fgssssgf......"
+          16: ".....ffffffffff....."
+          17: "....gffffffffffg...."
+          18: "....sgffffffffgs...."
+          19: "....ssgpppppfgss...."
+          20: "....ssgfpfpffgss...."
+          21: "....ssrrrrrrrrss...."
+          22: "....ssgfffrffgss...."
+          23: ".....gffffrfgfg....."
+          24: ".....fgffffffff....."
+          25: ".....fgfgffgfgf....."
+          26: "......uii..iiu......"
+          27: "......uuu..uuu......"
+        side:
+          15: ".........ffg........"
+          16: "........ffffff......"
+          17: "........fgggff......"
+          18: "........fgssgf......"
+          19: "........fgssgf......"
+          20: "........fgssgf......"
+          21: "........rrssrr......"
+          22: "........fgssgf......"
+          23: "........ffffgf......"
+          24: "........fgffff......"
+          25: "........fgfgfg......"
+          26: ".........uiui......."
+          27: ".........uuuuu......"
+        back:
+          14: ".......ssssss......."
+          15: "......ffffffff......"
+          16: ".....ffffffffff....."
+          17: "....gffffffffffg...."
+          18: "....sgffffffffgs...."
+          19: "....ssgfffpppgss...."
+          20: "....ssgfffpppgss...."
+          21: "....ssrrrrrrrrss...."
+          22: "....ssgffffffgss...."
+          23: ".....gfgffffffg....."
+          24: ".....ffffffffgf....."
+          25: ".....fgfgffgfgf....."
+          26: "......uii..iiu......"
+          27: "......uuu..uuu......"
+      greatcoat:
+        text: the remains of a greatcoat over a torn undershirt, holes at one elbow and one knee, and two boots that don't match
+        palette: {u: "#c7cfcc", i: "#819796", b: "#394a50", k: "#10141f", n: "#884b2b"}
+        front:
+          15: ".....ffguuuugff....."
+          16: "....fffgguuggfff...."
+          17: "....ffgfguugfgff...."
+          18: "....ffgfgiugfgff...."
+          19: "....fsgffguffgpp...."
+          20: "....fsgffguffgpp...."
+          21: "....ffgfguugfgff...."
+          22: ".....fgfgbbgfgg....."
+          23: ".....ffggbbggff....."
+          24: ".....fg.bbbb.gf....."
+          25: ".....g.bsbbbb.f....."
+          26: "......bsb..bbb......"
+          27: "......kkk..nnn......"
+        side:
+          15: ".........ffgu......."
+          16: "........ffffgu......"
+          17: "........fgffgg......"
+          18: "........fgffgf......"
+          19: "........fgffgf......"
+          20: "........fgfsgf......"
+          21: "........fgffgf......"
+          22: "........fgssgf......"
+          23: "........ffffgb......"
+          24: "........fgffbb......"
+          25: "........g.fbbb......"
+          26: ".........bbsb......."
+          27: ".........kkkkk......"
+        left:
+          15: ".......ugff........."
+          16: "......ugffff........"
+          17: "......ggffgf........"
+          18: "......fgffgf........"
+          19: "......fgppgf........"
+          20: "......fgppgf........"
+          21: "......fgffgf........"
+          22: "......fgssgf........"
+          23: "......bgffff........"
+          24: "......bbffgf........"
+          25: "......bbbf.g........"
+          26: ".......bbbb........."
+          27: "......nnnnn........."
+        back:
+          14: ".......gggggg......."
+          15: ".....ffffffffff....."
+          16: "....ffffffffffff...."
+          17: "....fffgffffgfff...."
+          18: "....ffgffffffgff...."
+          19: "....ppgffffffgfs...."
+          20: "....ppggggggggfs...."
+          21: "....ffgffggffgff...."
+          22: ".....fgffggffgf....."
+          23: ".....fffpggffff....."
+          24: ".....fgfpbbffgf....."
+          25: ".....g.fbbbbf.g....."
+          26: "......bbb..bbb......"
+          27: "......nnn..kkk......"
+
+  formal:
+    label: Formal wear
+    outfit: true
+    choices:
+      tailcoat:
+        text: a tailcoat with a white shirt, a bow tie and dark trousers
+        palette: {w: "#ebede9", b: "#151d28", k: "#090a14"}
+        front:
+          14: ".......wwwwww......."
+          15: ".....ccwkwwkwcc....."
+          16: "....cccdkkkkdccc...."
+          17: "....cccdkwwkdccc...."
+          18: "....ccdcdwwdcdcc...."
+          19: "....ccdcdwwdcdcc...."
+          20: "....ccdacddcadcc...."
+          21: "....wwdccbbccdww...."
+          22: "......dcbbbbcd......"
+          23: ".....d.bbbbbb.d....."
+          24: "......bbbbbbbb......"
+          25: "......bbbbbbbb......"
+          26: "......bbb..bbb......"
+          27: "......kkk..kkk......"
+        side:
+          14: "..........wwww......"
+          15: ".........cccwk......"
+          16: "........ccccdw......"
+          17: "........cdccdw......"
+          18: "........cdccdc......"
+          19: "........cdccdc......"
+          20: "........cdccdc......"
+          21: "........cdwwdb......"
+          22: ".......ccssssb......"
+          23: ".......ccdbbb......."
+          24: ".......cdbbbb......."
+          25: ".......d.bbbb......."
+          26: ".........bbbb......."
+          27: ".........kkkkk......"
+        back:
+          14: ".......wwwwww......."
+          15: ".....cccccccccc....."
+          16: "....cccccccccccc...."
+          17: "....cccdccccdccc...."
+          18: "....ccdccccccdcc...."
+          19: "....ccdccccccdcc...."
+          20: "....ccdcaccacdcc...."
+          21: "....wwdcccdccdww...."
+          22: "......dcccdccd......"
+          23: "......ccccdccc......"
+          24: "......bcccdccb......"
+          25: "......bbccdcbb......"
+          26: "......bbb..bbb......"
+          27: "......kkk..kkk......"
+      gown:
+        text: a floor-length gown with long sleeves, a wide sash and a trimmed hem
+        front:
+          15: ".....ccassssacc....."
+          16: "....ccccaaaacccc...."
+          17: "....cccdccccdccc...."
+          18: "....ccdccccccdcc...."
+          19: "....ccdccccccdcc...."
+          20: "....ccdaaaaaadcc...."
+          21: "....aadaaaaaadaa...."
+          22: "......dcccdccd......"
+          23: ".....ccdccdcccc....."
+          24: "....cccdcccdcccc...."
+          25: "....ccdccccdcccc...."
+          26: "...cccdccccccdccc..."
+          27: "...aaaaaaaaaaaaaa..."
+        side:
+          15: ".........ccca......."
+          16: "........cccccc......"
+          17: "........cdccdc......"
+          18: "........cdccdc......"
+          19: "........cdccdc......"
+          20: "........adccda......"
+          21: "........adaada......"
+          22: "........cssssc......"
+          23: ".......cdcccccc....."
+          24: ".......cdccdccc....."
+          25: "......ccdccdcccc...."
+          26: "......cdcccdcccc...."
+          27: "......aaaaaaaaaa...."
+        back:
+          14: ".......aaaaaa......."
+          15: ".....cccccccccc....."
+          16: "....cccccccccccc...."
+          17: "....cccdccccdccc...."
+          18: "....ccdccccccdcc...."
+          19: "....ccdccccccdcc...."
+          20: "....ccdaaaaaadcc...."
+          21: "....aadaaddaadaa...."
+          22: "......dcaddacd......"
+          23: ".....cccaccaccc....."
+          24: "....cccdaccadccc...."
+          25: "....ccdccccccdcc...."
+          26: "...cccdccccccdccc..."
+          27: "...aaaaaaaaaaaaaa..."
+      longcoat:
+        text: a high-collared, knee-length coat with embroidery and a row of buttons, over pale trousers
+        palette: {w: "#c7cfcc", i: "#819796", k: "#090a14"}
+        front:
+          14: ".......cccccc......."
+          15: ".....ccaaddaacc....."
+          16: "....cccccaaccccc...."
+          17: "....cccdcddcdccc...."
+          18: "....ccdacaacadcc...."
+          19: "....ccdccddccdcc...."
+          20: "....ccdacaacadcc...."
+          21: "....aadccddccdaa...."
+          22: "......dccaaccd......"
+          23: "......cccddccc......"
+          24: "......acccccca......"
+          25: "......aaaddaaa......"
+          26: "......www..www......"
+          27: "......kkk..kkk......"
+        side:
+          14: "........cccccc......"
+          15: ".........cccd......."
+          16: "........ccccca......"
+          17: "........cdccdc......"
+          18: "........cdccda......"
+          19: "........cdccdc......"
+          20: "........cdccda......"
+          21: "........cdaadc......"
+          22: "........cssssa......"
+          23: "........cccccc......"
+          24: "........cccdca......"
+          25: "........aaadaa......"
+          26: ".........wwww......."
+          27: ".........kkkkk......"
+        back:
+          14: ".......cccccc......."
+          15: ".....ccaaaaaacc....."
+          16: "....cccccccccccc...."
+          17: "....cccdccccdccc...."
+          18: "....ccdccaaccdcc...."
+          19: "....ccdcaccacdcc...."
+          20: "....ccdccaaccdcc...."
+          21: "....aadccccccdaa...."
+          22: "......dcccdccd......"
+          23: "......ccccdccc......"
+          24: "......accdddca......"
+          25: "......aaaddaaa......"
+          26: "......www..www......"
+          27: "......kkk..kkk......"
+
+  colour:
+    label: Clothes colour
+    choices:
+      black:   {text: black,        palette: {c: "#202e37", d: "#090a14", a: "#e8c170", f: "#394a50", g: "#202e37", p: "#819796"}}
+      navy:    {text: navy blue,    palette: {c: "#253a5e", d: "#172038", a: "#e8c170", f: "#577277", g: "#394a50", p: "#752438"}}
+      sky:     {text: sky blue,     palette: {c: "#73bed3", d: "#4f8fba", a: "#ebede9", f: "#3c5e8b", g: "#253a5e", p: "#a8b5b2"}}
+      wine:    {text: wine red,     palette: {c: "#752438", d: "#411d31", a: "#e8c170", f: "#602c2c", g: "#341c27", p: "#577277"}}
+      plum:    {text: plum,         palette: {c: "#7a367b", d: "#402751", a: "#df84a5", f: "#402751", g: "#241527", p: "#577277"}}
+      emerald: {text: emerald green, palette: {c: "#468232", d: "#25562e", a: "#e8c170", f: "#25562e", g: "#19332d", p: "#819796"}}
+      gold:    {text: old gold,     palette: {c: "#de9e41", d: "#be772b", a: "#752438", f: "#be772b", g: "#7a4841", p: "#577277"}}
+      cream:   {text: cream,        palette: {c: "#ebede9", d: "#a8b5b2", a: "#de9e41", f: "#a8b5b2", g: "#819796", p: "#3c5e8b"}}
+
+  extra:
+    label: Extra
+    choices:
+      none:
+        text: nothing extra
+        weight: 3
+      spectacles:
+        text: round spectacles
+        palette: {o: "#a4dddb", O: "#577277"}
+        front:
+          8:  "....OOo..o..oOO....."
+          9:  "......o..o..o......."
+          10: "......o..o..o......."
+          11: ".......oo.oo........"
+        side:
+          8:  "..........OOo..o...."
+          9:  "............o..o...."
+          10: "............o..o...."
+          11: ".............oo....."
+      earrings:
+        text: gold hoops in both ears
+        palette: {y: "#e8c170"}
+        front:
+          10: "....y..........y...."
+          11: "....y..........y...."
+        side:
+          10: "..........y........."
+          11: "..........y........."
+        back:
+          10: "....y..........y...."
+          11: "....y..........y...."
+      flower:
+        text: a flower tucked behind the left ear
+        palette: {x: "#df84a5", y: "#e8c170"}
+        front:
+          5: "...............x...."
+          6: "..............xyx..."
+          7: "...............x...."
+        side: {}
+        left:
+          6: ".........x.........."
+          7: "........xyx........."
+          8: ".........x.........."
+        back:
+          5: "....x..............."
+          6: "...xyx.............."
+          7: "....x..............."
+      scarf:
+        text: a rust-red scarf wound round the neck
+        palette: {z: "#a53030", Z: "#752438"}
+        front:
+          14: "......zzzzzzzz......"
+          15: "......ZzzzzZzz......"
+          16: "...........zz......."
+          17: "...........zz......."
+          18: "...........zz......."
+          19: "...........ZZ......."
+        side:
+          14: "........zzzzzz......"
+          15: "........ZzzzzZ......"
+        left:
+          14: "......zzzzzz........"
+          15: "......ZzzzzZ........"
+          16: "......zz............"
+          17: "......zz............"
+          18: "......zz............"
+          19: "......ZZ............"
+        back:
+          14: "......zzzzzzzz......"
+          15: "......ZZzzzzZZ......"
+      beard:
+        text: a short full beard
+        front:
+          10: "....h..........h...."
+          11: "....hh........hh...."
+          12: ".....hhhhhhhhhh....."
+          13: ".....hhhhhhhhhh....."
+        side:
+          10: "..........h........."
+          11: "..........hh........"
+          12: "..........hhhhhh...."
+          13: "..........hhhhhh...."

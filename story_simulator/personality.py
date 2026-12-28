@@ -11,7 +11,7 @@ fed from the reference tables `personality_traits.yaml` and `quirks.yaml`.
 Components
 ----------
 - how: How does somebody new get traits and quirks of their own?
-- how_parent: story_sim_people_rules
+- how_parent: story_sim_new_people
 """
 from dataclasses import dataclass
 from pathlib import Path

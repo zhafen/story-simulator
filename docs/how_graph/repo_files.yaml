@@ -160,6 +160,13 @@ story_sim_world_viewer:
     - how: How does a player look over any save's places, people and history?
     - how_parent: story_sim_narrative
 
+story_sim_appearance_page:
+    - description: The parts people's looks are put together from (hair, skin, eyes, build, rags, formal wear, colours, an extra), as pixel layers in one data file, and a phone-first page that draws six random looks from them, keeps the parts the user likes for the next draw, shows the same person in rags and in formal wear, and copies a look as a short code story_simulator/appearance.py turns into a sprite.
+    - source_file: data/appearance
+    - source_file: apps/appearance
+    - how: How does the user pick a look for a new person?
+    - how_parent: appearance
+
 story_sim_pixel_editor:
     - description: A phone-friendly page for editing a sprite by hand, starting from the base character's front view; tap a palette colour, then tap pixels.
     - source_file: apps/pixel_editor

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__NAME__: pick a look</title>
+<style>
+:root{color-scheme:dark;--bg:#172038;--ink:#e7d5b3;--soft:#a8b5b2;--brass:#de9e41;--card:#253a5e;--deep:#10141f;--wall:#6d6790;--px:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+main{max-width:980px;margin:0 auto;padding:12px 10px 24px}
+h1{font:700 20px/1.2 var(--px);margin:0 0 2px;color:var(--brass)}
+h2{font:700 17px/1.2 var(--px);margin:0;color:var(--brass)}
+p{margin:0 0 10px;color:var(--soft)}
+canvas{display:block;image-rendering:pixelated}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.look{position:relative;display:flex;justify-content:center;padding:10px 0 0;border:3px solid transparent;border-radius:12px;background:var(--wall);overflow:hidden}
+.look canvas{width:140px;height:196px}
+.look[aria-pressed=true]{border-color:var(--brass)}
+.look b{position:absolute;left:6px;top:6px;min-width:30px;height:30px;border-radius:8px;background:var(--deep);color:var(--brass);font:700 17px/30px var(--px);text-align:center}
+#one{margin-top:16px;scroll-margin-top:8px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.views{display:flex;justify-content:center;align-items:flex-end;gap:16px;padding:12px 4px 0;border-radius:12px;background:var(--wall)}
+.views figure{margin:0}
+.views figcaption{text-align:center;font-size:13px;color:#fff}
+#front{width:200px;height:280px}
+.small{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.small canvas{width:80px;height:112px;margin:auto}
+#parts{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+#parts li{display:grid;grid-template-columns:auto 1fr 44px 44px;gap:6px;align-items:center;border-radius:10px;background:var(--card);padding:4px}
+#parts button{height:44px;border:0;border-radius:8px;background:var(--bg);font-weight:700}
+#parts .lock{width:66px;font-size:14px;color:var(--soft)}
+#parts .lock[aria-pressed=true]{background:var(--brass);color:var(--deep)}
+#parts small{display:block;font-size:12px;line-height:1.2;color:var(--soft)}
+#parts span{line-height:1.25;overflow-wrap:anywhere}
+.btn{min-height:46px;padding:0 14px;border:0;border-radius:10px;background:var(--card);font-weight:700}
+.main{background:var(--brass);color:var(--deep)}
+#code{display:block;width:100%;min-height:66px;margin-top:8px;padding:8px 10px;border:2px solid var(--card);border-radius:10px;background:var(--deep);color:var(--soft);font:13px/1.4 var(--px);resize:none}
+/* Always in reach: draw again, and what everybody has on. */
+#bar{position:sticky;bottom:0;display:flex;justify-content:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--deep);border-top:2px solid var(--card)}
+#bar>*{flex:1;max-width:300px}
+.wear{display:flex;border-radius:10px;overflow:hidden;background:var(--card)}
+.wear button{flex:1;min-height:46px;padding:0 4px;border:0;background:none;font-weight:700;color:var(--soft)}
+.wear button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+@media(min-width:760px){
+#grid{grid-template-columns:repeat(6,1fr)}
+#body{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.views{padding:12px 16px 0}
+#parts{margin:0}
+}
+</style></head><body>
+<main>
+<h1>__NAME__: pick a look</h1>
+<p id="hint">Tap a look to see it big. Lock what you like, then draw again.</p>
+<div id="grid"></div>
+<section id="one" aria-live="polite">
+<div class="head"><h2 id="which"></h2><button class="btn" id="read" type="button">Read aloud</button></div>
+<div id="body">
+<div>
+<div class="views">
+<figure><canvas id="front" width="20" height="28"></canvas><figcaption>front</figcaption></figure>
+<div class="small"><figure><canvas id="side" width="20" height="28"></canvas><figcaption>side</figcaption></figure><figure><canvas id="left" width="20" height="28"></canvas><figcaption>other side</figcaption></figure>
+<figure style="grid-column:1/-1"><canvas id="back" width="20" height="28"></canvas><figcaption>back</figcaption></figure></div>
+</div>
+</div>
+<ul id="parts"></ul>
+</div>
+<button class="btn main" id="copy" type="button" style="width:100%">Copy this look</button>
+<textarea id="code" readonly aria-label="The code of this look"></textarea>
+</section>
+</main>
+<div id="bar"><button class="btn main" id="draw" type="button">Draw again</button>
+<div class="wear" role="group" aria-label="What they have on"><button type="button" data-wear="rags">Rags</button><button type="button" data-wear="formal">Formal</button></div></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),P=D.parts,KEYS=Object.keys(P),$=id=>document.getElementById(id);
+const OUTFITS=KEYS.filter(k=>P[k].outfit),W=D.canvas.width,H=D.canvas.height;
+let looks=D.looks,cur=0,wear='rags';const locked=new Set();
+const chosen=l=>Object.fromEntries(KEYS.map(k=>[k,P[k].choices[l[k]]]));
+const code=l=>KEYS.map(k=>k+'='+l[k]).join(',');
+const flipped=s=>[...s].reverse().join('');
+// The same painting as story_simulator/appearance.py: paint() and _resize().
+function resize(row,drop,repeat){const half=W/2,c=[...row].map((ch,i)=>drop.includes(i)?'':repeat.includes(i)?ch+ch:ch);
+ return c.slice(0,half).join('').padStart(half,'.').slice(-half)+c.slice(half).join('').padEnd(half,'.').slice(0,half)}
+function paint(l,wear,view){const c=chosen(l),grid=Array.from({length:H},()=>Array(W).fill('.')),left=view==='left';
+ for(const layer of [D.base,c[wear],c.hair,c.extra]){const flip=left&&!('left' in layer),rows=layer[flip?'side':view]||{};
+  for(const y in rows)[...(flip?flipped(rows[y]):rows[y])].forEach((ch,x)=>{if(ch!=='.')grid[y][x]=ch})}
+ const b=c.body,cols=kind=>{const v=(b[kind]||{})[left?'side':view]||[];return left?v.map(x=>W-1-x):v},out=[];
+ grid.forEach((r,y)=>{let row=r.join('');if(y>=D.canvas.body_from)row=resize(row,cols('drop_columns'),cols('repeat_columns'));
+  for(let n=(b.drop_rows||[]).includes(y)?0:(b.repeat_rows||[]).includes(y)?2:1;n--;)out.push(row)});
+ return [...Array(H).fill('.'.repeat(W)),...out].slice(-H)}
+function palette(l,wear){const c=chosen(l);return Object.assign({},D.base.palette,...KEYS.filter(k=>!P[k].outfit||k===wear).map(k=>c[k].palette||{}))}
+function show(cv,l,view){const x=cv.getContext('2d'),pal=palette(l,wear);x.clearRect(0,0,W,H);
+ paint(l,wear,view).forEach((row,y)=>[...row].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=pal[ch];x.fillRect(i,y,1,1)}}))}
+function pick(k){const c=Object.entries(P[k].choices);let r=Math.random()*c.reduce((a,[,v])=>a+(v.weight??1),0);
+ for(const [n,v] of c)if((r-=v.weight??1)<0)return n;return c[0][0]}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function words(l){const t=Object.fromEntries(Object.entries(chosen(l)).map(([k,v])=>[k,v.text]));
+ return [t.body,t.skin+' and '+t.eyes,t.hair+'; hair colour '+t.hairc,t.extra,'in rags: '+t.rags,'in formal wear: '+t.formal,'clothes in '+t.colour+', faded in the rags'].map(s=>cap(s)+'.').join(' ')}
+
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const cards=D.looks.map((_,i)=>{const cv=el('canvas',{width:W,height:H}),b=el('button',{type:'button',className:'look'},el('b',{textContent:i+1}),cv);
+ b.onclick=()=>{cur=i;render();$('one').scrollIntoView({behavior:'smooth'})};$('grid').append(b);return b});
+const rows=Object.fromEntries(KEYS.map(k=>{const text=el('span',{}),lock=el('button',{type:'button',className:'lock'}),name=P[k].label.toLowerCase();
+ lock.onclick=()=>{locked.has(k)?locked.delete(k):locked.add(k);render()};
+ const step=(d,sign,word)=>{const b=el('button',{type:'button',textContent:sign});b.dataset.step=d;b.setAttribute('aria-label',word+' '+name);
+  b.onclick=()=>{const n=Object.keys(P[k].choices);looks[cur]={...looks[cur],[k]:n[(n.indexOf(looks[cur][k])+d+n.length)%n.length]};if(P[k].outfit)wear=k;render()};return b};
+ const li=el('li',{},lock,text,step(-1,'◀','previous'),step(1,'▶','next'));li.dataset.part=k;$('parts').append(li);return [k,{text,lock,name}]}));
+function render(){const l=looks[cur],c=chosen(l);
+ cards.forEach((b,i)=>{show(b.querySelector('canvas'),looks[i],'front');b.setAttribute('aria-pressed',i===cur);b.setAttribute('aria-label',`Look ${i+1}. ${words(looks[i])}`)});
+ for(const v of ['front','side','left','back'])show($(v),l,v);
+ $('which').textContent='Look '+(cur+1);
+ for(const k of KEYS){const r=rows[k],on=locked.has(k);r.text.replaceChildren(el('small',{textContent:P[k].label}),cap(c[k].text));
+  r.lock.textContent=on?'Kept':'Keep';r.lock.setAttribute('aria-pressed',on);r.lock.setAttribute('aria-label','Keep this '+r.name)}
+ document.querySelectorAll('[data-wear]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.wear===wear));
+ $('code').value=code(l);$('copy').textContent='Copy this look';
+ $('hint').textContent=locked.size?'Kept from look '+(cur+1)+': '+KEYS.filter(k=>locked.has(k)).map(k=>rows[k].name).join(', ')+'.':'Tap a look to see it big. Keep the parts you like, then draw again.'}
+$('draw').onclick=()=>{const keep=looks[cur];looks=looks.map(()=>Object.fromEntries(KEYS.map(k=>[k,locked.has(k)?keep[k]:pick(k)])));cur=0;render();scrollTo({top:0,behavior:'smooth'})};
+document.querySelectorAll('[data-wear]').forEach(b=>b.onclick=()=>{wear=b.dataset.wear;render()});
+$('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText($('code').value);ok=true}catch{$('code').select();try{ok=document.execCommand('copy')}catch{}}
+ $('copy').textContent=ok?'Copied. Paste it in the chat.':'Select the code below and copy it'};
+if('speechSynthesis' in window)$('read').onclick=()=>{const s=speechSynthesis;if(s.speaking)return s.cancel();s.speak(new SpeechSynthesisUtterance(`Look ${cur+1}. ${words(looks[cur])}`))};else $('read').hidden=true;
+render();
+</script></body></html>

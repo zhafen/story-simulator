@@ -73,9 +73,9 @@ def test_each_save_has_its_own_port_and_files():
     assert which(STORY_SAVE="data/other").returncode != 0
 
 
-def test_a_tablet_with_a_picture_shows_it_on_its_south_face():
+def test_a_tablet_with_a_picture_shows_only_that_on_its_south_face():
     plan = Plan(-40, 40, 16, 40)
     tablet = {"object": {"type": "tablet"}, "position": {"x": 3, "y": -5, "z": 0}, "dimensions": {"x": 2, "y": .4, "z": 2.2}, "sprite": {"palette": "n=#a8ca58", "pixels": "n"}}
-    top, face = shape_layer(plan, "tablet", tablet, {})
+    face, = shape_layer(plan, "tablet", tablet, {})
     assert (face["x"], face["iw"]) == (round(plan.X(2), 1), 32)
     assert face["y"] == round(plan.Y(-5.2, 2.2), 1) and face["y"] + face["ih"] == round(plan.Y(-5.2), 1)

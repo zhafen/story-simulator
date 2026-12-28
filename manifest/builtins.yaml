@@ -89,7 +89,9 @@ narration:
         passage before it, in the narrator's words. Kept on the narrator
         (the world soul). An accumulating log, one row per passage, so not
         time_dimension'd. It only retells what other rows record, and no
-        character reads it.
+        character reads it. The story is edited as it goes: an edit is a new
+        row at the same time with the next revision, which is the one told,
+        and the earlier wordings stay.
     - component_type
     - field:
         time:
@@ -99,6 +101,10 @@ narration:
         text:
             description: The passage; a blank line between paragraphs.
             type: str
+        revision:
+            description: Which edit of the passage this is, 1 for the first; none for the original.
+            type: int
+            nullable: true
 
 speech:
     - description: >

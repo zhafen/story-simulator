@@ -360,9 +360,9 @@ def test_the_timeline_shows_a_retracted_line_and_event_but_takes_no_time_from_th
 
 
 def test_the_narration_is_told_in_order_up_to_the_world_s_time(tmp_path):
-    """What is not yet so, or was taken back, is not told."""
-    say = lambda t, text: {"narration": {"time": t, "text": text}}
-    history = {"world_soul": [say(2.0, "Then."), say(1.0, "First."), say(3.0, "Undone."), say(9.0, "Ahead.")],
+    """What is not yet so, or was taken back, is not told; an edited passage is told in its last wording."""
+    say = lambda t, text, **more: {"narration": {"time": t, "text": text, **more}}
+    history = {"world_soul": [say(2.0, "Then.", revision=2), say(2.0, "Later.", revision=1), say(2.0, "Next."), say(1.0, "First."), say(3.0, "Undone."), say(9.0, "Ahead.")],
                "player_check_in_1": [*event(4.0, 1.0, "player"), {"pending_resolution": {"time": 5.0}}]}
     for sub in ("world", "world_history"):
         (tmp_path / sub).mkdir()

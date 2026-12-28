@@ -1093,8 +1093,9 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     chat = sorted(chat + [line | {"retracted": True} for line in taken_back], key=lambda c: c["t"])
     for line in chat:
         line["thread"] = ground
-    story = sorted(({"t": float(r["narration"]["time"]), "text": str(r["narration"]["text"])}
-                    for rs in history.values() for r in rs if isinstance(r.get("narration"), dict)), key=lambda n: n["t"])
+    told = sorted((r["narration"] for rs in history.values() for r in rs if isinstance(r.get("narration"), dict)),
+                  key=lambda n: (float(n["time"]), int(n.get("revision") or 0)))
+    story = [{"t": t, "text": text} for t, text in {float(n["time"]): str(n["text"]) for n in told}.items()]  # a passage's last edit
     events = []
     timed = lambda rs: any(isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None for r in rs)
     dropped = {a: rs for a, rs in gone.items() if timed(rs) and not timed(history.get(a, []))}

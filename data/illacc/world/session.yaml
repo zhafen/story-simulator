@@ -15573,7 +15573,7 @@ enemy_3:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 639.7098
+    time: 639.9111
 - object:
     type: enemy
 - played_by:
@@ -16025,12 +16025,15 @@ enemy_3_ball_2_flight_5:
 enemy_3_ball_2_flight_6:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.5345 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 1.3033
     start_time: 639.3125
 - event_state:
-    time: 639.3125
-    value: planned
+    time: 639.5345
+    value: interrupted
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -16038,6 +16041,22 @@ enemy_3_ball_2_flight_6:
     time: 639.3125
     value: A steel ball of enemy_3's, far off to the south-east, stops in the air
       and starts north-west again, more to the west.
+enemy_3_ball_2_flight_7:
+- object:
+    type: event
+- event:
+    duration: 0.7559
+    start_time: 639.5345
+- event_state:
+    time: 639.5345
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
+- description:
+    time: 639.5345
+    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
+      starts north-west once more.
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -16268,6 +16287,15 @@ enemy_3_check_in_7:
 - event:
     duration: 0.222
     start_time: 639.3125
+- outcome:
+    progress: complete
+    value: 'World 639.5345 s: enemy_3 acts. 179 J send its ball 2 at (-2.81, 42.36):
+      it is at (9.66, 23.92) at 5.7 m/s, 1.6 J stop it at world 639.5483 s, and it
+      gets there, 22.2 m on, at 640.2904 s, moving at 59.9 m/s with 1793 J. Its ball
+      1 flies on. enemy_3 glows until the ball is there. Store 442 -> 261 J.'
+- event_state:
+    time: 639.5345
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -16278,9 +16306,6 @@ enemy_3_check_in_7:
       s. Let ball_1 fly on untouched since stopping it costs too much."]'
     is_checkpoint: false
     time: 639.5345
-- event_state:
-    time: 639.3125
-    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -33888,6 +33913,26 @@ player_check_in_133:
     time: 639.3877
     value: 'player''s check-in 133: player takes in the surroundings and may act.'
 - involved_entity: player
+player_check_in_134:
+- event:
+    duration: 0.559
+    start_time: 639.5345
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.0935
+- object:
+    type: event
+- description:
+    time: 639.5345
+    value: 'player''s check-in 134: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.5345
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_14:
 - object:
     type: event
@@ -39116,6 +39161,7 @@ simulation_clock:
 - world_clock: 639.2871
 - world_clock: 639.231
 - world_clock: 639.1084
+- world_clock: 640.0935
 - world_clock: 639.1603
 - world_clock: 639.1063
 - world_clock: 639.3125

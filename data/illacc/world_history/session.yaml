@@ -22617,6 +22617,18 @@ enemy_3:
     binding: 1500.0
     store: 64.0
     time: 640.2698
+- character_energy:
+    binding: 1500.0
+    store: 43.7
+    time: 640.2699
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 640.888
+- character_energy:
+    binding: 1500.0
+    store: 193.9
+    time: 640.4368
 - object:
     type: enemy
 - played_by:
@@ -22632,20 +22644,20 @@ enemy_3:
     z: 1.0
 - character_energy:
     binding: 1500.0
-    store: 43.7
-    time: 640.2699
+    store: 13.9
+    time: 640.4369
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 640.888
+    time: 641.0881
 - character_energy:
     binding: 1500.0
-    store: 193.9
-    time: 640.4368
+    store: 201.6
+    time: 640.6455
 - character_energy:
     binding: 1500.0
-    store: 13.9
-    time: 640.4369
+    store: 0.0
+    time: 640.6456
 - description:
     time: 633.171
     value: A person.
@@ -22880,15 +22892,15 @@ enemy_3:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 641.0881
+    time: 641.3123
 - character_energy:
     binding: 1500.0
-    store: 201.6
-    time: 640.6455
+    store: 442.1
+    time: 639.5345
 - character_energy:
     binding: 1500.0
-    store: 0.0
-    time: 640.6456
+    store: 261.2
+    time: 639.5346
 - mass:
     time: 633.171
     value: 75.0
@@ -22912,7 +22924,7 @@ enemy_3:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 641.3123
+    time: 639.9111
 - position:
     time: 640.6989
     x: -5.8612
@@ -23784,6 +23796,9 @@ enemy_3_ball_2_flight_6:
 - outcome:
     progress: complete
     value: 'World 639.7524 s: enemy_3 breaks this push off for a new one.'
+- outcome:
+    progress: complete
+    value: 'World 639.5345 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 1.3033
     start_time: 639.3125
@@ -23793,6 +23808,9 @@ enemy_3_ball_2_flight_6:
 - event_state:
     time: 639.7524
     value: complete
+- event_state:
+    time: 639.5345
+    value: interrupted
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -23807,6 +23825,9 @@ enemy_3_ball_2_flight_7:
     progress: complete
     value: 'World 639.9040 s: enemy_3 breaks this push off for a new one.'
 - event:
+    duration: 0.7559
+    start_time: 639.5345
+- event:
     duration: 1.4714
     start_time: 639.7524
 - event_state:
@@ -23815,6 +23836,9 @@ enemy_3_ball_2_flight_7:
 - event_state:
     time: 639.904
     value: complete
+- event_state:
+    time: 639.5345
+    value: planned
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -23822,6 +23846,10 @@ enemy_3_ball_2_flight_7:
     time: 639.7524
     value: A steel ball of enemy_3's, off to the south-east, stops in the air and
       starts north-west again.
+- description:
+    time: 639.5345
+    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
+      starts north-west once more.
 enemy_3_ball_2_flight_8:
 - object:
     type: event
@@ -24450,6 +24478,12 @@ enemy_3_check_in_7:
       639.6764 s and gets to that spot at 642.2143 s, 93.0 m, moving at 73.3 m/s,
       not in the 0.22 s enemy_3 has in mind. enemy_3 glows until then. Its ball 2
       goes on as sent, and it keeps stepping back. Store 442 -> 0 J.'
+- outcome:
+    progress: complete
+    value: 'World 639.5345 s: enemy_3 acts. 179 J send its ball 2 at (-2.81, 42.36):
+      it is at (9.66, 23.92) at 5.7 m/s, 1.6 J stop it at world 639.5483 s, and it
+      gets there, 22.2 m on, at 640.2904 s, moving at 59.9 m/s with 1793 J. Its ball
+      1 flies on. enemy_3 glows until the ball is there. Store 442 -> 261 J.'
 - event_state:
     time: 639.3125
     value: planned
@@ -50329,6 +50363,9 @@ player_check_in_134:
 - event:
     duration: 0.0732
     start_time: 639.7524
+- event:
+    duration: 0.559
+    start_time: 639.5345
 - outcome:
     progress: complete
     value: 'World 639.8256 s: the player glides on at 4.17 m/s and does nothing else;
@@ -50338,6 +50375,10 @@ player_check_in_134:
     answers: '[]'
     is_checkpoint: false
     time: 639.8256
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.0935
 - event_state:
     time: 639.7524
     value: planned
@@ -50346,10 +50387,19 @@ player_check_in_134:
 - description:
     time: 639.7524
     value: 'player''s check-in 134: player takes in the surroundings and may act.'
+- description:
+    time: 639.5345
+    value: 'player''s check-in 134: player takes in the surroundings and may act.'
 - event_state:
     time: 639.8256
     value: complete
+- event_state:
+    time: 639.5345
+    value: planned
 - involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_135:
 - event:
     duration: 0.0534
@@ -56898,6 +56948,7 @@ simulation_clock:
 - world_clock: 639.8256
 - world_clock: 639.1084
 - world_clock: 640.6455000000001
+- world_clock: 640.0935
 - world_clock: 642.2143
 - world_clock: 639.904
 - world_clock: 639.1603

@@ -8,6 +8,8 @@
 #        scripts/build_how_graph.sh --since WHEN [OUT]   (what changed since WHEN: the graph then overlaid on the checkouts now)
 #        scripts/build_how_graph.sh --branch NAME [OUT]  (what the branch NAME on origin itself changed: from where it left the
 #                                                        branch checked out here, or origin/main when that is later; a repo without it shows no change)
+#        scripts/build_how_graph.sh --branch NAME OUT main  (all that NAME changed since it left origin/main; a repo without it
+#                                                        shows its checked-out branch's commits instead, since they left origin/main)
 # WHEN is "main" (each repo's origin/main) or anything `git rev-list --before`
 # takes, e.g. "2026-12-12 23:20" or "3 days ago".
 set -euo pipefail
@@ -84,15 +86,19 @@ case ${1:-} in
     overlay "$out" "How graph changes since $when"
     rm -rf "$tmp" ;;
   --branch)
-    branch=$2 out=$(realpath -m "${3:-how_graph_changes.html}") from=() to=() found=
+    branch=$2 out=$(realpath -m "${3:-how_graph_changes.html}") since=${4:-} from=() to=() found=
+    [[ -z $since || $since == main ]] || { echo "--branch can only start from main, not $since" >&2; exit 1; }
     for r in "${repos[@]}"; do
-      head=$(git -C "$base/$r" rev-parse HEAD) start=$head
-      there=$(git -C "$base/$r" ls-remote origin "refs/heads/$branch")
-      if [[ -n $there ]]; then
+      here=$(git -C "$base/$r" rev-parse HEAD) head=$(git -C "$base/$r" ls-remote origin "refs/heads/$branch" | cut -f1)
+      if [[ -n $head ]]; then
         found=1
         fetch "$r" main "+refs/heads/$branch:refs/remotes/origin/$branch"
-        here=$head head=$(git -C "$base/$r" rev-parse "origin/$branch")
-        start=$(git -C "$base/$r" merge-base "$head" origin/main)
+      else
+        head=$here
+        fetch "$r" main
+      fi
+      start=$(git -C "$base/$r" merge-base "$head" origin/main)
+      if [[ -z $since ]]; then
         left=$(git -C "$base/$r" merge-base "$head" "$here")
         if git -C "$base/$r" merge-base --is-ancestor "$start" "$left"; then start=$left; fi
       fi

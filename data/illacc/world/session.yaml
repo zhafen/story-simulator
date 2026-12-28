@@ -14107,11 +14107,6 @@ enemy_1:
 - played_by:
     time: 637.7555
     value: model
-- position:
-    time: 638.5433
-    x: 3.9494
-    y: 43.0063
-    z: 1.0
 - description:
     time: 633.171
     value: A person.
@@ -14338,11 +14333,6 @@ enemy_1:
 
       .........kkkkk......'
     time: 637.7555
-- velocity:
-    time: 638.5433
-    x: -0.5241
-    y: 0.3973
-    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -14350,12 +14340,22 @@ enemy_1:
 - mass:
     time: 633.171
     value: 75.0
+- position:
+    time: 638.7468
+    x: 3.7647
+    y: 43.1464
+    z: 1.0
 - dimensions:
     time: 633.171
     x: 0.45
     y: 0.3
     z: 1.8
     z_offset: -1.0
+- velocity:
+    time: 638.7468
+    x: -1.2914
+    y: 0.9789
+    z: 0.0
 - magic_archetype: allsides_archetype_mover
 enemy_1_ball_1:
 - object:
@@ -15250,6 +15250,21 @@ enemy_2_check_in_4:
 - involved_entity: enemy_2
 - check_in_attention:
     arrival: true
+    wake: true
+enemy_2_check_in_5:
+- event:
+    duration: 0.1557
+    start_time: 638.6702
+- object:
+    type: event
+- description:
+    time: 638.6702
+    value: 'enemy_2''s check-in 5: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 638.6702
+    value: planned
+- involved_entity: enemy_2
+- check_in_attention:
     wake: true
 enemy_2_stone_1:
 - dimensions:
@@ -31454,10 +31469,6 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- character_energy:
-    binding: 15000.0
-    store: 3130.2
-    time: 638.5433
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -31490,9 +31501,9 @@ player:
     y: 42.5
     z: 1.2
 - position:
-    time: 638.1394
-    x: 1.1
-    y: 37.0
+    time: 638.6702
+    x: 4.45
+    y: 43.932
     z: 1.0
 - speech:
     duration: 34.8889
@@ -31591,10 +31602,14 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 638.1394
+    time: 638.6702
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 15000.0
+    store: 4961.7
+    time: 638.7468
 - collision:
     body_part: cane
     damage: 0.0
@@ -33121,17 +33136,39 @@ player_check_in_127:
 - event:
     duration: 0.0715
     start_time: 638.4718
+- outcome:
+    progress: complete
+    value: 'World 638.5433 s: the player keeps the teleport going and does nothing
+      else. It arrives at world 638.6702 s. Store 3130 J, refilling at 9000 W. Nothing
+      is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.5433
+- event_state:
+    time: 638.5433
+    value: complete
 - object:
     type: event
 - description:
     time: 638.4718
     value: 'player''s check-in 127: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_128:
+- event:
+    duration: 0.0766
+    start_time: 638.6702
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.7468
+- object:
+    type: event
+- description:
+    time: 638.6702
+    value: 'player''s check-in 128: player takes in the surroundings and may act.'
 - event_state:
-    time: 638.4718
+    time: 638.6702
     value: planned
 - involved_entity: player
 player_check_in_13:
@@ -38126,21 +38163,32 @@ player_teleport_6:
 - involved_entity: enemy_2
 - involved_entity: enemy_3
 player_teleport_7:
+- event_state:
+    time: 638.6702
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.6702
+- description:
+    time: 638.6702
+    value: The player teleported from (1.1, 37) to (4.45, 43.932), beside enemy_1.
 - event:
     duration: 0.4747
     start_time: 638.1955
-- event_state:
-    time: 638.1955
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.6702 s: the player, with cane and shield, vanishes from (1.1,
+      37) and is at (4.45, 43.932) at once, facing north as before, standing still.
+      Nothing touched them during the cast, and the spot was empty. enemy_1 is at
+      (3.85, 43.08), 1.04 m to their south-west, middle to middle, gliding off north-west
+      at 1.26 m/s.'
 - involved_entity: player
 - involved_entity: enemy_1
 - involved_entity: enemy_2
 - involved_entity: enemy_3
-- description:
-    time: 638.1955
-    value: 'The player is casting a spell: a glow gathers about them.'
 relere:
 - object:
     type: place
@@ -38435,6 +38483,7 @@ simulation_clock:
 - world_clock: 522.2216999999999
 - world_clock: 633.1709999999999
 - world_clock: 633.1719999999999
+- world_clock: 638.7468
 - world_clock: 571.3686000000001
 - world_clock: 615.2421000000003
 - world_clock: 638.4815
@@ -38522,6 +38571,7 @@ simulation_clock:
 - world_clock: 556.7377
 - world_clock: 481.3456
 - world_clock: 494.4396
+- world_clock: 638.6702
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 638.2000999999999

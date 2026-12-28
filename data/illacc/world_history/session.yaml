@@ -19014,6 +19014,11 @@ enemy_1:
     x: 4.0
     y: 43.0
     z: 1.0
+- position:
+    time: 638.1575
+    x: 3.9981
+    y: 42.9971
+    z: 1.0
 - character_energy:
     binding: 1500.0
     store: 175.0
@@ -19271,6 +19276,11 @@ enemy_1:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 638.1575
+    x: -0.0268
+    y: -0.0402
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 0.0
@@ -19287,14 +19297,19 @@ enemy_1:
     time: 633.171
     value: 75.0
 - position:
-    time: 638.1575
-    x: 3.9981
-    y: 42.9971
+    time: 638.207
+    x: 3.9965
+    y: 42.9948
     z: 1.0
 - position:
     time: 638.207
     x: 3.9965
     y: 42.9948
+    z: 1.0
+- position:
+    time: 638.4043
+    x: 3.9858
+    y: 42.9787
     z: 1.0
 - character_energy:
     binding: 1500.0
@@ -19307,41 +19322,6 @@ enemy_1:
     z: 1.8
     z_offset: -1.0
 - position:
-    time: 638.207
-    x: 3.9965
-    y: 42.9948
-    z: 1.0
-- position:
-    time: 638.4043
-    x: 3.9858
-    y: 42.9787
-    z: 1.0
-- velocity:
-    time: 638.1575
-    x: -0.0268
-    y: -0.0402
-    z: 0.0
-- velocity:
-    time: 638.207
-    x: -0.0359
-    y: -0.0539
-    z: 0.0
-- magic_archetype: allsides_archetype_mover
-- velocity:
-    time: 638.207
-    x: -0.0359
-    y: -0.0539
-    z: 0.0
-- velocity:
-    time: 638.4043
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 639.071
-- position:
     time: 638.4651
     x: 3.9788
     y: 42.984
@@ -19352,6 +19332,22 @@ enemy_1:
     y: 43.0063
     z: 1.0
 - velocity:
+    time: 638.207
+    x: -0.0359
+    y: -0.0539
+    z: 0.0
+- velocity:
+    time: 638.207
+    x: -0.0359
+    y: -0.0539
+    z: 0.0
+- velocity:
+    time: 638.4043
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- magic_archetype: allsides_archetype_mover
+- velocity:
     time: 638.4651
     x: -0.2293
     y: 0.1738
@@ -19360,6 +19356,30 @@ enemy_1:
     time: 638.5433
     x: -0.5241
     y: 0.3973
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 639.071
+- position:
+    time: 638.6702
+    x: 3.8525
+    y: 43.0798
+    z: 1.0
+- position:
+    time: 638.7468
+    x: 3.7647
+    y: 43.1464
+    z: 1.0
+- velocity:
+    time: 638.6702
+    x: -1.0026
+    y: 0.76
+    z: 0.0
+- velocity:
+    time: 638.7468
+    x: -1.2914
+    y: 0.9789
     z: 0.0
 enemy_1_ball_1:
 - object:
@@ -20554,18 +20574,18 @@ enemy_2_ball_1_flight_1:
     start_time: 638.0006
 - outcome:
     progress: complete
-    value: 'World 638.1497 s: enemy_2''s two balls, sent to the same point, touch
-      side by side 0.46 m short of it and glance off each other, steel on steel. The
-      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
-      where nobody stands any more, and touches nobody.'
-- outcome:
-    progress: complete
     value: 'World 638.1537 s: the ball hits the player''s chest, moving with 2916
       J (enemy_2 spent 300 J), and flies back at 21.1 m/s. The shield on their left
       arm has no energy behind it and stops nothing. The player''s body absorbs 2525
       J, by the spring model. Contest with the teleport under way: 4450 J against
       the 300 J spent, chance 0.937 that the teleport goes on; drew 0.165: it goes
       on.'
+- outcome:
+    progress: complete
+    value: 'World 638.1497 s: enemy_2''s two balls, sent to the same point, touch
+      side by side 0.46 m short of it and glance off each other, steel on steel. The
+      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
+      where nobody stands any more, and touches nobody.'
 - event_state:
     time: 638.1497
     value: complete
@@ -20984,6 +21004,21 @@ enemy_2_check_in_4:
 - involved_entity: enemy_2
 - check_in_attention:
     arrival: true
+    wake: true
+enemy_2_check_in_5:
+- event:
+    duration: 0.1557
+    start_time: 638.6702
+- object:
+    type: event
+- description:
+    time: 638.6702
+    value: 'enemy_2''s check-in 5: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 638.6702
+    value: planned
+- involved_entity: enemy_2
+- check_in_attention:
     wake: true
 enemy_2_stone_1:
 - dimensions:
@@ -43204,6 +43239,11 @@ player:
     x: 0.0
     y: 37.63
     z: 1.0
+- position:
+    time: 1.8
+    x: 0.0
+    y: 37.84
+    z: 1.0
 - speech:
     duration: 34.8889
     heard_by: player owzek anhes dolris instes
@@ -43331,11 +43371,6 @@ player:
     y: 37.1094
     z: 1.4
 - position:
-    time: 1.8
-    x: 0.0
-    y: 37.84
-    z: 1.0
-- position:
     time: 1.95
     x: 0.0
     y: 38.05
@@ -43349,6 +43384,11 @@ player:
     time: 2.25
     x: 0.0
     y: 38.47
+    z: 1.0
+- position:
+    time: 2.4
+    x: 0.0
+    y: 38.68
     z: 1.0
 - velocity:
     time: 1.0
@@ -43380,6 +43420,11 @@ player:
     x: 0.0
     y: 1.4
     z: 0.736
+- velocity:
+    time: 1.95
+    x: 0.0
+    y: 1.4
+    z: 0.736
 - character_energy:
     binding: 1500.0
     store: 259.7
@@ -43396,11 +43441,10 @@ player:
     binding: 1500.0
     store: 259.7
     time: 2.25
-- position:
-    time: 2.4
-    x: 0.0
-    y: 38.68
-    z: 1.0
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 2.2948
 - position:
     time: 2.504
     x: 0.0
@@ -43416,11 +43460,11 @@ player:
     x: 0.0
     y: 38.89
     z: 1.0
-- velocity:
-    time: 1.95
+- position:
+    time: 3.1
     x: 0.0
-    y: 1.4
-    z: 0.736
+    y: 39.1
+    z: 1.0
 - velocity:
     time: 2.1
     x: 0.0
@@ -43436,10 +43480,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 2.2948
+- velocity:
+    time: 2.504
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -43448,11 +43493,14 @@ player:
     binding: 1500.0
     store: 206.5
     time: 2.4
-- velocity:
-    time: 2.504
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 2.5039
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 2.799
 - velocity:
     time: 2.8
     x: 0.0
@@ -43468,14 +43516,11 @@ player:
     x: 0.0
     y: 1.4
     z: 0.736
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 2.5039
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 2.799
+- velocity:
+    time: 3.25
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 206.2
@@ -43484,13 +43529,6 @@ player:
     binding: 1500.0
     store: 300.0
     time: 2.9042
-- speech:
-    duration: 1.3333
-    heard_by: player owzek anhes dolris instes
-    start_time: 546.8601
-    text: All right, let's get to it.
-    thread: main
-    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -43499,6 +43537,13 @@ player:
     binding: 1500.0
     store: 259.7
     time: 2.95
+- speech:
+    duration: 1.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 546.8601
+    text: All right, let's get to it.
+    thread: main
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -43523,6 +43568,14 @@ player:
     binding: 1500.0
     store: 106.5
     time: 3.25
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 3.465
+- character_energy:
+    binding: 1500.0
+    store: 300.0
+    time: 3.532
 - collision:
     body_part: cane
     damage: 0.0
@@ -43573,11 +43626,6 @@ player:
     equipped_to: player
     time: 0.0
 - magic_archetype: allsides_archetype_teleporter
-- position:
-    time: 3.1
-    x: 0.0
-    y: 39.1
-    z: 1.0
 - position:
     time: 3.25
     x: 0.0
@@ -43688,6 +43736,11 @@ player:
     x: 0.0
     y: 38.3893
     z: 1.0
+- position:
+    time: 6.0
+    x: 0.0
+    y: 38.0908
+    z: 1.0245
 - speech:
     heard_by: player owzek anhes dolris instes
     start_time: 332.0932
@@ -43705,11 +43758,6 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 3.25
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 3.8
     x: 0.0
     y: -2.633
@@ -43724,14 +43772,11 @@ player:
     x: 0.0
     y: -2.633
     z: 0.736
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 3.465
-- character_energy:
-    binding: 1500.0
-    store: 300.0
-    time: 3.532
+- velocity:
+    time: 4.1
+    x: 0.0
+    y: -1.366
+    z: 0.736
 - character_energy:
     binding: 1481.25
     store: 300.0
@@ -43792,6 +43837,14 @@ player:
     binding: 1411.15
     store: 0.0
     time: 4.1
+- character_energy:
+    binding: 1411.15
+    store: 134.1
+    time: 4.249
+- character_energy:
+    binding: 1411.15
+    store: 45.03
+    time: 4.25
 - collision:
     body_part: shield
     damage: 0.0
@@ -43801,11 +43854,6 @@ player:
     x: 0.0
     y: 40.889
     z: 1.05
-- position:
-    time: 6.0
-    x: 0.0
-    y: 38.0908
-    z: 1.0245
 - position:
     time: 6.05
     x: 0.0
@@ -43841,11 +43889,11 @@ player:
     x: 0.0
     y: 35.7214
     z: 1.0
-- velocity:
-    time: 4.1
+- position:
+    time: 6.8
     x: 0.0
-    y: -1.366
-    z: 0.736
+    y: 35.2203
+    z: 1.0
 - velocity:
     time: 4.25
     x: 0.0
@@ -43896,14 +43944,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1411.15
-    store: 134.1
-    time: 4.249
-- character_energy:
-    binding: 1411.15
-    store: 45.03
-    time: 4.25
+- velocity:
+    time: 5.4874
+    x: 0.0
+    y: -0.6086
+    z: 0.0
 - character_energy:
     binding: 1411.15
     store: 300.0
@@ -43948,6 +43993,14 @@ player:
     binding: 1326.43
     store: 49.3
     time: 4.9001
+- character_energy:
+    binding: 1326.43
+    store: 138.4
+    time: 4.999
+- character_energy:
+    binding: 1326.43
+    store: 129.3
+    time: 5.0001
 - collision:
     body_part: shield
     damage: 0.0
@@ -43958,11 +44011,6 @@ player:
     y: 42.611
     z: 1.05
 - position:
-    time: 6.8
-    x: 0.0
-    y: 35.2203
-    z: 1.0
-- position:
     time: 6.95
     x: 0.0
     y: 34.7792
@@ -43972,11 +44020,11 @@ player:
     x: 0.0
     y: 34.4078
     z: 1.0
-- velocity:
-    time: 5.4874
+- position:
+    time: 7.25
     x: 0.0
-    y: -0.6086
-    z: 0.0
+    y: 34.1225
+    z: 1.0
 - velocity:
     time: 5.4974
     x: 0.0
@@ -43997,14 +44045,11 @@ player:
     x: 0.0
     y: -2.9854
     z: 0.7358
-- character_energy:
-    binding: 1326.43
-    store: 138.4
-    time: 4.999
-- character_energy:
-    binding: 1326.43
-    store: 129.3
-    time: 5.0001
+- velocity:
+    time: 6.05
+    x: 0.0
+    y: -3.3805
+    z: 0.7358
 - character_energy:
     binding: 1326.43
     store: 173.4
@@ -44045,6 +44090,14 @@ player:
     binding: 1312.59
     store: 73.5
     time: 5.3721
+- character_energy:
+    binding: 1257.56
+    store: 74.4
+    time: 5.3731
+- character_energy:
+    binding: 1257.56
+    store: 63.6
+    time: 5.3732
 - collision:
     body_part: cane
     damage: 0.0
@@ -44064,9 +44117,9 @@ player:
     y: 45.6875
     z: 0.1
 - position:
-    time: 7.25
+    time: 7.4
     x: 0.0
-    y: 34.1225
+    y: 33.9651
     z: 1.0
 - speech:
     heard_by: anhes owzek
@@ -44077,7 +44130,7 @@ player:
     thread: main
     type: chat
 - position:
-    time: 7.4
+    time: 7.4001
     x: 0.0
     y: 33.9651
     z: 1.0
@@ -44090,18 +44143,18 @@ player:
       will be involved in a combat demo.
     type: shout
 - velocity:
-    time: 6.05
+    time: 6.2
     x: 0.0
     y: -3.3805
-    z: 0.7358
+    z: 0.0
 - character_energy:
     binding: 1257.56
-    store: 74.4
-    time: 5.3731
+    store: 87.8
+    time: 5.4
 - character_energy:
     binding: 1257.56
-    store: 63.6
-    time: 5.3732
+    store: 0.0
+    time: 5.4001
 - speech:
     heard_by: owzek anhes dolris instes
     start_time: 264.5378
@@ -44125,24 +44178,24 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 6.2
-    x: 0.0
-    y: -3.3805
-    z: 0.0
-- velocity:
     time: 6.2001
     x: 0.0
     y: -3.6981
     z: 0.7358
-- position:
-    time: 7.4001
+- velocity:
+    time: 6.35
     x: 0.0
-    y: 33.9651
-    z: 1.0
+    y: -4.0238
+    z: 0.7358
 - position:
     time: 203.1098
     x: 0.0
     y: 33.9651
+    z: 1.0
+- position:
+    time: 220.3884
+    x: 7.6
+    y: 11.0
     z: 1.0
 - speech:
     heard_by: owzek anhes dolris instes
@@ -44155,14 +44208,14 @@ player:
 - description: The human player. Always in conversation with the narrator (Claude),
     and acts in the world by talking to it.
 - velocity:
-    time: 6.35
-    x: 0.0
-    y: -4.0238
-    z: 0.7358
-- velocity:
     time: 6.5
     x: 0.0
     y: -3.6981
+    z: 0.7358
+- velocity:
+    time: 6.65
+    x: 0.0
+    y: -3.3408
     z: 0.7358
 - speech:
     duration: 16.0
@@ -44196,8 +44249,8 @@ player:
     type: chat
 - character_energy:
     binding: 1257.56
-    store: 87.8
-    time: 5.4
+    store: 77.7
+    time: 5.4864
 - speech:
     duration: 23.111
     heard_by: owzek dolris instes anhes
@@ -44210,9 +44263,9 @@ player:
       it.
     type: chat
 - character_energy:
-    binding: 1257.56
-    store: 0.0
-    time: 5.4001
+    binding: 1237.97
+    store: 78.6
+    time: 5.4874
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7163
@@ -44220,9 +44273,9 @@ player:
     thread: who designs the tracking space
     type: chat
 - character_energy:
-    binding: 1257.56
-    store: 77.7
-    time: 5.4864
+    binding: 1237.97
+    store: 64.7
+    time: 5.4875
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7164
@@ -44231,8 +44284,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 78.6
-    time: 5.4874
+    store: 165.9
+    time: 5.6
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7166
@@ -44241,8 +44294,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 64.7
-    time: 5.4875
+    store: 165.0
+    time: 5.599
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7168
@@ -44252,8 +44305,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 165.9
-    time: 5.6
+    store: 0.0
+    time: 5.6001
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.717
@@ -44262,8 +44315,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 165.0
-    time: 5.599
+    store: 134.0
+    time: 5.749
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7172
@@ -44274,7 +44327,7 @@ player:
 - character_energy:
     binding: 1237.97
     store: 0.0
-    time: 5.6001
+    time: 5.7501
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 124.7174
@@ -44283,8 +44336,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 134.0
-    time: 5.749
+    store: 44.9
+    time: 5.8
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 203.1096
@@ -44295,8 +44348,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 0.0
-    time: 5.7501
+    store: 134.0
+    time: 5.899
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 238.3524
@@ -44307,8 +44360,8 @@ player:
     type: chat
 - character_energy:
     binding: 1237.97
-    store: 44.9
-    time: 5.8
+    store: 0.0
+    time: 5.9001
 - speech:
     heard_by: owzek dolris instes anhes
     start_time: 238.3526
@@ -44317,14 +44370,6 @@ player:
       will work with me to synthesize and decide.
     thread: viewing the questions
     type: chat
-- character_energy:
-    binding: 1237.97
-    store: 134.0
-    time: 5.899
-- character_energy:
-    binding: 1237.97
-    store: 0.0
-    time: 5.9001
 - character_energy:
     binding: 1237.97
     store: 89.9
@@ -44449,13 +44494,16 @@ player:
     binding: 1237.97
     store: 134.9
     time: 7.4
+- character_energy:
+    binding: 1237.97
+    store: 73.3
+    time: 7.4001
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 7.652
 - object:
     type: player
-- position:
-    time: 220.3884
-    x: 7.6
-    y: 11.0
-    z: 1.0
 - position:
     time: 232.9336
     x: -6.975
@@ -44471,6 +44519,11 @@ player:
     x: -0.5
     y: 32.5
     z: 1.0
+- position:
+    time: 297.3958
+    x: -0.5
+    y: 32.5
+    z: 1.0
 - spatial_configuration:
     com_x: '0.0'
     com_y: '37.0'
@@ -44483,9 +44536,9 @@ player:
     hitbox_min_z: '-1.0'
     time: '1.0'
 - velocity:
-    time: 6.65
+    time: 6.8
     x: 0.0
-    y: -3.3408
+    y: -2.9404
     z: 0.7358
 - collision:
     body_part: foot
@@ -44502,14 +44555,6 @@ player:
       about 1.8 m tall, no marks or tools (drawn as the base character). Always in
       conversation with the narrator (Claude), and acts in the world by talking to
       it.'
-- character_energy:
-    binding: 1237.97
-    store: 73.3
-    time: 7.4001
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 7.652
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -44558,11 +44603,14 @@ player:
     binding: 1237.97
     store: 300.0
     time: 33.7027
-- position:
-    time: 297.3958
-    x: -0.5
-    y: 32.5
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 39.1115
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 39.3115
 - position:
     time: 300.6299
     x: 0.0
@@ -44577,6 +44625,11 @@ player:
     time: 324.2958
     x: 0.0
     y: 39.52
+    z: 1.0
+- position:
+    time: 324.5331
+    x: 0.0
+    y: 39.852
     z: 1.0
 - sprite:
     back: '....................
@@ -44802,11 +44855,6 @@ player:
       .........kkkkk......'
     time: 1.0
 - velocity:
-    time: 6.8
-    x: 0.0
-    y: -2.9404
-    z: 0.7358
-- velocity:
     time: 6.95
     x: 0.0
     y: -2.4761
@@ -44821,14 +44869,11 @@ player:
     x: 0.0
     y: -1.0495
     z: 0.7358
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 39.1115
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 39.3115
+- velocity:
+    time: 7.4
+    x: 0.0
+    y: -1.0495
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -44873,13 +44918,16 @@ player:
     binding: 1237.97
     store: 300.0
     time: 124.7168
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 124.7169
+- character_energy:
+    binding: 1237.97
+    store: 300.0
+    time: 124.7171
 - form:
     shape: stick figure
-- position:
-    time: 324.5331
-    x: 0.0
-    y: 39.852
-    z: 1.0
 - position:
     time: 324.6907
     x: 0.0
@@ -44895,11 +44943,11 @@ player:
     x: 0.0
     y: 40.6771
     z: 1.0
-- velocity:
-    time: 7.4
+- position:
+    time: 325.4207
     x: 0.0
-    y: -1.0495
-    z: 0.0
+    y: 41.1494
+    z: 1.0
 - velocity:
     time: 7.4001
     x: 0.0
@@ -44910,14 +44958,11 @@ player:
     x: 0.4399
     y: -1.3291
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 124.7169
-- character_energy:
-    binding: 1237.97
-    store: 300.0
-    time: 124.7171
+- velocity:
+    time: 220.3884
+    x: -1.1618
+    y: -0.7812
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 300.0
@@ -44954,11 +44999,14 @@ player:
     binding: 1237.97
     store: 600.0
     time: 324.5331
-- position:
-    time: 325.4207
-    x: 0.0
-    y: 41.1494
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 324.6897
+- character_energy:
+    binding: 1237.97
+    store: 550.0
+    time: 324.6907
 - position:
     time: 325.6207
     x: 0.0
@@ -44969,11 +45017,11 @@ player:
     x: 0.0
     y: 42.3109
     z: 1.0
-- velocity:
-    time: 220.3884
-    x: -1.1618
-    y: -0.7812
-    z: 0.0
+- position:
+    time: 325.9807
+    x: 0.0
+    y: 42.3196
+    z: 1.0
 - velocity:
     time: 232.9336
     x: 0.0
@@ -44989,14 +45037,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 600.0
-    time: 324.6897
-- character_energy:
-    binding: 1237.97
-    store: 550.0
-    time: 324.6907
+- velocity:
+    time: 297.3958
+    x: 0.1546
+    y: 1.3914
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 569.0
@@ -45029,21 +45074,24 @@ player:
     binding: 1237.97
     store: 87.0
     time: 326.1233
-- position:
-    time: 325.9807
-    x: 0.0
-    y: 42.3196
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 196.4
+    time: 326.2448
+- character_energy:
+    binding: 1237.97
+    store: 117.3
+    time: 326.2458
 - position:
     time: 326.1233
     x: 0.0
     y: 42.4994
     z: 1.0
-- velocity:
-    time: 297.3958
-    x: 0.1546
-    y: 1.3914
-    z: 0.0
+- position:
+    time: 326.2458
+    x: 0.0
+    y: 42.654
+    z: 1.0
 - velocity:
     time: 300.6299
     x: 0.0
@@ -45051,6 +45099,11 @@ player:
     z: 0.0
 - velocity:
     time: 322.4958
+    x: 0.0
+    y: 1.4
+    z: 0.736
+- velocity:
+    time: 324.2958
     x: 0.0
     y: 1.4
     z: 0.736
@@ -45065,14 +45118,6 @@ player:
     z: 1.65
 - character_energy:
     binding: 1237.97
-    store: 196.4
-    time: 326.2448
-- character_energy:
-    binding: 1237.97
-    store: 117.3
-    time: 326.2458
-- character_energy:
-    binding: 1237.97
     store: 600.0
     time: 326.782
 - character_energy:
@@ -45083,11 +45128,14 @@ player:
     binding: 1237.97
     store: 94.4
     time: 326.932
-- position:
-    time: 326.2458
-    x: 0.0
-    y: 42.654
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 183.8
+    time: 327.0313
+- character_energy:
+    binding: 1237.97
+    store: 129.4
+    time: 327.082
 - position:
     time: 326.782
     x: 0.0
@@ -45113,24 +45161,21 @@ player:
     x: 0.0
     y: 44.2667
     z: 1.0
-- velocity:
-    time: 324.2958
+- position:
+    time: 327.382
     x: 0.0
-    y: 1.4
-    z: 0.736
+    y: 44.7492
+    z: 1.0
 - velocity:
     time: 324.5331
     x: 0.0
     y: 1.4
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 183.8
-    time: 327.0313
-- character_energy:
-    binding: 1237.97
-    store: 129.4
-    time: 327.082
+- velocity:
+    time: 324.6907
+    x: 0.0
+    y: 1.4
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 244.1
@@ -45139,11 +45184,14 @@ player:
     binding: 1237.97
     store: 0.0
     time: 327.2321
-- position:
+- character_energy:
+    binding: 1237.97
+    store: 94.4
     time: 327.382
-    x: 0.0
-    y: 44.7492
-    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 167.4
+    time: 327.4631
 - position:
     time: 327.4631
     x: 0.0
@@ -45154,11 +45202,11 @@ player:
     x: 0.0
     y: 45.2316
     z: 1.0
-- velocity:
-    time: 324.6907
+- position:
+    time: 327.6131
     x: 0.0
-    y: 1.4
-    z: 0.0
+    y: 45.4924
+    z: 1.0
 - velocity:
     time: 325.0595
     x: 0.0
@@ -45174,19 +45222,19 @@ player:
     x: 0.0
     y: 1.261
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 94.4
-    time: 327.382
-- character_energy:
-    binding: 1237.97
-    store: 167.4
-    time: 327.4631
-- position:
-    time: 327.6131
+- velocity:
+    time: 326.2458
     x: 0.0
-    y: 45.4924
-    z: 1.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1237.97
+    store: 117.4
+    time: 327.4632
+- character_energy:
+    binding: 1237.97
+    store: 138.8
+    time: 327.532
 - position:
     time: 327.6132
     x: 0.0
@@ -45207,11 +45255,11 @@ player:
     x: 0.0
     y: 45.8494
     z: 1.0
-- velocity:
-    time: 326.2458
+- position:
+    time: 328.0741
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 46.0409
+    z: 1.0
 - velocity:
     time: 326.782
     x: 0.0
@@ -45227,19 +45275,19 @@ player:
     x: 0.0
     y: 2.96
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 117.4
-    time: 327.4632
-- character_energy:
-    binding: 1237.97
-    store: 138.8
-    time: 327.532
-- position:
-    time: 328.0741
+- velocity:
+    time: 327.082
     x: 0.0
-    y: 46.0409
-    z: 1.0
+    y: 3.22
+    z: 0.74
+- character_energy:
+    binding: 1237.97
+    store: 211.8
+    time: 327.6131
+- character_energy:
+    binding: 1237.97
+    store: 211.8
+    time: 327.6132
 - position:
     time: 328.083
     x: 0.0
@@ -45255,11 +45303,11 @@ player:
     x: 0.0
     y: 45.8717
     z: 1.0
-- velocity:
-    time: 327.082
+- position:
+    time: 329.0212
     x: 0.0
-    y: 3.22
-    z: 0.74
+    y: 44.3469
+    z: 1.0
 - velocity:
     time: 327.6132
     x: 0.0
@@ -45280,6 +45328,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 337.0932
+    x: -0.2037
+    y: -1.3477
+    z: 0.0
 - collision:
     body_part: forearm
     damage: 19.59
@@ -45291,17 +45344,12 @@ player:
     z: 1.05
 - character_energy:
     binding: 1237.97
-    store: 211.8
-    time: 327.6131
+    store: 253.4
+    time: 327.682
 - character_energy:
     binding: 1237.97
-    store: 211.8
-    time: 327.6132
-- position:
-    time: 329.0212
-    x: 0.0
-    y: 44.3469
-    z: 1.0
+    store: 326.5
+    time: 327.7632
 - position:
     time: 332.0932
     x: 0.0
@@ -45322,15 +45370,6 @@ player:
     x: 0.0
     y: 43.5
     z: 1.0
-- velocity:
-    time: 337.0932
-    x: -0.2037
-    y: -1.3477
-    z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 253.4
-    time: 327.682
 - position:
     time: 494.0706
     x: 0.0
@@ -45341,6 +45380,15 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 1237.97
+    store: 0.0
+    time: 327.9132
+- position:
+    time: 494.7388
+    x: 0.0
+    y: 42.0
+    z: 1.0
 - velocity:
     time: 447.0932
     x: 0.2037
@@ -45356,6 +45404,11 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 494.0706
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - collision:
     body_part: hand
     damage: 55.03
@@ -45367,31 +45420,26 @@ player:
     z: 1.35
 - character_energy:
     binding: 1237.97
-    store: 326.5
-    time: 327.7632
+    store: 144.8
+    time: 328.0741
 - character_energy:
     binding: 1237.97
-    store: 0.0
-    time: 327.9132
-- position:
-    time: 494.7388
-    x: 0.0
-    y: 42.0
-    z: 1.0
+    store: 152.8
+    time: 328.083
 - position:
     time: 495.1222
     x: 0.0
     y: 41.735
     z: 1.0
+- position:
+    time: 495.3
+    x: 0.0
+    y: 41.65
+    z: 1.0
 - character_energy:
     binding: 1237.97
-    store: 144.8
-    time: 328.0741
-- velocity:
-    time: 494.0706
-    x: 0.0
-    y: 0.0
-    z: 0.0
+    store: 287.9
+    time: 328.2332
 - velocity:
     time: 494.7388
     x: 0.0
@@ -45402,24 +45450,11 @@ player:
     x: 0.0
     y: -0.69
     z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 152.8
-    time: 328.083
-- character_energy:
-    binding: 1237.97
-    store: 287.9
-    time: 328.2332
-- position:
+- velocity:
     time: 495.3
     x: 0.0
-    y: 41.65
-    z: 1.0
-- position:
-    time: 498.6352
-    x: 0.0
-    y: 42.85
-    z: 1.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1237.97
     store: 0.0
@@ -45428,15 +45463,33 @@ player:
     binding: 1237.97
     store: 114.7
     time: 328.3832
-- velocity:
-    time: 495.3
+- position:
+    time: 498.6352
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 42.85
+    z: 1.0
+- position:
+    time: 522.2217
+    x: 0.0
+    y: 42.85
+    z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 94.4
+    time: 328.3833
+- character_energy:
+    binding: 1237.97
+    store: 496.0
+    time: 329.0212
 - velocity:
     time: 498.6352
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 522.2217
+    x: 0.0
+    y: -1.4
     z: 0.0
 - collision:
     body_part: shin
@@ -45449,53 +45502,40 @@ player:
     z: 0.45
 - character_energy:
     binding: 1237.97
-    store: 94.4
-    time: 328.3833
-- position:
-    time: 522.2217
-    x: 0.0
-    y: 42.85
-    z: 1.0
+    store: 386.0
+    time: 332.0932
 - position:
     time: 526.4003
     x: 0.0
     y: 37.0
     z: 1.0
-- character_energy:
-    binding: 1237.97
-    store: 496.0
-    time: 329.0212
-- character_energy:
-    binding: 1237.97
-    store: 386.0
-    time: 332.0932
-- velocity:
-    time: 522.2217
-    x: 0.0
-    y: -1.4
-    z: 0.0
-- character_energy:
-    binding: 1237.97
-    store: 600.0
-    time: 335.0932
 - position:
     time: 622.8408
     x: -2.4541
     y: 33.0728
     z: 1.0
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 335.0932
+- character_energy:
+    binding: 1237.97
+    store: 600.0
+    time: 369.0
 - velocity:
     time: 526.4003
     x: 0.0
     y: 0.0
     z: 0.0
 - character_energy:
-    binding: 1237.97
-    store: 600.0
-    time: 369.0
-- character_energy:
     binding: 1500.0
     store: 600.0
     time: 479.0932
+- position:
+    time: 633.171
+    x: -2.4541
+    y: 33.0728
+    z: 1.0
 - velocity:
     time: 622.8408
     x: 0.0
@@ -45509,20 +45549,6 @@ player:
     binding: 1500.0
     store: 600.0
     time: 479.7599
-- position:
-    time: 633.171
-    x: -2.4541
-    y: 33.0728
-    z: 1.0
-- character_energy:
-    binding: 1500.0
-    store: 0.0
-    time: 479.6832
-- position:
-    time: 636.4788
-    x: 0.0
-    y: 37.0
-    z: 1.0
 - velocity:
     time: 633.171
     x: 0.7419
@@ -45530,21 +45556,35 @@ player:
     z: 0.0
 - character_energy:
     binding: 1500.0
+    store: 0.0
+    time: 479.6832
+- character_energy:
+    binding: 1500.0
     store: 600.0
     time: 480.3499
+- position:
+    time: 636.4788
+    x: 0.0
+    y: 37.0
+    z: 1.0
 - character_energy:
     binding: 1500.0
     store: 0.0
     time: 480.7455
-- character_energy:
-    binding: 1500.0
-    store: 127.1
-    time: 480.8867
+- position:
+    time: 638.1405
+    x: 0.0
+    y: 37.0
+    z: 1.0
 - velocity:
     time: 636.4788
     x: 0.0
     y: 0.0
     z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 127.1
+    time: 480.8867
 - character_energy:
     binding: 1500.0
     store: 130.0
@@ -45553,6 +45593,11 @@ player:
     binding: 1500.0
     store: 310.0
     time: 481.1455
+- velocity:
+    time: 638.1405
+    x: -0.7398
+    y: -0.9866
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 490.0
@@ -45565,11 +45610,6 @@ player:
     binding: 1500.0
     store: 330.0
     time: 493.7055
-- position:
-    time: 638.1405
-    x: 0.0
-    y: 37.0
-    z: 1.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -45578,15 +45618,15 @@ player:
     binding: 1500.0
     store: 0.0
     time: 494.0707
+- position:
+    time: 638.1537
+    x: -0.0097
+    y: 36.987
+    z: 1.0
 - character_energy:
     binding: 1500.0
     store: 127.1
     time: 494.2119
-- velocity:
-    time: 638.1405
-    x: -0.7398
-    y: -0.9866
-    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 77.1
@@ -45595,6 +45635,11 @@ player:
     binding: 1500.0
     store: 226.8
     time: 494.4894
+- velocity:
+    time: 638.1537
+    x: -0.7148
+    y: -3.4002
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 0.0
@@ -45607,11 +45652,6 @@ player:
     binding: 15000.0
     store: 6000.0
     time: 522.063
-- position:
-    time: 638.1537
-    x: -0.0097
-    y: 36.987
-    z: 1.0
 - character_energy:
     binding: 15000.0
     store: 3000.0
@@ -45620,15 +45660,15 @@ player:
     binding: 15000.0
     store: 6000.0
     time: 622.8408
+- position:
+    time: 638.155
+    x: -0.0107
+    y: 36.9825
+    z: 1.0
 - character_energy:
     binding: 15000.0
     store: 1550.0
     time: 637.7555
-- velocity:
-    time: 638.1537
-    x: -0.7148
-    y: -3.4002
-    z: 0.0
 - character_energy:
     binding: 15000.0
     store: 5015.0
@@ -45637,6 +45677,11 @@ player:
     binding: 12414.0
     store: 5015.0
     time: 638.1405
+- velocity:
+    time: 638.155
+    x: 0.6676
+    y: -5.3282
+    z: 0.0
 - character_energy:
     binding: 12414.0
     store: 5133.8
@@ -45649,11 +45694,6 @@ player:
     binding: 7437.2
     store: 5145.5
     time: 638.1549
-- position:
-    time: 638.155
-    x: -0.0107
-    y: 36.9825
-    z: 1.0
 - character_energy:
     binding: 2635.7
     store: 5145.5
@@ -45662,15 +45702,15 @@ player:
     binding: 2635.7
     store: 6000.0
     time: 638.25
+- position:
+    time: 638.1394
+    x: 1.1
+    y: 37.0
+    z: 1.0
 - character_energy:
     binding: 15000.0
     store: 3907.1
     time: 638.0174
-- velocity:
-    time: 638.155
-    x: 0.6676
-    y: -5.3282
-    z: 0.0
 - character_energy:
     binding: 15000.0
     store: 2607.1
@@ -45679,6 +45719,11 @@ player:
     binding: 15000.0
     store: 3704.2
     time: 638.1394
+- velocity:
+    time: 638.1394
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 15000.0
     store: 4209.1
@@ -45691,24 +45736,32 @@ player:
     binding: 15000.0
     store: 470.7
     time: 638.2478
-- position:
-    time: 638.1394
-    x: 1.1
-    y: 37.0
-    z: 1.0
 - character_energy:
     binding: 15000.0
     store: 2426.4
     time: 638.4651
+- character_energy:
+    binding: 15000.0
+    store: 3130.2
+    time: 638.5433
+- position:
+    time: 638.6702
+    x: 4.45
+    y: 43.932
+    z: 1.0
+- character_energy:
+    binding: 15000.0
+    store: 4272.3
+    time: 638.6702
 - velocity:
-    time: 638.1394
+    time: 638.6702
     x: 0.0
     y: 0.0
     z: 0.0
 - character_energy:
     binding: 15000.0
-    store: 3130.2
-    time: 638.5433
+    store: 4961.7
+    time: 638.7468
 player_cane_swing_1:
 - object:
     type: event
@@ -47007,17 +47060,42 @@ player_check_in_127:
 - event:
     duration: 0.0715
     start_time: 638.4718
+- outcome:
+    progress: complete
+    value: 'World 638.5433 s: the player keeps the teleport going and does nothing
+      else. It arrives at world 638.6702 s. Store 3130 J, refilling at 9000 W. Nothing
+      is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.5433
+- event_state:
+    time: 638.4718
+    value: planned
 - object:
     type: event
 - description:
     time: 638.4718
     value: 'player''s check-in 127: player takes in the surroundings and may act.'
 - event_state:
-    time: 638.4718
+    time: 638.5433
+    value: complete
+- involved_entity: player
+player_check_in_128:
+- event:
+    duration: 0.0766
+    start_time: 638.6702
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.7468
+- object:
+    type: event
+- description:
+    time: 638.6702
+    value: 'player''s check-in 128: player takes in the surroundings and may act.'
+- event_state:
+    time: 638.6702
     value: planned
 - involved_entity: player
 player_check_in_13:
@@ -53214,21 +53292,38 @@ player_teleport_6:
     time: 638.1394
     value: The player teleported from (0, 37) to (1.1, 37), 1.1 m to their right.
 player_teleport_7:
+- event_state:
+    time: 638.1955
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.6702
+- description:
+    time: 638.1955
+    value: 'The player is casting a spell: a glow gathers about them.'
 - event:
     duration: 0.4747
     start_time: 638.1955
 - event_state:
-    time: 638.1955
-    value: planned
+    time: 638.6702
+    value: complete
+- outcome:
+    progress: complete
+    value: 'World 638.6702 s: the player, with cane and shield, vanishes from (1.1,
+      37) and is at (4.45, 43.932) at once, facing north as before, standing still.
+      Nothing touched them during the cast, and the spot was empty. enemy_1 is at
+      (3.85, 43.08), 1.04 m to their south-west, middle to middle, gliding off north-west
+      at 1.26 m/s.'
 - involved_entity: player
 - involved_entity: enemy_1
 - involved_entity: enemy_2
 - involved_entity: enemy_3
 - description:
-    time: 638.1955
-    value: 'The player is casting a spell: a glow gathers about them.'
+    time: 638.6702
+    value: The player teleported from (1.1, 37) to (4.45, 43.932), beside enemy_1.
 relere:
 - description: 'Relere, the home of the gods (this world''s Mount Olympus equivalent)
     and, for now, the root of the world''s infrastructure: everything else that gets
@@ -53598,6 +53693,7 @@ simulation_clock:
 - world_clock: 522.2216999999999
 - world_clock: 633.1709999999999
 - world_clock: 633.1719999999999
+- world_clock: 638.7468
 - world_clock: 571.3686000000001
 - world_clock: 615.2421000000003
 - world_clock: 638.4815
@@ -53687,6 +53783,7 @@ simulation_clock:
 - world_clock: 556.7377
 - world_clock: 481.3456
 - world_clock: 494.4396
+- world_clock: 638.6702
 - world_clock: 547.0246999999999
 - world_clock: 526.4002999999999
 - world_clock: 638.2000999999999

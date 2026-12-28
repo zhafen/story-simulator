@@ -512,10 +512,11 @@ const X=x=>(x-P.west)*D.ppm,Y=(y,z)=>(P.north-y)*D.ppm*P.k-z*P.tilt;
 const moverAt=(tr,t)=>{let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const a=tr[i],b=tr[i+1];
  if(!b||t<=a[0]||(a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]))return a.slice(1,4);
  const u=t-a[0],n=b[0]-a[0];return [1,2,3].map(k=>{const g=b[k]-a[k],v=a[k+3]===null?g/n:a[k+3];return a[k]+v*u+(g-v*n)*(u/n)**2})};
+const away=f=>f.from>T+1e-3||T>=f.gone;  // a fighter not in the world yet, or cleared away
 const MOV={};for(const [id,tr] of Object.entries(D.movers||{})){const it=byId[id],end=tr[tr.length-1];
- MOV[id]={tr,end,at:end.slice(1,4),rect:it&&it.rect&&[...it.rect],from:tr[0][0]}}
+ MOV[id]={tr,end,at:end.slice(1,4),rect:it&&it.rect&&[...it.rect],from:tr[0][0],gone:it&&it.gone}}
 listeners.push(t=>{for(const [id,m] of Object.entries(MOV)){m.at=moverAt(m.tr,t);const it=byId[id],dx=m.at[0]-m.end[1],dy=m.at[1]-m.end[2];
- if(it&&m.rect)it.rect=t<m.from-1e-3?null:m.rect.map((v,k)=>v+(k%2?dy:dx))}});
+ if(it&&m.rect)it.rect=t<m.from-1e-3||t>=m.gone?null:m.rect.map((v,k)=>v+(k%2?dy:dx))}});
 function draw(){
  if(!W||tab!=='map')return;clampView();
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=D.background;ctx.fillRect(0,0,W,H);
@@ -526,9 +527,9 @@ function draw(){
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
- const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)).map(d=>({d,g:MOV[d.m].at[2]}));  // drawn among the fighters, back to front
+ const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]}));  // drawn among the fighters, back to front
  for(const d of D.scene){
-  if(d.t0>T+1e-3||d.m!==undefined)continue;  // not in the world yet, or drawn below
+  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn below
   if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y,d.iw,h);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
@@ -547,7 +548,7 @@ function draw(){
      ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+lx,G.y+ly);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}
     ctx.strokeStyle='#253a5e';ctx.lineWidth=1.5*px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+lx,G.y+ly);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}ctx.setLineDash([])}
   for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.ih/2})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
-   if(!f.el.complete||f.from>T+1e-3)continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
+   if(!f.el.complete||away(f))continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
    ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
    const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
    ctx.drawImage(out&&f.gr||f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
@@ -690,7 +691,7 @@ if(E){
  const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
  listeners.push(T=>{
   const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
-   if(it)it.rect=f.from>T+1e-3?null:[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
+   if(it)it.rect=away(f)?null:[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
   for(const f of E.fighters)f.fl=0;E.live=[];
   for(const h of hitsL){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
    E.live.push({...p,r:hitR(h.energy)*(.8+.4*Math.sqrt(Math.max(0,u))),a:fade,rot:h.t*37});
@@ -699,7 +700,7 @@ if(E){
  // The player's attack-distance ring, and the dotted gap line from the player to whatever the selection box is on (tap an entity on
  // the map, or open #id): its distance centre to centre and the time to close to that distance. Nothing selected, no line.
  E.guideAt=()=>{const st=E.st;if(!st)return;
-  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>f.from>T+1e-3?'':esc(f.name)+' '+fmt(st[k].speed)+' m/s').filter(Boolean).join(' · ');
+  const pk=E.fighters.findIndex(f=>f.id==='player');E.guide=null;let leg=E.fighters.map((f,k)=>away(f)?'':esc(f.name)+' '+fmt(st[k].speed)+' m/s').filter(Boolean).join(' · ');
   if(pk>=0){const f=E.fighters[pk],a=st[pk].m;
    const w=weaponAt(f.id,T);E.guide={x:f.at.gx,y:f.at.gy,ring:w?w.d*D.ppm:0};
    let gapTxt='',plan=null;const ok=sel?E.fighters.findIndex((o,k)=>k!==pk&&o.id===sel.id):-1;

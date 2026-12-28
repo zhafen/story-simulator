@@ -68,7 +68,7 @@ TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.ht
 DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Path(__file__).parent.parent / "manifest" / "builtins.yaml"]
 INK, GOLD = "#10141f", "#e8c170"
 SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
-BODIES = ("god", "player", "enemy", "person")  # object types drawn and listed by their sprites
+BODIES = ("god", "player", "enemy", "person", "world soul")  # object types drawn and listed by their sprites
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
 
 
@@ -419,6 +419,21 @@ def retired(comps: dict) -> bool:
     return isinstance(dims, dict) and all(dims.get(k) is None for k in ("x", "y", "z"))
 
 
+def cleared(rows: list[dict]) -> tuple[float, dict] | None:
+    """Return when an entity was dropped from the world and the last size it had, or None if it still stands or never had one.
+
+    Components
+    ----------
+    - how: How does the replay still show a thing at the moments before it was cleared away?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    sizes = sorted((r["dimensions"] for r in rows if isinstance(r.get("dimensions"), dict)), key=lambda d: float(d.get("time") or 0))
+    last = next((d for d in reversed(sizes) if d.get("x") is not None), None)
+    if not last or sizes[-1].get("x") is not None:
+        return None
+    return float(sizes[-1].get("time") or 0), last
+
+
 def raw_rows(directory: Path, offense: bool = False) -> dict[str, list[dict]]:
     """Return every entity's component rows, in file order, from all the EC yaml files in `directory`.
 
@@ -568,7 +583,8 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     history = without_offense(magic)
     now = world_now(history)  # a pause taken back hasn't happened
     fighters = []
-    joined = sorted(a for a in bodies if (world[a].get("object") or {}).get("type") == "enemy" and a not in involved[host])
+    joined = sorted(a for a in bodies if a not in involved[host] and (
+        (world[a].get("object") or {}).get("type") == "enemy" or first_placed(history.get(a, [])) > start))  # or arrived since
     for a in [*involved[host], *joined]:
         if a not in bodies or "sprite" not in world.get(a, {}):
             continue
@@ -602,6 +618,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         mass = float((world[a].get("mass") or {}).get("value") or 75)
         fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track, "casts": casts,
                          "from": 0.0 if before else track[0][0],  # not in the world before this
+                         **({"gone": gone[0]} if (gone := cleared(history.get(a, []))) else {}),  # nor from this on
                          "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)
                                     if t > start or k + 1 == len(energy) or energy[k + 1][0] > start]})
     if not fighters:
@@ -959,7 +976,11 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
     bodies = {a for a, c in world.items() if (c.get("object") or {}).get("type") in BODIES}
     held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
-    placed = {a: c for a, c in world.items() if c.get("position") and not retired(c) and not held(c)}
+    ref = reference_time(save_dir)
+    # What was cleared away during the replay is still there before that: with its last size, and the time it goes.
+    gone = {a: g for a, c in world.items() if ref is not None and c.get("position") and retired(c) and (g := cleared(kept.get(a, []))) and g[0] > ref}
+    placed = {a: c | {"dimensions": gone[a][1]} if a in gone else c for a, c in world.items()
+              if c.get("position") and (a in gone or not retired(c)) and not held(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
     west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6
@@ -977,7 +998,6 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0)
-    ref = reference_time(save_dir)
     if enc and ref is not None:
         enc = encounter_since(enc, ref)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
@@ -997,6 +1017,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             if track and (small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
                 shapes = [d | {"m": a} for d in shapes]  # the page moves it with the slider
                 movers[a] = [on_map(plan, p) for p in track]
+            if a in gone:
+                shapes = [d | {"t1": gone[a][0]} for d in shapes]  # and until then
             scene += shapes
     items = []
     for a, c in placed.items():
@@ -1011,7 +1033,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             rect = plan.rect(fps[a], z0, tops[a] - z0)
         kind = (c.get("object") or {}).get("type")
         item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"),
-                "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods)}
+                "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods), **({"gone": gone[a][0]} if a in gone else {})}
         if a in bodies and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
             sp = c["sprite"]
             item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]

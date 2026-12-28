@@ -519,6 +519,37 @@ def test_a_reference_time_leaves_out_what_came_before(tmp_path):
     assert (enc["start"], enc["checks"], enc["hits"]) == (5.0, [{"t": 5.5}], [])
 
 
+def test_a_thing_cleared_away_is_there_until_then_and_an_arrival_from_then(tmp_path):
+    from build_world_viewer import build, cleared
+
+    size = lambda t, **d: {"dimensions": {"time": t, **d}}
+    ball = {"x": .06, "y": .06, "z": .06}
+    assert cleared([size(1.0, **ball), size(9.0)]) == (9.0, {"time": 1.0, **ball})
+    assert cleared([size(1.0, **ball)]) is None and cleared([size(9.0)]) is None
+    at = lambda t, x: {"position": {"time": t, "x": x, "y": 0.0, "z": 0.0}}
+    look = {"sprite": {"pixels": "aa aa", "palette": "a=#ffffff"}}
+    save = {
+        "duel": [{"object": {"type": "event"}}, {"event": {"start_time": 5.0, "duration": 0.0}}, {"involved_entity": "ann"}],
+        "turn": [{"object": {"type": "event"}}, {"event": {"start_time": 5.0, "duration": 1.0}}, {"involved_entity": "duel"}, {"involved_entity": "ann"}],
+        "ann": [{"object": {"type": "god"}}, look, at(1.0, 0.0), at(10.0, 1.0)],
+        "foe": [{"object": {"type": "enemy"}}, look, at(1.0, 3.0), at(8.0, 4.0), size(1.0, x=.4, y=.3, z=1.8), size(9.0)],
+        "soul": [{"object": {"type": "world soul"}}, look, at(9.5, 2.0)],
+        "foe_ball": [{"object": {"type": "object"}}, {"description": "A steel ball."}, at(1.0, 3.0), at(8.0, 5.0), size(1.0, **ball), size(9.0)],
+        "old_ball": [{"object": {"type": "object"}}, {"description": "A steel ball."}, at(1.0, 3.0), size(1.0, **ball), size(4.0)],
+        "stone_floor": [{"object": {"type": "place"}}, at(0.0, 0.0), size(0.0, x=20.0, y=20.0, z=0.0)],
+        "clock": [{"world_clock": {"time": 10.0}}],
+    }
+    for d in ("world", "world_history"):
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "session.yaml").write_text(yaml.safe_dump(save))
+    (tmp_path / "viewer.yaml").write_text("world_viewer:\n- config: {key: reference_time, value: '5.0'}\n")
+    page = build(tmp_path, {}, None, 16, 50)
+    fighters = {f["id"]: f for f in page["encounter"]["fighters"]}
+    assert fighters["foe"]["gone"] == 9.0 and "gone" not in fighters["ann"] and fighters["soul"]["from"] == 9.5
+    assert {d["m"]: d["t1"] for d in page["scene"] if "t1" in d} == {"foe_ball": 9.0}  # what went before the replay stays off the map
+    assert {i["id"]: i["gone"] for i in page["items"] if "gone" in i} == {"foe": 9.0, "foe_ball": 9.0}
+
+
 def test_an_enemys_turn_keeps_its_intent_off_the_page():
     from world_viewer_timeline import kept_from_player
 

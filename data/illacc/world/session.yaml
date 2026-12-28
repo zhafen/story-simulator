@@ -374,14 +374,14 @@ anhes:
     time: 684.2996
     value: model
 - position:
-    time: 684.4523
-    x: 4.0
-    y: 29.6
+    time: 705.8456
+    x: 7.0
+    y: -0.2
     z: 0.0
 - velocity:
-    time: 684.4523
-    x: 0.1402
-    y: -1.393
+    time: 705.8456
+    x: 0.0
+    y: 0.0
     z: 0.0
 - collision:
     body_part: chest
@@ -8748,12 +8748,16 @@ anhes_wait_2:
 anhes_walk_to_table_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 705.8456 s: Anhes reaches the round table and sits down in the chair
+      kept for them.'
 - event:
     duration: 21.3933
     start_time: 684.4523
 - event_state:
-    time: 684.4523
-    value: planned
+    time: 705.8456
+    value: complete
 - involved_entity: anhes
 - description:
     time: 684.4523
@@ -9083,14 +9087,14 @@ dolris:
     time: 684.2996
     value: model
 - position:
-    time: 684.4568
-    x: -2.5
-    y: 29.8
+    time: 700.9949
+    x: 5.3
+    y: 8.0
     z: 0.0
 - velocity:
-    time: 684.4568
-    x: 0.4716
-    y: -1.3182
+    time: 700.9949
+    x: -0.1803
+    y: -1.3883
     z: 0.0
 - speech:
     duration: 5.3333
@@ -14309,12 +14313,15 @@ dolris_tag_chest:
 dolris_walk_to_table_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 700.9949 s: Dolris is on the way to the table.'
 - event:
     duration: 16.5381
     start_time: 684.4568
 - event_state:
-    time: 684.4568
-    value: planned
+    time: 700.9949
+    value: complete
 - involved_entity: dolris
 - description:
     time: 684.4568
@@ -17040,14 +17047,14 @@ instes:
     time: 684.2996
     value: model
 - position:
-    time: 684.5435
-    x: -7.5
-    y: 36.5
+    time: 691.0219
+    x: -2.4
+    y: 29.0
     z: 0.0
 - velocity:
-    time: 684.5435
-    x: 0.7872
-    y: -1.1577
+    time: 691.0219
+    x: 0.4979
+    y: -1.3085
     z: 0.0
 - speech:
     duration: 6.4444
@@ -20299,6 +20306,31 @@ instes_check_in_162:
 - involved_entity: instes
 - check_in_attention:
     arrival: true
+    wake: true
+instes_check_in_163:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.1562
+    start_time: 691.0219
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking toward the table, trowel loose at my side, and watch
+      the others go ahead of me. As I near the south chairs I slow, eyeing the table''s
+      legs where they meet the ground, then take my seat."]'
+    is_checkpoint: false
+    time: 691.1781
+- description:
+    time: 691.0219
+    value: 'instes''s check-in 163: instes takes in the surroundings and may act.'
+- event_state:
+    time: 691.0219
+    value: planned
+- involved_entity: instes
+- check_in_attention:
     wake: true
 instes_check_in_17:
 - object:
@@ -24157,6 +24189,9 @@ instes_sleeping_hollow:
 instes_walk_to_table_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 691.0219 s: Instes is on the way to the table.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -24165,8 +24200,8 @@ instes_walk_to_table_1:
     duration: 6.4784
     start_time: 684.5435
 - event_state:
-    time: 684.5435
-    value: planned
+    time: 691.0219
+    value: complete
 - involved_entity: instes
 - description:
     time: 684.5435
@@ -40192,6 +40227,7 @@ simulation_clock:
 - world_clock: 639.1603
 - world_clock: 684.4567999999999
 - world_clock: 684.4522999999999
+- world_clock: 691.1781
 - world_clock: 640.217
 - world_clock: 673.9223
 - world_clock: 639.1063

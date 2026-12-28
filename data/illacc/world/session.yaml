@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.6989
-    x: -7.3639
-    y: 36.1466
+    time: 639.4622
+    x: -0.0668
+    y: 40.8557
     z: 1.0
 - velocity:
-    time: 640.6989
+    time: 639.4622
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.6989
-    x: -5.9255
-    y: 39.9813
+    time: 639.4622
+    x: -0.888
+    y: 42.8818
     z: 1.0
 - velocity:
-    time: 640.6989
+    time: 639.4622
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.6989
-    x: 2.5565
-    y: 23.0743
+    time: 639.4622
+    x: 1.6402
+    y: 16.8356
     z: 1.4
 - velocity:
-    time: 640.6989
+    time: 639.4622
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.6989
-    x: -2.7677
-    y: -13.1241
+    time: 639.4622
+    x: -2.9757
+    y: -14.9576
     z: 1.4
 - velocity:
-    time: 640.6989
+    time: 639.4622
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,19 +15561,19 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.6989
-    x: -5.8612
-    y: 43.676
+    time: 639.4622
+    x: -4.1339
+    y: 43.0
     z: 1.0
 - velocity:
-    time: 640.6989
-    x: 0.7605
-    y: 0.9155
+    time: 639.4622
+    x: -0.8944
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 641.3123
+    time: 639.7098
 - object:
     type: enemy
 - played_by:
@@ -15818,16 +15818,6 @@ enemy_3:
 enemy_3_ball_1:
 - object:
     type: object
-- position:
-    time: 640.6989
-    x: 42.3206
-    y: -20.1174
-    z: 1.4
-- velocity:
-    time: 640.6989
-    x: -17.3289
-    y: 23.9226
-    z: 0.0
 - made_of: steel
 - mass:
     time: 637.7555
@@ -15846,6 +15836,16 @@ enemy_3_ball_1:
     x: -0.3099
     y: 37.4649
     z: 1.4
+- position:
+    time: 638.2374
+    x: 3.3939
+    y: 32.4915
+    z: 1.4
+- velocity:
+    time: 638.2374
+    x: 34.9304
+    y: -47.3959
+    z: 0.0
 - description:
     time: 637.7555
     value: A steel ball the size of a fist, 1 kg.
@@ -15888,34 +15888,18 @@ enemy_3_ball_1_flight_2:
 - description:
     time: 638.2001
     value: A steel ball of enemy_3's slows down as it flies on south.
-enemy_3_ball_1_flight_3:
-- object:
-    type: event
-- event:
-    duration: 2.6798
-    start_time: 639.5345
-- event_state:
-    time: 639.5345
-    value: planned
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_1
-- involved_entity: player
-- description:
-    time: 639.5345
-    value: A steel ball of enemy_3's, very far off to the south-east, slows down,
-      stops in the air and starts back north-west.
 enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.6989
-    x: 7.3776
-    y: 27.5582
+    time: 639.4622
+    x: 9.8097
+    y: 23.6127
     z: 1.4
 - velocity:
-    time: 640.6989
-    x: 0.9318
-    y: 2.1321
+    time: 639.4622
+    x: -1.6782
+    y: 3.395
     z: 0.0
 - made_of: steel
 - mass:
@@ -15959,59 +15943,6 @@ enemy_3_ball_2_flight_1:
 - description:
     time: 637.971
     value: A steel ball of enemy_3's flies at the player's spot, (0, 37).
-enemy_3_ball_2_flight_10:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.2698 s: enemy_3 breaks this push off for a new one.'
-- event:
-    duration: 0.9356
-    start_time: 640.204
-- event_state:
-    time: 640.2698
-    value: complete
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- involved_entity: player
-- description:
-    time: 640.204
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts north-west once more, further to the west.
-enemy_3_ball_2_flight_11:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.6455 s: enemy_3 breaks this push off for a new one.'
-- event:
-    duration: 2.0627
-    start_time: 640.2698
-- event_state:
-    time: 640.6455
-    value: complete
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- involved_entity: player
-- description:
-    time: 640.2698
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts north-west once more.
-enemy_3_ball_2_flight_12:
-- object:
-    type: event
-- event:
-    duration: 0.865
-    start_time: 640.6455
-- event_state:
-    time: 640.6455
-    value: planned
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- description:
-    time: 640.6455
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts off to the north-east.
 enemy_3_ball_2_flight_2:
 - object:
     type: event
@@ -16094,15 +16025,12 @@ enemy_3_ball_2_flight_5:
 enemy_3_ball_2_flight_6:
 - object:
     type: event
-- outcome:
-    progress: complete
-    value: 'World 639.7524 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 1.3033
     start_time: 639.3125
 - event_state:
-    time: 639.7524
-    value: complete
+    time: 639.3125
+    value: planned
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -16110,97 +16038,6 @@ enemy_3_ball_2_flight_6:
     time: 639.3125
     value: A steel ball of enemy_3's, far off to the south-east, stops in the air
       and starts north-west again, more to the west.
-enemy_3_ball_2_flight_7:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 639.9040 s: enemy_3 breaks this push off for a new one.'
-- event:
-    duration: 1.4714
-    start_time: 639.7524
-- event_state:
-    time: 639.904
-    value: complete
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- involved_entity: player
-- description:
-    time: 639.7524
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts north-west again.
-enemy_3_ball_2_flight_8:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.0898 s: enemy_3 breaks this push off for a new one.'
-- event:
-    duration: 0.8219
-    start_time: 639.904
-- event_state:
-    time: 640.0898
-    value: complete
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- involved_entity: player
-- description:
-    time: 639.904
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts north-west again, faster than before.
-enemy_3_ball_2_flight_9:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.2040 s: enemy_3 breaks this push off for a new one.'
-- event:
-    duration: 0.8572
-    start_time: 640.0898
-- event_state:
-    time: 640.204
-    value: complete
-- involved_entity: enemy_3
-- involved_entity: enemy_3_ball_2
-- involved_entity: player
-- description:
-    time: 640.0898
-    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
-      starts north-west once more.
-enemy_3_body_flight_1:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 639.9040 s: enemy_3 breaks this push off and slows itself.'
-- event:
-    duration: 1.5549
-    start_time: 639.7524
-- event_state:
-    time: 639.904
-    value: complete
-- involved_entity: enemy_3
-- description:
-    time: 639.7524
-    value: 'enemy_3''s magic pushes its own body: it glides off north-west, faster
-      and faster.'
-enemy_3_body_flight_2:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.6455 s: enemy_3 breaks this push off and kicks off to the east.'
-- event:
-    duration: 1.2461
-    start_time: 640.4368
-- event_state:
-    time: 640.6455
-    value: complete
-- involved_entity: enemy_3
-- description:
-    time: 640.4368
-    value: 'enemy_3''s magic pushes its own body: it slows and swings round to the
-      east.'
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -16232,205 +16069,6 @@ enemy_3_check_in_1:
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
-enemy_3_check_in_10:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- description:
-    time: 640.0898
-    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
-      see, and has no glow. They are at (-3.57, 42.08), 1.8 m from you, middle to
-      middle, and pass south of you; at this speed they are at (-5.5, 41.3) 0.5 s
-      from now and at (-7.5, 40.6) 1 s from now. enemy_1 and enemy_2 are limp and
-      slide south-west. You glide off west-north-west at 2.1 m/s. Your ball 2 is on
-      its way to (-2.3, 42.7), which the player has left behind: it gets there in
-      0.74 s. Your ball 1 is far off, on its way to (-3.4, 43): it gets there in 2.01
-      s.'
-- event:
-    duration: 0.3
-    start_time: 639.904
-- outcome:
-    progress: complete
-    value: 'World 640.2040 s: enemy_3 stops its ball 2, at (7.94, 26.99) at 4.8 m/s,
-      which takes 1.2 J, not 6, at world 640.2157 s, and sends it with 94 J at (-5.8,
-      41.6), where it takes the player to be going: 20.0 m, there at 641.1396 s, 0.94
-      s from now and not the 0.5 s it has in mind, moving at 43.4 m/s with 940 J.
-      It kicks off again with 14 J, west-north-west, 2.74 m/s now. Its ball 1 goes
-      on as sent. enemy_3 glows until both balls have arrived. Store 114 -> 5 J.'
-- event_state:
-    time: 640.204
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I fire ball 2 at the player''s predicted spot 0.74 s out, (-5.8, 41.6),
-      after paying nothing more to redirect it \u2014 no, pay 6 J to stop it, then
-      94 J to push it there; it arrives in about 0.5 s and hits for up to 940 J. I
-      also step west-north-west with 14 J to widen the gap."]'
-    is_checkpoint: false
-    time: 640.204
-- involved_entity: enemy_3
-- check_in_attention:
-    arrival: true
-    wake: true
-enemy_3_check_in_11:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- event:
-    duration: 0.1858
-    start_time: 639.904
-- outcome:
-    progress: complete
-    value: 'World 640.0898 s: enemy_3 kicks off with 60 J, straight away from the
-      player, 1.81 m off: 1.26 m/s on top of its drift, 2.13 m/s west-north-west now.
-      110 J go to its ball 2, at (8.13, 26.69) at 10.8 m/s: 5.8 J stop it at (8.06,
-      26.81) at world 640.1158 s, and 104.2 J send it at (-2.3, 42.7), 19.0 m, there
-      at 640.9470 s, moving at 45.6 m/s. The player passed there a little while ago.
-      Its ball 1 goes on as sent. enemy_3 glows until both balls have arrived. Store
-      181 -> 11 J.'
-- event_state:
-    time: 640.0898
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I step backward away from the player using 60 J, and send ball_2 (8.45,
-      26.25) at the player''s predicted position (x -2.3, y 42.7) with 110 J.\ncontinue:
-      enemy_3 in 0.18 s"]'
-    is_checkpoint: false
-    time: 640.0898
-- description:
-    time: 639.904
-    value: 'enemy_3''s check-in 11: enemy_3 takes in the surroundings and may act.'
-- involved_entity: enemy_3
-- check_in_attention:
-    wake: true
-enemy_3_check_in_12:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- description:
-    time: 640.204
-    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
-      see, and has no glow. They are at (-3.83, 41.98), 1.8 m from you, middle to
-      middle; at this speed they are at (-5.8, 41.2) 0.5 s from now and at (-7.7,
-      40.5) 1 s from now. enemy_1 and enemy_2 are limp and slide south-west. You glide
-      off west-north-west at 2.7 m/s. Your ball 2 is on its way to (-5.8, 41.6): it
-      gets there in 0.87 s. Your ball 1 is far off, on its way to (-3.4, 43): it gets
-      there in 1.94 s.'
-- event:
-    duration: 0.18
-    start_time: 640.0898
-- outcome:
-    progress: complete
-    value: 'World 640.2698 s: enemy_3 acts. 20 J send its ball 2 at (-7.7, 40.5):
-      it is at (7.88, 27.06) at 2.5 m/s, 0.3 J stop it at world 640.2759 s, and it
-      gets there, 20.6 m on, at 642.3325 s, moving at 20.0 m/s with 200 J. Its ball
-      1 goes on as sent. enemy_3 glows until both balls have arrived. Store 64 ->
-      44 J.'
-- event_state:
-    time: 640.2698
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I push ball 2, now near (-5.8, 41.6) and only 1 J to stop, straight
-      at the player''s predicted position (-7.7, 40.5) with 20 J of new push (stop
-      1 J + 20 J = 21 J); it arrives in about 0.22 s and hits with up to 200 J. continue:
-      enemy_3 in 0.22 s"]'
-    is_checkpoint: false
-    time: 640.2697999999999
-- involved_entity: enemy_3
-- check_in_attention:
-    arrival: true
-    wake: true
-enemy_3_check_in_13:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- event:
-    duration: 0.167
-    start_time: 640.2698
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.4368 s: enemy_3 pushes its own body with 180 J from (-5.55,
-      43.42), drifting at 2.74 m/s, toward (-2.6, 44.2): 75 kg over 3.05 m, there
-      at world 641.6829 s, moving at 7.25 m/s. Its balls go on as sent. enemy_3 glows
-      until all have arrived. Store 194 -> 14 J.'
-- event_state:
-    time: 640.4368
-    value: complete
-- pending_resolution:
-    answers: '["I launch my body east-north-east at (-2.6, 44.2) with 180 J, so I''m
-      not where their west-south-west glide will carry them; my two balls keep their
-      courses."]'
-    is_checkpoint: false
-    time: 640.4368000000001
-- involved_entity: enemy_3
-- check_in_attention:
-    wake: true
-- description:
-    time: 640.2698
-    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
-      see, and has no glow. They are at (-4.68, 41.65), 2.1 m from you, middle to
-      middle; at this speed they are at (-6.6, 40.9) 0.5 s from now, (-8.6, 40.2)
-      1 s from now and (-10.5, 39.4) 1.5 s from now. enemy_1 and enemy_2 are limp
-      and slide south-west. You glide off west-north-west at 2.7 m/s. Your ball 2
-      is at (7.7, 27.2) now, still 19 m from the player, moving at 2 m/s to (-7.7,
-      40.5): it gets there in 1.84 s. Your ball 1 is at (46, -25), 83 m from the player,
-      on its way to (-3.4, 43): it gets there in 1.72 s.'
-enemy_3_check_in_14:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- event:
-    duration: 0.2087
-    start_time: 640.4368000000001
-- outcome:
-    progress: complete
-    value: 'World 640.6455 s: enemy_3 has 202 J in its store, not the 1450 J it means
-      to spend. 100 J go to its ball 2, at (7.37, 27.50): 0.6 J stop it, coming at
-      3.6 m/s, and the rest send it away from the player to (15, 45), 19.1 m, there
-      at world 641.5105 s, moving at 44.6 m/s. The 102 J left go into a kick to the
-      east: 1.65 m/s, not 6, so it now moves at 1.19 m/s. It breaks off the push on
-      its own body for that. Its ball 1 goes on as sent. enemy_3 glows until both
-      balls have arrived. Store 202 -> 0 J.'
-- event_state:
-    time: 640.6455
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I turn and step east away from the player, adding 6 m/s to my body
-      with 1350 J, and simultaneously send ball_2 from (7.53, 27.36) toward (15, 45)
-      with 100 J, so it covers the ground in about 3 s."]'
-    is_checkpoint: false
-    time: 640.6455000000001
-- description:
-    time: 640.4368000000001
-    value: 'enemy_3''s check-in 14: enemy_3 takes in the surroundings and may act.'
-- involved_entity: enemy_3
-enemy_3_check_in_15:
-- event:
-    duration: 0.2143
-    start_time: 640.6455000000001
-- object:
-    type: event
-- description:
-    time: 640.6455000000001
-    value: 'enemy_3''s check-in 15: enemy_3 takes in the surroundings and may act.'
-- event_state:
-    time: 640.6455000000001
-    value: planned
-- involved_entity: enemy_3
 enemy_3_check_in_2:
 - check_in_attention:
     chose: true
@@ -16617,10 +16255,6 @@ enemy_3_check_in_6:
 - check_in_attention:
     wake: true
 enemy_3_check_in_7:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
 - description:
     time: 639.3877
     value: 'The player was casting as they ran into enemy_2''s limp body from behind.
@@ -16630,125 +16264,14 @@ enemy_3_check_in_7:
 - event:
     duration: 0.222
     start_time: 639.3125
-- outcome:
-    progress: complete
-    value: 'World 639.5345 s: enemy_3 stops its ball 1, flying off at 58.9 m/s, with
-      173 J, and sends it at (-3.4, 43), where it takes the player to be going. It
-      has 442 J in its store, not the 573 J it means to spend, so 269 J are left for
-      the push. The ball is at (48.70, -28.99), stops at (51.18, -32.35) at world
-      639.6764 s and gets to that spot at 642.2143 s, 93.0 m, moving at 73.3 m/s,
-      not in the 0.22 s enemy_3 has in mind. enemy_3 glows until then. Its ball 2
-      goes on as sent, and it keeps stepping back. Store 442 -> 0 J.'
-- event_state:
-    time: 639.5345
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I shove enemy_3_ball_1 back at the player, aiming at where they''ll
-      be at x -3.4, y 43 (they''re 3.2 m away closing at 4.2 m/s): stop it for 173
-      J, then push it the 52 m with 400 J \u2014 it reaches them in about 0.22 s at
-      ~89 m/s. Spends 573 J total."]'
-    is_checkpoint: false
-    time: 639.5345
+- event_state:
+    time: 639.3125
+    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
-enemy_3_check_in_8:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- event:
-    duration: 0.2179
-    start_time: 639.5345
-- outcome:
-    progress: complete
-    value: 'World 639.7524 s: enemy_3 pushes its own body with 150 J from (-4.39,
-      43) toward (-9, 46), drifting back west at 0.89 m/s already: 75 kg over 5.50
-      m, evenly faster, there at world 641.3073 s, moving at 6.34 m/s. 44 J go to
-      its ball 2: 6.7 J stop it, coming at 11.5 m/s, at (8.75, 25.75) at world 639.7802
-      s, and 37.3 J send it at (-1.5, 42.6), 19.7 m, there at 641.2238 s, moving at
-      27.3 m/s. Its ball 1 goes on as sent. enemy_3 glows until all have arrived.
-      Store 196 -> 2 J.'
-- event_state:
-    time: 639.7524
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I push my own body backward at (x -9, y 46) with 150 J, and send enemy_3_ball_2
-      at the player''s (x -1.5, y 42.6), 44 J."]'
-    is_checkpoint: false
-    time: 639.7524
-- description:
-    time: 639.5345
-    value: 'enemy_3''s check-in 8: enemy_3 takes in the surroundings and may act.'
-- involved_entity: enemy_3
-- check_in_attention:
-    wake: true
-enemy_3_check_in_9:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- description:
-    time: 639.8256
-    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
-      see, and has no glow. They are at (-2.40, 42.52), 2.2 m from you, middle to
-      middle, and will pass south of you. enemy_1 and enemy_2 are limp and slide south-west.
-      You glide off north-west toward (-9, 46), faster and faster, glowing. Your ball
-      2 has turned round at (8.75, 25.75) and is on its way to (-1.5, 42.6), where
-      the player no longer is: it gets there in 1.32 s. Your ball 1 has turned round
-      too, far off, and is on its way to (-3.4, 43): it gets there in 2.31 s.'
-- event:
-    duration: 0.1516
-    start_time: 639.7524
-- outcome:
-    progress: complete
-    value: 'World 639.9040 s: enemy_3 sends its ball 2 at the player''s place now,
-      (-2.4, 42.5), with 120 J: 0.3 J stop it at (8.67, 25.88) at world 639.9096 s,
-      and 119.7 J send it 20.0 m, there at 640.7259 s, moving at 48.9 m/s with 1197
-      J. It breaks off the push on its own body and puts 4 J against its glide of
-      1.35 m/s: stopping dead would take 6.8 J, so it only slows, to 0.87 m/s by world
-      639.9907 s, and drifts on west-north-west. Its ball 1 goes on as sent. enemy_3
-      glows until both balls have arrived. Store 138 -> 14 J.'
-- event_state:
-    time: 639.904
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I drive the ball 2 hard at the player''s current spot, (-2.4, 42.5),
-      spending 120 J to build its speed, then stop myself \u2014 0 J on the stop of
-      my glide is not possible, so I spend 4 J stopping my own body dead and let the
-      ball''s impact energy be 1200 J.\ncontinue: enemy_3 in 0.30 s"]'
-    is_checkpoint: false
-    time: 639.904
-- involved_entity: enemy_3
-- check_in_attention:
-    wake: true
-enemy_3_keeps_watch_1:
-- object:
-    type: event
-- outcome:
-    progress: complete
-    value: 'World 640.2698 s: enemy_3 keeps its eyes on the player and its ball, and
-      means to act again soon.'
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 640.2698
-- event:
-    duration: 0.0
-    start_time: 640.2698
-- event_state:
-    time: 640.2698
-    value: complete
-- involved_entity: enemy_3
-- description:
-    time: 640.2698
-    value: enemy_3 keeps its eyes on the player and its ball.
 enemy_3_stone_1:
 - object:
     type: object
@@ -32344,19 +31867,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.6989
-    x: -5.5005
-    y: 41.3453
+    time: 639.4622
+    x: -0.6766
+    y: 43.1715
     z: 1.0
 - velocity:
-    time: 640.6989
+    time: 639.4622
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 6000.0
-    time: 640.6989
+    store: 1575.0
+    time: 639.4622
 - collision:
     body_part: chest
     damage: 57.3
@@ -34335,61 +33858,17 @@ player_check_in_133:
 - event:
     duration: 0.0745
     start_time: 639.3877
-- outcome:
-    progress: complete
-    value: 'World 639.4622 s: the player glides on at 4.17 m/s and does nothing else
-      for now; they mean to wait for enemy_3''s ball to come closer. Store 1575 J,
-      refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 639.4621999999999
-- event_state:
-    time: 639.4622
-    value: complete
 - object:
     type: event
 - description:
     time: 639.3877
     value: 'player''s check-in 133: player takes in the surroundings and may act.'
-- involved_entity: player
-player_check_in_134:
-- event:
-    duration: 0.0732
-    start_time: 639.7524
-- outcome:
-    progress: complete
-    value: 'World 639.8256 s: the player glides on at 4.17 m/s and does nothing else;
-      they mean to wait until they judge enemy_3''s near ball to be 0.2 s away from
-      them. Store 4846 J, refilling at 9000 W. Nothing is said.'
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 639.8256
 - event_state:
-    time: 639.8256
-    value: complete
-- object:
-    type: event
-- description:
-    time: 639.7524
-    value: 'player''s check-in 134: player takes in the surroundings and may act.'
-- involved_entity: player
-player_check_in_135:
-- event:
-    duration: 0.0534
-    start_time: 640.6455000000001
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 640.6989000000001
-- object:
-    type: event
-- description:
-    time: 640.6455000000001
-    value: 'player''s check-in 135: player takes in the surroundings and may act.'
-- event_state:
-    time: 640.6455000000001
+    time: 639.3877
     value: planned
 - involved_entity: player
 player_check_in_14:
@@ -39614,25 +39093,14 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
-- world_clock: 640.4368000000001
-- world_clock: 640.0898
-- world_clock: 640.6989000000001
-- world_clock: 639.5345
 - world_clock: 639.3877
 - world_clock: 639.4621999999999
-- world_clock: 639.7524
 - world_clock: 639.2871
 - world_clock: 639.231
-- world_clock: 639.8256
 - world_clock: 639.1084
-- world_clock: 640.6455000000001
-- world_clock: 639.904
 - world_clock: 639.1603
-- world_clock: 640.204
-- world_clock: 640.2698
 - world_clock: 639.1063
 - world_clock: 639.3125
-- world_clock: 640.2697999999999
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213

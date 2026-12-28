@@ -178,7 +178,7 @@ story_sim_npc_tasks:
     - how_parent: story_sim_character_drives
 
 story_sim_agenda:
-    - description: Which work is worth giving to the people of the world. Open, three candidates.
+    - description: Which work is worth giving to the people of the world. Open, four candidates.
     - how: How are the tasks NPCs should complete decided?
     - how_parent: story_sim_npc_tasks
     - question:
@@ -221,6 +221,30 @@ story_sim_agenda_objectives:
           value: story_sim_agenda
           date: '2026-12-26'
     - how_parent: story_sim_agenda
+
+story_sim_agenda_home:
+    - description: The task of creating a home for the NPC and for a player character. What a home means is partly up to the NPC.
+    - solution:
+          value: story_sim_agenda
+          date: '2026-12-28'
+          note: A possible solution, given by the user.
+    - how_parent: story_sim_agenda
+
+story_sim_home_meaning:
+    - description: What makes a place a home, and so what the NPC sets out to make. Open.
+    - how: How is a home defined?
+    - how_parent: story_sim_agenda_home
+    - question:
+          value: How do you define a home?
+          status: open
+
+story_sim_home_meaning_by_ai:
+    - description: The AI playing the NPC interprets what a home is. Coming up with an identity is part of that, and is the AI's responsibility.
+    - how: How does an AI define a home?
+    - how_parent: story_sim_home_meaning
+    - question:
+          value: How does an AI define a home?
+          status: open
 
 story_sim_npc_support:
     - description: What has to exist around the people of the world before they can get work done. Open, three candidates.

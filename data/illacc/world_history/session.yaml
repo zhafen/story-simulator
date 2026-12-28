@@ -19497,17 +19497,17 @@ enemy_1_ball_1_flight_1:
     start_time: 637.957
 - outcome:
     progress: complete
-    value: 'World 638.1435 s: the ball goes through the mark, (0, 37), where nobody
-      stands any more, 0.66 m clear of the player at least. The push is over; the
-      ball flies on, straight and level at 77.5 m/s.'
-- outcome:
-    progress: complete
     value: 'World 638.1405 s: the ball hits the player''s chest, moving with 2906
       J (enemy_1 spent 300 J), and flies back at 22.4 m/s. The shield on their left
       arm has no energy behind it and stops nothing. The player''s body absorbs 2586
       J, by the spring model. Contest with the teleport under way: 4450 J against
       the 300 J spent, chance 0.937 that the teleport goes on; drew 0.545: it goes
       on.'
+- outcome:
+    progress: complete
+    value: 'World 638.1435 s: the ball goes through the mark, (0, 37), where nobody
+      stands any more, 0.66 m clear of the player at least. The push is over; the
+      ball flies on, straight and level at 77.5 m/s.'
 - event_state:
     time: 638.1435
     value: complete
@@ -19895,6 +19895,22 @@ enemy_1_check_in_3:
     value: complete
 - involved_entity: enemy_1
 - check_in_attention:
+    wake: true
+enemy_1_check_in_4:
+- event:
+    duration: 0.3392
+    start_time: 638.4651
+- object:
+    type: event
+- description:
+    time: 638.4651
+    value: 'enemy_1''s check-in 4: enemy_1 takes in the surroundings and may act.'
+- event_state:
+    time: 638.4651
+    value: planned
+- involved_entity: enemy_1
+- check_in_attention:
+    arrival: true
     wake: true
 enemy_1_stone_1:
 - dimensions:
@@ -20842,6 +20858,10 @@ enemy_2_check_in_2:
 - check_in_attention:
     wake: true
 enemy_2_check_in_3:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_1 enemy_3 player
+    speech_only: false
 - description:
     time: 638.2286
     value: 'enemy_2''s check-in 3: enemy_2 takes in the surroundings and may act.'
@@ -20850,6 +20870,13 @@ enemy_2_check_in_3:
     start_time: 638.2286
 - object:
     type: event
+- pending_resolution:
+    answers: '["Stop ball 1 (186 J) and send it back at the player at (1.1, 37) with
+      57 J\u2014it will arrive in about 4.1 s and hit for up to 570 J. Meanwhile step
+      sideways toward (-2, 43) with 0 J, so my store refills. Continue: enemy_2 in
+      0.5 s."]'
+    is_checkpoint: false
+    time: 638.4718
 - description:
     time: 638.2478
     value: 'The player stands at (1.1, 37), 6.1 m from you, and still glows: they
@@ -21443,18 +21470,18 @@ enemy_3_ball_1_flight_1:
     start_time: 637.971
 - outcome:
     progress: complete
+    value: 'World 638.1501 s: enemy_3''s two balls, sent to the same point, touch
+      side by side 0.56 m short of it and glance off each other, steel on steel. The
+      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
+      where nobody stands any more, and touches nobody.'
+- outcome:
+    progress: complete
     value: 'World 638.155 s: the ball hits the player''s chest, moving with 2921 J
       (enemy_3 spent 300 J), and flies back at 19.4 m/s. The shield on their left
       arm has no energy behind it and stops nothing. The player''s body absorbs 2430
       J, by the spring model. Contest with the teleport under way: 4450 J against
       the 300 J spent, chance 0.937 that the teleport goes on; drew 0.703: it goes
       on.'
-- outcome:
-    progress: complete
-    value: 'World 638.1501 s: enemy_3''s two balls, sent to the same point, touch
-      side by side 0.56 m short of it and glance off each other, steel on steel. The
-      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
-      where nobody stands any more, and touches nobody.'
 - event_state:
     time: 638.1501
     value: complete
@@ -21622,18 +21649,18 @@ enemy_3_ball_2_flight_1:
     start_time: 637.971
 - outcome:
     progress: complete
-    value: 'World 638.1501 s: enemy_3''s two balls, sent to the same point, touch
-      side by side 0.56 m short of it and glance off each other, steel on steel. The
-      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
-      where nobody stands any more, and touches nobody.'
-- outcome:
-    progress: complete
     value: 'World 638.155 s: the ball hits the player''s chest, moving with 2921 J
       (enemy_3 spent 300 J), and flies back at 18.3 m/s. The shield on their left
       arm has no energy behind it and stops nothing. The player''s body absorbs 2371
       J, by the spring model. Contest with the teleport under way: 4450 J against
       the 300 J spent, chance 0.937 that the teleport goes on; drew 0.591: it goes
       on.'
+- outcome:
+    progress: complete
+    value: 'World 638.1501 s: enemy_3''s two balls, sent to the same point, touch
+      side by side 0.56 m short of it and glance off each other, steel on steel. The
+      push is over; the ball flies on, straight and level at 74.4 m/s, past the mark,
+      where nobody stands any more, and touches nobody.'
 - event_state:
     time: 638.1501
     value: complete
@@ -46781,18 +46808,26 @@ player_check_in_126:
 - event:
     duration: 0.0608
     start_time: 638.4043
+- outcome:
+    progress: complete
+    value: 'World 638.4651 s: the player keeps the teleport going and does nothing
+      else. It arrives at world 638.6702 s. Store 2426 J, refilling at 9000 W. Nothing
+      is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 638.4651
+- event_state:
+    time: 638.4043
+    value: planned
 - object:
     type: event
 - description:
     time: 638.4043
     value: 'player''s check-in 126: player takes in the surroundings and may act.'
 - event_state:
-    time: 638.4043
-    value: planned
+    time: 638.4651
+    value: complete
 - involved_entity: player
 player_check_in_13:
 - object:
@@ -53290,8 +53325,8 @@ simulation_clock:
 - world_clock: 615.6276000000001
 - world_clock: 615.7963000000001
 - world_clock: 616.0867000000002
-- world_clock: 489.72299999999996
 - world_clock: 493.28700000000003
+- world_clock: 489.72299999999996
 - world_clock: 617.4176000000001
 - world_clock: 493.31440000000003
 - world_clock: 638.1393999999999
@@ -53313,8 +53348,8 @@ simulation_clock:
 - world_clock: 622.8413
 - world_clock: 554.9544000000001
 - world_clock: 493.1022
-- world_clock: 493.2761
 - world_clock: 490.451
+- world_clock: 493.2761
 - world_clock: 494.96939999999995
 - world_clock: 621.4235000000001
 - world_clock: 555.1377
@@ -53335,12 +53370,12 @@ simulation_clock:
 - world_clock: 617.6208000000001
 - world_clock: 555.1522
 - world_clock: 546.8601999999998
-- world_clock: 498.67609999999996
 - world_clock: 638.1559
+- world_clock: 498.67609999999996
 - world_clock: 618.7919000000002
 - world_clock: 556.9105000000001
-- world_clock: 571.3351000000001
 - world_clock: 617.6557000000001
+- world_clock: 571.3351000000001
 - world_clock: 493.5213
 - world_clock: 577.6276000000001
 - world_clock: 512.213
@@ -53350,13 +53385,13 @@ simulation_clock:
 - world_clock: 579.6789000000001
 - world_clock: 503.2705
 - world_clock: 617.6106000000001
-- world_clock: 622.8408000000001
 - world_clock: 498.88500000000005
-- world_clock: 522.2671
+- world_clock: 622.8408000000001
 - world_clock: 493.13800000000003
+- world_clock: 522.2671
 - world_clock: 570.3023999999999
-- world_clock: 494.7389
 - world_clock: 570.4732
+- world_clock: 494.7389
 - world_clock: 481.5197
 - world_clock: 486.67799999999994
 - world_clock: 494.73879999999997
@@ -53381,8 +53416,8 @@ simulation_clock:
 - world_clock: 638.2286
 - world_clock: 495.3203
 - world_clock: 481.47799999999995
-- world_clock: 616.4945
 - world_clock: 503.48490000000004
+- world_clock: 616.4945
 - world_clock: 622.5026
 - world_clock: 616.9278
 - world_clock: 533.3423
@@ -53393,8 +53428,8 @@ simulation_clock:
 - world_clock: 638.4651
 - world_clock: 625.1940999999999
 - world_clock: 556.8996
-- world_clock: 571.1776000000001
 - world_clock: 571.4004000000001
+- world_clock: 571.1776000000001
 - world_clock: 621.6632000000001
 - world_clock: 533.1283
 - world_clock: 547.0805
@@ -53440,8 +53475,8 @@ simulation_clock:
 - world_clock: 578.9004000000001
 - world_clock: 623.6342999999999
 - world_clock: 494.0856
-- world_clock: 503.285
 - world_clock: 637.9707
+- world_clock: 503.285
 - world_clock: 638.1954999999999
 - world_clock: 638.207
 - world_clock: 481.5072
@@ -53464,15 +53499,16 @@ simulation_clock:
 - world_clock: 638.2000999999999
 - world_clock: 616.275
 - world_clock: 622.5812000000001
-- world_clock: 638.2365
 - world_clock: 637.7565
+- world_clock: 638.2365
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002
 - world_clock: 621.5804
 - world_clock: 579.6613000000001
-- world_clock: 547.2659
+- world_clock: 638.4718
 - world_clock: 490.4595
+- world_clock: 547.2659
 - world_clock: 616.1070000000002
 - world_clock: 497.5223
 - world_clock: 495.1223

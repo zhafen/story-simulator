@@ -387,6 +387,21 @@ anhes:
     x: 0.0
     y: 13.0
     z: 0.0
+- speech:
+    duration: 3.1111
+    heard_by: owzek dolris instes player world_soul
+    start_time: 710.164
+    text: Weigh it, Dolris. A worth known is no less freely given.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    heard_by: owzek dolris instes player world_soul
+    start_time: 705.892
+    text: Owzek. It seems the fighting held nothing that couldn't be straightened
+      out after.
+    thread: main
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -5763,21 +5778,143 @@ anhes_check_in_165:
     value: complete
 - involved_entity: anhes
 anhes_check_in_166:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 21.44
     start_time: 684.4522999999999
+- outcome:
+    progress: complete
+    value: 'World 705.892 s: in the chair at the table. Their own choice, carried
+      out: *I reach the north side of the table and take the seat kept for me, settling
+      my bare feet on the ground and resting the loop of gold thread on the table''s
+      edge, beside the bread and fruit.* Owzek. It seems the fighting held nothing
+      that couldn''t be straightened out after.'
+- pending_resolution:
+    answers: '["I come up to the table, walk around to the north side, and take my
+      chair. The cord on my wrist I loosen and lay across my knee, so the loop rests
+      flat.\n\n\"Bread''s as good a place as any to start looking. I''ll take mine
+      at the table''s word, not my own.\""]'
+    is_checkpoint: false
+    time: 705.8923
+- event_state:
+    time: 684.4522999999999
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["*I reach the north side of the table and take the seat kept for me,
+      settling my bare feet on the ground and resting the loop of gold thread on the
+      table''s edge, beside the bread and fruit.*\n\n\"Owzek. It seems the fighting
+      held nothing that couldn''t be straightened out after.\""]'
+    is_checkpoint: false
+    time: 705.8923
 - description:
     time: 684.4522999999999
     value: 'anhes''s check-in 166: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 684.4522999999999
-    value: planned
+    time: 705.892
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_167:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2486
+    start_time: 706.1054
+- outcome:
+    progress: complete
+    value: 'World 706.354 s: in the chair at the table. Their own choice, carried
+      out: I take my seat on the north side, beside Owzek, and let my eyes go round
+      the table once — Dolris nearly in, Instes still coming up from the south, the
+      bread, the fruit, the tea — before I settle them on the player.'
+- event_state:
+    time: 706.1054
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my seat on the north side, beside Owzek, and let my eyes go
+      round the table once \u2014 Dolris nearly in, Instes still coming up from the
+      south, the bread, the fruit, the tea \u2014 before I settle them on the player.\n\ncontinue:
+      anhes in 3.8 s"]'
+    is_checkpoint: false
+    time: 706.354
+- description:
+    time: 706.1054
+    value: 'anhes''s check-in 167: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 706.354
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+anhes_check_in_168:
+- event:
+    duration: 3.8
+    start_time: 706.354
+- event_state:
+    time: 706.354
+    value: planned
+- object:
+    type: event
+- description:
+    time: 706.354
+    value: 'anhes''s check-in 168: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_169:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
+- event:
+    duration: 0.1725
+    start_time: 706.851
+- outcome:
+    progress: complete
+    value: 'World 707.024 s: in the chair at the table. Their own choice, carried
+      out: I''m still finishing my line to Owzek, so I keep my place at the chair''s
+      north side and let the loop of gold thread turn once around my left wrist, watching
+      the table settle around us.'
+- pending_resolution:
+    answers: '["I take the chair on the north side, loosening the gold thread at my
+      wrist a turn, and set my hands on the table''s edge. \"Instes is right \u2014
+      the chairs will hold. So will we. The fighting''s done and the bread''s still
+      warm; that''s a cohesion worth looking at.\"\n\ncontinue: anhes in 3.2 s"]'
+    is_checkpoint: false
+    time: 707.0235
+- event_state:
+    time: 706.8509
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I''m still finishing my line to Owzek, so I keep my place at the chair''s
+      north side and let the loop of gold thread turn once around my left wrist, watching
+      the table settle around us.\n\ncontinue: anhes in 3.1 s"]'
+    is_checkpoint: false
+    time: 707.0235
+- description:
+    time: 706.8509
+    value: 'anhes''s check-in 169: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 707.024
+    value: complete
+- involved_entity: anhes
 anhes_check_in_17:
 - object:
     type: event
@@ -5876,6 +6013,103 @@ anhes_check_in_17:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_170:
+- event:
+    duration: 3.1
+    start_time: 707.0235
+- event_state:
+    time: 707.0235
+    value: planned
+- object:
+    type: event
+- description:
+    time: 707.0235
+    value: 'anhes''s check-in 170: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_171:
+- check_in_attention:
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
+- event:
+    duration: 0.2437
+    start_time: 711.266
+- event_state:
+    time: 707.0528
+    value: planned
+- object:
+    type: event
+- description:
+    time: 707.0528
+    value: 'anhes''s check-in 171: anhes takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
+- event_state:
+    time: 711.5097
+    value: complete
+- involved_entity: anhes
+anhes_check_in_172:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2028
+    start_time: 708.3802000000001
+- outcome:
+    progress: complete
+    value: 'World 708.583 s: in the chair at the table. Their own choice, carried
+      out: I take my chair on the north side, and my hands find the gold cord at my
+      waist and smooth it once. Weigh it, Dolris. A worth known is no less freely
+      given. Then I look toward the player and the world soul across the table, and
+      I sit.'
+- event_state:
+    time: 708.3802000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my chair on the north side, and my hands find the gold cord
+      at my waist and smooth it once. \"Weigh it, Dolris. A worth known is no less
+      freely given.\" Then I look toward the player and the world soul across the
+      table, and I sit.\n\ncontinue: anhes in 1.6 s"]'
+    is_checkpoint: false
+    time: 708.5830000000001
+- description:
+    time: 708.3802000000001
+    value: 'anhes''s check-in 172: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 708.583
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+anhes_check_in_173:
+- event:
+    duration: 1.6
+    start_time: 708.5830000000001
+- event_state:
+    time: 708.5830000000001
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.5830000000001
+    value: 'anhes''s check-in 173: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_18:
 - object:
     type: event
@@ -11763,6 +11997,10 @@ anhes_walk_to_table_1:
     progress: complete
     value: 'World 705.8456 s: Anhes reaches the round table and sits down in the chair
       kept for them.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 705.8456
 - event:
     duration: 21.3933
     start_time: 684.4523
@@ -12195,6 +12433,46 @@ dolris:
     x: 1.0
     y: -11.5
     z: 0.0
+- position:
+    time: 1.0
+    x: 7.5
+    y: 40.0
+    z: 0.0
+- position:
+    time: 124.7175
+    x: 7.5
+    y: 40.0
+    z: 0.0
+- position:
+    time: 154.8261
+    x: 0.7
+    y: -1.6
+    z: 0.0
+- speech:
+    duration: 7.1111
+    heard_by: anhes owzek instes player world_soul
+    start_time: 701.203
+    text: Almost there, Instes. I mean to weigh the bread before I eat it — not to
+      be dour about a kindness, only to see what it's worth.
+    thread: main
+    type: chat
+- speech:
+    duration: 8.2222
+    heard_by: anhes owzek instes player world_soul
+    start_time: 708.38
+    text: I'll sit. And before anyone drinks — I brought a balance for the bread,
+      if it's no insult. A thing given freely still has a worth, and I mean to know
+      it.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.4444
+    heard_by: anhes owzek instes player world_soul
+    start_time: 716.647
+    text: A table holds because its joins are remade, Which is why I mean to weigh
+      the bread.
+    thread: main
+    type: chat
 - played_by:
     time: 684.2996
     value: model
@@ -12208,10 +12486,25 @@ dolris:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 164.8261
+    x: 0.2258
+    y: 1.3817
+    z: 0.0
+- velocity:
+    time: 194.9347
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 203.1098
+    x: 0.0711
+    y: -1.3982
+    z: 0.0
 - position:
-    time: 1.0
-    x: 7.5
-    y: 40.0
+    time: 164.8261
+    x: 0.7
+    y: -1.6
     z: 0.0
 - speech:
     duration: 5.3333
@@ -12322,12 +12615,12 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 164.8261
-    x: 0.2258
-    y: 1.3817
+    time: 224.2085
+    x: -1.1295
+    y: -0.8272
     z: 0.0
 - position:
-    time: 124.7175
+    time: 194.9347
     x: 7.5
     y: 40.0
     z: 0.0
@@ -12355,7 +12648,7 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 194.9347
+    time: 238.3523
     x: 0.0
     y: 0.0
     z: 0.0
@@ -12396,40 +12689,40 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 203.1098
-    x: 0.0711
-    y: -1.3982
+    time: 264.6122
+    x: 0.0
+    y: 1.4
     z: 0.0
 - velocity:
-    time: 224.2085
-    x: -1.1295
-    y: -0.8272
+    time: 295.5552
+    x: -0.1926
+    y: 1.3867
     z: 0.0
 - velocity:
-    time: 238.3523
+    time: 320.9561
     x: 0.0
     y: 0.0
     z: 0.0
 - magic_archetype: allsides_archetype_gambler
 - position:
-    time: 154.8261
-    x: 0.7
-    y: -1.6
-    z: 0.0
-- position:
-    time: 164.8261
-    x: 0.7
-    y: -1.6
-    z: 0.0
-- position:
-    time: 194.9347
-    x: 7.5
-    y: 40.0
-    z: 0.0
-- position:
     time: 203.1098
     x: 7.5
     y: 40.0
+    z: 0.0
+- position:
+    time: 224.2085
+    x: 9.0
+    y: 10.5
+    z: 0.0
+- position:
+    time: 238.3523
+    x: -6.975
+    y: -1.2
+    z: 0.0
+- position:
+    time: 264.6122
+    x: -6.975
+    y: -1.2
     z: 0.0
 - speech:
     heard_by: instes
@@ -12439,14 +12732,14 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 264.6122
+    time: 335.2768
     x: 0.0
-    y: 1.4
+    y: -1.2
     z: 0.0
 - velocity:
-    time: 295.5552
-    x: -0.1926
-    y: 1.3867
+    time: 337.0932
+    x: -0.1598
+    y: -1.1603
     z: 0.0
 - speech:
     heard_by: player anhes owzek instes
@@ -12510,7 +12803,7 @@ dolris:
     thread: main
     type: chat
 - velocity:
-    time: 320.9561
+    time: 369.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -12527,14 +12820,14 @@ dolris:
     time: 0.0
     value: nonbinary
 - position:
-    time: 224.2085
-    x: 9.0
-    y: 10.5
+    time: 295.5552
+    x: -6.975
+    y: -0.5
     z: 0.0
 - position:
-    time: 238.3523
-    x: -6.975
-    y: -1.2
+    time: 320.9561
+    x: -2.5
+    y: 32.0
     z: 0.0
 - quirk:
     kind: grudge
@@ -12552,14 +12845,14 @@ dolris:
     text: Instes first, then Owzek.
     type: chat
 - velocity:
-    time: 335.2768
-    x: 0.0
-    y: -1.2
+    time: 447.0932
+    x: 0.1598
+    y: 1.2286
     z: 0.0
 - velocity:
-    time: 337.0932
-    x: -0.1598
-    y: -1.1603
+    time: 479.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - gender:
     pronouns: she/her
@@ -12611,9 +12904,9 @@ dolris:
     thread: who designs the tracking space
     type: chat
 - position:
-    time: 264.6122
-    x: -6.975
-    y: -1.2
+    time: 337.0932
+    x: -2.5
+    y: 29.8203
     z: 0.0
 - speech:
     heard_by: owzek instes anhes player
@@ -12627,9 +12920,9 @@ dolris:
     thread: planting the how tree
     type: chat
 - position:
-    time: 295.5552
-    x: -6.975
-    y: -0.5
+    time: 369.0
+    x: -7.6
+    y: -7.2
     z: 0.0
 - speech:
     heard_by: owzek instes anhes player
@@ -12638,7 +12931,7 @@ dolris:
     thread: planting the how tree
     type: chat
 - position:
-    time: 320.9561
+    time: 479.0
     x: -2.5
     y: 32.0
     z: 0.0
@@ -12650,9 +12943,9 @@ dolris:
     thread: planting the how tree
     type: chat
 - position:
-    time: 337.0932
+    time: 623.0901
     x: -2.5
-    y: 29.8203
+    y: 32.0
     z: 0.0
 - speech:
     heard_by: player owzek
@@ -12663,9 +12956,9 @@ dolris:
     thread: planting the how tree
     type: chat
 - position:
-    time: 369.0
-    x: -7.6
-    y: -7.2
+    time: 624.6615
+    x: -2.5
+    y: 29.8
     z: 0.0
 - speech:
     heard_by: owzek instes anhes player
@@ -12675,9 +12968,9 @@ dolris:
     thread: naming what we built
     type: chat
 - position:
-    time: 479.0
+    time: 684.4568
     x: -2.5
-    y: 32.0
+    y: 29.8
     z: 0.0
 - speech:
     heard_by: owzek instes anhes player
@@ -12687,9 +12980,9 @@ dolris:
     thread: naming what we built
     type: chat
 - position:
-    time: 623.0901
-    x: -2.5
-    y: 32.0
+    time: 700.9949
+    x: 5.3
+    y: 8.0
     z: 0.0
 - sprite:
     palette: k=#2b2d3a a=#752438 b=#d7b594 c=#19332d d=#468232 e=#a8ca58 f=#394a50
@@ -13259,21 +13552,6 @@ dolris:
     time: 0.0
     value: straight
 - velocity:
-    time: 369.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 447.0932
-    x: 0.1598
-    y: 1.2286
-    z: 0.0
-- velocity:
-    time: 479.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 623.0901
     x: 0.0
     y: -1.4
@@ -13283,6 +13561,21 @@ dolris:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 684.4568
+    x: 0.4716
+    y: -1.3182
+    z: 0.0
+- velocity:
+    time: 700.9949
+    x: -0.1803
+    y: -1.3883
+    z: 0.0
+- velocity:
+    time: 706.5411
+    x: 0.0482
+    y: -1.3992
+    z: 0.0
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
@@ -13290,9 +13583,9 @@ dolris:
     content: I give the green to Instes. I wear verdigris blue, the colour a copper
       coin turns as it ages, because worth changes with time and I want to wear that.
 - position:
-    time: 624.6615
-    x: -2.5
-    y: 29.8
+    time: 706.5411
+    x: 4.3
+    y: 0.3
     z: 0.0
 - sprite:
     back: '....................
@@ -13521,14 +13814,14 @@ dolris:
 - memory:
     content: My name is Dolris, from dollars and appris.
 - position:
-    time: 684.4568
-    x: -2.5
-    y: 29.8
+    time: 708.6138
+    x: 4.4
+    y: -2.6
     z: 0.0
 - velocity:
-    time: 684.4568
-    x: 0.4716
-    y: -1.3182
+    time: 708.6138
+    x: 1.4
+    y: 0.0
     z: 0.0
 - memory:
     content: 'Everything has a worth, and I am learning what each thing is worth,
@@ -13541,9 +13834,9 @@ dolris:
       a pale band at the waist like the mark on a measure, and a small balance in
       my right hand, because I do not know a thing''s worth yet, so I weigh it.'
 - position:
-    time: 700.9949
-    x: 5.3
-    y: 8.0
+    time: 709.8995
+    x: 6.2
+    y: -2.6
     z: 0.0
 - memory:
     content: My room is 6 m by 5 m with waist-high walls, low because worth is learned
@@ -13556,9 +13849,9 @@ dolris:
     language: English
     word: dollars
 - velocity:
-    time: 700.9949
-    x: -0.1803
-    y: -1.3883
+    time: 709.8995
+    x: 0.0
+    y: 0.0
     z: 0.0
 - name_source:
     language: French
@@ -13988,20 +14281,125 @@ dolris_check_in_106:
     value: complete
 - involved_entity: dolris
 dolris_check_in_107:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 25.49
     start_time: 684.4567999999999
+- outcome:
+    progress: complete
+    value: 'World 709.947 s: in the chair at the table. Their own choice, carried
+      out: I set the little balance down on the free corner of the table and take
+      my chair on the south side, across from the bread. My hands settle in my lap.'
+- pending_resolution:
+    answers: '["I set the small balance down on the table beside my cup, then take
+      my chair on the south side. While the last of my line is still on the air, I
+      stay quiet and wait for it to finish.\n\ncontinue: dolris in 6.7 s"]'
+    is_checkpoint: false
+    time: 709.9467999999999
+- event_state:
+    time: 684.4567999999999
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the little balance down on the free corner of the table and
+      take my chair on the south side, across from the bread. My hands settle in my
+      lap.\n\ncontinue: dolris in 6.7 s"]'
+    is_checkpoint: false
+    time: 709.9467999999999
 - description:
     time: 684.4567999999999
     value: 'dolris''s check-in 107: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 684.4567999999999
-    value: planned
+    time: 709.947
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
+    wake: true
+dolris_check_in_108:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2085
+    start_time: 700.9949
+- outcome:
+    progress: complete
+    value: 'World 701.203 s: keeps walking toward the table, as before.'
+- pending_resolution:
+    answers: '["Dolris walks on toward the table, the small balance swinging gently
+      at her right side. At the mention of the floor forgetting, she glances down
+      at the ground beneath her boots as she goes.\n\n\"The floor forgets the ring,\"
+      she says, \"worth remembering: a thing''s use can be gone before its shape is.\"\n\ncontinue:
+      dolris in 4 s"]'
+    is_checkpoint: false
+    time: 701.2034
+- event_state:
+    time: 700.9949
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I walk on toward the table, my small balance swinging steady at my
+      side. I glance at the tea and bread as I near, already weighing in my head what
+      I''ll set on the pans. \"Almost there, Instes. I mean to weigh the bread before
+      I eat it \u2014 not to be dour about a kindness, only to see what it''s worth.\""]'
+    is_checkpoint: false
+    time: 701.2034
+- description:
+    time: 700.9949
+    value: 'dolris''s check-in 108: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 701.203
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_109:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2391
+    start_time: 706.5411
+- outcome:
+    progress: complete
+    value: 'World 706.78 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- pending_resolution:
+    answers: '["I come up to the table, still finishing my line, and set my small
+      balance down on the cloth beside the bread. I stand at my chair on the south
+      side and wait for my words to run out before I lift a slice to the pan.\n\ncontinue:
+      dolris in 1.6 s"]'
+    is_checkpoint: false
+    time: 706.7802
+- event_state:
+    time: 706.5411
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking to my chair on the south side, the small balance still
+      in my right hand, and let Owzek''s line pass \u2014 it was said to Anhes, not
+      to me. As I near the table I take in the spread: the bread, the fruit, the tea,
+      and the six chairs. I set the balance down on the table''s edge, close to my
+      place.\n\ncontinue: dolris in 1.6 s"]'
+    is_checkpoint: false
+    time: 706.7802
+- description:
+    time: 706.5411
+    value: 'dolris''s check-in 109: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 706.78
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
     wake: true
 dolris_check_in_11:
 - description:
@@ -14132,6 +14530,272 @@ dolris_check_in_11:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_110:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 1.6
+    start_time: 706.7802
+- outcome:
+    progress: complete
+    value: 'World 708.38 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 706.7802
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the small balance down on the table''s edge and pull out the
+      south chair, sitting.\n\n*\"I''ll sit. And before anyone drinks \u2014 I brought
+      a balance for the bread, if it''s no insult. A thing given freely still has
+      a worth, and I mean to know it.\"*"]'
+    is_checkpoint: false
+    time: 708.3802000000001
+- description:
+    time: 706.7802
+    value: 'dolris''s check-in 110: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.38
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_111:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2421
+    start_time: 706.851
+- outcome:
+    progress: complete
+    value: 'World 707.093 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 706.8509
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I come up the last few steps to the south side and look over the table
+      before I sit \u2014 the bread, the water, the six chairs, one for each of us
+      and one for the world soul. I set my small balance down beside my place.\n\ncontinue:
+      dolris in 1.3 s"]'
+    is_checkpoint: false
+    time: 707.0931
+- description:
+    time: 706.8509
+    value: 'dolris''s check-in 111: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 707.093
+    value: complete
+- involved_entity: dolris
+dolris_check_in_112:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 1.3
+    start_time: 707.0931
+- outcome:
+    progress: complete
+    value: 'World 708.393 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 707.0931
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I step up to the south side of the table and set the little balance
+      down on the wood beside my chair, pans level. I rest one hand on the chair back
+      and wait for the words to finish leaving me before I say more.\n\ncontinue:
+      dolris in 8.3 s"]'
+    is_checkpoint: false
+    time: 708.3931
+- description:
+    time: 707.0931
+    value: 'dolris''s check-in 112: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.393
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_113:
+- event:
+    duration: 8.3
+    start_time: 708.3931
+- event_state:
+    time: 708.3931
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.3931
+    value: 'dolris''s check-in 113: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_114:
+- check_in_attention:
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
+- event:
+    duration: 0.2439
+    start_time: 721.5382
+- event_state:
+    time: 708.5479
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.5479
+    value: 'dolris''s check-in 114: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; woken only by other gods' speech after 8 such wakes
+      since the last player check-in (the cap), so no model call.
+- event_state:
+    time: 721.7821
+    value: complete
+- involved_entity: dolris
+dolris_check_in_115:
+- event:
+    duration: 0.187
+    start_time: 710.164
+- event_state:
+    time: 708.5830000000001
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.5830000000001
+    value: 'dolris''s check-in 115: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: dolris
+dolris_check_in_116:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1669
+    start_time: 708.6138000000001
+- outcome:
+    progress: complete
+    value: 'World 708.781 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 708.6138000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the small balance down on the table beside me, one pan empty,
+      and wait for the bread to be passed or refused. My hands stay still on the table''s
+      edge.\n\ncontinue: dolris in 7.9 s"]'
+    is_checkpoint: false
+    time: 708.7807000000001
+- description:
+    time: 708.6138000000001
+    value: 'dolris''s check-in 116: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.781
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_117:
+- event:
+    duration: 7.9
+    start_time: 708.7807000000001
+- event_state:
+    time: 708.7807000000001
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.7807000000001
+    value: 'dolris''s check-in 117: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_118:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 6.7
+    start_time: 709.9467999999999
+- outcome:
+    progress: complete
+    value: 'World 716.647 s: in the chair at the table. Their own choice, carried
+      out: *I stop beside the table, looking toward Instes, setting the balance down.*
+      A table holds because its joins are remade, *I say, then lower the balance to
+      the tabletop.* Which is why I mean to weigh the bread.'
+- event_state:
+    time: 709.9467999999999
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["*I stop beside the table, looking toward Instes, setting the balance
+      down.*\n\n\"A table holds because its joins are remade,\" *I say, then lower
+      the balance to the tabletop.*\n\n\"Which is why I mean to weigh the bread.\""]'
+    is_checkpoint: false
+    time: 716.6468
+- description:
+    time: 709.9467999999999
+    value: 'dolris''s check-in 118: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 716.647
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_119:
+- check_in_attention:
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
+- event:
+    duration: 0.1702
+    start_time: 710.164
+- event_state:
+    time: 709.9467999999999
+    value: planned
+- object:
+    type: event
+- description:
+    time: 709.9467999999999
+    value: 'dolris''s check-in 119: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; woken only by other gods' speech after 8 such wakes
+      since the last player check-in (the cap), so no model call.
+- event_state:
+    time: 710.3342
+    value: complete
+- involved_entity: dolris
 dolris_check_in_12:
 - object:
     type: event
@@ -14222,6 +14886,19 @@ dolris_check_in_12:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_120:
+- event:
+    duration: 0.206
+    start_time: 723.8602
+- object:
+    type: event
+- description:
+    time: 721.7821
+    value: 'dolris''s check-in 120: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 721.7821
+    value: planned
+- involved_entity: dolris
 dolris_check_in_13:
 - object:
     type: event
@@ -19244,6 +19921,10 @@ dolris_walk_to_table_1:
 - outcome:
     progress: complete
     value: 'World 700.9949 s: Dolris is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 700.9949
 - event:
     duration: 16.5381
     start_time: 684.4568
@@ -19261,12 +19942,22 @@ dolris_walk_to_table_1:
 dolris_walk_to_table_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 706.5411 s: Dolris is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 706.5411
 - event:
     duration: 5.5462
     start_time: 700.9949
 - event_state:
     time: 700.9949
     value: planned
+- event_state:
+    time: 706.5411
+    value: complete
 - involved_entity: dolris
 - description:
     time: 700.9949
@@ -19275,12 +19966,22 @@ dolris_walk_to_table_2:
 dolris_walk_to_table_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 708.6138 s: Dolris is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 708.6138000000001
 - event:
     duration: 2.0727
     start_time: 706.5411
 - event_state:
     time: 706.5411
     value: planned
+- event_state:
+    time: 708.6138
+    value: complete
 - involved_entity: dolris
 - description:
     time: 706.5411
@@ -19289,12 +19990,23 @@ dolris_walk_to_table_3:
 dolris_walk_to_table_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 709.8995 s: Dolris reaches the round table and sits down in the
+      chair kept for them.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 709.8995
 - event:
     duration: 1.2857
     start_time: 708.6138
 - event_state:
     time: 708.6138
     value: planned
+- event_state:
+    time: 709.8995
+    value: complete
 - involved_entity: dolris
 - description:
     time: 708.6138
@@ -26659,38 +27371,6 @@ instes:
     x: 11.6
     y: 0.3
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 500.0
-    time: 615.8717
-- velocity:
-    time: 203.1098
-    x: -0.0614
-    y: -1.3987
-    z: 0.0
-- velocity:
-    time: 232.4237
-    x: 1.1994
-    y: -0.7222
-    z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 615.9828
-- speech:
-    duration: 6.4444
-    heard_by: owzek anhes dolris
-    start_time: 684.5435
-    text: Coming. I'll take my chair on the south side — and I want to see what the
-      world soul built before I eat anything of it.
-    thread: main
-    type: chat
-- description: 'Instes, a god (an AI persona) residing at Relere. No role has been
-    assigned yet. The name is a blend of two random tokenizer words: instituciones
-    (Spanish, "institutions") and termites.'
-- played_by:
-    time: 684.2996
-    value: model
 - position:
     time: 1.0
     x: -7.5
@@ -26711,6 +27391,118 @@ instes:
     x: -6.975
     y: -2.4
     z: 0.0
+- speech:
+    duration: 3.3333
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 711.568
+    text: Nothing eaten yet, so no insult taken, Weigh all you like.
+    thread: main
+    type: chat
+- speech:
+    duration: 13.7778
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 727.2035
+    text: 'The bread can be weighed. But a table is a joint like any other: cut, fitted,
+      pegged. It will want redoing in a season or two, and I''ll do the redoing. Let
+      me know what the loaf comes to, and I''ll see it fed back into something that
+      holds.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 706.851
+    text: The table's good work. Nothing on it needs eating yet. Sit, all of you —
+      the chairs will hold.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 723.8602
+    text: It will weigh what it weighs, Dolris. Cut it, and I'll take my share.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 714.9513
+    text: A table holds up more than a fight does — and every join in it can be redone.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    heard_by: anhes owzek dolris player world_soul
+    start_time: 719.628
+    text: A seat at a table is its own kind of join — and a join can be redone.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.1111
+    heard_by: anhes owzek dolris
+    start_time: 696.0
+    text: On my way. The floor's already forgetting the ring — good.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    heard_by: owzek anhes dolris
+    start_time: 691.1781
+    text: Good clearing. Nothing left in the way, and the floor ate its own gaps.
+    thread: main
+    type: chat
+- character_energy:
+    binding: 1500.0
+    store: 500.0
+    time: 615.8717
+- velocity:
+    time: 203.1098
+    x: -0.0614
+    y: -1.3987
+    z: 0.0
+- velocity:
+    time: 232.4237
+    x: 1.1994
+    y: -0.7222
+    z: 0.0
+- velocity:
+    time: 234.3622
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 295.5948
+    x: -0.3445
+    y: 1.3569
+    z: 0.0
+- velocity:
+    time: 322.4671
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 332.7236
+    x: 0.0
+    y: -1.2
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 615.9828
+- speech:
+    duration: 6.4444
+    heard_by: owzek anhes dolris
+    start_time: 684.5435
+    text: Coming. I'll take my chair on the south side — and I want to see what the
+      world soul built before I eat anything of it.
+    thread: main
+    type: chat
+- description: 'Instes, a god (an AI persona) residing at Relere. No role has been
+    assigned yet. The name is a blend of two random tokenizer words: instituciones
+    (Spanish, "institutions") and termites.'
+- played_by:
+    time: 684.2996
+    value: model
 - position:
     time: 295.5948
     x: -6.975
@@ -26720,6 +27512,26 @@ instes:
     time: 322.4671
     x: -3.5
     y: 32.0
+    z: 0.0
+- position:
+    time: 337.0932
+    x: -3.5
+    y: 26.7565
+    z: 0.0
+- position:
+    time: 369.0
+    x: -8.3
+    y: -6.3
+    z: 0.0
+- position:
+    time: 479.0
+    x: -3.5
+    y: 32.0
+    z: 0.0
+- position:
+    time: 524.063
+    x: -1.5
+    y: 34.0
     z: 0.0
 - speech:
     duration: 8.2222
@@ -26835,9 +27647,9 @@ instes:
     store: 500.0
     time: 622.5812
 - position:
-    time: 337.0932
-    x: -3.5
-    y: 26.7565
+    time: 526.063
+    x: -1.5
+    y: 34.0
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -26848,26 +27660,6 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 234.3622
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 295.5948
-    x: -0.3445
-    y: 1.3569
-    z: 0.0
-- velocity:
-    time: 322.4671
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 332.7236
-    x: 0.0
-    y: -1.2
-    z: 0.0
-- velocity:
     time: 337.0932
     x: -0.1504
     y: -1.036
@@ -26877,54 +27669,11 @@ instes:
     x: 0.0
     y: 0.0
     z: 0.0
-- position:
-    time: 369.0
-    x: -8.3
-    y: -6.3
-    z: 0.0
-- position:
-    time: 479.0
-    x: -3.5
-    y: 32.0
-    z: 0.0
-- position:
-    time: 524.063
-    x: -1.5
-    y: 34.0
-    z: 0.0
-- position:
-    time: 526.063
-    x: -1.5
-    y: 34.0
-    z: 0.0
-- position:
-    time: 526.1672
-    x: -1.565
-    y: 33.87
-    z: 0.0
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 327.5008
-    text: No thread cut before the bout ends — that is the whole of it. Once it's
-      paid, I'll gnaw the frayed stretches first, and the beams from them will remember
-      what they were made of.
-    thread: main
-    type: chat
 - velocity:
     time: 447.0932
     x: 0.1504
     y: 1.2004
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
-    time: 622.6923
-- speech:
-    heard_by: player owzek anhes dolris instes
-    start_time: 323.0059
-    text: There — the loop, the thicker part, not the tail. Write it and we watch.
-    thread: main
-    type: chat
 - velocity:
     time: 479.0
     x: 0.0
@@ -26940,20 +27689,83 @@ instes:
     x: -0.6261
     y: -1.2522
     z: 0.0
-- velocity:
+- position:
     time: 526.1672
-    x: 1.3716
-    y: -0.2807
-    z: 0.0
-- velocity:
-    time: 527.4613
-    x: 1.3282
-    y: 0.4427
+    x: -1.565
+    y: 33.87
     z: 0.0
 - position:
     time: 527.4613
     x: 0.21
     y: 33.506
+    z: 0.0
+- position:
+    time: 528.7554
+    x: 1.928
+    y: 34.079
+    z: 0.0
+- position:
+    time: 530.0495
+    x: 3.13
+    y: 35.435
+    z: 0.0
+- position:
+    time: 531.3436
+    x: 3.494
+    y: 37.21
+    z: 0.0
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 327.5008
+    text: No thread cut before the bout ends — that is the whole of it. Once it's
+      paid, I'll gnaw the frayed stretches first, and the beams from them will remember
+      what they were made of.
+    thread: main
+    type: chat
+- velocity:
+    time: 526.1672
+    x: 1.3716
+    y: -0.2807
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+    time: 622.6923
+- speech:
+    heard_by: player owzek anhes dolris instes
+    start_time: 323.0059
+    text: There — the loop, the thicker part, not the tail. Write it and we watch.
+    thread: main
+    type: chat
+- velocity:
+    time: 527.4613
+    x: 1.3282
+    y: 0.4427
+    z: 0.0
+- velocity:
+    time: 528.7554
+    x: 0.9289
+    y: 1.0475
+    z: 0.0
+- velocity:
+    time: 530.0495
+    x: 0.2807
+    y: 1.3716
+    z: 0.0
+- velocity:
+    time: 531.3436
+    x: -0.4427
+    y: 1.3282
+    z: 0.0
+- velocity:
+    time: 532.6377
+    x: -1.0475
+    y: 0.9289
+    z: 0.0
+- position:
+    time: 532.6377
+    x: 2.921
+    y: 38.928
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -26971,14 +27783,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 528.7554
-    x: 0.9289
-    y: 1.0475
+    time: 533.9318
+    x: -1.3716
+    y: 0.2807
     z: 0.0
 - position:
-    time: 528.7554
-    x: 1.928
-    y: 34.079
+    time: 533.9318
+    x: 1.565
+    y: 40.13
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27000,14 +27812,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 530.0495
-    x: 0.2807
-    y: 1.3716
+    time: 535.2259
+    x: -1.3282
+    y: -0.4427
     z: 0.0
 - position:
-    time: 530.0495
-    x: 3.13
-    y: 35.435
+    time: 535.2259
+    x: -0.21
+    y: 40.494
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27028,14 +27840,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 531.3436
-    x: -0.4427
-    y: 1.3282
+    time: 536.52
+    x: -0.9289
+    y: -1.0475
     z: 0.0
 - position:
-    time: 531.3436
-    x: 3.494
-    y: 37.21
+    time: 536.52
+    x: -1.928
+    y: 39.921
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27054,14 +27866,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 532.6377
-    x: -1.0475
-    y: 0.9289
+    time: 537.8141
+    x: -0.2807
+    y: -1.3716
     z: 0.0
 - position:
-    time: 532.6377
-    x: 2.921
-    y: 38.928
+    time: 537.8141
+    x: -3.13
+    y: 38.565
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27080,14 +27892,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 533.9318
-    x: -1.3716
-    y: 0.2807
+    time: 539.1082
+    x: 0.4427
+    y: -1.3282
     z: 0.0
 - position:
-    time: 533.9318
-    x: 1.565
-    y: 40.13
+    time: 539.1082
+    x: -3.494
+    y: 36.79
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27106,14 +27918,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 535.2259
-    x: -1.3282
-    y: -0.4427
+    time: 540.4023
+    x: 1.0475
+    y: -0.9289
     z: 0.0
 - position:
-    time: 535.2259
-    x: -0.21
-    y: 40.494
+    time: 540.4023
+    x: -2.921
+    y: 35.072
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27132,14 +27944,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 536.52
-    x: -0.9289
-    y: -1.0475
+    time: 541.6964
+    x: 0.0
+    y: 0.0
     z: 0.0
 - position:
-    time: 536.52
-    x: -1.928
-    y: 39.921
+    time: 541.6964
+    x: -1.565
+    y: 33.87
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27161,14 +27973,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 537.8141
-    x: -0.2807
-    y: -1.3716
+    time: 616.7278
+    x: -0.9732
+    y: 0.2301
     z: 0.0
 - position:
-    time: 537.8141
-    x: -3.13
-    y: 38.565
+    time: 616.7278
+    x: -1.565
+    y: 33.87
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27188,14 +28000,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 539.1082
-    x: 0.4427
-    y: -1.3282
+    time: 617.0778
+    x: 0.0
+    y: 0.0
     z: 0.0
 - position:
-    time: 539.1082
-    x: -3.494
-    y: 36.79
+    time: 617.0778
+    x: -1.9056
+    y: 33.9505
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27214,14 +28026,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 540.4023
-    x: 1.0475
-    y: -0.9289
+    time: 623.72
+    x: 0.4378
+    y: -1.3298
     z: 0.0
 - position:
-    time: 540.4023
-    x: -2.921
-    y: 35.072
+    time: 623.72
+    x: -1.9056
+    y: 33.9505
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27240,14 +28052,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 541.6964
+    time: 625.7884
     x: 0.0
     y: 0.0
     z: 0.0
 - position:
-    time: 541.6964
-    x: -1.565
-    y: 33.87
+    time: 625.7884
+    x: -1.0
+    y: 31.2
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27267,9 +28079,9 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 616.7278
-    x: -0.9732
-    y: 0.2301
+    time: 623.6867
+    x: 1.3679
+    y: 0.2981
     z: 0.0
 - speech:
     heard_by: player owzek anhes dolris instes
@@ -27291,40 +28103,40 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 617.0778
+    time: 630.5626
     x: 0.0
     y: 0.0
     z: 0.0
 - velocity:
-    time: 623.72
-    x: 0.4378
-    y: -1.3298
-    z: 0.0
-- velocity:
-    time: 625.7884
+    time: 625.1941
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 627.4926
+    x: -1.3501
+    y: 0.3703
     z: 0.0
 - magic_archetype: allsides_archetype_constructor
 - position:
-    time: 616.7278
-    x: -1.565
-    y: 33.87
-    z: 0.0
-- position:
-    time: 617.0778
+    time: 623.6867
     x: -1.9056
     y: 33.9505
     z: 0.0
 - position:
-    time: 623.72
-    x: -1.9056
-    y: 33.9505
+    time: 630.5626
+    x: 7.5
+    y: 36.0
     z: 0.0
 - position:
-    time: 625.7884
-    x: -1.0
-    y: 31.2
+    time: 625.1941
+    x: 0.1565
+    y: 34.3998
+    z: 0.0
+- position:
+    time: 627.4926
+    x: 0.1565
+    y: 34.3998
     z: 0.0
 - speech:
     heard_by: dolris
@@ -27335,14 +28147,14 @@ instes:
     thread: main
     type: chat
 - velocity:
-    time: 623.6867
-    x: 1.3679
-    y: 0.2981
-    z: 0.0
-- velocity:
-    time: 630.5626
+    time: 633.1635
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 684.5435
+    x: 0.7872
+    y: -1.1577
     z: 0.0
 - speech:
     heard_by: player anhes dolris owzek
@@ -27376,9 +28188,9 @@ instes:
       it chipped her trowel, and it has stood there ever since without apologising.'
     time: 322.4958
 - position:
-    time: 623.6867
-    x: -1.9056
-    y: 33.9505
+    time: 633.1635
+    x: -7.5
+    y: 36.5
     z: 0.0
 - speech:
     heard_by: dolris
@@ -27396,9 +28208,9 @@ instes:
       nothing here is finished anyway. Say what you came to say.
     type: chat
 - velocity:
-    time: 625.1941
-    x: 0.0
-    y: 0.0
+    time: 691.0219
+    x: 0.4979
+    y: -1.3085
     z: 0.0
 - quirk:
     kind: grudge
@@ -27413,9 +28225,9 @@ instes:
     time: 0.0
     value: nonbinary
 - velocity:
-    time: 627.4926
-    x: -1.3501
-    y: 0.3703
+    time: 706.6889
+    x: -0.2027
+    y: -1.3852
     z: 0.0
 - quirk:
     kind: grudge
@@ -27495,9 +28307,9 @@ instes:
     thread: planting the how tree
     type: chat
 - position:
-    time: 630.5626
-    x: 7.5
-    y: 36.0
+    time: 684.5435
+    x: -7.5
+    y: 36.5
     z: 0.0
 - speech:
     heard_by: owzek dolris anhes player
@@ -27508,14 +28320,14 @@ instes:
     thread: planting the how tree
     type: chat
 - position:
-    time: 625.1941
-    x: 0.1565
-    y: 34.3998
+    time: 691.0219
+    x: -2.4
+    y: 29.0
     z: 0.0
 - position:
-    time: 627.4926
-    x: 0.1565
-    y: 34.3998
+    time: 706.6889
+    x: 5.4
+    y: 8.5
     z: 0.0
 - sprite:
     palette: k=#2b2d3a a=#a53030 b=#e7d5b3 c=#341c27 d=#468232 e=#a8ca58 f=#884b2b
@@ -27899,9 +28711,9 @@ instes:
     time: 0.0
     value: bisexual
 - velocity:
-    time: 633.1635
-    x: 0.0
-    y: 0.0
+    time: 712.6084
+    x: -0.04
+    y: -1.3994
     z: 0.0
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
@@ -27912,9 +28724,9 @@ instes:
       any growth on top of it as new debt. It is a proposal only; nothing is built
       yet.
 - position:
-    time: 633.1635
-    x: -7.5
-    y: 36.5
+    time: 712.6084
+    x: 4.2
+    y: 0.3
     z: 0.0
 - sprite:
     back: '....................
@@ -28143,14 +28955,14 @@ instes:
 - memory:
     content: My name is Instes, from instituciones and termites.
 - position:
-    time: 684.5435
-    x: -7.5
-    y: 36.5
+    time: 715.1094
+    x: 4.1
+    y: -3.2
     z: 0.0
 - velocity:
-    time: 684.5435
-    x: 0.7872
-    y: -1.1577
+    time: 715.1094
+    x: 1.371
+    y: 0.2836
     z: 0.0
 - memory:
     content: 'I keep a structure alive by eating it and rebuilding it: nothing I build
@@ -28163,9 +28975,9 @@ instes:
       smock for what I turn old wood into, a lime band for the new layer laid over
       the old, and a trowel that scrapes down and lays up.'
 - position:
-    time: 691.0219
-    x: -2.4
-    y: 29.0
+    time: 717.2247
+    x: 7.0
+    y: -2.6
     z: 0.0
 - memory:
     content: My room is a hexagon, 6 m flat to flat, because a hexagon is a cell and
@@ -28178,9 +28990,9 @@ instes:
     meaning: institutions
     word: instituciones
 - velocity:
-    time: 691.0219
-    x: 0.4979
-    y: -1.3085
+    time: 717.2247
+    x: 0.0
+    y: 0.0
     z: 0.0
 - name_source:
     language: English
@@ -31299,17 +32111,35 @@ instes_check_in_161:
     value: complete
 - involved_entity: instes
 instes_check_in_162:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 32.73
     start_time: 684.5435
+- outcome:
+    progress: complete
+    value: 'World 717.274 s: in the chair at the table. Their own choice, carried
+      out: I set the trowel down flat beside my plate and look across at the bread.
+      It will weigh what it weighs, Dolris. Cut it, and I''ll take my share.'
+- event_state:
+    time: 684.5435
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the trowel down flat beside my plate and look across at the
+      bread.\n\n\"It will weigh what it weighs, Dolris. Cut it, and I''ll take my
+      share.\"\n\ncontinue: instes in 2.4 s"]'
+    is_checkpoint: false
+    time: 717.2735
 - description:
     time: 684.5435
     value: 'instes''s check-in 162: instes takes in the surroundings and may act.'
 - event_state:
-    time: 684.5435
-    value: planned
+    time: 717.274
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -31322,22 +32152,231 @@ instes_check_in_163:
 - event:
     duration: 0.1562
     start_time: 691.0219
-- object:
-    type: event
+- outcome:
+    progress: complete
+    value: 'World 691.178 s: keeps walking toward the table, as before.'
 - pending_resolution:
     answers: '["I keep walking toward the table, trowel loose at my side, and watch
       the others go ahead of me. As I near the south chairs I slow, eyeing the table''s
       legs where they meet the ground, then take my seat."]'
     is_checkpoint: false
     time: 691.1781
+- event_state:
+    time: 691.0219
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking toward the table, the trowel light in my hand, and
+      glance at the ground where my two beams stood \u2014 the holes have closed over
+      as if the ring had never been cut. \"Good clearing,\" I say to no one in particular
+      as I go. \"Nothing left in the way, and the floor ate its own gaps.\"\n\ncontinue:
+      instes"]'
+    is_checkpoint: false
+    time: 691.1781
 - description:
     time: 691.0219
     value: 'instes''s check-in 163: instes takes in the surroundings and may act.'
 - event_state:
-    time: 691.0219
-    value: planned
+    time: 691.178
+    value: complete
 - involved_entity: instes
 - check_in_attention:
+    wake: true
+instes_check_in_164:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.2454
+    start_time: 691.1781
+- outcome:
+    progress: complete
+    value: 'World 691.423 s: keeps walking toward the table, as before.'
+- pending_resolution:
+    answers: '["I keep walking toward the table, trowel loose in my hand, and look
+      ahead at what the world soul has built on the grass. \"Let it stand a while.
+      Then I''ll see what of it wants eating.\""]'
+    is_checkpoint: false
+    time: 691.4235
+- pending_resolution:
+    answers: '["I keep walking south toward the table, trowel loose in my hand, and
+      let the last words finish before I add anything of my own.\n\ncontinue: instes
+      in 3.4 s"]'
+    is_checkpoint: false
+    time: 691.4235
+- event_state:
+    time: 691.1781
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking south toward the table, trowel loose in my hand.\n\ncontinue:
+      instes in 3.4 s"]'
+    is_checkpoint: false
+    time: 691.4235
+- description:
+    time: 691.1781
+    value: 'instes''s check-in 164: instes takes in the surroundings and may act.'
+- event_state:
+    time: 691.423
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_165:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 3.4
+    start_time: 691.4235
+- outcome:
+    progress: complete
+    value: 'World 694.823 s: keeps walking toward the table, as before.'
+- event_state:
+    time: 691.4235
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking south toward the table, trowel loose in my hand, and
+      watch the ground where the beams came up.\n\n\"On my way. The floor''s already
+      forgetting the ring \u2014 good.\""]'
+    is_checkpoint: false
+    time: 694.8235
+- description:
+    time: 691.4235
+    value: 'instes''s check-in 165: instes takes in the surroundings and may act.'
+- event_state:
+    time: 694.823
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_166:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.162
+    start_time: 706.6889
+- outcome:
+    progress: complete
+    value: 'World 706.851 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 706.6889
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I pull the south chair out and turn it a quarter before sitting \u2014
+      a seat that fits the table without fitting it yet. The trowel goes flat on my
+      knee, blade down.\n\n\"The table''s good work. Nothing on it needs eating yet.\"
+      I nudge the bread''s edge with one knuckle, weighing nothing, just wanting to
+      know if it gives. \"Sit, all of you \u2014 the chairs will hold.\"\n\ncontinue:
+      instes in 3 s"]'
+    is_checkpoint: false
+    time: 706.8509
+- description:
+    time: 706.6889
+    value: 'instes''s check-in 166: instes takes in the surroundings and may act.'
+- event_state:
+    time: 706.851
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_167:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 3.0
+    start_time: 706.8509
+- outcome:
+    progress: complete
+    value: 'World 709.851 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 706.8509
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the trowel down flat on the table''s edge and take my chair
+      on the south side, and let the lime band show at my cuffs as I fold my arms.\n\nDolris
+      can weigh what she likes; I''m more curious how quickly it gets eaten."]'
+    is_checkpoint: false
+    time: 709.8509
+- description:
+    time: 706.8509
+    value: 'instes''s check-in 167: instes takes in the surroundings and may act.'
+- event_state:
+    time: 709.851
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_168:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: true
+- event:
+    duration: 0.193
+    start_time: 708.3802000000001
+- outcome:
+    progress: complete
+    value: 'World 708.573 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 708.3802000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay in my place at the table, trowel resting flat on my knee, and
+      let my eyes go from Dolris''s balance to the bread and back.\n\n\"Nothing eaten
+      yet, so no insult taken,\" I say, still finishing my last line. \"Weigh all
+      you like.\"\n\ncontinue: instes in 3.0 s"]'
+    is_checkpoint: false
+    time: 708.5732
+- description:
+    time: 708.3802000000001
+    value: 'instes''s check-in 168: instes takes in the surroundings and may act.'
+- event_state:
+    time: 708.573
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+instes_check_in_169:
+- event:
+    duration: 3.0
+    start_time: 708.5732
+- event_state:
+    time: 708.5732
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.5732
+    value: 'instes''s check-in 169: instes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
     wake: true
 instes_check_in_17:
 - object:
@@ -31437,6 +32476,273 @@ instes_check_in_17:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_170:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.1588
+    start_time: 712.6084
+- outcome:
+    progress: complete
+    value: 'World 712.767 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 712.6084
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set both hands flat on the table and look down its edge, then across
+      at the chair the world soul keeps as an avatar.\n\n\"A table holds up more than
+      a fight does \u2014 and every join in it can be redone.\"\n\ncontinue: instes
+      in 2.2 s"]'
+    is_checkpoint: false
+    time: 712.7672
+- description:
+    time: 712.6084
+    value: 'instes''s check-in 170: instes takes in the surroundings and may act.'
+- event_state:
+    time: 712.767
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_171:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 2.2
+    start_time: 712.7672
+- outcome:
+    progress: complete
+    value: 'World 714.967 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- event_state:
+    time: 712.7672
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand and set it flat on the table''s
+      edge, then take my seat on the south side.\n\ncontinue: instes in 4.7 s"]'
+    is_checkpoint: false
+    time: 714.9672
+- description:
+    time: 712.7672
+    value: 'instes''s check-in 171: instes takes in the surroundings and may act.'
+- event_state:
+    time: 714.967
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_172:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 4.7
+    start_time: 714.9672
+- outcome:
+    progress: complete
+    value: 'World 719.667 s: in the chair at the table. Their own choice, carried
+      out: I take my seat on the south side of the table and set the trowel down beside
+      my plate, flat, where it can be picked up again. I look over the spread — bread,
+      fruit, tea — and then at the table''s edge nearest me. The bread can be weighed.
+      But a table is a joint like any other: cut, fitted, pegged. It will want redoing
+      in a season or two, and I''ll do the redoing. I turn a little toward Dolris.
+      Let me know what the loaf comes to, and I''ll see it fed back into something
+      that holds.'
+- event_state:
+    time: 714.9672
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my seat on the south side of the table and set the trowel down
+      beside my plate, flat, where it can be picked up again. I look over the spread
+      \u2014 bread, fruit, tea \u2014 and then at the table''s edge nearest me.\n\n\"The
+      bread can be weighed. But a table is a joint like any other: cut, fitted, pegged.
+      It will want redoing in a season or two, and I''ll do the redoing.\" I turn
+      a little toward Dolris. \"Let me know what the loaf comes to, and I''ll see
+      it fed back into something that holds.\"\n\ncontinue: instes in 4.2 s"]'
+    is_checkpoint: false
+    time: 719.6672000000001
+- description:
+    time: 714.9672
+    value: 'instes''s check-in 172: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.667
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_173:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.2302
+    start_time: 715.1093999999999
+- outcome:
+    progress: complete
+    value: 'World 715.34 s: still walking, a few steps from the chair kept for them,
+      and goes on to it.'
+- pending_resolution:
+    answers: '["I keep walking the last few steps to the south side of the table,
+      trowel hanging easy in my right hand, and look at the chair kept for me.\n\ncontinue:
+      instes in 1.9 s"]'
+    is_checkpoint: false
+    time: 715.3395999999999
+- event_state:
+    time: 715.1093999999999
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking, the trowel loose in my hand. \"A seat at a table is
+      its own kind of join \u2014 and a join can be redone.\"\n\ncontinue: instes
+      in 4.3 s"]'
+    is_checkpoint: false
+    time: 715.3395999999999
+- description:
+    time: 715.1093999999999
+    value: 'instes''s check-in 173: instes takes in the surroundings and may act.'
+- event_state:
+    time: 715.34
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_174:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 4.3
+    start_time: 715.3395999999999
+- outcome:
+    progress: complete
+    value: 'World 719.64 s: in the chair at the table. Their own choice, carried out:
+      I settle onto the south chair and set the trowel flat across my knees, the way
+      a mason sets a tool down at the end of a course.'
+- event_state:
+    time: 715.3395999999999
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I settle onto the south chair and set the trowel flat across my knees,
+      the way a mason sets a tool down at the end of a course.\n\ncontinue: instes
+      in 4.3 s"]'
+    is_checkpoint: false
+    time: 719.6395999999999
+- description:
+    time: 715.3395999999999
+    value: 'instes''s check-in 174: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.64
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_175:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 2.4
+    start_time: 717.2735
+- outcome:
+    progress: complete
+    value: 'World 719.673 s: in the chair at the table. Their own choice, carried
+      out: I set the trowel down flat on the table beside my cup, and my hands stay
+      loose on the wood.'
+- event_state:
+    time: 717.2735
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the trowel down flat on the table beside my cup, and my hands
+      stay loose on the wood.\n\ncontinue: instes in 4.2 s"]'
+    is_checkpoint: false
+    time: 719.6735
+- description:
+    time: 717.2735
+    value: 'instes''s check-in 175: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.673
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_176:
+- event:
+    duration: 4.3
+    start_time: 719.6395999999999
+- object:
+    type: event
+- description:
+    time: 719.6395999999999
+    value: 'instes''s check-in 176: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.6395999999999
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_177:
+- event:
+    duration: 4.2
+    start_time: 719.6672000000001
+- event_state:
+    time: 719.6672000000001
+    value: planned
+- object:
+    type: event
+- description:
+    time: 719.6672000000001
+    value: 'instes''s check-in 177: instes takes in the surroundings and may act.'
+- event_state:
+    time: 720.0
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_178:
+- event:
+    duration: 4.2
+    start_time: 719.6735
+- event_state:
+    time: 719.6735
+    value: planned
+- object:
+    type: event
+- description:
+    time: 719.6735
+    value: 'instes''s check-in 178: instes takes in the surroundings and may act.'
+- event_state:
+    time: 720.0
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_18:
 - object:
     type: event
@@ -36207,12 +37513,22 @@ instes_walk_to_table_1:
 instes_walk_to_table_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 706.6889 s: Instes is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 706.6889
 - event:
     duration: 15.667
     start_time: 691.0219
 - event_state:
     time: 691.0219
     value: planned
+- event_state:
+    time: 706.6889
+    value: complete
 - involved_entity: instes
 - description:
     time: 691.0219
@@ -36221,12 +37537,22 @@ instes_walk_to_table_2:
 instes_walk_to_table_3:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 712.6084 s: Instes is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 712.6084
 - event:
     duration: 5.9195
     start_time: 706.6889
 - event_state:
     time: 706.6889
     value: planned
+- event_state:
+    time: 712.6084
+    value: complete
 - involved_entity: instes
 - description:
     time: 706.6889
@@ -36235,12 +37561,22 @@ instes_walk_to_table_3:
 instes_walk_to_table_4:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 715.1094 s: Instes is on the way to the table.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 715.1093999999999
 - event:
     duration: 2.501
     start_time: 712.6084
 - event_state:
     time: 712.6084
     value: planned
+- event_state:
+    time: 715.1094
+    value: complete
 - involved_entity: instes
 - description:
     time: 712.6084
@@ -36249,12 +37585,23 @@ instes_walk_to_table_4:
 instes_walk_to_table_5:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 717.2247 s: Instes reaches the round table and sits down in the
+      chair kept for them.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 717.2247000000001
 - event:
     duration: 2.1153
     start_time: 715.1094
 - event_state:
     time: 715.1094
     value: planned
+- event_state:
+    time: 717.2247
+    value: complete
 - involved_entity: instes
 - description:
     time: 715.1094
@@ -36283,6 +37630,45 @@ owzek:
     x: 9.0
     y: 1.875
     z: 0.0
+- position:
+    time: 0.0
+    x: -13.0
+    y: 6.0
+    z: 0.0
+- speech:
+    duration: 9.7778
+    heard_by: anhes dolris instes player world_soul
+    start_time: 721.5382
+    text: Then weigh it, Dolris, and I'll write what it comes to — a gift freely given
+      is a debt on the other side of the page, and I'd as soon have it entered before
+      it's eaten.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.1111
+    heard_by: anhes dolris instes player world_soul
+    start_time: 706.105
+    text: Straightened out after, and written down during. That is the usual order
+      of things, Anhes.
+    thread: main
+    type: chat
+- speech:
+    duration: 7.7778
+    heard_by: anhes dolris instes player world_soul
+    start_time: 731.326
+    text: Freely given and written down — the two sit well together. I'll take a cup
+      of the tea, and a page for Dolris's weight of the bread beside it.
+    thread: main
+    type: chat
+- speech:
+    duration: 10.2222
+    heard_by: anhes dolris instes player world_soul
+    start_time: 711.266
+    text: I'll sit. And while we do — every promise made on this ground today is in
+      the ledger already. What's said at this table I'll write down too, so nothing
+      owed gets lost in the talk.
+    thread: main
+    type: chat
 - played_by:
     time: 684.2996
     value: model
@@ -36291,10 +37677,15 @@ owzek:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 1.2
+    x: 0.0
+    y: -1.587
+    z: 0.736
 - position:
-    time: 0.0
-    x: -13.0
-    y: 6.0
+    time: 1.0
+    x: 0.0
+    y: 43.0
     z: 0.0
 - speech:
     duration: 5.1111
@@ -36429,9 +37820,9 @@ owzek:
     y: 39.91
     z: 0.45
 - velocity:
-    time: 1.2
+    time: 1.35
     x: 0.0
-    y: -1.587
+    y: -2.0
     z: 0.736
 - equipment:
     distance: 1.0
@@ -36441,14 +37832,14 @@ owzek:
     time: 1.0
     x: 0.0
     y: 43.0
-    z: 0.0
+    z: 1.0
 - position:
-    time: 1.0
+    time: 1.2
     x: 0.0
     y: 43.0
     z: 1.0
 - velocity:
-    time: 1.35
+    time: 1.5
     x: 0.0
     y: -2.0
     z: 0.736
@@ -36570,11 +37961,6 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 1.5
-    x: 0.0
-    y: -2.0
-    z: 0.736
-- velocity:
     time: 1.65
     x: 0.0
     y: -2.0
@@ -36584,12 +37970,12 @@ owzek:
     x: 0.0
     y: -2.0
     z: 0.736
-- magic_archetype: allsides_archetype_sensor
-- position:
-    time: 1.2
+- velocity:
+    time: 1.95
     x: 0.0
-    y: 43.0
-    z: 1.0
+    y: -2.0
+    z: 0.736
+- magic_archetype: allsides_archetype_sensor
 - position:
     time: 1.35
     x: 0.0
@@ -36599,6 +37985,11 @@ owzek:
     time: 1.5
     x: 0.0
     y: 42.462
+    z: 1.0
+- position:
+    time: 1.65
+    x: 0.0
+    y: 42.162
     z: 1.0
 - speech:
     heard_by: player anhes dolris instes
@@ -36610,7 +38001,7 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 1.95
+    time: 2.1
     x: 0.0
     y: -2.0
     z: 0.736
@@ -36622,12 +38013,12 @@ owzek:
     thread: main
     type: chat
 - velocity:
-    time: 2.1
+    time: 2.25
     x: 0.0
     y: -2.0
     z: 0.736
 - velocity:
-    time: 2.25
+    time: 2.4
     x: 0.0
     y: -2.0
     z: 0.736
@@ -36687,11 +38078,6 @@ owzek:
       they pass.
     time: 322.4958
 - position:
-    time: 1.65
-    x: 0.0
-    y: 42.162
-    z: 1.0
-- position:
     time: 1.8
     x: 0.0
     y: 41.862
@@ -36710,6 +38096,11 @@ owzek:
     time: 2.25
     x: 0.0
     y: 40.962
+    z: 1.0
+- position:
+    time: 2.4
+    x: 0.0
+    y: 40.662
     z: 1.0
 - speech:
     duration: 2.0
@@ -36730,11 +38121,6 @@ owzek:
     assigned yet. The name is a blend of two random tokenizer words: owing and verzek
     (Dutch, "to insure").'
 - velocity:
-    time: 2.4
-    x: 0.0
-    y: -2.0
-    z: 0.736
-- velocity:
     time: 2.55
     x: 0.0
     y: -2.0
@@ -36753,6 +38139,11 @@ owzek:
     time: 3.8
     x: 0.0
     y: 0.61
+    z: 0.0
+- velocity:
+    time: 3.817
+    x: 0.0
+    y: 0.0
     z: 0.0
 - quirk:
     kind: grudge
@@ -37088,11 +38479,6 @@ owzek:
 - object:
     type: god
 - position:
-    time: 2.4
-    x: 0.0
-    y: 40.662
-    z: 1.0
-- position:
     time: 2.55
     x: 0.0
     y: 40.362
@@ -37132,6 +38518,11 @@ owzek:
     x: 0.0
     y: 39.513
     z: 1.002
+- position:
+    time: 4.9
+    x: 0.0
+    y: 39.51
+    z: 1.0
 - spatial_configuration:
     com_x: '0.0'
     com_y: '43.0'
@@ -37493,10 +38884,10 @@ owzek:
       .......sstssss......'
     time: 2.0
 - velocity:
-    time: 3.817
+    time: 4.6
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: -1.86
+    z: 0.736
 - collision:
     body_part: belly
     damage: 112.2
@@ -37587,14 +38978,14 @@ owzek:
       and I stand behind it. Dolris has hung a blank tag on it and Anhes has tied
       his thread to it. Whoever is owed, I stand behind it: the oldest Tower too.'
 - position:
-    time: 4.9
+    time: 5.2
     x: 0.0
     y: 39.51
     z: 1.0
 - position:
-    time: 5.2
+    time: 5.35
     x: 0.0
-    y: 39.51
+    y: 39.5863
     z: 1.0
 - sexual_orientation:
     time: 0.0
@@ -37827,11 +39218,6 @@ owzek:
       .........sssss......'
     time: 3.0
 - velocity:
-    time: 4.6
-    x: 0.0
-    y: -1.86
-    z: 0.736
-- velocity:
     time: 4.75
     x: 0.0
     y: -1.86
@@ -37855,6 +39241,11 @@ owzek:
     time: 5.35
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 5.3731
+    x: 0.0
+    y: 0.5383
     z: 0.0
 - character_energy:
     binding: 1369.05
@@ -37916,11 +39307,6 @@ owzek:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 0.0
 - position:
-    time: 5.35
-    x: 0.0
-    y: 39.5863
-    z: 1.0
-- position:
     time: 5.3731
     x: 0.0
     y: 39.5863
@@ -37930,13 +39316,18 @@ owzek:
     x: 0.0
     y: 39.589
     z: 1.0
+- position:
+    time: 5.6001
+    x: 0.0
+    y: 39.5891
+    z: 1.0001
 - sprite:
     palette: k=#111111
     pixels: ..k.. .kkk. k.k.k ..k.. .k.k.
 - velocity:
-    time: 5.3731
+    time: 5.3831
     x: 0.0
-    y: 0.5383
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1219.65
@@ -37977,20 +39368,15 @@ owzek:
 - memory:
     content: My name is Owzek, from owing and verzek.
 - position:
-    time: 5.6001
-    x: 0.0
-    y: 39.5891
-    z: 1.0001
-- position:
     time: 5.75
     x: 0.0
     y: 39.6977
     z: 1.0
-- velocity:
-    time: 5.3831
+- position:
+    time: 124.7168
     x: 0.0
-    y: 0.0
-    z: 0.0
+    y: 39.6977
+    z: 1.0
 - velocity:
     time: 5.6001
     x: 0.0
@@ -38000,6 +39386,11 @@ owzek:
     time: 5.75
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 124.7168
+    x: -0.4139
+    y: -1.3374
     z: 0.0
 - collision:
     body_part: foot
@@ -38036,11 +39427,6 @@ owzek:
 
       '
 - position:
-    time: 124.7168
-    x: 0.0
-    y: 39.6977
-    z: 1.0
-- position:
     time: 147.6697
     x: -9.5
     y: 9.0
@@ -38050,15 +39436,20 @@ owzek:
     x: -9.5
     y: -9.0
     z: 1.0
-- velocity:
-    time: 124.7168
-    x: -0.4139
-    y: -1.3374
-    z: 0.0
+- position:
+    time: 203.1095
+    x: 0.0
+    y: 39.6977
+    z: 1.0
 - velocity:
     time: 147.6697
     x: 0.0
     y: -0.9
+    z: 0.0
+- velocity:
+    time: 167.6697
+    x: 0.2681
+    y: 1.3741
     z: 0.0
 - collision:
     body_part: face
@@ -38094,15 +39485,10 @@ owzek:
     meaning: being in debt
     word: owing
 - position:
-    time: 203.1095
+    time: 203.1098
     x: 0.0
     y: 39.6977
     z: 1.0
-- velocity:
-    time: 167.6697
-    x: 0.2681
-    y: 1.3741
-    z: 0.0
 - velocity:
     time: 203.1095
     x: 0.0
@@ -38112,6 +39498,11 @@ owzek:
     time: 203.1098
     x: -0.3151
     y: -1.3641
+    z: 0.0
+- velocity:
+    time: 217.5501
+    x: -0.1911
+    y: -1.3869
     z: 0.0
 - collision:
     body_part: foot
@@ -38139,18 +39530,18 @@ owzek:
     meaning: fragment of verzekeren, "to insure"
     word: verzek
 - position:
-    time: 203.1098
-    x: 0.0
-    y: 39.6977
-    z: 1.0
-- velocity:
     time: 217.5501
-    x: -0.1911
-    y: -1.3869
-    z: 0.0
+    x: -4.55
+    y: 20.0
+    z: 1.0
 - velocity:
     time: 230.2403
     x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 264.4231
+    x: 1.4
     y: 0.0
     z: 0.0
 - character_energy:
@@ -38162,32 +39553,13 @@ owzek:
     store: 300.0
     time: 6.0
 - position:
-    time: 217.5501
-    x: -4.55
-    y: 20.0
-    z: 1.0
-- position:
     time: 230.2403
     x: -6.975
     y: 2.4
     z: 1.0
-- velocity:
-    time: 264.4231
-    x: 1.4
-    y: 0.0
-    z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 300.0
-    time: 6.2
 - position:
     time: 264.4231
     x: -6.975
-    y: 2.4
-    z: 1.0
-- position:
-    time: 264.6355
-    x: -6.6778
     y: 2.4
     z: 1.0
 - velocity:
@@ -38195,25 +39567,25 @@ owzek:
     x: 0.0068
     y: 1.4
     z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 6.2
+- position:
+    time: 264.6355
+    x: -6.6778
+    y: 2.4
+    z: 1.0
+- position:
+    time: 289.5872
+    x: 0.5
+    y: 32.5
+    z: 1.0
 - velocity:
     time: 289.5872
     x: 0.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1112.02
-    store: 290.0
-    time: 6.2001
-- position:
-    time: 289.5872
-    x: 0.5
-    y: 32.5
-    z: 1.0
-- position:
-    time: 295.6268
-    x: 0.5
-    y: 32.5
-    z: 1.0
 - velocity:
     time: 295.6268
     x: 0.0
@@ -38221,8 +39593,13 @@ owzek:
     z: 0.0
 - character_energy:
     binding: 1112.02
-    store: 300.0
-    time: 6.2112
+    store: 290.0
+    time: 6.2001
+- position:
+    time: 295.6268
+    x: 0.5
+    y: 32.5
+    z: 1.0
 - position:
     time: 296.0419
     x: 0.5
@@ -38233,20 +39610,20 @@ owzek:
     x: 0.0
     y: -1.4
     z: 0.0
-- velocity:
-    time: 296.5419
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 7.4
+    time: 6.2112
 - position:
     time: 296.5419
     x: 0.5
     y: 31.1
     z: 1.0
+- velocity:
+    time: 296.5419
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - velocity:
     time: 335.2504
     x: 0.0
@@ -38255,7 +39632,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 9.1779
+    time: 7.4
 - position:
     time: 337.0932
     x: 0.5
@@ -38269,7 +39646,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 15.4001
+    time: 9.1779
 - position:
     time: 369.0
     x: -8.2
@@ -38283,7 +39660,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 17.6223
+    time: 15.4001
 - position:
     time: 479.0
     x: 0.5
@@ -38297,7 +39674,7 @@ owzek:
 - character_energy:
     binding: 1112.02
     store: 300.0
-    time: 18.5112
+    time: 17.6223
 - position:
     time: 622.9924
     x: 0.5
@@ -38307,6 +39684,20 @@ owzek:
     time: 479.0
     x: 0.0
     y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 1112.02
+    store: 300.0
+    time: 18.5112
+- position:
+    time: 624.0638
+    x: 0.5
+    y: 29.6
+    z: 1.0
+- velocity:
+    time: 622.9924
+    x: 0.0
+    y: -1.4
     z: 0.0
 - collision:
     body_part: chest
@@ -38322,16 +39713,16 @@ owzek:
     store: 300.0
     time: 23.4001
 - velocity:
-    time: 622.9924
+    time: 624.0638
     x: 0.0
-    y: -1.4
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
     time: 23.6
 - position:
-    time: 624.0638
+    time: 684.5035
     x: 0.5
     y: 29.6
     z: 1.0
@@ -38340,27 +39731,27 @@ owzek:
     store: 290.0
     time: 23.6001
 - velocity:
-    time: 624.0638
-    x: 0.0
-    y: 0.0
+    time: 684.5035
+    x: 0.263
+    y: -1.3751
     z: 0.0
 - character_energy:
     binding: 1112.02
     store: 300.0
     time: 23.6112
 - position:
-    time: 684.5035
-    x: 0.5
-    y: 29.6
+    time: 706.1751
+    x: 6.2
+    y: -0.2
     z: 1.0
 - character_energy:
     binding: 1112.02
     store: 300.0
     time: 28.7112
 - velocity:
-    time: 684.5035
-    x: 0.263
-    y: -1.3751
+    time: 706.1751
+    x: 0.0
+    y: 0.0
     z: 0.0
 - character_energy:
     binding: 1112.02
@@ -40609,17 +42000,249 @@ owzek_check_in_151:
     value: complete
 - involved_entity: owzek
 owzek_check_in_152:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 21.72
     start_time: 684.5034999999999
+- outcome:
+    progress: complete
+    value: 'World 706.223 s: in the chair at the table. Their own choice, carried
+      out: I take my seat on the north side, setting the red ledger down flat before
+      me, and let my chain settle against the table''s edge. I look toward the player
+      across the tea.'
+- event_state:
+    time: 684.5034999999999
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I take my seat on the north side, setting the red ledger down flat
+      before me, and let my chain settle against the table''s edge. I look toward
+      the player across the tea.\n\ncontinue: owzek in 5.0 s"]'
+    is_checkpoint: false
+    time: 706.2235
 - description:
     time: 684.5034999999999
     value: 'owzek''s check-in 152: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 684.5034999999999
+    time: 706.223
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_153:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: true
+- event:
+    duration: 0.2131
+    start_time: 705.8923
+- outcome:
+    progress: complete
+    value: 'World 706.105 s: in the chair at the table. Their own choice, carried
+      out: I keep walking toward the table, the ledger tucked under my left arm, the
+      stylus in my right hand. Straightened out after, and written down during. That
+      is the usual order of things, Anhes.'
+- event_state:
+    time: 705.8923
     value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking toward the table, the ledger tucked under my left arm,
+      the stylus in my right hand.\n\n\"Straightened out after, and written down during.
+      That is the usual order of things, Anhes.\"\n\ncontinue: owzek"]'
+    is_checkpoint: false
+    time: 706.1054
+- description:
+    time: 705.8923
+    value: 'owzek''s check-in 153: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 706.105
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+owzek_check_in_154:
+- check_in_attention:
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    seen: true
+- event:
+    duration: 0.2033
+    start_time: 706.1054
+- event_state:
+    time: 706.1054
+    value: planned
+- object:
+    type: event
+- description:
+    time: 706.1054
+    value: 'owzek''s check-in 154: owzek takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: owzek carries on; nothing new reached them.
+- event_state:
+    time: 706.3087
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_155:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
+- event:
+    duration: 5.0
+    start_time: 706.2235
+- outcome:
+    progress: complete
+    value: 'World 711.223 s: in the chair at the table. Their own choice, carried
+      out: I set the ledger down on the table, squared it, and drew up the north-side
+      chair. Freely given and written down — the two sit well together. I''ll take
+      a cup of the tea, and a page for Dolris''s weight of the bread beside it.'
+- event_state:
+    time: 706.2235
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the ledger down on the table, squared it, and drew up the north-side
+      chair.\n\n\"Freely given and written down \u2014 the two sit well together.
+      I''ll take a cup of the tea, and a page for Dolris''s weight of the bread beside
+      it.\""]'
+    is_checkpoint: false
+    time: 711.2235
+- description:
+    time: 706.2235
+    value: 'owzek''s check-in 155: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 711.223
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_156:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: true
+- event:
+    duration: 0.2018
+    start_time: 706.851
+- outcome:
+    progress: complete
+    value: 'World 707.053 s: in the chair at the table. Their own choice, carried
+      out: I take my seat at the table, setting the red ledger down square in front
+      of me, and let my chain settle against the tunic. I''ll sit. And while we do
+      — every promise made on this ground today is in the ledger already. What''s
+      said at this table I''ll write down too, so nothing owed gets lost in the talk.'
+- event_state:
+    time: 706.8509
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my seat at the table, setting the red ledger down square in
+      front of me, and let my chain settle against the tunic.\n\n\"I''ll sit. And
+      while we do \u2014 every promise made on this ground today is in the ledger
+      already. What''s said at this table I''ll write down too, so nothing owed gets
+      lost in the talk.\"\n\ncontinue: owzek in 4.2 s"]'
+    is_checkpoint: false
+    time: 707.0528
+- description:
+    time: 706.8509
+    value: 'owzek''s check-in 156: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 707.053
+    value: complete
+- involved_entity: owzek
+owzek_check_in_157:
+- event:
+    duration: 4.2
+    start_time: 707.0528
+- event_state:
+    time: 707.0528
+    value: planned
+- object:
+    type: event
+- description:
+    time: 707.0528
+    value: 'owzek''s check-in 157: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_158:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: true
+- event:
+    duration: 0.1677
+    start_time: 708.3802000000001
+- outcome:
+    progress: complete
+    value: 'World 708.548 s: in the chair at the table. Their own choice, carried
+      out: I set the red ledger down on the table''s edge, open, and draw one stool
+      closer with my foot. Then weigh it, Dolris, and I''ll write what it comes to
+      — a gift freely given is a debt on the other side of the page, and I''d as soon
+      have it entered before it''s eaten.'
+- pending_resolution:
+    answers: '["I take my seat on the north side, the red ledger set square before
+      me on the table and my brass stylus laid across its cover.\n\n\"Then weigh it,
+      Dolris. I will enter the bread''s worth in the ledger beside it \u2014 but note
+      it owed freely, not owed back.\"\n\ncontinue: owzek in 2.7 s"]'
+    is_checkpoint: false
+    time: 708.5479
+- event_state:
+    time: 708.3802000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set the red ledger down on the table''s edge, open, and draw one
+      stool closer with my foot.\n\n\"Then weigh it, Dolris, and I''ll write what
+      it comes to \u2014 a gift freely given is a debt on the other side of the page,
+      and I''d as soon have it entered before it''s eaten.\"\n\ncontinue: owzek in
+      2.7 s"]'
+    is_checkpoint: false
+    time: 708.5479
+- description:
+    time: 708.3802000000001
+    value: 'owzek''s check-in 158: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 708.548
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+owzek_check_in_159:
+- event:
+    duration: 2.7
+    start_time: 708.5479
+- event_state:
+    time: 708.5479
+    value: planned
+- object:
+    type: event
+- description:
+    time: 708.5479
+    value: 'owzek''s check-in 159: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -47569,12 +49192,23 @@ owzek_strongbox:
 owzek_walk_to_table_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 706.1751 s: Owzek reaches the round table and sits down in the chair
+      kept for them.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 706.1751
 - event:
     duration: 21.6716
     start_time: 684.5035
 - event_state:
     time: 684.5035
     value: planned
+- event_state:
+    time: 706.1751
+    value: complete
 - involved_entity: owzek
 - description:
     time: 684.5035
@@ -52936,6 +54570,10 @@ player_check_in_139:
 - event:
     duration: 38.0
     start_time: 684.5435
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 722.5435
 - object:
     type: event
 - description:
@@ -59629,52 +61267,96 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 712.7672
 - world_clock: 640.5070999999999
+- world_clock: 719.6672000000001
+- world_clock: 708.6138000000001
+- world_clock: 711.5097
 - world_clock: 640.4368000000001
+- world_clock: 709.9467999999999
 - world_clock: 673.1208999999999
 - world_clock: 640.0898
 - world_clock: 640.6989000000001
 - world_clock: 691.0219
 - world_clock: 684.5034999999999
+- world_clock: 706.1751
 - world_clock: 639.5345
 - world_clock: 661.9104
+- world_clock: 706.354
 - world_clock: 640.2704
+- world_clock: 708.3931
+- world_clock: 705.8923
 - world_clock: 684.2995999999999
 - world_clock: 640.3477
+- world_clock: 701.2034
 - world_clock: 640.2351
+- world_clock: 712.6084
 - world_clock: 640.3993
 - world_clock: 639.3877
+- world_clock: 705.8456
 - world_clock: 640.3113999999999
+- world_clock: 706.5411
+- world_clock: 709.8509
+- world_clock: 721.7821
 - world_clock: 639.4621999999999
 - world_clock: 639.7524
+- world_clock: 709.8995
 - world_clock: 639.2871
+- world_clock: 708.3802000000001
+- world_clock: 707.0931
 - world_clock: 640.4820000000001
 - world_clock: 673.0536999999999
+- world_clock: 700.9949
 - world_clock: 639.231
 - world_clock: 639.8256
+- world_clock: 717.2735
 - world_clock: 640.4993000000001
 - world_clock: 639.1084
+- world_clock: 708.5479
 - world_clock: 640.7044
 - world_clock: 640.2885
 - world_clock: 640.6455000000001
+- world_clock: 722.5435
 - world_clock: 640.0935
+- world_clock: 707.0528
 - world_clock: 642.2143
+- world_clock: 708.5830000000001
+- world_clock: 719.6735
+- world_clock: 706.7802
 - world_clock: 639.904
 - world_clock: 639.1603
+- world_clock: 706.1054
 - world_clock: 684.4567999999999
+- world_clock: 706.8509
+- world_clock: 711.2235
+- world_clock: 691.4235
 - world_clock: 640.204
+- world_clock: 715.3395999999999
 - world_clock: 684.4522999999999
 - world_clock: 691.1781
+- world_clock: 717.2247000000001
 - world_clock: 640.2698
+- world_clock: 694.8235
 - world_clock: 640.217
+- world_clock: 706.3087
+- world_clock: 719.6395999999999
+- world_clock: 716.6468
+- world_clock: 708.7807000000001
 - world_clock: 673.9223
 - world_clock: 639.1063
 - world_clock: 640.5771
+- world_clock: 707.0235
 - world_clock: 639.3125
 - world_clock: 684.5435
+- world_clock: 708.5732
+- world_clock: 715.1093999999999
+- world_clock: 710.3342
 - world_clock: 640.2904
 - world_clock: 673.8551
+- world_clock: 706.6889
+- world_clock: 714.9672
 - world_clock: 640.2697999999999
+- world_clock: 706.2235
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213

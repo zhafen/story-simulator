@@ -16,7 +16,7 @@ as needed.
 Components
 ----------
 - how: How does the story move forward, one happening at a time?
-- option_how_allowed: true
+- asks_own_how: true
 - how_parent: story_sim_event_driven_simulation
 """
 

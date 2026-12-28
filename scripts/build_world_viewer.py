@@ -270,7 +270,8 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     w, s, e, n = fp
     if kind == "tablet" and "sprite" in comps:  # one with its own picture: that is its south face
         x, y = plan.X(w), plan.Y(s, z0 + h)
-        return plan.box(fp, z0, h, STONE[2], STONE[3])[1:] + [
+        rock = sorted(comps["sprite"]["palette"].split())[0].split("=")[1]
+        return plan.box(fp, z0, h, rock, rock)[1:] + [
             {"img": png_uri(sprite_image(comps["sprite"])), "x": round(x, 1), "y": round(y, 1), "iw": round(plan.X(e) - x, 1), "ih": round(plan.Y(s, z0) - y, 1)}]
     if kind == "tablet":  # the great tablet: its south face, an engraved frame, and its top
         out = plan.box(fp, z0, h, STONE[2], STONE[3])

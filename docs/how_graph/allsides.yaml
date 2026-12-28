@@ -184,7 +184,8 @@ story_sim_light_color:
     - how_parent: story_sim_light
     - question:
           value: Which colour is the light?
-          status: open
+          answer: The World Viewer's colours, one for each large region.
+          status: answered
 
 story_sim_light_color_daylight:
     - description: >
@@ -218,6 +219,9 @@ story_sim_light_color_palette:
     - description: World Viewer colours, bright ones of Apollo, the palette its sprites are drawn in.
     - solution:
           value: story_sim_light_color
+          selected: true
+          date: '2026-12-28'
+          note: Picked by the user, on a larger scale (story_sim_light_color_palette_regions).
     - pro: Matches the World Viewer, so the world and its map look like one place.
     - how_parent: story_sim_light_color
 
@@ -240,6 +244,21 @@ story_sim_light_color_palette_single:
           value: story_sim_light_color_palette_use
     - pro: Calm, and the whole place takes on one mood.
     - con: The colour tells no two places apart.
+    - how_parent: story_sim_light_color_palette_use
+
+story_sim_light_color_palette_regions:
+    - description: >
+          The seven brightest colours spread out on a large scale: all spots of one region share a colour, and the next region has
+          another. Around Shore city they are cream (#e7d5b3), out to about 33 km. The regions' size (66 km) is a first guess.
+    - solution:
+          value: story_sim_light_color_palette_use
+          selected: true
+          date: '2026-12-28'
+          note: Picked by the user, with cream around Shore city.
+    - pro: Each place has one calm mood, and the colour still tells far places apart.
+    - citation:
+          title: Shore city in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
     - how_parent: story_sim_light_color_palette_use
 
 story_sim_light_color_dark:
@@ -417,6 +436,9 @@ story_sim_rock_limestone:
           Limestone: pale grey to cream, laid down in water and dissolved by it into caves, arches and columns.
     - solution:
           value: story_sim_world_constitution
+          selected: true
+          date: '2026-12-28'
+          note: Picked by the user, for the moment, from the renders.
     - pro: Water carves it into the arches, hollows and pillars this ground already has.
     - pro: Pale, so it passes on much of the light that reaches it.
     - pro: Fine-grained and soft to cut, a common building stone.
@@ -438,9 +460,8 @@ story_sim_rock_granite:
           Granite: speckled light grey to pink, with grains that show, cooled slowly deep down, and worn into rounded domes and boulders.
     - solution:
           value: story_sim_world_constitution
-          selected: true
           date: '2026-12-28'
-          note: Picked by the user.
+          note: Picked by the user at first, then replaced by limestone.
     - pro: Weathers into the smooth, rounded shapes this ground already has.
     - pro: Strong enough for tall towers to stand on.
     - con: Rarely forms arches or caves.

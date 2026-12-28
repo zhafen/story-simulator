@@ -568,10 +568,48 @@ story_sim_rule_mortals_live_beyond_relere:
     - how: How do the places and people of the mortal world relate to the gods' home?
     - how_parent: story_sim_allsides_home
 
+story_sim_allsides_people:
+    - description: The gods and the settlers of Allsides.
+    - how: How are the people of the first world made and motivated?
+    - how_parent: story_sim_allsides
+
+story_sim_allsides_drives:
+    - description: What the settlers of Allsides set out to do. In any world NPCs are motivated by completing tasks (story_sim_npc_tasks); this is which tasks Allsides gives.
+    - how: How are the settlers of the first world motivated?
+    - how_parent: story_sim_allsides_people
+
+story_sim_agenda_home:
+    - description: >
+          The task of creating a home, for the settler and for a player character. What a home means is partly up to the settler. The
+          first settler gets it from a tablet hewn out of the rock near them (shore_tablet in data/shore), whose engraved letters
+          glow a soft green and say only "Build homes." The rest is theirs to figure out.
+    - solution:
+          value: story_sim_allsides_drives
+          selected: true
+          date: '2026-12-28'
+          note: Given by the user, for Allsides only.
+    - how_parent: story_sim_allsides_drives
+
+story_sim_home_meaning:
+    - description: What makes a place a home, and so what the settler sets out to make. Open.
+    - how: How is a home defined?
+    - how_parent: story_sim_agenda_home
+    - question:
+          value: How do you define a home?
+          status: open
+
+story_sim_home_meaning_by_ai:
+    - description: The AI playing the settler interprets what a home is. Coming up with an identity is part of that, and is the AI's responsibility.
+    - how: How does an AI define a home?
+    - how_parent: story_sim_home_meaning
+    - question:
+          value: How does an AI define a home?
+          status: open
+
 story_sim_allsides_gods:
     - description: The four gods, their looks and music, and the world soul who runs the world.
     - how: How are the gods made?
-    - how_parent: story_sim_allsides
+    - how_parent: story_sim_allsides_people
 
 story_sim_rule_personality_from_namesake:
     - description: >

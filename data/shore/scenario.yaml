@@ -1,5 +1,5 @@
 # The seed of the Shore world, at time 0: a bare piece of ground at the water's edge in the simulated
-# cosmic web, near the "Shore city" spot, and one stand-in person on it. Nothing has been built and nobody has acted yet.
+# cosmic web, near the "Shore city" spot, one stand-in person on it and an inscribed tablet near them. Nobody has acted yet.
 
 shore:
     - object:
@@ -312,6 +312,50 @@ settler:
     - character_energy:
         store: 600
         binding: 1500
+
+shore_tablet:
+- object:
+    type: tablet
+- description:
+    value: 'A tablet of speckled grey granite, hewn out of the rock and standing where it was
+      cut: 2 m wide, 2.2 m tall and 0.4 m thick, its south face smoothed, its edges left rough.
+      Letters are engraved in that face, and they glow a soft green. The inscription reads:
+      "Build homes." There is nothing else on it.'
+- sprite:
+    palette: a=#577277 b=#819796 c=#4a6067 d=#394a50 n=#a8ca58 p=#4f7a5a q=#5c8564 r=#46704f
+    pixels: |
+      ..aaaaaaaaacaacaaaaadaaaaaacaa..
+      .aaaaapppppaaaaarpppqaapppaaaaac
+      caaacapnnnppaabapnpnpaapnpaacaac
+      cbaaaarnppnppppppppnprppnpaaacac
+      cabaaapnnnppnppnpnpnppnnnpaaadac
+      caaaabpnppnpnppnpnpnpnppnpdaaaac
+      cacaaapnpqnrnprnpnpnpnqpnpabadac
+      cacaaapnppnpnppnpnpnpnppnpaaadac
+      ccaacapnnnrppnnnpnpnppnnnraaaaac
+      caaadaprpppappppppppppppppaadcac
+      capppaadbcaaaaaaaaaabaaaaaaaacac
+      capnpabaaaacaaaacaacaacaaaaaaaac
+      caqnpppappprppprppappppaprppaabc
+      carnnnpppnnppnnnnpppnnpppnnraacc
+      capnppnpnppnpnpnpnpnppnpnpppaaac
+      capnppnrnrpnrnpnpnpnnnnppnrpaadc
+      capnppnpnpqnpnpnpnrnppppppnpppac
+      capnppnppnnppnpnpnppnnnpnnppnpdc
+      cappppppppppprpppppppppqprpprpac
+      caacaaaaacaaaacaaaaaabaaaaaaaccc
+      caabaaaaaaadaaaaaacaabaaaaaaaaac
+      cbaacaaaaaaaaaaacaaaaaaaaaaaaaac
+- mass:
+    value: 4660.0
+- dimensions:
+    x: 2.0
+    y: 0.4
+    z: 2.2
+- position:
+    x: 3.0
+    y: -5.0
+    z: 0.0
 
 simulation_clock:
     - world_clock:

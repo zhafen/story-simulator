@@ -14407,14 +14407,22 @@ enemy_1_ball_1_flight_1:
     time: 637.957
     value: A steel ball of enemy_1's flies at the player's spot, (0, 37).
 enemy_1_ball_1_flight_2:
+- event_state:
+    time: 638.2365
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.2365
 - event:
     duration: 0.0295
     start_time: 638.207
-- event_state:
-    time: 638.207
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2365 s: the magic on the ball is spent. It flies on south, straight
+      and level at 65.2 m/s, and touches nobody.'
 - involved_entity: enemy_1
 - involved_entity: enemy_1_ball_1
 - description:
@@ -14470,14 +14478,18 @@ enemy_1_ball_2_flight_1:
     value: A steel ball of enemy_1's flies through (0.5, 36.5), beside the player,
       and on.
 enemy_1_ball_2_flight_2:
+- event_state:
+    time: 638.2374
+    value: complete
 - object:
     type: event
 - event:
     duration: 0.0304
     start_time: 638.207
-- event_state:
-    time: 638.207
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2374 s: the magic on the ball is spent. It flies on south, straight
+      and level at 65.2 m/s, and touches nobody.'
 - involved_entity: enemy_1
 - involved_entity: enemy_1_ball_2
 - description:
@@ -14555,6 +14567,21 @@ enemy_1_check_in_2:
 - involved_entity: enemy_1
 - check_in_attention:
     arrival: true
+    wake: true
+enemy_1_check_in_3:
+- event:
+    duration: 0.1678
+    start_time: 638.2365
+- object:
+    type: event
+- description:
+    time: 638.2365
+    value: 'enemy_1''s check-in 3: enemy_1 takes in the surroundings and may act.'
+- event_state:
+    time: 638.2365
+    value: planned
+- involved_entity: enemy_1
+- check_in_attention:
     wake: true
 enemy_1_stone_1:
 - dimensions:
@@ -14938,6 +14965,9 @@ enemy_2_ball_1_flight_1:
     time: 638.0006
     value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
 enemy_2_ball_1_flight_2:
+- event_state:
+    time: 638.2286
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -14947,9 +14977,10 @@ enemy_2_ball_1_flight_2:
 - event:
     duration: 0.0268
     start_time: 638.2018
-- event_state:
-    time: 638.2018
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2286 s: the magic on the ball is spent. It flies on south, straight
+      and level at 61.0 m/s, and touches nobody.'
 - involved_entity: enemy_2
 - involved_entity: enemy_2_ball_1
 - description:
@@ -15011,14 +15042,18 @@ enemy_2_ball_2_flight_1:
     time: 638.0006
     value: A steel ball of enemy_2's flies at the player's spot, (0, 37).
 enemy_2_ball_2_flight_2:
+- event_state:
+    time: 638.2286
+    value: complete
 - object:
     type: event
 - event:
     duration: 0.0268
     start_time: 638.2018
-- event_state:
-    time: 638.2018
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2286 s: the magic on the ball is spent. It flies on south, straight
+      and level at 61.0 m/s, and touches nobody.'
 - involved_entity: enemy_2
 - involved_entity: enemy_2_ball_2
 - description:
@@ -15092,6 +15127,21 @@ enemy_2_check_in_2:
       with up to 600 J."]'
     is_checkpoint: false
     time: 638.2017999999999
+- involved_entity: enemy_2
+- check_in_attention:
+    wake: true
+enemy_2_check_in_3:
+- event:
+    duration: 0.2432
+    start_time: 638.2286
+- object:
+    type: event
+- description:
+    time: 638.2286
+    value: 'enemy_2''s check-in 3: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 638.2286
+    value: planned
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true
@@ -15473,14 +15523,18 @@ enemy_3_ball_1_flight_1:
     time: 637.971
     value: A steel ball of enemy_3's flies at the player's spot, (0, 37).
 enemy_3_ball_1_flight_2:
+- event_state:
+    time: 638.2374
+    value: complete
 - object:
     type: event
 - event:
     duration: 0.0373
     start_time: 638.2001
-- event_state:
-    time: 638.2001
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2374 s: the magic on the ball is spent. It flies on south, straight
+      and level at 58.9 m/s, and touches nobody.'
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_1
 - description:
@@ -15542,14 +15596,22 @@ enemy_3_ball_2_flight_1:
     time: 637.971
     value: A steel ball of enemy_3's flies at the player's spot, (0, 37).
 enemy_3_ball_2_flight_2:
+- event_state:
+    time: 638.2373
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 638.2373
 - event:
     duration: 0.0372
     start_time: 638.2001
-- event_state:
-    time: 638.2001
-    value: planned
+- outcome:
+    progress: complete
+    value: 'World 638.2373 s: the magic on the ball is spent. It flies on south, straight
+      and level at 58.9 m/s, and touches nobody.'
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - description:
@@ -38115,6 +38177,7 @@ simulation_clock:
 - world_clock: 555.1377
 - world_clock: 615.8307000000001
 - world_clock: 637.957
+- world_clock: 638.2373
 - world_clock: 555.0419
 - world_clock: 533.0554
 - world_clock: 494.212
@@ -38256,6 +38319,7 @@ simulation_clock:
 - world_clock: 616.275
 - world_clock: 622.5812000000001
 - world_clock: 637.7565
+- world_clock: 638.2365
 - world_clock: 490.4157
 - world_clock: 570.4743
 - world_clock: 579.4686000000002

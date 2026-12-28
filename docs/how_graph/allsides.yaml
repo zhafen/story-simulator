@@ -148,7 +148,7 @@ story_sim_light_placed:
 
 story_sim_light_from_spots:
     - description: >
-          Light comes from glowing spots at random places on the ground,
+          Light comes from glowing spots on the ground,
           bare or under water. The pattern can go from a few very bright
           spots to many broad, dim ones, with the same total light in each
           and as much as the voids give, so that only the pattern differs.
@@ -156,6 +156,38 @@ story_sim_light_from_spots:
           value: story_sim_light
           selected: true
     - how_parent: story_sim_light
+
+story_sim_light_spot_place:
+    - description: >
+          The renders of both gravity options glow with as much light as the voids give the region, brighter the further gravity is past
+          the threshold (on a log scale), in limestone with lit windows.
+    - how: How is the ground that glows chosen?
+    - citation:
+          title: Shore city in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_light_from_spots
+
+story_sim_light_spot_place_random:
+    - description: Places at random over all the ground, every piece of it equally likely.
+    - solution:
+          value: story_sim_light_spot_place
+    - how_parent: story_sim_light_spot_place
+
+story_sim_light_spot_place_gravity_high:
+    - description: >
+          Ground glows where gravity is stronger than on 95% of the whole box's ground, 9.2e-13 m/s^2 in the simulation.
+    - solution:
+          value: story_sim_light_spot_place
+    - pro: Around Shore city about a sixth of the ground glows, the bed of its lake included.
+    - how_parent: story_sim_light_spot_place
+
+story_sim_light_spot_place_gravity_low:
+    - description: >
+          Ground glows where gravity is weaker than on 95% of the whole box's ground, 6.5e-14 m/s^2 in the simulation.
+    - solution:
+          value: story_sim_light_spot_place
+    - con: Cities stand where gravity is strong, so their surroundings stay dark. The nearest glowing ground to Shore city is 24 km off.
+    - how_parent: story_sim_light_spot_place
 
 story_sim_light_spot_pattern:
     - description: The total light is the same in each and as much as the voids give, so only the pattern differs.

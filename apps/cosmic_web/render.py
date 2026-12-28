@@ -2,8 +2,9 @@
 
     python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH]
 
-LIGHTS is a list out of voids, few, middle, many, mixed, ground and placed, with commas between.
-The first five give off the same total light and are shown at the same exposure, so only the pattern differs.
+LIGHTS is a list out of voids, few, middle, many, mixed, ground, placed, gravity_high and gravity_low, with commas between.
+The last two light the ground itself, where gravity is strongest or weakest, with as much light as the voids give the region.
+The first five also give off the same total light and are shown at the same exposure, so only the pattern differs.
 The exposure is the voids' own; without voids in the list, it comes from their pictures already in OUT_DIR.
 
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
@@ -43,6 +44,7 @@ SIZE = (960, 540)
 # Glowing spots: how many over all the ground of the box, and how far each reaches, in Mpc/h
 SPOTS = {"few": (90, 0.10), "middle": (900, 0.18), "many": (9000, 0.30)}
 MIXES = {"mixed": ("few", "middle")}  # kinds of spots together: an equal part of the light and of its usual number of spots for each
+GRAVITY = {"gravity_high": 0.95, "gravity_low": 0.05}  # ground that glows by itself where gravity is stronger, or weaker, than on this share of the whole box's ground
 FIRE = np.array([1.6, 0.62, 0.2]) / 0.8067  # their colour, on average 1
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
 CLAMP = 200  # the most one sample may bring, against how bright its surroundings are, or the brightness the picture is exposed for if that is more
@@ -150,8 +152,9 @@ def developed(out: str, name: str, windows: float = WINDOWS) -> None:
     ----------
     - how: How are lit windows added to a picture?
     """
-    spots, panes = (np.load(f"{out}/{kind}.npy") for kind in (name, name.replace("mixed", "windows")))
-    shown = (spots * 0.8 / EXPOSED[name.split("_")[-1]] + panes * windows).astype("f4")
+    rock, view = name.split("_")[0], name.split("_")[-1]
+    spots, panes = np.load(f"{out}/{name}.npy"), np.load(f"{out}/{rock}_windows_{view}.npy")
+    shown = (spots * 0.8 / EXPOSED[view] + panes * windows).astype("f4")
     wide = shown.shape[0] / 60
     shown = 0.94 * shown + 0.06 * gaussian_filter(shown.clip(0, 30), (wide, wide, 0))  # the haze an eye sees around bright things
     shown = shown * (1 + shown / WHITE**2) / (1 + shown)
@@ -350,6 +353,17 @@ def aglow(corners: np.ndarray, centres: np.ndarray, reach: float) -> np.ndarray:
     return np.bincount(pairs["i"], (1 - (pairs["v"] / reach) ** 2) ** 2, len(corners))
 
 
+def pulled(strength: np.ndarray, corners: np.ndarray, threshold: float, strong: bool) -> np.ndarray:
+    """How brightly each corner glows (in cells of `strength`): by how many times gravity there is past the threshold, on a log scale, and not at all short of it.
+
+    Components
+    ----------
+    - how: How does gravity decide which ground glows?
+    """
+    here = map_coordinates(strength, corners.T, order=1, mode="grid-wrap")
+    return np.maximum(np.log(here / threshold) * (1 if strong else -1), 0)
+
+
 def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960") -> None:
     """Render one city in each light, from near it and from further off.
 
@@ -421,7 +435,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     if rock:
         earth = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "land", "kind": rock}}}
         stone = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.64, 0.58, 0.48]}}}  # cut blocks, still clean
-        lights += ",windows"
+        if not (Path(out) / f"{rock}_windows_close.npy").exists():
+            lights = "windows," + lights
     wet = {"type": "mask", "opacity": 0.35, "b": {"type": "twosided", "b": {"type": "roughplastic", "alpha": 0.08, "diffuse_reflectance": {"type": "rgb", "value": [0.01, 0.07, 0.11]}}}}  # lets most light through
     bitmap = void_sky(fine, box, spot, way).astype("f4")
     power = void_power(bitmap, FAR * KM)
@@ -452,6 +467,10 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     all_ground = marching_cubes(np.log(np.pad(fine, (0, 1), mode="wrap") / b.SURFACE), 0)[:2]
     a, c, d = (all_ground[0][all_ground[1][:, k]] for k in range(3))
     upto = np.cumsum(np.linalg.norm(np.cross(c - a, d - a), axis=1) / 2, dtype="f8")
+    strength = np.linalg.norm(pull, axis=0)
+    of_faces = map_coordinates(strength, all_ground[0][all_ground[1]].mean(axis=1).T, order=1, mode="grid-wrap")
+    ranked = np.argsort(of_faces)
+    share_below = np.cumsum(np.diff(upto, prepend=0)[ranked]) / upto[-1]
     rooftops = walls[walls[:, 2] > np.median(walls[:, 2])]
     rooftops = rooftops[:: max(1, len(rooftops) // 60)]
 
@@ -525,10 +544,15 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 patterns[name]["few"] = (places, normals, line)
                 break
     shares, grounds = {}, {}
+    for name in GRAVITY.keys() & set(lights.split(",")):
+        threshold = of_faces[ranked[share_below.searchsorted(GRAVITY[name])]]
+        patterns[name] = {name: (np.zeros((0, 3)), None, f"glows past {threshold:.3g} m/s^2; at the city gravity is {map_coordinates(strength, (spot / box * len(fine) - 0.5)[:, None], order=1, mode='grid-wrap')[0]:.3g}")}
+        grounds[name] = bodies
+        shares[name] = {k: [pulled(strength, (spot + corners / KM @ way) / box * len(fine) - 0.5, threshold, name == "gravity_high")] for k, (corners, _) in bodies.items()}
     for name, kinds in patterns.items():
         for _, _, line in kinds.values():
             print(line if name in kinds else f"{name}, {line}")
-        if name not in lights.split(","):
+        if name not in lights.split(",") or name in GRAVITY:
             continue
         spots = [(places, SPOTS[kind][1] * KM) for kind, (places, _, _) in kinds.items()]
         grounds[name], shares[name] = {}, {}
@@ -565,7 +589,9 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 colour, faintest = FIRE * peaks.max(), peaks.min() / peaks.max()
                 share = {k: sum(each_ * peak / peaks.max() for each_, peak in zip(shares[name][k], peaks)) for k in stood}
             glows = dict.fromkeys(stood, colour)
-            if rock:  # each place in the colour of the spot nearest to it
+            if rock and name in GRAVITY:
+                glows = {k: regions(corners) * peaks.max() for k, (corners, _) in stood.items()}
+            elif rock:  # each place in the colour of the spot nearest to it
                 places = np.concatenate([found[0] for found in patterns[name].values()])
                 glows = {k: (regions(places) * peaks.max())[cKDTree(places).query(corners)[1]] for k, (corners, _) in stood.items()}
             for k, v in stood.items():
@@ -594,10 +620,11 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             lamps = [(float(np.array(shape.surface_area()).item()), float(np.array(shape.emitter().eval(nothing)).mean())) for shape in loaded.shapes() if shape.is_emitter()]
             given = sum(np.pi * area * level for area, level in lamps)
             for kind, peak in zip(patterns[name], peaks):
-                print(f"{name}: {kind} spots {2 * SPOTS[kind][1] * KM:.1f} km wide, {peak:.2f} at the middle of a lone one")
+                if kind in SPOTS:
+                    print(f"{name}: {kind} spots {2 * SPOTS[kind][1] * KM:.1f} km wide, {peak:.2f} at the middle of a lone one")
             print(f"{name}: lit ground {sum(area for area, _ in lamps):.0f} km^2, total light {given:.0f}, {given / power:.3f} of the voids'")
         for view, (at_, to_, fov) in views.items():
-            for kind, (places, _, _) in patterns.get(name, {}).items():
+            for kind, (places, _, _) in patterns.get(name, {}).items() if name not in GRAVITY else ():
                 framed = places[in_frame(at_, to_, fov, places)]
                 seen = framed[open_way(at_, framed, SPOTS[kind][1] * KM)] if len(framed) else framed
                 under = map_coordinates(water, ((seen / KM / wet_part + 0.5) * grid - 0.5).T, order=1) > 0.3 if len(seen) else np.zeros(0)
@@ -634,9 +661,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             if rock:
                 np.save(f"{out}/{rock}_{name}_{view}.npy", image.astype("f4"))
                 print(f"  {view} view: median {np.median(image.mean(axis=-1)):.4f}, clamping took {100 * lost:.2f}%", flush=True)
-                if name == "windows":
-                    for light in set(lights.split(",")) & set(patterns):
-                        developed(out, f"{rock}_{light}_{view}")
+                if name != "windows":
+                    developed(out, f"{rock}_{name}_{view}")
                 continue
             if name not in patterns or view not in exposure:
                 exposure[view] = fit(image, 97 if name != "placed" else 99.7)

@@ -26,14 +26,14 @@ SCENES = [
      "choices": [["Rock", {"granite": "Speckled granite", "granite_plain": "Unspeckled granite", "limestone": "Limestone", "basalt": "Basalt", "sandstone": "Sandstone"}],
                  ["Light", {"plain": "Plain light", "daylight": "Daylight", "lamp": "Classic lamp", "rainbow": "Rainbow", "palette": "World Viewer colours",
                            "ice": "Pale blue", "leaf": "Pale green", "cream": "Cream", "yellow": "Yellow", "apricot": "Apricot", "pink": "Pink", "white": "Off-white", "dark": "Dark light"}]]},
-    {"name": "Shore city", "note": "A place cut from the simulation. In limestone, the spots are bright and small ones mixed, cream as far as the city can see and in other World Viewer colours beyond, and the city's windows are lit. The others are the first tries: plain brown earth, orange light and no lit windows.",
-     "choices": [["Look", {"limestone": "Limestone, cream spots and lit windows", "voids": "The voids", "few": "A few bright spots", "middle": "Middling spots", "mixed": "Bright and small spots mixed", "many": "Many dim spots"}],
+    {"name": "Shore city", "note": "A place cut from the simulation. In limestone, the spots are bright and small ones mixed, cream as far as the city can see and in other World Viewer colours beyond, and the city's windows are lit. With light from gravity, the 5% of the simulation's ground with the strongest or the weakest gravity glows instead of the spots, brighter the further past that it is. The others are the first tries: plain brown earth, orange light and no lit windows.",
+     "choices": [["Look", {"limestone": "Limestone, cream spots and lit windows", "gravity_high": "Limestone, light where gravity is strong", "gravity_low": "Limestone, light where gravity is weak", "voids": "The voids", "few": "A few bright spots", "middle": "Middling spots", "mixed": "Bright and small spots mixed", "many": "Many dim spots"}],
                  ["View", {"near": "Close up", "close": "At the city's edge", "wide": "From far off"}]]},
 ]
 
 
 PICKED = "This draw of the spots was picked for a bright one near the city; most have none so close."
-NOTES = {f"{light}|{view}": PICKED for light in ("limestone", "few", "mixed") for view in ("near", "close", "wide")}  # what to know about a Shore city picture
+NOTES = {f"{light}|{view}": PICKED for light in ("limestone", "few", "mixed") for view in ("near", "close", "wide")} | {f"gravity_low|{view}": "No ground near the city glows here: the nearest is 24 km off, as cities stand where gravity is strong." for view in ("near", "close", "wide")}  # what to know about a Shore city picture
 
 
 def uri(path: Path) -> str:

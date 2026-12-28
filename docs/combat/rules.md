@@ -124,6 +124,11 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (0.75 m, shoulder to grip) + the weapon's length past the grip. E.g. a solid
   steel cane 3 cm across, 0.33 m (0.285 m past a 4.5 cm grip), 1.83 kg: D =
   1.035 m, and a 300 J swing lands in T ≈ 0.1996 s, just under one poll.
+- A thrown weapon is a swing of it, let go at the end of the reach (set by the
+  player, 2026-12-28): it leaves the hand after T = D·√(2m/E), with m arm +
+  weapon, at the swing's end speed v = √(2E/m) on top of the thrower's own
+  velocity, and flies on straight. It hits with the weapon's mass alone, so the
+  arm's share of E is not delivered, and the thrower no longer holds it.
 - Reach counts from the striker's middle to the middle of the target's body
   (set by the player, 2026-12-28).
 - Turning around is free: it takes no time or energy, as part of any action

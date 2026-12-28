@@ -14073,6 +14073,31 @@ dolris_writing_desk:
     x: 0.6
     y: 1.2
     z: 0.75
+duel_cleared_1:
+- object:
+    type: event
+- event:
+    duration: 0.0001
+    start_time: 640.5771
+- event_state:
+    time: 640.5772
+    value: complete
+- involved_entity: player
+- involved_entity: world_soul
+- involved_entity: instes
+- involved_entity: owzek
+- involved_entity: dolris
+- involved_entity: anhes
+- description:
+    time: 640.5772
+    value: 'The duel is over: the player won against all three enemies. At the player''s
+      word the world soul cleared the three limp bodies and their steel balls away,
+      and the sparring ground is empty again.'
+- outcome:
+    progress: complete
+    value: 'World 640.5772 s: the world soul clears away enemy_1, enemy_2, enemy_3
+      and all six steel balls, as asked. enemy_1''s limp body was a tenth of a second
+      short of brushing Instes; it never got there.'
 enemies_appear:
 - event:
     duration: 0.001
@@ -14102,16 +14127,21 @@ enemies_appear:
 - involved_entity: enemy_2
 - involved_entity: enemy_3
 enemy_1:
+- dimensions:
+    time: 640.5772
 - position:
     time: 640.5771
     x: -6.6453
     y: 36.6104
     z: 1.0
 - velocity:
-    time: 640.5771
-    x: -5.9005
-    y: -3.8078
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
 - object:
     type: enemy
 - sprite:
@@ -14349,12 +14379,6 @@ enemy_1:
     x: 3.6643
     y: 43.3163
     z: 1.2
-- dimensions:
-    time: 633.171
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
 - character_energy:
     binding: 0.0
@@ -14363,9 +14387,6 @@ enemy_1:
 - played_by:
     time: 638.8241
     value: nobody
-- description:
-    time: 638.8241
-    value: 'A person, defeated: the body is limp and does nothing.'
 - collision:
     body_part: chest
     damage: 2837.0346
@@ -14376,30 +14397,28 @@ enemy_1:
     y: 43.3449
     z: 1.2
 enemy_1_ball_1:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
+- velocity:
+    time: 640.5772
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - position:
     time: 638.2365
     x: -4.2146
     y: 31.3795
     z: 1.4
-- velocity:
-    time: 638.2365
-    x: -39.1108
-    y: -52.157
-    z: 0.0
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_1_ball_1_flight_1:
 - object:
     type: event
@@ -14447,30 +14466,28 @@ enemy_1_ball_1_flight_2:
     time: 638.207
     value: A steel ball of enemy_1's slows down as it flies on south.
 enemy_1_ball_2:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
+- velocity:
+    time: 640.5772
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - position:
     time: 638.2374
     x: -2.342
     y: 30.4683
     z: 1.4
-- velocity:
-    time: 638.2374
-    x: -27.7869
-    y: -58.9736
-    z: 0.0
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_1_ball_2_flight_1:
 - event:
     duration: 0.1919
@@ -14760,16 +14777,21 @@ enemy_1_stone_3:
     time: 637.7556
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
+- dimensions:
+    time: 640.5772
 - position:
     time: 640.5771
     x: -5.4294
     y: 40.267
     z: 1.0
 - velocity:
-    time: 640.5771
-    x: -4.0734
-    y: -2.3453
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
 - collision:
     body_part: chest
     damage: 2870.4
@@ -14797,9 +14819,6 @@ enemy_2:
 - played_by:
     time: 639.231
     value: nobody
-- description:
-    time: 633.171
-    value: A person.
 - sprite:
     back: '....................
 
@@ -15026,14 +15045,10 @@ enemy_2:
 - mass:
     time: 633.171
     value: 75.0
-- dimensions:
-    time: 633.171
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
 enemy_2_ball_1:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
 - position:
@@ -15042,19 +15057,18 @@ enemy_2_ball_1:
     y: 22.4598
     z: 1.4
 - velocity:
-    time: 640.5771
-    x: 0.7409
-    y: 5.0446
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - collision:
     body_part: side
     damage: 0.0
@@ -15064,9 +15078,6 @@ enemy_2_ball_1:
     x: 0.0
     y: 37.465
     z: 1.4
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_2_ball_1_flight_1:
 - event:
     duration: 0.1553
@@ -15154,6 +15165,8 @@ enemy_2_ball_1_flight_4:
     value: A steel ball of enemy_2's, far off to the south, stops in the air and starts
       north again, more to the east.
 enemy_2_ball_2:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
 - position:
@@ -15162,19 +15175,18 @@ enemy_2_ball_2:
     y: -13.3047
     z: 1.4
 - velocity:
-    time: 640.5771
-    x: 0.1682
-    y: 1.4826
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - collision:
     body_part: side
     damage: 0.0
@@ -15184,9 +15196,6 @@ enemy_2_ball_2:
     x: 0.0
     y: 37.465
     z: 1.4
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_2_ball_2_flight_1:
 - event:
     duration: 0.1553
@@ -15560,16 +15569,21 @@ enemy_2_stone_3:
     time: 637.7556
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
+- dimensions:
+    time: 640.5772
 - position:
     time: 640.5771
     x: -4.8502
     y: 42.9537
     z: 1.0
 - velocity:
-    time: 640.5771
-    x: 0.8736
-    y: -0.1929
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
 - collision:
     body_part: back
     damage: 1455.6
@@ -15588,18 +15602,15 @@ enemy_3:
     x: -4.9114
     y: 42.9673
     z: 1.2
+- played_by:
+    time: 640.5772
+    value: nobody
 - object:
     type: enemy
 - character_energy:
     binding: 0.0
     store: 0.0
     time: 640.5071
-- description:
-    time: 640.5071
-    value: 'A person, defeated: the body is limp and does nothing.'
-- played_by:
-    time: 637.7555
-    value: model
 - sprite:
     back: '....................
 
@@ -15826,14 +15837,10 @@ enemy_3:
 - mass:
     time: 633.171
     value: 75.0
-- dimensions:
-    time: 633.171
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
 - magic_archetype: allsides_archetype_mover
 enemy_3_ball_1:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
 - position:
@@ -15842,19 +15849,18 @@ enemy_3_ball_1:
     y: -78.4007
     z: 1.4
 - velocity:
-    time: 640.5771
-    x: 34.9304
-    y: -47.3959
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - collision:
     body_part: side
     damage: 0.0
@@ -15864,9 +15870,6 @@ enemy_3_ball_1:
     x: -0.3099
     y: 37.4649
     z: 1.4
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_3_ball_1_flight_1:
 - object:
     type: event
@@ -15907,6 +15910,8 @@ enemy_3_ball_1_flight_2:
     time: 638.2001
     value: A steel ball of enemy_3's slows down as it flies on south.
 enemy_3_ball_2:
+- dimensions:
+    time: 640.5772
 - object:
     type: object
 - position:
@@ -15915,19 +15920,18 @@ enemy_3_ball_2:
     y: 45.504
     z: 1.4
 - velocity:
-    time: 640.5771
-    x: -1.1358
-    y: -15.4257
+    time: 640.5772
+    x: 0.0
+    y: 0.0
     z: 0.0
+- description:
+    time: 640.5772
+    value: 'Gone: the steel ball was cleared away by the world soul when the duel
+      was over.'
 - made_of: steel
 - mass:
     time: 637.7555
     value: 1.0
-- dimensions:
-    time: 637.7555
-    x: 0.062
-    y: 0.062
-    z: 0.062
 - collision:
     body_part: side
     damage: 0.0
@@ -15937,9 +15941,6 @@ enemy_3_ball_2:
     x: -0.3099
     y: 37.4649
     z: 1.4
-- description:
-    time: 637.7555
-    value: A steel ball the size of a fist, 1 kg.
 enemy_3_ball_2_flight_1:
 - object:
     type: event
@@ -19893,14 +19894,14 @@ instes_check_in_160:
 - event:
     duration: 24.4
     start_time: 627.4925999999999
+- event_state:
+    time: 640.5771
+    value: interrupted
 - object:
     type: event
 - description:
     time: 627.4925999999999
     value: 'instes''s check-in 160: instes takes in the surroundings and may act.'
-- event_state:
-    time: 627.4925999999999
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -32041,20 +32042,18 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
-- position:
-    time: 640.5771
-    x: -6.8324
-    y: 42.7501
-    z: 1.0
-- velocity:
-    time: 640.5771
-    x: -3.9006
-    y: -1.4767
-    z: 0.0
-- character_energy:
-    binding: 14732.3
-    store: 1600.6
-    time: 640.5771
+- speech:
+    duration: 21.3333
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 640.5771
+    text: And that's the duel. World soul, can you please clear away the enemies and
+      balls? Then, let's go sit at the commons and chat. World soul, can you also
+      please manifest a table, some chairs, and some refreshments a little off to
+      the side from the how tree, so we can sit and chat? Don't forget to include
+      a chair for you. And you'll need an avatar too, to create it, so, as Claude,
+      who you are now, please create one.
+    thread: main
+    type: chat
 - collision:
     body_part: chest
     damage: 57.3
@@ -32064,6 +32063,20 @@ player:
     x: -0.4852
     y: 43.169
     z: 1.2
+- position:
+    time: 641.7044
+    x: -5.4855
+    y: 42.6943
+    z: 1.0
+- velocity:
+    time: 641.7044
+    x: 0.7769
+    y: -1.2832
+    z: 0.0
+- character_energy:
+    binding: 14732.3
+    store: 6000.0
+    time: 641.2439
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -32742,6 +32755,29 @@ player:
     x: 0.0
     y: 39.221
     z: 0.45
+player_cane_catch_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 640.7044 s: the player''s hand closes on the cane as it tumbles
+      in, meeting it at 6.8 m/s; nothing resists, so the catch succeeds. It slows
+      them by a hair, to 2.1 m/s, and over the next second they come down to a walk.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.7044
+- event:
+    duration: 0.1273
+    start_time: 640.5771
+- event_state:
+    time: 640.7044
+    value: complete
+- involved_entity: player
+- involved_entity: sparring_cane
+- description:
+    time: 640.5771
+    value: The player leaps back toward their thrown cane.
 player_cane_swing_1:
 - object:
     type: event
@@ -34185,18 +34221,29 @@ player_check_in_137:
 - event:
     duration: 0.07
     start_time: 640.5070999999999
+- outcome:
+    progress: complete
+    value: 'World 640.5771 s: the player kicks off with all they have, 1600 J, 6.3
+      m/s toward their cane, 1.61 m to the east and coming after them, to meet it
+      at world 640.7044 s. They say to everyone near: "And that''s the duel. World
+      soul, can you please clear away the enemies and balls? Then, let''s go sit at
+      the commons and chat. World soul, can you also please manifest a table, some
+      chairs, and some refreshments a little off to the side from the how tree, so
+      we can sit and chat? Don''t forget to include a chair for you. And you''ll need
+      an avatar too, to create it, so, as Claude, who you are now, please create one."
+      Store 1601 -> 1 J, refilling at 9000 W.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 640.5771
+- event_state:
+    time: 640.5771
+    value: complete
 - object:
     type: event
 - description:
     time: 640.5070999999999
     value: 'player''s check-in 137: player takes in the surroundings and may act.'
-- event_state:
-    time: 640.5070999999999
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39239,6 +39286,24 @@ player_teleport_9:
 - description:
     time: 639.2871
     value: 'The player is casting a spell: a glow gathers about them.'
+player_walk_to_commons_1:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 661.9104
+- event:
+    duration: 20.206
+    start_time: 641.7044
+- event_state:
+    time: 641.7044
+    value: planned
+- involved_entity: player
+- description:
+    time: 641.7044
+    value: The player walks south from the sparring ground toward the commons, still
+      talking to the world soul.
 relere:
 - object:
     type: place
@@ -39445,6 +39510,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 640.5070999999999
 - world_clock: 639.5345
+- world_clock: 661.9104
 - world_clock: 640.2704
 - world_clock: 640.3477
 - world_clock: 640.3993
@@ -39456,6 +39522,7 @@ simulation_clock:
 - world_clock: 639.231
 - world_clock: 640.4993000000001
 - world_clock: 639.1084
+- world_clock: 640.7044
 - world_clock: 640.0935
 - world_clock: 639.1603
 - world_clock: 640.217
@@ -40031,20 +40098,20 @@ sparring_cane:
     x: -4.9114
     y: 42.9673
     z: 1.2
-- equipment:
-    distance: 1.035
-    equipped_to: ''
-    time: 640.482
 - position:
-    time: 640.5771
-    x: -5.2309
-    y: 42.945
+    time: 640.7044
+    x: -5.812
+    y: 42.9044
     z: 1.2
 - velocity:
-    time: 640.5771
-    x: -4.5644
-    y: -0.3192
+    time: 640.7044
+    x: 0.0
+    y: 0.0
     z: 0.0
+- equipment:
+    distance: 1.035
+    equipped_to: player
+    time: 640.7044
 - mass:
     time: 294.3958
     value: 1.83

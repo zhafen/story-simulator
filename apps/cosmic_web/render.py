@@ -2,8 +2,9 @@
 
     python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS]
 
-LIGHTS is a list out of voids, few, middle, many, ground and placed, with commas between.
-The first four give off the same total light and are shown at the same exposure, so only the pattern differs.
+LIGHTS is a list out of voids, few, middle, many, mixed, ground and placed, with commas between.
+The first five give off the same total light and are shown at the same exposure, so only the pattern differs.
+The exposure is the voids' own; without voids in the list, it comes from their pictures already in OUT_DIR.
 
 Needs mitsuba, pyoidn, scikit-image, scipy, h5py and matplotlib. WATER.npz is the file build.py keeps.
 Lengths are in km at build.py's default scale, where the finest hills are little over 1 km wide, in the city's own directions: z is up there.
@@ -35,6 +36,7 @@ KM = b.SCALE  # km in one Mpc/h
 SIZE = (960, 540)
 # Glowing spots: how many over all the ground of the box, and how far each reaches, in Mpc/h
 SPOTS = {"few": (90, 0.10), "middle": (900, 0.18), "many": (9000, 0.30)}
+MIXES = {"mixed": ("few", "middle")}  # kinds of spots together: an equal part of the light and of its usual number of spots for each
 FIRE = np.array([1.6, 0.62, 0.2]) / 0.8067  # their colour, on average 1
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
 CLAMP = 200  # the most one sample may bring, against how bright its surroundings are, or the brightness the picture is exposed for if that is more
@@ -138,12 +140,13 @@ def finer(corners: np.ndarray, faces: np.ndarray, chosen: np.ndarray) -> tuple[n
     return np.vstack([corners, corners[pairs].mean(axis=1)]), np.vstack([faces[~chosen], four])
 
 
-def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray, glow: np.ndarray, bsdf: dict) -> tuple[dict, dict]:
+def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray, glow: np.ndarray, bsdf: dict, least: float = 2**-6) -> tuple[dict, dict]:
     """Meshes of ground that glows by `share` of `glow` at each corner, with the light each gives off and how far from the city it is.
 
     Each is a step of one brightness: Mitsuba samples a light that varies
     over a mesh as if all of it were as bright as its first face. Steps are
     split by distance from the city too, so that near ones can be looked for more often.
+    All that glows by less than `least` is one step.
 
     Components
     ----------
@@ -154,7 +157,7 @@ def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray
     normals = upward(corners, faces)
     distance = np.linalg.norm(corners[faces].mean(axis=1), axis=1)
     shell = np.floor(1.5 * np.log2(np.maximum(distance, 1))).astype(int)
-    steps = np.where(bright > 0, (np.floor(6 * np.log2(np.maximum(bright, 2**-6))).astype(int) + 50) * 20 + shell, -1)
+    steps = np.where(bright > 0, (np.floor(6 * np.log2(np.maximum(bright, least))).astype(int) + 200) * 20 + shell, -1)
     made, gives = {}, {}
     order = np.argsort(steps, kind="stable")
     for these in np.split(order, np.flatnonzero(np.diff(steps[order])) + 1):
@@ -249,22 +252,22 @@ def void_power(sky: np.ndarray, side: float) -> float:
     return float((sky.mean(axis=-1) * looks * np.sin(up)).sum() * np.pi / rows * 2 * np.pi / columns * side**2)
 
 
-def scattered(ground: tuple[np.ndarray, np.ndarray], cell: float, count: int, seed: int) -> tuple[np.ndarray, float]:
+def scattered(ground: tuple[np.ndarray, np.ndarray], upto: np.ndarray, cell: float, count: int, seed: int) -> tuple[np.ndarray, float]:
     """`count` places at random on the `ground` of the whole box, every piece of it equally likely, and the area of that ground.
+
+    `upto` is the area of all its faces up to and including each, in cells.
 
     Components
     ----------
     - how: How are the places of glowing spots chosen?
     """
     corners, faces = ground
-    a, c, d = (corners[faces[:, k]] for k in range(3))
-    area = np.linalg.norm(np.cross(c - a, d - a), axis=1) / 2
     rng = np.random.default_rng(seed)
-    which = rng.choice(len(faces), count, p=area / area.sum())
+    which = (upto / upto[-1]).searchsorted(rng.random(count), side="right")
     u, v = rng.random((2, count, 1))
     u, v = np.where(u + v > 1, 1 - u, u), np.where(u + v > 1, 1 - v, v)
-    a, c, d = a[which], c[which], d[which]
-    return (a + u * (c - a) + v * (d - a) + 0.5) * cell, float(area.sum() * cell**2)
+    a, c, d = (corners[faces[which, k]] for k in range(3))
+    return (a + u * (c - a) + v * (d - a) + 0.5) * cell, float(upto[-1] * cell**2)
 
 
 def aglow(corners: np.ndarray, centres: np.ndarray, reach: float) -> np.ndarray:
@@ -372,27 +375,30 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     solid, facing = every[used], upward(every, solid_faces)[used]
     nearby = cKDTree(solid)
     all_ground = marching_cubes(np.log(np.pad(fine, (0, 1), mode="wrap") / b.SURFACE), 0)[:2]
+    a, c, d = (all_ground[0][all_ground[1][:, k]] for k in range(3))
+    upto = np.cumsum(np.linalg.norm(np.cross(c - a, d - a), axis=1) / 2, dtype="f8")
     rooftops = walls[walls[:, 2] > np.median(walls[:, 2])]
     rooftops = rooftops[:: max(1, len(rooftops) // 60)]
 
-    def draw(name: str, seed: int) -> tuple[np.ndarray, np.ndarray, str]:
-        """The spots of one draw that fall in the region, which way the ground faces there, and a line about them."""
+    def draw(name: str, seed: int, parts: int = 1) -> tuple[np.ndarray, np.ndarray, str]:
+        """The spots of one draw (one in `parts` of them) that fall in the region, which way the ground faces there, and a line about them."""
         count = SPOTS[name][0]
-        places, whole = scattered(all_ground, box / len(fine), count, seed)
+        places, whole = scattered(all_ground, upto, box / len(fine), count, seed)
+        places = places[::parts]
         here = ((places - spot + box / 2) % box - box / 2) @ way.T * KM
         here = here[(np.abs(here) < FAR * KM / 2).all(axis=1)]
         off, nearest = nearby.query(here)  # onto the ground as drawn, which differs a little from the whole box's
-        return solid[nearest], facing[nearest], (f"{name}: seed {seed}, {count} on {whole:.0f} (Mpc/h)^2 of ground, {len(here)} in the region, {(np.linalg.norm(here, axis=1) < 5).sum()} within 5 km; "
-                                                 f"moved {np.median(off):.2f} km onto the ground, at most {off.max(initial=0):.2f}")
+        return solid[nearest], facing[nearest], (f"{name}: seed {seed}, {len(places)} on {whole:.0f} (Mpc/h)^2 of ground, {len(here)} in the region, {(np.linalg.norm(here, axis=1) < 5).sum()} within 5 km; "
+                                                 f"moved {np.median(off) if len(off) else 0:.2f} km onto the ground, at most {off.max(initial=0):.2f}")
 
-    def reaches(places: np.ndarray, normals: np.ndarray) -> np.ndarray:
-        """About how bright each spot makes the towers, in the units of the pictures."""
+    def reaches(places: np.ndarray, normals: np.ndarray, parts: int = 1) -> np.ndarray:
+        """About how bright each spot makes the towers, in the units of the pictures, if they give off one in `parts` of the light."""
         gives = np.zeros(len(places))
         for n, (place, normal) in enumerate(zip(places, normals)):
             apart_ = rooftops - place
             far = np.linalg.norm(apart_, axis=1)
             leaves = np.abs(apart_ @ normal) / far * open_way(place + 0.05 * normal, rooftops, 0.02) * (apart_ @ normal > 0)
-            gives[n] = (0.55 / np.pi * 0.5 * power / len(places) / np.pi * leaves / far**2).mean()  # half, for how walls turn from it
+            gives[n] = (0.55 / np.pi * 0.5 * power / parts / len(places) / np.pi * leaves / far**2).mean()  # half, for how walls turn from it
         return gives
 
     centres = {name: draw(name, seed) for seed, name in enumerate(SPOTS)}
@@ -421,39 +427,65 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             print(f"few: picked, not fair: the first of {seed} draws with a spot near the picture that lights the towers; it is {np.linalg.norm(places[best_one]):.1f} km off, for a brightness of about {gives[best_one]:.2f}")
             centres["few"] = (places, normals, line)
             break
-    shares, grounds = {}, {}
-    for name, (places, _, line) in centres.items():
-        print(line)
+    patterns = {name: {name: found} for name, found in centres.items()}
+    for name, kinds in MIXES.items():
         if name not in lights.split(","):
             continue
-        reach_ = SPOTS[name][1] * KM
+        patterns[name] = {kind: draw(kind, list(SPOTS).index(kind), len(kinds)) for kind in kinds}
+        # of the few, take the first draw with a spot in plain view in the near picture that lights the city, but doesn't drown it
+        for seed in range(1, 10000):
+            places, normals, line = draw("few", seed, len(kinds))
+            shown = in_frame(*views["near"], places)
+            if not shown.any():
+                continue
+            gives = reaches(places, normals, len(kinds))
+            good = shown & (gives > 0.3) & (gives < 2) & open_way(views["near"][0], places + 0.05 * normals, 0.02)
+            if good.any() and gives.max() < 2:
+                best_one = np.where(good, gives, 0).argmax()
+                print(f"{name}: picked, not fair: the first of {seed} draws with a bright spot in plain view that lights the towers; it is {np.linalg.norm(places[best_one]):.1f} km off, for a brightness of about {gives[best_one]:.2f}")
+                patterns[name]["few"] = (places, normals, line)
+                break
+    shares, grounds = {}, {}
+    for name, kinds in patterns.items():
+        for _, _, line in kinds.values():
+            print(line if name in kinds else f"{name}, {line}")
+        if name not in lights.split(","):
+            continue
+        spots = [(places, SPOTS[kind][1] * KM) for kind, (places, _, _) in kinds.items()]
         grounds[name], shares[name] = {}, {}
         for k, (corners, sides_) in bodies.items():
             edge = (NEAR / 192 if k == "near" else FAR / 256) * KM
-            while edge > reach_ / 10 or edge > 0.06:
-                chosen = (aglow(corners, places, 1.15 * reach_)[sides_] > 0).any(axis=1)
-                if edge <= reach_ / 10:  # finer still only close by
-                    chosen &= np.linalg.norm(corners[sides_[:, 0]], axis=1) < 16
+            while edge > 0.06 or any(edge > reach_ / 10 for _, reach_ in spots):
+                chosen = np.zeros(len(sides_), bool)
+                for places, reach_ in spots:
+                    lit_ = (aglow(corners, places, 1.15 * reach_)[sides_] > 0).any(axis=1)
+                    if edge <= reach_ / 10:  # finer still only close by
+                        lit_ &= (np.linalg.norm(corners[sides_[:, 0]], axis=1) < 16) & (edge > 0.06)
+                    chosen |= lit_
                 corners, sides_ = finer(corners, sides_, chosen)
                 edge /= 2
-            grounds[name][k], shares[name][k] = (corners, sides_), aglow(corners, places, reach_)
-    centres = {name: places for name, (places, _, _) in centres.items()}
+            grounds[name][k], shares[name][k] = (corners, sides_), [aglow(corners, places, reach_) for places, reach_ in spots]
     if lights == "none":
         return
 
-    exposure: dict[str, float] = {}
+    fit = lambda image, most: float(np.percentile(image.mean(axis=-1), most))
+    exposure = {} if "voids" in lights else {view: fit(np.load(done), 97) for view in views if (done := Path(out) / f"voids_{view}.npy").exists()}
     for name in lights.split(","):
         scene = {"type": "scene", "walls": mesh("walls", walls, sides, stone, smooth=False)}
-        if name in SPOTS or name == "ground":
-            share = shares[name] if name in SPOTS else {"near": bareness, "far": steepness}
+        if name in patterns or name == "ground":
             stood = grounds.get(name, bodies)
-            sent, gives = 0.0, {}
-            for k, (corners, sides_) in stood.items():
-                size = np.linalg.norm(np.cross(corners[sides_[:, 1]] - corners[sides_[:, 0]], corners[sides_[:, 2]] - corners[sides_[:, 0]]), axis=1) / 2
-                sent += np.pi * float((size * share[k][sides_].mean(axis=1)).sum())
-            colour = FIRE * power / sent if name in SPOTS else np.array(GLOW)
+            share, colour, faintest = {"near": bareness, "far": steepness}, np.array(GLOW), 1.0
+            gives = {}
+            if name in patterns:  # each kind of spot as bright as its part of the light needs
+                sent = np.zeros(len(patterns[name]))
+                for k, (corners, sides_) in stood.items():
+                    size = np.linalg.norm(np.cross(corners[sides_[:, 1]] - corners[sides_[:, 0]], corners[sides_[:, 2]] - corners[sides_[:, 0]]), axis=1) / 2
+                    sent += [np.pi * float((size * each_[sides_].mean(axis=1)).sum()) for each_ in shares[name][k]]
+                peaks = power / len(sent) / sent
+                colour, faintest = FIRE * peaks.max(), peaks.min() / peaks.max()
+                share = {k: sum(each_ * peak / peaks.max() for each_, peak in zip(shares[name][k], peaks)) for k in stood}
             for k, v in stood.items():
-                pieces, given_ = glowing(k, *v, share[k], colour, earth)
+                pieces, given_ = glowing(k, *v, share[k], colour, earth, faintest * 2**-6)
                 scene |= pieces
                 gives |= given_
         else:
@@ -466,24 +498,26 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         if name == "placed":
             scene["panes"] = mesh("panes", panes, lit, stone, [9, 6.2, 3.2])
         loaded = seen_as = mi.load_dict(scene)
-        if name in SPOTS or name == "ground":
+        if name in patterns or name == "ground":
             seen_as = mi.load_dict(plainly | {k: blended(f"plain_{k}", *v, share[k], colour, earth) for k, v in stood.items()})
-        if name in SPOTS:  # measured again, on what the renderer holds
+        if name in patterns:  # measured again, on what the renderer holds
             nothing = mi.SurfaceInteraction3f()
             nothing.wi = mi.Vector3f(0, 0, 1)
             lamps = [(float(np.array(shape.surface_area()).item()), float(np.array(shape.emitter().eval(nothing)).mean())) for shape in loaded.shapes() if shape.is_emitter()]
             given = sum(np.pi * area * level for area, level in lamps)
-            print(f"{name}: spots {2 * SPOTS[name][1] * KM:.1f} km wide, {colour.mean():.2f} at the middle of a lone one, lit ground {sum(area for area, _ in lamps):.0f} km^2, total light {given:.0f}, {given / power:.3f} of the voids'")
+            for kind, peak in zip(patterns[name], peaks):
+                print(f"{name}: {kind} spots {2 * SPOTS[kind][1] * KM:.1f} km wide, {peak:.2f} at the middle of a lone one")
+            print(f"{name}: lit ground {sum(area for area, _ in lamps):.0f} km^2, total light {given:.0f}, {given / power:.3f} of the voids'")
         for view, (at_, to_, fov) in views.items():
-            if name in SPOTS:
-                framed = centres[name][in_frame(at_, to_, fov, centres[name])]
-                seen = framed[open_way(at_, framed, SPOTS[name][1] * KM)] if len(framed) else framed
+            for kind, (places, _, _) in patterns.get(name, {}).items():
+                framed = places[in_frame(at_, to_, fov, places)]
+                seen = framed[open_way(at_, framed, SPOTS[kind][1] * KM)] if len(framed) else framed
                 under = map_coordinates(water, ((seen / KM / wet_part + 0.5) * grid - 0.5).T, order=1) > 0.3 if len(seen) else np.zeros(0)
-                print(f"  {view} view: {len(framed)} spots in the frame, {len(seen)} not behind land, {int(under.sum())} of those under water")
+                print(f"  {view} view: {len(framed)} {kind} spots in the frame, {len(seen)} not behind land, {int(under.sum())} of those under water")
             camera = {"type": "perspective", "fov": fov, "to_world": mi.ScalarTransform4f().look_at(origin=list(map(float, at_)), target=list(map(float, to_)), up=[0, 0, 1]),
                       "film": {"type": "hdrfilm", "width": SIZE[0], "height": SIZE[1], "rfilter": {"type": "box"}}, "sampler": {"type": "independent", "sample_count": int(samples)}}
             sensor = mi.load_dict(camera)
-            if name in SPOTS or name == "ground":  # look for each light by what it brings to the land in the picture
+            if name in patterns or name == "ground":  # look for each light by what it brings to the land in the picture
                 knobs = mi.traverse(loaded)
                 for key, (light, far) in gives.items():
                     knobs[f"{key}.emitter.sampling_weight"] = light / (far**2 + (3 if view == "near" else 15) ** 2)
@@ -504,8 +538,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             guides = {"albedo": np.asarray(pyoidn.denoise(albedo.clip(0, 1))), "normal": normal}
             np.save(f"{out}/{name}_{view}_raw.npy", (plain + landed).astype("f4"))
             image = sum(np.asarray(pyoidn.denoise(part, **guides, hdr=True)) for part in (plain, landed))
-            if name not in SPOTS or view not in exposure:
-                exposure[view] = float(np.percentile(image.mean(axis=-1), 97 if name != "placed" else 99.7))
+            if name not in patterns or view not in exposure:
+                exposure[view] = fit(image, 97 if name != "placed" else 99.7)
             shown = image * 0.8 / max(exposure[view], 1e-6)
             mi.util.write_bitmap(f"{out}/{name}_{view}.png", mi.TensorXf(shown * (1 + shown / WHITE**2) / (1 + shown)))  # bright parts fade towards white rather than all being it
             np.save(f"{out}/{name}_{view}.npy", image.astype("f4"))

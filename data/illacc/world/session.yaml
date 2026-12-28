@@ -15573,7 +15573,7 @@ enemy_3:
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 640.4169
+    time: 640.5548
 - object:
     type: enemy
 - played_by:
@@ -16060,12 +16060,15 @@ enemy_3_ball_2_flight_6:
 enemy_3_ball_2_flight_7:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.9040 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 1.4714
     start_time: 639.7524
 - event_state:
-    time: 639.7524
-    value: planned
+    time: 639.904
+    value: complete
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -16073,15 +16076,34 @@ enemy_3_ball_2_flight_7:
     time: 639.7524
     value: A steel ball of enemy_3's, off to the south-east, stops in the air and
       starts north-west again.
+enemy_3_ball_2_flight_8:
+- object:
+    type: event
+- event:
+    duration: 0.8219
+    start_time: 639.904
+- event_state:
+    time: 639.904
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
+- description:
+    time: 639.904
+    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
+      starts north-west again, faster than before.
 enemy_3_body_flight_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.9040 s: enemy_3 breaks this push off and slows itself.'
 - event:
     duration: 1.5549
     start_time: 639.7524
 - event_state:
-    time: 639.7524
-    value: planned
+    time: 639.904
+    value: complete
 - involved_entity: enemy_3
 - description:
     time: 639.7524
@@ -16115,6 +16137,47 @@ enemy_3_check_in_1:
 - event_state:
     time: 637.9707
     value: complete
+- involved_entity: enemy_3
+- check_in_attention:
+    wake: true
+enemy_3_check_in_10:
+- event:
+    duration: 0.3
+    start_time: 639.904
+- object:
+    type: event
+- description:
+    time: 639.904
+    value: 'enemy_3''s check-in 10: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 639.904
+    value: planned
+- involved_entity: enemy_3
+- check_in_attention:
+    arrival: true
+    wake: true
+enemy_3_check_in_11:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
+- event:
+    duration: 0.1858
+    start_time: 639.904
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I step backward away from the player using 60 J, and send ball_2 (8.45,
+      26.25) at the player''s predicted position (x -2.3, y 42.7) with 110 J.\ncontinue:
+      enemy_3 in 0.18 s"]'
+    is_checkpoint: false
+    time: 640.0898
+- description:
+    time: 639.904
+    value: 'enemy_3''s check-in 11: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 639.904
+    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -16391,6 +16454,18 @@ enemy_3_check_in_9:
 - event:
     duration: 0.1516
     start_time: 639.7524
+- outcome:
+    progress: complete
+    value: 'World 639.9040 s: enemy_3 sends its ball 2 at the player''s place now,
+      (-2.4, 42.5), with 120 J: 0.3 J stop it at (8.67, 25.88) at world 639.9096 s,
+      and 119.7 J send it 20.0 m, there at 640.7259 s, moving at 48.9 m/s with 1197
+      J. It breaks off the push on its own body and puts 4 J against its glide of
+      1.35 m/s: stopping dead would take 6.8 J, so it only slows, to 0.87 m/s by world
+      639.9907 s, and drifts on west-north-west. Its ball 1 goes on as sent. enemy_3
+      glows until both balls have arrived. Store 138 -> 14 J.'
+- event_state:
+    time: 639.904
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -16400,9 +16475,6 @@ enemy_3_check_in_9:
       ball''s impact energy be 1200 J.\ncontinue: enemy_3 in 0.30 s"]'
     is_checkpoint: false
     time: 639.904
-- event_state:
-    time: 639.7524
-    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -39254,6 +39326,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 640.0898
 - world_clock: 639.5345
 - world_clock: 639.3877
 - world_clock: 639.4621999999999

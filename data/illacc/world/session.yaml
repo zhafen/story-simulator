@@ -8777,6 +8777,171 @@ bronze:
 - material:
     restitution: 0.8
     stiffness: 4000000.0
+chat_chair_anhes:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 7.75
+    y: -0.9
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for Anhes, if he comes.
+chat_chair_dolris:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 5.45
+    y: -1.9
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for Dolris, if she comes.
+chat_chair_instes:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 7.75
+    y: -1.9
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for Instes, if she comes.
+chat_chair_owzek:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 5.45
+    y: -0.9
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for Owzek, if they come.
+chat_chair_player:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 6.6
+    y: -0.2
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for the player, on the north side.
+chat_chair_world_soul:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 6.6
+    y: -2.6
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.45
+    z: 0.45
+- sprite:
+    palette: t=#ad7757
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A plain wooden chair at the chat table, for the world soul, on the south
+      side, facing the player; its back is carved with a small sunburst.
+chat_refreshments:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 6.6
+    y: -1.4
+    z: 0.72
+- dimensions:
+    time: 661.9104
+    x: 0.6
+    y: 0.4
+    z: 0.2
+- sprite:
+    palette: t=#cf573c
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: 'Refreshments on the chat table: a clay-red teapot, still steaming, six
+      cups, a jug of cold water with mint, a loaf of dark bread with butter and honey,
+      and a bowl of figs and orange slices.'
+chat_table:
+- object:
+    type: object
+- position:
+    time: 661.9104
+    x: 6.6
+    y: -1.4
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 1.4
+    y: 1.4
+    z: 0.72
+- sprite:
+    palette: t=#be772b
+    pixels: t
+    time: 661.9104
+- description:
+    time: 661.9104
+    value: A round table of warm wood, 1.4 m across, on the commons a few metres east
+      of the How Tree, clear of its crown. Manifested by the world soul for sitting
+      and talking, at the player's request.
 commons_table:
 - object:
     type: object
@@ -32042,6 +32207,10 @@ owzek_strongbox:
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
+- character_energy:
+    binding: 14732.3
+    store: 6000.0
+    time: 673.0537
 - speech:
     duration: 21.3333
     heard_by: world_soul owzek anhes dolris instes
@@ -32064,19 +32233,15 @@ player:
     y: 43.169
     z: 1.2
 - position:
-    time: 641.7044
-    x: -5.4855
-    y: 42.6943
+    time: 673.0537
+    x: 6.6
+    y: -0.2
     z: 1.0
 - velocity:
-    time: 641.7044
-    x: 0.7769
-    y: -1.2832
+    time: 673.0537
+    x: 0.0
+    y: 0.0
     z: 0.0
-- character_energy:
-    binding: 14732.3
-    store: 6000.0
-    time: 641.2439
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -34244,6 +34409,23 @@ player_check_in_137:
 - description:
     time: 640.5070999999999
     value: 'player''s check-in 137: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_138:
+- event:
+    duration: 0.0672
+    start_time: 673.0536999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 673.1208999999999
+- object:
+    type: event
+- description:
+    time: 673.0536999999999
+    value: 'player''s check-in 138: player takes in the surroundings and may act.'
+- event_state:
+    time: 673.0536999999999
+    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39289,6 +39471,10 @@ player_teleport_9:
 player_walk_to_commons_1:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 661.9104 s: the player finishes speaking on the way, and walks on
+      toward the commons.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -39297,13 +39483,34 @@ player_walk_to_commons_1:
     duration: 20.206
     start_time: 641.7044
 - event_state:
-    time: 641.7044
-    value: planned
+    time: 661.9104
+    value: complete
 - involved_entity: player
 - description:
     time: 641.7044
     value: The player walks south from the sparring ground toward the commons, still
       talking to the world soul.
+player_walk_to_commons_2:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 673.0537 s: the player reaches the table and takes the chair on
+      its north side, facing the world soul.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 673.0536999999999
+- event:
+    duration: 11.1433
+    start_time: 661.9104
+- event_state:
+    time: 673.0537
+    value: complete
+- involved_entity: player
+- description:
+    time: 661.9104
+    value: The player walks on to the commons and to the chair kept for them.
 relere:
 - object:
     type: place
@@ -39509,6 +39716,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 640.5070999999999
+- world_clock: 673.1208999999999
 - world_clock: 639.5345
 - world_clock: 661.9104
 - world_clock: 640.2704
@@ -39519,6 +39727,7 @@ simulation_clock:
 - world_clock: 639.4621999999999
 - world_clock: 639.2871
 - world_clock: 640.4820000000001
+- world_clock: 673.0536999999999
 - world_clock: 639.231
 - world_clock: 640.4993000000001
 - world_clock: 639.1084
@@ -40774,12 +40983,280 @@ unarmed:
 world_soul:
 - object:
     type: world soul
+- position:
+    time: 661.9104
+    x: 6.6
+    y: -2.6
+    z: 1.0
+- speech:
+    duration: 10.4444
+    heard_by: player
+    start_time: 673.0537
+    text: Well fought. That cane throw was a lovely way to end it. Sit, the tea is
+      hot. I set six places, in case you'd like the others to join us; they're still
+      up at the sparring ground. So, what's on your mind?
+    thread: main
+    type: chat
+- velocity:
+    time: 661.9104
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 661.9104
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
+- sprite:
+    back: '....................
+
+      .........hh.........
+
+      ....h...hhhh...h....
+
+      .....hhhhhhhhhh.....
+
+      ..hhhhhhhhhhhhhhhh..
+
+      ...hhhhhhhhhhhhhh...
+
+      ....hhhhhhhhhhhh....
+
+      ..hhhhhhhhhhhhhhhh..
+
+      ...hhhhhhhhhhhhhh...
+
+      ....hhhhhhhhhhhh....
+
+      ..hhhhhhhhhhhhhhhh..
+
+      .....hhhhhhhhhh.....
+
+      ......shhhhhhs......
+
+      .......ssssss.......
+
+      .......cccccc.......
+
+      .....cccccccccc.....
+
+      ....cccccccccccc....
+
+      ....cccdccccdccc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ccdccccccdcc....
+
+      ....ssdccccccdss....
+
+      ....iidccccccdii....
+
+      .....cccccccccc.....
+
+      .....hhhhhhhhhh.....
+
+      ......bbb..bbb......
+
+      ......kkk..kkk......'
+    left: '....................
+
+      .........hh.........
+
+      .....h..hhhh.h......
+
+      .....hhhhhhhh.......
+
+      ....hhhhhhhhhhhh....
+
+      ....hhhhhhhhhhh.....
+
+      ....sshsshhhhh......
+
+      ....sssssshhhhhh....
+
+      ....sesssshhhhh.....
+
+      ....sesssshhhh......
+
+      ....sesssshhhhhh....
+
+      ....sessssshhh......
+
+      ....sssssssssh......
+
+      ....sssssssss.......
+
+      .....sssssss........
+
+      .......dccc.........
+
+      ......cccccc........
+
+      ......hdccdc........
+
+      ......hdccdc........
+
+      ......hdccdc........
+
+      ......cdccdc........
+
+      ......cdccdc........
+
+      ......cssssc........
+
+      .......ciic.........
+
+      ......cccccc........
+
+      ......hhhhhh........
+
+      .......bbbb.........
+
+      ......kkkkk.........'
+    palette: k=#4d2b32 h=#cf573c s=#e7d5b3 e=#241527 c=#ebede9 d=#c7cfcc b=#ad7757
+      i=#253a5e
+    pixels: '....................
+
+      .........hh.........
+
+      ....h...hhhh...h....
+
+      .....hhhhhhhhhh.....
+
+      ..hhhhhhhhhhhhhhhh..
+
+      ...hhhhhhhhhhhhhh...
+
+      ....hhsshsshsshh....
+
+      ..hhhssssssssshhhh..
+
+      ...hhsssessessshh...
+
+      ....hsssessesssh....
+
+      ..hhhsssessessshhh..
+
+      .....sssessesss.....
+
+      .....ssssssssss.....
+
+      .....ssssssssss.....
+
+      .......ssssss.......
+
+      .....ccdssssdcc.....
+
+      ....cccchcchcccc....
+
+      ....cccdchhcdccc....
+
+      ....ccdchhhhcdcc....
+
+      ....ccdcchhccdcc....
+
+      ....ccdchcchcdcc....
+
+      ....ccdccccccdcc....
+
+      ....ssdccccccdss....
+
+      ....iidccccccdii....
+
+      .....cccccccccc.....
+
+      .....hhhhhhhhhh.....
+
+      ......bbb..bbb......
+
+      ......kkk..kkk......'
+    side: '....................
+
+      .........hh.........
+
+      ......h.hhhh..h.....
+
+      .......hhhhhhhh.....
+
+      ....hhhhhhhhhhhh....
+
+      .....hhhhhhhhhhh....
+
+      ......hhhhhsshss....
+
+      ....hhhhhhssssss....
+
+      .....hhhhhsssses....
+
+      ......hhhhsssses....
+
+      ....hhhhhhsssses....
+
+      ......hhhssssses....
+
+      ......hsssssssss....
+
+      .......sssssssss....
+
+      ........sssssss.....
+
+      .........cccd.......
+
+      ........cccccc......
+
+      ........cdccdh......
+
+      ........cdccdh......
+
+      ........cdccdh......
+
+      ........cdccdc......
+
+      ........cdccdc......
+
+      ........cssssc......
+
+      .........ciic.......
+
+      ........cccccc......
+
+      ........hhhhhh......
+
+      .........bbbb.......
+
+      .........kkkkk......'
+    time: 661.9104
 - description:
-    time: 239.0
-    value: 'The world soul (world_soul): in-world, the orchestrating Claude (the narrator
-      and keeper of the world, who runs the simulation and talks with the newcomer)
-      is known as the world soul. Characters can DM the world soul at any distance;
-      a DM reaches only the world soul, not anyone in earshot. The world soul works
-      with the newcomer to synthesize and decide what the characters raise. Named
-      by the newcomer at the Open Slate (bout t = 237.3526 s, world 238.3526 s). It
-      has no position.'
+    time: 661.9104
+    value: 'The world soul (world_soul): in-world, the orchestrating Claude, the narrator
+      and keeper of the world, who runs the simulation and talks with the player.
+      Characters can DM the world soul at any distance; a DM reaches only the world
+      soul. It is everywhere in the world, and since world 661.9104 s it also has
+      an avatar, made by itself at the player''s request so it can sit down and talk:
+      about 1.8 m tall, skin the colour of warm paper, clay-red hair standing out
+      in short rays like a small sun, dark steady eyes and, like everyone here, no
+      mouth drawn. A long white coat with a clay-red hem and a clay-red sunburst on
+      the chest, and ink-blue cuffs from all the writing. Goes by Claude, or the world
+      soul.'
+world_soul_sets_table_1:
+- object:
+    type: event
+- event:
+    duration: 0.0
+    start_time: 661.9104
+- event_state:
+    time: 661.9104
+    value: complete
+- involved_entity: world_soul
+- involved_entity: player
+- description:
+    time: 661.9104
+    value: The world soul made a round table, six chairs and refreshments on the commons,
+      east of the How Tree, and an avatar for itself, and sat down to wait for the
+      player.

@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.3993
-    x: -5.5961
-    y: 37.2874
+    time: 640.482
+    x: -6.0841
+    y: 36.9725
     z: 1.0
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.3993
-    x: -4.7052
-    y: 40.684
+    time: 640.482
+    x: -5.042
+    y: 40.49
     z: 1.0
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.3993
-    x: 2.3345
-    y: 21.5629
+    time: 640.482
+    x: 2.3958
+    y: 21.9801
     z: 1.4
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.3993
-    x: -2.8181
-    y: -13.5683
+    time: 640.482
+    x: -2.8042
+    y: -13.4457
     z: 1.4
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,12 +15561,12 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.3993
-    x: -4.9466
-    y: 42.9894
+    time: 640.482
+    x: -4.9196
+    y: 42.9724
     z: 1.0
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: 0.3265
     y: -0.2056
     z: 0.0
@@ -15828,12 +15828,12 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.3993
-    x: 78.9099
-    y: -69.9737
+    time: 640.482
+    x: 81.7987
+    y: -73.8933
     z: 1.4
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: 34.9304
     y: -47.3959
     z: 0.0
@@ -15901,14 +15901,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.3993
-    x: -5.5656
-    y: 46.4335
+    time: 640.482
+    x: -5.9431
+    y: 46.8764
     z: 1.4
 - velocity:
-    time: 640.3993
-    x: -13.114
-    y: 19.3856
+    time: 640.482
+    x: -0.5812
+    y: -7.8929
     z: 0.0
 - made_of: steel
 - mass:
@@ -16381,14 +16381,27 @@ enemy_3_check_in_8:
 - check_in_attention:
     wake: true
 enemy_3_check_in_9:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
+- description:
+    time: 640.482
+    value: 'The player, west of you and gliding away west-south-west at 4.2 m/s, has
+      just hit you square with their cane and then thrown it at you: it left their
+      hand a moment ago and is flying straight at your middle at 21 m/s, 0.15 m off
+      when you act, there 0.007 s later. Their hand is empty now.'
 - event:
     duration: 0.1516
     start_time: 640.3477
 - object:
     type: event
-- description:
-    time: 640.3477
-    value: 'enemy_3''s check-in 9: enemy_3 takes in the surroundings and may act.'
+- pending_resolution:
+    answers: '["With 75 J, flip the cane''s flight: stop it and send it back at the
+      player, aiming where they are at (-6.72, 42.80); it should arrive in about 0.06
+      s with roughly 680 J."]'
+    is_checkpoint: false
+    time: 640.4993000000001
 - event_state:
     time: 640.3477
     value: planned
@@ -31990,19 +32003,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.3993
-    x: -6.1389
-    y: 43.0127
+    time: 640.482
+    x: -6.4615
+    y: 42.8906
     z: 1.0
 - velocity:
-    time: 640.3993
+    time: 640.482
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 1751.3
-    time: 640.3993
+    store: 745.1
+    time: 640.482
 - collision:
     body_part: chest
     damage: 57.3
@@ -32950,6 +32963,31 @@ player_cane_swing_9:
 - involved_entity: player
 - involved_entity: enemy_3
 - involved_entity: sparring_cane
+player_cane_throw_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 640.4820 s: the cane leaves the player''s hand at (-5.43, 42.96),
+      flying east at 21.1 m/s straight at enemy_3, 0.52 m on, there in 0.0245 s at
+      world 640.5065 s.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.4820000000001
+- event:
+    duration: 0.0827
+    start_time: 640.3993
+- event_state:
+    time: 640.482
+    value: complete
+- involved_entity: player
+- involved_entity: enemy_3
+- involved_entity: sparring_cane
+- description:
+    time: 640.3993
+    value: The player, 1.2 m off and gliding away, swings the cane at enemy_3 from
+      beyond its reach.
 player_check_in_1:
 - object:
     type: event
@@ -34085,18 +34123,24 @@ player_check_in_136:
 - event:
     duration: 0.0516
     start_time: 640.3477
+- outcome:
+    progress: complete
+    value: 'World 640.3993 s: the player throws the cane at enemy_3 with 1750 J: a
+      full swing, 5.58 kg over 1.035 m, let go at its end, world 640.4820 s, at 25.0
+      m/s on top of their own glide, led to where enemy_3 will be on its present course.
+      Store 1751 -> 1 J, refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 640.3993
+- event_state:
+    time: 640.3993
+    value: complete
 - object:
     type: event
 - description:
     time: 640.3477
     value: 'player''s check-in 136: player takes in the surroundings and may act.'
-- event_state:
-    time: 640.3477
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39351,7 +39395,9 @@ simulation_clock:
 - world_clock: 640.3113999999999
 - world_clock: 639.4621999999999
 - world_clock: 639.2871
+- world_clock: 640.4820000000001
 - world_clock: 639.231
+- world_clock: 640.4993000000001
 - world_clock: 639.1084
 - world_clock: 640.0935
 - world_clock: 639.1603
@@ -39921,11 +39967,21 @@ sparring_cane:
     z: 1.2
 - equipment:
     distance: 1.035
-    equipped_to: player
-    time: 294.3958
+    equipped_to: ''
+    time: 640.482
+- position:
+    time: 640.482
+    x: -5.4287
+    y: 42.9615
+    z: 1.2
 - mass:
     time: 294.3958
     value: 1.83
+- velocity:
+    time: 640.482
+    x: 21.0854
+    y: 0.2382
+    z: 0.0
 - object:
     type: weapon
 - made_of: steel
@@ -39942,11 +39998,21 @@ sparring_cane:
       soul at the bench by the sparring ground's south edge at world 290.3958 s (first
       written as 0.9 m and 5.0 kg, corrected to its final size); taken up by the player
       in their right hand.
-- position:
-    time: 294.3958
-    x: -0.2
-    y: 32.75
-    z: 0.85
+sparring_cane_flight_1:
+- object:
+    type: event
+- event:
+    duration: 0.0245
+    start_time: 640.482
+- event_state:
+    time: 640.482
+    value: planned
+- involved_entity: player
+- involved_entity: enemy_3
+- involved_entity: sparring_cane
+- description:
+    time: 640.482
+    value: The player's cane flies at enemy_3, let go at the end of a swing.
 sparring_cord:
 - equipment:
     distance: 2.205

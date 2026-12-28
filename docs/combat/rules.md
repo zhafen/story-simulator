@@ -124,9 +124,8 @@ foot+shin 4.3 kg, whole leg 12 kg, head 6 kg, whole body 75 kg.
   (0.75 m, shoulder to grip) + the weapon's length past the grip. E.g. a solid
   steel cane 3 cm across, 0.33 m (0.285 m past a 4.5 cm grip), 1.83 kg: D =
   1.035 m, and a 300 J swing lands in T ≈ 0.1996 s, just under one poll.
-- Reach counts from the striker's middle to the nearest point of the target's
-  body, the box its `dimensions` give (a person: 0.45 m wide, 0.3 m deep,
-  1.8 m tall), not to its middle (set by the player, 2026-12-28).
+- Reach counts from the striker's middle to the middle of the target's body
+  (set by the player, 2026-12-28).
 - Turning around is free: it takes no time or energy, as part of any action
   (set by the player, 2026-12-28).
 - A weapon's shape doesn't matter: sharp, pointed or blunt weapons of the same

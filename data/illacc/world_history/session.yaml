@@ -23826,6 +23826,38 @@ enemy_3_check_in_12:
 - check_in_attention:
     arrival: true
     wake: true
+enemy_3_check_in_13:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
+- event:
+    duration: 0.167
+    start_time: 640.2698
+- object:
+    type: event
+- event_state:
+    time: 640.2698
+    value: planned
+- pending_resolution:
+    answers: '["I launch my body east-north-east at (-2.6, 44.2) with 180 J, so I''m
+      not where their west-south-west glide will carry them; my two balls keep their
+      courses."]'
+    is_checkpoint: false
+    time: 640.4368000000001
+- involved_entity: enemy_3
+- check_in_attention:
+    wake: true
+- description:
+    time: 640.2698
+    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
+      see, and has no glow. They are at (-4.68, 41.65), 2.1 m from you, middle to
+      middle; at this speed they are at (-6.6, 40.9) 0.5 s from now, (-8.6, 40.2)
+      1 s from now and (-10.5, 39.4) 1.5 s from now. enemy_1 and enemy_2 are limp
+      and slide south-west. You glide off west-north-west at 2.7 m/s. Your ball 2
+      is at (7.7, 27.2) now, still 19 m from the player, moving at 2 m/s to (-7.7,
+      40.5): it gets there in 1.84 s. Your ball 1 is at (46, -25), 83 m from the player,
+      on its way to (-3.4, 43): it gets there in 1.72 s.'
 enemy_3_check_in_2:
 - check_in_attention:
     chose: true
@@ -24193,6 +24225,30 @@ enemy_3_check_in_9:
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
+enemy_3_keeps_watch_1:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 640.2698 s: enemy_3 keeps its eyes on the player and its ball, and
+      means to act again soon.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.2698
+- event:
+    duration: 0.0
+    start_time: 640.2698
+- event_state:
+    time: 640.2698
+    value: planned
+- event_state:
+    time: 640.2698
+    value: complete
+- involved_entity: enemy_3
+- description:
+    time: 640.2698
+    value: enemy_3 keeps its eyes on the player and its ball.
 enemy_3_stone_1:
 - dimensions:
     time: 633.171
@@ -56426,6 +56482,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 640.4368000000001
 - world_clock: 640.0898
 - world_clock: 639.5345
 - world_clock: 639.3877
@@ -56439,6 +56496,7 @@ simulation_clock:
 - world_clock: 639.904
 - world_clock: 639.1603
 - world_clock: 640.204
+- world_clock: 640.2698
 - world_clock: 639.1063
 - world_clock: 639.3125
 - world_clock: 640.2697999999999

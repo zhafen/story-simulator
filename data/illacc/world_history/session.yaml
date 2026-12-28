@@ -22658,6 +22658,10 @@ enemy_3_check_in_4:
 - check_in_attention:
     wake: true
 enemy_3_check_in_5:
+- check_in_attention:
+    chose: true
+    in_sight: enemy_2 player
+    speech_only: false
 - description:
     time: 638.8924000000001
     value: 'enemy_3''s check-in 5: enemy_3 takes in the surroundings and may act.'
@@ -22666,6 +22670,11 @@ enemy_3_check_in_5:
     start_time: 638.8924000000001
 - object:
     type: event
+- pending_resolution:
+    answers: '["Stop ball 2 where it is and pull it back toward the player''s future
+      position (1.86, 42.56), spending 57 J to stop it and 57 J to send it back."]'
+    is_checkpoint: false
+    time: 639.1063
 - description:
     time: 639.0209
     value: 'The player glides south-west at 5.6 m/s and glows: they are casting. They
@@ -47999,6 +48008,9 @@ player_check_in_130:
 - event:
     duration: 0.0491
     start_time: 638.9718
+- event_state:
+    time: 638.9718
+    value: planned
 - outcome:
     progress: complete
     value: 'World 639.0209 s: the player keeps the teleport going and does nothing
@@ -48022,8 +48034,8 @@ player_check_in_130:
     time: 638.9718
     value: 'player''s check-in 130: player takes in the surroundings and may act.'
 - event_state:
-    time: 638.9718
-    value: planned
+    time: 639.0209
+    value: complete
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -54471,6 +54483,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 639.1063
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213

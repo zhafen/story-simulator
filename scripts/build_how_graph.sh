@@ -36,13 +36,14 @@ build() {
 # fetch REPO REF...: from origin, trying once more, since builds run side by side can lock each other out.
 fetch() { git -C "$base/$1" fetch -q origin "${@:2}" 2>/dev/null || { sleep 2; git -C "$base/$1" fetch -q origin "${@:2}"; }; }
 
-# build_commits OUT.json EMC2P IACS STORY_SIMULATOR: check each repo out at its commit into a scratch dir and build there.
+# build_commits OUT.json EMC2P IACS STORY_SIMULATOR: check each repo out at its commit into a scratch dir and build there,
+# with that emc2p's own built-in component types.
 build_commits() {
   local out=$1 tmp r
   shift
   tmp=$(mktemp -d)
   for r in "${repos[@]}"; do git -C "$base/$r" worktree add -q --detach "$tmp/$r" "$1"; shift; done
-  build "$tmp" "$apps/build_how_tree.py" "$out" || true
+  build "$tmp" "$apps/build_how_tree.py" "$out" --builtins emc2p/emc2p/builtins || true
   for r in "${repos[@]}"; do git -C "$base/$r" worktree remove --force "$tmp/$r"; done
   rm -rf "$tmp"
   [[ -s $out ]] || { echo "build of $out failed" >&2; return 1; }

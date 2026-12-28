@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.2704
-    x: -4.8356
-    y: 37.7783
+    time: 640.2904
+    x: -4.9536
+    y: 37.7021
     z: 1.0
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.2704
-    x: -4.1801
-    y: 40.9863
+    time: 640.2904
+    x: -4.2616
+    y: 40.9394
     z: 1.0
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2704
-    x: 2.239
-    y: 20.9127
+    time: 640.2904
+    x: 2.2538
+    y: 21.0135
     z: 1.4
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2704
-    x: -2.8398
-    y: -13.7594
+    time: 640.2904
+    x: -2.8364
+    y: -13.7297
     z: 1.4
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,12 +15561,12 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.2704
-    x: -4.8567
+    time: 640.2904
+    x: -4.8746
     y: 43.0
     z: 1.0
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: -0.8944
     y: 0.0
     z: 0.0
@@ -15819,12 +15819,12 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2704
-    x: 74.4074
-    y: -63.8644
+    time: 640.2904
+    x: 75.106
+    y: -64.8123
     z: 1.4
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: 34.9304
     y: -47.3959
     z: 0.0
@@ -15892,14 +15892,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2704
-    x: -2.1482
-    y: 41.3817
+    time: 640.2904
+    x: -2.81
+    y: 42.36
     z: 1.4
 - velocity:
-    time: 640.2704
-    x: -32.6496
-    y: 48.2638
+    time: 640.2904
+    x: -33.5535
+    y: 49.6
     z: 0.0
 - made_of: steel
 - mass:
@@ -16044,12 +16044,21 @@ enemy_3_ball_2_flight_6:
 enemy_3_ball_2_flight_7:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 640.2904 s: the ball passes the spot it was sent to, (-2.81, 42.36),
+      at 59.9 m/s and hits nobody: the player is 2.9 m further west. It flies on north-west,
+      straight and level.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.2904
 - event:
     duration: 0.7559
     start_time: 639.5345
 - event_state:
-    time: 639.5345
-    value: planned
+    time: 640.2904
+    value: complete
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -16310,16 +16319,27 @@ enemy_3_check_in_7:
 - check_in_attention:
     wake: true
 enemy_3_check_in_8:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
 - description:
-    time: 640.217
-    value: The player glowed, then vanished from in front of you a moment ago and
-      stood right behind you, west of you, their glow gone. They glide on west-south-west
-      at 4.2 m/s, away from you.
+    time: 640.2704
+    value: 'The player glowed, then vanished from in front of you a moment ago and
+      stood right behind you, west of you, 0.9 m off now, middle to middle. They glide
+      on west-south-west at 4.2 m/s, away from you, and are swinging their cane at
+      you: it is on its way.'
 - event:
     duration: 0.2179
     start_time: 640.0935
 - object:
     type: event
+- pending_resolution:
+    answers: '["Send ball 2 back at the player with 300 J, led to (-6.23, 42.98),
+      stopping it first; it arrives in 0.11 s. Step backwards west with 40 J to open
+      distance."]'
+    is_checkpoint: false
+    time: 640.3113999999999
 - event_state:
     time: 640.0935
     value: planned
@@ -31921,19 +31941,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.2704
-    x: -5.6361
-    y: 43.203
+    time: 640.2904
+    x: -5.7141
+    y: 43.1735
     z: 1.0
 - velocity:
-    time: 640.2704
+    time: 640.2904
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 2592.1
-    time: 640.2704
+    store: 771.2
+    time: 640.2904
 - collision:
     body_part: chest
     damage: 57.3
@@ -32851,6 +32871,21 @@ player_cane_swing_8:
 - involved_entity: player
 - involved_entity: enemy_2
 - involved_entity: sparring_cane
+player_cane_swing_9:
+- object:
+    type: event
+- event:
+    duration: 0.0773
+    start_time: 640.2704
+- event_state:
+    time: 640.2704
+    value: planned
+- involved_entity: player
+- involved_entity: enemy_3
+- involved_entity: sparring_cane
+- description:
+    time: 640.2704
+    value: The player, right behind enemy_3, swings the cane at it.
 player_check_in_1:
 - object:
     type: event
@@ -33963,18 +33998,24 @@ player_check_in_135:
 - event:
     duration: 0.0534
     start_time: 640.217
+- outcome:
+    progress: complete
+    value: 'World 640.2704 s: the player turns to enemy_3, 0.81 m off, and swings
+      the cane at it with 2000 J: 5.58 kg over 1.035 m, 26.8 m/s at the end, there
+      0.0773 s later at world 640.3477 s. They glide on at 4.17 m/s, away from it.
+      Store 2592 -> 592 J, refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 640.2704
+- event_state:
+    time: 640.2704
+    value: complete
 - object:
     type: event
 - description:
     time: 640.217
     value: 'player''s check-in 135: player takes in the surroundings and may act.'
-- event_state:
-    time: 640.217
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39224,6 +39265,7 @@ simulation_clock:
 - world_clock: 639.5345
 - world_clock: 640.2704
 - world_clock: 639.3877
+- world_clock: 640.3113999999999
 - world_clock: 639.4621999999999
 - world_clock: 639.2871
 - world_clock: 639.231
@@ -39233,6 +39275,7 @@ simulation_clock:
 - world_clock: 640.217
 - world_clock: 639.1063
 - world_clock: 639.3125
+- world_clock: 640.2904
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213

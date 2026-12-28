@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 639.8256
-    x: -2.211
-    y: 39.472
+    time: 639.904
+    x: -2.6736
+    y: 39.1734
     z: 1.0
 - velocity:
-    time: 639.8256
+    time: 639.904
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 639.8256
-    x: -2.3682
-    y: 42.0295
+    time: 639.904
+    x: -2.6876
+    y: 41.8456
     z: 1.0
 - velocity:
-    time: 639.8256
+    time: 639.904
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 639.8256
-    x: 1.9094
-    y: 18.6688
+    time: 639.904
+    x: 1.9675
+    y: 19.0643
     z: 1.4
 - velocity:
-    time: 639.8256
+    time: 639.904
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 639.8256
-    x: -2.9146
-    y: -14.4188
+    time: 639.904
+    x: -2.9014
+    y: -14.3026
     z: 1.4
 - velocity:
-    time: 639.8256
+    time: 639.904
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,14 +15561,14 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 639.8256
-    x: -4.466
-    y: 43.0066
+    time: 639.904
+    x: -4.5596
+    y: 43.0285
     z: 1.0
 - velocity:
-    time: 639.8256
-    x: -1.0891
-    y: 0.1817
+    time: 639.904
+    x: -1.2977
+    y: 0.3762
     z: 0.0
 - character_energy:
     binding: 1500.0
@@ -15819,14 +15819,14 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 639.8256
-    x: 50.9914
-    y: -32.0874
+    time: 639.904
+    x: 50.741
+    y: -31.7418
     z: 1.4
 - velocity:
-    time: 639.8256
-    x: -2.5286
-    y: 3.4907
+    time: 639.904
+    x: -3.8573
+    y: 5.325
     z: 0.0
 - made_of: steel
 - mass:
@@ -15908,14 +15908,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 639.8256
-    x: 8.7423
-    y: 25.7682
+    time: 639.904
+    x: 8.677
+    y: 25.8754
     z: 1.4
 - velocity:
-    time: 639.8256
-    x: -0.4467
-    y: 0.7341
+    time: 639.904
+    x: -1.2181
+    y: 2.0018
     z: 0.0
 - made_of: steel
 - mass:
@@ -16375,14 +16375,31 @@ enemy_3_check_in_8:
 - check_in_attention:
     wake: true
 enemy_3_check_in_9:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
+- description:
+    time: 639.8256
+    value: 'The player glides on west-south-west at 4.2 m/s, does nothing you can
+      see, and has no glow. They are at (-2.40, 42.52), 2.2 m from you, middle to
+      middle, and will pass south of you. enemy_1 and enemy_2 are limp and slide south-west.
+      You glide off north-west toward (-9, 46), faster and faster, glowing. Your ball
+      2 has turned round at (8.75, 25.75) and is on its way to (-1.5, 42.6), where
+      the player no longer is: it gets there in 1.32 s. Your ball 1 has turned round
+      too, far off, and is on its way to (-3.4, 43): it gets there in 2.31 s.'
 - event:
     duration: 0.1516
     start_time: 639.7524
 - object:
     type: event
-- description:
-    time: 639.7524
-    value: 'enemy_3''s check-in 9: enemy_3 takes in the surroundings and may act.'
+- pending_resolution:
+    answers: '["I drive the ball 2 hard at the player''s current spot, (-2.4, 42.5),
+      spending 120 J to build its speed, then stop myself \u2014 0 J on the stop of
+      my glide is not possible, so I spend 4 J stopping my own body dead and let the
+      ball''s impact energy be 1200 J.\ncontinue: enemy_3 in 0.30 s"]'
+    is_checkpoint: false
+    time: 639.904
 - event_state:
     time: 639.7524
     value: planned
@@ -31984,19 +32001,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 639.8256
-    x: -2.0941
-    y: 42.6349
+    time: 639.904
+    x: -2.3999
+    y: 42.5191
     z: 1.0
 - velocity:
-    time: 639.8256
+    time: 639.904
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 4845.6
-    time: 639.8256
+    store: 5551.2
+    time: 639.904
 - collision:
     body_part: chest
     damage: 57.3
@@ -33997,18 +34014,23 @@ player_check_in_134:
 - event:
     duration: 0.0732
     start_time: 639.7524
+- outcome:
+    progress: complete
+    value: 'World 639.8256 s: the player glides on at 4.17 m/s and does nothing else;
+      they mean to wait until they judge enemy_3''s near ball to be 0.2 s away from
+      them. Store 4846 J, refilling at 9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 639.8256
+- event_state:
+    time: 639.8256
+    value: complete
 - object:
     type: event
 - description:
     time: 639.7524
     value: 'player''s check-in 134: player takes in the surroundings and may act.'
-- event_state:
-    time: 639.7524
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39240,6 +39262,7 @@ simulation_clock:
 - world_clock: 639.231
 - world_clock: 639.8256
 - world_clock: 639.1084
+- world_clock: 639.904
 - world_clock: 639.1603
 - world_clock: 639.1063
 - world_clock: 639.3125

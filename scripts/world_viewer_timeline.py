@@ -404,6 +404,21 @@ def current_value_types(world: dict[str, list[dict]], history: dict[str, list[di
     return sorted({comp for (alias, comp), k in ever.items() if k > now.get((alias, comp), 0)})
 
 
+def page_row(alias: str, comp: str, v) -> list:
+    """Return a history row as the page lists it: [entity, component, time or None, fields].
+
+    Components
+    ----------
+    - how: How is one registry row written for the page?
+    - how_parent: world_viewer_timeline.registry_log
+    """
+    if comp == "sprite" and isinstance(v, dict):
+        v = {k: (f"{len(str(x).split())} rows of pixels" if k in ("pixels", "left", "side", "back") else x) for k, x in v.items()}
+    t = v.get("start_time" if comp == "speech" else "time") if isinstance(v, dict) else None
+    fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
+    return [alias, comp, None if t is None else round(float(t), 6), fields]
+
+
 def registry_log(history: dict[str, list[dict]], gone: dict[str, list[dict]] | None = None) -> str:
     """Return every history row as [entity, component, time or None, fields, event or None], gzipped and base64'd for the page.
 
@@ -426,11 +441,7 @@ def registry_log(history: dict[str, list[dict]], gone: dict[str, list[dict]] | N
     for alias, rs, own, mark in [*((a, rs, spans, []) for a, rs in history.items()), *((a, rs, gone_spans, [1]) for a, rs in (gone or {}).items())]:
         for r in rs:
             for comp, v in r.items():
-                if comp == "sprite" and isinstance(v, dict):
-                    v = {k: (f"{len(str(x).split())} rows of pixels" if k in ("pixels", "left", "side", "back") else x) for k, x in v.items()}
-                t = v.get("start_time" if comp == "speech" else "time") if isinstance(v, dict) else None
-                fields = {k: x for k, x in v.items() if k != "time"} if isinstance(v, dict) else {"value": v}
-                t = None if t is None else round(float(t), 6)
-                rows.append([alias, comp, t, fields, owning_event(alias, t, own), *mark])
+                row = page_row(alias, comp, v)
+                rows.append([*row, owning_event(alias, row[2], own), *mark])
     data = json.dumps(rows, separators=(",", ":"), default=str).encode()
     return base64.b64encode(gzip.compress(data, 9, mtime=0)).decode()

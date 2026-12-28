@@ -196,7 +196,7 @@ class TestDebugTab:
 
     @pytest.mark.slow
     def test_a_host_played_event_is_timed_tied_to_its_rows_and_leaks_nothing(self, world, tmp_path):
-        """Both waits are measured, the host's rows are listed under the event, and no prompt or answer is in the log or the tab."""
+        """Both waits are measured, the host's rows are listed under the event, and no prompt or answer is in the log; the tab holds the stored answer apart from the rows the player sees."""
         ctx, save = world
         paused = asyncio.run(advance_simulation(ctx))
         update_registry("bell_event:\n    - outcome:\n        value: it rang.\n    - event_state:\n        value: complete\n", ctx=ctx)
@@ -220,7 +220,8 @@ class TestDebugTab:
         wrote = [log_rows[i][:2] for i in step["rows"]]
         assert ["bell_event", "outcome"] in wrote and ["simulation_clock", "world_clock"] in [row[:2] for row in log_rows]
         assert not any(component == "pending_resolution" for _, component in wrote)  # holds choices not yet played
-        assert ["bell", "position"] not in wrote and "SECRET" not in json.dumps(data["debug"])
+        assert ["bell", "position"] not in wrote and "SECRET" not in json.dumps(log_rows)
+        assert any(row[1] == "pending_resolution" for row in step["kept"])
 
     def test_a_save_without_a_log_builds_a_page_that_says_so(self, tmp_path):
         """debug is null, and the page has the words for it."""

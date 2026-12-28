@@ -557,11 +557,11 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
         return None
     host = max(hosts, key=lambda e: float(world[e]["event"]["start_time"]))
     start = float(world[host]["event"]["start_time"])
-    raw = raw_rows(save_dir / "world_history")
-    history, _ = split_retracted(raw, save_dir)
-    now = world_now(history)  # a pause taken back hasn't happened
+    # Taken-back rows are told apart before anything is blanked, since they are matched on their fields.
     # Only the times of a cast or push go in the page, up to now: never what it is or where it goes.
     magic, _ = split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)
+    history = without_offense(magic)
+    now = world_now(history)  # a pause taken back hasn't happened
     fighters = []
     joined = sorted(a for a in bodies if (world[a].get("object") or {}).get("type") == "enemy" and a not in involved[host])
     for a in [*involved[host], *joined]:
@@ -925,8 +925,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 if isinstance(row, dict) and "description" in row and alias in world:
                     d = row["description"]
                     world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
-    raw = raw_rows(save_dir / "world_history")
-    kept = split_retracted(raw, save_dir)[0]
+    kept = without_offense(split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)[0])
     now = world_now(kept)
     for a, c in world.items():  # a move under way shows as far as it has got
         ahead = now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3
@@ -1026,14 +1025,17 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     - how: How does the viewer step through a save's history, its conversation and its events?
     - how_parent: scripts.build_world_viewer.build
     """
-    raw = raw_rows(save_dir / "world_history")
-    now = world_now(split_retracted(raw, save_dir)[0])  # a pause taken back hasn't happened
+    raw = raw_rows(save_dir / "world_history", offense=True)
+    whole = split_retracted(raw, save_dir)
+    blanked = [without_offense(part) for part in whole]
+    now = world_now(blanked[0])  # a pause taken back hasn't happened
     history, gone = ({a: [r for r in rs if not any(kept_from_player(a, c, v) for c, v in r.items())] for a, rs in happened(part, now).items()}
-                     for part in split_retracted(raw, save_dir))
+                     for part in blanked)
     collapse = current_value_types(raw_rows(save_dir / "world"), history)
     if ref is not None:
         history, gone = history_since(history, ref, collapse), history_since(gone, ref, [])
     places = {id(r): i for i, r in enumerate(r for part in (history, gone) for rs in part.values() for r in rs)}  # as registry_log lists them
+    shown = {id(f): places[id(b)] for full, part in zip(whole, blanked) for a, rs in part.items() for f, b in zip(full[a], rs) if id(b) in places and f == b}
     names = {i["id"]: i["name"] for i in items}
     start = enc["start"] if enc else 0.0
     ground = (enc or {}).get("ground") or "conversation"
@@ -1065,7 +1067,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
         keys = {k for k in keys if k > ref} | {round(ref, 4)}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, places, since=ref),
+            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, shown, since=ref),
             "collapse": collapse}
 
 

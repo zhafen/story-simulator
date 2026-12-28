@@ -25,7 +25,7 @@ from emc2p.registry import row_key
 from emc2p.utils import dhash
 from story_simulator.debug_log import read_log
 
-from world_viewer_timeline import kept_from_player
+from world_viewer_timeline import page_row
 
 # How many events, newest first, the page carries.
 LIMIT = 40
@@ -35,7 +35,9 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
     """Return the Debug tab's data, or None if the save has no debug log.
 
     `history` is every history row by entity, in file order, and `index`
-    the place in the page of each, by the row's id(). ``steps`` holds the
+    the place in the page of each that the player may see, by the row's
+    id(). This tab alone also holds the others, in full, as each step's
+    ``kept``, for looking into what went wrong. ``steps`` holds the
     newest `limit` events, newest first, ``total`` how many the log has,
     and ``summary`` the times of every span in the log by kind and name.
     `since` leaves out what ran before the world first reached that time.
@@ -53,9 +55,12 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
     nodes = nest(records)
     steps = events(nodes)
     shown = steps[:limit]
-    wrote = written_rows(save_dir, history, index, {e for s in shown for e in s["entries"]})
+    wrote, kept = written_rows(save_dir, history, index, {e for s in shown for e in s["entries"]})
     for s in shown:
-        s["rows"] = sorted(i for e in s.pop("entries") for i in wrote.get(e, []))
+        entries = s.pop("entries")
+        s["rows"] = sorted(i for e in entries for i in wrote.get(e, []))
+        if unseen := [r for e in entries for r in kept.get(e, [])]:
+            s["kept"] = unseen
     return {"steps": shown, "total": len(steps), "since": min(r["start"] for r in records), "summary": summary(nodes)}
 
 
@@ -113,7 +118,11 @@ def events(nodes: list[dict]) -> list[dict]:
     top = []
     for n in nodes:
         if n["root"]:
-            top += [k for k in n["kids"] if k.get("event")] if n["name"].startswith("advance_") else [n]
+            parts = [k for k in n["kids"] if k.get("event")] if n["name"].startswith("advance_") else [n]
+            if parts and parts != [n]:  # what the call held back and wrote at its end goes to its last event
+                own = {e for k in parts for m in (k, *k["kids"]) for e in m.get("entries", [])}
+                parts[-1]["entries"] = [*parts[-1].get("entries", []), *(e for e in n.get("entries", []) if e not in own)]
+            top += parts
     rows, latest = [], {}
     for n in sorted(top, key=seconds):
         event = n.get("event")
@@ -167,15 +176,14 @@ def summary(nodes: list[dict]) -> list[dict]:
     } for (kind, name), ns in groups.items()), key=lambda s: -s["own"])
 
 
-def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int, int], entries: set[int]) -> dict[int, list[int]]:
-    """Return, for each of the write-log `entries`, the page's indices of the history rows it wrote.
+def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int, int], entries: set[int]) -> tuple[dict[int, list[int]], dict[int, list[list]]]:
+    """Return, for each of the write-log `entries`, the page's indices of the history rows it wrote, and the rows it wrote that no other tab shows.
 
     The write log names a row by what the full-history export shows of it
     (emc2p's Registry.dump_write_log): a hash of entity, modifier and
     fields, and which of the entity's rows that read the same it is, in
-    file order. Left out, since the player reads this: a paused turn's
-    stored answers (choices not yet played) and whispers the player is no
-    party to.
+    file order. What no other tab shows: other characters' energy and
+    intents, stored answers, whispers, and what is still ahead.
 
     Components
     ----------
@@ -183,7 +191,7 @@ def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int
     """
     log = Path(save_dir) / WRITE_LOG_FILENAME
     if not entries or not log.is_file():
-        return {}
+        return {}, {}
     written = {}
     for line in log.read_text().splitlines():
         entry = json.loads(line)
@@ -191,16 +199,18 @@ def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int
             for table, names in entry["rows"].get("add", {}).items():
                 written |= {(table, name): entry["entry_id"] for name in names}
     tables = {table for table, _ in written}
-    out, seen = defaultdict(list), Counter()
+    out, kept, seen = defaultdict(list), defaultdict(list), Counter()
     for alias, row in ((alias, row) for alias, rows in history.items() for row in rows):
         (component, value), *_ = row.items()
         table, _, modifier = component.partition(" ")
         fields = value if isinstance(value, dict) else {"value": value}
-        if table not in tables or kept_from_player(alias, component, value):
+        if table not in tables:
             continue
         content = row_key({"entity": dhash(f"{SOURCE_KEY}:{alias}"), "modifier": modifier or None, "fields": fields})
         if entry := written.get((table, f"{content}#{seen[table, content]}")):
-            if id(row) in index:  # not a row still ahead of the world, which the page leaves out
+            if id(row) in index:
                 out[entry].append(index[id(row)])
+            else:
+                kept[entry].append(page_row(alias, component, value))
         seen[table, content] += 1
-    return out
+    return out, kept

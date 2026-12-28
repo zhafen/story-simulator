@@ -163,12 +163,14 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 #plout b{color:var(--brass);font-size:17px}
 /* Energy over the scene at the slider's time: the player's bottom left, the selected target's bottom right (binding and,
    for a character, offense), each current value over its maximum. Opaque, so they read the same over any part of the map. */
-.en{position:absolute;bottom:6px;width:min(172px,calc(50% - 10px));background:#10141feb;border:2px solid var(--card);box-shadow:0 0 0 1px var(--deep);border-radius:6px;padding:4px 7px 5px;pointer-events:none;font-size:12px;line-height:1.2;color:var(--ink)}
+.en{position:absolute;bottom:6px;width:min(224px,calc(50% - 10px));background:#10141feb;border:2px solid var(--card);box-shadow:0 0 0 1px var(--deep);border-radius:6px;padding:4px 7px 5px;pointer-events:none;font-size:12px;line-height:1.2;color:var(--ink)}
 .en[hidden]{display:none}
 .en.l{left:6px}.en.r{right:6px}
+.en.l:has(+.en.r[hidden]){width:min(224px,calc(100% - 12px))}
 .en b{display:block;font:700 13px/1.15 var(--px);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.en .row{display:flex;justify-content:space-between;gap:4px;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
+.en .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 4px;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
 .en .row span:first-child{color:var(--soft)}
+.en .row span:last-child{margin-left:auto;white-space:normal;text-align:right}
 .en .bar{height:8px;background:#2b3247;border:1px solid var(--line);position:relative;overflow:hidden}
 .en .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--brass)}
 .en .bar.d i{background:var(--ink)}

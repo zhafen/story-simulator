@@ -219,6 +219,57 @@ story_sim_world_shapes:
     - how: How is the dark matter distribution converted into worlds?
     - how_parent: story_sim_cosmic_framework
 
+story_sim_world_constitution:
+    - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with. Open, four candidates.
+    - how: How is the material of the ground decided?
+    - how_parent: story_sim_cosmic_framework
+    - question:
+          value: Which rock are the worlds made of?
+          status: open
+
+story_sim_rock_limestone:
+    - description: >
+          Limestone: pale grey to cream, laid down in water and dissolved by it into caves, arches and columns.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Water carves it into the arches, hollows and pillars this ground already has.
+    - pro: Pale, so it passes on much of the light that reaches it.
+    - pro: Fine-grained and soft to cut, a common building stone.
+    - con: On Earth it is mostly made of shells, so it suggests a sea full of life came first.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_basalt:
+    - description: >
+          Basalt: dark grey to black lava rock, sometimes split into six-sided columns, with tunnels where lava drained away.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: The most common rock of planet crusts and sea floors, and it needs no life to form.
+    - pro: Lit spots and windows stand out against it.
+    - con: Takes in most of the light, so the worlds would be dark away from the lights.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_granite:
+    - description: >
+          Granite: speckled light grey to pink, cooled slowly deep down, and worn into rounded domes and boulders.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Weathers into the smooth, rounded shapes this ground already has.
+    - pro: Strong enough for tall towers to stand on.
+    - con: Rarely forms arches or caves.
+    - con: Hard to cut and carve.
+    - how_parent: story_sim_world_constitution
+
+story_sim_rock_sandstone:
+    - description: >
+          Sandstone: red, orange or tan sand pressed into stone, in visible layers, and carved by wind and water into arches.
+    - solution:
+          value: story_sim_world_constitution
+    - pro: Known for natural arches and smooth, flowing canyon walls.
+    - pro: Its layers and warm colour make places easy to tell apart.
+    - con: Needs an older rock to be ground into sand first.
+    - con: Near the orange light of the glowing spots, its own colour hardly shows.
+    - how_parent: story_sim_world_constitution
+
 story_sim_density_surfaces:
     - description: >
           A surface of constant density is the ground. Denser matter is inside

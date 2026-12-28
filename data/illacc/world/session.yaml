@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.2904
-    x: -4.9536
-    y: 37.7021
+    time: 640.3114
+    x: -5.0775
+    y: 37.6221
     z: 1.0
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.2904
-    x: -4.2616
-    y: 40.9394
+    time: 640.3114
+    x: -4.3471
+    y: 40.8901
     z: 1.0
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2904
-    x: 2.2538
-    y: 21.0135
+    time: 640.3114
+    x: 2.2694
+    y: 21.1195
     z: 1.4
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2904
-    x: -2.8364
-    y: -13.7297
+    time: 640.3114
+    x: -2.8329
+    y: -13.6986
     z: 1.4
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,19 +15561,19 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.2904
-    x: -4.8746
+    time: 640.3114
+    x: -4.8934
     y: 43.0
     z: 1.0
 - velocity:
-    time: 640.2904
-    x: -0.8944
+    time: 640.3114
+    x: -1.9272
     y: 0.0
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 639.9111
+    time: 640.6893
 - object:
     type: enemy
 - played_by:
@@ -15819,12 +15819,12 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2904
-    x: 75.106
-    y: -64.8123
+    time: 640.3114
+    x: 75.8395
+    y: -65.8076
     z: 1.4
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: 34.9304
     y: -47.3959
     z: 0.0
@@ -15892,12 +15892,12 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2904
-    x: -2.81
-    y: 42.36
+    time: 640.3114
+    x: -3.5146
+    y: 43.4016
     z: 1.4
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: -33.5535
     y: 49.6
     z: 0.0
@@ -16066,6 +16066,22 @@ enemy_3_ball_2_flight_7:
     time: 639.5345
     value: A steel ball of enemy_3's, off to the south-east, stops in the air and
       starts north-west once more.
+enemy_3_ball_2_flight_8:
+- object:
+    type: event
+- event:
+    duration: 0.3076
+    start_time: 640.3114
+- event_state:
+    time: 640.3114
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- involved_entity: player
+- description:
+    time: 640.3114
+    value: A steel ball of enemy_3's, just past the fighters to the north, slows down,
+      stops in the air and turns back south.
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -16332,6 +16348,18 @@ enemy_3_check_in_8:
 - event:
     duration: 0.2179
     start_time: 640.0935
+- outcome:
+    progress: complete
+    value: 'World 640.3114 s: enemy_3 turns its ball 2 round with 300 J: it is at
+      (-3.51, 43.40), flying off at 59.9 m/s, so 179 J of that stop it, by world 640.4557
+      s and at (-5.94, 46.98), and 121 J send it at (-6.23, 42.98), 4.0 m, there at
+      640.6190 s, moving at 49.1 m/s with 1207 J: 0.31 s in all, not the 0.11 s it
+      has in mind. It steps west with 40 J, 1.93 m/s now, which is toward the player.
+      It sets nothing against the cane. enemy_3 glows until the ball is there. Store
+      600 -> 260 J.'
+- event_state:
+    time: 640.3114
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -16340,9 +16368,6 @@ enemy_3_check_in_8:
       distance."]'
     is_checkpoint: false
     time: 640.3113999999999
-- event_state:
-    time: 640.0935
-    value: planned
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -31941,19 +31966,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.2904
-    x: -5.7141
-    y: 43.1735
+    time: 640.3114
+    x: -5.796
+    y: 43.1425
     z: 1.0
 - velocity:
-    time: 640.2904
+    time: 640.3114
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
-    store: 771.2
-    time: 640.2904
+    store: 960.2
+    time: 640.3114
 - collision:
     body_part: chest
     damage: 57.3
@@ -32874,6 +32899,10 @@ player_cane_swing_8:
 player_cane_swing_9:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.3477
 - event:
     duration: 0.0773
     start_time: 640.2704
@@ -39264,6 +39293,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 639.5345
 - world_clock: 640.2704
+- world_clock: 640.3477
 - world_clock: 639.3877
 - world_clock: 640.3113999999999
 - world_clock: 639.4621999999999

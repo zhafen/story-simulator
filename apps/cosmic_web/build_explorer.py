@@ -21,9 +21,10 @@ from pathlib import Path
 IMAGES = Path(__file__).resolve().parents[2] / "docs" / "images"
 # Each scene: its name, a note, its choices (a name, then what each option is called), and where a mix's picture may be
 SCENES = [
-    {"name": "Arch and pool", "note": "A small made-up place, not cut from the simulation.",
+    {"name": "Arch and pool", "note": "A small made-up place, not cut from the simulation. Plain light is an even sky and a sun; the others are one very bright spot and two wide, dim ones, as different in strength as in the mixed spots of Shore city but closer together. Pale blue to off-white are the brightest colours of Apollo, the World Viewer's palette. In dark light the spots take light away from an even, bright sky.",
      "choices": [["Rock", {"granite": "Speckled granite", "granite_plain": "Unspeckled granite", "limestone": "Limestone", "basalt": "Basalt", "sandstone": "Sandstone"}],
-                 ["Light", {"plain": "Plain light", "golden": "Golden", "daylight": "Daylight", "lamp": "Classic lamp", "rainbow": "Rainbow"}]]},
+                 ["Light", {"plain": "Plain light", "daylight": "Daylight", "lamp": "Classic lamp", "rainbow": "Rainbow", "palette": "World Viewer colours",
+                           "ice": "Pale blue", "leaf": "Pale green", "cream": "Cream", "yellow": "Yellow", "apricot": "Apricot", "pink": "Pink", "white": "Off-white", "dark": "Dark light"}]]},
     {"name": "Shore city", "note": "A place cut from the simulation, with ground of plain brown earth and no lit windows.",
      "choices": [["Light from", {"voids": "The voids", "few": "A few bright spots", "middle": "Middling spots", "mixed": "Bright and small spots mixed", "many": "Many dim spots"}],
                  ["View", {"near": "Close up", "wide": "From far off"}]]},

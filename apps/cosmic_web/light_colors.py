@@ -2,17 +2,18 @@
 
     python apps/cosmic_web/light_colors.py OUT_DIR [SAMPLES] [COLOURS] [WIDTH] [ROCKS]
 
-COLOURS is a list out of golden, daylight, lamp, rainbow and plain, with commas between.
+COLOURS is a list out of daylight, lamp, rainbow, palette, dark, plain and those in APOLLO, with commas between.
+Dark is an even pale sky less the light the spots would give, as if they soaked light up: no real light can, but its effect is a plain subtraction.
 Plain has no glowing spots, but a pale sky and a sun, to judge the rock by.
 ROCKS is one out of granite, plain_granite, limestone, basalt and sandstone; each picture is OUT_DIR/ROCK_COLOUR.jpg.
-Every colour but plain gives off the same total light (the average of red, green and blue) and every picture is shown at the same exposure.
+Every colour but plain and dark gives off the same total light (the average of red, green and blue) and every picture is shown at the same exposure.
 The place isn't cut from the simulation: it is a few smooth shapes run together, to curve like the ground there.
 Needs mitsuba, pyoidn, scikit-image, scipy and pillow.
 
 Components
 ----------
 - how: How are materials and colours compared without the whole world?
-- how_parent: story_sim_light_color
+- how_parent: story_sim_render_explorer
 """
 from __future__ import annotations
 
@@ -35,17 +36,17 @@ mi.set_variant("llvm_ad_rgb")
 LOW, HIGH, CELL = np.array([-9.0, -4.0, -2.2]), np.array([9.0, 17.0, 9.0]), 0.05  # the place, and how fine it is cut
 WATER = 0.0  # height of the water
 EYE, TARGET, FOV = [0.3, -3.3, 1.75], [0.1, 6.0, 1.85], 64
-# Glowing spots: which way each lies from a point in the open, how far it reaches, and how bright its middle is
-SPOTS = [([2.4, 2.2, 1.2], [0.75, 0.75, -0.6], 0.85, 13), ([-1.0, 5.0, 2.0], [-1.0, 0.35, 0.15], 0.75, 6), ([0.5, 4.5, 2.0], [0.0, 0.25, 1.0], 0.95, 6),
-         ([1.5, 3.0, 2.0], [4.1, 5.5, 0.2], 0.85, 7), ([-1.0, 1.6, 0.8], [-0.4, 0.5, -1.0], 0.75, 8), ([-0.6, 9.0, 2.5], [0.05, 1.0, -0.2], 1.05, 7),
-         ([-2.6, 2.0, 2.2], [-2.6, 4.2, -0.9], 0.80, 5)]
+# Glowing spots: which way each lies from a point in the open, how far it reaches, and how bright its middle is.
+# As in render.py's mixed light, one is very bright and the others 1.8 times wider with middles 32 times dimmer. There are more here than so small a view would have.
+SPOTS = [([2.4, 2.2, 1.2], [0.75, 0.75, -0.6], 0.45, 160), ([-1.0, 5.0, 2.0], [-1.0, 0.35, 0.15], 0.81, 5), ([-0.6, 9.0, 2.5], [0.05, 1.0, -0.2], 0.81, 5)]
 COLOURS = {  # in linear red, green and blue
-    "golden": [1.0, 0.54, 0.07],
     "daylight": [1.0, 0.98, 1.0],  # 6500 K
     "lamp": [1.0, 0.40, 0.095],  # a filament at 2700 K
 }
 EXPOSURE = 5.5  # the same in every picture, so a dark rock looks dark
-HUES = [0.09, 0.62, 0.86, 0.40, 0.50, 0.74, 0.0]  # of the rainbow, one for each spot
+HUES = [0.09, 0.62, 0.86]  # of the rainbow, one for each spot
+PALETTE = ["#da863e", "#73bed3", "#df84a5"]  # bright colours of Apollo, the palette of the World Viewer, one for each spot
+APOLLO = {"ice": "#a4dddb", "leaf": "#d0da91", "cream": "#e7d5b3", "yellow": "#e8c170", "apricot": "#da863e", "pink": "#df84a5", "white": "#ebede9"}  # the brightest of each of its ramps, for all spots alike
 
 
 def shape(points: list[np.ndarray]) -> np.ndarray:
@@ -326,7 +327,7 @@ def pool() -> dict:
                  {"bsdf": {"type": "mask", "opacity": {"type": "mirrored"}, "b": mirror}})
 
 
-def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,rainbow", width: str = "1280", rocks: str = "granite") -> None:
+def main(out: str, samples: str = "256", colours: str = "daylight,lamp,rainbow", width: str = "1280", rocks: str = "granite") -> None:
     """Render the place in each rock and colour.
 
     Components
@@ -348,23 +349,35 @@ def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,ra
         stone = {"type": "twosided", "b": {"type": "principled", "base_color": {"type": "rock", "kind": kind}, "roughness": 0.6, "specular": 0.35}}
         still = {"type": "scene", "rock": solid("rock", corners, faces[where < 0], normals, {"bsdf": stone}), "pool": water}
         patches = [solid(f"spot{k}", corners, faces[where == k], normals, {"bsdf": stone}) for k in range(len(SPOTS))]
-        tints = [np.array(COLOURS[name]) if name in COLOURS else np.array(colorsys.hsv_to_rgb(hue, 0.88, 1)) ** 1.6 for hue in HUES]
+        if name == "palette" or name in APOLLO:
+            codes = PALETTE if name == "palette" else [APOLLO[name]] * len(SPOTS)
+            tints = [np.array([((c + 0.055) / 1.055) ** 2.4 for c in np.array(list(bytes.fromhex(code[1:]))) / 255]) for code in codes]
+        elif name == "dark":
+            tints = [np.ones(3)] * len(SPOTS)
+        else:
+            tints = [np.array(COLOURS[name]) if name in COLOURS else np.array(colorsys.hsv_to_rgb(hue, 0.88, 1)) ** 1.6 for hue in HUES]
         lights = {f"spot{k}": patch | {"emitter": {"type": "area", "radiance": {"type": "glow", "middle": mi.ScalarPoint3f(*middle), "reach": reach, "colour": mi.ScalarColor3f(*(tint / tint.mean() * bright))}}}
                   for k, (patch, middle, (_, _, reach, bright), tint) in enumerate(zip(patches, middles, SPOTS, tints))}
         if name == "plain":
             lights = {f"spot{k}": patch for k, patch in enumerate(patches)} | {"sky": {"type": "constant", "radiance": {"type": "rgb", "value": 0.09}},
                       "sun": {"type": "directional", "direction": [0.55, 0.65, -0.75], "irradiance": {"type": "rgb", "value": 0.62}}}
-        scene = mi.load_dict(still | lights)
-        layers = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "aov", "aovs": "albedo:albedo,normal:sh_normal"}), spp=64)))[..., -6:].astype("f4")
-        guides = {"albedo": np.ascontiguousarray(layers[..., :3].clip(0, 1)), "normal": np.ascontiguousarray(layers[..., 3:])}
-        each, total = 16, 0
-        parts = max(1, int(samples) // each)
-        for seed in range(parts):
-            part = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "volpath", "max_depth": 9}), spp=each, seed=seed)))[..., :3]
-            total = total + np.minimum(part, 60)  # a single bright speck may not outshine a spot
-        image = np.asarray(pyoidn.denoise(np.ascontiguousarray((total / parts).astype("f4")), **guides, hdr=True))
+        takes = [(1, lights)]
+        if name == "dark":
+            takes = [(1, {f"spot{k}": patch for k, patch in enumerate(patches)} | {"sky": {"type": "constant", "radiance": {"type": "rgb", "value": 0.3}}}), (-1, lights)]
+        image = 0
+        for sign, lit in takes:
+            scene = mi.load_dict(still | lit)
+            layers = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "aov", "aovs": "albedo:albedo,normal:sh_normal"}), spp=64)))[..., -6:].astype("f4")
+            guides = {"albedo": np.ascontiguousarray(layers[..., :3].clip(0, 1)), "normal": np.ascontiguousarray(layers[..., 3:])}
+            each, total = 16, 0
+            parts = max(1, int(samples) // each)
+            for seed in range(parts):
+                part = np.nan_to_num(np.array(mi.render(scene, sensor=sensor, integrator=mi.load_dict({"type": "volpath", "max_depth": 9}), spp=each, seed=seed)))[..., :3]
+                total = total + np.minimum(part, 60)  # a single bright speck may not outshine a spot
+            image = image + sign * np.asarray(pyoidn.denoise(np.ascontiguousarray((total / parts).astype("f4")), **guides, hdr=True))
         shown = image * EXPOSURE
-        shown = 0.93 * shown + 0.07 * gaussian_filter(np.minimum(shown, 30), (size[1] / 28, size[1] / 28, 0))  # the haze an eye sees around bright things
+        shown = 0.93 * shown + 0.07 * gaussian_filter(shown.clip(-30, 30), (size[1] / 28, size[1] / 28, 0))  # the haze an eye sees around bright things
+        shown = np.maximum(shown, 0)
         shown = shown * (1 + shown / 36) / (1 + shown)  # bright parts fade towards white
         mi.util.write_bitmap(f"{out}/{kind}_{name}.png", mi.TensorXf(shown.clip(0, 1).astype("f4")), write_async=False)
         Image.open(f"{out}/{kind}_{name}.png").convert("RGB").save(f"{out}/{kind}_{name}.jpg", quality=88, optimize=True)

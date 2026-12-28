@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.2698
-    x: -4.832
-    y: 37.7805
+    time: 640.4368
+    x: -5.8174
+    y: 37.1446
     z: 1.0
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.2698
-    x: -4.1776
-    y: 40.9877
+    time: 640.4368
+    x: -4.8579
+    y: 40.596
     z: 1.0
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2698
-    x: 2.2385
-    y: 20.9096
+    time: 640.4368
+    x: 2.3623
+    y: 21.7521
     z: 1.4
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2698
-    x: -2.8399
-    y: -13.7603
+    time: 640.4368
+    x: -2.8118
+    y: -13.5127
     z: 1.4
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,19 +15561,19 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.2698
-    x: -5.1248
-    y: 43.2435
+    time: 640.4368
+    x: -5.5461
+    y: 43.4208
     z: 1.0
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: -2.5229
     y: 1.0617
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 640.888
+    time: 641.0881
 - object:
     type: enemy
 - played_by:
@@ -15819,14 +15819,14 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.2698
-    x: 48.1962
-    y: -28.2286
+    time: 640.4368
+    x: 46.2804
+    y: -25.5839
     z: 1.4
 - velocity:
-    time: 640.2698
-    x: -10.0567
-    y: 13.8833
+    time: 640.4368
+    x: -12.887
+    y: 17.7905
     z: 0.0
 - made_of: steel
 - mass:
@@ -15908,14 +15908,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.2698
-    x: 7.8768
-    y: 27.0607
+    time: 640.4368
+    x: 7.7762
+    y: 27.1486
     z: 1.4
 - velocity:
-    time: 640.2698
-    x: -1.7396
-    y: 1.8493
+    time: 640.4368
+    x: -1.1848
+    y: 1.0221
     z: 0.0
 - made_of: steel
 - mass:
@@ -16166,6 +16166,20 @@ enemy_3_body_flight_1:
     time: 639.7524
     value: 'enemy_3''s magic pushes its own body: it glides off north-west, faster
       and faster.'
+enemy_3_body_flight_2:
+- object:
+    type: event
+- event:
+    duration: 1.2461
+    start_time: 640.4368
+- event_state:
+    time: 640.4368
+    value: planned
+- involved_entity: enemy_3
+- description:
+    time: 640.4368
+    value: 'enemy_3''s magic pushes its own body: it slows and swings round to the
+      east.'
 enemy_3_check_in_1:
 - check_in_attention:
     chose: true
@@ -16323,9 +16337,15 @@ enemy_3_check_in_13:
     start_time: 640.2698
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 640.4368 s: enemy_3 pushes its own body with 180 J from (-5.55,
+      43.42), drifting at 2.74 m/s, toward (-2.6, 44.2): 75 kg over 3.05 m, there
+      at world 641.6829 s, moving at 7.25 m/s. Its balls go on as sent. enemy_3 glows
+      until all have arrived. Store 194 -> 14 J.'
 - event_state:
-    time: 640.2698
-    value: planned
+    time: 640.4368
+    value: complete
 - pending_resolution:
     answers: '["I launch my body east-north-east at (-2.6, 44.2) with 180 J, so I''m
       not where their west-south-west glide will carry them; my two balls keep their
@@ -16345,6 +16365,29 @@ enemy_3_check_in_13:
       is at (7.7, 27.2) now, still 19 m from the player, moving at 2 m/s to (-7.7,
       40.5): it gets there in 1.84 s. Your ball 1 is at (46, -25), 83 m from the player,
       on its way to (-3.4, 43): it gets there in 1.72 s.'
+enemy_3_check_in_14:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
+- event:
+    duration: 0.2087
+    start_time: 640.4368000000001
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn and step east away from the player, adding 6 m/s to my body
+      with 1350 J, and simultaneously send ball_2 from (7.53, 27.36) toward (15, 45)
+      with 100 J, so it covers the ground in about 3 s."]'
+    is_checkpoint: false
+    time: 640.6455000000001
+- description:
+    time: 640.4368000000001
+    value: 'enemy_3''s check-in 14: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 640.4368000000001
+    value: planned
+- involved_entity: enemy_3
 enemy_3_check_in_2:
 - check_in_attention:
     chose: true
@@ -32258,19 +32301,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.2698
-    x: -3.8267
-    y: 41.9789
+    time: 640.4368
+    x: -4.4781
+    y: 41.7323
     z: 1.0
 - velocity:
-    time: 640.2698
+    time: 640.4368
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
     store: 6000.0
-    time: 640.2698
+    time: 640.4368
 - collision:
     body_part: chest
     damage: 57.3
@@ -39521,6 +39564,7 @@ simulation_clock:
 - world_clock: 639.231
 - world_clock: 639.8256
 - world_clock: 639.1084
+- world_clock: 640.6455000000001
 - world_clock: 639.904
 - world_clock: 639.1603
 - world_clock: 640.204

@@ -1,10 +1,14 @@
 """Path-trace what someone near a city would see, lit in each way under consideration.
 
-    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS]
+    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH]
 
 LIGHTS is a list out of voids, few, middle, many, mixed, ground and placed, with commas between.
 The first five give off the same total light and are shown at the same exposure, so only the pattern differs.
 The exposure is the voids' own; without voids in the list, it comes from their pictures already in OUT_DIR.
+
+With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
+region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
+apart and added up, so OUT_DIR/ROCK_LIGHTS_VIEW.jpg can be made again by `developed` without rendering.
 
 Needs mitsuba, pyoidn, scikit-image, scipy, h5py and matplotlib. WATER.npz is the file build.py keeps.
 Lengths are in km at build.py's default scale, where the finest hills are little over 1 km wide, in the city's own directions: z is up there.
@@ -24,13 +28,15 @@ import drjit as dr
 import mitsuba as mi
 import numpy as np
 import pyoidn
-from scipy.ndimage import map_coordinates
+from PIL import Image
+from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
 mi.set_variant("llvm_ad_rgb")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as b  # noqa: E402
+import light_colors as looks  # noqa: E402
 
 KM = b.SCALE  # km in one Mpc/h
 SIZE = (960, 540)
@@ -41,6 +47,10 @@ FIRE = np.array([1.6, 0.62, 0.2]) / 0.8067  # their colour, on average 1
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
 CLAMP = 200  # the most one sample may bring, against how bright its surroundings are, or the brightness the picture is exposed for if that is more
 WHITE = 20  # how bright turns fully white, where 0.8 is what the picture is exposed for
+HOME, REGION = "cream", 66.0  # the colour of the spots around the city, and how far it is to the next colour, in km
+WINDOW = np.array([1.9, 0.87, 0.23])  # the colour of the windows, on average 1: warmer than the cream of the spots
+WINDOWS = 2.4  # how bright they are, where 0.8 is what the picture is exposed for
+EXPOSED = {"near": 2.7, "wide": 0.6, "close": 0.9}  # what each view of a rock is exposed for
 NEAR, FAR = 3.0, 12.0  # Mpc/h across the ground in full detail, and the coarser land beyond it
 
 
@@ -87,9 +97,66 @@ def blended(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray
     """
     made = mesh(name, corners, faces, bsdf)
     marked = mi.load_dict({"type": "ply", "filename": made["filename"]})
-    marked.add_attribute("vertex_glow", mi.TensorXf((share[np.unique(faces)][:, None] * np.asarray(glow)).astype("f4")))
+    marked.add_attribute("vertex_glow", mi.TensorXf((share[:, None] * np.asarray(glow))[np.unique(faces)].astype("f4")))
     marked.write_ply(made["filename"])
     return made | {"emitter": {"type": "area", "radiance": {"type": "mesh_attribute", "name": "vertex_glow"}}}
+
+
+class Land(looks.Rock):
+    """A rock as it looks from a distance: broad stains, and beds a few tens of metres thick that show faintly.
+
+    Components
+    ----------
+    - how: How does land seen from kilometres away show the rock picked?
+    """
+
+    def eval(self, si: mi.SurfaceInteraction3f, active: bool = True) -> mi.Color3f:
+        """The colour at a place on the surface, with a km for a unit."""
+        p = mi.Point3f(0.80 * si.p.x + 0.60 * si.p.y, -0.60 * si.p.x + 0.80 * si.p.y, si.p.z)
+        p += 0.22 * mi.Vector3f(looks.cloudy(p * 1.9, 60), looks.cloudy(p * 1.9, 61), looks.cloudy(p * 1.9, 62)) + 0.05 * mi.Vector3f(looks.cloudy(p * 9, 63), looks.cloudy(p * 9, 64), 0)  # so that the noise's own grid does not show
+        bed = p.z + 0.05 * looks.cloudy(p * 1.5, 50)
+        beds = 0.6 * looks.cloudy(mi.Point3f(0, 0, bed * 22), 51) + 0.4 * looks.cloudy(mi.Point3f(0, 0, bed * 60), 52)
+        across = mi.Point3f(0.77 * p.x + 0.64 * p.z, p.y, 0.77 * p.z - 0.64 * p.x)  # the same noise at a slant, to hide its grid
+        return (0.5 * self.dry(p * 2.5) + 0.5 * self.dry(across * 1.7)) * (0.80 + 0.28 * beds + 0.12 * looks.cloudy(p * 45, 53))
+
+    def to_string(self) -> str:
+        """Its name."""
+        return f"Land[{self.kind}]"
+
+
+mi.register_texture("land", lambda props: Land(props))
+
+
+def regions(places: np.ndarray, seed: int = 4) -> np.ndarray:
+    """The colour of each spot: that of the region it is in, on average 1. The city is in the middle of a region of HOME's colour.
+
+    Components
+    ----------
+    - how: How are the colours of the light spread over the land?
+    """
+    linear = lambda code: ((np.array(list(bytes.fromhex(code[1:]))) / 255 + 0.055) / 1.055) ** 2.4
+    colours = {name: linear(code) / linear(code).mean() for name, code in looks.APOLLO.items()}
+    rng, others = np.random.default_rng(seed), [name for name in colours if name != HOME]
+    steps = [np.array(v) for v in np.ndindex(5, 5, 5)]
+    middles = np.array([(v - 2) * REGION + (rng.uniform(-0.2, 0.2, 3) * REGION if (v != 2).any() else 0) for v in steps])
+    names = [others[rng.integers(len(others))] if (v != 2).any() else HOME for v in steps]
+    return np.array([colours[name] for name in names])[cKDTree(middles).query(places)[1]]
+
+
+def developed(out: str, name: str, windows: float = WINDOWS) -> None:
+    """The picture of the spots' light and the windows' together, from what was kept of each.
+
+    Components
+    ----------
+    - how: How are lit windows added to a picture?
+    """
+    spots, panes = (np.load(f"{out}/{kind}.npy") for kind in (name, name.replace("mixed", "windows")))
+    shown = (spots * 0.8 / EXPOSED[name.split("_")[-1]] + panes * windows).astype("f4")
+    wide = shown.shape[0] / 60
+    shown = 0.94 * shown + 0.06 * gaussian_filter(shown.clip(0, 30), (wide, wide, 0))  # the haze an eye sees around bright things
+    shown = shown * (1 + shown / WHITE**2) / (1 + shown)
+    mi.util.write_bitmap(f"{out}/{name}.png", mi.TensorXf(shown), write_async=False)
+    Image.open(f"{out}/{name}.png").convert("RGB").save(f"{out}/{name}.jpg", quality=88, optimize=True)
 
 
 def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray, count: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -143,7 +210,7 @@ def finer(corners: np.ndarray, faces: np.ndarray, chosen: np.ndarray) -> tuple[n
 def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray, glow: np.ndarray, bsdf: dict, least: float = 2**-6) -> tuple[dict, dict]:
     """Meshes of ground that glows by `share` of `glow` at each corner, with the light each gives off and how far from the city it is.
 
-    Each is a step of one brightness: Mitsuba samples a light that varies
+    `glow` is one colour, or one for each corner. Each mesh is a step of one brightness and colour: Mitsuba samples a light that varies
     over a mesh as if all of it were as bright as its first face. Steps are
     split by distance from the city too, so that near ones can be looked for more often.
     All that glows by less than `least` is one step.
@@ -157,7 +224,9 @@ def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray
     normals = upward(corners, faces)
     distance = np.linalg.norm(corners[faces].mean(axis=1), axis=1)
     shell = np.floor(1.5 * np.log2(np.maximum(distance, 1))).astype(int)
-    steps = np.where(bright > 0, (np.floor(6 * np.log2(np.maximum(bright, least))).astype(int) + 200) * 20 + shell, -1)
+    kinds, which = np.unique(np.broadcast_to(np.asarray(glow, "f8"), corners.shape).round(9), axis=0, return_inverse=True)
+    which = which.reshape(-1)[faces[:, 0]]
+    steps = np.where(bright > 0, ((np.floor(6 * np.log2(np.maximum(bright, least))).astype(int) + 200) * 20 + shell) * len(kinds) + which, -1)
     made, gives = {}, {}
     order = np.argsort(steps, kind="stable")
     for these in np.split(order, np.flatnonzero(np.diff(steps[order])) + 1):
@@ -166,7 +235,7 @@ def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray
             made[f"{name}_dark"] = mesh(f"{name}_dark", corners, faces[these], bsdf, normals=normals)
             continue
         whole = float(size[these].sum())
-        level = float((size * bright)[these].sum() / whole) * np.asarray(glow)
+        level = float((size * bright)[these].sum() / whole) * kinds[which[these[0]]]
         key = f"{name}_{step}"
         made[key] = mesh(key, corners, faces[these], bsdf, level.tolist(), normals=normals)
         gives[key] = (np.pi * float(level.mean() * whole), float(distance[these].mean()))
@@ -281,13 +350,15 @@ def aglow(corners: np.ndarray, centres: np.ndarray, reach: float) -> np.ndarray:
     return np.bincount(pairs["i"], (1 - (pairs["v"] / reach) ** 2) ** 2, len(corners))
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components
     ----------
     - how: How are the ways of lighting compared?
     """
+    global SIZE
+    SIZE = (int(width), int(width) * 9 // 16)
     points, box, _ = b.load(Path(directory))
     saved = np.load(kept)
     spot, way, small = saved["towns"][int(city)], saved["ways"][int(city)], saved["small"]
@@ -347,6 +418,10 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     target = [*(aim * 0.6), ground(0, 0) + 0.28]
     earth = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.30, 0.25, 0.19]}}}
     stone = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.55, 0.55, 0.57]}}}
+    if rock:
+        earth = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "land", "kind": rock}}}
+        stone = {"type": "twosided", "b": {"type": "diffuse", "reflectance": {"type": "rgb", "value": [0.64, 0.58, 0.48]}}}  # cut blocks, still clean
+        lights += ",windows"
     wet = {"type": "mask", "opacity": 0.35, "b": {"type": "twosided", "b": {"type": "roughplastic", "alpha": 0.08, "diffuse_reflectance": {"type": "rgb", "value": [0.01, 0.07, 0.11]}}}}  # lets most light through
     bitmap = void_sky(fine, box, spot, way).astype("f4")
     power = void_power(bitmap, FAR * KM)
@@ -427,6 +502,10 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             print(f"few: picked, not fair: the first of {seed} draws with a spot near the picture that lights the towers; it is {np.linalg.norm(places[best_one]):.1f} km off, for a brightness of about {gives[best_one]:.2f}")
             centres["few"] = (places, normals, line)
             break
+    if rock:  # from the edge of the city, at its windows
+        turn = np.radians(35)
+        close = np.array([[np.cos(turn), -np.sin(turn)], [np.sin(turn), np.cos(turn)]]) @ -aim * 0.95
+        views["close"] = (np.array([*close, max(ground(*close), ground(0, 0)) + 0.13]), np.array([0, 0, ground(0, 0) + 0.17]), 50)
     patterns = {name: {name: found} for name, found in centres.items()}
     for name, kinds in MIXES.items():
         if name not in lights.split(","):
@@ -470,6 +549,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
     fit = lambda image, most: float(np.percentile(image.mean(axis=-1), most))
     exposure = {} if "voids" in lights else {view: fit(np.load(done), 97) for view in views if (done := Path(out) / f"voids_{view}.npy").exists()}
+    glass = {"type": "diffuse", "reflectance": {"type": "rgb", "value": 0.08}}
     for name in lights.split(","):
         scene = {"type": "scene", "walls": mesh("walls", walls, sides, stone, smooth=False)}
         if name in patterns or name == "ground":
@@ -484,8 +564,12 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 peaks = power / len(sent) / sent
                 colour, faintest = FIRE * peaks.max(), peaks.min() / peaks.max()
                 share = {k: sum(each_ * peak / peaks.max() for each_, peak in zip(shares[name][k], peaks)) for k in stood}
+            glows = dict.fromkeys(stood, colour)
+            if rock:  # each place in the colour of the spot nearest to it
+                places = np.concatenate([found[0] for found in patterns[name].values()])
+                glows = {k: (regions(places) * peaks.max())[cKDTree(places).query(corners)[1]] for k, (corners, _) in stood.items()}
             for k, v in stood.items():
-                pieces, given_ = glowing(k, *v, share[k], colour, earth, faintest * 2**-6)
+                pieces, given_ = glowing(k, *v, share[k], glows[k], earth, faintest * 2**-6)
                 scene |= pieces
                 gives |= given_
         else:
@@ -493,13 +577,17 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         plainly = {k: v for k, v in scene.items() if k in ("type", "walls")}
         if sea is not None:
             scene["sea"] = plainly["sea"] = mesh("sea", *sea, wet)
+        if rock:
+            for n, much in enumerate((0.5, 1.0, 1.6)):  # some rooms are brighter than others
+                some = lit.reshape(-1, 6)[np.random.default_rng(8).integers(3, size=len(lit) // 2) == n].reshape(-1, 3)
+                scene[f"panes{n}"] = mesh(f"panes{n}", panes, some, glass, (WINDOW * much).tolist() if name == "windows" else None, smooth=False)
         if name == "voids":
             scene["sky"] = {"type": "envmap", "bitmap": mi.Bitmap(bitmap), "to_world": mi.ScalarTransform4f().rotate([1, 0, 0], 90)}
         if name == "placed":
             scene["panes"] = mesh("panes", panes, lit, stone, [9, 6.2, 3.2])
         loaded = seen_as = mi.load_dict(scene)
         if name in patterns or name == "ground":
-            seen_as = mi.load_dict(plainly | {k: blended(f"plain_{k}", *v, share[k], colour, earth) for k, v in stood.items()})
+            seen_as = mi.load_dict(plainly | {k: blended(f"plain_{k}", *v, share[k], glows[k], earth) for k, v in stood.items()})
         if name in patterns:  # measured again, on what the renderer holds
             nothing = mi.SurfaceInteraction3f()
             nothing.wi = mi.Vector3f(0, 0, 1)
@@ -514,6 +602,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 seen = framed[open_way(at_, framed, SPOTS[kind][1] * KM)] if len(framed) else framed
                 under = map_coordinates(water, ((seen / KM / wet_part + 0.5) * grid - 0.5).T, order=1) > 0.3 if len(seen) else np.zeros(0)
                 print(f"  {view} view: {len(framed)} {kind} spots in the frame, {len(seen)} not behind land, {int(under.sum())} of those under water")
+                if rock and len(seen):
+                    print("    km off and colour:", [(round(float(far)), hue.round(2).tolist()) for far, hue in zip(np.linalg.norm(seen, axis=1), regions(seen))])
             camera = {"type": "perspective", "fov": fov, "to_world": mi.ScalarTransform4f().look_at(origin=list(map(float, at_)), target=list(map(float, to_)), up=[0, 0, 1]),
                       "film": {"type": "hdrfilm", "width": SIZE[0], "height": SIZE[1], "rfilter": {"type": "box"}}, "sampler": {"type": "independent", "sample_count": int(samples)}}
             sensor = mi.load_dict(camera)
@@ -527,6 +617,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             floor = np.full(SIZE[::-1], CLAMP * exposure.get(view, 1e9))
             first = shot(loaded, seen_as, sensor, floor, each, 0)[1].astype("f4")
             around = np.asarray(pyoidn.denoise(np.ascontiguousarray(first), hdr=True)).mean(axis=-1)
+            if rock:
+                floor = np.full(SIZE[::-1], CLAMP * max(float(np.percentile(around, 97)), 1e-3))
             limit = np.maximum(floor, CLAMP * around)
             shots = [shot(loaded, seen_as, sensor, limit, each, 1 + part) for part in range(int(samples) // each)]
             plain, landed, raw = (np.mean(layer, axis=0, dtype="f8").astype("f4") for layer in zip(*shots))
@@ -536,8 +628,16 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             clear = (plain + landed).mean(axis=-1) < WHITE / 0.8 * exposure.get(view, 1e9)  # what isn't white in the picture
             lost_clear = 1 - landed.mean(axis=-1)[clear].sum() / raw[clear].sum()
             guides = {"albedo": np.asarray(pyoidn.denoise(albedo.clip(0, 1))), "normal": normal}
-            np.save(f"{out}/{name}_{view}_raw.npy", (plain + landed).astype("f4"))
+            if not rock:
+                np.save(f"{out}/{name}_{view}_raw.npy", (plain + landed).astype("f4"))
             image = sum(np.asarray(pyoidn.denoise(part, **guides, hdr=True)) for part in (plain, landed))
+            if rock:
+                np.save(f"{out}/{rock}_{name}_{view}.npy", image.astype("f4"))
+                print(f"  {view} view: median {np.median(image.mean(axis=-1)):.4f}, clamping took {100 * lost:.2f}%", flush=True)
+                if name == "windows":
+                    for light in set(lights.split(",")) & set(patterns):
+                        developed(out, f"{rock}_{light}_{view}")
+                continue
             if name not in patterns or view not in exposure:
                 exposure[view] = fit(image, 97 if name != "placed" else 99.7)
             shown = image * 0.8 / max(exposure[view], 1e-6)
@@ -547,4 +647,4 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:9])

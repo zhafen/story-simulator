@@ -31777,19 +31777,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 639.1063
-    x: 2.4697
-    y: 42.7342
+    time: 639.1084
+    x: 1.0
+    y: 44.03
     z: 1.0
-- velocity:
-    time: 639.1063
-    x: -4.9628
-    y: -2.6802
-    z: 0.0
 - character_energy:
     binding: 14789.6
     store: 1922.3
     time: 639.1084
+- velocity:
+    time: 639.1084
+    x: -4.9628
+    y: -2.6802
+    z: 0.0
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -33673,6 +33673,23 @@ player_check_in_130:
 - description:
     time: 638.9718
     value: 'player''s check-in 130: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_131:
+- event:
+    duration: 0.0519
+    start_time: 639.1084
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 639.1603
+- object:
+    type: event
+- description:
+    time: 639.1084
+    value: 'player''s check-in 131: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.1084
+    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -38622,6 +38639,13 @@ player_teleport_7:
 player_teleport_8:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 639.1084 s: the player, with cane and shield, vanishes from (2.46,
+      42.73) and is at (1.00, 44.03) at once, gliding on west-south-west at 5.64 m/s
+      as before. Nothing touched them during the cast, and the spot was empty. enemy_2
+      is at (-0.06, 43.11), 1.40 m to their south-west, middle to middle, gliding
+      off north-west at 0.88 m/s.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -38630,14 +38654,14 @@ player_teleport_8:
     duration: 0.216
     start_time: 638.8924
 - event_state:
-    time: 638.8924
-    value: planned
+    time: 639.1084
+    value: complete
+- description:
+    time: 639.1084
+    value: The player teleported from (2.46, 42.73) to (1.00, 44.03), beside enemy_2.
 - involved_entity: player
 - involved_entity: enemy_2
 - involved_entity: enemy_3
-- description:
-    time: 638.8924
-    value: 'The player is casting a spell: a glow gathers about them.'
 relere:
 - object:
     type: place
@@ -38843,6 +38867,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 639.1084
+- world_clock: 639.1603
 - world_clock: 639.1063
 - world_clock: 497.6911
 - world_clock: 605.8085000000002

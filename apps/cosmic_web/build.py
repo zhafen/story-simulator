@@ -4,8 +4,8 @@
 
 Components
 ----------
-- how: How is the ground of the worlds outlined in the dark matter?
-- how_parent: story_sim_density_surfaces
+- how: How does everything found end up in one file?
+- how_parent: story_sim_matter_explorer
 """
 from __future__ import annotations
 
@@ -50,7 +50,8 @@ def density(points: np.ndarray, box: float, grid: int = GRID) -> np.ndarray:
 
     Components
     ----------
-    - how: How is the density in every part of the box measured?
+    - how: How much matter is in every part of the box?
+    - how_parent: story_sim_matter_explorer_density
     """
     reach = cKDTree(points, boxsize=box).query(points, k=[NEIGHBOURS], workers=-1)[0][:, 0]
     cell = box / grid
@@ -68,7 +69,8 @@ def most_common(field: np.ndarray, width: float = 0.02) -> float:
 
     Components
     ----------
-    - how: How is the most common density found?
+    - how: How empty is most of space?
+    - how_parent: story_sim_matter_explorer_density
     """
     counts, edges = np.histogram(np.log10(field), np.arange(-3, 4, width))
     return float(10 ** (edges[gaussian_filter(counts.astype(float), 3).argmax()] + width / 2))
@@ -79,7 +81,8 @@ def largest_piece(inside: np.ndarray) -> np.ndarray:
 
     Components
     ----------
-    - how: How is it checked that a surface holds together?
+    - how: How much of the ground is joined up?
+    - how_parent: story_sim_matter_explorer_density
     """
     labels, count = label(inside)
     parent = list(range(count + 1))
@@ -110,6 +113,7 @@ def zoomed(points: np.ndarray, reach: np.ndarray, box: float, spot: np.ndarray, 
     Components
     ----------
     - how: How is a small part of the box seen in more detail?
+    - how_parent: story_sim_matter_explorer_density
     """
     cell = across / ZOOM_GRID
     pad = int(np.ceil(MARGIN / cell))
@@ -141,7 +145,8 @@ def gravity(field: np.ndarray, box: float) -> np.ndarray:
 
     Components
     ----------
-    - how: How is gravity at any point of the box found?
+    - how: How is the way down known at any point of the box?
+    - how_parent: story_sim_matter_explorer_ground
     """
     metre = 3.0857e22 / HUBBLE  # in one Mpc/h
     strength = 4 * np.pi * 6.674e-11 * OMEGA * 1.878e-26 * HUBBLE**2 * metre
@@ -164,7 +169,8 @@ def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.nd
 
     Components
     ----------
-    - how: How is it judged whether people could build on a piece of ground?
+    - how: How is a piece of land judged fit to build on?
+    - how_parent: story_sim_matter_explorer_ground
     """
     inside = field > SURFACE
     logs = np.log(field).astype("f4")
@@ -183,7 +189,8 @@ def best_place(amount: np.ndarray, box: float, across: float, near: np.ndarray |
 
     Components
     ----------
-    - how: How is the best place for a civilization found?
+    - how: How is a home for a civilization chosen?
+    - how_parent: story_sim_matter_explorer_ground
     """
     grid = len(amount)
     cells = int(round(across / box * grid))
@@ -208,7 +215,8 @@ def flood(field: np.ndarray, pull: np.ndarray, area: np.ndarray, box: float, siz
 
     Components
     ----------
-    - how: Where in the whole box does water collect?
+    - how: How is the lowest land in the whole box filled?
+    - how_parent: story_sim_matter_explorer_water
     """
     strength = np.linalg.norm(pull, axis=0)
     usual = float(np.median(strength[area > 0]))
@@ -234,6 +242,7 @@ def finer(drops: np.ndarray, field: np.ndarray, pull: np.ndarray, area: np.ndarr
     Components
     ----------
     - how: How is water seen in more detail near the cities?
+    - how_parent: story_sim_matter_explorer_water
     """
     half, wall = ZOOMS[1] / 2 + 0.1, 0.1
     out = np.abs(((drops - spot + box / 2) % box - box / 2) @ turn.T).max(axis=1)
@@ -254,7 +263,8 @@ def sea(drops: list[tuple[np.ndarray, float]], box: float, spot: np.ndarray, acr
 
     Components
     ----------
-    - how: How do drops become a sea with a surface?
+    - how: How do separate drops become one smooth surface?
+    - how_parent: story_sim_matter_explorer_water
     """
     cell, full = across / ZOOM_GRID, 0
     for places, size in drops:
@@ -274,6 +284,7 @@ def deepest(drops: np.ndarray, box: float, place: np.ndarray, within: float) -> 
     Components
     ----------
     - how: How is the place where most water collects found?
+    - how_parent: story_sim_matter_explorer_water
     """
     near = drops[(np.abs((drops - place + box / 2) % box - box / 2) < within / 2).all(axis=1)]
     around = max(cKDTree(drops, boxsize=box).query_ball_point(near, POOL_REACH), key=len)
@@ -287,7 +298,8 @@ def upright(pull: np.ndarray, box: float, spot: np.ndarray, across: float) -> np
 
     Components
     ----------
-    - how: Which way up is a zoom shown?
+    - how: How is a zoom turned the right way up?
+    - how_parent: story_sim_matter_explorer_ground
     """
     line = np.linspace(-across / 2, across / 2, 9)
     where = np.stack(np.meshgrid(line, line, line, indexing="ij")).reshape(3, -1) + spot[:, None]
@@ -307,7 +319,8 @@ def cities(field: np.ndarray, area: np.ndarray, aligned: np.ndarray, pull: np.nd
 
     Components
     ----------
-    - how: Where on the map do cities go?
+    - how: How are sites near and far from the shore picked?
+    - how_parent: story_sim_matter_explorer_cities
     """
     grid = len(area)
     cells = np.argwhere(area > 0)
@@ -353,6 +366,7 @@ def footing(field: np.ndarray, across: float, spot: np.ndarray, way: np.ndarray,
     Components
     ----------
     - how: How does a whole city get level, dry ground?
+    - how_parent: story_sim_matter_explorer_cities
     """
     grid, cell = len(field), across / len(field)
     solid = field > SURFACE
@@ -440,7 +454,7 @@ def main(directory: str, out: str, kept: str | None = None) -> None:
 
     Components
     ----------
-    - how: How are the density and its figures put in the page?
+    - how: How are the measurements and figures put together?
     """
     points, box, _ = load(Path(directory))
     field = density(points, box)

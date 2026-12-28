@@ -11,7 +11,7 @@ Needs mitsuba, pyoidn, scikit-image, scipy and pillow.
 
 Components
 ----------
-- how: How are rocks and light colours compared without the whole world?
+- how: How are materials and colours compared without the whole world?
 - how_parent: story_sim_light_color
 """
 from __future__ import annotations
@@ -138,7 +138,7 @@ def chance(cell: mi.Point3i, salt: int) -> mi.Float:
 
     Components
     ----------
-    - how: How does each grain get looks of its own?
+    - how: How do neighbouring grains come to differ?
     """
     n = mixed(mi.UInt32(cell.x) * 73856093 ^ mixed(mi.UInt32(cell.y) * 19349663 ^ mixed(mi.UInt32(cell.z) * 83492791 ^ mi.UInt32(salt))))
     return mi.Float(n >> 8) / (1 << 24)
@@ -184,7 +184,7 @@ class Rock(mi.Texture):
 
     Components
     ----------
-    - how: What makes the ground read as one rock or another?
+    - how: How does the ground show the material picked?
     """
 
     def __init__(self, props: mi.Properties) -> None:
@@ -262,7 +262,7 @@ class Mirrored(mi.Texture):
 
     Components
     ----------
-    - how: How does water both mirror the land and show what lies under it?
+    - how: How can water show both the land above and the bottom below?
     """
 
     def __init__(self, props: mi.Properties) -> None:
@@ -309,7 +309,7 @@ def pool() -> dict:
 
     Components
     ----------
-    - how: What keeps the water from looking like glass?
+    - how: How is still water kept from looking like glass?
     """
     n = 700
     rng = np.random.default_rng(5)
@@ -331,7 +331,7 @@ def main(out: str, samples: str = "256", colours: str = "golden,daylight,lamp,ra
 
     Components
     ----------
-    - how: What stays the same between one picture and the next?
+    - how: How are the pictures kept comparable?
     """
     size = (int(width), int(width) * 9 // 16)
     corners, faces, normals, volume = rock()

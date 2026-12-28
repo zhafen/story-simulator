@@ -7,8 +7,8 @@ docs/images/renders/ROCK_LIGHT.jpg and shows up at the next build.
 
 Components
 ----------
-- how: How are the choices for a world's look seen together?
-- how_parent: story_sim_render
+- how: How are the test renders and choices put in one file?
+- how_parent: story_sim_render_explorer
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def picture(scene: str, first: str, second: str) -> str | None:
 
     Components
     ----------
-    - how: How is a mix of choices matched to its render?
+    - how: How is a mix of choices matched to a render?
     """
     if scene == "Shore city":
         places = [f"city_light/{first}_{second}.jpg"]
@@ -50,7 +50,7 @@ def main(out: str, *more: str) -> None:
 
     Components
     ----------
-    - how: What goes on the page of render choices?
+    - how: How are mixes without a render kept visible?
     """
     scenes = []
     for scene in SCENES:

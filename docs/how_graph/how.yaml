@@ -345,6 +345,46 @@ story_sim_rock_sandstone:
     - con: Near the orange light of the glowing spots, its own colour hardly shows.
     - how_parent: story_sim_world_constitution
 
+story_sim_look_explorers:
+    - description: >
+          Pages of their own, outside the Commons, made to look around and pick from what the worlds could be.
+    - how: How can people try out candidate worlds?
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_matter_explorer:
+    - description: >
+          The dark matter explorer, "Dark matter surfaces" (https://claude.ai/artifact/Lib915sQbw2BsEgceNxgNY): the simulated dark
+          matter in 3D, to turn and zoom. The density of the surface, the depth of the slab and the scale can be set, and it shows
+          which ground is level, where water collects and where cities could stand.
+    - how: How can people walk through the simulation the worlds are cut from?
+    - how_parent: story_sim_look_explorers
+    - source_file: apps/cosmic_web/template.html
+    - source_file: apps/cosmic_web/flood.c
+
+story_sim_matter_explorer_density:
+    - how: How are the full and empty parts of the simulation told apart?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_ground:
+    - how: How is good land for people found?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_water:
+    - how: How does low land fill up?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_matter_explorer_cities:
+    - how: How are places to live picked and prepared?
+    - how_parent: story_sim_matter_explorer
+
+story_sim_render_explorer:
+    - description: >
+          The render explorer (https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh): pick a scene, rock, light and view, and see the test render of that mix. It never renders; a mix without
+          a render is an empty space, and a comment on it asks for one.
+    - how: How can people mix and match the choices the test pictures were made with?
+    - how_parent: story_sim_look_explorers
+    - source_file: apps/cosmic_web/explorer.html
+
 story_sim_density_surfaces:
     - description: >
           A surface of constant density is the ground. Denser matter is inside

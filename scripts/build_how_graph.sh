@@ -30,7 +30,7 @@ build() {
     py:iacs/iacs py:iacs/scripts py:iacs/tests py:iacs/docs iacs/app.py \
     story-simulator/docs/how_graph story-simulator/docs/how_graph_joins \
     story-simulator/manifest/builtins.yaml story-simulator/story_simulator \
-    py:story-simulator/tests py:story-simulator/scripts)
+    py:story-simulator/apps py:story-simulator/tests py:story-simulator/scripts)
 }
 
 # fetch REPO REF...: from origin, trying once more, since builds run side by side can lock each other out.

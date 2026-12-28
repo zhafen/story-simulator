@@ -101,7 +101,7 @@ def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray
 
     Components
     ----------
-    - how: What keeps bright specks out of the renders?
+    - how: How are bright specks kept out of the pictures?
     """
     across, down = SIZE
     sampler = mi.load_dict({"type": "independent"})
@@ -150,7 +150,7 @@ def glowing(name: str, corners: np.ndarray, faces: np.ndarray, share: np.ndarray
 
     Components
     ----------
-    - how: How does ground glow with soft edges?
+    - how: How does a patch of land shine with soft edges?
     """
     size = np.linalg.norm(np.cross(corners[faces[:, 1]] - corners[faces[:, 0]], corners[faces[:, 2]] - corners[faces[:, 0]]), axis=1) / 2
     bright = share[faces].mean(axis=1)
@@ -178,7 +178,7 @@ def surface(volume: np.ndarray, level: float, across: float) -> tuple[np.ndarray
 
     Components
     ----------
-    - how: How is a surface of constant density turned into a mesh?
+    - how: How is land cut out of the density?
     """
     corners, faces, _, _ = marching_cubes(volume, level)
     return ((corners + 0.5) / len(volume) - 0.5) * across * KM, faces
@@ -275,7 +275,7 @@ def aglow(corners: np.ndarray, centres: np.ndarray, reach: float) -> np.ndarray:
 
     Components
     ----------
-    - how: What does a glowing spot look like up close?
+    - how: How bright is a spot from the middle to the edge?
     """
     pairs = cKDTree(corners).sparse_distance_matrix(cKDTree(centres), reach, output_type="ndarray")
     return np.bincount(pairs["i"], (1 - (pairs["v"] / reach) ** 2) ** 2, len(corners))

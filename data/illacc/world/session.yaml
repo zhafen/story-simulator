@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 639.2871
-    x: 0.9664
-    y: 41.5225
+    time: 639.3125
+    x: 0.8165
+    y: 41.4257
     z: 1.0
 - velocity:
-    time: 639.2871
+    time: 639.3125
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 639.2871
-    x: -0.2888
-    y: 43.1633
+    time: 639.3125
+    x: -0.3634
+    y: 43.1364
     z: 1.0
 - velocity:
-    time: 639.2871
+    time: 639.3125
     x: -2.9404
     y: -1.0616
     z: 0.0
@@ -15028,12 +15028,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 639.2871
-    x: 1.5105
-    y: 15.9523
+    time: 639.3125
+    x: 1.5293
+    y: 16.0804
     z: 1.4
 - velocity:
-    time: 639.2871
+    time: 639.3125
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15148,12 +15148,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 639.2871
-    x: -3.0052
-    y: -15.2172
+    time: 639.3125
+    x: -3.0009
+    y: -15.1796
     z: 1.4
 - velocity:
-    time: 639.2871
+    time: 639.3125
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15883,14 +15883,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 639.2871
-    x: 9.9636
-    y: 23.2887
+    time: 639.3125
+    x: 9.9338
+    y: 23.3596
     z: 1.4
 - velocity:
-    time: 639.2871
-    x: -1.0416
-    y: 2.4771
+    time: 639.3125
+    x: -1.3083
+    y: 3.1114
     z: 0.0
 - made_of: steel
 - mass:
@@ -16191,19 +16191,27 @@ enemy_3_check_in_5:
     time: 639.1063
 - involved_entity: enemy_3
 enemy_3_check_in_6:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
 - description:
-    time: 639.231
-    value: The player vanished from beside enemy_1 a moment ago and stood by enemy_2,
-      their glow gone; their cane has just struck enemy_2 on the body, hard. enemy_1
-      and enemy_2 are both limp and slide south-west. The player glides on toward
-      you, west-south-west at 5.6 m/s. Your ball 2 has come to a stop far off at (10.02,
-      23.17) and starts back toward (1.86, 42.56), glowing. Your ball 1 flies on away
-      from the player.
+    time: 639.2871
+    value: 'The player struck enemy_2 down with their cane a moment ago. enemy_1 and
+      enemy_2 are both limp and slide south-west. The player glides on toward you,
+      west-south-west at 5.6 m/s, 4.0 m from you, middle to middle, right behind enemy_2''s
+      body, and glows: they are casting. Your ball 2 has come to a stop far off, starts
+      back toward (1.86, 42.56), and glows. Your ball 1 flies on away from the player.'
 - event:
     duration: 0.2062
     start_time: 639.1063
 - object:
     type: event
+- pending_resolution:
+    answers: '["Stop ball 2 (1 J) and fire it at the player (60 J), and step west
+      1.5 m (30 J) to open distance while ball 1 continues on."]'
+    is_checkpoint: false
+    time: 639.3125
 - event_state:
     time: 639.1063
     value: planned
@@ -31805,19 +31813,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 639.2871
-    x: 0.1131
-    y: 43.551
+    time: 639.3125
+    x: -0.013
+    y: 43.4829
     z: 1.0
 - velocity:
-    time: 639.2871
+    time: 639.3125
     x: -4.9628
     y: -2.6802
     z: 0.0
 - character_energy:
     binding: 14789.6
-    store: 1140.3
-    time: 639.2871
+    store: 228.6
+    time: 639.3125
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -33760,18 +33768,28 @@ player_check_in_132:
 - event:
     duration: 0.0561
     start_time: 639.231
+- outcome:
+    progress: complete
+    value: 'World 639.2871 s: the player starts a teleport of themselves with cane
+      and shield (80 kg), with all 1140.3 J in their store, to (-3.09, 43.49), 1.035
+      m from enemy_3 on the side they come from. They coast on while casting, and
+      enemy_2''s limp body is in their way at world 639.3877 s, so it counts from
+      where they will be on leaving, (-0.99, 43.05): 2.148 m, 0.2545 s, arriving at
+      world 639.5416 s with their speed and direction kept. Until then they can be
+      hit and can do nothing else but break it off. Store 1140 -> 0 J, refilling at
+      9000 W. Nothing is said.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 639.2871
+- event_state:
+    time: 639.2871
+    value: complete
 - object:
     type: event
 - description:
     time: 639.231
     value: 'player''s check-in 132: player takes in the surroundings and may act.'
-- event_state:
-    time: 639.231
-    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -38540,6 +38558,20 @@ player_push_1:
     time: 325.19579999999996
     value: complete
 - involved_entity: player
+player_run_in_1:
+- object:
+    type: event
+- event:
+    duration: 0.1006
+    start_time: 639.2871
+- event_state:
+    time: 639.2871
+    value: planned
+- involved_entity: player
+- involved_entity: enemy_2
+- description:
+    time: 639.2871
+    value: The player glides at enemy_2's limp body from behind, faster than it slides.
 player_stop_1:
 - object:
     type: event
@@ -38744,6 +38776,20 @@ player_teleport_8:
 - involved_entity: player
 - involved_entity: enemy_2
 - involved_entity: enemy_3
+player_teleport_9:
+- object:
+    type: event
+- event:
+    duration: 0.2545
+    start_time: 639.2871
+- event_state:
+    time: 639.2871
+    value: planned
+- involved_entity: player
+- involved_entity: enemy_3
+- description:
+    time: 639.2871
+    value: 'The player is casting a spell: a glow gathers about them.'
 relere:
 - object:
     type: place
@@ -38953,6 +38999,7 @@ simulation_clock:
 - world_clock: 639.1084
 - world_clock: 639.1603
 - world_clock: 639.1063
+- world_clock: 639.3125
 - world_clock: 497.6911
 - world_clock: 605.8085000000002
 - world_clock: 490.3213

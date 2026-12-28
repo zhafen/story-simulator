@@ -637,8 +637,8 @@ if(E){
  for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const x=c.getContext('2d');
   x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,f.iw,f.ih);f.wh=c;draw()};f.el.src=f.img}
  // Hits: for HIT s of bout time from each contact, a starburst whose area grows with the strike's energy
- // (radius 10 map px at 100 J), and a flash on each fighter struck, stronger with the damage taken.
- const HIT=.22,hitsL=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/100),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
+ // (radius 10 map px at 1000 J, about a third of a full strike by the player), and a flash on each fighter struck, stronger with the damage taken.
+ const HIT=.22,hitsL=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/1000),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
  const ihm=E.fighters.reduce((a,f)=>a+f.ih,0)/E.fighters.length;  // a sprite's height spans the body's 1.8 m, feet at its bottom
  const hitAt=h=>({sx:X(h.x),sy:Y(h.y,0)+ihm/2-h.z*ihm/1.8});
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];

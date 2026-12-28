@@ -55,6 +55,9 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
     nodes = nest(records)
     steps = events(nodes)
     shown = steps[:limit]
+    for s in shown:  # reopening a save loads all of it: not rows this step came up with, and far too many to carry
+        if s["name"] == "start_world":
+            s["entries"] = []
     wrote, kept = written_rows(save_dir, history, index, {e for s in shown for e in s["entries"]})
     for s in shown:
         entries = s.pop("entries")

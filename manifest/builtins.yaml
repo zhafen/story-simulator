@@ -83,6 +83,23 @@ quirk:
             nullable: true
             units: seconds
 
+narration:
+    - description: >
+        A passage told to the player: what they saw, heard and did since the
+        passage before it, in the narrator's words. Kept on the narrator
+        (the world soul). An accumulating log, one row per passage, so not
+        time_dimension'd. It only retells what other rows record, and no
+        character reads it.
+    - component_type
+    - field:
+        time:
+            description: World time (seconds since world creation) the passage tells up to.
+            type: float
+            units: seconds
+        text:
+            description: The passage; a blank line between paragraphs.
+            type: str
+
 speech:
     - description: >
         One line the owning entity (the speaker) said, recorded when it is

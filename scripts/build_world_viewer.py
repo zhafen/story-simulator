@@ -5,7 +5,7 @@ recorded at (save_dir/world_history/), squeezing long quiet gaps so busy
 stretches get the room, with the current event under it and a tick for
 each event's start and end; play runs world time at 1x, 4x or 16x real
 time, and the step buttons jump between event starts and ends. Its tabs:
-the Scene; the whole conversation as chat bubbles (spoken lines read from
+the Scene; the Story, the narration as told to the player; the whole conversation as chat bubbles (spoken lines read from
 check-in outcomes by world_viewer_timeline.py, cut-off lines as cut), and
 every event, each opening to the history rows it wrote
 (world_viewer_timeline.owning_event), filterable by entity, component and
@@ -1054,7 +1054,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, ref: float | None = None) -> dict:
-    """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the current-value types and the debug log.
+    """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the narration, the current-value types and the debug log.
 
     Every line is in one thread, the encounter's ground ("Sparring ground"),
     until lines record their topic; a thread is just an id and a name, so
@@ -1093,6 +1093,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     chat = sorted(chat + [line | {"retracted": True} for line in taken_back], key=lambda c: c["t"])
     for line in chat:
         line["thread"] = ground
+    story = sorted(({"t": float(r["narration"]["time"]), "text": str(r["narration"]["text"])}
+                    for rs in history.values() for r in rs if isinstance(r.get("narration"), dict)), key=lambda n: n["t"])
     events = []
     timed = lambda rs: any(isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None for r in rs)
     dropped = {a: rs for a, rs in gone.items() if timed(rs) and not timed(history.get(a, []))}
@@ -1110,7 +1112,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     if ref is not None:
         keys = {k for k in keys if k > ref} | {round(ref, 4)}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
-    return {"keys": sorted(keys), "chat": chat, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
+    return {"keys": sorted(keys), "chat": chat, "story": story, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
             "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, shown, since=ref),
             "collapse": collapse}
 

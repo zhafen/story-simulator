@@ -103,6 +103,10 @@ it's visually distinguishable from ordinary conversational replies. This
 applies only to the actual narration text, not to out-of-character asides
 or status updates.
 
+Also record each passage in the world, as a `narration` row (`time`, `text`)
+on `world_soul`, before updating the World Viewer: its Story tab shows them
+(`scripts/playthrough/narrate.py TIME < text`).
+
 ## Don't suggest gameplay actions to the player
 
 When it's the player's turn, give the state (positions, stores, times, what

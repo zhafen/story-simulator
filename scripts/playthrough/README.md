@@ -26,6 +26,7 @@ Build the Commons into `$SP/commons` first; the viewer takes `tower.html` from i
 | `call.py METHOD JSON` | any registry call, e.g. `retract` |
 | `guard.py` | used by `c.py`: refuses check-ins timed by hand and second ones |
 | `dedupe.py T OUT EXCEPT...` | rows closing all but each god's latest check-in; review them before writing |
+| `narrate.py TIME < text` | record a passage told to the player, for the Story tab |
 | `view.sh` | only rebuild the viewer page |
 | `after.sh` | save the world to git, rebuild `$SP/viewer.html`, check it for leaks |
 | `check_commons.js PAGE` | open the Commons at two widths, report errors and overflow |

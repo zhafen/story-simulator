@@ -14103,12 +14103,12 @@ enemies_appear:
 - involved_entity: enemy_3
 enemy_1:
 - position:
-    time: 640.4368
-    x: -5.8174
-    y: 37.1446
+    time: 640.6455
+    x: -7.0489
+    y: 36.3499
     z: 1.0
 - velocity:
-    time: 640.4368
+    time: 640.6455
     x: -5.9005
     y: -3.8078
     z: 0.0
@@ -14761,12 +14761,12 @@ enemy_1_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
 - position:
-    time: 640.4368
-    x: -4.8579
-    y: 40.596
+    time: 640.6455
+    x: -5.708
+    y: 40.1066
     z: 1.0
 - velocity:
-    time: 640.4368
+    time: 640.6455
     x: -4.0734
     y: -2.3453
     z: 0.0
@@ -15037,12 +15037,12 @@ enemy_2_ball_1:
 - object:
     type: object
 - position:
-    time: 640.4368
-    x: 2.3623
-    y: 21.7521
+    time: 640.6455
+    x: 2.5169
+    y: 22.8049
     z: 1.4
 - velocity:
-    time: 640.4368
+    time: 640.6455
     x: 0.7409
     y: 5.0446
     z: 0.0
@@ -15157,12 +15157,12 @@ enemy_2_ball_2:
 - object:
     type: object
 - position:
-    time: 640.4368
-    x: -2.8118
-    y: -13.5127
+    time: 640.6455
+    x: -2.7767
+    y: -13.2033
     z: 1.4
 - velocity:
-    time: 640.4368
+    time: 640.6455
     x: 0.1682
     y: 1.4826
     z: 0.0
@@ -15561,19 +15561,19 @@ enemy_2_stone_3:
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
 - position:
-    time: 640.4368
-    x: -5.5461
-    y: 43.4208
+    time: 640.6455
+    x: -5.9018
+    y: 43.6271
     z: 1.0
 - velocity:
-    time: 640.4368
-    x: -2.5229
-    y: 1.0617
+    time: 640.6455
+    x: 0.7605
+    y: 0.9155
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
-    time: 641.0881
+    time: 641.3123
 - object:
     type: enemy
 - played_by:
@@ -15819,14 +15819,14 @@ enemy_3_ball_1:
 - object:
     type: object
 - position:
-    time: 640.4368
-    x: 46.2804
-    y: -25.5839
+    time: 640.6455
+    x: 43.2218
+    y: -21.3615
     z: 1.4
 - velocity:
-    time: 640.4368
-    x: -12.887
-    y: 17.7905
+    time: 640.6455
+    x: -16.4239
+    y: 22.6733
     z: 0.0
 - made_of: steel
 - mass:
@@ -15908,14 +15908,14 @@ enemy_3_ball_2:
 - object:
     type: object
 - position:
-    time: 640.4368
-    x: 7.7762
-    y: 27.1486
+    time: 640.6455
+    x: 7.3686
+    y: 27.5003
     z: 1.4
 - velocity:
-    time: 640.4368
-    x: -1.1848
-    y: 1.0221
+    time: 640.6455
+    x: -2.7216
+    y: 2.3479
     z: 0.0
 - made_of: steel
 - mass:
@@ -15981,12 +15981,15 @@ enemy_3_ball_2_flight_10:
 enemy_3_ball_2_flight_11:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 640.6455 s: enemy_3 breaks this push off for a new one.'
 - event:
     duration: 2.0627
     start_time: 640.2698
 - event_state:
-    time: 640.2698
-    value: planned
+    time: 640.6455
+    value: complete
 - involved_entity: enemy_3
 - involved_entity: enemy_3_ball_2
 - involved_entity: player
@@ -15994,6 +15997,21 @@ enemy_3_ball_2_flight_11:
     time: 640.2698
     value: A steel ball of enemy_3's, off to the south-east, stops in the air and
       starts north-west once more.
+enemy_3_ball_2_flight_12:
+- object:
+    type: event
+- event:
+    duration: 0.865
+    start_time: 640.6455
+- event_state:
+    time: 640.6455
+    value: planned
+- involved_entity: enemy_3
+- involved_entity: enemy_3_ball_2
+- description:
+    time: 640.6455
+    value: A steel ball of enemy_3's, off to the south-east, stops in the air and
+      starts off to the north-east.
 enemy_3_ball_2_flight_2:
 - object:
     type: event
@@ -16169,12 +16187,15 @@ enemy_3_body_flight_1:
 enemy_3_body_flight_2:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 640.6455 s: enemy_3 breaks this push off and kicks off to the east.'
 - event:
     duration: 1.2461
     start_time: 640.4368
 - event_state:
-    time: 640.4368
-    value: planned
+    time: 640.6455
+    value: complete
 - involved_entity: enemy_3
 - description:
     time: 640.4368
@@ -16373,6 +16394,18 @@ enemy_3_check_in_14:
 - event:
     duration: 0.2087
     start_time: 640.4368000000001
+- outcome:
+    progress: complete
+    value: 'World 640.6455 s: enemy_3 has 202 J in its store, not the 1450 J it means
+      to spend. 100 J go to its ball 2, at (7.37, 27.50): 0.6 J stop it, coming at
+      3.6 m/s, and the rest send it away from the player to (15, 45), 19.1 m, there
+      at world 641.5105 s, moving at 44.6 m/s. The 102 J left go into a kick to the
+      east: 1.65 m/s, not 6, so it now moves at 1.19 m/s. It breaks off the push on
+      its own body for that. Its ball 1 goes on as sent. enemy_3 glows until both
+      balls have arrived. Store 202 -> 0 J.'
+- event_state:
+    time: 640.6455
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -16384,8 +16417,18 @@ enemy_3_check_in_14:
 - description:
     time: 640.4368000000001
     value: 'enemy_3''s check-in 14: enemy_3 takes in the surroundings and may act.'
+- involved_entity: enemy_3
+enemy_3_check_in_15:
+- event:
+    duration: 0.2143
+    start_time: 640.6455000000001
+- object:
+    type: event
+- description:
+    time: 640.6455000000001
+    value: 'enemy_3''s check-in 15: enemy_3 takes in the surroundings and may act.'
 - event_state:
-    time: 640.4368000000001
+    time: 640.6455000000001
     value: planned
 - involved_entity: enemy_3
 enemy_3_check_in_2:
@@ -32301,19 +32344,19 @@ owzek_strongbox:
       would repay a guaranteed debt with; its contents are Owzek's to decide.
 player:
 - position:
-    time: 640.4368
-    x: -4.4781
-    y: 41.7323
+    time: 640.6455
+    x: -5.2922
+    y: 41.4241
     z: 1.0
 - velocity:
-    time: 640.4368
+    time: 640.6455
     x: -3.9006
     y: -1.4767
     z: 0.0
 - character_energy:
     binding: 14732.3
     store: 6000.0
-    time: 640.4368
+    time: 640.6455
 - collision:
     body_part: chest
     damage: 57.3
@@ -34331,6 +34374,23 @@ player_check_in_134:
 - description:
     time: 639.7524
     value: 'player''s check-in 134: player takes in the surroundings and may act.'
+- involved_entity: player
+player_check_in_135:
+- event:
+    duration: 0.0534
+    start_time: 640.6455000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 640.6989000000001
+- object:
+    type: event
+- description:
+    time: 640.6455000000001
+    value: 'player''s check-in 135: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.6455000000001
+    value: planned
 - involved_entity: player
 player_check_in_14:
 - object:
@@ -39556,6 +39616,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 640.4368000000001
 - world_clock: 640.0898
+- world_clock: 640.6989000000001
 - world_clock: 639.5345
 - world_clock: 639.3877
 - world_clock: 639.4621999999999

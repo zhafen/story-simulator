@@ -47,7 +47,7 @@ FIRE = np.array([1.6, 0.62, 0.2]) / 0.8067  # their colour, on average 1
 GLOW = [1.6, 0.62, 0.2]  # of bare, steep ground
 CLAMP = 200  # the most one sample may bring, against how bright its surroundings are, or the brightness the picture is exposed for if that is more
 WHITE = 20  # how bright turns fully white, where 0.8 is what the picture is exposed for
-HOME, REGION = "cream", 66.0  # the colour of the spots around the city, and how far it is to the next colour, in km
+HOME, REGION = "cream", 72.0  # the colour of the spots around the city, and how far it is to the next colour, in km
 WINDOW = np.array([1.9, 0.87, 0.23])  # the colour of the windows, on average 1: warmer than the cream of the spots
 WINDOWS = 2.4  # how bright they are, where 0.8 is what the picture is exposed for
 EXPOSED = {"near": 2.7, "wide": 0.6, "close": 0.9}  # what each view of a rock is exposed for
@@ -107,7 +107,7 @@ class Land(looks.Rock):
 
     Components
     ----------
-    - how: How does land seen from kilometres away show the rock picked?
+    - how: How does the picked rock look from kilometres away?
     """
 
     def eval(self, si: mi.SurfaceInteraction3f, active: bool = True) -> mi.Color3f:
@@ -138,7 +138,7 @@ def regions(places: np.ndarray, seed: int = 4) -> np.ndarray:
     colours = {name: linear(code) / linear(code).mean() for name, code in looks.APOLLO.items()}
     rng, others = np.random.default_rng(seed), [name for name in colours if name != HOME]
     steps = [np.array(v) for v in np.ndindex(5, 5, 5)]
-    middles = np.array([(v - 2) * REGION + (rng.uniform(-0.2, 0.2, 3) * REGION if (v != 2).any() else 0) for v in steps])
+    middles = np.array([(v - 2) * REGION + (rng.uniform(-0.1, 0.1, 3) * REGION if (v != 2).any() else 0) for v in steps])
     names = [others[rng.integers(len(others))] if (v != 2).any() else HOME for v in steps]
     return np.array([colours[name] for name in names])[cKDTree(middles).query(places)[1]]
 

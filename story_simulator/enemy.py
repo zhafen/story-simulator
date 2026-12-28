@@ -181,6 +181,32 @@ def _things(registrar, now: float, aliases: list[str]) -> list[str]:
     return lines
 
 
+def _stopping(registrar, who: str, now: float, aliases: list[str]) -> list[str]:
+    """After each of `who`'s balls: what stopping it costs, what is missing now and when the store has that.
+
+    Plain numbers, no advice. A mover's energy counts ten times, so a stop
+    costs a tenth of the ball's energy of motion.
+
+    Components
+    ----------
+    - how: How is a fighter told what stopping a flying ball takes?
+    """
+    masses, motion, left = _masses(registrar), character._ground_motion(registrar, now), energy(registrar, who, now)
+    notes = []
+    for a in aliases:
+        vx, vy, _ = motion.get(a, (0.0, 0.0, 0.0))
+        cost = masses.get(a, 1.0) * (vx * vx + vy * vy) / 20
+        note = f"; stopping it takes {cost:.0f} J" if cost >= 0.5 else ""
+        if note and left is not None and cost > left[0]:
+            short = cost - left[0]
+            note += (
+                f", {short:.0f} J more than your store holds now. Energy put in already slows it for good, "
+                f"and your store regains {short:.0f} J in {short / POWER_W:.2f} s"
+            )
+        notes.append(note)
+    return notes
+
+
 def under_way(registrar, who: str, now: float) -> list[tuple[str, float, str, bool]]:
     """The events now running that involve `who`: (alias, start, description, its own?).
 
@@ -266,7 +292,8 @@ def enemy_prompt(registrar, who: str, alias: str, now: float) -> str:
         lines.append(f"This moment: {character._undrawn(moment.strip())}")
     lines.append("In sight:\n" + ("\n".join(character._seen_lines(registrar, who, now, positions)) or "- nobody"))
     if balls := _own_balls(registrar, who):
-        lines.append("Your balls:\n" + "\n".join(_things(registrar, now, balls)))
+        told = zip(_things(registrar, now, balls), _stopping(registrar, who, now, balls))
+        lines.append("Your balls:\n" + "\n".join(line + note for line, note in told))
     running = under_way(registrar, who, now)
     for own, title in ((False, "Under way, involving you"), (True, "What you are still doing")):
         if told := [f"- since t {start:g} s: {text}" for _, start, text, mine in running if mine == own]:

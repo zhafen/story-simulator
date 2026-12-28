@@ -218,3 +218,18 @@ def test_someone_sitting_out_holds_nothing_up(registrar, fake_llm):  # noqa: F81
     planned = {r["alias"] for r in character._rows(registrar, "event_state") if r["value"] == "planned" and "_check_in_" in r["alias"]}
     assert planned == {"enemy_1_check_in_2"}
     assert enemy.energy(registrar, "enemy_1", 12.0) == (600.0, 1500.0)
+
+
+def test_a_ball_too_costly_to_stop_now_says_what_is_missing(monkeypatch):
+    """The stop's cost, the shortfall and when the store has it; only the cost if the store holds enough; nothing for a still ball.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    monkeypatch.setattr(enemy, "_masses", lambda r: {"a": 1.0, "b": 1.0, "c": 1.0})
+    monkeypatch.setattr(character, "_ground_motion", lambda r, now: {"a": (0.0, -60.0, 0.0), "b": (20.0, 0.0, 0.0)})
+    monkeypatch.setattr(enemy, "energy", lambda r, who, now: (90.0, 1500.0))
+    a, b, c = enemy._stopping(None, "enemy_1", 0.0, ["a", "b", "c"])
+    assert "takes 180 J, 90 J more than your store holds now" in a and "regains 90 J in 0.10 s" in a
+    assert b == "; stopping it takes 20 J" and c == ""

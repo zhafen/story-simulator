@@ -58,6 +58,32 @@ story_sim_origin_story:
           answer: null
           status: open
 
+story_sim_box_edges:
+    - description: >
+          The simulation is a cube 25 Mpc/h across, 125 km at 5 km to the unit, whose opposite faces match: what leaves on one side
+          comes in on the other. This is about what somebody finds who travels past a face.
+    - how: How are the edges of the periodic simulation handled?
+    - how_parent: story_sim_cosmic_framework
+
+story_sim_box_edges_periodic:
+    - description: >
+          The edges are used as they are, so the world really is periodic: somebody who crosses a face goes on without a seam and,
+          after the length of the cube, is back at the start.
+    - solution:
+          value: story_sim_box_edges
+          selected: true
+          date: '2026-12-29'
+          note: Given and selected by the user.
+    - how_parent: story_sim_box_edges
+
+story_sim_box_edges_out_of_reach:
+    - description: The part beyond the edges is assumed to be out of reach.
+    - solution:
+          value: story_sim_box_edges
+          date: '2026-12-29'
+          note: Given by the user; not selected.
+    - how_parent: story_sim_box_edges
+
 story_sim_world_shapes:
     - description: Turning the dark matter distribution into places with ground to stand on, joined to each other.
     - how: How is the dark matter distribution converted into worlds?

@@ -4625,11 +4625,21 @@ anhes_check_in_182:
     value: 'anhes''s check-in 182: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_183:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.218
     start_time: 923.21
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lay my left hand open on the table, toward the player.\n\n\"I''ll
+      help, gladly. Let me look after ''healthy'': clean water, good soil, and nobody
+      falling ill alone.\""]'
+    is_checkpoint: false
+    time: 923.428
 - description:
     time: 913.3502000000001
     value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
@@ -18429,6 +18439,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 6.8889
+    heard_by: player anhes dolris instes owzek
+    start_time: 923.4006
+    text: Yes, count me in. I'll take 'long-lived'. A place lasts when the people
+      in it can mend it themselves, so I'd like to teach them how.
+    thread: main
+    type: chat
+- speech:
     duration: 3.3333
     heard_by: anhes owzek dolris player world_soul
     start_time: 711.568
@@ -22605,17 +22623,35 @@ instes_check_in_187:
     value: 'instes''s check-in 187: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_188:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.1906
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.4006 s: instes only waits, in their own words: I look straight
+      at the player and set the trowel down on the table, handle toward them. Says
+      in the main thread (proximity text chat, 20 m): "Yes, count me in. I''ll take
+      ''long-lived''. A place lasts when the people in it can mend it themselves,
+      so I''d like to teach them how." Everyone nearby gets it at once.'
+- event_state:
+    time: 923.4006
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I look straight at the player and set the trowel down on the table,
+      handle toward them.\n\n\"Yes, count me in. I''ll take ''long-lived''. A place
+      lasts when the people in it can mend it themselves, so I''d like to teach them
+      how.\""]'
+    is_checkpoint: false
+    time: 923.4006
 - description:
     time: 913.3502000000001
     value: 'instes''s check-in 188: instes takes in the surroundings and may act.'
-- event_state:
-    time: 913.3502000000001
-    value: planned
 - involved_entity: instes
 instes_check_in_189:
 - check_in_attention:
@@ -26502,6 +26538,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 8.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 923.41
+    text: 'Yes, you''ll have my help. Long-lived is the part I care about most: a
+      place where someone can plant a slow tree and trust it''ll still be standing
+      for their grandchildren.'
+    thread: main
+    type: chat
+- speech:
     duration: 4.4444
     heard_by: player owzek anhes dolris instes
     start_time: 785.7077
@@ -29699,6 +29744,16 @@ owzek_check_in_169:
 - event:
     duration: 0.1774
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.41 s: Owzek lays their right hand flat on the table, open, toward
+      the player. Says in the main thread (proximity text chat, 20 m): "Yes, you''ll
+      have my help. Long-lived is the part I care about most: a place where someone
+      can plant a slow tree and trust it''ll still be standing for their grandchildren."
+      Everyone nearby gets it at once.'
+- event_state:
+    time: 923.3874000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -29710,9 +29765,6 @@ owzek_check_in_169:
 - description:
     time: 913.3502000000001
     value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 913.3502000000001
-    value: planned
 - involved_entity: owzek
 owzek_check_in_17:
 - object:
@@ -43241,6 +43293,7 @@ simulation_clock:
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
+- world_clock: 923.4006
 - world_clock: 913.3631
 - world_clock: 746.4531
 - world_clock: 908.7037
@@ -43263,6 +43316,7 @@ simulation_clock:
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
 - world_clock: 896.7603
+- world_clock: 923.428
 - world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999

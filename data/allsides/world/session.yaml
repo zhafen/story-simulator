@@ -378,6 +378,13 @@ allsides_spell_water_sculptor_water_laser:
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
 - speech:
+    duration: 1.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 878.7329
+    text: Yes, go ahead. I'd like that.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: player owzek anhes dolris instes
     start_time: 722.7649
@@ -4459,6 +4466,14 @@ anhes_check_in_179:
 - event:
     duration: 0.218
     start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.7329 s: Anhes looks over at the player and nods, one hand resting
+      open on the table. Says in the main thread (proximity text chat, 20 m): "Yes,
+      go ahead. I''d like that." Everyone nearby gets it at once.'
+- event_state:
+    time: 878.7329
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4469,9 +4484,6 @@ anhes_check_in_179:
 - description:
     time: 878.5148999999999
     value: 'anhes''s check-in 179: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 878.5148999999999
-    value: planned
 - involved_entity: anhes
 anhes_check_in_18:
 - object:
@@ -11275,11 +11287,21 @@ dolris_check_in_125:
     value: 'dolris''s check-in 125: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_126:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.2206
     start_time: 878.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift the slice of bread out of the high pan, set it on the table
+      by my place, and turn my eyes to the player with a nod. \"Yes, switch mine too.
+      I''m curious what I''ll notice that I didn''t before.\""]'
+    is_checkpoint: false
+    time: 878.7355
 - description:
     time: 878.5148999999999
     value: 'dolris''s check-in 126: dolris takes in the surroundings and may act.'
@@ -42669,6 +42691,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
+- world_clock: 878.7355
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249

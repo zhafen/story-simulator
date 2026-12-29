@@ -12436,6 +12436,28 @@ chat_table:
     value: A round table of warm wood, 1.4 m across, on the commons a few metres east
       of the How Tree, clear of its crown. Manifested by the world soul for sitting
       and talking, at the player's request.
+commons_balance_settles:
+- object:
+    type: event
+- event:
+    duration: 25.0
+    start_time: 758.5149
+- description:
+    time: 783.5148999999999
+    value: 'The beam of Dolris''s balance has come to rest on the commons table: the
+      pan with the cup is down, and the pan with the slice of dark bread rides high.
+      The slice weighs less than the cup. The table has gone quiet, and the player
+      is watching, waiting to see what the weighing comes to. Nobody has eaten.'
+- outcome:
+    progress: complete
+    value: 'World 783.5149 s: the balance is at rest, cup down, slice up.'
+- event_state:
+    time: 783.5148999999999
+    value: complete
+- involved_entity: dolris
+- involved_entity: owzek
+- involved_entity: instes
+- involved_entity: anhes
 commons_table:
 - object:
     type: object
@@ -15166,6 +15188,35 @@ dolris_check_in_123:
     time: 758.7507999999999
     value: complete
 - involved_entity: dolris
+dolris_check_in_124:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 2.0
+    start_time: 783.5148999999999
+- object:
+    type: event
+- pending_resolution:
+    answers: '["The beam stays where it rests \u2014 cup down, bread high. I lift
+      the slice from the high pan and hold it in my palm.\n\n\"Under the cup''s weight
+      \u2014 that''s the number the beam gave. Now the crumb.\" I press a piece with
+      my thumb. \"Soft, gives without crumbling. A light slice that still holds together:
+      worth its own weight, no favour owed.\" I set the slice on the tea saucer and
+      add a second, smaller piece to the same pan, then watch the beam again."]'
+    is_checkpoint: false
+    time: 785.5148999999999
+- description:
+    time: 783.5148999999999
+    value: 'dolris''s check-in 124: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 783.5148999999999
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_13:
 - object:
     type: event
@@ -55303,17 +55354,44 @@ player_check_in_142:
 - event:
     duration: 25.0
     start_time: 758.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 783.5149 s: the player goes on waiting in their chair, saying nothing,
+      watching the bread and the balance.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 783.5148999999999
+- pending_resolution:
+    answers: '["I keep waiting and watching."]'
+    is_checkpoint: false
+    time: 783.5148999999999
+- event_state:
+    time: 758.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 758.5148999999999
     value: 'player''s check-in 142: player takes in the surroundings and may act.'
 - event_state:
-    time: 758.5148999999999
+    time: 783.5148999999999
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_143:
+- event:
+    duration: 30.0
+    start_time: 783.5148999999999
+- object:
+    type: event
+- description:
+    time: 783.5148999999999
+    value: 'player''s check-in 143: player takes in the surroundings and may act.'
+- event_state:
+    time: 783.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -61897,6 +61975,7 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 746.7638000000001
 - world_clock: 746.7379

@@ -387,6 +387,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 8.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 746.6896
+    text: Nothing owed, then — patience was given freely, and that settles it. Besides,
+      the talking's the good part. Bread first, though? I've been on my feet all day.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: owzek dolris instes player world_soul
     start_time: 710.164
@@ -4310,6 +4318,16 @@ anhes_check_in_175:
 - event:
     duration: 0.1747
     start_time: 746.5149
+- outcome:
+    progress: complete
+    value: 'World 746.6896 s: Anhes turns the gold cord once around his wrist, lets
+      it lie still, and leans back in his chair. Says in the main thread (proximity
+      text chat, 20 m): "Nothing owed, then — patience was given freely, and that
+      settles it. Besides, the talking''s the good part. Bread first, though? I''ve
+      been on my feet all day." Everyone nearby gets it at once.'
+- event_state:
+    time: 746.6896
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4322,9 +4340,6 @@ anhes_check_in_175:
 - description:
     time: 746.5148999999999
     value: 'anhes''s check-in 175: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 746.5148999999999
-    value: planned
 - involved_entity: anhes
 anhes_check_in_18:
 - object:
@@ -10948,11 +10963,22 @@ dolris_check_in_121:
 - check_in_attention:
     wake: true
 dolris_check_in_122:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1785
     start_time: 746.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift the small balance off my lap and set it on the table beside
+      the loaf, tilting a slice of bread onto the left pan and one of the cups onto
+      the right. \"Bread first, then. I''m weighing it now \u2014 a slice for the
+      cup. We''ll see which way the beam leans before anyone eats.\""]'
+    is_checkpoint: false
+    time: 746.6934
 - description:
     time: 746.5148999999999
     value: 'dolris''s check-in 122: dolris takes in the surroundings and may act.'
@@ -41925,6 +41951,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 746.5148999999999
+- world_clock: 746.6934
 - world_clock: 724.0662
 - world_clock: 722.7031
 - world_clock: 746.4531

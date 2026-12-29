@@ -686,6 +686,14 @@ story_sim_world_explorer:
           url: https://claude.ai/artifact/Kzs3fJTtia5jYRugg2zQtA
     - how_parent: story_sim_look_explorers
     - source_file: apps/cosmic_web/world.html
+    - source_file: tests/test_world_explorer.py
+
+story_sim_world_packing:
+    - description: >
+          Land, height, heat and speed are kept on coarser cells as whole numbers, then as differences between neighbours, and compressed:
+          about 7 MB for the whole box.
+    - how: How does a whole box of land fit in a page a phone can load?
+    - how_parent: story_sim_world_explorer
 
 story_sim_allsides_home:
     - description: Relere, where the gods live, and what lies beyond it.

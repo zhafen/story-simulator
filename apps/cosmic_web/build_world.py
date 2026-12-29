@@ -8,7 +8,7 @@ Everything is moved so that the deepest place of the sea is in the middle: the b
 
 Components
 ----------
-- how: How can the land, the sea, the light and the city be played with?
+- how: How is everything the page shows prepared?
 - how_parent: story_sim_world_explorer
 """
 from __future__ import annotations
@@ -45,6 +45,7 @@ def packed(values: np.ndarray, across: tuple[int, ...] = ()) -> str:
     Components
     ----------
     - how: How does a big field of numbers get small?
+    - how_parent: story_sim_world_packing
     """
     for axis in across:
         values = np.diff(values, axis=axis, prepend=np.zeros_like(np.take(values, [0], axis)))
@@ -57,7 +58,8 @@ def unpacked(text: str, kind: str, shape: tuple[int, ...], across: tuple[int, ..
 
     Components
     ----------
-    - how: How is it known that nothing gets lost in packing?
+    - how: How are big fields checked after being made small?
+    - how_parent: story_sim_world_packing
     """
     raw = np.frombuffer(gzip.decompress(base64.b64decode(text)), "u1").reshape(np.dtype(kind).itemsize, -1).T
     values = np.ascontiguousarray(raw).view(kind).reshape(shape)
@@ -72,6 +74,7 @@ def steps(values: np.ndarray, count: int) -> tuple[np.ndarray, list[float]]:
     Components
     ----------
     - how: How exactly is a height or a temperature kept?
+    - how_parent: story_sim_world_packing
     """
     low, size = float(values.min()), float(values.max() - values.min()) / count
     return np.round((values - low) / size).astype("u2" if count > 255 else "u1"), [low, size]
@@ -83,6 +86,7 @@ def halved(field: np.ndarray, how=np.mean) -> np.ndarray:
     Components
     ----------
     - how: How are fields without fine detail made coarser?
+    - how_parent: story_sim_world_packing
     """
     n = len(field) // 2
     return how(field.reshape(n, 2, n, 2, n, 2), axis=(1, 3, 5))
@@ -96,7 +100,7 @@ def seas(high: np.ndarray, free: np.ndarray, water: np.ndarray, pond: int) -> tu
 
     Components
     ----------
-    - how: Where does the water go when a sea rises?
+    - how: How does rising water spread over the land?
     """
     names, count = label(water & free)
     parent = np.arange(count + 1)
@@ -157,7 +161,7 @@ def spots(field: np.ndarray, box: float, middle: np.ndarray) -> list[list[float]
 
     Components
     ----------
-    - how: Which spots does the page begin with?
+    - how: How does the page begin with the same glowing ground as the pictures?
     """
     import render
     from skimage.measure import marching_cubes

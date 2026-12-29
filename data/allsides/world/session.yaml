@@ -378,6 +378,14 @@ allsides_spell_water_sculptor_water_laser:
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
 - speech:
+    duration: 6.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 878.72
+    text: The beam was Dolris's. But the question under it is mine too — what holds
+      a thing's worth together, and what holds the table.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: player owzek anhes dolris instes
     start_time: 722.7649
@@ -4459,6 +4467,16 @@ anhes_check_in_179:
 - event:
     duration: 0.218
     start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.72 s: Anhes waits, his hands resting one over the other on the
+      table, before he speaks. Says in the main thread (proximity text chat, 20 m):
+      "The beam was Dolris''s. But the question under it is mine too — what holds
+      a thing''s worth together, and what holds the table." Everyone nearby gets it
+      at once.'
+- event_state:
+    time: 878.7329
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4471,9 +4489,6 @@ anhes_check_in_179:
 - description:
     time: 878.5148999999999
     value: 'anhes''s check-in 179: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 878.5148999999999
-    value: planned
 - involved_entity: anhes
 anhes_check_in_18:
 - object:
@@ -11264,11 +11279,33 @@ dolris_check_in_125:
     value: 'dolris''s check-in 125: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_126:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.2206
     start_time: 878.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the small balance down flat on the table, the beam settling
+      level.\n\n\"It was three weighings, and they answered three different questions.
+      First the bean and the cup: does what a thing *is* fix what it''s worth, or
+      is its worth its own? The cup is the cup; the bean is the bean. The beam said
+      they''re not the same weight, and nobody was surprised \u2014 so I knew the
+      beam wasn''t broken. Second, the slice: what is this worth *to us*, here, now,
+      as bread to eat? I set it on. It took a pan and moved the beam, and when I took
+      it off and set the cup''s measure back, the slice rode high \u2014 lighter than
+      the cup. So its worth at this table is small, but not nothing. Third, the bean
+      *against* the slice: which is worth more \u2014 the thing that''s a bean, or
+      the thing that feeds us? The bean was lighter. That''s the one I didn''t expect,
+      and it''s the one I''ll write down.\"\n\nI lift the balance again, holding it
+      by its post.\n\n\"That''s the calculation: not a price. A comparison, and then
+      the reason for it. The numbers only matter once I can say *why* they came out
+      that way.\""]'
+    is_checkpoint: false
+    time: 878.7355
 - description:
     time: 878.5148999999999
     value: 'dolris''s check-in 126: dolris takes in the surroundings and may act.'
@@ -42632,6 +42669,7 @@ simulation_clock:
 - random_seed: 20261224
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
+- world_clock: 878.7355
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249

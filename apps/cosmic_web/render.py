@@ -450,7 +450,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1]
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", most: str = "45") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "45") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components
@@ -660,8 +660,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         threshold = of_faces[ranked[np.cumsum(land_[ranked]).searchsorted(part)]]
         if kind == "rising":
             threshold = max(threshold, b.least_rise(of_faces))
-        limited = b.sliding(flow, fine, float(most)) / threshold if kind == "along" else None
-        patterns[name] = {name: (np.zeros((0, 3)), None, f"glows below {most} degrees to the ground, as much as matter is fast along it; at the city it is {own:.3g} {UNITS[kind]}" if kind == "along" else f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
+        limited = b.sliding(flow, fine, float(angle)) / threshold if kind == "along" else None
+        patterns[name] = {name: (np.zeros((0, 3)), None, f"glows below {angle} degrees to the ground, as much as matter is fast along it; at the city it is {own:.3g} {UNITS[kind]}" if kind == "along" else f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
         cells_of = lambda corners: (spot + corners / KM @ way) / box * len(fine) - 0.5
         glow_at = (lambda corners: map_coordinates(limited, cells_of(corners).T, order=1, mode="grid-wrap")) if kind == "along" else lambda corners: past(measure, cells_of(corners), threshold, part > 0.5)
         grounds[name], shares[name] = dict(bodies), {}

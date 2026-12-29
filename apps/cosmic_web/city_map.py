@@ -11,7 +11,7 @@ they are in km.
 
 Components
 ----------
-- how: How is a flat map of the land around Shore city drawn?
+- how: How is the folded ground around Shore city put on a flat page?
 - how_parent: story_sim_flat_map
 """
 from __future__ import annotations
@@ -45,7 +45,7 @@ def surface(inside: Callable[[np.ndarray], np.ndarray], middle: np.ndarray, half
 
     Components
     ----------
-    - how: How do ground and water become one surface to travel on?
+    - how: How do ground and water become one skin of triangles to travel on?
     """
     count = int(np.ceil(2 * half / cell)) + 1
     line = (np.arange(count) - (count - 1) / 2) * cell
@@ -137,7 +137,7 @@ def pulled(corners: np.ndarray, faces: np.ndarray, flat: np.ndarray) -> tuple[np
 
     Components
     ----------
-    - how: How is it known how much a flat map stretches the land?
+    - how: How much does a flat page stretch the ground?
     - how_parent: city_map.drawing
     """
     one, two = (corners[faces[:, k]] - corners[faces[:, 0]] for k in (1, 2))
@@ -158,7 +158,7 @@ class Land:
 
     Components
     ----------
-    - how: How does the flat map get the same land and sea as the explorer?
+    - how: How do the explorer and the flat page show the same hills and sea?
     """
 
     def __init__(self, path: str):
@@ -184,7 +184,7 @@ class Land:
         self.level = levels[0]
 
     def at(self, field: np.ndarray, places: np.ndarray) -> np.ndarray:
-        """A field of the whole box at places."""
+        # a field of the whole box at places
         return map_coordinates(field, ((places - self.middle) / self.box + 0.5).T * len(field) - 0.5, order=1, mode="grid-wrap")
 
     def ground(self, places: np.ndarray) -> np.ndarray:
@@ -196,7 +196,7 @@ class Land:
         return self.at(self.logs, places) * (1 - blend) + blend * map_coordinates(self.finer, (inside + 0.5).T * len(self.finer) - 0.5, order=1, mode="nearest")
 
     def climb(self, field: Callable[[np.ndarray], np.ndarray], places: np.ndarray, step: float = 0.05) -> np.ndarray:
-        """Which way a field grows, and how fast."""
+        # which way a field grows, and how fast
         return np.stack([field(places + s) - field(places - s) for s in np.eye(3) * step], 1) / (2 * step)
 
     def inside(self, places: np.ndarray) -> np.ndarray:
@@ -205,11 +205,11 @@ class Land:
 
     @property
     def pull(self) -> float:
-        """How fast the potential grows with height at the city: heights on the map are in steps of it."""
+        # how fast the potential grows with height at the city: heights on the map are in steps of it
         return float(np.linalg.norm(self.climb(lambda p: self.at(self.high, p), self.city[None], 0.1)))
 
     def down(self, places: np.ndarray) -> np.ndarray:
-        """Which way gravity pulls."""
+        # which way gravity pulls
         way = -self.climb(lambda p: self.at(self.high, p), places, 0.1)
         return way / np.linalg.norm(way, axis=1, keepdims=True)
 
@@ -223,11 +223,11 @@ class Land:
         return gone
 
     def height(self, places: np.ndarray) -> np.ndarray:
-        """How high above the sea, in km, by the potential of gravity over its pull at the city."""
+        # how high above the sea, in km, by the potential of gravity over its pull at the city
         return (self.at(self.high, places) - self.level) / self.pull * b.SCALE
 
     def wet(self, places: np.ndarray) -> np.ndarray:
-        """Whether places on the surface are on water."""
+        # whether places on the surface are on water
         return self.at(self.water, places) / self.pull > self.ground(places) / 3
 
 
@@ -503,7 +503,7 @@ def painted(land: Land, corners: np.ndarray, faces: np.ndarray, page: np.ndarray
 
 
 def on_page(flat: np.ndarray, far: float, size: int) -> np.ndarray:
-    """Pixels on a square picture `size` wide for places in km from its middle, `far` km being just inside its edge."""
+    # pixels on a square picture `size` wide for places in km from its middle, `far` km being just inside its edge
     return flat * (1, -1) / far * size / 2 * 0.985 + size / 2
 
 
@@ -512,7 +512,7 @@ class Map:
 
     Components
     ----------
-    - how: How are walked ways, their lengths and their places on the page put together?
+    - how: How does every place within reach get a spot on the page?
     - how_parent: city_map.drawing
     """
 
@@ -694,7 +694,13 @@ class Page:
 
 
 def long_ways(walk: Map, over: Map, count: int = 2, most: float = 14.5, apart: float = 8.0) -> list[tuple[int, float, float]]:
-    """The dry places whose way is lengthened most by cliffs, far apart on the page: the corner, the way there, and the way over the cliffs, in km."""
+    """The dry places whose way is lengthened most by cliffs, far apart on the page: the corner, the way there, and the way over the cliffs, in km.
+
+    Components
+    ----------
+    - how: How are the ways that cliffs lengthen most found?
+    - how_parent: city_map.drawing
+    """
     extra = np.where(np.isfinite(walk.reach) & (walk.reach < most) & ~walk.land.wet(walk.corners), walk.reach - np.where(np.isfinite(over.reach), over.reach, 1e9), -np.inf)
     extra[~np.isin(np.arange(len(extra)), walk.faces[walk.kept])] = -np.inf
     found = []
@@ -732,7 +738,13 @@ def told(it: Map, over: Map, within: float = 15.0) -> dict:
 
 
 def bands(it: Map, shown: np.ndarray, big: np.ndarray, small: np.ndarray, reach: np.ndarray) -> list[str]:
-    """How much is shown at growing distances, and the middle values of how the map changes areas and angles there."""
+    """How much is shown at growing distances, and the middle values of how the map changes areas and angles there.
+
+    Components
+    ----------
+    - how: How do size and shape change further out on the page?
+    - how_parent: city_map.drawing
+    """
     rows, far = [], reach[it.faces].max(axis=1)
     for low, top in ((0, 1), (1, 3), (3, 5), (5, 7), (7, 10), (10, 13), (13, 16)):
         band = it.open & (far > low) & (far <= top)
@@ -747,7 +759,7 @@ def from_above(over: Map, size: int, most: float) -> tuple[np.ndarray, np.ndarra
 
     Components
     ----------
-    - how: What does a view from straight above the city hide?
+    - how: How much of the ground is hidden when looked at from the sky?
     - how_parent: story_sim_flat_map_above
     """
     from PIL import Image
@@ -771,7 +783,7 @@ WHOLE, CLOSE, MOST = 16.0, 3.0, 45.0  # km from the city to the edges of the two
 
 
 def names(page: Page, walk: Map, corner: tuple[int, int], size: int, words: int) -> None:
-    """The names of the places the maps share, at where they are on this map."""
+    # the names of the places the maps share, at where they are on this map
     at = lambda place: on_page(walk.flat[walk.nearest(place)][None], walk.far, size)[0] + corner
     strait, middle = at(ocean.WATCHED), np.array(corner) + size / 2
     page.dot(strait, (40, 60, 70), words // 3)
@@ -785,7 +797,7 @@ def drawing(path: str, out: str, most: float = MOST) -> dict:
 
     Components
     ----------
-    - how: What does the picture of the flat map put side by side?
+    - how: How are different ways to flatten the ground compared in pictures and numbers?
     """
     land = Land(path)
     over = Map(land, WHOLE, 0.045, None)

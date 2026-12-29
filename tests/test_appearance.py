@@ -10,9 +10,10 @@ import re
 
 import numpy as np
 import pytest
+from emc2p.workflows import CreativeProcess
 
 from story_simulator.appearance import (DATA, OUTFITS, PARTS, AppearanceEntity, components, compose, describe,
-                                        draw_look, from_code, to_code)
+                                        draw_look, from_code, picture_prompt, to_code)
 
 
 def every_shape():
@@ -33,6 +34,32 @@ def test_draw_select_and_codes():
         assert to_code(from_code(o["code"])) == o["code"] and "hair=curls" in o["code"]
     kept = p(option_id="o2", entity_id="settler", wear="formal")["selection"]
     assert kept["components"] == components(from_code(run["options"][1]["code"]), "formal")
+
+
+def test_a_picture_shows_the_look_in_one_outfit():
+    look = draw_look(np.random.default_rng(1)) | {"extra": "none"}
+    text = {part: PARTS[part]["choices"][look[part]]["text"] for part in PARTS}
+    for wear, other in (("rags", "formal"), ("formal", "rags")):
+        prompt = picture_prompt(look, wear)
+        assert all(text[p] in prompt for p in PARTS if p not in (other, "extra"))
+        assert text[other] not in prompt and text["extra"] not in prompt and prompt.startswith("Pixel art")
+    with pytest.raises(ValueError):
+        picture_prompt(look, "armour")
+
+
+@pytest.mark.skipif(not hasattr(CreativeProcess, "picture"), reason="the pinned emc2p has no picture step yet")
+def test_the_picture_step_asks_for_the_look_in_the_outfit(tmp_path):
+    from emc2p.workflows.images import Picture
+
+    class Maker:
+        """An image maker that only notes what it was asked."""
+
+        def make(self, prompt, references=()):
+            return Picture(b"x", "image/png", "fake", "fake", prompt)
+
+    p = AppearanceEntity(image_maker=Maker(), picture_dir=tmp_path)
+    look = from_code(p(count=2, seed=1)["options"][1]["code"])
+    assert p(picture_ids=["o2"], wear="formal")["pictures"][0]["prompt"] == picture_prompt(look, "formal")
 
 
 @pytest.mark.parametrize("code", ["hair=curls", to_code(draw_look(np.random.default_rng(1))).replace("skin=", "skin=x")])

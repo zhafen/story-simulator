@@ -1250,3 +1250,37 @@ story_sim_architecture_manifest:
     - source_file: docs/manifest/story-simulator.yaml
     - how: How are requirements and solutions tracked?
     - how_parent: story_sim_graph_upkeep
+
+story_sim_illustration:
+    - description: >
+          Pictures drawn by an outside image model with an API key, to show how something could look before it is chosen.
+          Optional and paid per picture: the picture step of emc2p's creative process (emc2p.workflows.images) is off
+          unless it is given an image maker. In-game sprites are still painted from parts.
+          Prices and strengths below are from docs/research/llm_acting_and_image_models.md, section 2.
+    - how: How are images generated?
+    - how_parent: story_sim_new_people
+
+story_sim_images_chatgpt:
+    - description: >
+          ChatGPT: OpenAI's GPT Image 2.6 through its API, about $0.04-0.05 per picture at medium quality and $0.21 at
+          the highest.
+    - solution:
+          value: story_sim_illustration
+    - citation:
+          title: OpenAI's image API
+          url: https://developers.openai.com/api/docs/guides/image-prompting
+    - pro: Follows the prompt best and draws text well; first on the Arena text-to-image board.
+    - con: Dearer than Nano Banana, and the best quality costs about four times as much as medium.
+    - how_parent: story_sim_illustration
+
+story_sim_images_nano_banana:
+    - description: >
+          Gemini Nano Banana: Google's image model through the Gemini API, about $0.034 per picture at 1K and $0.11 at 4K.
+    - solution:
+          value: story_sim_illustration
+    - citation:
+          title: Gemini's image API
+          url: https://ai.google.dev/gemini-api/docs/image-generation
+    - pro: Best at keeping one character the same from several reference pictures (up to 14).
+    - con: Second to GPT Image at following a prompt from words alone.
+    - how_parent: story_sim_illustration

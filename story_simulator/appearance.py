@@ -22,7 +22,7 @@ from typing import ClassVar
 import numpy as np
 import yaml
 from emc2p.workflows import CreativeProcess
-from emc2p.workflows.base import arg
+from emc2p.workflows.base import Step, arg
 from emc2p.workflows.creative import GenerateArgs, SelectArgs
 
 DATA = yaml.safe_load((Path(__file__).parents[1] / "data" / "appearance" / "parts.yaml").read_text())
@@ -92,6 +92,24 @@ def describe(look: dict) -> str:
     lines = [c["body"], f"{c['skin']} and {c['eyes']}", f"{c['hair']}; hair colour {c['hairc']}", c["extra"],
              f"in rags: {c['rags']}", f"in formal wear: {c['formal']}", f"clothes in {c['colour']}, faded in the rags"]
     return " ".join(t[0].upper() + t[1:] + "." for t in lines)
+
+
+def picture_prompt(look: dict, wear: str) -> str:
+    """What an image model is asked to draw: the look in one outfit, in the game's pixel-art style.
+
+    Components
+    ----------
+    - how: How is a look asked of an image model?
+    - how_parent: appearance.AppearanceEntity.picture_prompt
+    """
+    if wear not in OUTFITS:
+        raise ValueError(f"wear must be one of {OUTFITS}, got {wear!r}")
+    c = {k: v["text"] for k, v in choices(look).items()}
+    extra = "" if look["extra"] == "none" else f"{c['extra']}; "  # image models tend to draw what they are told is absent
+    return (f"Pixel art character sprite. One person, full body, standing, facing the viewer: {c['body']}; {c['skin']}, "
+            f"{c['eyes']}; {c['hair']}, hair colour {c['hairc']}; {extra}wearing {c[wear]}; clothes in {c['colour']}"
+            f"{', faded' if wear == 'rags' else ''}. Large square pixels, a small palette, flat colours, a crisp outline, "
+            "plain white background.")
 
 
 def _resize(row: str, drop: list, repeat: list) -> str:
@@ -187,8 +205,28 @@ class AppearanceSelectArgs(SelectArgs):
     wear: str = arg("What they have on now: rags or formal.", "rags")
 
 
+@dataclass(kw_only=True)
+class AppearancePictureArgs:
+    """Which looks to have drawn by an image model, and in which outfit.
+
+    Components
+    ----------
+    - how: How are the outfit and the looks to picture given?
+    - how_parent: appearance.AppearanceEntity.picture_prompt
+    """
+
+    picture_ids: list = arg("Ids of the looks to make a picture of, e.g. [o1, o4]. Each picture costs money.")
+    wear: str = arg("What they have on in the picture: rags or formal.", "rags")
+    again: bool = arg("True to make a new picture of a look that has one, e.g. in the other outfit.", False)
+    run_id: str | None = arg("The run the looks came from; omit for the latest run.", None)
+
+
 class AppearanceEntity(CreativeProcess):
     """Give an entity its looks: random combinations of parts, rated for fit, one kept.
+
+    With an ``image_maker`` and a ``picture_dir`` (`emc2p.workflows.images`)
+    an image model can draw chosen looks before they are rated. The sprite
+    itself is always painted from the parts.
 
     Components
     ----------
@@ -203,6 +241,19 @@ class AppearanceEntity(CreativeProcess):
         CreativeProcess.steps[1],
         CreativeProcess.steps[2].with_args(AppearanceSelectArgs),
     )
+
+    picture_step: ClassVar[Step] = Step(
+        "picture", "Optional: have an image model draw chosen looks, to look at them before rating.",
+        AppearancePictureArgs, "picture", "run_id, pictures (option id, path of the file, provider, model, prompt), next")
+
+    def picture_prompt(self, option: dict, args) -> str:
+        """Ask for the look in one outfit.
+
+        Components
+        ----------
+        - how: How is a drawn look shown as an illustration before one is kept?
+        """
+        return picture_prompt(from_code(option["code"]), args.wear)
 
     def make_options(self, rng, args) -> list[dict]:
         """Draw each look, with its code and its words."""

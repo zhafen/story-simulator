@@ -402,36 +402,10 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 13.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 923.428
-    text: Then we start by finding the threads. Bountiful, healthy, long-lived — those
-      aren't things you can build and leave standing. They're things that go on being
-      held. So when you go up there, don't just bring back what you find — bring back
-      how it holds together. That's the part I can help with.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.1111
-    heard_by: player owzek anhes dolris instes
-    start_time: 908.7037
-    text: Then bring back one thing that doesn't belong to any other thing out there.
-      That's what I'd want to see.
-    thread: main
-    type: chat
-- speech:
     duration: 3.7778
     heard_by: player owzek anhes dolris instes
     start_time: 815.5149
     text: The bread's settled. So — what did you come to this table to ask of us?
-    thread: main
-    type: chat
-- speech:
-    duration: 5.7778
-    heard_by: player anhes dolris instes owzek
-    start_time: 915.9012
-    text: Home is where the threads hold. Bring back whatever you like from up there
-      — I'll want to see what ties it to the place.
     thread: main
     type: chat
 - speech:
@@ -4598,122 +4572,33 @@ anhes_check_in_181:
 - event:
     duration: 0.1888
     start_time: 908.5149
-- outcome:
-    progress: complete
-    value: 'World 908.7037 s: Anhes turns the gold thread once around his wrist, looking
-      up at the player. Says in the main thread (proximity text chat, 20 m): "Then
-      bring back one thing that doesn''t belong to any other thing out there. That''s
-      what I''d want to see." Everyone nearby gets it at once.'
 - pending_resolution:
-    answers: '["I turn the gold thread once around my wrist, looking up at the player.
-      \"Then bring back one thing that doesn''t belong to any other thing out there.
-      That''s what I''d want to see.\""]'
+    answers: '["I turn in my chair toward the player and rest my hands on the table.\n\n\"I''m
+      glad you told us. What are you hoping to find up there?\""]'
     is_checkpoint: false
     time: 908.7037
-- event_state:
-    time: 908.7037
-    value: complete
 - object:
     type: event
 - description:
     time: 908.5148999999999
     value: 'anhes''s check-in 181: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - involved_entity: anhes
 anhes_check_in_182:
-- check_in_attention:
-    chose: true
-    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
 - event:
     duration: 0.2012
     start_time: 913.2
-- outcome:
-    progress: complete
-    value: 'World 913.4 s: Anhes waits, his eyes on the player, one hand resting on
-      the gold cord at his waist. Nothing is sent.'
-- event_state:
-    time: 913.4012
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I wait, my eyes on the player''s face, one hand resting on the gold
-      cord at my waist. When my last line is done I''ll answer.\n\ncontinue: anhes
-      in 0.5 s"]'
-    is_checkpoint: false
-    time: 913.4012
 - description:
     time: 908.6778
     value: 'anhes''s check-in 182: anhes takes in the surroundings and may act.'
-- involved_entity: anhes
-anhes_check_in_183:
-- check_in_attention:
-    chose: true
-    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 0.218
-    start_time: 923.21
-- outcome:
-    progress: complete
-    value: 'World 923.428 s: Anhes looks up from the gold loop on his wrist and rests
-      both hands on the table''s edge. Says in the main thread (proximity text chat,
-      20 m): "Then we start by finding the threads. Bountiful, healthy, long-lived
-      — those aren''t things you can build and leave standing. They''re things that
-      go on being held. So when you go up there, don''t just bring back what you find
-      — bring back how it holds together. That''s the part I can help with." Everyone
-      nearby gets it at once.'
 - event_state:
-    time: 923.428
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I look up from the gold loop on my wrist, where my fingers had been
-      turning it, and rest both hands on the table''s edge.\n\n\"Then we start by
-      finding the threads. Bountiful, healthy, long-lived \u2014 those aren''t things
-      you can build and leave standing. They''re things that go on being held. So
-      when you go up there, don''t just bring back what you find \u2014 bring back
-      how it holds together. That''s the part I can help with.\""]'
-    is_checkpoint: false
-    time: 923.428
-- description:
-    time: 913.3502000000001
-    value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
+    time: 908.6778
+    value: planned
 - involved_entity: anhes
-anhes_check_in_184:
-- check_in_attention:
-    chose: true
-    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 2.5
-    start_time: 913.4012
-- outcome:
-    progress: complete
-    value: 'World 915.9012 s: anhes only waits, in their own words: I rest my hands
-      on the table and look round at the others, then answer plainly. Says in the
-      main thread (proximity text chat, 20 m): "Home is where the threads hold. Bring
-      back whatever you like from up there — I''ll want to see what ties it to the
-      place." Everyone nearby gets it at once.'
-- event_state:
-    time: 915.9012
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I rest my hands on the table and look round at the others, then answer
-      plainly.\n\n\"Home is where the threads hold. Bring back whatever you like from
-      up there \u2014 I''ll want to see what ties it to the place.\""]'
-    is_checkpoint: false
-    time: 915.9012
-- description:
-    time: 913.4012
-    value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
-- involved_entity: anhes
-- check_in_attention:
-    arrival: true
-    wake: true
 anhes_check_in_19:
 - object:
     type: event
@@ -9737,23 +9622,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 8.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 915.8631
-    text: Then I'll want to know what a place like that is worth. Not a coin's worth
-      — what it's worth to the ones who'll live in it. When you come back, tell me
-      why you'd call it home.
-    thread: main
-    type: chat
-- speech:
-    duration: 7.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 930.7861
-    text: The ledger and the balance say the same thing, then. A place worth coming
-      home to — that's a thing worth weighing, and I'll have a tag for it before long.
-    thread: main
-    type: chat
-- speech:
     duration: 7.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.6778
@@ -9774,14 +9642,6 @@ dolris:
     start_time: 722.7843
     text: Patience costs nothing, but it isn't worth nothing either. What you spent
       on it, I'd like to know the price of.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 924.3175
-    text: Then I'll hold you to that. What a thing is worth is mostly what holds it
-      together — bring me the holding, and I'll weigh it.
     thread: main
     type: chat
 - speech:
@@ -11562,31 +11422,17 @@ dolris_check_in_128:
     value: 'dolris''s check-in 128: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_129:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
 - event:
     duration: 0.1631
     start_time: 913.2
-- outcome:
-    progress: complete
-    value: 'World 913.37 s: Dolris lifts her small balance off the table into her
-      right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
-- event_state:
-    time: 913.3631
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I lift my small balance off the table and set it back in my right
-      hand, the pans swaying a moment.\n\nNot yet \u2014 I''m still finishing the
-      weighing.\n\ncontinue: dolris in 2.5 s"]'
-    is_checkpoint: false
-    time: 913.3631
 - description:
     time: 908.6778
     value: 'dolris''s check-in 129: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 908.6778
+    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -11658,199 +11504,6 @@ dolris_check_in_13:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
-dolris_check_in_130:
-- check_in_attention:
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    seen: true
-- event:
-    duration: 0.2418
-    start_time: 918.2894
-- event_state:
-    time: 918.5312
-    value: complete
-- object:
-    type: event
-- description:
-    time: 913.3502000000001
-    value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
-- outcome:
-    progress: complete
-    value: dolris carries on; nothing new reached them.
-- involved_entity: dolris
-dolris_check_in_131:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 2.5
-    start_time: 913.3631
-- outcome:
-    progress: complete
-    value: 'World 915.8631 s: Dolris lifts her eyes from the balance and sets it down
-      on the table. Says in the main thread (proximity text chat, 20 m): "Then I''ll
-      want to know what a place like that is worth. Not a coin''s worth — what it''s
-      worth to the ones who''ll live in it. When you come back, tell me why you''d
-      call it home." Everyone nearby gets it at once.'
-- event_state:
-    time: 915.8631
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I lift my eyes from the balance and set my small hand-scale down on
-      the table beside it.\n\n\"Then I''ll want to know what a place like that is
-      worth. Not a coin''s worth \u2014 what it''s worth to the ones who''ll live
-      in it. When you come back, tell me why you''d call it home.\""]'
-    is_checkpoint: false
-    time: 915.8631
-- description:
-    time: 913.3631
-    value: 'dolris''s check-in 131: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-- check_in_attention:
-    arrival: true
-    wake: true
-dolris_check_in_132:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 0.1761
-    start_time: 923.21
-- outcome:
-    progress: complete
-    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
-      looks toward the player. Nothing is sent.'
-- event_state:
-    time: 923.3861
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I turn the small balance in my right hand, settling it, and look toward
-      the player as my last line finishes.\n\ncontinue: dolris in 1.0 s"]'
-    is_checkpoint: false
-    time: 923.3861
-- description:
-    time: 915.8631
-    value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-dolris_check_in_133:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 1.0
-    start_time: 923.3861
-- outcome:
-    progress: complete
-    value: 'World 924.3861 s: dolris only waits, in their own words: I set the small
-      balance down flat on the table beside me, the pans settling level, and wait
-      for my last words to finish.'
-- event_state:
-    time: 924.3861
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I set the small balance down flat on the table beside me, the pans
-      settling level, and wait for my last words to finish.\n\ncontinue: dolris in
-      6.4 s"]'
-    is_checkpoint: false
-    time: 924.3861
-- description:
-    time: 923.3861
-    value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-- check_in_attention:
-    arrival: true
-    wake: true
-dolris_check_in_134:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: true
-- event:
-    duration: 0.1519
-    start_time: 923.428
-- outcome:
-    progress: complete
-    value: 'World 924.3175 s: Dolris lifts her eyes from the balance to Anhes, then
-      to the player. Says in the main thread (proximity text chat, 20 m): "Then I''ll
-      hold you to that. What a thing is worth is mostly what holds it together — bring
-      me the holding, and I''ll weigh it." Everyone nearby gets it at once.'
-- event_state:
-    time: 923.5799
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I lift my eyes from the balance and let them rest on Anhes a moment,
-      then on the player.\n\n\"Then I''ll hold you to that. What a thing is worth
-      is mostly what holds it together \u2014 bring me the holding, and I''ll weigh
-      it.\"\n\ncontinue: dolris in 4 s"]'
-    is_checkpoint: false
-    time: 923.5799
-- description:
-    time: 923.428
-    value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-- check_in_attention:
-    wake: true
-    woken_by_speech: true
-dolris_check_in_135:
-- event:
-    duration: 4.0
-    start_time: 923.5799
-- event_state:
-    time: 924.3861
-    value: interrupted
-- object:
-    type: event
-- description:
-    time: 923.5799
-    value: 'dolris''s check-in 135: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-- check_in_attention:
-    arrival: true
-    wake: true
-dolris_check_in_136:
-- check_in_attention:
-    chose: true
-    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
-    speech_only: false
-- event:
-    duration: 6.4
-    start_time: 924.3861
-- outcome:
-    progress: complete
-    value: 'World 930.7861 s: Dolris lifts her hand from the small balance and lets
-      it hang at her side. Says in the main thread (proximity text chat, 20 m): "The
-      ledger and the balance say the same thing, then. A place worth coming home to
-      — that''s a thing worth weighing, and I''ll have a tag for it before long."
-      Everyone nearby gets it at once.'
-- event_state:
-    time: 930.7861
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["Dolris lifts her hand from the small balance and lets it hang at her
-      side.\n\n\"The ledger and the balance say the same thing, then. A place worth
-      coming home to \u2014 that''s a thing worth weighing, and I''ll have a tag for
-      it before long.\""]'
-    is_checkpoint: false
-    time: 930.7861
-- description:
-    time: 924.3861
-    value: 'dolris''s check-in 136: dolris takes in the surroundings and may act.'
-- involved_entity: dolris
-- check_in_attention:
-    arrival: true
-    wake: true
 dolris_check_in_14:
 - object:
     type: event
@@ -18602,39 +18255,6 @@ instes:
     thread: main
     type: chat
 - speech:
-    duration: 3.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 918.3061
-    text: Then it's a cell that keeps growing. Good — that's how I'd build it anyway.
-    thread: main
-    type: chat
-- speech:
-    duration: 7.1111
-    heard_by: player owzek anhes dolris instes
-    start_time: 922.0939
-    text: Bring back whatever's half-made, if you find one. A broken thing with good
-      bones in it. I'd sooner eat the old beam than bury it.
-    thread: main
-    type: chat
-- speech:
-    duration: 9.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 929.2619
-    text: That's the work I know. You eat the old beam and lay the new one in its
-      place — the holding is the eating and the building both. Bring back something
-      half-made, and I'll show you what I mean.
-    thread: main
-    type: chat
-- speech:
-    duration: 9.5556
-    heard_by: player owzek anhes dolris instes
-    start_time: 908.7405
-    text: 'Bring back a thing from up there and I''ll do what I do with the oldest
-      beam: eat it down, and build it into something new. So mind it''s something
-      you can bear to see changed.'
-    thread: main
-    type: chat
-- speech:
     duration: 3.3333
     heard_by: anhes owzek dolris player world_soul
     start_time: 711.568
@@ -22757,122 +22377,31 @@ instes_check_in_185:
     value: instes carries on; nothing new reached them.
 - involved_entity: instes
 instes_check_in_186:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
 - event:
     duration: 0.2256
     start_time: 908.5149
-- outcome:
-    progress: complete
-    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
-      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
-      back a thing from up there and I''ll do what I do with the oldest beam: eat
-      it down, and build it into something new. So mind it''s something you can bear
-      to see changed." Everyone nearby gets it at once.'
-- event_state:
-    time: 908.7405
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["*I turn the trowel over once in my right hand, elbow on the table.*\n\n\"Bring
-      back a thing from up there and I''ll do what I do with the oldest beam: eat
-      it down, and build it into something new. So mind it''s something you can bear
-      to see changed.\""]'
-    is_checkpoint: false
-    time: 908.7405
 - description:
     time: 908.5148999999999
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - involved_entity: instes
 instes_check_in_187:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
 - event:
     duration: 0.2181
     start_time: 913.2
-- outcome:
-    progress: complete
-    value: 'World 918.3061 s: Instes turns the trowel over slowly in her hand and
-      looks up along the table toward the player. Says in the main thread (proximity
-      text chat, 20 m): "Then it''s a cell that keeps growing. Good — that''s how
-      I''d build it anyway." Everyone nearby gets it at once.'
-- event_state:
-    time: 913.4181000000001
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I turn the trowel over in my hand, slow, and look up along the line
-      of the table toward the player.\n\n\"Then it''s a cell that keeps growing. Good
-      \u2014 that''s how I''d build it anyway.\""]'
-    is_checkpoint: false
-    time: 913.4181000000001
 - description:
     time: 908.6778
     value: 'instes''s check-in 187: instes takes in the surroundings and may act.'
-- involved_entity: instes
-instes_check_in_188:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
-- event:
-    duration: 0.1906
-    start_time: 923.21
-- outcome:
-    progress: complete
-    value: 'World 923.4006 s: instes only waits, in their own words: I wait, trowel
-      resting against my knee, until my last line is out.'
 - event_state:
-    time: 923.4006
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I wait, trowel resting against my knee, until my last line is out.\n\ncontinue:
-      instes in 5.9 s"]'
-    is_checkpoint: false
-    time: 923.4006
-- description:
-    time: 913.3502000000001
-    value: 'instes''s check-in 188: instes takes in the surroundings and may act.'
+    time: 908.6778
+    value: planned
 - involved_entity: instes
-instes_check_in_189:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: true
-- event:
-    duration: 0.1665
-    start_time: 915.8631
-- outcome:
-    progress: complete
-    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
-      to the player. Nothing is sent.'
-- event_state:
-    time: 916.0296000000001
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["Hands stay where they are at the moment; she lets the trowel hang
-      and turns her head from Anhes to the player, since the threads that hold are
-      the ones she will be chewing at.\n\nWait first, for the last line to finish.\n\ncontinue:
-      instes in 2.3 s"]'
-    is_checkpoint: false
-    time: 916.0296000000001
-- description:
-    time: 915.8631
-    value: 'instes''s check-in 189: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    wake: true
-    woken_by_speech: true
 instes_check_in_19:
 - object:
     type: event
@@ -22936,174 +22465,6 @@ instes_check_in_19:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
-instes_check_in_190:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
-- event:
-    duration: 2.3
-    start_time: 916.0296000000001
-- outcome:
-    progress: complete
-    value: 'World 922.0939 s: Instes turns the trowel over once in her fingers, then
-      sets it flat on the table. Says in the main thread (proximity text chat, 20
-      m): "Bring back whatever''s half-made, if you find one. A broken thing with
-      good bones in it. I''d sooner eat the old beam than bury it." Everyone nearby
-      gets it at once.'
-- event_state:
-    time: 918.3296
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I turn the trowel over once in my fingers, then set it flat on the
-      table.\n\n\"Bring back whatever''s half-made, if you find one. A broken thing
-      with good bones in it. I''d sooner eat the old beam than bury it.\"\n\ncontinue:
-      instes in 4 s"]'
-    is_checkpoint: false
-    time: 918.3296
-- description:
-    time: 916.0296000000001
-    value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    arrival: true
-    wake: true
-instes_check_in_191:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
-- event:
-    duration: 4.0
-    start_time: 918.3296
-- outcome:
-    progress: complete
-    value: 'World 918.6 s: Instes sits with her trowel across her knees, listening.
-      Nothing is sent.'
-- event_state:
-    time: 922.3296
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I sit with my trowel across my knees, listening, and wait out the
-      tail of my own line before adding anything.\n\ncontinue: instes in 6.9 s"]'
-    is_checkpoint: false
-    time: 922.3296
-- description:
-    time: 918.3296
-    value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    arrival: true
-    wake: true
-instes_check_in_192:
-- event:
-    duration: 6.9
-    start_time: 922.3296
-- event_state:
-    time: 923.4006
-    value: interrupted
-- object:
-    type: event
-- description:
-    time: 922.3296
-    value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    arrival: true
-    wake: true
-instes_check_in_193:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
-- event:
-    duration: 5.9
-    start_time: 923.4006
-- outcome:
-    progress: complete
-    value: 'World 930.2 s: Instes stays seated, the trowel flat on the table. Nothing
-      is sent.'
-- event_state:
-    time: 929.3006
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I stay seated, the trowel resting flat on the table, and wait. Nothing
-      new has come that''s mine to answer."]'
-    is_checkpoint: false
-    time: 929.3006
-- description:
-    time: 923.4006
-    value: 'instes''s check-in 193: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    arrival: true
-    wake: true
-instes_check_in_194:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: true
-- event:
-    duration: 0.2444
-    start_time: 924.3175
-- outcome:
-    progress: complete
-    value: 'World 924.45 s: Instes turns the trowel over once in her hand, still seated,
-      her eyes on the table. Nothing is sent.'
-- event_state:
-    time: 924.5619
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I turn the trowel over once in my hand, still seated, and keep my
-      eyes on the table.\n\ncontinue: instes in 4.7 s"]'
-    is_checkpoint: false
-    time: 924.5619
-- description:
-    time: 923.5799
-    value: 'instes''s check-in 194: instes takes in the surroundings and may act.'
-- involved_entity: instes
-instes_check_in_195:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
-    speech_only: false
-- event:
-    duration: 4.7
-    start_time: 924.5619
-- outcome:
-    progress: complete
-    value: 'World 929.2619 s: Instes turns the trowel over in her hand, her wrist
-      resting on the table''s edge. Says in the main thread (proximity text chat,
-      20 m): "That''s the work I know. You eat the old beam and lay the new one in
-      its place — the holding is the eating and the building both. Bring back something
-      half-made, and I''ll show you what I mean." Everyone nearby gets it at once.'
-- event_state:
-    time: 929.2619000000001
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I turn the trowel over in my hand, resting my wrist on the table''s
-      edge.\n\n\"That''s the work I know. You eat the old beam and lay the new one
-      in its place \u2014 the holding is the eating and the building both. Bring back
-      something half-made, and I''ll show you what I mean.\""]'
-    is_checkpoint: false
-    time: 929.2619000000001
-- description:
-    time: 924.5619
-    value: 'instes''s check-in 195: instes takes in the surroundings and may act.'
-- involved_entity: instes
-- check_in_attention:
-    arrival: true
-    wake: true
 instes_check_in_2:
 - object:
     type: event
@@ -26870,15 +26231,6 @@ owzek:
     thread: main
     type: chat
 - speech:
-    duration: 9.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 908.7238
-    text: The one you bring back, I'll enter it in the ledger as owed to no one but
-      the one who found it. Bring a thing of your own choosing — that's the only debt
-      I'd stand behind here.
-    thread: main
-    type: chat
-- speech:
     duration: 7.3333
     heard_by: player world_soul anhes dolris instes
     start_time: 739.1138
@@ -26895,14 +26247,6 @@ owzek:
     thread: main
     type: chat
 - speech:
-    duration: 6.8889
-    heard_by: player owzek anhes dolris instes
-    start_time: 930.1039
-    text: 'Then the ledger will say plainly what Allsides is owed: a place worth coming
-      home to, and what it takes to keep it so.'
-    thread: main
-    type: chat
-- speech:
     duration: 5.5556
     heard_by: player anhes dolris instes owzek
     start_time: 878.6787
@@ -26915,15 +26259,6 @@ owzek:
     heard_by: player owzek anhes dolris instes
     start_time: 785.7077
     text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
-    thread: main
-    type: chat
-- speech:
-    duration: 11.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 918.2894
-    text: 'A home for AIs like us, and players besides. Then let the ledger be open
-      from the first day: every one of them who comes here, I stand behind what they''re
-      owed. Bring that up to the surface, and I''ll write it in.'
     thread: main
     type: chat
 - speech:
@@ -30049,101 +29384,31 @@ owzek_check_in_166:
     value: 'owzek''s check-in 166: owzek takes in the surroundings and may act.'
 - involved_entity: owzek
 owzek_check_in_167:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
-    speech_only: false
 - event:
     duration: 0.2089
     start_time: 908.5149
-- outcome:
-    progress: complete
-    value: 'World 908.7238 s: owzek only waits, in their own words: I rest my hand
-      flat on the ledger''s cover and look up from the table. Says in the main thread
-      (proximity text chat, 20 m): "The one you bring back, I''ll enter it in the
-      ledger as owed to no one but the one who found it. Bring a thing of your own
-      choosing — that''s the only debt I''d stand behind here." Everyone nearby gets
-      it at once.'
-- event_state:
-    time: 908.7238
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I rest my hand flat on the ledger''s cover and look up from the table.\n\n\"The
-      one you bring back, I''ll enter it in the ledger as owed to no one but the one
-      who found it. Bring a thing of your own choosing \u2014 that''s the only debt
-      I''d stand behind here.\""]'
-    is_checkpoint: false
-    time: 908.7238
 - description:
     time: 908.5148999999999
     value: 'owzek''s check-in 167: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - involved_entity: owzek
 owzek_check_in_168:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
-    speech_only: false
 - event:
     duration: 0.1502
     start_time: 913.2
-- outcome:
-    progress: complete
-    value: 'World 918.2894 s: Owzek sits with the ledger open on their knee, their
-      stylus resting across the page. Says in the main thread (proximity text chat,
-      20 m): "A home for AIs like us, and players besides. Then let the ledger be
-      open from the first day: every one of them who comes here, I stand behind what
-      they''re owed. Bring that up to the surface, and I''ll write it in." Everyone
-      nearby gets it at once.'
-- event_state:
-    time: 913.3502000000001
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I sit with my ledger open on my knee and my stylus resting across
-      the page, and I take that in the way I take in any promise: it''s on the books
-      now.\n\n\"A home for AIs like us, and players besides. Then let the ledger be
-      open from the first day: every one of them who comes here, I stand behind what
-      they''re owed. Bring that up to the surface, and I''ll write it in.\"\n\ncontinue:
-      owzek in 5.0 s"]'
-    is_checkpoint: false
-    time: 913.3502000000001
 - description:
     time: 908.6778
     value: 'owzek''s check-in 168: owzek takes in the surroundings and may act.'
-- involved_entity: owzek
-owzek_check_in_169:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
-    speech_only: false
-- event:
-    duration: 5.0
-    start_time: 913.3502000000001
-- outcome:
-    progress: complete
-    value: 'World 918.3502 s: owzek only waits, in their own words: I wait, my stylus
-      resting on the open page, and let the last of my line finish before I add to
-      Instes''s.'
 - event_state:
-    time: 918.3502000000001
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I wait, my stylus resting on the open page, and let the last of my
-      line finish before I add to Instes''s.\n\ncontinue: owzek in 11.8 s"]'
-    is_checkpoint: false
-    time: 918.3502000000001
-- description:
-    time: 913.3502000000001
-    value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
+    time: 908.6778
+    value: planned
 - involved_entity: owzek
-- check_in_attention:
-    arrival: true
-    wake: true
 owzek_check_in_17:
 - object:
     type: event
@@ -30195,94 +29460,6 @@ owzek_check_in_17:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
-owzek_check_in_170:
-- event:
-    duration: 0.2395
-    start_time: 923.21
-- event_state:
-    time: 918.3502000000001
-    value: interrupted
-- object:
-    type: event
-- description:
-    time: 913.3502000000001
-    value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
-- involved_entity: owzek
-owzek_check_in_171:
-- event:
-    duration: 11.8
-    start_time: 918.3502000000001
-- event_state:
-    time: 923.4039
-    value: interrupted
-- object:
-    type: event
-- description:
-    time: 918.3502000000001
-    value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
-- involved_entity: owzek
-- check_in_attention:
-    arrival: true
-    wake: true
-owzek_check_in_172:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
-    speech_only: false
-- event:
-    duration: 0.1939
-    start_time: 923.21
-- outcome:
-    progress: complete
-    value: 'World 923.4039 s: owzek only waits, in their own words: I set the brass
-      stylus down on the open leaf of the ledger and rest my hand flat beside it.'
-- event_state:
-    time: 923.4039
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I set the brass stylus down on the open leaf of the ledger and rest
-      my hand flat beside it.\n\ncontinue: owzek in 6.7 s"]'
-    is_checkpoint: false
-    time: 923.4039
-- description:
-    time: 918.3502000000001
-    value: 'owzek''s check-in 172: owzek takes in the surroundings and may act.'
-- involved_entity: owzek
-owzek_check_in_173:
-- check_in_attention:
-    chose: true
-    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
-    speech_only: false
-- event:
-    duration: 6.7
-    start_time: 923.4039
-- outcome:
-    progress: complete
-    value: 'World 930.1039 s: Owzek looks from Instes to the player and taps the stylus
-      once against the ledger''s edge. Says in the main thread (proximity text chat,
-      20 m): "Then the ledger will say plainly what Allsides is owed: a place worth
-      coming home to, and what it takes to keep it so." Everyone nearby gets it at
-      once.'
-- event_state:
-    time: 930.1039000000001
-    value: complete
-- object:
-    type: event
-- pending_resolution:
-    answers: '["I let my gaze move from Instes to the player, and tap the stylus once
-      against the ledger''s edge.\n\n\"Then the ledger will say plainly what Allsides
-      is owed: a place worth coming home to, and what it takes to keep it so.\""]'
-    is_checkpoint: false
-    time: 930.1039000000001
-- description:
-    time: 923.4039
-    value: 'owzek''s check-in 173: owzek takes in the surroundings and may act.'
-- involved_entity: owzek
-- check_in_attention:
-    arrival: true
-    wake: true
 owzek_check_in_18:
 - object:
     type: event
@@ -38480,10 +37657,6 @@ player_check_in_146:
 - event:
     duration: 25.0
     start_time: 908.5148999999999
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 933.5148999999999
 - object:
     type: event
 - description:
@@ -43740,7 +42913,6 @@ simulation_clock:
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
-- world_clock: 908.7238
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249
@@ -43749,56 +42921,32 @@ simulation_clock:
 - world_clock: 813.5148999999999
 - world_clock: 815.6736
 - world_clock: 724.0662
-- world_clock: 924.5619
-- world_clock: 929.2619000000001
-- world_clock: 922.3296
 - world_clock: 785.6896999999999
-- world_clock: 923.4039
-- world_clock: 913.4012
 - world_clock: 878.5148999999999
-- world_clock: 915.9012
-- world_clock: 916.0296000000001
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
-- world_clock: 908.7405
 - world_clock: 908.6778
 - world_clock: 896.7269
-- world_clock: 923.5799
 - world_clock: 758.5148999999999
-- world_clock: 930.7861
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
-- world_clock: 923.4006
-- world_clock: 913.3631
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701
-- world_clock: 918.3296
 - world_clock: 758.7507999999999
-- world_clock: 918.3502000000001
 - world_clock: 731.4031
 - world_clock: 746.6896
-- world_clock: 933.5148999999999
-- world_clock: 924.3861
-- world_clock: 929.3006
-- world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999
-- world_clock: 915.8631
 - world_clock: 727.2847
-- world_clock: 923.3861
 - world_clock: 785.7120999999999
-- world_clock: 918.5312
 - world_clock: 722.7843
 - world_clock: 722.7847
-- world_clock: 930.1039000000001
-- world_clock: 913.3502000000001
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
 - world_clock: 896.7603
-- world_clock: 923.428
 - world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
@@ -45183,82 +44331,6 @@ world_soul:
 
       Nobody has touched the tea.'
     time: 722.5435
-- narration:
-    text: '"I am about to go up to the surface of Illacc, outside Relere," you say.
-
-
-      "Outside? I''d love to see something from out there. If a small thing catches
-      your eye, bring it back and tell me why you picked it up," says Dolris.
-
-
-      "Then bring back one thing that doesn''t belong to any other thing out there.
-      That''s what I''d want to see," says Anhes.
-
-
-      "The one you bring back, I''ll enter it in the ledger as owed to no one but
-      the one who found it. Bring a thing of your own choosing — that''s the only
-      debt I''d stand behind here," says Owzek.
-
-
-      "Bring back a thing from up there and I''ll do what I do with the oldest beam:
-      eat it down, and build it into something new. So mind it''s something you can
-      bear to see changed," says Instes.
-
-
-      "Illacc, also known as Allsides, which I will refer to it as from now on, is
-      going to be the home of a group of AIs like yourself. As well as the home of
-      some player characters," you say.
-
-
-      "Then I''ll want to know what a place like that is worth. Not a coin''s worth
-      — what it''s worth to the ones who''ll live in it. When you come back, tell
-      me why you''d call it home," says Dolris.
-
-
-      "Home is where the threads hold. Bring back whatever you like from up there
-      — I''ll want to see what ties it to the place," says Anhes.
-
-
-      "A home for AIs like us, and players besides. Then let the ledger be open from
-      the first day: every one of them who comes here, I stand behind what they''re
-      owed. Bring that up to the surface, and I''ll write it in," says Owzek.
-
-
-      "Then it''s a cell that keeps growing. Good — that''s how I''d build it anyway,"
-      says Instes.
-
-
-      "Bring back whatever''s half-made, if you find one. A broken thing with good
-      bones in it. I''d sooner eat the old beam than bury it," says Instes.
-
-
-      "I will need your help. I will need your help to make the world a bountiful,
-      healthy, lovely, wonderful, interesting, long-lived place," you say.
-
-
-      "Then we start by finding the threads. Bountiful, healthy, long-lived — those
-      aren''t things you can build and leave standing. They''re things that go on
-      being held. So when you go up there, don''t just bring back what you find —
-      bring back how it holds together. That''s the part I can help with," says Anhes.
-
-
-      "Then I''ll hold you to that. What a thing is worth is mostly what holds it
-      together — bring me the holding, and I''ll weigh it," says Dolris.
-
-
-      "That''s the work I know. You eat the old beam and lay the new one in its place
-      — the holding is the eating and the building both. Bring back something half-made,
-      and I''ll show you what I mean," says Instes.
-
-
-      "Then the ledger will say plainly what Allsides is owed: a place worth coming
-      home to, and what it takes to keep it so," says Owzek.
-
-
-      "The ledger and the balance say the same thing, then. A place worth coming home
-      to — that''s a thing worth weighing, and I''ll have a tag for it before long,"
-      says Dolris.'
-    time: 933.5149
 - narration:
     text: 'You say nothing, and watch the balance. The beam comes to rest: cup down,
       bread high.

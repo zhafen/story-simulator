@@ -178,3 +178,19 @@ def test_how_level_a_citys_ground_is_goes_by_the_citys_own_up(degrees):
     slope, relief = w.lie(hill(degrees, way), 1.0, way, 0.1)
     assert slope == pytest.approx(degrees, abs=0.6)
     assert relief == pytest.approx(0.2 * np.tan(np.radians(degrees)), abs=0.006)
+
+
+def test_shore_city_is_near_the_users_pick_and_the_page_looks_over_it_to_the_strait():
+    import ocean
+
+    assert np.linalg.norm(ocean.SITE - ocean.WANTED) * b.SCALE < 3
+    away = ocean.WATCHED - ocean.SITE
+    assert 10 < np.linalg.norm(away - 25 * np.round(away / 25)) * b.SCALE < 20
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    assert "to=c.watched&&add(c.watched,c.at,-1)" in page
+
+
+def test_ground_between_hides_a_place_and_ground_beside_the_line_does_not():
+    wall = lambda p: np.where((np.abs(p[:, 0] - 0.5) < 0.05) & (p[:, 1] < 0.3), 1.0, -1.0)
+    places = np.array([[1.0, 0, 0], [1.0, 1.0, 0], [0.4, 0, 0]])
+    assert w.in_sight(wall, np.zeros(3), places).tolist() == [False, True, True]

@@ -683,18 +683,28 @@ story_sim_shore_city_landmass:
 
 story_sim_shore_city_level:
     - description: >
-          The most level dry ground near the place the user chose in the Allsides explorer, (12.66, 8.94, 4.33) Mpc/h: (12.98, 9.39, 3.68),
-          4.3 km from it. Under the city the ground tilts 3 to 5 degrees and rises 110 to 140 m, against 14 to 40 degrees at the chosen
-          place. It stands 290 to 470 m above the sea and 750 m from it, with glowing ground beside it and open sky overhead.
+          The most level shore on the side of the land the user chose in the Allsides explorer: (12.49, 8.77, 3.91) Mpc/h, 2.4 km from
+          the chosen (12.66, 8.94, 4.33), with an up turned by 30 degrees from the one there. Under the city the ground tilts about 7 degrees
+          and rises 200 m, against 33 to 43 degrees at the chosen place. The nearest tower is about 150 m from the sea and 50 m above it.
     - solution:
           value: story_sim_ocean_town
           selected: true
           date: '2026-12-29'
           note: >
-              The user chose the area and asked for good flat ground there. It is dry only with the sea lowered as in the explorer, by 1.57
-              in potential, to a mean depth of 4.05 km. No picture has been rendered there yet.
-    - con: The nearest fit ground, 2.4 km from the chosen place, is nearer the shore (700 m from its middle) but twice as steep.
+              The user wants the city on this side of the land, close to the water and on level ground, both slightly ahead of standing
+              exactly where it was put. It is dry only with the sea lowered as in the explorer, by 1.57 in potential, to a mean depth of
+              4.05 km. No picture has been rendered there yet.
+    - pro: Its citizens can watch the water on its way from the central sea to the channel that leaves the box.
+    - con: On the other side of the same land the ground is more level (3 to 5 degrees), but hardly any of that water is in sight.
     - how_parent: story_sim_ocean_town
+
+story_sim_shore_city_watch:
+    - description: >
+          The central sea and the channel that leaves the box are one body of water, joined by a strait about 1 km wide at its narrowest,
+          (11.57, 9.42, 1.32) Mpc/h, 14 km from Shore city. From the city the central sea stands up the sky, the strait lies at the foot
+          of it, and the near end of the channel is right below. The channel's far end, 40 km off, is mostly behind land.
+    - how: How do Shore city's citizens monitor the water between the central sea and the edge of the box?
+    - how_parent: story_sim_shore_city_level
 
 story_sim_world_constitution:
     - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with.

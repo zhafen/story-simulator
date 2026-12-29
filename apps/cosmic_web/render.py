@@ -16,7 +16,7 @@ level ground on Earth, dark ground too. That works with ROCK, for all lights tha
 world.html, windows are as bright as at night on Earth, and `+midday` is added to the light's name in the pictures' names.
 
 COPIES is how many more times the box is drawn each way, as it repeats: 2 by default, for land wherever one looks; with 0 it ends 30 km from the city.
-The light called voids goes without, as its sky already holds what lies further off. Water beyond 30 km needs WATERS other than clear.
+Light from the windows or the voids goes without; the sky of the voids already holds what lies further off. Water beyond 30 km needs WATERS other than clear.
 
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
 region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
@@ -803,6 +803,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     calm = None
     if waters != "clear":
         *calm, below = still(saved["drops"], fine, box, spot, way, float(saved["level"]))
+        ended = tuple(calm)  # for lights that go without the copies
         if copied:  # the sea goes on where it was closed
             edge = (0.5 - 1.5 / 300) * FAR * KM - 1e-6
             calm[1] = calm[1][~((calm[0][calm[1]] >= edge).all(axis=1) | (calm[0][calm[1]] <= -edge).all(axis=1)).any(axis=1)]
@@ -865,7 +866,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         if water_ != "clear":
             far, shine = WATER[water_]
             sea_ = {"type": "mask", "opacity": shine, "b": {"type": "twosided", "b": {"type": "roughplastic", "alpha": 0.08, "diffuse_reflectance": {"type": "rgb", "value": [0.02, 0.13, 0.17]}}}}
-            scene["sea"] = plainly["sea"] = mesh("sea", *calm, sea_) | {"interior": {"type": "homogeneous", "scale": float(STOPPED.max() / far), "sigma_t": {"type": "rgb", "value": (STOPPED / STOPPED.max()).tolist()}, "albedo": {"type": "rgb", "value": THROWN}}}
+            scene["sea"] = plainly["sea"] = mesh("sea", *(calm if name in patterns or name == "ground" else ended), sea_) | {"interior": {"type": "homogeneous", "scale": float(STOPPED.max() / far), "sigma_t": {"type": "rgb", "value": (STOPPED / STOPPED.max()).tolist()}, "albedo": {"type": "rgb", "value": THROWN}}}
         elif sea is not None:
             scene["sea"] = plainly["sea"] = mesh("sea", *sea, wet)
         if rock:

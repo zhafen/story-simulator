@@ -18,6 +18,7 @@ import gzip
 import json
 import shutil
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -201,6 +202,18 @@ def lie(logs: np.ndarray, across: float, way: np.ndarray, reach: float = b.FOOTI
     return float(np.degrees(np.arctan(np.hypot(east, north)))), float(np.ptp(ground))
 
 
+def in_sight(logs: Callable[[np.ndarray], np.ndarray], eye: np.ndarray, places: np.ndarray) -> np.ndarray:
+    """Whether the straight line from `eye` to each place is free of ground, where `logs` is over nothing.
+
+    Components
+    ----------
+    - how: How is a clear view from Shore city to the strait checked?
+    - how_parent: story_sim_shore_city_watch
+    """
+    far = np.linspace(0, 1, 2 + int(np.linalg.norm(places - eye, axis=1).max() / 0.02))
+    return np.array([(logs(eye + far[:, None] * (place - eye)) <= 0).all() for place in places])
+
+
 def spots(field: np.ndarray, box: float, middle: np.ndarray) -> list[list[float]]:
     """The cream spots of the pictures: place from the middle, reach, and brightness against the brightest kind.
 
@@ -270,6 +283,15 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
         [map_coordinates(part, town[:, None] / box * GRID - 0.5, order=1, mode="grid-wrap")[0] for part in np.gradient(high, box / GRID)])
     print(f"Shore city {town} on ground that slopes {slope:.1f} degrees, {relief * b.SCALE * 1000:.0f} m from lowest to highest, {above * b.SCALE * 1000:.0f} m above the sea")
     assert slope < 10 and above > 0, "Shore city needs dry, level ground"
+    turned = np.degrees(np.arccos(way[2] @ b.upright(pull, box, ocean.WANTED, 0.1)[2]))
+    assert turned < 40, "Shore city needs to be on the side of the land the user chose"
+    ground = lambda p: map_coordinates(logs, p.T / box * GRID - 0.5, order=1, mode="grid-wrap")
+    line = np.linspace(-0.25, 0.25, 7)
+    strait = ocean.WATCHED + np.stack(np.meshgrid(line, line, line), -1).reshape(-1, 3)
+    strait = strait[ground(strait) < 0]
+    share = in_sight(ground, town + 0.03 * way[2], strait).mean()
+    print(f"its up is turned {turned:.0f} degrees from that where the user put it, and {share:.0%} of the strait is in sight from 150 m above it")
+    assert share > 0.2, "Shore city needs to see the strait"
     near = lambda v: np.round(np.clip(v, -BAND, BAND) / BAND * 127 + 128).astype("u1")
     data = {"box": box, "scale": b.SCALE, "middle": middle.tolist(), "deepest": ((deepest + 0.5 - cell) * box / GRID).tolist(), "grid": GRID, "land": packed(near(moved(logs)))}
     upto = area.ravel().cumsum(dtype="f8")
@@ -309,7 +331,7 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     where = (np.stack(np.unravel_index(chosen, area.shape), 1) + GRID // 2 - cell) % GRID
     data["against"] = small
     data |= {"ground": {"area": round(float(area.sum()), 1), "at": packed(where.astype("u1")), "level": packed(np.round(np.where(aligned > 0.1, aligned, 0).ravel()[chosen] * 255).astype("u1"))}}
-    data |= {"city": told(town, way, middle, box), "towers": buildings(), "spots": spots(field, box, middle)}
+    data |= {"city": told(town, way, middle, box) | {"watched": told(ocean.WATCHED, way, middle, box)["at"]}, "towers": buildings(), "spots": spots(field, box, middle)}
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "land.json").write_text(json.dumps(data))
     shutil.copy(HERE / "world.html", Path(out) / "index.html")

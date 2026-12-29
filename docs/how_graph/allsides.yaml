@@ -874,6 +874,62 @@ story_sim_home_meaning_by_ai:
           value: How does an AI define a home?
           status: open
 
+story_sim_first_pair:
+    - description: >
+          The first settler and the creator-player who works with them (data/shore). Both have a stand-in body and no name so far.
+          The general ways of making a newcomer are under story_sim_new_people.
+    - how: How do the first two people of the mortal world become somebody in particular?
+    - how_parent: story_sim_allsides_people
+
+story_sim_settler_name:
+    - description: >
+          Open. The gods' names were drawn from random word blends, rated for fit, and one kept (emc2p.workflows.naming).
+          Coming up with an identity is meant to be the settler's own responsibility (story_sim_home_meaning_by_ai).
+    - how: How is the first settler's name decided?
+    - how_parent: story_sim_first_pair
+    - question:
+          value: How do we decide the settler's name?
+          status: open
+
+story_sim_settler_looks:
+    - description: >
+          Open. Looks can be drawn at random and rated (story_simulator.appearance), or drawn by an image model
+          (story_sim_illustration). Gemini and ChatGPT each drew the settler in rags from the base sprite on 2026-12-29;
+          neither is chosen.
+    - how: How is the first settler's appearance decided?
+    - how_parent: story_sim_first_pair
+    - question:
+          value: How do we decide the settler's appearance?
+          status: open
+
+story_sim_player_looks:
+    - description: Open. The stand-in is the base sprite with other hair and shirt colours. The same methods are at hand as for the settler.
+    - how: How is the creator-player's appearance decided?
+    - how_parent: story_sim_first_pair
+    - question:
+          value: How do we decide the player's appearance?
+          status: open
+
+story_sim_player_name:
+    - description: Open. The same naming process is at hand as for the gods and the settler; the player is the user's own character.
+    - how: How is the creator-player's name decided?
+    - how_parent: story_sim_first_pair
+    - question:
+          value: How do we decide the player's name?
+          status: open
+
+story_sim_reach_pantheon:
+    - description: >
+          Open. The mortal places lie kilometres from the gods' home (story_sim_rule_mortals_live_beyond_relere), out of
+          earshot. Close to this are how the player chats with any NPC (story_sim_player_voice) and how characters message the
+          world soul at any distance (story_sim_rule_orchestrator_is_the_world_soul); neither says how people and gods reach
+          each other.
+    - how: How do people away from the gods' home communicate with the gods?
+    - how_parent: story_sim_allsides_people
+    - question:
+          value: How do we communicate with the Pantheon?
+          status: open
+
 story_sim_allsides_gods:
     - description: The four gods, their looks and music, and the world soul who runs the world.
     - how: How are the gods made?

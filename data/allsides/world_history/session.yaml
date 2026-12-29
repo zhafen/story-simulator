@@ -15825,11 +15825,22 @@ dolris_check_in_130:
     value: planned
 - involved_entity: dolris
 dolris_check_in_131:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 2.5
     start_time: 913.3631
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift my eyes from the balance and set my small hand-scale down on
+      the table beside it.\n\n\"Then I''ll want to know what a place like that is
+      worth. Not a coin''s worth \u2014 what it''s worth to the ones who''ll live
+      in it. When you come back, tell me why you''d call it home.\""]'
+    is_checkpoint: false
+    time: 915.8631
 - description:
     time: 913.3631
     value: 'dolris''s check-in 131: dolris takes in the surroundings and may act.'
@@ -28251,6 +28262,13 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 918.3061
+    text: Then it's a cell that keeps growing. Good — that's how I'd build it anyway.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     heard_by: player owzek anhes dolris instes
     start_time: 908.7405
@@ -33987,19 +34005,19 @@ instes_check_in_186:
     start_time: 878.9475
 - outcome:
     progress: complete
+    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
+      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
+      back a thing from up there and I''ll do what I do with the oldest beam: eat
+      it down, and build it into something new. So mind it''s something you can bear
+      to see changed." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
     value: 'World 883.1475 s: Instes turns her trowel over once on the table, watching
       the beam settle. Says in the main thread (proximity text chat, 20 m): "Three
       comparisons, and the second one you liked least you learned most from. I''d
       have weighed the same — a slice at a table is worth what it does there, no more.
       What I make gets weighed the same way: what a beam carries against what it fed
       on. That''s why I never throw anything down." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
-      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
-      back a thing from up there and I''ll do what I do with the oldest beam: eat
-      it down, and build it into something new. So mind it''s something you can bear
-      to see changed." Everyone nearby gets it at once.'
 - event_state:
     time: 878.9475
     value: planned
@@ -34047,6 +34065,15 @@ instes_check_in_187:
 - event:
     duration: 0.2181
     start_time: 913.2
+- outcome:
+    progress: complete
+    value: 'World 918.3061 s: Instes turns the trowel over slowly in her hand and
+      looks up along the table toward the player. Says in the main thread (proximity
+      text chat, 20 m): "Then it''s a cell that keeps growing. Good — that''s how
+      I''d build it anyway." Everyone nearby gets it at once.'
+- event_state:
+    time: 908.6778
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -34059,8 +34086,8 @@ instes_check_in_187:
     time: 908.6778
     value: 'instes''s check-in 187: instes takes in the surroundings and may act.'
 - event_state:
-    time: 908.6778
-    value: planned
+    time: 913.4181000000001
+    value: complete
 - involved_entity: instes
 instes_check_in_188:
 - event:
@@ -56585,21 +56612,21 @@ player_check_in_144:
 - outcome:
     progress: complete
     value: 'World 878.5149 s: the player, with a very clearly confused look on their
-      face, asks Dolris about the weighing. Says in the main thread (proximity text
-      chat, 20 m): "Can we take a second and try and understand what just happened?
-      In particular, what was it that you estimated? I saw you put bread on the scale.
-      I saw you put a bean on the scale. I think you put also a cup on the scale at
-      one point in time. What is the calculation you''re performing?" Everyone nearby
-      gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 878.5149 s: the player, with a very clearly confused look on their
       face, turns to the world soul at the east side of the table. Says in the main
       thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
       and switch to a different Eidolon for the Pantheon, for all of us, with the
       exception of me? I''d like to switch to the Eidolon that is Claude again. So
       I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
       nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, asks Dolris about the weighing. Says in the main thread (proximity text
+      chat, 20 m): "Can we take a second and try and understand what just happened?
+      In particular, what was it that you estimated? I saw you put bread on the scale.
+      I saw you put a bean on the scale. I think you put also a cup on the scale at
+      one point in time. What is the calculation you''re performing?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -63306,6 +63333,7 @@ simulation_clock:
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999
+- world_clock: 915.8631
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
 - world_clock: 878.9475

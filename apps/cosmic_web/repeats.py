@@ -29,6 +29,7 @@ def thinned(field: np.ndarray, step: int, log: bool = True) -> np.ndarray:
     Components
     ----------
     - how: How does far land get by with less detail?
+    - how_parent: repeats.outline
     """
     if log and step > 1:
         weights = np.r_[0.5, np.ones(step - 1), 0.5] / step
@@ -43,7 +44,7 @@ def outline(volume: np.ndarray, level: float, step: int) -> tuple[np.ndarray, np
 
     Components
     ----------
-    - how: How is a copy's surface found, so that it fits onto the next copy's?
+    - how: How is the surface of a copy found, with edges that fit the next copy?
     """
     if not volume.min() < level < volume.max():
         return np.zeros((0, 3)), np.zeros((0, 3), int)
@@ -56,7 +57,7 @@ def spread(count: int) -> list[tuple[np.ndarray, int]]:
 
     Components
     ----------
-    - how: Which copies of the box are drawn?
+    - how: How are the copies of the box chosen that are drawn?
     """
     steps = [np.array(v) for v in itertools.product(range(-count, count + 1), repeat=3)]
     return [(v, min(int(np.abs(v).max()), len(STEPS) - 1)) for v in steps if np.linalg.norm(np.maximum(np.abs(v) - 0.5, 0)) < count or not v.any()]

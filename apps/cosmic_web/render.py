@@ -608,6 +608,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         glow_ = [np.concatenate([v[kind] * (means[0][kind] / m[kind] if m[kind] > 0 else 0) for v, m in zip(found, means)])[same].astype("f4") for kind in range(len(means[0]))]
         return (places, sides_), glow_, np.concatenate([corners for corners, _ in pieces])[same]
 
+    further = {}  # how the copies' ground glows, for each light; made when it is drawn, as it takes much memory
     homes = {}  # where the corners of the copies are in the box around the city, for each light
     solid_faces = np.vstack([faces, distant + len(land)])
     every = np.vstack([land, away])
@@ -727,7 +728,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         limited = b.sliding(flow, fine, float(angle)) / threshold if kind == "along" else None
         patterns[name] = {name: (np.zeros((0, 3)), None, f"glows below {angle} degrees to the ground, as much as matter is fast along it; at the city it is {own:.3g} {UNITS[kind]}" if kind == "along" else f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground", None)}
         cells_of = lambda corners: (spot + corners / KM @ way) / box * len(fine) - 0.5
-        glow_at = (lambda corners: map_coordinates(limited, cells_of(corners).T, order=1, mode="grid-wrap")) if kind == "along" else lambda corners: past(measure, cells_of(corners), threshold, part > 0.5)
+        glow_at = (lambda corners, limited=limited: map_coordinates(limited, cells_of(corners).T, order=1, mode="grid-wrap")) if kind == "along" else lambda corners, measure=measure, threshold=threshold, part=part: past(measure, cells_of(corners), threshold, part > 0.5)
         usual[name] = np.array([b.as_midday(np.maximum(map_coordinates(limited, faces_at, order=1, mode="grid-wrap"), 0) if kind == "along" else past(measure, faces_at.T, threshold, part > 0.5), land_)])
         grounds[name], shares[name] = dict(bodies), {}
         for k, (corners, sides_) in bodies.items():
@@ -736,12 +737,12 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 corners, sides_ = finer(corners, sides_, lit_.any(axis=1) & ~lit_.all(axis=1))
             grounds[name][k], shares[name][k] = (corners, sides_), [glow_at(corners)]
         if copied:
-            def cut(n: int, corners: np.ndarray, sides_: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+            def cut(n: int, corners: np.ndarray, sides_: np.ndarray, glow_at=glow_at) -> tuple[np.ndarray, np.ndarray]:
                 """Finer where the glow begins, in the box around the city."""
                 lit_ = glow_at(corners)[sides_] > 0
                 return (corners, sides_) if n else finer(corners, sides_, lit_.any(axis=1) & ~lit_.all(axis=1))
 
-            grounds[name]["beyond"], shares[name]["beyond"], homes[name] = lit_beyond(lambda corners: [glow_at(corners)], cut)
+            further[name] = (lambda corners, glow_at=glow_at: [glow_at(corners)], cut)
         close_by = np.linalg.norm(land[faces].mean(axis=1), axis=1)
         lit_near = (glow_at(land)[faces] > 0).any(axis=1)
         print(f"{name}: of the ground within 5 km {100 * lit_near[close_by < 5].mean():.0f}% glows, the nearest {close_by[lit_near].min(initial=np.inf):.1f} km off")
@@ -752,6 +753,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             continue
         spots = [(places, SPOTS[kind][1] * KM) for kind, (places, *_) in kinds.items()]
         everywhere = [(all_places, SPOTS[kind][1]) for kind, (*_, all_places) in kinds.items()]
+
         def just_past(all_places: np.ndarray, reach_: float) -> np.ndarray:
             """The spots just outside the region, whose edges reach into it."""
             here = ((all_places - spot + box / 2) % box - box / 2) @ way.T * KM
@@ -772,23 +774,23 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 edge /= 2
             grounds[name][k], shares[name][k] = (corners, sides_), [aglow(corners, np.vstack([places, just_past(all_places, reach_)]) if k == "far" else places, reach_) for (places, reach_), (all_places, _) in zip(spots, everywhere)]
         if copied:
-            def shine(corners: np.ndarray) -> list[np.ndarray]:
+            def shine(corners: np.ndarray, everywhere=everywhere) -> list[np.ndarray]:
                 """The glow of the spots of the whole box, which repeat with it."""
                 return [aglow(boxed(corners), all_places % box % box, reach_, box) for all_places, reach_ in everywhere]
 
-            def cut(n: int, corners: np.ndarray, sides_: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-                """Finer at spots that would fall between the corners, twice at most."""
+            def cut(n: int, corners: np.ndarray, sides_: np.ndarray, everywhere=everywhere) -> tuple[np.ndarray, np.ndarray]:
+                """Finer at spots that would fall between the corners, twice at most, and less so in the copies further off."""
                 edge = box / len(fine) * repeats.STEPS[n]
                 for _ in range(2):
                     chosen = np.zeros(len(sides_), bool)
                     for all_places, reach_ in everywhere:
-                        if edge > reach_ / 3:
+                        if edge > (1.5 * reach_ if n else reach_ / 3):
                             chosen |= (aglow(boxed(corners), all_places % box % box, reach_ + edge, box)[sides_] > 0).any(axis=1)
                     corners, sides_ = finer(corners, sides_, chosen) if chosen.any() else (corners, sides_)
                     edge /= 2
                 return corners, sides_
 
-            grounds[name]["beyond"], shares[name]["beyond"], homes[name] = lit_beyond(shine, cut)
+            further[name] = (shine, cut)
     if lights == "none":
         return
     ground_beyond = None
@@ -815,7 +817,12 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     exposure = {} if "voids" in lights else {view: fit(np.load(done), 97) for view in views if (done := Path(out) / f"voids_{view}.npy").exists()}
     glass = {"type": "diffuse", "reflectance": {"type": "rgb", "value": 0.08}}
     for name, water_ in itertools.product(lights.split(","), waters.split(",")):
-        loaded = seen_as = None  # the last scene goes before the next one is made
+        loaded = seen_as = scene = stood = share = glows = None  # the last scene goes before the next one is made
+        if name in further and name not in homes:
+            for last in homes:
+                del grounds[last]["beyond"], shares[last]["beyond"]
+            homes.clear()
+            grounds[name]["beyond"], shares[name]["beyond"], homes[name] = lit_beyond(*further[name])
         scene = {"type": "scene", "walls": mesh("walls", walls, sides, stone, smooth=False)}
         if name in patterns or name == "ground":
             stood = grounds.get(name, bodies)

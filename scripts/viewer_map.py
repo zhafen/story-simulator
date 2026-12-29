@@ -7,7 +7,7 @@ map's file lists near it.
 
 Components
 ----------
-- how: How does the page show where a scene is in the land around it?
+- how: How does a visitor see where a scene lies in the wider land?
 - how_parent: story_sim_world_viewer
 """
 
@@ -34,7 +34,7 @@ def on_page(drawn: dict, frame: LocalFrame, places: list[tuple]) -> list[list[fl
 
     Components
     ----------
-    - how: How is a spot found on a page that keeps no straight grid?
+    - how: How is a spot found in a drawing without a straight grid?
     - how_parent: scripts.viewer_map
     """
     known, page = np.array([frame.inward(p) for p in drawn["places"]]) / 1000, np.array(drawn["page"])
@@ -67,7 +67,7 @@ def maps(kept: dict[str, list[dict]], named: str | None, track: list[list]) -> l
 
     Components
     ----------
-    - how: How do the save's rows say which maps to show and who is on them?
+    - how: How are the drawings to show, and the player's spot in each, chosen from a save?
     - how_parent: scripts.viewer_map
     """
     if not named:

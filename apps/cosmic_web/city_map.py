@@ -47,7 +47,7 @@ def rows_of(save: Path, component: str) -> dict[str, list[dict]]:
 
     Components
     ----------
-    - how: How does the flat map read what the world says about its places?
+    - how: How are the places a save names read for drawing?
     - how_parent: city_map.bearings
     """
     found = {}
@@ -928,7 +928,7 @@ def one_up(land: Land, frame: LocalFrame, wide: float) -> tuple[float, float]:
 
     Components
     ----------
-    - how: How is it checked that a scene is small enough for a 3/4 view?
+    - how: How is a scene known to be small enough for a 3/4 view?
     - how_parent: story_sim_flat_map
     """
     line = np.linspace(-wide / 2, wide / 2, 17)
@@ -950,8 +950,8 @@ def for_viewer(path: str, save: str) -> list[str]:
 
     Components
     ----------
-    - how: How does the World Viewer get a map that knows where every place is?
-    - how_parent: city_map.drawing
+    - how: How is the flat drawing saved together with the spot of every place?
+    - how_parent: city_map.Land
     """
     from PIL import Image
 

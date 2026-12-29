@@ -8,7 +8,7 @@ one way or the other when needed; nothing is stored twice.
 
 Components
 ----------
-- how: How is a spot in a scene found in the whole it belongs to?
+- how: How is a spot in a scene found in the larger place?
 - how_parent: story_sim_rule_scene_with_one_up
 """
 

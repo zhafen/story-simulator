@@ -2,7 +2,7 @@
 
 Components
 ----------
-- how: How is it checked that a scene is where its save says it is?
+- how: How are a scene's middle and directions tested against the save's sourced values?
 - how_parent: story_sim_project_tooling_tests
 """
 

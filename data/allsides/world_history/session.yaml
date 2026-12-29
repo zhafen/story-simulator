@@ -429,19 +429,19 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 5.7778
-    heard_by: player anhes dolris instes owzek
-    start_time: 915.9012
-    text: Home is where the threads hold. Bring back whatever you like from up there
-      — I'll want to see what ties it to the place.
-    thread: main
-    type: chat
-- speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
     start_time: 785.7121
     text: Then I'll take mine freely too — and no thread owed on either side. Sit
       easy. The beam's said its piece; the table's for talk now.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.7778
+    heard_by: player anhes dolris instes owzek
+    start_time: 915.9012
+    text: Home is where the threads hold. Bring back whatever you like from up there
+      — I'll want to see what ties it to the place.
     thread: main
     type: chat
 - played_by:
@@ -15849,17 +15849,26 @@ dolris_check_in_13:
 - involved_entity: dolris
 - involved_entity: sparring_bout
 dolris_check_in_130:
+- check_in_attention:
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
 - event:
     duration: 0.2418
     start_time: 918.2894
+- event_state:
+    time: 913.3502000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 913.3502000000001
     value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
 - event_state:
-    time: 913.3502000000001
-    value: planned
+    time: 918.5312
+    value: complete
 - involved_entity: dolris
 dolris_check_in_131:
 - check_in_attention:
@@ -28329,6 +28338,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 7.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 922.0939
+    text: Bring back whatever's half-made, if you find one. A broken thing with good
+      bones in it. I'd sooner eat the old beam than bury it.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     heard_by: player owzek anhes dolris instes
     start_time: 908.7405
@@ -34274,6 +34291,16 @@ instes_check_in_190:
 - event:
     duration: 2.3
     start_time: 916.0296000000001
+- outcome:
+    progress: complete
+    value: 'World 922.0939 s: Instes turns the trowel over once in her fingers, then
+      sets it flat on the table. Says in the main thread (proximity text chat, 20
+      m): "Bring back whatever''s half-made, if you find one. A broken thing with
+      good bones in it. I''d sooner eat the old beam than bury it." Everyone nearby
+      gets it at once.'
+- event_state:
+    time: 916.0296000000001
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -34287,7 +34314,32 @@ instes_check_in_190:
     time: 916.0296000000001
     value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
 - event_state:
-    time: 916.0296000000001
+    time: 918.3296
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_191:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 4.0
+    start_time: 918.3296
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I sit with my trowel across my knees, listening, and wait out the
+      tail of my own line before adding anything.\n\ncontinue: instes in 6.9 s"]'
+    is_checkpoint: false
+    time: 922.3296
+- description:
+    time: 918.3296
+    value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
+- event_state:
+    time: 918.3296
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -44123,17 +44175,34 @@ owzek_check_in_168:
     value: complete
 - involved_entity: owzek
 owzek_check_in_169:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 5.0
     start_time: 913.3502000000001
+- outcome:
+    progress: complete
+    value: 'World 918.3502 s: owzek only waits, in their own words: I wait, my stylus
+      resting on the open page, and let the last of my line finish before I add to
+      Instes''s.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I wait, my stylus resting on the open page, and let the last of my
+      line finish before I add to Instes''s.\n\ncontinue: owzek in 11.8 s"]'
+    is_checkpoint: false
+    time: 918.3502000000001
 - description:
     time: 913.3502000000001
     value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 913.3502000000001
-    value: planned
+    time: 918.3502000000001
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -44200,13 +44269,45 @@ owzek_check_in_170:
 - event:
     duration: 0.2395
     start_time: 923.21
+- event_state:
+    time: 913.3502000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 913.3502000000001
     value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 913.3502000000001
+    time: 918.3502000000001
+    value: interrupted
+- involved_entity: owzek
+owzek_check_in_171:
+- event:
+    duration: 11.8
+    start_time: 918.3502000000001
+- object:
+    type: event
+- description:
+    time: 918.3502000000001
+    value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 918.3502000000001
+    value: planned
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_172:
+- event:
+    duration: 0.1939
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 918.3502000000001
+    value: 'owzek''s check-in 172: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 918.3502000000001
     value: planned
 - involved_entity: owzek
 owzek_check_in_18:
@@ -63430,6 +63531,7 @@ simulation_clock:
 - world_clock: 813.5148999999999
 - world_clock: 815.6736
 - world_clock: 724.0662
+- world_clock: 922.3296
 - world_clock: 785.6896999999999
 - world_clock: 913.4012
 - world_clock: 923.5148999999999
@@ -63452,6 +63554,7 @@ simulation_clock:
 - world_clock: 746.8701
 - world_clock: 918.3296
 - world_clock: 758.7507999999999
+- world_clock: 918.3502000000001
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 913.4181000000001
@@ -63460,6 +63563,7 @@ simulation_clock:
 - world_clock: 915.8631
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
+- world_clock: 918.5312
 - world_clock: 878.9475
 - world_clock: 722.7843
 - world_clock: 722.7847

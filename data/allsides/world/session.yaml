@@ -11518,11 +11518,20 @@ dolris_check_in_13:
 - involved_entity: dolris
 - involved_entity: sparring_bout
 dolris_check_in_130:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
 - event:
     duration: 0.2418
     start_time: 908.7037
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn in my chair toward Instes as she offers, then look back across
+      the table to the player, my balance resting in my lap, and wait for their answer."]'
+    is_checkpoint: false
+    time: 908.9455
 - description:
     time: 908.7037
     value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
@@ -18261,6 +18270,14 @@ human_body:
     stiffness: 50000.0
 instes:
 - speech:
+    duration: 4.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7405
+    text: I'd come along, if you want company. I've never seen what the ground up
+      there is made of.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: player owzek anhes dolris instes
     start_time: 878.7048
@@ -22413,6 +22430,15 @@ instes_check_in_186:
 - event:
     duration: 0.2256
     start_time: 908.5149
+- outcome:
+    progress: complete
+    value: 'World 908.7405 s: Instes turns in her chair to face the player, the trowel
+      resting flat across her knees. Says in the main thread (proximity text chat,
+      20 m): "I''d come along, if you want company. I''ve never seen what the ground
+      up there is made of." Everyone nearby gets it at once.'
+- event_state:
+    time: 908.7405
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22424,9 +22450,6 @@ instes_check_in_186:
 - description:
     time: 908.5148999999999
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
-- event_state:
-    time: 908.5148999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_187:
 - event:
@@ -42980,6 +43003,7 @@ simulation_clock:
 - world_clock: 722.7031
 - world_clock: 908.7405
 - world_clock: 908.6778
+- world_clock: 908.9455
 - world_clock: 896.7269
 - world_clock: 758.5148999999999
 - world_clock: 878.7329

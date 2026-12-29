@@ -6515,16 +6515,16 @@ anhes_check_in_181:
     start_time: 908.5149
 - outcome:
     progress: complete
-    value: 'World 908.7037 s: Anhes turns in his chair toward the player and rests
-      his hands on the table. Says in the main thread (proximity text chat, 20 m):
-      "I''m glad you told us. What are you hoping to find up there?" Everyone nearby
-      gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 908.7037 s: Anhes turns the gold thread once around his wrist, looking
       up at the player. Says in the main thread (proximity text chat, 20 m): "Then
       bring back one thing that doesn''t belong to any other thing out there. That''s
       what I''d want to see." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 908.7037 s: Anhes turns in his chair toward the player and rests
+      his hands on the table. Says in the main thread (proximity text chat, 20 m):
+      "I''m glad you told us. What are you hoping to find up there?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '["I turn the gold thread once around my wrist, looking up at the player.
       \"Then bring back one thing that doesn''t belong to any other thing out there.
@@ -15921,6 +15921,10 @@ dolris_check_in_130:
 - check_in_attention:
     in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
     seen: true
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
 - event:
     duration: 0.2418
     start_time: 908.7037
@@ -15932,6 +15936,11 @@ dolris_check_in_130:
     value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn in my chair toward Instes as she offers, then look back across
+      the table to the player, my balance resting in my lap, and wait for their answer."]'
+    is_checkpoint: false
+    time: 908.9455
 - description:
     time: 913.3502000000001
     value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
@@ -28513,6 +28522,14 @@ instes:
     store: 600.0
     time: 522.063
 - speech:
+    duration: 4.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7405
+    text: I'd come along, if you want company. I've never seen what the ground up
+      there is made of.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: player owzek anhes dolris instes
     start_time: 878.7048
@@ -34327,6 +34344,12 @@ instes_check_in_186:
       have weighed the same — a slice at a table is worth what it does there, no more.
       What I make gets weighed the same way: what a beam carries against what it fed
       on. That''s why I never throw anything down." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 908.7405 s: Instes turns in her chair to face the player, the trowel
+      resting flat across her knees. Says in the main thread (proximity text chat,
+      20 m): "I''d come along, if you want company. I''ve never seen what the ground
+      up there is made of." Everyone nearby gets it at once.'
 - event_state:
     time: 878.9475
     value: planned
@@ -64000,6 +64023,7 @@ simulation_clock:
 - world_clock: 883.1475
 - world_clock: 908.7405
 - world_clock: 908.6778
+- world_clock: 908.9455
 - world_clock: 896.7269
 - world_clock: 923.5799
 - world_clock: 758.5148999999999

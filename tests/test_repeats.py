@@ -9,6 +9,7 @@ pytest.importorskip("skimage")
 from scipy.ndimage import gaussian_filter  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "apps/cosmic_web"))
+import haze  # noqa: E402
 import repeats  # noqa: E402
 
 CELLS = 32
@@ -106,3 +107,27 @@ def test_copies_of_different_detail_meet_without_a_slit(field):
     wanted, found = pairs(coarse[0], before), pairs(corners, after)
     assert len(wanted & found) > 0.9 * len(wanted)  # the same line, corner for corner
     assert repeats.size(corners, faces).sum() == pytest.approx(repeats.size(*fine).sum(), rel=0.02)
+
+
+def test_only_copies_that_can_be_seen_are_drawn():
+    middle = np.full((1, 3), 0.5)
+    assert [v.tolist() for v, _ in repeats.seen(middle, 0.4)] == [[0, 0, 0]]
+    assert len(repeats.seen(middle, 0.6)) == 7
+    assert [1, 0, 0] in [v.tolist() for v, _ in repeats.seen(np.array([[0.5] * 3, [0.9, 0.5, 0.5]]), 0.2)]
+
+
+def test_the_haze_hides_what_is_left_out():
+    assert haze.clearness(0.0, 100) == 1
+    assert haze.clearness(100.0, 100) == pytest.approx(haze.LEFT)
+    assert haze.clearness(np.inf, 100) == 0
+    assert (np.diff(haze.clearness(np.linspace(0, 200, 50), 100)) < 0).all()
+
+
+def test_nothing_is_drawn_past_what_one_can_see(field):
+    corners, faces = repeats.outline(repeats.thinned(field, 1), np.log(2), 1)
+    eyes = np.array([[4.0, 4, 4], [20, 20, 20]])
+    used, left = haze.within(corners, faces, eyes, 9.0)
+    off = lambda places: np.linalg.norm(places[..., None, :] - eyes, axis=-1).min(axis=-1)
+    assert 0 < len(left) < len(faces) and set(left.ravel()) == set(range(len(used)))
+    assert off(corners[used][left]).min(axis=1).max() < 9
+    assert (off(corners[faces]).min(axis=1) < 9).sum() == len(left)  # and all that is nearer is still there

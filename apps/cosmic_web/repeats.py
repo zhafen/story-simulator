@@ -2,7 +2,8 @@
 
 The box repeats, so what leaves by one face comes in by the opposite one. The box with the city in its middle is drawn in full, the copies
 around it with half the cells, and those around them with a quarter. Copies of one detail fit together exactly, as they share the
-corners on the faces between them. Out to two copies each way, about one line of sight in 200 meets no land.
+corners on the faces between them. They go on for as far as one can see in the haze (haze.py). Without haze they go out to two copies
+each way, where about one line of sight in 200 meets no land.
 
 Components
 ----------
@@ -61,6 +62,20 @@ def spread(count: int) -> list[tuple[np.ndarray, int]]:
     """
     steps = [np.array(v) for v in itertools.product(range(-count, count + 1), repeat=3)]
     return [(v, min(int(np.abs(v).max()), len(STEPS) - 1)) for v in steps if np.linalg.norm(np.maximum(np.abs(v) - 0.5, 0)) < count or not v.any()]
+
+
+def seen(eyes: np.ndarray, reach: float) -> list[tuple[np.ndarray, int]]:
+    """The copies with a part nearer than `reach` to any of the eyes, as `spread` gives them. All is in boxes, and the box around the city goes from 0 to 1.
+
+    Components
+    ----------
+    - how: How are the copies chosen that show through the haze?
+    - how_parent: repeats.spread
+    """
+    count = int(np.ceil(np.abs(eyes).max() + reach))
+    steps = [np.array(v) for v in itertools.product(range(-count, count + 1), repeat=3)]
+    off = lambda v: np.linalg.norm(np.maximum(np.maximum(v - eyes, eyes - v - 1), 0), axis=1).min()
+    return [(v, min(int(np.abs(v).max()), len(STEPS) - 1)) for v in steps if off(v) < reach or not v.any()]
 
 
 def sewn(corners: np.ndarray, faces: np.ndarray, coarser: dict[tuple[int, float], np.ndarray]) -> tuple[np.ndarray, np.ndarray]:

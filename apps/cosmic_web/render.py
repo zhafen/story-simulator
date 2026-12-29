@@ -1,6 +1,6 @@
 """Path-trace what someone near a city would see, lit in each way under consideration.
 
-    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS] [ANGLE] [AMOUNT] [COPIES]
+    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS] [ANGLE] [AMOUNT] [VISIBILITY] [HAZE]
 
 LIGHTS is a list out of voids, few, middle, many, mixed, ground, placed, gravity_high, gravity_low, hot and fast, with commas between.
 The last four light the ground itself, where gravity is strongest or weakest, the gas hottest or the matter fastest, with as much light as the voids give the region.
@@ -15,8 +15,10 @@ AMOUNT is empty for as much light as the voids give, or midday: then all ground 
 level ground on Earth, dark ground too. That works with ROCK, for all lights that glow at spots or by a measure. The pictures are then exposed for daylight, as in
 world.html, windows are as bright as at night on Earth, and `+midday` is added to the light's name in the pictures' names.
 
-COPIES is how many more times the box is drawn each way, as it repeats: 2 by default, for land wherever one looks; with 0 it ends 30 km from the city.
-Light from the windows or the voids goes without; the sky of the voids already holds what lies further off. Water beyond 30 km needs WATERS other than clear.
+VISIBILITY is how far one can see through the haze, in km: 150 by default. There 2% of a thing still shows, and what is further off is left out.
+HAZE is its colour: light by default, for the mean light of the scene, or blue or dark, which throw on less of it. With `off` for
+VISIBILITY there is no haze, and the box is drawn twice more each way, which takes far more memory and time.
+Light from the windows or the voids goes without the repeated land; the sky of the voids already holds what lies further off. Water beyond 30 km needs WATERS other than clear.
 
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
 region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
@@ -50,6 +52,7 @@ from skimage.measure import marching_cubes
 mi.set_variant("llvm_ad_rgb")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as b  # noqa: E402
+import haze  # noqa: E402
 import light_colors as looks  # noqa: E402
 import repeats  # noqa: E402
 
@@ -192,12 +195,13 @@ def developed(out: str, name: str, windows: float = WINDOWS) -> None:
     Image.open(f"{out}/{name}.png").convert("RGB").save(f"{out}/{name}.jpg", quality=88, optimize=True)
 
 
-def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray, count: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray, count: int, seed: int, air: tuple | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """One picture out of `count` samples a pixel: the lights themselves, the light that lands on things, and how bright the latter would be without a limit.
 
     No sample may bring more landed light than `most` for its pixel, as a single very bright one would leave a speck no denoiser takes for noise.
     Lights in plain view are left alone, as they come out clean anyway, and are taken from `plainly`: the same scene, but with lights made to be looked at.
     No pixel shares samples with its neighbours, as the denoiser needs.
+    `air` is the haze, if any: how far one can see, its light, and how far off the sky is taken to be. Each sample fades by how far off the first thing it meets is.
 
     Components
     ----------
@@ -215,6 +219,10 @@ def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray
     look = mi.load_dict({"type": "volpath", "max_depth": 1})
     landed = dr.maximum(whole - clean(look.sample(scene, same, ray)[0]), 0)
     plain = clean(look.sample(plainly, again, ray)[0])
+    if air:
+        visibility, veil, sky = air
+        shows = haze.clearness(dr.minimum(scene.ray_intersect_preliminary(ray).t, sky), visibility, dr.exp)
+        landed, plain = landed * shows, plain * shows + mi.Color3f(*map(float, veil)) * (1 - shows)
     clamped = landed * dr.minimum(1, dr.gather(mi.Float, mi.Float(most.ravel().astype("f4")), pixel) / dr.maximum(dr.max(landed), 1e-9))  # by the brightest colour, so the hue stays
     sums = [dr.zeros(mi.Float, across * down) for _ in range(7)]
     for total, value in zip(sums, (*plain, *clamped, dr.mean(landed))):
@@ -222,6 +230,22 @@ def shot(scene: mi.Scene, plainly: mi.Scene, sensor: mi.Sensor, most: np.ndarray
     dr.eval(sums)
     layers = [np.array(total).reshape(down, across) / count for total in sums]
     return np.stack(layers[:3], axis=-1), np.stack(layers[3:6], axis=-1), layers[6]
+
+
+def mean_light(scene: mi.Scene, eyes: np.ndarray, count: int = 2**18, seed: int = 0) -> tuple[np.ndarray, float]:
+    """The light that comes in at the `eyes`, averaged over all directions, and the share of directions with nothing there.
+
+    Components
+    ----------
+    - how: How are the colour and brightness of the haze found?
+    """
+    sampler = mi.load_dict({"type": "independent"})
+    sampler.seed(seed, count)
+    at = mi.Float(eyes[np.arange(count) % len(eyes)].T.astype("f4").ravel())
+    ray = mi.Ray3f(mi.Point3f(*(dr.gather(mi.Float, at, dr.arange(mi.UInt32, count) + k * count) for k in range(3))), mi.warp.square_to_uniform_sphere(sampler.next_2d()))
+    light = mi.load_dict({"type": "volpath", "max_depth": 8}).sample(scene, sampler, ray)[0]
+    light = dr.select(dr.isfinite(light), light, 0)
+    return np.array(dr.mean(light, axis=1)).ravel(), 1 - float(np.array(scene.ray_test(ray)).mean())
 
 
 def finer(corners: np.ndarray, faces: np.ndarray, chosen: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -464,7 +488,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1], np.where(far[inner] < 2.5, below, -np.abs(below)).astype("f4")
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "6", amount: str = "", copies: str = "2") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "6", amount: str = "", visibility: str = "150", tint: str = "light") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components
@@ -475,6 +499,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     midday = amount == "midday"
     if midday and not rock:
         raise SystemExit("midday needs a rock")
+    clear_to = np.inf if visibility == "off" else float(visibility)  # km
     SIZE = (int(width), int(width) * 9 // 16)
     points, box, _ = b.load(Path(directory))
     saved = np.load(kept)
@@ -566,11 +591,6 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     turned = lambda cells_: ((cells_ + 0.5 + start) / len(fine) * box - spot) @ way.T * KM
     celled = lambda corners: (corners / KM @ way + spot) / box * len(fine) - 0.5 - start
     boxed = lambda corners: (corners / KM @ way + spot) % box % box  # back to the box's own places
-    copied = repeats.spread(int(copies)) if int(copies) > 0 else []
-    levels = []  # the ground of a whole box in each detail
-    for step in repeats.STEPS[: 1 + max((detail for _, detail in copied), default=-1)]:
-        corners, sides_ = repeats.outline(repeats.thinned(np.roll(fine, -start, (0, 1, 2)), step), np.log(b.SURFACE), step)
-        levels.append((turned(corners), *split(turned(corners), sides_)[:2]))
 
     def beyond(pieces: list[tuple], rim: np.ndarray, half: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """All copies of the box, given each detail's corners and faces: the corners, the faces, and which of the details' corners, one detail after another, each corner is."""
@@ -588,9 +608,13 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             corners = corners + (step * box) @ way.T * KM
             if not step.any():
                 corners, these = repeats.opened(corners, these, half, rim)
+            mine = np.arange(starts[detail], starts[detail + 1], dtype="i4")
+            if np.isfinite(clear_to):
+                used, these = haze.within(corners, these, eyes, clear_to)
+                corners, mine = corners[used], mine[used]
             places.append(corners.astype("f4"))
             sides_.append((these + so_far).astype("i4"))
-            same.append(np.arange(starts[detail], starts[detail + 1], dtype="i4"))
+            same.append(mine)
             so_far += len(corners)
         return np.concatenate(places), np.concatenate(sides_), np.concatenate(same)
 
@@ -736,13 +760,12 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 lit_ = glow_at(corners)[sides_] > 0
                 corners, sides_ = finer(corners, sides_, lit_.any(axis=1) & ~lit_.all(axis=1))
             grounds[name][k], shares[name][k] = (corners, sides_), [glow_at(corners)]
-        if copied:
-            def cut(n: int, corners: np.ndarray, sides_: np.ndarray, glow_at=glow_at) -> tuple[np.ndarray, np.ndarray]:
-                """Finer where the glow begins, in the box around the city."""
-                lit_ = glow_at(corners)[sides_] > 0
-                return (corners, sides_) if n else finer(corners, sides_, lit_.any(axis=1) & ~lit_.all(axis=1))
+        def cut(n: int, corners: np.ndarray, sides_: np.ndarray, glow_at=glow_at) -> tuple[np.ndarray, np.ndarray]:
+            """Finer where the glow begins, in the box around the city."""
+            lit_ = glow_at(corners)[sides_] > 0
+            return (corners, sides_) if n else finer(corners, sides_, lit_.any(axis=1) & ~lit_.all(axis=1))
 
-            further[name] = (lambda corners, glow_at=glow_at: [glow_at(corners)], cut)
+        further[name] = (lambda corners, glow_at=glow_at: [glow_at(corners)], cut)
         close_by = np.linalg.norm(land[faces].mean(axis=1), axis=1)
         lit_near = (glow_at(land)[faces] > 0).any(axis=1)
         print(f"{name}: of the ground within 5 km {100 * lit_near[close_by < 5].mean():.0f}% glows, the nearest {close_by[lit_near].min(initial=np.inf):.1f} km off")
@@ -773,47 +796,52 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 corners, sides_ = finer(corners, sides_, chosen)
                 edge /= 2
             grounds[name][k], shares[name][k] = (corners, sides_), [aglow(corners, np.vstack([places, just_past(all_places, reach_)]) if k == "far" else places, reach_) for (places, reach_), (all_places, _) in zip(spots, everywhere)]
-        if copied:
-            def shine(corners: np.ndarray, everywhere=everywhere) -> list[np.ndarray]:
-                """The glow of the spots of the whole box, which repeat with it."""
-                return [aglow(boxed(corners), all_places % box % box, reach_, box) for all_places, reach_ in everywhere]
+        def shine(corners: np.ndarray, everywhere=everywhere) -> list[np.ndarray]:
+            """The glow of the spots of the whole box, which repeat with it."""
+            return [aglow(boxed(corners), all_places % box % box, reach_, box) for all_places, reach_ in everywhere]
 
-            def cut(n: int, corners: np.ndarray, sides_: np.ndarray, everywhere=everywhere) -> tuple[np.ndarray, np.ndarray]:
-                """Finer at spots that would fall between the corners, twice at most, and less so in the copies further off."""
-                edge = box / len(fine) * repeats.STEPS[n]
-                for _ in range(2):
-                    chosen = np.zeros(len(sides_), bool)
-                    for all_places, reach_ in everywhere:
-                        if edge > (1.5 * reach_ if n else reach_ / 3):
-                            chosen |= (aglow(boxed(corners), all_places % box % box, reach_ + edge, box)[sides_] > 0).any(axis=1)
-                    corners, sides_ = finer(corners, sides_, chosen) if chosen.any() else (corners, sides_)
-                    edge /= 2
-                return corners, sides_
+        def cut(n: int, corners: np.ndarray, sides_: np.ndarray, everywhere=everywhere) -> tuple[np.ndarray, np.ndarray]:
+            """Finer at spots that would fall between the corners, twice at most, and less so in the copies further off."""
+            edge = box / len(fine) * repeats.STEPS[n]
+            for _ in range(2):
+                chosen = np.zeros(len(sides_), bool)
+                for all_places, reach_ in everywhere:
+                    if edge > (1.5 * reach_ if n else reach_ / 3):
+                        chosen |= (aglow(boxed(corners), all_places % box % box, reach_ + edge, box)[sides_] > 0).any(axis=1)
+                corners, sides_ = finer(corners, sides_, chosen) if chosen.any() else (corners, sides_)
+                edge /= 2
+            return corners, sides_
 
-            further[name] = (shine, cut)
+        further[name] = (shine, cut)
     if lights == "none":
         return
+    views = {view: found for view, found in views.items() if view in only.split(",")}
+    eyes = np.array([at_ for at_, *_ in views.values()])
+    copied = repeats.spread(2) if np.isinf(clear_to) else repeats.seen(celled(eyes) / len(fine), clear_to / KM / box)
+    levels = []  # the ground of a whole box in each detail
+    for step in repeats.STEPS[: 1 + max((detail for _, detail in copied), default=0)]:
+        corners, sides_ = repeats.outline(repeats.thinned(np.roll(fine, -start, (0, 1, 2)), step), np.log(b.SURFACE), step)
+        levels.append((turned(corners), *split(turned(corners), sides_)[:2]))
     ground_beyond = None
-    if copied and "ground" in lights.split(","):
+    if "ground" in lights.split(","):
         pieces = [(corners, sides_) for corners, sides_, _ in levels]
         *ground_beyond, same = beyond(pieces, away[np.abs(away).max(axis=1) > half - 1e-3], half)
         steep_beyond = np.concatenate([v for *_, v in levels])[same]
 
-    views = {view: found for view, found in views.items() if view in only.split(",")}
     calm = None
     if waters != "clear":
         *calm, below = still(saved["drops"], fine, box, spot, way, float(saved["level"]))
         ended = tuple(calm)  # for lights that go without the copies
-        if copied:  # the sea goes on where it was closed
-            edge = (0.5 - 1.5 / 300) * FAR * KM - 1e-6
-            calm[1] = calm[1][~((calm[0][calm[1]] >= edge).all(axis=1) | (calm[0][calm[1]] <= -edge).all(axis=1)).any(axis=1)]
-            pieces = []
-            for step in repeats.STEPS[: len(levels)]:
-                corners, sides_ = repeats.outline(repeats.thinned(np.roll(below, -start, (0, 1, 2)), step, log=False), 0, step)
-                pieces.append((turned(corners), sides_))
-            left = calm[0][np.unique(calm[1])]
-            corners, sides_, _ = beyond(pieces, left[np.abs(left).max(axis=1) >= edge], edge)
-            calm = [np.vstack([calm[0], corners]), np.vstack([calm[1], sides_ + len(calm[0])])]
+        # the sea goes on where it was closed
+        edge = (0.5 - 1.5 / 300) * FAR * KM - 1e-6
+        calm[1] = calm[1][~((calm[0][calm[1]] >= edge).all(axis=1) | (calm[0][calm[1]] <= -edge).all(axis=1)).any(axis=1)]
+        pieces = []
+        for step in repeats.STEPS[: len(levels)]:
+            corners, sides_ = repeats.outline(repeats.thinned(np.roll(below, -start, (0, 1, 2)), step, log=False), 0, step)
+            pieces.append((turned(corners), sides_))
+        left = calm[0][np.unique(calm[1])]
+        corners, sides_, _ = beyond(pieces, left[np.abs(left).max(axis=1) >= edge], edge)
+        calm = [np.vstack([calm[0], corners]), np.vstack([calm[1], sides_ + len(calm[0])])]
     fit = lambda image, most: float(np.percentile(image.mean(axis=-1), most))
     exposure = {} if "voids" in lights else {view: fit(np.load(done), 97) for view in views if (done := Path(out) / f"voids_{view}.npy").exists()}
     glass = {"type": "diffuse", "reflectance": {"type": "rgb", "value": 0.08}}
@@ -828,7 +856,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         if name in patterns or name == "ground":
             stood = grounds.get(name, bodies)
             share, colour, faintest = {"near": bareness, "far": steepness}, np.array(GLOW), 1.0
-            if name == "ground" and copied:
+            if name == "ground":
                 stood, share = stood | {"beyond": tuple(ground_beyond)}, share | {"beyond": steep_beyond}
             gives = {}
             if name in patterns:  # each kind of spot as bright as its part of the light needs
@@ -850,10 +878,9 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             elif rock:  # each place in the colour of the spot nearest to it
                 places = np.concatenate([found[0] for found in patterns[name].values()])
                 glows = {k: (regions(places) * peaks.max())[cKDTree(places).query(corners)[1]] for k, (corners, _) in stood.items() if k != "beyond"}
-                if copied:
-                    places = np.concatenate([found[3] for found in patterns[name].values()])
-                    hues = regions(((places - spot + box / 2) % box - box / 2) @ way.T * KM)
-                    glows["beyond"] = (hues * peaks.max())[cKDTree(places % box % box, boxsize=box).query(boxed(homes[name]), workers=-1)[1]]
+                places = np.concatenate([found[3] for found in patterns[name].values()])
+                hues = regions(((places - spot + box / 2) % box - box / 2) @ way.T * KM)
+                glows["beyond"] = (hues * peaks.max())[cKDTree(places % box % box, boxsize=box).query(boxed(homes[name]), workers=-1)[1]]
             if midday and name in patterns:  # as many lux in every colour
                 glows = {k: v / (np.broadcast_to(v, (len(stood[k][0]), 3)) @ [0.2126, 0.7152, 0.0722])[:, None] * peaks.max() for k, v in glows.items()}
             for k, v in stood.items():
@@ -877,6 +904,9 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             scene["sky"] = {"type": "envmap", "bitmap": mi.Bitmap(bitmap), "to_world": mi.ScalarTransform4f().rotate([1, 0, 0], 90)}
         if name == "placed":
             scene["panes"] = mesh("panes", panes, lit, stone, [9, 6.2, 3.2])
+        fills = name in patterns or name in ("ground", "voids")  # windows and lamps are too few for the haze to glow by them
+        if air_ := np.isfinite(clear_to) and fills and name != "voids":  # light from the haze where the land ends, to be set once the rest is known
+            scene["haze"] = {"type": "constant", "radiance": {"type": "rgb", "value": [0.0, 0.0, 0.0]}}
         loaded = seen_as = mi.load_dict(scene)
         if name in patterns or name == "ground":
             seen_as = mi.load_dict(plainly | {k: blended(f"plain_{k}", *v, share[k], glows[k], earth) for k, v in stood.items()})
@@ -889,6 +919,17 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 if kind in SPOTS:
                     print(f"{name}: {kind} spots {2 * SPOTS[kind][1] * KM:.1f} km wide, {peak:.2f} at the middle of a lone one")
             print(f"{name}: lit ground {sum(area for area, _ in lamps):.0f} km^2, total light {given:.0f}, {given / power:.3f} of the voids'")
+        veil = np.zeros(3)
+        if np.isfinite(clear_to) and fills:
+            veil, open_ = mean_light(loaded, eyes)
+            if air_:
+                knobs = mi.traverse(loaded)
+                for _ in range(2):  # what the haze sends on lights the land too
+                    knobs["haze.radiance.value"] = mi.Color3f(*map(float, veil))
+                    knobs.update()
+                    veil, _ = mean_light(loaded, eyes)
+            print(f"{name}: the haze has the mean light {veil.round(4).tolist()}, and {100 * open_:.2f}% of all sight lines end in it alone")
+        air = None if np.isinf(clear_to) else (clear_to, veil * haze.TINTS[tint], 0.5 * FAR * KM if name == "voids" else np.inf)
         for view, (at_, to_, fov) in views.items():
             for kind, (places, *_) in patterns.get(name, {}).items() if name not in FIELDS else ():
                 framed = places[in_frame(at_, to_, fov, places)]
@@ -904,16 +945,18 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 knobs = mi.traverse(loaded)
                 for key, (light, far) in gives.items():
                     knobs[f"{key}.emitter.sampling_weight"] = light / (far**2 + (3 if view == "near" else 15) ** 2)
+                if air_:
+                    knobs["haze.sampling_weight"] = open_ * sum(light / (far**2 + (3 if view == "near" else 15) ** 2) for light, far in gives.values())
                 knobs.update()
             each = min(32, int(samples))
             # a first look finds how bright each place is, so that ground beside a spot keeps its light
             floor = np.full(SIZE[::-1], CLAMP * exposure.get(view, 1e9))
-            first = shot(loaded, seen_as, sensor, floor, each, 0)[1].astype("f4")
+            first = shot(loaded, seen_as, sensor, floor, each, 0, air)[1].astype("f4")
             around = np.asarray(pyoidn.denoise(np.ascontiguousarray(first), hdr=True)).mean(axis=-1)
             if rock:
                 floor = np.full(SIZE[::-1], CLAMP * max(float(np.percentile(around, 97)), 1e-3))
             limit = np.maximum(floor, CLAMP * around)
-            shots = [shot(loaded, seen_as, sensor, limit, each, 1 + part) for part in range(int(samples) // each)]
+            shots = [shot(loaded, seen_as, sensor, limit, each, 1 + part, air) for part in range(int(samples) // each)]
             plain, landed, raw = (np.mean(layer, axis=0, dtype="f8").astype("f4") for layer in zip(*shots))
             layers = np.nan_to_num(np.array(mi.render(loaded, sensor=sensor, integrator=mi.load_dict({"type": "aov", "aovs": "albedo:albedo,normal:sh_normal"}), spp=32))).astype("f4")
             albedo, normal = (np.ascontiguousarray(layers[..., k]) for k in (slice(-6, -3), slice(-3, None)))
@@ -940,4 +983,4 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:14])
+    main(*sys.argv[1:15])

@@ -16,7 +16,7 @@ level ground on Earth, dark ground too. That works with ROCK, for all lights tha
 world.html, windows are as bright as at night on Earth, and `+midday` is added to the light's name in the pictures' names.
 
 VISIBILITY is how far one can see through the haze, in km: 150 by default. There 2% of a thing still shows, and what is further off is left out.
-HAZE is its colour: blue by default, or dark, or light for the whole of the scene's mean light; blue and dark throw on less of it. With `off` for
+HAZE is its colour: dark by default, or blue, or light for the whole of the scene's mean light; blue and dark throw on less of it. With `off` for
 VISIBILITY there is no haze, and the box is drawn twice more each way, which takes far more memory and time.
 Light from the windows or the voids goes without the repeated land; the sky of the voids already holds what lies further off. Water beyond 30 km needs WATERS other than clear.
 
@@ -488,7 +488,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1], np.where(far[inner] < 2.5, below, -np.abs(below)).astype("f4")
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "6", amount: str = "", visibility: str = "150", tint: str = "blue") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "6", amount: str = "", visibility: str = "150", tint: str = "dark") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components

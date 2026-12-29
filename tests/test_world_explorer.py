@@ -154,3 +154,27 @@ def test_dark_ground_stays_dark_at_midday():
 def test_the_page_uses_the_same_midday():
     page = (Path(b.__file__).parent / "world.html").read_text()
     assert f"MIDDAY={b.MIDDAY:.0e}".replace("e+05", "e5") in page
+
+
+def test_the_page_opens_with_the_settings_the_user_chose():
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    usual = page[page.index("const USUAL=") : page.index("let S=fresh()")]
+    for part in ("level:-1.5712", "share:.0069", "angle:6", "scale:5", "reach:.7", 'source:"along"', "bright:.617", "midday:true", "exposure:1", 'color:"Cream"', "own:[]",
+                 "city:null", "windows:true", "fill:.32", "at:[-.6366,-4.1901,7.0647]", "dir:unit([-.2801,-.9127,.2976])", "dist:23.2771", "cut:0", "up:unit([-.7894,-.1912,.5833])"):
+        assert part in usual
+    assert w.LOWERED == -1.5712
+
+
+def hill(degrees, way):
+    """The logarithm of density in a cube 1 wide, over flat ground through its middle that slopes this much against `way`'s up."""
+    at = (np.moveaxis(np.indices((64,) * 3), 0, -1) + 0.5) / 64 - 0.5
+    out = np.cos(np.radians(degrees)) * way[2] + np.sin(np.radians(degrees)) * way[0]
+    return -at @ out
+
+
+@pytest.mark.parametrize("degrees", [0, 6, 25])
+def test_how_level_a_citys_ground_is_goes_by_the_citys_own_up(degrees):
+    way = np.array([[0.6, 0, 0.8], [0, 1, 0], [-0.8, 0, 0.6]])
+    slope, relief = w.lie(hill(degrees, way), 1.0, way, 0.1)
+    assert slope == pytest.approx(degrees, abs=0.6)
+    assert relief == pytest.approx(0.2 * np.tan(np.radians(degrees)), abs=0.006)

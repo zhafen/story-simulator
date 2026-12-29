@@ -30,6 +30,7 @@ import build as b  # noqa: E402
 
 DEPTH = 4.28 / b.SCALE  # mean depth of the Pacific Ocean
 SHORE = np.array([9.03, 7.88, 15.06])  # where the user wants Shore city now that its old place is drowned: on a large dry land by the sea. Finer ground shows it just under water, so the city stands on the nearest ground that fits, about 2 km off
+SITE = np.array([12.9761, 9.3892, 3.6767])  # where Shore city stands in the Allsides explorer: the most level dry ground near the user's newer pick, (12.6645, 8.9423, 4.3314). It is dry only with the sea lowered as in the explorer, so the pictures keep the place by SHORE until ocean and city are laid out anew for them
 AMOUNT = (323_000, 0.15, 0.8)  # the ocean picked: this many drops, this wide, let fall for 100 s, and the share of their water kept
 PACKED = 0.6  # share of space that drops at rest fill
 

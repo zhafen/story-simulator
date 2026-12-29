@@ -274,15 +274,18 @@ story_sim_light_spot_place_through:
 story_sim_light_spot_place_along:
     - description: >
           Ground glows where matter meets it at less than 45 degrees, 0 being flat along it and 90 straight through, whichever way it
-          goes. How bright is the size of the cross product of velocity and the way out of the ground, so twice as fast is twice as
+          goes; the angle can be changed. How bright is the size of the cross product of velocity and the way out of the ground, so twice as fast is twice as
           bright. About 77% of the whole box's ground is lit, half of that by less than 82 km/s along it.
     - solution:
           value: story_sim_light_spot_place_motion
           selected: true
           date: '2026-12-29'
-          note: Picked by the user, for the interplay between cities needing light and cities needing a flat spot to build on.
+          note: >
+              Picked by the user, for the interplay between cities needing light and cities needing a flat spot to build on. The user has
+              since set the largest angle to 6 degrees instead of 45, so 11% of the ground glows. The pictures in the Render explorer
+              were made before that.
     - pro: Matter mostly falls straight down, so flat ground is dark and steep ground is lit. Of dry ground, 30% is lit where it slopes under 20 degrees, 88% where over 45.
-    - con: A third of the light is under water, and Shore city's own hill stays dark, as matter falls into it at 75 degrees.
+    - con: At 45 degrees, a third of the light is under water, and Shore city's first hill stays dark, as matter falls into it at 75 degrees.
     - how_parent: story_sim_light_spot_place_motion
 
 story_sim_light_amount:
@@ -672,7 +675,24 @@ story_sim_shore_city_landmass:
           value: story_sim_ocean_town
           selected: true
           date: '2026-12-29'
-          note: Picked by the user, as spot 1 of three.
+          note: >
+              Picked by the user, as spot 1 of three. The pictures in the Render explorer show the city here. In the Allsides explorer it
+              has moved on to story_sim_shore_city_level.
+    - how_parent: story_sim_ocean_town
+
+story_sim_shore_city_level:
+    - description: >
+          The most level dry ground near the place the user chose in the Allsides explorer, (12.66, 8.94, 4.33) Mpc/h: (12.98, 9.39, 3.68),
+          4.3 km from it. Under the city the ground tilts 3 to 5 degrees and rises 110 to 140 m, against 14 to 40 degrees at the chosen
+          place. It stands 290 to 470 m above the sea and 750 m from it, with glowing ground beside it and open sky overhead.
+    - solution:
+          value: story_sim_ocean_town
+          selected: true
+          date: '2026-12-29'
+          note: >
+              The user chose the area and asked for good flat ground there. It is dry only with the sea lowered as in the explorer, by 1.57
+              in potential, to a mean depth of 4.05 km. No picture has been rendered there yet.
+    - con: The nearest fit ground, 2.4 km from the chosen place, is nearer the shore (700 m from its middle) but twice as steep.
     - how_parent: story_sim_ocean_town
 
 story_sim_world_constitution:
@@ -790,7 +810,7 @@ story_sim_world_explorer:
           The Allsides explorer: the whole box in 3D, with the deepest sea in the middle, where scale, sea level, how murky the water is,
           where light comes from and where Shore city stands can be changed and looked at from anywhere. Light on the land is approximate. A switch
           for any source keeps the average over all ground at midday's on Earth, however much ground is lit. Its settings can be copied, to
-          ask for a full render of what was found.
+          ask for a full render of what was found. It opens with the settings the user chose in it, and a button goes to the city.
     - how: How can people play with the scale, sea, light and city of Allsides in 3D?
     - citation:
           title: Allsides explorer

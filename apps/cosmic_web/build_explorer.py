@@ -26,8 +26,8 @@ SCENES = [
      "choices": [["Rock", {"granite": "Speckled granite", "granite_plain": "Unspeckled granite", "limestone": "Limestone", "basalt": "Basalt", "sandstone": "Sandstone"}],
                  ["Light", {"plain": "Plain light", "daylight": "Daylight", "lamp": "Classic lamp", "rainbow": "Rainbow", "palette": "World Viewer colours",
                            "ice": "Pale blue", "leaf": "Pale green", "cream": "Cream", "yellow": "Yellow", "apricot": "Apricot", "pink": "Pink", "white": "Off-white", "dark": "Dark light"}]]},
-    {"name": "Shore city, new site", "note": "Shore city moved to the coast of the new ocean, which is 4.3 km deep on average, like the Pacific. It stands on limestone 120 to 410 m above the sea, with lit windows. The spots are bright and small ones mixed, all cream within 32 km. With light from gravity, the 5% of the simulation's ground with the strongest gravity glows instead; nine tenths of that is now under water.",
-     "choices": [["Look", {"mixed": "Limestone, cream spots and lit windows", "gravity_high": "Limestone, light where gravity is strong"}],
+    {"name": "Shore city, new site", "note": "Shore city moved to the coast of the new ocean, which is 4.3 km deep on average, like the Pacific. It stands on limestone 120 to 410 m above the sea, with lit windows. The water is the \"deep\" one: a third of the light is left after 0.7 km, so the seabed shows only in the shallows. The first pictures here had clearer water. The spots are bright and small ones mixed, all cream within 32 km. In the other looks the ground itself glows, where the simulation's gas is hottest, its matter fastest or its gravity strongest: the top 5% of all ground, brighter the further past that it is. All looks have the same total light.",
+     "choices": [["Look", {"mixed": "Cream spots", "hot": "Light where the gas is hot", "fast": "Light where matter moves fast", "gravity_high": "Light where gravity is strong"}],
                  ["View", {"near": "Close up", "close": "At the city's edge", "wide": "From far off"}]]},
     {"name": "Shore city", "note": "The first site, now 8.8 km under the new ocean, with the small lake it had. A place cut from the simulation. In limestone, the spots are bright and small ones mixed, cream as far as the city can see and in other World Viewer colours beyond, and the city's windows are lit. With light from gravity, the 5% of the simulation's ground with the strongest or the weakest gravity glows instead of the spots, brighter the further past that it is. The others are the first tries: plain brown earth, orange light and no lit windows.",
      "choices": [["Look", {"limestone": "Limestone, cream spots and lit windows", "gravity_high": "Limestone, light where gravity is strong", "gravity_low": "Limestone, light where gravity is weak", "voids": "The voids", "few": "A few bright spots", "middle": "Middling spots", "mixed": "Bright and small spots mixed", "many": "Many dim spots"}],
@@ -37,7 +37,11 @@ SCENES = [
 
 PICKED = "This draw of the spots was picked for a bright one near the city; most have none so close."
 NOTES = {f"{light}|{view}": PICKED for light in ("limestone", "few", "mixed") for view in ("near", "close", "wide")} | {f"gravity_low|{view}": "No ground near the city glows here: the nearest is 24 km off, as cities stand where gravity is strong." for view in ("near", "close", "wide")}  # what to know about a Shore city picture
-NEW_NOTES = {f"mixed|{view}": PICKED for view in ("near", "close", "wide")}
+NEW_NOTES = {f"{look}|{view}": note for look, note in {
+    "mixed": PICKED,
+    "hot": "Glows where the gas is hotter than about 430,000 K. The city stands on such ground, at 530,000 K.",
+    "fast": "Glows where matter moves faster than 205 km/s; at the city it is 181 km/s. Little of that is near the city, so it is dark by design.",
+    "gravity_high": "Most of the ground that glows here is under the sea, and this water swallows much of its light, so it is dark by design."}.items() for view in ("near", "close", "wide")}
 
 
 def uri(path: Path) -> str:

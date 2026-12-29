@@ -460,6 +460,41 @@ story_sim_water:
     - how: How do rivers and water work?
     - how_parent: story_sim_density_surfaces
 
+story_sim_water_look:
+    - description: >
+          What the renders take the sea's water to be like: it swallows and scatters light on the way through, red soonest, so it looks
+          blue-green. Its surface is drawn perfectly still, at the sea's level by gravity. The first renders let 65% of the light through at any
+          depth, which left the sea hard to see.
+    - how: How far can light get through the sea?
+    - citation:
+          title: Shore city, new site, in the Render explorer
+          url: https://claude.ai/artifact/1FsjwsF2TJiVxZeK7c45uh
+    - how_parent: story_sim_water
+
+story_sim_water_look_murky:
+    - description: >
+          "Murky": about a third of the light is left after 2.5 km. Glowing ground under the sea lights all of it up.
+    - solution:
+          value: story_sim_water_look
+    - how_parent: story_sim_water_look
+
+story_sim_water_look_deep:
+    - description: >
+          "Deep": about a third of the light is left after 0.7 km, so the seabed shows only in the shallows.
+    - solution:
+          value: story_sim_water_look
+          selected: true
+          date: '2026-12-29'
+          note: Picked by the user.
+    - how_parent: story_sim_water_look
+
+story_sim_water_look_solid:
+    - description: >
+          "Solid": about a third of the light is left after 0.1 km, almost like paint. Glowing ground under the sea is lost.
+    - solution:
+          value: story_sim_water_look
+    - how_parent: story_sim_water_look
+
 story_sim_water_against_gravity:
     - description: >
           Rivers start inside the ground and flow outwards, in the

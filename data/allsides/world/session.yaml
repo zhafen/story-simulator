@@ -417,6 +417,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 5.7778
+    heard_by: player anhes dolris instes owzek
+    start_time: 915.9012
+    text: Home is where the threads hold. Bring back whatever you like from up there
+      — I'll want to see what ties it to the place.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
     start_time: 785.7121
@@ -4642,17 +4650,34 @@ anhes_check_in_183:
     value: planned
 - involved_entity: anhes
 anhes_check_in_184:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 2.5
     start_time: 913.4012
+- outcome:
+    progress: complete
+    value: 'World 915.9012 s: anhes only waits, in their own words: I rest my hands
+      on the table and look round at the others, then answer plainly. Says in the
+      main thread (proximity text chat, 20 m): "Home is where the threads hold. Bring
+      back whatever you like from up there — I''ll want to see what ties it to the
+      place." Everyone nearby gets it at once.'
+- event_state:
+    time: 915.9012
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I rest my hands on the table and look round at the others, then answer
+      plainly.\n\n\"Home is where the threads hold. Bring back whatever you like from
+      up there \u2014 I''ll want to see what ties it to the place.\""]'
+    is_checkpoint: false
+    time: 915.9012
 - description:
     time: 913.4012
     value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 913.4012
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -9680,6 +9705,15 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 8.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 915.8631
+    text: Then I'll want to know what a place like that is worth. Not a coin's worth
+      — what it's worth to the ones who'll live in it. When you come back, tell me
+      why you'd call it home.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.6778
@@ -11597,6 +11631,16 @@ dolris_check_in_131:
 - event:
     duration: 2.5
     start_time: 913.3631
+- outcome:
+    progress: complete
+    value: 'World 915.8631 s: Dolris lifts her eyes from the balance and sets it down
+      on the table. Says in the main thread (proximity text chat, 20 m): "Then I''ll
+      want to know what a place like that is worth. Not a coin''s worth — what it''s
+      worth to the ones who''ll live in it. When you come back, tell me why you''d
+      call it home." Everyone nearby gets it at once.'
+- event_state:
+    time: 915.8631
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -11609,13 +11653,23 @@ dolris_check_in_131:
 - description:
     time: 913.3631
     value: 'dolris''s check-in 131: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 913.3631
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_132:
+- event:
+    duration: 0.1761
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 915.8631
+    value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 915.8631
+    value: planned
+- involved_entity: dolris
 dolris_check_in_14:
 - object:
     type: event
@@ -22577,6 +22631,33 @@ instes_check_in_188:
     time: 913.3502000000001
     value: planned
 - involved_entity: instes
+instes_check_in_189:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: true
+- event:
+    duration: 0.1665
+    start_time: 915.8631
+- object:
+    type: event
+- pending_resolution:
+    answers: '["Hands stay where they are at the moment; she lets the trowel hang
+      and turns her head from Anhes to the player, since the threads that hold are
+      the ones she will be chewing at.\n\nWait first, for the last line to finish.\n\ncontinue:
+      instes in 2.3 s"]'
+    is_checkpoint: false
+    time: 916.0296000000001
+- description:
+    time: 915.8631
+    value: 'instes''s check-in 189: instes takes in the surroundings and may act.'
+- event_state:
+    time: 915.8631
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_19:
 - object:
     type: event
@@ -43187,6 +43268,8 @@ simulation_clock:
 - world_clock: 785.6896999999999
 - world_clock: 913.4012
 - world_clock: 878.5148999999999
+- world_clock: 915.9012
+- world_clock: 916.0296000000001
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 908.7405

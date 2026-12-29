@@ -414,6 +414,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7037
+    text: Then bring back one thing that doesn't belong to any other thing out there.
+      That's what I'd want to see.
+    thread: main
+    type: chat
+- speech:
     duration: 3.7778
     heard_by: player owzek anhes dolris instes
     start_time: 815.5149
@@ -6480,20 +6488,29 @@ anhes_check_in_181:
 - event:
     duration: 0.1888
     start_time: 908.5149
+- outcome:
+    progress: complete
+    value: 'World 908.7037 s: Anhes turns the gold thread once around his wrist, looking
+      up at the player. Says in the main thread (proximity text chat, 20 m): "Then
+      bring back one thing that doesn''t belong to any other thing out there. That''s
+      what I''d want to see." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I turn the gold thread once around my wrist, looking up at the player.
       \"Then bring back one thing that doesn''t belong to any other thing out there.
       That''s what I''d want to see.\""]'
     is_checkpoint: false
     time: 908.7037
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 908.5148999999999
     value: 'anhes''s check-in 181: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 908.5148999999999
-    value: planned
+    time: 908.7037
+    value: complete
 - involved_entity: anhes
 anhes_check_in_182:
 - event:
@@ -33773,16 +33790,16 @@ instes_check_in_184:
     start_time: 878.5149
 - outcome:
     progress: complete
-    value: 'World 878.7048 s: Instes looks up from the bread to the player, lays her
-      trowel flat on the table beside her hand, and nods once. Says in the main thread
-      (proximity text chat, 20 m): "Fine by me. Swap out the old beam, the house is
-      still the house." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 878.69 s: Instes turns the trowel over once in her hand, then rests
       it flat on her knee. Says in the main thread (proximity text chat, 20 m): "It
       wasn''t mine either. I only said what I''d do with the slice, once it was weighed."
       Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.7048 s: Instes looks up from the bread to the player, lays her
+      trowel flat on the table beside her hand, and nods once. Says in the main thread
+      (proximity text chat, 20 m): "Fine by me. Swap out the old beam, the house is
+      still the house." Everyone nearby gets it at once.'
 - event_state:
     time: 878.5148999999999
     value: planned
@@ -33888,6 +33905,13 @@ instes_check_in_186:
       what it fed on. That''s why I never throw anything down.\""]'
     is_checkpoint: false
     time: 883.1475
+- pending_resolution:
+    answers: '["*I turn the trowel over once in my right hand, elbow on the table.*\n\n\"Bring
+      back a thing from up there and I''ll do what I do with the oldest beam: eat
+      it down, and build it into something new. So mind it''s something you can bear
+      to see changed.\""]'
+    is_checkpoint: false
+    time: 908.7405
 - description:
     time: 878.9475
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
@@ -38735,6 +38759,15 @@ owzek:
     text: Then the weighing's done and the table's clear for talk. My ledger's open
       if words turn to promises — otherwise I'll just sit and hear what the player
       wants of us.
+    thread: main
+    type: chat
+- speech:
+    duration: 9.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 908.7238
+    text: The one you bring back, I'll enter it in the ledger as owed to no one but
+      the one who found it. Bring a thing of your own choosing — that's the only debt
+      I'd stand behind here.
     thread: main
     type: chat
 - speech:
@@ -43727,17 +43760,39 @@ owzek_check_in_166:
     value: complete
 - involved_entity: owzek
 owzek_check_in_167:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.2089
     start_time: 908.5149
+- outcome:
+    progress: complete
+    value: 'World 908.7238 s: owzek only waits, in their own words: I rest my hand
+      flat on the ledger''s cover and look up from the table. Says in the main thread
+      (proximity text chat, 20 m): "The one you bring back, I''ll enter it in the
+      ledger as owed to no one but the one who found it. Bring a thing of your own
+      choosing — that''s the only debt I''d stand behind here." Everyone nearby gets
+      it at once.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I rest my hand flat on the ledger''s cover and look up from the table.\n\n\"The
+      one you bring back, I''ll enter it in the ledger as owed to no one but the one
+      who found it. Bring a thing of your own choosing \u2014 that''s the only debt
+      I''d stand behind here.\""]'
+    is_checkpoint: false
+    time: 908.7238
 - description:
     time: 908.5148999999999
     value: 'owzek''s check-in 167: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 908.5148999999999
-    value: planned
+    time: 908.7238
+    value: complete
 - involved_entity: owzek
 owzek_check_in_168:
 - event:
@@ -63022,6 +63077,7 @@ simulation_clock:
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
+- world_clock: 908.7238
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249
@@ -63036,6 +63092,7 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 883.1475
+- world_clock: 908.7405
 - world_clock: 908.6778
 - world_clock: 896.7269
 - world_clock: 758.5148999999999

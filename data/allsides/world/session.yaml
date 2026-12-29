@@ -9660,6 +9660,22 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 722.7843
+    text: Patience costs nothing, but it isn't worth nothing either. What you spent
+      on it, I'd like to know the price of.
+    thread: main
+    type: chat
+- speech:
+    duration: 7.1111
+    heard_by: player anhes dolris instes owzek
+    start_time: 923.3861
+    text: You have mine. Give me 'interesting' to work on. I'd like a world where
+      you can pick up any stone and find a reason to keep it.
+    thread: main
+    type: chat
+- speech:
     duration: 4.4444
     heard_by: player owzek anhes dolris instes
     start_time: 915.8631
@@ -9680,14 +9696,6 @@ dolris:
     heard_by: player owzek anhes dolris instes
     start_time: 878.7355
     text: Yes, switch mine too. I'm curious what I'll notice that I didn't before.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 722.7843
-    text: Patience costs nothing, but it isn't worth nothing either. What you spent
-      on it, I'd like to know the price of.
     thread: main
     type: chat
 - speech:
@@ -11625,17 +11633,34 @@ dolris_check_in_131:
     arrival: true
     wake: true
 dolris_check_in_132:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1761
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.3861 s: dolris only waits, in their own words: I set my balance
+      down on the table and look straight at the player. Says in the main thread (proximity
+      text chat, 20 m): "You have mine. Give me ''interesting'' to work on. I''d like
+      a world where you can pick up any stone and find a reason to keep it." Everyone
+      nearby gets it at once.'
+- event_state:
+    time: 923.3861
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set my balance down on the table and look straight at the player.
+      \"You have mine. Give me ''interesting'' to work on. I''d like a world where
+      you can pick up any stone and find a reason to keep it.\""]'
+    is_checkpoint: false
+    time: 923.3861
 - description:
     time: 913.3631
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 913.3631
-    value: planned
 - involved_entity: dolris
 dolris_check_in_14:
 - object:
@@ -18387,6 +18412,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 916.0296
+    text: They'll want places to live, then. I'd love to help them put up the first
+      ones.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     heard_by: player owzek anhes dolris instes
     start_time: 746.7638
@@ -22592,6 +22625,15 @@ instes_check_in_189:
 - event:
     duration: 0.1665
     start_time: 915.8631
+- outcome:
+    progress: complete
+    value: 'World 916.0296 s: Instes taps the flat of the trowel once against her
+      palm, glancing at Dolris, then back to the player. Says in the main thread (proximity
+      text chat, 20 m): "They''ll want places to live, then. I''d love to help them
+      put up the first ones." Everyone nearby gets it at once.'
+- event_state:
+    time: 916.0296000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22603,9 +22645,6 @@ instes_check_in_189:
 - description:
     time: 915.8631
     value: 'instes''s check-in 189: instes takes in the surroundings and may act.'
-- event_state:
-    time: 915.8631
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -29653,11 +29692,21 @@ owzek_check_in_168:
     value: 'owzek''s check-in 168: owzek takes in the surroundings and may act.'
 - involved_entity: owzek
 owzek_check_in_169:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.1774
     start_time: 923.21
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lay my right hand flat on the table, open, toward the player. \"Yes,
+      you''ll have my help. Long-lived is the part I care about most: a place where
+      someone can plant a slow tree and trust it''ll still be standing for their grandchildren.\""]'
+    is_checkpoint: false
+    time: 923.3874000000001
 - description:
     time: 913.3502000000001
     value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
@@ -43204,7 +43253,9 @@ simulation_clock:
 - world_clock: 908.5148999999999
 - world_clock: 915.8631
 - world_clock: 727.2847
+- world_clock: 923.3861
 - world_clock: 785.7120999999999
+- world_clock: 923.3874000000001
 - world_clock: 722.7843
 - world_clock: 722.7847
 - world_clock: 913.3502000000001

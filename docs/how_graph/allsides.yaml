@@ -848,6 +848,48 @@ story_sim_world_packing:
     - how: How does a whole box of land fit in a page a phone can load?
     - how_parent: story_sim_world_explorer
 
+story_sim_flat_map:
+    - description: >
+          The 16 km around Shore city on one page. The ground is folded, hangs over itself and has far more surface than a flat page has
+          room for, so no map keeps everything. The strait is 14.4 km from the city, and 73% of the ground within 15 km is steeper than 45 degrees.
+          Nothing smaller than about 900 m is in the simulation, so smaller cliffs are missing. Pictures: docs/images/city_map.png, and
+          city_map_compare.png beside it with all three candidates.
+    - how: How is the land around a city shown on a flat page?
+    - how_parent: story_sim_look_explorers
+    - source_file: tests/test_city_map.py
+
+story_sim_flat_map_walk:
+    - description: >
+          The user's idea: ground steeper than some angle to gravity isn't laid flat but can't be crossed. Each place is as far from the middle
+          as the shortest way there, over gentler ground and water, is long. Directions are then fitted so that neighbours stay neighbours.
+          Cliffs are gaps, with strokes from their top to their foot. The angle is 45 degrees, as a first try.
+    - solution:
+          value: story_sim_flat_map
+    - pro: Cliffs and the ways round them show, and lengths of ways from the city are true.
+    - pro: Areas and shapes hardly change, within 12% and about 10 degrees out to 16 km, as most of what is folded is too steep to walk on.
+    - con: Directions are only close, half of them within 3 degrees and nine in ten within 11 degrees out to 5 km.
+    - con: Only 11% of the ground within 15 km can be reached in 15 km at 45 degrees. It is 3% at 30 degrees and 25% at 60 degrees, but there the map gets crowded.
+    - how_parent: story_sim_flat_map
+
+story_sim_flat_map_travel:
+    - description: >
+          The azimuthal equidistant projection, measured along the ground: each place in the direction one leaves the city and at the distance
+          one travels, as if cliffs were no trouble.
+    - solution:
+          value: story_sim_flat_map
+    - pro: Distances and directions from the city are both true, and 95% of the surface within 16 km is drawn.
+    - con: Beyond about 7 km land is squeezed into thin rays, to a twentieth of its area or less from 10 km on.
+    - con: Cliffs are flattened like any other ground.
+    - how_parent: story_sim_flat_map
+
+story_sim_flat_map_above:
+    - description: The plain view from straight above the city.
+    - solution:
+          value: story_sim_flat_map
+    - pro: Easy to understand, and close to true within 5 km.
+    - con: It hides 58% of the surface within 16 km of travel, under land and sea that hang over it.
+    - how_parent: story_sim_flat_map
+
 story_sim_allsides_home:
     - description: Relere, where the gods live, and what lies beyond it.
     - source_file: apps/world_viewer/art

@@ -9,10 +9,6 @@ Work on `claude/kind-cannon-l2fp4j` in emc2p, iacs and story-simulator, and push
 another branch, start that one from this. Read each repo's CLAUDE.md, `scripts/playthrough/README.md`
 (how to run a world) and `docs/how_graph/domain_model.yaml` first.
 
-**Still being finished by the earlier session (2026-12-29):** moving Shore to its official site, and showing characters as
-pictures in the viewer. Until the user says both are done, don't edit `data/shore`, `apps/world_viewer` or
-`scripts/build_world_viewer.py`; then pull in story-simulator before scene 2. Scene 1 doesn't depend on them.
-
 ## Start up
 
 ```bash
@@ -65,8 +61,9 @@ then run `scripts/playthrough/up.sh`. The worlds are rebuilt from the committed 
 
 ## Waiting, not to be started unasked
 
-- **Characters:** the player's look is `docs/images/characters/player.png`; the viewer needs to learn to show pictures.
-  The settler and the gods have no look in this style yet.
+- **Characters:** the player's look is `docs/images/characters/player.png`; the settler has the base
+  body (`base.png`) until their look is chosen. Shore's viewer shows both, from `picture` rows; more can be drawn along the
+  way. The gods have no look in this style yet and keep their pixel sprites.
 - **Renders:** haze is dark by default (`apps/cosmic_web/render.py`). Before Shore city is rendered at its new place, the sea
   must be laid out again. Known bugs: the `ground` light with a rock set, and renders without a rock.
 - **emc2p:** the integration branch waits for the user's sign-off to main. After that: write `world/` on demand, append

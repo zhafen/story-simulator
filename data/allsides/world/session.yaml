@@ -4372,11 +4372,22 @@ anhes_check_in_176:
     wake: true
     woken_by_speech: true
 anhes_check_in_177:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1972
     start_time: 785.5148999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["Anhes reaches for a slice of the bread, tearing it in half with his
+      fingers. \"Then I''ll take mine freely too \u2014 and no thread owed on either
+      side.\" He takes a bite, chews, and looks toward the player. \"Sit easy. The
+      beam''s said its piece; the table''s for talk now.\""]'
+    is_checkpoint: false
+    time: 785.7120999999999
 - description:
     time: 785.5148999999999
     value: 'anhes''s check-in 177: anhes takes in the surroundings and may act.'
@@ -25859,6 +25870,13 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7077
+    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
+    thread: main
+    type: chat
+- speech:
     duration: 9.7778
     heard_by: anhes dolris instes player world_soul
     start_time: 721.5382
@@ -28863,6 +28881,15 @@ owzek_check_in_163:
 - event:
     duration: 0.1928
     start_time: 785.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 785.7077 s: Owzek takes a slice from the loaf and sets it on the
+      table in front of them. Says in the main thread (proximity text chat, 20 m):
+      "The beam has spoken, so the slice is owed to nobody — I''ll eat it as one."
+      Everyone nearby gets it at once.'
+- event_state:
+    time: 785.7076999999999
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28874,8 +28901,20 @@ owzek_check_in_163:
 - description:
     time: 785.5148999999999
     value: 'owzek''s check-in 163: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_164:
+- event:
+    duration: 0.2172
+    start_time: 785.7076999999999
+- object:
+    type: event
+- description:
+    time: 785.7076999999999
+    value: 'owzek''s check-in 164: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 785.5148999999999
+    time: 785.7076999999999
     value: planned
 - involved_entity: owzek
 - check_in_attention:
@@ -42280,6 +42319,7 @@ simulation_clock:
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 727.2847
+- world_clock: 785.7120999999999
 - world_clock: 722.7843
 - world_clock: 722.7847
 - world_clock: 722.7649

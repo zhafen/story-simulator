@@ -278,6 +278,48 @@ sprite:
             time_dimension: true
             units: seconds
 
+picture:
+    - description: >
+        A drawing of a person or creature on white paper, kept as a file in the
+        repository, with where its views are in it. The World Viewer cuts them
+        out and draws the figure smooth, as tall as the body
+        (scripts/character_pictures.py); the file is never changed for that.
+        It is its own component because a sprite is text pixels and needs a
+        palette. Where both are present the picture is drawn, and the sprite
+        when the file can't be found.
+    - component_type
+    - field:
+        file:
+            description: The file's path from the repository's root.
+            type: str
+        front:
+            description: The box around the front view in the file, "left top
+                right bottom" in pixels from the file's top-left corner. It
+                may have paper around the figure, but nothing of another view.
+            type: str
+        side:
+            description: The box around the side view, in the same form. The
+                other side is shown as its mirror image.
+            type: str
+            nullable: true
+        back:
+            description: The box around the back view, in the same form.
+            type: str
+            nullable: true
+        faces:
+            description: Which way the side view faces in the file, "right"
+                or "left". Right when empty.
+            type: str
+            nullable: true
+        time:
+            description: World time this row was recorded at, backfilled on
+                merge. Flagged time_dimension so a new look replaces the old
+                one as the entity's current look.
+            type: float
+            nullable: true
+            time_dimension: true
+            units: seconds
+
 physics_components:
     position:
         - description: Component containing the position of an entity.

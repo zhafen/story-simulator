@@ -21,7 +21,8 @@ draws every entity with a position on one map, looking down
 cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
 hand-drawn art (--art PLACE=PNG@X,Y, X,Y being the pixel of the place
 footprint's north-west corner in the art) is drawn from it, with the
-gods standing in it from their registry sprites; everything else from
+gods standing in it from their registry sprites; a body with a `picture`
+row from its drawing (character_pictures.py), smooth at any zoom; everything else from
 its position and dimensions, and the Towers from the code they stand for
 (--towers, a built infrastructure-tower page, measured by
 relere_towers.py). The latest encounter's fighters move with the slider,
@@ -58,6 +59,7 @@ from emc2p.entity_graph import data_viewer_js
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+from character_pictures import picture_views, webp_uri  # noqa: E402
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
 from world_viewer_debug import debug_view  # noqa: E402
@@ -67,6 +69,7 @@ TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.ht
 # Where component types are defined: emc2p's own, then this project's (which win).
 DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Path(__file__).parent.parent / "manifest" / "builtins.yaml"]
 INK, GOLD = "#10141f", "#e8c170"
+SPRITE_FEET = 14.0  # px: a pixel sprite is centred on its spot, so its feet are half of its 28 px lower
 SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
 BODIES = ("god", "player", "enemy", "person", "world soul")  # object types drawn and listed by their sprites
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
@@ -93,6 +96,46 @@ def footprint(comps: dict) -> tuple[float, float, float, float] | None:
         w = h = 1.0
     x, y = float(pos["x"]), float(pos["y"])
     return x - w / 2, y - h / 2, x + w / 2, y + h / 2
+
+
+def look(alias: str, comps: dict, plan: Plan) -> dict | None:
+    """How a body is drawn: its image, its size and how far its feet are below its spot, in map pixels; None without a look.
+
+    A `picture` comes before a `sprite`. It is as tall as the body, in the
+    drawing's own proportions, so hair may be wider than the body's footprint.
+
+    Components
+    ----------
+    - how: How are a body's image and size chosen?
+    - how_parent: scripts.character_pictures
+    """
+    if drawn := picture_views(comps):
+        key, front = f"pic:{alias}:front", drawn["front"]
+        plan.pics.setdefault(key, webp_uri(front))
+        h = float((comps.get("dimensions") or {}).get("z") or 1.8) * plan.ppm
+        return {"img": key, "iw": round(h * front.width / front.height, 2), "ih": round(h, 2), "feet": plan.feet}
+    if "sprite" in comps:
+        img = sprite_image(comps["sprite"])
+        return {"img": png_uri(img), "iw": img.width, "ih": img.height}
+    return None
+
+
+def turnaround(alias: str, comps: dict, plan: Plan) -> list[list]:
+    """A body's views for its card: [label, image, 1 if shown mirrored]; empty when only its front is known.
+
+    Components
+    ----------
+    - how: How are the front, both sides and the back put on a card?
+    - how_parent: scripts.character_pictures
+    """
+    if drawn := picture_views(comps):
+        for name, img in drawn.items():
+            plan.pics.setdefault(f"pic:{alias}:{name}", webp_uri(img))
+        shown = (("front", "front", 0), ("side", "left side (the right side mirrored)", 1), ("side", "right side", 0), ("back", "back", 0))
+        return [[label, f"pic:{alias}:{name}", flip] for name, label, flip in shown if name in drawn]
+    sp = comps.get("sprite") or {}
+    return [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
+            for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)] if sp.get("side") else []
 
 
 def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
@@ -148,6 +191,8 @@ class Plan:
     def __init__(self, west: float, north: float, ppm: int, angle: float):
         self.west, self.north, self.ppm = west, north, ppm
         self.k, self.tilt = math.cos(math.radians(angle)), ppm * math.sin(math.radians(angle))
+        self.feet = SPRITE_FEET  # px on the map from a body's spot down to its feet, unless every body has a picture (`build`)
+        self.pics: dict[str, str] = {}  # the drawn figures used so far, each carried in the page once
 
     def X(self, x: float) -> float:
         return (x - self.west) * self.ppm
@@ -215,7 +260,7 @@ def place_layer(plan: Plan, alias: str, fp: tuple, art: tuple, members: dict, go
                 px[xx, yy] = (0, 0, 0, 0)
     left, top = plan.X(fp[0]) - x0, plan.Y(fp[3]) - y0 * plan.k  # the art's floor is drawn unforeshortened: squash it
     out = [{"img": png_uri(img), "x": round(left, 1), "y": round(top, 1), "iw": img.width, "ih": img.height, "sy": round(plan.k, 4)}]
-    for god in sorted((m for m in members if m in gods and "sprite" in world[m]), key=lambda m: -float(world[m]["position"]["y"])):
+    for god in sorted((m for m in members if m in gods and ("sprite" in world[m] or "picture" in world[m])), key=lambda m: -float(world[m]["position"]["y"])):
         out += shape_layer(plan, god, world[god], {})
     return out
 
@@ -235,8 +280,7 @@ def small_round(comps: dict) -> bool:
 def small_rect(plan: "Plan", comps: dict) -> tuple[float, float, float, float]:
     """Return a loose stone's or ball's rectangle on the map, its height counted from the ground the bodies' feet stand on.
 
-    A body's sprite is centred on its position, so its feet are half a
-    sprite (14 px) lower on the map than the spot itself.
+    Those feet may be lower on the map than the spot itself (`SPRITE_FEET`).
 
     Components
     ----------
@@ -244,7 +288,7 @@ def small_rect(plan: "Plan", comps: dict) -> tuple[float, float, float, float]:
     - how_parent: scripts.build_world_viewer.shape_layer
     """
     p, rad = comps["position"], 1.6
-    x, y = plan.X(float(p["x"])), plan.Y(float(p["y"]), float(p.get("z") or 0)) + 14
+    x, y = plan.X(float(p["x"])), plan.Y(float(p["y"]), float(p.get("z") or 0)) + plan.feet
     return x - rad, y - rad, x + rad, y + rad
 
 
@@ -257,6 +301,9 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     - how_parent: scripts.build_world_viewer.build
     """
     kind = (comps.get("object") or {}).get("type")
+    if kind in BODIES and (drawn := look(alias, comps, plan)) and "feet" in drawn:  # a drawn figure stands on its spot, over a soft shadow
+        x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(float(comps["position"]["y"])) + plan.feet, drawn.pop("iw")
+        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
     if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
@@ -548,7 +595,7 @@ def casting(who: str, history: dict[str, list[dict]]) -> list[list[float]]:
     return spans
 
 
-def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) -> dict | None:
+def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict], plan: Plan) -> dict | None:
     """Return the latest encounter's timeline for the page's time slider, or None if the save has none.
 
     An encounter is an event that other events (its check-ins) name as an
@@ -589,7 +636,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
     joined = sorted(a for a in bodies if a not in involved[host] and (
         (world[a].get("object") or {}).get("type") == "enemy" or first_placed(history.get(a, [])) > start))  # or arrived since
     for a in [*involved[host], *joined]:
-        if a not in bodies or "sprite" not in world.get(a, {}):
+        if a not in bodies or not (drawn := look(a, world[a], plan)):
             continue
         pos = {float(r["position"]["time"]): r["position"] for r in history.get(a, []) if "position" in r and r["position"].get("time") is not None}
         vel = {float(r["velocity"]["time"]): r["velocity"] for r in history.get(a, []) if "velocity" in r and r["velocity"].get("time") is not None}
@@ -611,7 +658,6 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
             continue
         casts = sorted([t0, min(t1, now if now is not None else t1)] for t0, t1 in casting(a, magic)
                        if t1 > start and (now is None or t0 <= now + 1e-3) and (a == "player" or t0 >= MAGIC_SHOWS_FROM))
-        sp = sprite_image(world[a]["sprite"])
         name = next((i["name"] for i in items if i["id"] == a), a)
         # Sorted on time alone: rows tied on time keep the export's write order, so the later (corrected) one wins.
         energy = sorted(([float(r["character_energy"]["time"]), None if (s := r["character_energy"].get("store")) is None else float(s), float(r["character_energy"]["binding"])]
@@ -619,7 +665,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict]) 
                          and (now is None or float(r["character_energy"]["time"]) <= now + 1e-3)),
                         key=lambda r: r[0])
         mass = float((world[a].get("mass") or {}).get("value") or 75)
-        fighters.append({"id": a, "name": name, "mass": mass, "img": png_uri(sp), "iw": sp.width, "ih": sp.height, "track": track, "casts": casts,
+        fighters.append({"id": a, "name": name, "mass": mass, **drawn, "track": track, "casts": casts,
                          "from": 0.0 if before else track[0][0],  # not in the world before this
                          **({"gone": gone[0]} if (gone := cleared(history.get(a, []))) else {}),  # nor from this on
                          "energy": [[max(t, start), st, b] for k, (t, st, b) in enumerate(energy)
@@ -988,6 +1034,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     tops = {a: float(c["position"].get("z") or 0) + float((c.get("dimensions") or {}).get("z") or 0) for a, c in placed.items()}
     west, east = min(f[0] for f in fps.values()) - 6, max(f[2] for f in fps.values()) + 6
     plan = Plan(west, 0, ppm, angle)
+    if (standing := bodies & placed.keys()) and all(picture_views(world[a]) for a in standing):
+        plan.feet = 0.0  # drawn figures stand on their spots; beside a pixel sprite they stand as low as it does
     north = max(fps[a][3] + tops[a] * plan.tilt / (ppm * plan.k) for a in fps) + 6  # tall things rise up the picture past their north edge
     south = min(f[1] for f in fps.values()) - 6
     plan.north = north
@@ -1000,7 +1048,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                     continue  # put there after the place was drawn, so not in its art: drawn from its shape
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
-    enc = encounter(save_dir, world, bodies, items0)
+    enc = encounter(save_dir, world, bodies, items0, plan)
     if enc and ref is not None:
         enc = encounter_since(enc, ref)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
@@ -1028,10 +1076,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items = []
     for a, c in placed.items():
         z0 = float(c["position"].get("z") or 0)
-        if a in bodies and "sprite" in c:
-            sp = sprite_image(c["sprite"])
-            x, y = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"]))
-            rect = [round(v, 1) for v in (x - sp.width / 2, y - sp.height / 2, x + sp.width / 2, y + sp.height / 2)]
+        if a in bodies and (drawn := look(a, c, plan)):
+            x, y, w, h = plan.X(float(c["position"]["x"])), plan.Y(float(c["position"]["y"])), drawn["iw"], drawn["ih"]
+            foot = y + drawn.get("feet", h / 2)
+            rect = [round(v, 1) for v in (x - w / 2, foot - h, x + w / 2, foot)]
         elif small_round(c):
             rect = [round(v, 1) for v in small_rect(plan, c)]
         else:
@@ -1039,10 +1087,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         kind = (c.get("object") or {}).get("type")
         item = {"id": a, "rect": rect, "kind": kind, "thin": a.endswith("_thread"),
                 "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods), **({"gone": gone[a][0]} if a in gone else {})}
-        if a in bodies and c.get("sprite", {}).get("side"):  # a body's turnaround, shown in its card
-            sp = c["sprite"]
-            item["views"] = [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
-                             for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)]
+        if a in bodies and (sides := turnaround(a, c, plan)):  # shown in its card
+            item["views"] = sides
         items.append(item)
     for a, c in world.items():  # things with no place on the map can still be found and read
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):
@@ -1050,7 +1096,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items.sort(key=lambda i: i["name"])
     used = {t for rs in kept.values() for r in rs for t in r}
     followed = "player" if "player" in world else min(bodies & placed.keys(), default=None)  # whom the scene keeps in the middle
-    return {**{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items,
+    return {**{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items, "pics": plan.pics,
             "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
             "energy": energy_rows(kept), "equipment": equipment_rows(kept),
             "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc, ref)}

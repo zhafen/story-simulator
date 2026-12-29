@@ -9,4 +9,6 @@ Keep them as they are; edit no more than needed.
 - `base.png`: the base body for new characters. By Gemini, made a little thinner by ChatGPT.
 - `settler_rags_gemini.png`, `settler_rags_chatgpt.png`: earlier pixel drafts of the settler, none chosen.
 
-The viewer can't show these yet: a `sprite` row holds only text pixels.
+The World Viewer shows them for whoever has a `picture` row (the file and the box of each view in it, see
+`manifest/builtins.yaml`): it cuts the figure off the white paper when the page is built, and mirrors the side view for the
+other side. The paper has to be near white, with nothing in the figure as light as it.

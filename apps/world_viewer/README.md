@@ -190,6 +190,10 @@ as it is wide. The map's scale label (east-west) sits at the top left.
 `scripts/sprite_drafts/`: `owzek_room.py`, `anhes_room.py`, `dolris_room.py`,
 `instes_room.py`, `commons.py`; save their `_1x.png` here). The gods are not in
 the art: they stand where the registry puts them, drawn from their sprites.
+A body with a `picture` row (a drawing in `docs/images/characters/`) is shown from
+that instead, cut out by `scripts/character_pictures.py`: smooth at any zoom, as
+tall as the body, its feet on its spot (14 px lower beside pixel sprites, which
+stand that way). If the file is missing, its sprite is drawn.
 Anything without art is drawn from its position and dimensions: the great
 tablet as a framed slab, each Tower's floors as ledges with parapets, its
 stairs as switchback flights. The Towers themselves are carved spire by spire

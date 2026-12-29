@@ -13,9 +13,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+import yaml
+from PIL import Image, ImageDraw
+
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_world_viewer import PAGE, Plan, settings, shape_layer, write_viewer  # noqa: E402
+from character_pictures import cut_out, picture_views  # noqa: E402
 
 WORLD = """
 field:
@@ -79,3 +84,59 @@ def test_a_tablet_with_a_picture_shows_only_that_on_its_south_face():
     face, = shape_layer(plan, "tablet", tablet, {})
     assert (face["x"], face["iw"]) == (round(plan.X(2), 1), 32)
     assert face["y"] == round(plan.Y(-5.2, 2.2), 1) and face["y"] + face["ih"] == round(plan.Y(-5.2), 1)
+
+
+PICTURE = """
+- picture: {file: docs/images/characters/player.png, front: 15 40 526 950, side: 527 40 1003 950, back: 1004 40 1530 950}
+- dimensions: {x: 0.45, y: 0.3, z: 1.8, time: 0.0}
+"""
+
+
+def test_somebody_with_a_picture_stands_smooth_on_their_spot_as_tall_as_their_body(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), "WORLD", WORLD + PICTURE.lstrip())
+    _, data = build(tmp_path)
+    ground, body = data["scene"]
+    walker = next(i for i in data["items"] if i["id"] == "walker")
+    assert body["img"] == "pic:walker:front" and data["pics"][body["img"]].startswith("data:image/webp")
+    assert body["ih"] == 1.8 * 16 and body["iw"] > .45 * 16  # hair wider than the body
+    plan = Plan(-46, 0, 16, 40)
+    assert body["x"] + body["iw"] / 2 == pytest.approx(plan.X(0), abs=.02)
+    assert body["y"] + body["ih"] == pytest.approx((data["plan"]["north"]) * 16 * data["plan"]["k"], abs=.05)  # feet at y = 0
+    assert walker["rect"][3] == pytest.approx(body["y"] + body["ih"], abs=.06)
+    assert [(v[1], v[2]) for v in walker["views"]] == [("pic:walker:front", 0), ("pic:walker:side", 1), ("pic:walker:side", 0), ("pic:walker:back", 0)]
+
+
+def test_a_picture_that_is_gone_leaves_the_sprite(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), "WORLD", WORLD + PICTURE.lstrip().replace("player.png", "nobody.png"))
+    _, data = build(tmp_path)
+    assert data["scene"][1]["img"].startswith("data:image/png") and data["pics"] == {}
+
+
+def test_beside_a_pixel_sprite_a_drawn_figure_stands_as_low(tmp_path, monkeypatch):
+    other = "other:\n- object: {type: person}\n- position: {x: 3, y: 0, z: 1.0, time: 0.0}\n- sprite: {palette: 'a=#111111', pixels: '" + " ".join(["aa"] * 28) + "'}\n"
+    monkeypatch.setitem(globals(), "WORLD", WORLD + PICTURE.lstrip() + other)
+    _, data = build(tmp_path)
+    feet = {d["img"][:4]: d["y"] + d["ih"] for d in data["scene"][1:]}
+    assert feet["pic:"] == pytest.approx(feet["data"], abs=.1)
+
+
+def test_the_paper_goes_and_the_figure_stays():
+    img = Image.new("RGB", (60, 60), "#fdfdfd")
+    draw = ImageDraw.Draw(img)
+    draw.rectangle((10, 10, 49, 49), "#fadac2")  # pale skin
+    draw.rectangle((25, 25, 34, 34), "#fdfdfd")  # a gap closed in
+    draw.line((15, 15, 45, 15), "#eedfc2")  # a cream line
+    draw.line((10, 9, 49, 9), "#fcecE0")  # half paper, half skin
+    cut = cut_out(img)
+    a = cut.getchannel("A")
+    assert a.getpixel((20, cut.height - 21)) == 0 and a.getpixel((5, cut.height - 3)) == 255 and a.getpixel((10, cut.height - 35)) == 255
+    edge = cut.getpixel((20, 0))
+    assert 60 < edge[3] < 200 and edge[:3] == (250, 218, 194)  # the skin's colour, not a pale one
+
+
+def test_the_saved_pictures_have_their_views():
+    for f in ("scenario.yaml", "world/session.yaml", "world_history/session.yaml"):
+        rows = yaml.safe_load((ROOT / "data/shore" / f).read_text())
+        for who in ("player", "settler"):
+            drawn = picture_views({"picture": next(r["picture"] for r in rows[who] if "picture" in r)})
+            assert set(drawn) == {"front", "side", "back"} and all(abs(v.height - 512) < 12 for v in drawn.values())

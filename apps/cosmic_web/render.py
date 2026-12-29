@@ -10,7 +10,7 @@ The exposure is the voids' own; without voids in the list, it comes from their p
 WATER.npz may also be ocean.py's own water.npz, with Shore city moved to the ocean's coast. The views then look for the sea.
 WATERS, with such a file, is a list out of clear, murky, deep and solid: how far one can see into the sea. All but clear also draw its surface perfectly
 still, and add their name to the pictures'. VIEWS is a list out of near, wide and close, all of them by default.
-ANGLE is for the light called along: how steeply, in degrees, matter may go into the ground or come out for the ground to glow; 45 by default.
+ANGLE is for the light called along: how steeply, in degrees, matter may go into the ground or come out for the ground to glow; 6 by default.
 AMOUNT is empty for as much light as the voids give, or midday: then all ground of the whole box gives off as much on average as the midday sun brings to
 level ground on Earth, dark ground too. That works with ROCK, for all lights that glow at spots or by a measure. The pictures are then exposed for daylight, as in
 world.html, windows are as bright as at night on Earth, and `+midday` is added to the light's name in the pictures' names.
@@ -464,7 +464,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1], np.where(far[inner] < 2.5, below, -np.abs(below)).astype("f4")
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "45", amount: str = "", copies: str = "2") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "6", amount: str = "", copies: str = "2") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components

@@ -36,6 +36,7 @@ BAND = 0.5  # how far from the surface, in the logarithm of the density, the lan
 PATCH, PATCH_GRID = 4.0, 128  # Mpc/h across the finer land around Shore city, and its cells
 MEASURED = 24_000  # places on the ground, every piece of it equally likely, on which the page measures depths and shares
 POND = 200  # cells: smaller waters are left out, as in render.still
+LOWERED = -1.5712  # how much lower the seas stand in the page than in the water that was let fall, in the potential of gravity, as in world.html
 SEEDS = {"few": 3636, "middle": 1}  # the draws of spots in the pictures of the new Shore city
 PRESETS = {"few": 0.10, "middle": 0.18}  # how far each kind reaches, as in render.SPOTS
 
@@ -180,6 +181,26 @@ def told(town: np.ndarray, way: np.ndarray, middle: np.ndarray, box: float) -> d
     return {"at": ((town - middle + box / 2) % box - box / 2).round(5).tolist(), "way": np.asarray(way).round(5).tolist()}
 
 
+def lie(logs: np.ndarray, across: float, way: np.ndarray, reach: float = b.FOOTING) -> tuple[float, float]:
+    """How much the ground under a city slopes as a whole, in degrees, and how far its lowest place is below its highest.
+
+    `logs` is over nothing in the ground of a cube `across` wide around the city, `way` the city's east, north and up, and `reach` how far it goes.
+
+    Components
+    ----------
+    - how: How is ground found level enough to build a city on?
+    - how_parent: story_sim_shore_city_level
+    """
+    line, heights = np.linspace(-reach, reach, 41), np.linspace(1.5 * reach, -1.5 * reach, 121)
+    x, y = (v[np.hypot(*np.meshgrid(line, line)) <= reach] for v in np.meshgrid(line, line))
+    at = (x[:, None, None] * way[0] + y[:, None, None] * way[1] + heights[:, None] * way[2]).reshape(-1, 3)
+    solid = map_coordinates(logs, (at / across + 0.5).T * len(logs) - 0.5, order=1).reshape(len(x), -1) > 0
+    ground = np.where(solid.any(axis=1), heights[solid.argmax(axis=1)], -1.5 * reach)  # from above, so that nothing hangs over it
+    sides = np.stack([x, y, np.ones_like(x)], 1)
+    east, north, _ = np.linalg.lstsq(sides, ground, rcond=None)[0]
+    return float(np.degrees(np.arctan(np.hypot(east, north)))), float(np.ptp(ground))
+
+
 def spots(field: np.ndarray, box: float, middle: np.ndarray) -> list[list[float]]:
     """The cream spots of the pictures: place from the middle, reach, and brightness against the brightest kind.
 
@@ -238,11 +259,17 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     whose, behind, levels, passes = seas(coarse_high, free, halved(moved(settled)) > 0.5, POND // 8)
     levels[0] = float(kept["level"])
     print(f"{len(levels)} seas, the largest at {levels[0]:.3f}")
-    towns, ways = kept["towns"], kept["ways"]
+    town = ocean.SITE
+    way = b.upright(pull, box, town, 0.1)
     points = b.load(Path(directory))[0]
     reach = cKDTree(points, boxsize=box).query(points, k=[b.NEIGHBOURS], workers=-1)[0][:, 0]
     b.ZOOM_GRID = PATCH_GRID
-    finer = np.log(np.maximum(b.zoomed(points, reach, box, towns[0], PATCH), 1e-6) / b.SURFACE)
+    finer = np.log(np.maximum(b.zoomed(points, reach, box, town, PATCH), 1e-6) / b.SURFACE)
+    slope, relief = lie(finer, PATCH, way)
+    above = (map_coordinates(high, town[:, None] / box * GRID - 0.5, order=1, mode="grid-wrap")[0] - levels[0] - LOWERED) / np.linalg.norm(
+        [map_coordinates(part, town[:, None] / box * GRID - 0.5, order=1, mode="grid-wrap")[0] for part in np.gradient(high, box / GRID)])
+    print(f"Shore city {town} on ground that slopes {slope:.1f} degrees, {relief * b.SCALE * 1000:.0f} m from lowest to highest, {above * b.SCALE * 1000:.0f} m above the sea")
+    assert slope < 10 and above > 0, "Shore city needs dry, level ground"
     near = lambda v: np.round(np.clip(v, -BAND, BAND) / BAND * 127 + 128).astype("u1")
     data = {"box": box, "scale": b.SCALE, "middle": middle.tolist(), "deepest": ((deepest + 0.5 - cell) * box / GRID).tolist(), "grid": GRID, "land": packed(near(moved(logs)))}
     upto = area.ravel().cumsum(dtype="f8")
@@ -264,7 +291,7 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     against, crossing = b.rising(flow, pull), slants(flow, field)
     solid = field > b.SURFACE
     mixed = lambda width: maximum_filter(solid, width, mode="wrap") != minimum_filter(solid, width, mode="wrap")
-    off = np.abs((np.moveaxis(np.indices(solid.shape), 0, -1) + 0.5) * box / GRID - towns[0])
+    off = np.abs((np.moveaxis(np.indices(solid.shape), 0, -1) + 0.5) * box / GRID - town)
     around = (np.minimum(off, box - off) < PATCH / 2).all(axis=-1)  # the finer land there strays further from these cells' ground
     crossing[~(mixed(3) | mixed(5) & around)] = 0  # only what is next to the ground is ever shown
     # finer steps near nothing, coarser ones for the strongest; the faintest that rises is far weaker than most that falls
@@ -278,11 +305,11 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     whole, how = steps(np.minimum(behind, 4), 255)
     data |= {"whose": packed(whose.astype("u1")), "behind": {"steps": how, "data": packed(whole)}, "levels": levels.round(5).tolist(),
              "passes": [[i, j, round(float(passes[i, j]), 5)] for i in range(len(levels)) for j in range(i) if np.isfinite(passes[i, j])]}
-    data |= {"patch": {"at": told(towns[0], ways[0], middle, box)["at"], "across": PATCH, "grid": PATCH_GRID, "land": packed(near(finer))}}
+    data |= {"patch": {"at": told(town, way, middle, box)["at"], "across": PATCH, "grid": PATCH_GRID, "land": packed(near(finer))}}
     where = (np.stack(np.unravel_index(chosen, area.shape), 1) + GRID // 2 - cell) % GRID
     data["against"] = small
     data |= {"ground": {"area": round(float(area.sum()), 1), "at": packed(where.astype("u1")), "level": packed(np.round(np.where(aligned > 0.1, aligned, 0).ravel()[chosen] * 255).astype("u1"))}}
-    data |= {"city": told(towns[0], ways[0], middle, box), "towers": buildings(), "spots": spots(field, box, middle)}
+    data |= {"city": told(town, way, middle, box), "towers": buildings(), "spots": spots(field, box, middle)}
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "land.json").write_text(json.dumps(data))
     shutil.copy(HERE / "world.html", Path(out) / "index.html")

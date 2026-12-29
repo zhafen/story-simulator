@@ -11664,11 +11664,20 @@ dolris_check_in_131:
     arrival: true
     wake: true
 dolris_check_in_132:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1761
     start_time: 923.21
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn the small balance in my right hand, settling it, and look toward
+      the player as my last line finishes.\n\ncontinue: dolris in 1.0 s"]'
+    is_checkpoint: false
+    time: 923.3861
 - description:
     time: 915.8631
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
@@ -22781,6 +22790,13 @@ instes_check_in_191:
 - event:
     duration: 4.0
     start_time: 918.3296
+- outcome:
+    progress: complete
+    value: 'World 918.6 s: Instes sits with her trowel across her knees, listening.
+      Nothing is sent.'
+- event_state:
+    time: 922.3296
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22791,8 +22807,21 @@ instes_check_in_191:
 - description:
     time: 918.3296
     value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_192:
+- event:
+    duration: 6.9
+    start_time: 922.3296
+- object:
+    type: event
+- description:
+    time: 922.3296
+    value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
 - event_state:
-    time: 918.3296
+    time: 922.3296
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -43414,6 +43443,7 @@ simulation_clock:
 - world_clock: 908.5148999999999
 - world_clock: 915.8631
 - world_clock: 727.2847
+- world_clock: 923.3861
 - world_clock: 785.7120999999999
 - world_clock: 918.5312
 - world_clock: 722.7843

@@ -43043,6 +43043,14 @@ owzek_check_in_164:
 - event:
     duration: 0.2172
     start_time: 785.7076999999999
+- outcome:
+    progress: complete
+    value: 'World 785.9249 s: Owzek lifts the small piece of bread from the balance''s
+      pan with two fingers and takes a bite, the ledger flat on their knee. Nothing
+      is sent.'
+- event_state:
+    time: 785.7076999999999
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -43055,10 +43063,37 @@ owzek_check_in_164:
     time: 785.7076999999999
     value: 'owzek''s check-in 164: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 785.7076999999999
+    time: 785.9249
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_165:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
+- event:
+    duration: 4.3
+    start_time: 785.9249
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take the slice of dark bread in one hand, set my brass stylus down
+      beside my red ledger, and eat it plainly.\n\n\"Then the weighing''s done and
+      the table''s clear for talk. My ledger''s open if words turn to promises \u2014
+      otherwise I''ll just sit and hear what the player wants of us.\""]'
+    is_checkpoint: false
+    time: 790.2248999999999
+- description:
+    time: 785.9249
+    value: 'owzek''s check-in 165: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 785.9249
     value: planned
 - involved_entity: owzek
 - check_in_attention:
+    arrival: true
     wake: true
 owzek_check_in_17:
 - object:
@@ -62171,6 +62206,7 @@ simulation_clock:
 - world_clock: 722.7847
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
+- world_clock: 790.2248999999999
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001

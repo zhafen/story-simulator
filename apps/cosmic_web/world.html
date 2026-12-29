@@ -270,7 +270,7 @@ float seen(vec3 d,float point,out float wet){ // whether nothing is in the way, 
  float last=t,before=0.;
  for(int i=0;i<160;i++){vec3 at_=uEye+d*t;if(solid(d,t)>0.)return 0.;float w=sea(at_);
   if(i>0&&(w>0.||before>0.))wet+=(t-last)*(w>0.&&before>0.?1.:max(w,before)/(abs(w)+abs(before)+1e-6));
-  before=w;last=t;if(t>=end)break;float fine=mix(.046,.024,edge(at_))+.005*t;if(uPerson>0)fine=min(fine,.2*t+uClear);t=min(end,t+max(fine,(texture(uFar,at(at_)).r*32.-1.9)*CELL));}
+  before=w;last=t;if(t>=end)break;float fine=mix(.046,.024,edge(at_))+.005*t;if(uPerson>0)fine=min(fine,.2*t+uClear);t=min(end,t+max(fine,min(texture(uFar,at(at_)).r*32.-1.9,texture(uSeaFar,at(at_)).r*32.-3.6)*CELL));}
  return 1.;}
 void main(){
  float u=float(gl_VertexID/2)/4.,side=float(gl_VertexID%2)*2.-1.,deep=dot(aFoot.xyz,uFwd),point=2.*uTan*deep/uTall,shown=smoothstep(.7,1.4,aFoot.w/(uApart*point));
@@ -279,7 +279,7 @@ void main(){
  vec2 wide=vec2(uSize.x/uSize.y,1),A=vec2(dot(a,uRight),dot(a,uUp))/dot(a,uFwd)/uTan*uTall*.5,B=vec2(dot(b,uRight),dot(b,uUp))/dot(b,uFwd)/uTan*uTall*.5;
  if(any(greaterThan(abs(A),wide*uTall*.5+60.)))return;
  float l=length(B-A);vec2 along=l>.01?(B-A)/l:vec2(0,1);float x=mix(-uPad,l+uPad,u);
- float wet,clear=seen(p,point,wet);vec3 pass=exp(-STOPPED/uReach*uScale*wet)*(wet>0.?1.-uHide:1.);float most=max(pass.r,max(pass.g,pass.b));
+ float wet,clear=seen(p,point,wet);vec3 pass=exp(-STOPPED/uReach*uScale*wet)*(1.-uHide*smoothstep(0.,4.*point,wet));float most=max(pass.r,max(pass.g,pass.b));
  o=vec4(KINDS[int(aWay.w+.5)]*pass/max(most,1e-6),clear*most*shown);vPlace=vec4(x,side*uPad,l,0);
  gl_Position=vec4((A+along*x+vec2(-along.y,along.x)*side*uPad)/(wide*uTall*.5),0,1);}
 </script>
@@ -337,7 +337,7 @@ const bySlider=s=>s<0?-14*s*s:9*s*s,toSlider=v=>v<0?-Math.sqrt(-v/14):Math.sqrt(
 const levelsAt=shift=>{const l=D.levels.map(v=>v+shift);if(!shift)return l;
  for(let again=0;again<l.length;again++){let moved=false;for(const [i,j,p] of G.passes)for(const [a,b] of [[i,j],[j,i]]){const most=Math.max(p,l[b]);if(l[a]>most+1e-6){l[a]=most;moved=true;}}if(!moved)break;}
  return l;};
-const fillSeas=()=>{G.paths=null;
+const fillSeas=()=>{G.paths=G.stalks=null;
  const l=G.levels=levelsAt(S.level),f=G.sea;let cells=0;
  for(let i=0;i<f.length;i++){const u=l[G.whose[i]]-G.phi[i],b=G.behind[i];const v=b>.02&&u<b?Math.min(u,u-b):u;f[i]=v>4?4:v<-4?-4:v;if(v>0)cells+=G.open[i];}
  G.volume=cells*CELL**3;
@@ -454,24 +454,31 @@ const stand=()=>{const c=city(),k=1/S.scale;G.city=c;
  embody(c,middle);
  G.stands={slope:Math.atan(tilt)*180/Math.PI,low:Math.min(...feet),high:Math.max(...feet),shore,middle:over(middle)};};
 
-// ---- gravity's lines: they stand on the ground, away from gravity's pull, or along it where it pulls one off
+// ---- gravity's lines: they stand on dry ground and on the water, away from gravity's pull, or along it where it pulls one off
 const LEVEL=.9,APART=40,LONG=27,PAD=2.6; // level ground has gravity this straight into it; the rest in points of the screen
 const leaning=(up,out)=>{const fit=dot(up,out);return {way:fit>0?up:up.map(v=>-v),kind:fit>LEVEL?2:fit>0?1:0};};
 const sizeOf=k=>BOX/8/2**k,FINEST=17,STEM=3; // places for lines come in sets, each half as far apart as the last; all sets up to STEM are found at once, the finer ones where one looks
-const stalks=()=>{ // of random places on the ground, first those far apart, then ever more between them
- const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map()),cells:Array.from({length:FINEST+1},()=>new Map()),roots:[],coarse:[]};
- for(let k=0;k<=STEM;k++)for(const p of grounds())if(Math.abs(land(p))<.02)root(p,k,s.coarse);
- const M=8*2**STEM;for(let x=0;x<M;x++)for(let y=0;y<M;y++)for(let z=0;z<M;z++){let any=false;for(let i=0;i<8&&!any;i++)any=G.skin[((2*x+(i&1))*N+2*y+(i>>1&1))*N+2*z+(i>>2)]>0;if(any)s.roots.push([x,y,z]);}};
+const onWater=p=>{for(let k=0;k<4;k++){const g=grad(sea,p,CELL/2),d=-sea(p)/Math.max(dot(g,g),1e-6),most=CELL/2/Math.sqrt(dot(g,g)+1e-9);p=add(p,g,clamp(d,-most,most));}return p;}; // from a place near the water's surface to the surface
+const dry=p=>Math.abs(land(p))<.02&&sea(p)<=0,afloat=p=>{if(land(p)>=0)return false;const g=len(grad(sea,p,CELL/2));return Math.abs(sea(p))<.0004*g;}; // ground under water bears no line, nor does water within the land
+const waves=()=>{ // a place on the water in every cell it crosses, in no order
+ const out=[],f=G.sea,n=N-1;for(let i=0;i<f.length;i++){if(!G.open[i])continue;const x=Math.floor(i/N/N),y=Math.floor(i/N)%N,z=i%N,w=f[i]>0;if(x<n&&f[i+N*N]>0!==w||y<n&&f[i+N]>0!==w||z<n&&f[i+1]>0!==w){const p=onWater([x,y,z].map((v,k)=>(v+mod(i*[.8191,.6711,.5498][k],1))*CELL-HALF));if(afloat(p)&&p.every(v=>Math.abs(v)<HALF))out.push([mod(i*.6180339887,1),p]);}}
+ return out.sort((a,b)=>a[0]-b[0]).map(v=>v[1]);};
+const stalks=()=>{ // of random places on dry ground and water, first those far apart, then ever more between them
+ const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map()),cells:Array.from({length:FINEST+1},()=>new Map()),roots:[],coarse:[]},ground=grounds().filter(dry),water=waves();
+ for(let k=0;k<=STEM;k++){for(const p of ground)root(p,k,s.coarse,land);for(const p of water)root(p,k,s.coarse,sea);}
+ const M=8*2**STEM,f=G.sea;for(let x=0;x<M;x++)for(let y=0;y<M;y++)for(let z=0;z<M;z++){let any=false,low=9,high=-9;for(let i=0;i<8&&!any;i++)any=G.skin[((2*x+(i&1))*N+2*y+(i>>1&1))*N+2*z+(i>>2)]>0;
+  if(!any)for(let a=-1;a<3;a++)for(let b=-1;b<3;b++)for(let c=-1;c<3;c++){const v=f[(mod(2*x+a,N)*N+mod(2*y+b,N))*N+mod(2*z+c,N)];if(v<low)low=v;if(v>high)high=v;}if(any||low<=0&&high>0)s.roots.push([x,y,z]);}};
 const keyOf=(x,y,z)=>x<8192&&y<8192&&z<8192?(x*8193+y)*8193+z:`${x},${y},${z}`;
-const root=(p,k,into)=>{ // a line there, unless one is close already
+const root=(p,k,into,skin)=>{ // a line there, unless one is close already
  const {sets}=G.stalks,near=.75*sizeOf(k);
  for(let j=0;j<=k;j++){const s=sizeOf(j),[a,b]=[-near,near].map(e=>p.map(v=>Math.floor((v+HALF+e)/s)));for(let x=a[0];x<=b[0];x++)for(let y=a[1];y<=b[1];y++)for(let z=a[2];z<=b[2];z++)for(const q of sets[j].get(keyOf(x,y,z))||[])if((q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<near*near)return;}
- const key=keyOf(...p.map(v=>Math.floor((v+HALF)/sizeOf(k)))),{way,kind}=leaning(unit(grad(phi,p,CELL/2)),unit(grad(land,p,CELL/4)).map(v=>-v)),line=[...p,sizeOf(k),...way,kind];
+ const key=keyOf(...p.map(v=>Math.floor((v+HALF)/sizeOf(k)))),{way,kind}=leaning(unit(grad(phi,p,CELL/2)),unit(grad(skin,p,skin===sea?CELL/2:CELL/4)).map(v=>-v)),line=[...p,sizeOf(k),...way,kind,skin===sea];
  if(sets[k].has(key))sets[k].get(key).push(line);else sets[k].set(key,[line]);into.push(line);};
 const grown=(k,c)=>{ // the lines of one cell of a finer set, or nothing where it holds no ground
  const {cells}=G.stalks,key=keyOf(...c);let got=cells[k].get(key);if(got!==undefined)return got;
- const s=sizeOf(k),low=c.map(v=>v*s-HALF),mid=onGround(low.map(v=>v+s/2));got=null;
- if(Math.hypot(...mid.map((v,i)=>v-low[i]-s/2))<s){got=[];for(let n=0;n<3;n++){const p=onGround(low.map((v,i)=>v+s*mod((c[0]*.7549+c[1]*.5698+c[2]*.4302)*(i+1)*7.13+(n+1)*[.8191,.6711,.5498][i],1)));if(p.every((v,i)=>v>=low[i]&&v<low[i]+s)&&Math.abs(land(p))<.02)root(p,k,got);}}
+ const s=sizeOf(k),low=c.map(v=>v*s-HALF),middle=low.map(v=>v+s/2);got=null;
+ for(const [onto,holds,skin] of [[onGround,dry,land],[onWater,afloat,sea]])if(Math.hypot(...onto(middle).map((v,i)=>v-middle[i]))<s){got??=[];
+  for(let n=0;n<3;n++){const p=onto(low.map((v,i)=>v+s*mod((c[0]*.7549+c[1]*.5698+c[2]*.4302)*(i+1)*7.13+(n+1)*[.8191,.6711,.5498][i],1)));if(p.every((v,i)=>v>=low[i]&&v<low[i]+s)&&holds(p))root(p,k,got,skin);}}
  cells[k].set(key,got);return got;};
 const growing=()=>{ // all lines the view may show; false while there are more to find
  const {eye,f}=frame(),{coarse,roots}=G.stalks,H=gl.canvas.clientHeight,W=gl.canvas.clientWidth,point=2*TAN/H,open=Math.atan(TAN*Math.hypot(1,W/H)*1.08),out=[],view=[...eye,...f,H,W].join();if(!more&&view===G.stalks.view)return true;G.stalks.view=view;const until=performance.now()+clamp(spent*.6,10,200);let whole=true;
@@ -480,7 +487,7 @@ const growing=()=>{ // all lines the view may show; false while there are more t
  const visit=(k,c)=>{const s=sizeOf(k),deep=inView(c.map(v=>(v+.5)*s-HALF),s*.87);if(deep<0||sizeOf(k+1)<=.7*APART*point*deep)return;
   for(let i=0;i<8;i++){const d=[2*c[0]+(i&1),2*c[1]+(i>>1&1),2*c[2]+(i>>2)];if(performance.now()>until&&!G.stalks.cells[k+1].has(keyOf(...d))){whole=false;continue;}const got=grown(k+1,d);if(got){out.push(...got);if(k+1<FINEST)visit(k+1,d);}}};
  const big=sizeOf(STEM),most=(sizeOf(STEM+1)/(.7*APART*point)/Math.cos(open)+big)**2;for(const c of roots){const x=(c[0]+.5)*big-HALF-eye[0],y=(c[1]+.5)*big-HALF-eye[1],z=(c[2]+.5)*big-HALF-eye[2];if(x*x+y*y+z*z<most&&x*f[0]+y*f[1]+z*f[2]>-big)visit(STEM,c);}
- const data=new Float32Array(out.length*8);out.forEach((l,i)=>{data.set(l,i*8);for(let j=0;j<3;j++)data[i*8+j]=l[j]-eye[j];});G.stalks.count=out.length;gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return whole;};
+ const data=new Float32Array(out.length*8);out.forEach((l,i)=>{for(let j=3;j<8;j++)data[i*8+j]=l[j];for(let j=0;j<3;j++)data[i*8+j]=l[j]-eye[j];});G.stalks.count=out.length;gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return whole;};
 
 // ---- a person, in place of the city: the base body all sprites are drawn from (scripts/sprite_drafts/base_template.py), from the front, facing right and from behind
 const TALL=1.8,HEAD=26,VOXEL=TALL/1000/HEAD; // meters; pixels of the drawing from soles to hair; km for each
@@ -577,9 +584,9 @@ const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
 const put=(b,part)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.useProgram(copier);gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.uniform1i(V.uFrom,15);gl.uniform1f(V.uPart,part);gl.uniform2f(V.uSize,gl.canvas.width,gl.canvas.height);gl.drawArrays(gl.TRIANGLES,0,3);};
 const stroke=()=>{ // gravity's lines, over the finished picture
  if(!S.gravity)return;
- if(!stalker){const all=$("fragment").textContent;[stalker,X]=build("stroke",all.slice(0,all.indexOf("void main(){"))+$("stalk").textContent.replace(/^.*\n/,""));stalks();stalkData=gl.createBuffer();gl.bindVertexArray(stalkWay=gl.createVertexArray());gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);
+ if(!stalker){const all=$("fragment").textContent;[stalker,X]=build("stroke",all.slice(0,all.indexOf("void main(){"))+$("stalk").textContent.replace(/^.*\n/,""));stalkData=gl.createBuffer();gl.bindVertexArray(stalkWay=gl.createVertexArray());gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);
   ["aFoot","aWay"].forEach((n,i)=>{const a=gl.getAttribLocation(stalker,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,32,16*i);gl.vertexAttribDivisor(a,1);});}
- more=!growing();if(more)wake(60);const c=gl.canvas;gl.useProgram(stalker);tell(X,{w:c.width,h:c.height},[0,0]);gl.uniform1f(X.uTall,c.clientHeight);gl.uniform1f(X.uApart,APART);gl.uniform1f(X.uLong,LONG);gl.uniform1f(X.uPad,PAD);
+ if(!G.stalks){if(wants.size)return;stalks();}more=!growing();if(more)wake(60);const c=gl.canvas;gl.useProgram(stalker);tell(X,{w:c.width,h:c.height},[0,0]);gl.uniform1f(X.uTall,c.clientHeight);gl.uniform1f(X.uApart,APART);gl.uniform1f(X.uLong,LONG);gl.uniform1f(X.uPad,PAD);
  gl.bindVertexArray(stalkWay);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,10,G.stalks.count);gl.disable(gl.BLEND);gl.bindVertexArray(plainWay);};
 const SAMPLES=6,halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
 const wake=(ms=260)=>{moving=Math.max(moving,performance.now()+ms);sharp=0;strip=0;};

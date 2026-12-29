@@ -159,8 +159,8 @@ story_sim_light_from_spots:
 
 story_sim_light_spot_place:
     - description: >
-          The renders of both gravity options glow with as much light as the voids give the region, brighter the further gravity is past
-          the threshold (on a log scale), in limestone with lit windows.
+          The renders of all options but the random one glow with as much light as the voids give the region, brighter the further the
+          measure is past the threshold (on a log scale), in limestone with lit windows.
     - how: How is the ground that glows chosen?
     - citation:
           title: Shore city in the Render explorer
@@ -187,6 +187,22 @@ story_sim_light_spot_place_gravity_low:
     - solution:
           value: story_sim_light_spot_place
     - con: Cities stand where gravity is strong, so their surroundings stay dark. The nearest glowing ground to Shore city is 24 km off.
+    - how_parent: story_sim_light_spot_place
+
+story_sim_light_spot_place_hot:
+    - description: >
+          Ground glows where the gas is hotter than on 95% of the whole box's ground, about 430,000 K in the simulation (averaged by mass).
+    - solution:
+          value: story_sim_light_spot_place
+    - pro: The new Shore city stands on such ground, hotter than 96% of all.
+    - how_parent: story_sim_light_spot_place
+
+story_sim_light_spot_place_fast:
+    - description: >
+          Ground glows where the matter as a whole moves faster through the box than on 95% of its ground, about 205 km/s in the simulation.
+    - solution:
+          value: story_sim_light_spot_place
+    - con: Matter streams together over long stretches, so whole regions glow at once.
     - how_parent: story_sim_light_spot_place
 
 story_sim_light_spot_pattern:

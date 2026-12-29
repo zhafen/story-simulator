@@ -76,3 +76,21 @@ def test_only_flow_through_the_ground_counts_and_in_or_out_are_opposite():
     assert np.allclose(b.through(flow(0, 30, -40), slope), 0, atol=1e-4)
     assert np.allclose(b.through(flow(50, 30, -40), slope)[inner], 50, rtol=1e-5)
     assert np.allclose(b.through(flow(-50, 0, 0), slope)[inner], -50, rtol=1e-5)
+
+
+def test_only_flow_along_the_ground_counts_whichever_way_it_goes():
+    slope = np.exp(-np.arange(16) / 4)[:, None, None] * np.ones((16, 16, 16))
+    inner = (slice(1, -1),) * 3
+    flow = lambda *v: np.broadcast_to(np.array(v, float)[:, None, None, None], (3, 16, 16, 16))
+    assert np.allclose(b.along(flow(0, 30, -40), slope), 50, rtol=1e-5)
+    assert np.allclose(b.along(flow(0, -30, 40), slope), 50, rtol=1e-5)
+    assert np.allclose(b.along(flow(50, 0, 0), slope)[inner], 0, atol=0.1)
+    assert np.allclose(b.along(flow(-50, 30, -40), slope)[inner], 50, rtol=1e-4)
+
+
+def test_flow_along_the_ground_is_the_cross_product_with_the_way_out():
+    x, y, z = (np.indices((16, 16, 16)) - 7.5) * 1.0
+    way, flow = np.array([2, -1, 2]) / 3, np.array([10.0, 70.0, -20.0])
+    tilted, inner = np.exp(-(way[0] * x + way[1] * y + way[2] * z) / 4), (slice(1, -1),) * 3
+    seen = b.along(np.broadcast_to(flow[:, None, None, None], (3, 16, 16, 16)), tilted)[inner]
+    assert np.allclose(seen, np.linalg.norm(np.cross(flow, way)), rtol=1e-4)

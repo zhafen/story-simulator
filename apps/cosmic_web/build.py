@@ -187,6 +187,17 @@ def through(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
     return (flow * out).sum(axis=0) / (np.linalg.norm(out, axis=0) + 1e-12)
 
 
+def along(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
+    """How fast matter slides along the ground, whichever way, in the units of `flow` (three components): the size of flow crossed with the way out of the ground.
+
+    Components
+    ----------
+    - how: How is ground found where matter streams past without going in or out?
+    - how_parent: render.past
+    """
+    return np.sqrt(np.maximum((flow**2).sum(axis=0) - through(flow, field) ** 2, 0))
+
+
 def least_rise(values: np.ndarray) -> float:
     """The smallest value of `rising` that glows, a twentieth of the middle one of all places that rise. Matter falls on most ground, so a share of it can ask for more than rises.
 

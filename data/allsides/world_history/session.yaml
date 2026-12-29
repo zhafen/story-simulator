@@ -6349,16 +6349,16 @@ anhes_check_in_179:
     start_time: 878.5149
 - outcome:
     progress: complete
+    value: 'World 878.7329 s: Anhes looks over at the player and nods, one hand resting
+      open on the table. Says in the main thread (proximity text chat, 20 m): "Yes,
+      go ahead. I''d like that." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
     value: 'World 878.72 s: Anhes waits, his hands resting one over the other on the
       table, before he speaks. Says in the main thread (proximity text chat, 20 m):
       "The beam was Dolris''s. But the question under it is mine too — what holds
       a thing''s worth together, and what holds the table." Everyone nearby gets it
       at once.'
-- outcome:
-    progress: complete
-    value: 'World 878.7329 s: Anhes looks over at the player and nods, one hand resting
-      open on the table. Says in the main thread (proximity text chat, 20 m): "Yes,
-      go ahead. I''d like that." Everyone nearby gets it at once.'
 - event_state:
     time: 878.5148999999999
     value: planned
@@ -6451,17 +6451,26 @@ anhes_check_in_18:
 - involved_entity: anhes
 - involved_entity: sparring_bout
 anhes_check_in_180:
+- check_in_attention:
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
 - event:
     duration: 0.2454
     start_time: 896.5149
+- event_state:
+    time: 878.6787
+    value: planned
 - object:
     type: event
 - description:
     time: 878.6787
     value: 'anhes''s check-in 180: anhes takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: anhes carries on; nothing new reached them.
 - event_state:
-    time: 878.6787
-    value: planned
+    time: 896.7603
+    value: complete
 - involved_entity: anhes
 anhes_check_in_19:
 - object:
@@ -12761,6 +12770,13 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 878.7355
+    text: Yes, switch mine too. I'm curious what I'll notice that I didn't before.
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player anhes dolris instes owzek
     start_time: 722.7843
@@ -15467,6 +15483,13 @@ dolris_check_in_126:
     start_time: 878.5149
 - outcome:
     progress: complete
+    value: 'World 878.7355 s: Dolris lifts the bread out of the high pan, sets it
+      on the table by her place, and turns her eyes to the player with a nod. Says
+      in the main thread (proximity text chat, 20 m): "Yes, switch mine too. I''m
+      curious what I''ll notice that I didn''t before." Everyone nearby gets it at
+      once.'
+- outcome:
+    progress: complete
     value: 'World 878.7355 s: Dolris sets her small balance down flat, the beam settling
       level, and later lifts it again by its post. (No bean was ever on it: only the
       cup, a slice of bread and a smaller piece.) Says in the main thread (proximity
@@ -15520,17 +15543,26 @@ dolris_check_in_126:
     value: complete
 - involved_entity: dolris
 dolris_check_in_127:
+- check_in_attention:
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
 - event:
     duration: 0.1564
     start_time: 896.5149
+- event_state:
+    time: 878.6787
+    value: planned
 - object:
     type: event
 - description:
     time: 878.6787
     value: 'dolris''s check-in 127: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
 - event_state:
-    time: 878.6787
-    value: planned
+    time: 896.6713
+    value: complete
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -33686,6 +33718,9 @@ instes_check_in_184:
 - involved_entity: instes
 instes_check_in_185:
 - check_in_attention:
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    seen: true
+- check_in_attention:
     chose: true
     in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
     speech_only: true
@@ -33702,6 +33737,9 @@ instes_check_in_185:
 - event_state:
     time: 878.7355
     value: planned
+- event_state:
+    time: 878.9475
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -33715,12 +33753,15 @@ instes_check_in_185:
 - description:
     time: 878.6787
     value: 'instes''s check-in 185: instes takes in the surroundings and may act.'
-- event_state:
-    time: 878.9475
-    value: complete
+- outcome:
+    progress: complete
+    value: instes carries on; nothing new reached them.
 - event_state:
     time: 878.6787
     value: planned
+- event_state:
+    time: 896.7269
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -56186,6 +56227,10 @@ player_check_in_145:
     answers: '[]'
     is_checkpoint: false
     time: 923.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 908.5148999999999
 - object:
     type: event
 - description:
@@ -62793,8 +62838,10 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 883.1475
+- world_clock: 896.7269
 - world_clock: 758.5148999999999
 - world_clock: 878.7329
+- world_clock: 896.6713
 - world_clock: 785.7076999999999
 - world_clock: 746.4531
 - world_clock: 746.8701
@@ -62802,6 +62849,7 @@ simulation_clock:
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 878.7048
+- world_clock: 908.5148999999999
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
 - world_clock: 878.9475
@@ -62810,6 +62858,7 @@ simulation_clock:
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
+- world_clock: 896.7603
 - world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999

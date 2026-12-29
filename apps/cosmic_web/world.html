@@ -39,6 +39,7 @@ input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var
 .marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .told{margin-bottom:0;font-size:15px;font-variant-numeric:tabular-nums}
+#gravity-told span{white-space:nowrap;margin-right:12px}#gravity-told i{display:inline-block;width:18px;height:3px;margin:0 6px 4px 0}
 .note{margin-bottom:0;font-size:14px;color:var(--soft)}
 .color{width:44px;padding:0;border-radius:50%;background:var(--c)}
 .color[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--space),0 0 0 5px var(--ink)}
@@ -64,7 +65,7 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="view" tabindex="0" aria-label="3D view of Allsides. Drag to turn, scroll or pinch to zoom, W A S D to fly, C to go to the city."></canvas></div>
+<div id="stage"><canvas id="view" tabindex="0" aria-label="3D view of Allsides. Drag to turn, scroll or pinch to zoom, W A S D to fly, C to go to the city, G for gravity's lines."></canvas></div>
 <div id="pin" hidden><span>Shore city</span></div>
 <div id="facts"><h1>Allsides</h1><p id="fact-view"></p><p id="fact-sea"></p></div>
 <div id="hint" role="status" hidden></div>
@@ -125,6 +126,8 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
   <p class="note">A unit is 1 Mpc/h of the simulation, and the box is 25 units wide. The towers keep their height in meters, so they shrink against the land as the scale grows.</p>
  </div>
  <div class="sheet" id="sheet-view" role="tabpanel" aria-labelledby="tab-view" hidden>
+  <button id="gravity" aria-pressed="false" aria-describedby="gravity-told">Gravity lines</button>
+  <p class="told" id="gravity-told" hidden><span><i style="background:#ffd9a0"></i>Level</span> <span><i style="background:#7fd6e8"></i>Sloping</span> <span><i style="background:#ff7d9c"></i>Falls off</span></p>
   <div class="row"><button id="go-all">Whole box</button><button id="go-deep">Deepest sea</button></div>
   <div><label for="cut">Cut away what's in front <output id="cut-told"></output></label>
   <input type="range" id="cut" min="0" max="1" step="0.01"></div>
@@ -236,6 +239,33 @@ void main(){
  col+=uTint*uLit*air/6.*min(far,8.)*(uMid>0.?.0005:.006);
  o=vec4(tone(col),1);}
 </script>
+<script id="stalk" type="x-shader/x-vertex">// follows the fragment shader's own functions, so that lines are hidden by the same land, water and towers
+in vec4 aFoot,aWay;out vec4 vPlace;uniform float uTall,uApart,uLong,uPad; // sizes in points of the screen
+const vec3 KINDS[3]=vec3[3](vec3(1.,.490,.612),vec3(.498,.839,.910),vec3(1.,.851,.627)); // falls off, sloping, level
+float seen(vec3 p,float point,out float wet){ // whether nothing is in the way, and through how much water
+ vec3 d=p-uEye;float far=length(d);d/=far;wet=0.;vec3 safe=d+vec3(equal(d,vec3(0)))*1e-6;
+ float t=max(max(slab(uEye,safe,vec3(-HALF+.01),vec3(HALF-.01)).x,0.),uNearCut/dot(d,uFwd)),end=far-4.*point-.002;
+ if(t>=far)return 0.;vec3 q,n;int which;float tower=city((uEye-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,n,which);if(tower>t&&tower<far)return 0.;
+ float last=t,before=0.;
+ for(int i=0;i<160;i++){vec3 at_=uEye+d*t;if(land(at_)>0.)return 0.;float w=sea(at_);
+  if(i>0&&(w>0.||before>0.))wet+=(t-last)*(w>0.&&before>0.?1.:max(w,before)/(abs(w)+abs(before)+1e-6));
+  before=w;last=t;if(t>=end)break;t=min(end,t+max(mix(.046,.024,edge(at_))+.005*t,(texture(uFar,at(at_)).r*32.-1.9)*CELL));}
+ return 1.;}
+void main(){
+ float u=float(gl_VertexID/2)/4.,side=float(gl_VertexID%2)*2.-1.,deep=dot(aFoot.xyz-uEye,uFwd),point=2.*uTan*deep/uTall,shown=smoothstep(.7,1.4,aFoot.w/(uApart*point));
+ gl_Position=vec4(2,2,2,1);o=vec4(0);vPlace=vec4(0);if(deep<=uNearCut||shown<=0.)return;
+ float tall=uLong*point*shown;vec3 p=aFoot.xyz+aWay.xyz*tall*u,a=aFoot.xyz-uEye,b=a+aWay.xyz*tall;if(dot(b,uFwd)<=.01)return;
+ vec2 wide=vec2(uSize.x/uSize.y,1),A=vec2(dot(a,uRight),dot(a,uUp))/dot(a,uFwd)/uTan*uTall*.5,B=vec2(dot(b,uRight),dot(b,uUp))/dot(b,uFwd)/uTan*uTall*.5;
+ if(any(greaterThan(abs(A),wide*uTall*.5+60.)))return;
+ float l=length(B-A);vec2 along=l>.01?(B-A)/l:vec2(0,1);float x=mix(-uPad,l+uPad,u);
+ float wet,clear=seen(p,point,wet);vec3 pass=exp(-STOPPED/uReach*uScale*wet)*(wet>0.?1.-uHide:1.);float most=max(pass.r,max(pass.g,pass.b));
+ o=vec4(KINDS[int(aWay.w+.5)]*pass/max(most,1e-6),clear*most*shown);vPlace=vec4(x,side*uPad,l,0);
+ gl_Position=vec4((A+along*x+vec2(-along.y,along.x)*side*uPad)/(wide*uTall*.5),0,1);}
+</script>
+<script id="stroke" type="x-shader/x-fragment">#version 300 es
+precision highp float;in vec4 o,vPlace;out vec4 c;uniform float uPad;
+void main(){float d=length(vec2(max(max(-vPlace.x,vPlace.x-vPlace.z),0.),vPlace.y)),line=1.-smoothstep(.55,1.25,d),rim=1.-smoothstep(1.3,uPad,d);c=vec4(mix(vec3(.07,.05,.04),o.rgb,line),o.a*max(line,rim*.8));} // the dark rim keeps lines apart from bright ground
+</script>
 <script id="copier" type="x-shader/x-fragment">#version 300 es
 precision highp float;uniform sampler2D uFrom;uniform vec2 uSize;uniform float uPart;out vec4 o;
 void main(){vec2 p=gl_FragCoord.xy/uSize,z=p-.5;o=vec4(texture(uFrom,p).rgb*uPart*(1.-.35*dot(z,z)),1);}
@@ -250,7 +280,7 @@ const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=
 const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
 const USUAL={level:-1.5712,share:.0069,angle:6}; // the sea stands this much lower, in gravity's potential, than in the water that was let fall
-const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,
+const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,gravity:false,
  camera:{at:[-.6366,-4.1901,7.0647],dir:unit([-.2801,-.9127,.2976]),dist:23.2771,cut:0,up:unit([-.7894,-.1912,.5833])}}); // chosen by the user in this page
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
@@ -402,6 +432,34 @@ const stand=()=>{const c=city(),k=1/S.scale;G.city=c;
  for(let r=.01;r<6&&shore===null;r+=r<1?.01:.03)for(const w of ways){const p=add(middle,w,r);if(sea(p)>0&&land(p)<0){shore=r*S.scale;break;}}
  G.stands={slope:Math.atan(tilt)*180/Math.PI,low:Math.min(...feet),high:Math.max(...feet),shore,middle:over(middle)};};
 
+// ---- gravity's lines: they stand on the ground, away from gravity's pull, or along it where it pulls one off
+const LEVEL=.9,APART=40,LONG=27,PAD=2.6; // level ground has gravity this straight into it; the rest in points of the screen
+const leaning=(up,out)=>{const fit=dot(up,out);return {way:fit>0?up:up.map(v=>-v),kind:fit>LEVEL?2:fit>0?1:0};};
+const sizeOf=k=>BOX/8/2**k,FINEST=10,STEM=3; // places for lines come in sets, each half as far apart as the last; all sets up to STEM are found at once, the finer ones where one looks
+const stalks=()=>{ // of random places on the ground, first those far apart, then ever more between them
+ const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map()),cells:new Map(),roots:[],coarse:[]};
+ for(let k=0;k<=STEM;k++)for(const p of grounds())if(Math.abs(land(p))<.02)root(p,k,s.coarse);
+ const M=8*2**STEM;for(let x=0;x<M;x++)for(let y=0;y<M;y++)for(let z=0;z<M;z++){let any=false;for(let i=0;i<8&&!any;i++)any=G.skin[((2*x+(i&1))*N+2*y+(i>>1&1))*N+2*z+(i>>2)]>0;if(any)s.roots.push([x,y,z]);}};
+const keyOf=(x,y,z)=>(x*8193+y)*8193+z;
+const root=(p,k,into)=>{ // a line there, unless one is close already
+ const {sets}=G.stalks,near=.75*sizeOf(k);
+ for(let j=0;j<=k;j++){const s=sizeOf(j),[a,b]=[-near,near].map(e=>p.map(v=>Math.floor((v+HALF+e)/s)));for(let x=a[0];x<=b[0];x++)for(let y=a[1];y<=b[1];y++)for(let z=a[2];z<=b[2];z++)for(const q of sets[j].get(keyOf(x,y,z))||[])if((q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<near*near)return;}
+ const key=keyOf(...p.map(v=>Math.floor((v+HALF)/sizeOf(k)))),{way,kind}=leaning(unit(grad(phi,p,CELL/2)),unit(grad(land,p,CELL/4)).map(v=>-v)),line=[...p,sizeOf(k),...way,kind];
+ if(sets[k].has(key))sets[k].get(key).push(line);else sets[k].set(key,[line]);into.push(line);};
+const grown=(k,c)=>{ // the lines of one cell of a finer set, or nothing where it holds no ground
+ const {cells}=G.stalks,key=keyOf(...c)*16+k;let got=cells.get(key);if(got!==undefined)return got;
+ const s=sizeOf(k),low=c.map(v=>v*s-HALF),mid=onGround(low.map(v=>v+s/2));got=null;
+ if(Math.hypot(...mid.map((v,i)=>v-low[i]-s/2))<s){got=[];for(let n=0;n<3;n++){const p=onGround(low.map((v,i)=>v+s*mod((c[0]*.7549+c[1]*.5698+c[2]*.4302)*(i+1)*7.13+(n+1)*[.8191,.6711,.5498][i],1)));if(p.every((v,i)=>v>=low[i]&&v<low[i]+s)&&Math.abs(land(p))<.02)root(p,k,got);}}
+ cells.set(key,got);return got;};
+const growing=()=>{ // all lines the view may show; false while there are more to find
+ const {eye,f}=frame(),{coarse,roots}=G.stalks,H=gl.canvas.clientHeight,W=gl.canvas.clientWidth,point=2*TAN/H,open=Math.atan(TAN*Math.hypot(1,W/H)*1.08),out=[],view=[...eye,...f,H,W].join();if(!more&&view===G.stalks.view)return true;G.stalks.view=view;const until=performance.now()+clamp(spent*.6,10,200);let whole=true;
+ const inView=(p,r)=>{const d=add(p,eye,-1),deep=dot(d,f);if(deep<-r)return -1;const far=len(d);return far<2*r||Math.acos(clamp(deep/far,-1,1))-Math.asin(Math.min(1,r/far))<open?Math.max(deep-r,.01):-1;};
+ for(const l of coarse){const deep=inView(l,0);if(deep>0&&l[3]>.7*APART*point*deep)out.push(l);}
+ const visit=(k,c)=>{const s=sizeOf(k),deep=inView(c.map(v=>(v+.5)*s-HALF),s*.87);if(deep<0||sizeOf(k+1)<=.7*APART*point*deep)return;
+  for(let i=0;i<8;i++){const d=[2*c[0]+(i&1),2*c[1]+(i>>1&1),2*c[2]+(i>>2)];if(performance.now()>until&&!G.stalks.cells.has(keyOf(...d)*16+k+1)){whole=false;continue;}const got=grown(k+1,d);if(got){out.push(...got);if(k+1<FINEST)visit(k+1,d);}}};
+ const big=sizeOf(STEM),most=(sizeOf(STEM+1)/(.7*APART*point)/Math.cos(open)+big)**2;for(const c of roots){const x=(c[0]+.5)*big-HALF-eye[0],y=(c[1]+.5)*big-HALF-eye[1],z=(c[2]+.5)*big-HALF-eye[2];if(x*x+y*y+z*z<most&&x*f[0]+y*f[1]+z*f[2]>-big)visit(STEM,c);}
+ const data=new Float32Array(out.length*8);out.forEach((l,i)=>data.set(l,i*8));G.stalks.count=out.length;gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return whole;};
+
 // ---- the camera
 let cam={at:[0,0,0],dir:[0,0,1],dist:20,cut:0,up:null};
 const frame=()=>{const up=cam.up||(cam.up=upAt(cam.at)),f=cam.dir.map(v=>-v),r=unit(cross(f,up));return {eye:add(cam.at,cam.dir,cam.dist),f,r,u:cross(r,f)};};
@@ -423,7 +481,7 @@ const pick=(x,y)=>{const {eye,way,f}=ray(x,y);let t=(near??nearCut())/dot(way,f)
 const goes={all(){aim([0,0,0],[.55,-.62,.56],25,.6);},deep(){const p=G.deepest,up=upAt(p);let d=0;for(;d<6&&sea(add(p,up,d))>0;d+=.03);aim(add(p,up,d),null,8,0,.9);},city(){const c=G.city,up=c.way[2],to=c.watched&&add(c.watched,c.at,-1),back=to?unit(add(to,up,-dot(to,up))).map(v=>-v):unit(add(c.way[0].map(v=>v*.5),c.way[1],-.8)); // the water its citizens watch lies behind it
  aim(add(c.at,up,.3/S.scale),add(back,up,to?.3:.58),Math.max(2.3,.62/TAN*gl.canvas.clientHeight/gl.canvas.clientWidth)/S.scale,0,to?null:undefined); // all of the city, on narrow screens too
  while(land(frame().eye)>0&&cam.dist>.1)cam.dist*=.85;}};
-let trip=null;const travel=go=>{ // quickly to where `go` looks, nearing at an even pace, and over the land rather than through it
+let spent=0,more=false,trip=null;const travel=go=>{ // quickly to where `go` looks, nearing at an even pace, and over the land rather than through it
  const from={...cam};trip=null;go();const to=cam;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  trip={from,to,far:len(add(to.at,from.at,-1)),begun:performance.now()};cam={...from,cut:0};};
 const travelled=now=>{const {from,to,far,begun}=trip,x=clamp((now-begun)/1100,0,1),t=x*x*(3-2*x);if(x===1){cam=to;trip=null;return;}
@@ -439,14 +497,14 @@ const clearWay=(open=.7)=>{ // of many directions to look from, one with a free 
  cam.dir=best;};
 
 // ---- drawing
-const T={};let program,copier,U={},V={},low,full,moving=0,shown=0,strip=0,strips=6,sharp=0,ease=.5,lastTick=0,floats=false;
+const T={};let stalker,stalkData,stalkWay,plainWay,X={},program,copier,U={},V={},low,full,moving=0,shown=0,strip=0,strips=6,sharp=0,ease=.5,lastTick=0,floats=false;
 const load3=(name,n,data)=>{const t=T[name];gl.activeTexture(gl.TEXTURE0+t.unit);gl.bindTexture(gl.TEXTURE_3D,t.tex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
  const [a,b,c]=t.kind;if(t.made)gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,n,n,n,b,c,data);else{gl.texStorage3D(gl.TEXTURE_3D,1,a,n,n,n);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,n,n,n,b,c,data);const f=t.whole?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,f);t.made=true;}};
+const build=(id,corner=$("vertex").textContent)=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,corner],[gl.FRAGMENT_SHADER,$(id).textContent]]){const h=gl.createShader(k);gl.shaderSource(h,s.trim());gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name.replace("[0]","");u[n]=gl.getUniformLocation(p,n);}return [p,u];};
 const start=()=>{
  gl=$("view").getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"});if(!gl)return false;
- const build=(id)=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,"vertex"],[gl.FRAGMENT_SHADER,id]]){const h=gl.createShader(k);gl.shaderSource(h,$(s).textContent.trim());gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
-  const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name.replace("[0]","");u[n]=gl.getUniformLocation(p,n);}return [p,u];};
- [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(gl.createVertexArray());
+ [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(plainWay=gl.createVertexArray());
  floats=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const byte=[gl.R8,gl.RED,gl.UNSIGNED_BYTE],half=[gl.R16F,gl.RED,gl.FLOAT],pair=[gl.RG16UI,gl.RG_INTEGER,gl.UNSIGNED_SHORT];
  Object.entries({uFine:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
@@ -458,29 +516,36 @@ const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTextu
  gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,b.tex,0);};
 const hides=reach=>{const a=Object.values(WATER);if(reach>=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(reach>=a[i][0]){const k=Math.log(reach/a[i][0])/Math.log(a[i-1][0]/a[i][0]);return a[i][1]+(a[i-1][1]-a[i][1])*k;}return .85;};
 const tint=()=>{const c=COLORS[S.color];const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);const most=S.midday?.2126*v[0]+.7152*v[1]+.0722*v[2]:m;return v.map(x=>x/most);}; // the same lux in every color
-const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
- const {eye,f,r,u}=frame();gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);
- for(const k in T)gl.uniform1i(U[k],T[k].unit);
+const tell=(U,b,jitter)=>{ // the shader all it needs to know
+ const {eye,f,r,u}=frame();for(const k in T)gl.uniform1i(U[k],T[k].unit);
  const c=G.city;gl.uniform2f(U.uSize,b.w,b.h);gl.uniform2f(U.uJitter,...jitter);gl.uniform3fv(U.uEye,eye);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);gl.uniform3fv(U.uFwd,f);
  gl.uniform3fv(U.uTint,tint());gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
  gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,D.towers.length);
  gl.uniform4f(U.uRise,...(S.source==="rising"?[...D.rising.steps,D.against.rising*1e12,G.threshold*1e12]:[0,0,0,0]));gl.uniform3f(U.uSlant,...(slanted()?[...D.slant.steps,S.source==="along"?G.threshold:-G.threshold]:[0,0,0]));gl.uniform1f(U.uAngle,S.angle); // in units a phone's numbers hold
  gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,near??nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
- gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);
+ gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);};
+const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
+ gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);tell(U,b,jitter);
  if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
 const put=(b,part)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.useProgram(copier);gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.uniform1i(V.uFrom,15);gl.uniform1f(V.uPart,part);gl.uniform2f(V.uSize,gl.canvas.width,gl.canvas.height);gl.drawArrays(gl.TRIANGLES,0,3);};
+const stroke=()=>{ // gravity's lines, over the finished picture
+ if(!S.gravity)return;
+ if(!stalker){const all=$("fragment").textContent;[stalker,X]=build("stroke",all.slice(0,all.indexOf("void main(){"))+$("stalk").textContent.replace(/^.*\n/,""));stalks();stalkData=gl.createBuffer();gl.bindVertexArray(stalkWay=gl.createVertexArray());gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);
+  ["aFoot","aWay"].forEach((n,i)=>{const a=gl.getAttribLocation(stalker,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,4,gl.FLOAT,false,32,16*i);gl.vertexAttribDivisor(a,1);});}
+ more=!growing();if(more)wake(60);const c=gl.canvas;gl.useProgram(stalker);tell(X,{w:c.width,h:c.height},[0,0]);gl.uniform1f(X.uTall,c.clientHeight);gl.uniform1f(X.uApart,APART);gl.uniform1f(X.uLong,LONG);gl.uniform1f(X.uPad,PAD);
+ gl.bindVertexArray(stalkWay);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,10,G.stalks.count);gl.disable(gl.BLEND);gl.bindVertexArray(plainWay);};
 const SAMPLES=6,halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
 const wake=(ms=260)=>{moving=Math.max(moving,performance.now()+ms);sharp=0;strip=0;};
 const draw=now=>{requestAnimationFrame(draw);if(!gl||gl.isContextLost()||document.hidden)return;
  const c=gl.canvas,k=Math.min(devicePixelRatio||1,2,Math.sqrt(2.2e6/(innerWidth*innerHeight))),w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h;wake();}
- const dt=Math.min(now-lastTick,400);lastTick=now;
+ const dt=Math.min(now-lastTick,400);lastTick=now;spent=dt;
  if(held.size){trip=null;const h=k=>held.has(k)?1:0;fly(h("w")-h("s"),h("d")-h("a"),h("e")-h("q"),Math.min(dt,60)/1000);wake();}
  if(trip){travelled(performance.now());wake();}else if(settle())wake();if(easeCut(dt))wake();
- if(now<moving||!shown){if(shown&&dt<399)ease=clamp(ease*(dt>40?.93:dt<24?1.03:1),.22,.75);sized(low,Math.max(2,Math.round(w*ease)),Math.max(2,Math.round(h*ease)));paint(low,[0,0]);put(low,1);shown++;overlay();return;}
+ if(now<moving||!shown||more&&S.gravity){if(shown&&dt<399)ease=clamp(ease*(dt>40?.93:dt<24?1.03:1),.22,.75);sized(low,Math.max(2,Math.round(w*ease)),Math.max(2,Math.round(h*ease)));paint(low,[0,0]);put(low,1);stroke();shown++;overlay();return;}
  if(sharp>=(floats?SAMPLES:1))return;
  sized(full,w,h,floats);if(!strip&&!sharp){gl.bindFramebuffer(gl.FRAMEBUFFER,full.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);overlay();save();}
  if(dt>70&&strips<48)strips=Math.ceil(strips*1.5);const j=sharp?[halton(sharp,2)-.5,halton(sharp,3)-.5]:[0,0],at=i=>Math.round(h*Math.min(1,i/strips));
- paint(full,j,at(strip),at(strip+1),floats);strip++;if(strip>=strips){strip=0;sharp++;put(full,1/sharp);}};
+ paint(full,j,at(strip),at(strip+1),floats);strip++;if(strip>=strips){strip=0;sharp++;put(full,1/sharp);stroke();}};
 
 // ---- words
 const km=v=>v>=10?`${v.toFixed(0)} km`:v>=1?`${v.toFixed(1)} km`:`${Math.round(v*1000)} m`,pct=v=>`${v<.1?(100*v).toFixed(1):Math.round(100*v)}%`;
@@ -500,7 +565,7 @@ const told=()=>{const d=G.depth,rise=(S.level-USUAL.level)*G.rise*S.scale;
  say("source-told",{along:`Lit where matter slides along the ground, less steeply in or out than the angle below: 0° is flat along it, 90° straight through. Twice as fast is twice as bright: |v × n|, with v the velocity of matter and n the way straight out of the ground.`,through:"Brightest where matter moves fastest straight through the ground's surface, in or out: |v · n|, with v the velocity of matter and n the way straight out of the ground.",rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);{const v=S.midday?S.exposure:S.bright;say("bright-told",`${v.toFixed(v<1?2:1)} ×`);};say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
  const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
  say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
- for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):k==="cut"?"a little":"off");$("city-lit").setAttribute("aria-pressed",S.windows);scaleTold();};
+ for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):k==="cut"?"a little":"off");$("city-lit").setAttribute("aria-pressed",S.windows);$("gravity").setAttribute("aria-pressed",S.gravity);$("gravity-told").hidden=!S.gravity;scaleTold();};
 const lux=v=>(+(v*MIDDAY).toPrecision(2)).toLocaleString("en")+" lux";
 const middayTold=()=>{const s=G.seen;$("midday").setAttribute("aria-pressed",S.midday);say("bright-name",S.midday?"Exposure":"Brightness");
  say("midday-told",!S.midday?"":!s||!s.mean?"No ground glows, so there is nothing to make as bright as midday.":`All ground gives off ${MIDDAY.toLocaleString("en")} lux on average, what the midday sun brings to level ground on Earth. The ${pct(s.share)} that glows gives off ${lux(1/s.share)}, its brightest hundredth over ${lux(s.top)}.${S.own.length?" Your own lights come on top.":""} Exposure is how open the eye is, and changes no light.`);};
@@ -508,11 +573,11 @@ const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlid
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
  light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color],own:S.own},
- city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,
+ city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,gravity_lines:S.gravity,
  camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
  S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color])S.color=l.color;
- S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);
+ S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);S.gravity=s.gravity_lines===true;
  const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
 
@@ -536,7 +601,7 @@ const listen=()=>{
  for(const [id,at,text] of [["level",(1+toSlider(USUAL.level))/2,"today"],["share",Math.log(USUAL.share/.005)/Math.log(100),pct(USUAL.share)],["angle",USUAL.angle/90,`${USUAL.angle}°`]]){$(id+"-mark").style.left=`${at*100}%`;$(id+"-mark").textContent=text;}$("scale-mark").style.left=`${Math.log10(5)/2*100}%`;
  on("own-add","click",()=>pickTool("add","Tap the ground to add lights. Press Add again when done."));on("own-move","click",()=>S.own.length&&pickTool("move","Tap where your last light should go."));on("own-drop","click",()=>{S.own.pop();later("light");});
  on("city-put","click",()=>pickTool("city","Tap the ground to put the city there."));on("city-home","click",()=>{S.city=null;stand();told();travel(goes.city);controls();wake();});on("city-lit","click",()=>{S.windows=!S.windows;told();wake();});
- for(const k of ["all","deep","city"])on("go-"+k,"click",()=>{travel(goes[k]);controls();told();wake();});
+ on("gravity","click",()=>{S.gravity=!S.gravity;told();wake();});for(const k of ["all","deep","city"])on("go-"+k,"click",()=>{travel(goes[k]);controls();told();wake();});
  on("forget","click",()=>{S=fresh();fillSeas();measureSeas();lightUp();stand();trip=null;cam=S.camera;controls();told();wake();});
  on("copy","click",async e=>{save();const b=e.target;try{await navigator.clipboard.writeText($("settings").value);b.textContent="Copied";}catch{$("settings").focus();$("settings").select();b.textContent="Select and copy below";}setTimeout(()=>{b.textContent="Copy settings";},2500);});
  const tabs=["sea","light","city","scale","view"],open=n=>{for(const t of tabs){const o=t===n;$("sheet-"+t).hidden=!o;$("tab-"+t).setAttribute("aria-selected",o);}$("panel").classList.toggle("shut",!n);const tall=n&&innerWidth<800?$("panel").offsetHeight:0;$("fly").style.bottom=tall?`${tall+10}px`:"";$("stage").style.bottom=tall?`${tall-1}px`:"";if(gl)wake();};
@@ -552,7 +617,7 @@ const listen=()=>{
  const lift=e=>{if(!downs.delete(e.pointerId))return;span=0;if(from&&e.type==="pointerup"&&performance.now()-from[2]<500){const now=performance.now(),twice=now-lastTap[2]<350&&Math.hypot(e.clientX-lastTap[0],e.clientY-lastTap[1])<30;lastTap=[e.clientX,e.clientY,twice?0:now];tap(e.clientX,e.clientY,twice);}from=null;wake();};
  v.addEventListener("pointerup",lift);v.addEventListener("pointercancel",lift);v.addEventListener("contextmenu",e=>e.preventDefault());
  v.addEventListener("wheel",e=>{e.preventDefault();trip=null;cam.dist=clamp(cam.dist*Math.exp(clamp(e.deltaY,-120,120)*.0016),.08,60);wake();},{passive:false});
- v.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),t={arrowleft:[-.08,0],arrowright:[.08,0],arrowup:[0,.08],arrowdown:[0,-.08]}[k];if(t){trip=null;orbit(...t);wake();e.preventDefault();}else if("wasdqe".includes(k)&&!e.ctrlKey&&!e.metaKey){held.add(k);wake();}else if(k==="c"&&!e.ctrlKey&&!e.metaKey)$("go-city").click();else if(k==="+"||k==="-"){trip=null;cam.dist=clamp(cam.dist*(k==="+"?.85:1.18),.08,60);wake();}else if(k==="escape"&&tool)pickTool(tool);});
+ v.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),t={arrowleft:[-.08,0],arrowright:[.08,0],arrowup:[0,.08],arrowdown:[0,-.08]}[k];if(t){trip=null;orbit(...t);wake();e.preventDefault();}else if("wasdqe".includes(k)&&!e.ctrlKey&&!e.metaKey){held.add(k);wake();}else if(k==="c"&&!e.ctrlKey&&!e.metaKey)$("go-city").click();else if(k==="g"&&!e.ctrlKey&&!e.metaKey)$("gravity").click();else if(k==="+"||k==="-"){trip=null;cam.dist=clamp(cam.dist*(k==="+"?.85:1.18),.08,60);wake();}else if(k==="escape"&&tool)pickTool(tool);});
  addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));addEventListener("blur",()=>held.clear());
  for(const [id,k] of [["fly-on","w"],["fly-back","s"]]){on(id,"pointerdown",()=>{held.add(k);wake();});for(const w of ["pointerup","pointercancel","pointerleave"])on(id,w,()=>held.delete(k));on(id,"keydown",e=>{if(e.key===" "||e.key==="Enter")held.add(k);});on(id,"keyup",()=>held.delete(k));on(id,"contextmenu",e=>e.preventDefault());}
  v.addEventListener("webglcontextlost",e=>{e.preventDefault();fail("The graphics stopped. Reload the page to go on, your settings are kept.");});};
@@ -583,7 +648,7 @@ const run=async kept=>{
   if(!start()){fail("This page needs WebGL2 to draw in 3D, and this browser doesn't offer it. A recent Chrome, Safari or Firefox does.");return;}
   fillSeas();stand();lightUp();cam=S.camera;
   listen();controls();told();$("wait").hidden=true;wake();requestAnimationFrame(draw);
-  window.allsides={get S(){return S;},get G(){return G;},get D(){return D;},get near(){return near;},get cam(){return cam;},set cam(c){cam=c;wake();},pick,settings,absolute,relative,goes,wake,done:()=>sharp>=SAMPLES,sharp:()=>sharp,land,sea,upAt};
+  window.allsides={get S(){return S;},get G(){return G;},get D(){return D;},get near(){return near;},get cam(){return cam;},set cam(c){cam=c;wake();},pick,settings,absolute,relative,goes,wake,done:()=>sharp>=SAMPLES,sharp:()=>sharp,land,sea,upAt,grounds,stalks:()=>G.stalks};
  }catch(e){console.error(e);fail(e.message&&e.message.length<120?e.message:"The page couldn't draw the land on this device.");}
 };
 const hot=window.claude?.hot;hot?.snapshot?.(()=>D&&G.depth?settings():{});

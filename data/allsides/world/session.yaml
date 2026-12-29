@@ -4342,11 +4342,21 @@ anhes_check_in_175:
     value: 'anhes''s check-in 175: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_176:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
 - event:
     duration: 0.1767
     start_time: 746.6934
 - object:
     type: event
+- pending_resolution:
+    answers: '["I rest my hands on the edge of the table and let the bread-talk run
+      on. My cord keeps its slack; I watch the table itself for a moment \u2014 the
+      joins Instes spoke of, the pegs working in the wood \u2014 and wait."]'
+    is_checkpoint: false
+    time: 746.8701
 - description:
     time: 746.6934
     value: 'anhes''s check-in 176: anhes takes in the surroundings and may act.'
@@ -17816,6 +17826,15 @@ human_body:
     stiffness: 50000.0
 instes:
 - speech:
+    duration: 9.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 746.7638
+    text: A weighted beam is a good gauge. I'll want the crumb's worth too — bread
+      that weighs heavy and breaks like dust isn't a gift, it's a favour owed. When
+      Dolris has her number, I'll take my slice.
+    thread: main
+    type: chat
+- speech:
     duration: 3.3333
     heard_by: anhes owzek dolris player world_soul
     start_time: 711.568
@@ -21835,6 +21854,16 @@ instes_check_in_182:
 - event:
     duration: 0.2489
     start_time: 746.5149
+- outcome:
+    progress: complete
+    value: 'World 746.7638 s: Instes sits back and sets the trowel flat on the cloth
+      beside her cup. Says in the main thread (proximity text chat, 20 m): "A weighted
+      beam is a good gauge. I''ll want the crumb''s worth too — bread that weighs
+      heavy and breaks like dust isn''t a gift, it''s a favour owed. When Dolris has
+      her number, I''ll take my slice." Everyone nearby gets it at once.'
+- event_state:
+    time: 746.7638000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21847,9 +21876,6 @@ instes_check_in_182:
 - description:
     time: 746.5148999999999
     value: 'instes''s check-in 182: instes takes in the surroundings and may act.'
-- event_state:
-    time: 746.5148999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_19:
 - object:
@@ -42024,6 +42050,7 @@ simulation_clock:
 - world_clock: 724.0662
 - world_clock: 722.7031
 - world_clock: 746.4531
+- world_clock: 746.8701
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 727.2847

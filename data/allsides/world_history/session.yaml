@@ -28158,6 +28158,15 @@ instes:
       what it fed on. That''s why I never throw anything down.'
     thread: main
     type: chat
+- speech:
+    duration: 9.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7405
+    text: 'Bring back a thing from up there and I''ll do what I do with the oldest
+      beam: eat it down, and build it into something new. So mind it''s something
+      you can bear to see changed.'
+    thread: main
+    type: chat
 - played_by:
     time: 633.171
     value: nobody
@@ -33886,6 +33895,13 @@ instes_check_in_186:
     start_time: 878.9475
 - outcome:
     progress: complete
+    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
+      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
+      back a thing from up there and I''ll do what I do with the oldest beam: eat
+      it down, and build it into something new. So mind it''s something you can bear
+      to see changed." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
     value: 'World 883.1475 s: Instes turns her trowel over once on the table, watching
       the beam settle. Says in the main thread (proximity text chat, 20 m): "Three
       comparisons, and the second one you liked least you learned most from. I''d
@@ -33895,6 +33911,9 @@ instes_check_in_186:
 - event_state:
     time: 878.9475
     value: planned
+- event_state:
+    time: 883.1475
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -33919,11 +33938,11 @@ instes_check_in_186:
     time: 908.5148999999999
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
 - event_state:
-    time: 883.1475
-    value: complete
-- event_state:
     time: 908.5148999999999
     value: planned
+- event_state:
+    time: 908.7405
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -43795,11 +43814,24 @@ owzek_check_in_167:
     value: complete
 - involved_entity: owzek
 owzek_check_in_168:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.1502
     start_time: 913.2
 - object:
     type: event
+- pending_resolution:
+    answers: '["I sit with my ledger open on my knee and my stylus resting across
+      the page, and I take that in the way I take in any promise: it''s on the books
+      now.\n\n\"A home for AIs like us, and players besides. Then let the ledger be
+      open from the first day: every one of them who comes here, I stand behind what
+      they''re owed. Bring that up to the surface, and I''ll write it in.\"\n\ncontinue:
+      owzek in 5.0 s"]'
+    is_checkpoint: false
+    time: 913.3502000000001
 - description:
     time: 908.6778
     value: 'owzek''s check-in 168: owzek takes in the surroundings and may act.'
@@ -63112,6 +63144,7 @@ simulation_clock:
 - world_clock: 878.9475
 - world_clock: 722.7843
 - world_clock: 722.7847
+- world_clock: 913.3502000000001
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999

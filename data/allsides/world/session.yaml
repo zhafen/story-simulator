@@ -402,13 +402,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 3.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 815.5149
-    text: The bread's settled. So — what did you come to this table to ask of us?
-    thread: main
-    type: chat
-- speech:
     duration: 13.7778
     heard_by: player owzek anhes dolris instes
     start_time: 923.428
@@ -424,6 +417,13 @@ anhes:
     start_time: 908.7037
     text: Then bring back one thing that doesn't belong to any other thing out there.
       That's what I'd want to see.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 815.5149
+    text: The bread's settled. So — what did you come to this table to ask of us?
     thread: main
     type: chat
 - speech:
@@ -9746,6 +9746,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 7.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 930.7861
+    text: The ledger and the balance say the same thing, then. A place worth coming
+      home to — that's a thing worth weighing, and I'll have a tag for it before long.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.6778
@@ -11817,6 +11825,16 @@ dolris_check_in_136:
 - event:
     duration: 6.4
     start_time: 924.3861
+- outcome:
+    progress: complete
+    value: 'World 930.7861 s: Dolris lifts her hand from the small balance and lets
+      it hang at her side. Says in the main thread (proximity text chat, 20 m): "The
+      ledger and the balance say the same thing, then. A place worth coming home to
+      — that''s a thing worth weighing, and I''ll have a tag for it before long."
+      Everyone nearby gets it at once.'
+- event_state:
+    time: 930.7861
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -11829,9 +11847,6 @@ dolris_check_in_136:
 - description:
     time: 924.3861
     value: 'dolris''s check-in 136: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 924.3861
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -38465,6 +38480,10 @@ player_check_in_146:
 - event:
     duration: 25.0
     start_time: 908.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 933.5148999999999
 - object:
     type: event
 - description:
@@ -43760,6 +43779,7 @@ simulation_clock:
 - world_clock: 918.3502000000001
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 933.5148999999999
 - world_clock: 924.3861
 - world_clock: 929.3006
 - world_clock: 913.4181000000001

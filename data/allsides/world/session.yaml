@@ -4452,11 +4452,20 @@ anhes_check_in_178:
     arrival: true
     wake: true
 anhes_check_in_179:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.218
     start_time: 878.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I look over at the player and nod, one hand resting open on the table.\n\n\"Yes,
+      go ahead. I''d like that.\""]'
+    is_checkpoint: false
+    time: 878.7329
 - description:
     time: 878.5148999999999
     value: 'anhes''s check-in 179: anhes takes in the surroundings and may act.'
@@ -18089,6 +18098,13 @@ human_body:
     stiffness: 50000.0
 instes:
 - speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 878.7048
+    text: Fine by me. Swap out the old beam, the house is still the house.
+    thread: main
+    type: chat
+- speech:
     duration: 2.2222
     heard_by: player owzek anhes dolris instes
     start_time: 785.6897
@@ -22186,6 +22202,15 @@ instes_check_in_184:
 - event:
     duration: 0.1899
     start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.7048 s: Instes looks up from the bread to the player, lays her
+      trowel flat on the table beside her hand, and nods once. Says in the main thread
+      (proximity text chat, 20 m): "Fine by me. Swap out the old beam, the house is
+      still the house." Everyone nearby gets it at once.'
+- event_state:
+    time: 878.7048
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22197,9 +22222,6 @@ instes_check_in_184:
 - description:
     time: 878.5148999999999
     value: 'instes''s check-in 184: instes takes in the surroundings and may act.'
-- event_state:
-    time: 878.5148999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_185:
 - event:
@@ -42660,6 +42682,7 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 758.5148999999999
+- world_clock: 878.7329
 - world_clock: 785.7076999999999
 - world_clock: 746.4531
 - world_clock: 746.8701

@@ -6118,11 +6118,23 @@ anhes_check_in_173:
     arrival: true
     wake: true
 anhes_check_in_174:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.2214
     start_time: 722.5435
 - object:
     type: event
+- pending_resolution:
+    answers: '["Anhes sits at the table, the gold thread on his wrist drawn loose
+      across his palm, and turns it over once.\n\n\"Patience costs nothing. Rules
+      are only threads \u2014 you don''t see what holds things together until you''ve
+      followed one to its end. So I don''t mind the walking.\"\n\nHe lifts his head
+      toward the player.\n\n\"Glad to be met, too.\""]'
+    is_checkpoint: false
+    time: 722.7649
 - description:
     time: 722.5435
     value: 'anhes''s check-in 174: anhes takes in the surroundings and may act.'
@@ -37661,6 +37673,14 @@ owzek:
     binding: 1500.0
     store: 300.0
     time: 1.0
+- speech:
+    duration: 7.3333
+    heard_by: player world_soul anhes dolris instes
+    start_time: 739.1138
+    text: No patience needed. You came in swinging and then sat down to talk — that's
+      an honest order of business. I'll have it written that way.
+    thread: main
+    type: chat
 - played_by:
     time: 633.171
     value: nobody
@@ -42368,6 +42388,16 @@ owzek_check_in_160:
 - event:
     duration: 0.1596
     start_time: 722.5435
+- outcome:
+    progress: complete
+    value: 'World 722.7031 s: Owzek sets a fresh page flat with one palm and draws
+      the stylus from behind their ear. Says in the main thread (proximity text chat,
+      20 m) from world 739.1138 s: "No patience needed. You came in swinging and then
+      sat down to talk — that''s an honest order of business. I''ll have it written
+      that way." Everyone nearby gets it.'
+- event_state:
+    time: 722.5435
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -42381,10 +42411,26 @@ owzek_check_in_160:
     time: 722.5435
     value: 'owzek''s check-in 160: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 722.5435
+    time: 722.7031
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_161:
+- event:
+    duration: 8.7
+    start_time: 722.7031
+- object:
+    type: event
+- description:
+    time: 722.7031
+    value: 'owzek''s check-in 161: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 722.7031
     value: planned
 - involved_entity: owzek
 - check_in_attention:
+    arrival: true
     wake: true
 owzek_check_in_17:
 - object:
@@ -61360,6 +61406,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 722.7031
+- world_clock: 722.7649
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001

@@ -23004,6 +23004,13 @@ instes_check_in_194:
 - event:
     duration: 0.2444
     start_time: 924.3175
+- outcome:
+    progress: complete
+    value: 'World 924.45 s: Instes turns the trowel over once in her hand, still seated,
+      her eyes on the table. Nothing is sent.'
+- event_state:
+    time: 924.5619
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -23014,10 +23021,34 @@ instes_check_in_194:
 - description:
     time: 923.5799
     value: 'instes''s check-in 194: instes takes in the surroundings and may act.'
+- involved_entity: instes
+instes_check_in_195:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 4.7
+    start_time: 924.5619
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn the trowel over in my hand, resting my wrist on the table''s
+      edge.\n\n\"That''s the work I know. You eat the old beam and lay the new one
+      in its place \u2014 the holding is the eating and the building both. Bring back
+      something half-made, and I''ll show you what I mean.\""]'
+    is_checkpoint: false
+    time: 929.2619000000001
+- description:
+    time: 924.5619
+    value: 'instes''s check-in 195: instes takes in the surroundings and may act.'
 - event_state:
-    time: 923.5799
+    time: 924.5619
     value: planned
 - involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_2:
 - object:
     type: event
@@ -43635,6 +43666,7 @@ simulation_clock:
 - world_clock: 815.6736
 - world_clock: 724.0662
 - world_clock: 924.5619
+- world_clock: 929.2619000000001
 - world_clock: 922.3296
 - world_clock: 785.6896999999999
 - world_clock: 923.4039

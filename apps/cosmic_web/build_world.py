@@ -1,0 +1,246 @@
+"""Build the page where Allsides' scale, sea, light and city can be changed and looked at in 3D.
+
+    python apps/cosmic_web/build_world.py SNAPSHOT_DIR OCEAN_DIR OUT_DIR
+
+OCEAN_DIR is what ocean.py wrote its ocean and town to. Heat and speed are measured there the first time, which takes a few minutes.
+Writes index.html and land.json, which is served beside it. Lengths are in Mpc/h, one of which is build.SCALE km.
+Everything is moved so that the deepest place of the sea is in the middle: the box repeats, so any place can be.
+
+Components
+----------
+- how: How can the land, the sea, the light and the city be played with?
+- how_parent: story_sim_world_explorer
+"""
+from __future__ import annotations
+
+import base64
+import gzip
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.ndimage import distance_transform_edt, label
+from scipy.spatial import cKDTree
+from skimage.morphology import reconstruction
+from skimage.segmentation import watershed
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "scripts")]
+import build as b  # noqa: E402
+
+GRID = 256  # cells across the box for the land; height, heat and speed get half as many
+BAND = 0.5  # how far from the surface, in the logarithm of the density, the land is told apart
+PATCH, PATCH_GRID = 4.0, 128  # Mpc/h across the finer land around Shore city, and its cells
+MEASURED = 24_000  # places on the ground, every piece of it equally likely, on which the page measures depths and shares
+POND = 200  # cells: smaller waters are left out, as in render.still
+SEEDS = {"few": 3636, "middle": 1}  # the draws of spots in the pictures of the new Shore city
+PRESETS = {"few": 0.10, "middle": 0.18}  # how far each kind reaches, as in render.SPOTS
+
+
+def packed(values: np.ndarray, across: tuple[int, ...] = ()) -> str:
+    """A field of whole numbers, as differences between neighbours along the axes in `across`, its bytes sorted by weight, compressed.
+
+    Components
+    ----------
+    - how: How does a big field of numbers get small?
+    """
+    for axis in across:
+        values = np.diff(values, axis=axis, prepend=np.zeros_like(np.take(values, [0], axis)))
+    raw = values.ravel().view("u1").reshape(-1, values.itemsize).T
+    return base64.b64encode(gzip.compress(raw.tobytes(), 9, mtime=0)).decode()
+
+
+def unpacked(text: str, kind: str, shape: tuple[int, ...], across: tuple[int, ...] = ()) -> np.ndarray:
+    """What `packed` was given. The page does the same in its own way.
+
+    Components
+    ----------
+    - how: How is it known that nothing gets lost in packing?
+    """
+    raw = np.frombuffer(gzip.decompress(base64.b64decode(text)), "u1").reshape(np.dtype(kind).itemsize, -1).T
+    values = np.ascontiguousarray(raw).view(kind).reshape(shape)
+    for axis in reversed(across):
+        values = np.cumsum(values, axis=axis, dtype=kind)
+    return values
+
+
+def steps(values: np.ndarray, count: int) -> tuple[np.ndarray, list[float]]:
+    """Numbers as whole steps from 0 to `count`, and the first number and the size of a step.
+
+    Components
+    ----------
+    - how: How exactly is a height or a temperature kept?
+    """
+    low, size = float(values.min()), float(values.max() - values.min()) / count
+    return np.round((values - low) / size).astype("u2" if count > 255 else "u1"), [low, size]
+
+
+def halved(field: np.ndarray, how=np.mean) -> np.ndarray:
+    """A field on half as many cells each way.
+
+    Components
+    ----------
+    - how: How are fields without fine detail made coarser?
+    """
+    n = len(field) // 2
+    return how(field.reshape(n, 2, n, 2, n, 2), axis=(1, 3, 5))
+
+
+def seas(high: np.ndarray, free: np.ndarray, water: np.ndarray, pond: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Which sea's water each cell would get if seas rose, how high it must stand to get there, each sea's level now, and the lowest pass between any two.
+
+    `high` is the potential of gravity, `free` where there is no ground, `water` where there is water now. The box repeats. Sea 0 is the largest.
+    Water reaches a place once its level is above the highest point of the lowest way there.
+
+    Components
+    ----------
+    - how: Where does the water go when a sea rises?
+    """
+    names, count = label(water & free)
+    parent = np.arange(count + 1)
+
+    def root(a: int) -> int:
+        while parent[a] != a:
+            a = parent[a]
+        return a
+
+    for axis in range(3):
+        first, last = np.take(names, 0, axis), np.take(names, -1, axis)
+        both = (first > 0) & (last > 0)
+        for one, other in set(zip(first[both].tolist(), last[both].tolist())):
+            parent[root(one)] = root(other)
+    names = np.array([root(a) for a in range(count + 1)])[names]
+    sizes = np.bincount(names.ravel())
+    sizes[0] = 0
+    kept = [n for n in np.argsort(-sizes) if sizes[n] >= pond][:250]
+    levels = np.array([np.percentile(high[names == n], 97) for n in kept])
+    marks = np.zeros(high.shape, "i4")
+    for k, n in enumerate(kept):
+        marks[names == n] = k + 1
+    pad = len(high) // 4
+    around = lambda v: np.pad(v, pad, mode="wrap")
+    walled = np.where(free, high, high.max() + 1)
+    middle = (slice(pad, -pad),) * 3
+    begin = np.where(marks > 0, walled, walled.max())
+    pour = reconstruction(around(begin), around(walled), method="erosion")[middle]
+    whose = watershed(around(walled), around(marks), mask=around(free))[middle]
+    known = (whose > 0) & free
+    at = tuple(distance_transform_edt(~known, return_distances=False, return_indices=True))  # into the ground, so that the sea meets it cleanly
+    behind = np.maximum(pour - walled, 0)[at]
+    whose = whose[at] - 1
+    passes = np.full((len(kept),) * 2, np.inf)
+    for axis in range(3):
+        there = [np.roll(v, -1, axis) for v in (whose, pour, free)]
+        edge = free & there[2] & (whose != there[0])
+        low = np.maximum(pour, there[1])[edge]
+        np.minimum.at(passes, (whose[edge], there[0][edge]), low)
+        np.minimum.at(passes, (there[0][edge], whose[edge]), low)
+    return whose, behind, levels, passes
+
+
+def told(town: np.ndarray, way: np.ndarray, middle: np.ndarray, box: float) -> dict:
+    """Shore city's place from the middle of the page's box, and its own directions: east, north and up.
+
+    Components
+    ----------
+    - how: How does the page know where Shore city stands?
+    """
+    return {"at": ((town - middle + box / 2) % box - box / 2).round(5).tolist(), "way": np.asarray(way).round(5).tolist()}
+
+
+def spots(field: np.ndarray, box: float, middle: np.ndarray) -> list[list[float]]:
+    """The cream spots of the pictures: place from the middle, reach, and brightness against the brightest kind.
+
+    Both kinds give off the same light in all, as in render.py.
+
+    Components
+    ----------
+    - how: Which spots does the page begin with?
+    """
+    import render
+    from skimage.measure import marching_cubes
+
+    ground = marching_cubes(np.log(np.pad(field, (0, 1), mode="wrap") / b.SURFACE), 0)[:2]
+    a, c, d = (ground[0][ground[1][:, k]] for k in range(3))
+    upto = np.cumsum(np.linalg.norm(np.cross(c - a, d - a), axis=1) / 2, dtype="f8")
+    found, sent = {}, {}
+    for kind, seed in SEEDS.items():
+        found[kind] = render.scattered(ground, upto, box / len(field), render.SPOTS[kind][0], seed)[0][:: len(SEEDS)]
+        sent[kind] = len(found[kind]) * PRESETS[kind] ** 2
+    most = max(1 / v for v in sent.values())
+    return [[*((p - middle + box / 2) % box - box / 2).round(4).tolist(), PRESETS[kind], round(1 / sent[kind] / most, 5)] for kind in found for p in found[kind]]
+
+
+def buildings(seed: int = 7) -> list[list[float]]:
+    """The towers of render.towers: how far each stands from the middle of the city, how wide it is from its middle, and how tall, in km.
+
+    Components
+    ----------
+    - how: How does the page's city get the same towers as the pictures?
+    """
+    import render
+
+    walls = render.towers(lambda x, y: 0.0, seed)[0].reshape(-1, 8, 3)
+    return [[*w[:, :2].mean(axis=0).round(4).tolist(), round(float(np.ptp(w[:, 0]) / 2), 4), round(float(w[:, 2].max()), 4)] for w in walls]
+
+
+def main(directory: str, ocean_dir: str, out: str) -> None:
+    """Put everything the page needs into one file beside it.
+
+    Components
+    ----------
+    - how: How are land, sea, light and city put together for the page?
+    """
+    import ocean
+
+    field, pull, area, aligned, box = land = ocean.setting(directory, ocean_dir)
+    kept, settled, high = np.load(f"{ocean_dir}/water.npz"), np.load(f"{ocean_dir}/settled_{ocean.AMOUNT[2]}.npy"), ocean.heights(field, box)
+    cells = np.argwhere((area > 0) & (aligned > 0.1))
+    deep = ocean.depths(settled, land, starts=(cells + 0.5) * box / GRID)[0]
+    deepest = cells[deep.argmax()]
+    cell = deepest // 2 * 2  # even, so that coarser cells stay whole
+    middle = cell * box / GRID
+    print(f"deepest {deep.max() * b.SCALE:.1f} km, at {middle.round(3)}")
+    moved = lambda v: np.roll(v, tuple(GRID // 2 - cell), (0, 1, 2))
+    logs = np.log(np.maximum(field, 1e-6) / b.SURFACE)
+    coarse_high, free = halved(moved(high)), halved(moved(logs), np.min) < 0
+    whose, behind, levels, passes = seas(coarse_high, free, halved(moved(settled)) > 0.5, POND // 8)
+    levels[0] = float(kept["level"])
+    print(f"{len(levels)} seas, the largest at {levels[0]:.3f}")
+    towns, ways = kept["towns"], kept["ways"]
+    points = b.load(Path(directory))[0]
+    reach = cKDTree(points, boxsize=box).query(points, k=[b.NEIGHBOURS], workers=-1)[0][:, 0]
+    b.ZOOM_GRID = PATCH_GRID
+    finer = np.log(np.maximum(b.zoomed(points, reach, box, towns[0], PATCH), 1e-6) / b.SURFACE)
+    near = lambda v: np.round(np.clip(v, -BAND, BAND) / BAND * 127 + 128).astype("u1")
+    data = {"box": box, "scale": b.SCALE, "middle": middle.tolist(), "deepest": ((deepest + 0.5 - cell) * box / GRID).tolist(), "grid": GRID, "land": packed(near(moved(logs)))}
+    kinds = {"high": coarse_high}
+    for kind in ("heat", "speed"):
+        path = Path(ocean_dir) / f"{kind}.npy"
+        if not path.exists():
+            import render
+
+            np.save(path, render.averaged(directory, kind, box, GRID).astype("f4"))
+        kinds[kind] = halved(moved(np.log(np.load(path))))
+    for kind, values in kinds.items():
+        whole, how = steps(values, 65535 if kind == "high" else 127)
+        data[kind] = {"steps": how, "data": packed(whole, (0, 0, 1) if kind == "high" else (2,))}
+    whole, how = steps(np.minimum(behind, 4), 255)
+    data |= {"whose": packed(whose.astype("u1")), "behind": {"steps": how, "data": packed(whole)}, "levels": levels.round(5).tolist(),
+             "passes": [[i, j, round(float(passes[i, j]), 5)] for i in range(len(levels)) for j in range(i) if np.isfinite(passes[i, j])]}
+    data |= {"patch": {"at": told(towns[0], ways[0], middle, box)["at"], "across": PATCH, "grid": PATCH_GRID, "land": packed(near(finer))}}
+    upto = area.ravel().cumsum(dtype="f8")
+    chosen = (upto / upto[-1]).searchsorted(np.random.default_rng(0).random(MEASURED), side="right")
+    where = (np.stack(np.unravel_index(chosen, area.shape), 1) + GRID // 2 - cell) % GRID
+    data |= {"ground": {"area": round(float(area.sum()), 1), "at": packed(where.astype("u1")), "level": packed(np.round(np.where(aligned > 0.1, aligned, 0).ravel()[chosen] * 255).astype("u1"))}}
+    data |= {"city": told(towns[0], ways[0], middle, box), "towers": buildings(), "spots": spots(field, box, middle)}
+    Path(out).mkdir(parents=True, exist_ok=True)
+    (Path(out) / "land.json").write_text(json.dumps(data))
+    shutil.copy(HERE / "world.html", Path(out) / "index.html")
+    print({k: round(len(json.dumps(v)) / 1e6, 2) for k, v in data.items() if len(json.dumps(v)) > 1e4}, "MB")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])

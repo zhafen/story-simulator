@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allsides explorer</title>
+<meta name="claude:search" content="A 3D view of the land, sea, light and city of Allsides, centred on its deepest sea. Change the scale, the sea level, how murky the water is, where the light comes from and where the city stands, and copy the settings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--space:#05070c;--sheet:#0c1219f2;--ink:#f1eadb;--soft:#b3ab99;--line:#38403f;--cream:#e7d5b3;--sea:#6fb8ae}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--space);color:var(--ink);font:400 16px/1.4 Jost,"Century Gothic",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+button,select,textarea,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#131b23;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--cream);color:#191510;border-color:var(--cream)}
+:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+#facts{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));right:14px;pointer-events:none;text-shadow:0 1px 5px #000,0 0 2px #000}
+h1{font-size:18px;font-weight:600;margin:0}
+#facts p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+#pin{position:fixed;left:0;top:0;pointer-events:none;font-size:14px;text-shadow:0 1px 4px #000,0 0 2px #000;white-space:nowrap}
+#pin::before{content:"";display:block;width:9px;height:9px;margin:-5px 0 0 -5px;border:2px solid #ffd9a0;border-radius:50%}
+#pin span{position:absolute;left:9px;top:-15px}
+#panel{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs{display:flex}
+#tabs button{flex:1;min-width:0;padding:0 2px;border:0;border-radius:0;background:none;font-weight:500;min-height:48px}
+#tabs button[aria-selected=true]{color:var(--cream);box-shadow:inset 0 3px var(--cream)}
+.sheet{padding:12px 16px 14px;max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain}
+.sheet>*+*{margin-top:12px}
+label,.name{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+output{font-weight:400;font-variant-numeric:tabular-nums;text-align:right}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--cream);touch-action:pan-y}
+.marks{position:relative;height:18px;margin:-8px 8px 0;font-size:13px;color:var(--soft)}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.told{margin-bottom:0;font-size:15px;font-variant-numeric:tabular-nums}
+.note{margin-bottom:0;font-size:14px;color:var(--soft)}
+.color{width:44px;padding:0;border-radius:50%;background:var(--c)}
+.color[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--space),0 0 0 5px var(--ink)}
+select{width:100%;min-height:44px;background:#131b23;border:1px solid var(--line);border-radius:6px;padding:0 10px;font-size:16px}
+textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line);border-radius:6px;padding:8px;font:16px/1.35 ui-monospace,Menlo,monospace;resize:vertical}
+#fly{position:fixed;right:max(12px,env(safe-area-inset-right));display:grid;gap:8px;bottom:calc(64px + env(safe-area-inset-bottom))}
+#fly button{width:48px;height:48px;padding:0;background:#0c1219cc;touch-action:none;-webkit-user-select:none;user-select:none}
+#hint{position:fixed;left:50%;transform:translateX(-50%);top:84px;background:var(--cream);color:#191510;border-radius:6px;padding:8px 14px;font-weight:500;max-width:calc(100% - 28px);width:max-content}
+#wait{position:fixed;inset:0;display:grid;place-content:center;gap:10px;padding:24px;text-align:center;background:var(--space)}
+#wait progress{width:min(280px,70vw);accent-color:var(--cream)}
+#wait p{margin:0;max-width:36em}
+@media (min-width:800px){
+ #panel{left:auto;top:0;width:344px;border-top:0;border-left:1px solid var(--line);display:flex;flex-direction:column}
+ #panel.shut{top:auto;border-left:0;border-top:0;background:none}
+ #panel.shut #tabs{background:var(--sheet)}
+ #stage{right:344px}
+ .sheet{max-height:none;flex:1;padding:16px 20px}
+ #fly{right:360px;bottom:16px}
+ #hint{left:calc(50% - 172px);top:20px}
+ #facts{right:360px}
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="view" tabindex="0" aria-label="3D view of Allsides. Drag to turn, scroll or pinch to zoom, W A S D to fly."></canvas></div>
+<div id="pin" hidden><span>Shore city</span></div>
+<div id="facts"><h1>Allsides</h1><p id="fact-view"></p><p id="fact-sea"></p></div>
+<div id="hint" role="status" hidden></div>
+<div id="fly" role="group" aria-label="Fly">
+ <button id="fly-on" aria-label="Hold to fly forward">▲</button>
+ <button id="fly-back" aria-label="Hold to fly back">▼</button>
+</div>
+<section id="panel" aria-label="Controls">
+ <div id="tabs" role="tablist">
+  <button role="tab" id="tab-sea" aria-controls="sheet-sea" aria-selected="false">Sea</button>
+  <button role="tab" id="tab-light" aria-controls="sheet-light" aria-selected="false">Light</button>
+  <button role="tab" id="tab-city" aria-controls="sheet-city" aria-selected="false">City</button>
+  <button role="tab" id="tab-scale" aria-controls="sheet-scale" aria-selected="false">Scale</button>
+  <button role="tab" id="tab-view" aria-controls="sheet-view" aria-selected="false">View</button>
+ </div>
+ <div class="sheet" id="sheet-sea" role="tabpanel" aria-labelledby="tab-sea" hidden>
+  <div><label for="level">Sea level <output id="level-told"></output></label>
+  <input type="range" id="level" min="-1" max="1" step="0.005" value="0">
+  <div class="marks"><span style="left:50%">today</span></div></div>
+  <p class="told" id="sea-told"></p>
+  <div><label for="murk">Light reaches <output id="murk-told"></output></label>
+  <input type="range" id="murk" min="-1.2" max="1.3" step="0.005" value="-0.155">
+  <div class="marks" id="murk-marks"></div></div>
+  <div class="row" id="murk-row"></div>
+  <p class="note">This sets the level, and the amount of water follows. Every sea in the box rises or falls by the same step in gravity's potential, so each stays level. A sea that rises over a pass spills into the lower one.</p>
+ </div>
+ <div class="sheet" id="sheet-light" role="tabpanel" aria-labelledby="tab-light" hidden>
+  <div><label for="source">Light comes from</label>
+  <select id="source"><option value="spots">Cream spots, scattered</option><option value="heat">Hot places</option><option value="speed">Fast places</option><option value="strong">Strong gravity</option><option value="weak">Weak gravity</option><option value="none">Only my own lights</option></select></div>
+  <div id="share-box"><label for="share">Ground that glows <output id="share-told"></output></label>
+  <input type="range" id="share" min="0" max="1" step="0.005">
+  <div class="marks"><span id="share-mark">5%</span></div></div>
+  <div><label for="bright">Brightness <output id="bright-told"></output></label>
+  <input type="range" id="bright" min="-1.5" max="1.5" step="0.01" value="0"></div>
+  <div class="name">Color <output id="color-told"></output></div>
+  <div class="row" id="colors"></div>
+  <div class="name">My own lights <output id="own-told"></output></div>
+  <div class="row"><button id="own-add" aria-pressed="false">Add</button><button id="own-move" aria-pressed="false">Move last</button><button id="own-drop">Remove last</button></div>
+  <div><label for="reach">Width of my lights <output id="reach-told"></output></label>
+  <input type="range" id="reach" min="-1.3" max="0.5" step="0.01" value="-0.3"></div>
+ </div>
+ <div class="sheet" id="sheet-city" role="tabpanel" aria-labelledby="tab-city" hidden>
+  <div class="row"><button id="city-put" aria-pressed="false">Place on the ground</button><button id="city-home">Back to Shore city</button><button id="city-lit" aria-pressed="true">Lit windows</button></div>
+  <p class="told" id="city-told"></p>
+ </div>
+ <div class="sheet" id="sheet-scale" role="tabpanel" aria-labelledby="tab-scale" hidden>
+  <div><label for="scale">One unit is <output id="scale-told"></output></label>
+  <input type="range" id="scale" min="0" max="2" step="0.005">
+  <div class="marks"><span id="scale-mark">5 km</span></div></div>
+  <p class="told" id="scale-facts"></p>
+  <p class="note">A unit is 1 Mpc/h of the simulation, and the box is 25 units wide. The towers keep their height in meters, so they shrink against the land as the scale grows.</p>
+ </div>
+ <div class="sheet" id="sheet-view" role="tabpanel" aria-labelledby="tab-view" hidden>
+  <div class="row"><button id="go-all">Whole box</button><button id="go-deep">Deepest sea</button><button id="go-city">City</button></div>
+  <div><label for="cut">Cut away what's in front <output id="cut-told"></output></label>
+  <input type="range" id="cut" min="0" max="1" step="0.01"></div>
+  <div><label for="fill">Faint light everywhere <output id="fill-told"></output></label>
+  <input type="range" id="fill" min="0" max="1" step="0.01"></div>
+  <div class="row"><button id="copy">Copy settings</button><button id="forget">Reset everything</button></div>
+  <textarea id="settings" readonly aria-label="Settings, to paste to Claude"></textarea>
+  <p class="note">Drag to turn, pinch or scroll to zoom, two fingers or right-drag to move. Double-tap goes to a place. Up is away from gravity where you look. Light on the land is approximate: it doesn't cast shadows.</p>
+ </div>
+</section>
+<div id="wait"><h1>Allsides</h1><p id="wait-told" role="status">Loading the land</p><progress id="wait-bar" max="1" value="0"></progress></div>
+
+<script id="vertex" type="x-shader/x-vertex">#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0.,1.);}
+</script>
+<script id="fragment" type="x-shader/x-fragment">#version 300 es
+precision highp float;precision highp int;precision highp sampler3D;precision highp usampler3D;precision highp sampler2D;
+uniform sampler3D uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
+uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt;uniform mat3 uCityWay;
+uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
+uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross;
+out vec4 o;
+const float BOX=25.,HALF=12.5,CELL=BOX/128.;
+const vec3 STOPPED=vec3(1.9,1.05,.9),THROWN=vec3(.25,.74,.80),PANE=vec3(1.9,.87,.23);
+vec3 at(vec3 p){return (p/BOX+.5).zyx;}
+float edge(vec3 p){vec3 q=abs(p-uPatchAt)/uPatchAcross;return 1.-smoothstep(.40,.48,max(q.x,max(q.y,q.z)));}
+float land(vec3 p){float v=texture(uLand,at(p)).r,w=edge(p);if(w>0.)v=mix(v,texture(uPatch,((p-uPatchAt)/uPatchAcross+.5).zyx).r,w);return v*2.-1.00392;}
+float sea(vec3 p){return texture(uSea,at(p)).r;}
+float glow(vec3 p){return texture(uLight,at(p)).r;}
+vec3 slope(vec3 p,float e){vec2 h=vec2(e,0);return vec3(land(p+h.xyy)-land(p-h.xyy),land(p+h.yxy)-land(p-h.yxy),land(p+h.yyx)-land(p-h.yyx));}
+vec3 seaslope(vec3 p){vec2 h=vec2(CELL,0);return vec3(sea(p+h.xyy)-sea(p-h.xyy),sea(p+h.yxy)-sea(p-h.yxy),sea(p+h.yyx)-sea(p-h.yyx));}
+vec3 lightslope(vec3 p){vec2 h=vec2(CELL,0);return vec3(glow(p+h.xyy)-glow(p-h.xyy),glow(p+h.yxy)-glow(p-h.yxy),glow(p+h.yyx)-glow(p-h.yyx));}
+float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 stone(vec3 p,float pixel){ // limestone: pale beds, bent, with fine veins; what is smaller than a pixel is left out
+ float bend=noise(p*1.7)+.5*noise(p*4.1+7.),beds=bend*9.+noise(p*vec3(3,9,5))*2.;
+ float a=.5+.5*sin(beds*3.),b=.5+.5*sin(beds*11.+noise(p*13.)*3.);
+ float near=1.-smoothstep(.02,.09,pixel),grain=noise(p*60.)*(1.-smoothstep(.004,.02,pixel));
+ return mix(vec3(.60,.51,.39),vec3(.80,.73,.61),.35+.35*a+.22*(b-.5)*near+.2*grain-.1*near)*(1.-.10*noise(p*5.3));}
+vec3 spots(vec3 p){uvec2 n=texture(uNear,at(p)).rg;float g=0.;
+ for(int k=0;k<2;k++){uint i=k==0?n.r:n.g;if(i==0u)continue;ivec2 c=ivec2(int(i-1u)%128,int(i-1u)/128*2);
+  vec4 s=texelFetch(uSpots,c,0);float d=length(p-s.xyz)/s.w;if(d<1.)g+=texelFetch(uSpots,c+ivec2(0,1),0).r*pow(1.-d*d,2.);}
+ return uTint*min(g*uLit*2.4,3.);}
+vec3 windows(vec3 p){vec3 q=(p-uCityAt)*uCityWay*uScale;float r=length(q);return PANE*uWindows*(.34*exp(-r*r/.16)+.02/(.3+r*r*r));}
+vec3 lit(vec3 p,vec3 n,float open){ // light from the glowing ground, most from where there is more of it
+ vec3 q=p+n*CELL*.8,s=lightslope(q);float l=glow(q),way=dot(n,s/max(length(s),1e-6));
+ return uTint*uLit*l*(.42+.58*max(way*.75+.25,0.))*mix(.45,1.,open)+uFill*(.6+.4*dot(n,normalize(uUp*.7+uRight*.3-uFwd*.6)))*vec3(1.,.94,.85)*open;}
+vec3 ground(vec3 p,vec3 rd,float t,bool cut){
+ float pixel=t*uTan*2./uSize.y,e=mix(.055,.022,edge(p));vec3 n=cut?-uFwd:-normalize(slope(p,max(e,pixel))+1e-6);
+ float open=clamp(texture(uFar,at(p+n*CELL*4.)).r*32./4.,0.,1.);vec3 s=stone(p,pixel);
+ if(cut)return s*vec3(.34,.30,.27)*(uFill*1.6+uTint*uLit*glow(p)*.12);
+ float g=texture(uGlow,at(p)).r;
+ return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+uTint*uShow*max(g,0.)*(.7+.6*s.g);}
+vec3 sky(vec3 d){vec3 c=floor(d*190.);float h=hash(c+3.);return vec3(.004,.006,.010)+(h>.9975?vec3(.5,.55,.6)*(h-.9975)*160.*(1.-smoothstep(.1,.5,length(fract(d*190.)-.5))):vec3(0));}
+vec2 slab(vec3 a,vec3 d,vec3 lo,vec3 hi){vec3 x=(lo-a)/d,y=(hi-a)/d,m=min(x,y),M=max(x,y);return vec2(max(m.x,max(m.y,m.z)),min(M.x,min(M.y,M.z)));}
+float city(vec3 a,vec3 d,out vec3 q,out vec3 n,out int which){ // in km from the middle of the city, along east, north and up
+ which=-1;float best=1e9;vec2 all=slab(a,d,vec3(-.6,-.6,-1.6),vec3(.6,.6,1.8));if(all.x>all.y||all.y<0.)return best;
+ for(int i=0;i<uCount;i++){vec4 w=uTowers[i];vec2 h=slab(a,d,vec3(w.xy-w.z,uFeet[i]-.05),vec3(w.xy+w.z,uFeet[i]+w.w));if(h.x<h.y&&h.x>0.&&h.x<best){best=h.x;which=i;}}
+ if(which>=0){q=a+d*best;vec4 w=uTowers[which];vec3 c=(q-vec3(w.xy,uFeet[which]+w.w*.5-.025))/vec3(w.z,w.z,w.w*.5+.025),b=abs(c);n=b.x>b.y&&b.x>b.z?vec3(sign(c.x),0,0):b.y>b.z?vec3(0,sign(c.y),0):vec3(0,0,sign(c.z));}
+ return best;}
+vec3 tower(vec3 p,vec3 q,vec3 n,int i,float t){
+ vec4 w=uTowers[i];float up=q.z-uFeet[i],pixel=t*uTan*2./uSize.y*uScale;vec3 N=uCityWay*n;
+ vec3 c=vec3(.66,.57,.44)*(lit(p,N,.9)*mix(.55,1.,clamp(up/w.w,0.,1.))+PANE*uWindows*.16*exp(-up/.12));
+ if(n.z<.5){float side=(abs(n.x)>.5?q.y-w.y:q.x-w.x)/w.z*.5+.5;vec2 g=vec2(side*5.,up/.012),f=fract(g),k=floor(g);
+  float on=step(.55,hash(vec3(k,float(i)*7.+n.x*3.+n.y*5.+40.)))*step(.2,f.x)*step(f.x,.8)*step(f.y,.5)*step(1.,g.y)*step(up,w.w-.008);
+  c+=PANE*uWindows*1.5*mix(on,.135,smoothstep(.004,.012,pixel));}
+ return c;}
+vec3 tone(vec3 c){c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+void main(){
+ vec2 s=(gl_FragCoord.xy+uJitter)/uSize*2.-1.;vec3 rd=normalize(uFwd+uTan*(s.x*uSize.x/uSize.y*uRight+s.y*uUp)),ro=uEye;
+ vec3 safe=rd+vec3(equal(rd,vec3(0)))*1e-6;vec2 box=slab(ro,safe,vec3(-HALF+.01),vec3(HALF-.01));
+ float slant=dot(rd,uFwd),t=max(max(box.x,0.),uNearCut/slant),end=box.y;vec3 col=vec3(0),pass=vec3(1);
+ if(t>=end){o=vec4(tone(sky(rd)),1);return;}
+ vec3 q,cn;int which;float tc=city((ro-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,cn,which);if(tc<t)tc=1e9;
+ float begin=t;vec3 p=ro+rd*t;bool wet=sea(p)>0.,done=false;vec3 absorb=STOPPED/uReach*uScale;float mean=1.1/uReach*uScale;
+ if(land(p)>0.&&begin>0.01){col=ground(p,rd,t,true);if(wet)col*=vec3(.5,.75,.8);o=vec4(tone(col),1);return;}
+ t+=.02*hash(vec3(gl_FragCoord.xy,uSeed));float last=t,before=0.;bool lost=true;
+ for(int i=0;i<230;i++){
+  p=ro+rd*t;
+  float l=land(p),w=sea(p);bool last_one=t>=min(tc,end);
+  if(l>0.){float a=last,b=t;for(int k=0;k<6;k++){float m=(a+b)*.5;if(land(ro+rd*m)>0.)b=m;else a=m;}
+   t=b;p=ro+rd*b;done=true;if(!wet||t-last<1e-4)break;}
+  if(wet){vec3 now=pass*exp(-absorb*(t-last));vec3 mid=ro+rd*(t+last)*.5;float under=texture(uSeaFar,at(mid)).r*32.*CELL;
+   col+=(pass-now)*THROWN*(uTint*uLit*glow(mid)*exp(-under*mean*.25)*.55+uFill*.5*exp(-under*mean*.2));pass=now;if(max(pass.r,max(pass.g,pass.b))<.012){done=false;tc=1e9;pass=vec3(0);lost=false;break;}}
+  if(done||last_one){lost=false;break;}
+  if((w>0.)!=wet){float a=last,b=t;for(int k=0;k<6;k++){float m=(a+b)*.5;if((sea(ro+rd*m)>0.)!=wet)b=m;else a=m;}
+   vec3 h=ro+rd*b,n=-normalize(seaslope(h)+1e-6);if(!wet){
+    float pixel=b*uTan*2./uSize.y;vec3 r=h*26.;n=normalize(n+(vec3(noise(r),noise(r+9.),noise(r+21.))-.5)*.05*(1.-smoothstep(.005,.05,pixel)));
+    float c=max(dot(n,-rd),0.),f=.03+.97*pow(1.-c,5.);vec3 back=reflect(rd,n),seen=vec3(0);
+    for(int k=0;k<5;k++){float d=.25*pow(1.9,float(k));vec3 z=h+back*d;if(land(z)>0.){seen=vec3(.66,.58,.46)*(uTint*uLit*glow(z)*1.1+uFill*.7);break;}seen=max(seen,uTint*uLit*glow(z)*.22);}
+    col+=pass*(f*seen+(1.-f)*uHide*THROWN*(uTint*uLit*glow(h+n*.1)*.42+uFill*.42*(.6+.4*c)));pass*=(1.-f)*(1.-uHide);}
+   else pass*=.9;
+   wet=!wet;last=b;t=b+.012;continue;}
+  float rock=texture(uFar,at(p)).r*32.-1.9,shore=(texture(uSeaFar,at(p)).r*32.-3.6)*CELL,rate=i>0?abs(w-before)/max(t-last,1e-4):9.;
+  shore=max(shore,abs(w)/max(rate*1.7,3.));before=w; // over open sea, the potential itself tells how far the surface is at least
+  float free=min(rock,shore/CELL);
+  float fine=mix(.046,.024,edge(p))+.005*t,ds=max(fine,free*CELL);if(wet)ds=min(ds,max(fine,uReach/uScale*.7));
+  last=t;t+=ds;t=min(t,min(tc,end)+1e-4);
+ }
+ if(max(pass.r,max(pass.g,pass.b))>.0){
+  if(done)col+=pass*ground(p,rd,t,false);
+  else if(t>=tc-1e-3)col+=pass*tower(ro+rd*tc,q,cn,which,tc);
+  else if(lost||t>=end-1e-3)col+=pass*(wet?THROWN*uFill*.1:sky(rd));}
+ float air=0.,far=min(t,end)-begin;for(int k=0;k<6;k++){float m=begin+far*(float(k)+.5)/6.;air+=glow(ro+rd*m);}
+ col+=uTint*uLit*air/6.*min(far,8.)*.006;
+ o=vec4(tone(col),1);}
+</script>
+<script id="copier" type="x-shader/x-fragment">#version 300 es
+precision highp float;uniform sampler2D uFrom;uniform vec2 uSize;uniform float uPart;out vec4 o;
+void main(){vec2 p=gl_FragCoord.xy/uSize,z=p-.5;o=vec4(texture(uFrom,p).rgb*uPart*(1.-.35*dot(z,z)),1);}
+</script>
+<script>
+{
+"use strict";
+const $=id=>document.getElementById(id),BOX=25,HALF=12.5,N=128,M=64,CELL=BOX/N;
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mod=(x,n)=>((x%n)+n)%n;
+const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=cross(axis,v);return v.map((x,i)=>x*c+w[i]*s+axis[i]*k);};
+const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
+const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
+const fresh=()=>({scale:5,level:0,reach:.7,source:"spots",share:.05,bright:1,color:"Cream",own:[],city:null,windows:true,fill:.32,camera:null});
+let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
+
+// ---- the data
+const unpack=async(text,kind,shape,across=[])=>{
+ const bytes=Uint8Array.from(atob(text),c=>c.charCodeAt(0)),raw=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+ const size=kind.BYTES_PER_ELEMENT,n=raw.length/size,out=new kind(n);for(let k=0;k<size;k++)for(let i=0,o=n*k;i<n;i++)out[i]|=raw[o+i]<<(8*k);
+ const step=[shape[1]*shape[2],shape[2],1];
+ for(const a of [...across].reverse()){const s=step[a],wrap=s*shape[a];for(let i=0;i<n;i++)if(i%wrap>=s)out[i]+=out[i-s];}
+ return out;};
+const tri=(f,n,x,y,z)=>{ // a field between its cells; x y z in cells, the box repeats
+ const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),a=x-i,b=y-j,c=z-k,m=n-1,i0=(i&m)*n*n,i1=((i+1)&m)*n*n,j0=(j&m)*n,j1=((j+1)&m)*n,k0=k&m,k1=(k+1)&m;
+ return (1-a)*((1-b)*((1-c)*f[i0+j0+k0]+c*f[i0+j0+k1])+b*((1-c)*f[i0+j1+k0]+c*f[i0+j1+k1]))+a*((1-b)*((1-c)*f[i1+j0+k0]+c*f[i1+j0+k1])+b*((1-c)*f[i1+j1+k0]+c*f[i1+j1+k1]));};
+const field=(f,n,p)=>tri(f,n,(p[0]/BOX+.5)*n-.5,(p[1]/BOX+.5)*n-.5,(p[2]/BOX+.5)*n-.5);
+const land=p=>{let v=field(G.land,256,p);const a=D.patch.at,q=[0,1,2].map(i=>(p[i]-a[i])/D.patch.across),e=Math.max(...q.map(Math.abs));
+ if(e<.48){let w=clamp((.48-e)/.08,0,1);w=w*w*(3-2*w);const n=D.patch.grid;v+=w*(tri(G.patch,n,(q[0]+.5)*n-.5,(q[1]+.5)*n-.5,(q[2]+.5)*n-.5)-v);}
+ return (v-128)/127;};
+const sea=p=>field(G.sea,N,p),phi=p=>field(G.phi,N,p);
+const grad=(f,p,e)=>[0,1,2].map(i=>{const a=[...p],b=[...p];a[i]+=e;b[i]-=e;return (f(a)-f(b))/(2*e);});
+const upAt=p=>unit(grad(phi,p,CELL));
+const absolute=p=>p.map((x,i)=>+mod(x+D.middle[i],BOX).toFixed(4)),relative=p=>p.map((x,i)=>mod(x-D.middle[i]+HALF,BOX)-HALF);
+
+// squared distance to the nearest marked cell, the box repeating (Felzenszwalb and Huttenlocher, one axis after another)
+const distances=(mark,n)=>{const f=new Float32Array(n*n*n);for(let i=0;i<f.length;i++)f[i]=mark[i]?0:1e6;const m=2*n,g=new Float64Array(m),v=new Int32Array(m),z=new Float64Array(m+1);
+ for(const s of [1,n,n*n])for(let b=0;b<f.length;b++){if(Math.floor(b/s)%n)continue;
+  for(let i=0;i<m;i++)g[i]=f[b+((i+n/2)%n)*s];let k=0;v[0]=0;z[0]=-1e9;z[1]=1e9;
+  for(let q=1;q<m;q++){let x;while((x=((g[q]+q*q)-(g[v[k]]+v[k]*v[k]))/(2*q-2*v[k]))<=z[k])k--;k++;v[k]=q;z[k]=x;z[k+1]=1e9;}
+  k=0;for(let q=n/2;q<n+n/2;q++){while(z[k+1]<q)k++;f[b+((q+n/2)%n)*s]=(q-v[k])**2+g[v[k]];}}
+ return f;};
+
+// ---- the seas
+const bySlider=s=>s<0?-14*s*s:9*s*s,toSlider=v=>v<0?-Math.sqrt(-v/14):Math.sqrt(v/9);
+const levelsAt=shift=>{const l=D.levels.map(v=>v+shift);if(!shift)return l;
+ for(let again=0;again<l.length;again++){let moved=false;for(const [i,j,p] of G.passes)for(const [a,b] of [[i,j],[j,i]]){const most=Math.max(p,l[b]);if(l[a]>most+1e-6){l[a]=most;moved=true;}}if(!moved)break;}
+ return l;};
+const fillSeas=()=>{
+ const l=G.levels=levelsAt(S.level),f=G.sea;let cells=0;
+ for(let i=0;i<f.length;i++){const u=l[G.whose[i]]-G.phi[i],b=G.behind[i];const v=b>.02&&u<b?Math.min(u,u-b):u;f[i]=v>4?4:v<-4?-4:v;if(v>0)cells+=G.open[i];}
+ G.volume=cells*CELL**3;
+ const mark=G.mark;mark.fill(0);for(let x=0;x<M;x++)for(let y=0;y<M;y++)for(let z=0;z<M;z++){let lo=9,hi=-9,o=0;
+  for(let k=0;k<8;k++){const i=((2*x+(k&1))*N+2*y+(k>>1&1))*N+2*z+(k>>2),v=f[i];if(v<lo)lo=v;if(v>hi)hi=v;o+=G.open[i];}
+  if(!o)continue;const i=(2*x*N+2*y)*N+2*z,q=[f[((2*x+2)%N*N+2*y)*N+2*z],f[(2*x*N+(2*y+2)%N)*N+2*z],f[(2*x*N+2*y)*N+(2*z+2)%N]];
+  lo=Math.min(lo,...q);hi=Math.max(hi,...q);if(lo<=0&&hi>0)mark[(x*M+y)*M+z]=1;}
+ const d=distances(mark,M);for(let i=0;i<d.length;i++)G.seaFar[i]=Math.min(255,Math.sqrt(d[i])*2*8);
+ if(gl){load3("uSea",N,G.sea);load3("uSeaFar",M,G.seaFar);}};
+const measureSeas=()=>{ // up against gravity from places on the ground to the surface
+ let all=0,wet=0,sum=0,most=0,where=null;const step=CELL/4;
+ for(let n=0;n<G.places.length;n++){const w=n<G.level.length?G.level[n]:1e-9;if(!w)continue;all+=w;let p=G.places[n];if(sea(p)<=0)continue;let d=0;
+  for(let k=0;k<420;k++){if(sea(p)<=0||land(p)*.5>.35)break;p=add(p,upAt(p),step);d+=step;}
+  if(d>0){wet+=w;sum+=w*d;if(d>most){most=d;where=G.places[n];}}}
+ G.depth={mean:wet?sum/wet:0,most,share:all?wet/all:0,where};};
+
+// ---- the light
+const measureOf=kind=>kind==="heat"?G.heat:kind==="speed"?G.speed:G.pull;
+const threshold=()=>{const kind=S.source,f=measureOf(kind),v=Float32Array.from(G.places,p=>field(f,N,p)).sort(),high=kind!=="weak";
+ return {at:v[clamp(Math.round((high?1-S.share:S.share)*v.length),0,v.length-1)],sign:high?1:-1,values:v};};
+const allSpots=()=>[...(S.source==="spots"?D.spots:[]),...S.own.map(s=>[...relative(s.at),s.reach_km/S.scale,1.6])];
+const lightUp=()=>{
+ const flux=new Float32Array(N**3),named=["heat","speed","strong","weak"].includes(S.source),power=D.spots.reduce((s,p)=>s+Math.PI/3*p[3]**2*p[4],0);
+ G.show=0;const g=G.glow;
+ if(named){const t=threshold(),f=measureOf(S.source);let sum=0,lit=0;for(const v of t.values){const x=(v-t.at)*t.sign;if(x>0){sum+=x;lit++;}}
+  const mean=sum/t.values.length,k=power/(mean*D.ground.area);G.show=lit?.75/(sum/lit):0;G.threshold=t.at;
+  for(let i=0;i<f.length;i++){const v=(f[i]-t.at)*t.sign;g[i]=v>4?4:v<-4?-4:v;if(v>0&&G.skin[i])flux[i]=v*G.skin[i]*k;}
+ }else g.fill(-1);
+ const spots=allSpots();G.lights=spots;
+ const near=G.near,rows=Math.max(1,Math.ceil(spots.length/128)),table=new Float32Array(128*rows*2*4),best=new Map();near.fill(0);
+ spots.forEach((s,n)=>{const c=Math.floor(n/128)*2*128+n%128;table.set([s[0],s[1],s[2],s[3]],c*4);table[(c+128)*4]=s[4];
+  const at=[0,1,2].map(i=>(s[i]/BOX+.5)*N),r=s[3]/CELL+.9;
+  for(let x=Math.floor(at[0]-r);x<=at[0]+r;x++)for(let y=Math.floor(at[1]-r);y<=at[1]+r;y++)for(let z=Math.floor(at[2]-r);z<=at[2]+r;z++){
+   const i=(mod(x,N)*N+mod(y,N))*N+mod(z,N);if(!near[2*i])near[2*i]=n+1;else if(!near[2*i+1])near[2*i+1]=n+1;else if(n>=spots.length-S.own.length)near[2*i]=n+1;}
+  const out=add(s,upAt(s),CELL),c2=out.map(v=>mod(Math.floor((v/BOX+.5)*N),N));flux[(c2[0]*N+c2[1])*N+c2[2]]+=Math.PI/3*s[3]**2*s[4];});
+ // each piece of glowing ground lights what is around it, less by the square of the distance: blurs of ever more width, each half as strong
+ const soft=(f,n)=>{let a=f,b=new Float32Array(f.length);for(const s of [1,n,n*n]){for(let i=0;i<a.length;i++){const k=Math.floor(i/s)%n;b[i]=.5*a[i]+.25*(a[k?i-s:i+(n-1)*s]+a[k<n-1?i+s:i-(n-1)*s]);}[a,b]=[b,a===f?new Float32Array(f.length):a];}return a;};
+ const levels=[];let f=flux,n=N;while(n>=8){levels.push([f,n]);const h=n/2,c=new Float32Array(h**3);for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0,i=(x*n+y)*n,o=((x>>1)*h+(y>>1))*h;z<n;z++)c[o+(z>>1)]+=f[i+z];f=c;n=h;}
+ let sum=null;for(const [v,m] of levels.reverse()){const cell=BOX/m,b=soft(v,m);for(let i=0;i<b.length;i++)b[i]*=.9/cell**2;
+  if(sum){const h=m/2;const up=new Float32Array(m**3);for(let x=0;x<m;x++)for(let y=0;y<m;y++)for(let z=0;z<m;z++)up[(x*m+y)*m+z]=sum[((x>>1)*h+(y>>1))*h+(z>>1)];const s=soft(up,m);for(let i=0;i<b.length;i++)b[i]+=s[i];}sum=b;}
+ for(let i=0;i<sum.length;i++)G.light[i]=48*sum[i];
+ if(gl){load3("uGlow",N,g);load3("uNear",N,near);load3("uLight",N,G.light);const u=T.uSpots;gl.activeTexture(gl.TEXTURE0+u.unit);gl.bindTexture(gl.TEXTURE_2D,u.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,128,rows*2,0,gl.RGBA,gl.FLOAT,table);}};
+
+// ---- the city
+const cityWay=(p,east)=>{const up=upAt(p);let e=east||cross(Math.abs(up[2])<.9?[0,0,1]:[0,1,0],up);e=unit(add(e,up,-dot(e,up)));return [e,cross(up,e),up];};
+const city=()=>S.city?{at:relative(S.city.at),way:S.city.way}:D.city;
+const onto=(p,up,most=1)=>{ // the ground straight above or below a place
+ const step=.02;if(land(p)>0){for(let d=0;d<most;d+=step)if(land(add(p,up,d))<=0)return add(p,up,d-step/2);}else for(let d=0;d<most;d+=step)if(land(add(p,up,-d))>0)return add(p,up,-d+step/2);return null;};
+const stand=()=>{const c=city(),k=1/S.scale;G.city=c;
+ G.feet=D.towers.map(t=>{const p=add(add(c.at,c.way[0],t[0]*k),c.way[1],t[1]*k),q=onto(p,c.way[2],1.5*k+.05);return q?dot(add(q,c.at,-1),c.way[2])*S.scale:0;});
+ const middle=onto(c.at,c.way[2],.5)||c.at,n=unit(grad(land,middle,Math.max(.03,.25*k)).map(v=>-v));
+ const over=p=>{const i=[0,1,2].map(a=>mod(Math.floor((p[a]/BOX+.5)*N),N)),l=G.levels[G.whose[(i[0]*N+i[1])*N+i[2]]];return (phi(p)-l)/len(grad(phi,p,CELL))*S.scale*1000;};
+ const feet=D.towers.map((t,i)=>over(add(add(add(c.at,c.way[0],t[0]*k),c.way[1],t[1]*k),c.way[2],G.feet[i]*k)));
+ let shore=null;const ways=[];for(let i=0;i<900;i++){const y=1-2*(i+.5)/900,r=Math.sqrt(1-y*y),a=i*2.399963;ways.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
+ for(let r=.01;r<6&&shore===null;r+=r<1?.01:.03)for(const w of ways){const p=add(middle,w,r);if(sea(p)>0&&land(p)<0){shore=r*S.scale;break;}}
+ G.stands={slope:Math.acos(clamp(dot(n,c.way[2]),-1,1))*180/Math.PI,low:Math.min(...feet),high:Math.max(...feet),shore,middle:over(middle)};};
+
+// ---- the camera
+let cam={at:[0,0,0],dir:[0,0,1],dist:20,cut:0,up:null};
+const frame=()=>{const up=cam.up||(cam.up=upAt(cam.at)),f=cam.dir.map(v=>-v),r=unit(cross(f,up));return {eye:add(cam.at,cam.dir,cam.dist),f,r,u:cross(r,f)};};
+const settle=()=>{const now=upAt(cam.at),old=cam.up||now,c=clamp(dot(old,now),-1,1);if(c<.99999){let axis=cross(old,now);axis=len(axis)<1e-6?frame().r:unit(axis);const a=Math.min(Math.acos(c),.12);cam.up=unit(turn(old,axis,a));cam.dir=unit(turn(cam.dir,axis,a));return Math.acos(c)>.12;}cam.up=now;return false;};
+const orbit=(x,y)=>{const up=cam.up;cam.dir=unit(turn(cam.dir,up,-x));const lift=Math.asin(clamp(dot(cam.dir,up),-1,1)),to=clamp(lift+y,-1.45,1.5),r=unit(cross(up,cam.dir));cam.dir=unit(turn(cam.dir,r,lift-to));};
+const slide=(x,y)=>{const {r,u}=frame(),k=2*cam.dist*TAN/gl.canvas.clientHeight;cam.at=add(add(cam.at,r,-x*k),u,y*k).map(v=>clamp(v,-HALF,HALF));};
+const fly=(way,side,rise,dt)=>{const {f,r,eye}=frame(),k=dt*clamp(cam.dist,.15,6)*.7,d=add(add(f.map(v=>v*way*k),r,side*k),cam.up,rise*k);if(land(add(eye,d,2))>0&&land(eye)<=0&&!cam.cut)return;cam.at=add(cam.at,d).map(v=>clamp(v,-HALF,HALF));};
+const TAN=Math.tan(25*Math.PI/180);
+const ray=(x,y)=>{const {eye,f,r,u}=frame(),b=$("view").getBoundingClientRect(),a=b.width/b.height;return {eye,way:unit(add(add(f,r,TAN*a*((x-b.left)/b.width*2-1)),u,TAN*(1-(y-b.top)/b.height*2))),f};};
+const nearCut=()=>{let c=cam.cut*cam.dist;if(!cam.cut){const {eye,f}=frame();if(eye.every(v=>Math.abs(v)<HALF)&&land(eye)>0)for(let d=0;d<cam.dist;d+=.03)if(land(add(eye,f,d))<=0){c=d+.05;break;}}return c;};
+const pick=(x,y)=>{const {eye,way,f}=ray(x,y);let t=nearCut()/dot(way,f);
+ for(let i=0;i<3;i++){const a=(-HALF-eye[i])/way[i],b=(HALF-eye[i])/way[i];t=Math.max(t,Math.min(a,b)+.01);}
+ if(land(add(eye,way,t))>0)return null;for(;t<60;){const p=add(eye,way,t);if(p.some((v,i)=>Math.abs(v)>HALF&&v*way[i]>0))return null;if(land(p)>0){let a=t-.04,b=t;for(let k=0;k<8;k++){const m=(a+b)/2;if(land(add(eye,way,m))>0)b=m;else a=m;}return add(eye,way,b);}t+=.03+.004*t;}return null;};
+const goes={all(){aim([0,0,0],[.55,-.62,.56],25,.6);},deep(){const p=G.deepest,up=upAt(p);let d=0;for(;d<6&&sea(add(p,up,d))>0;d+=.03);aim(add(p,up,d),null,8,0,.9);},city(){const c=G.city;aim(add(c.at,c.way[2],.12/S.scale),add(add(c.way[0].map(v=>v*.5),c.way[1],-.8),c.way[2],.55),2.3/S.scale,0);}};
+const aim=(at,dir,dist,cut,lift)=>{cam={at,dir:[0,0,1],dist,cut,up:upAt(at)};if(!dir){const c=add(G.city.at,at,-1),side=unit(add(c,cam.up,-dot(c,cam.up)));dir=add(side.map(v=>-v),cam.up,lift);}cam.dir=unit(dir);if(!cam.cut)clearWay();};
+const clearWay=(open=.7)=>{ // of many directions to look from, one with a free view that shows the most sea
+ const start=[...cam.dir],flat=unit(add(start,cam.up,-dot(start,cam.up)));let best=start,most=-1e9;
+ for(let i=0;i<24;i++)for(const lift of [.35,.6,1,1.8]){cam.dir=unit(add(turn(flat,cam.up,i*Math.PI/12),cam.up,lift));const {eye,f,r,u}=frame(),step=cam.dist/50;
+  let free=0,score=0;for(let t=cam.dist-step;t>cam.dist*.06;t-=step)if(land(add(eye,f,t))<0)free++;else break;if(land(eye)>0)score-=20;
+  for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const w=unit(add(add(f,r,a*.14),u,b*.18));for(let t=step;t<cam.dist*1.7;t+=step*1.5){const p=add(eye,w,t);if(sea(p)>0&&land(p)<0){score+=1;break;}if(land(p)>0){score-=t<cam.dist*.5?1:0;break;}}}
+  score+=free*open-Math.min(i,24-i)*.25;if(score>most){most=score;best=cam.dir;}}
+ cam.dir=best;};
+
+// ---- drawing
+const T={};let program,copier,U={},V={},low,full,moving=0,shown=0,strip=0,strips=6,sharp=0,ease=.5,lastTick=0,floats=false;
+const load3=(name,n,data)=>{const t=T[name];gl.activeTexture(gl.TEXTURE0+t.unit);gl.bindTexture(gl.TEXTURE_3D,t.tex);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+ const [a,b,c]=t.kind;if(t.made)gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,n,n,n,b,c,data);else{gl.texStorage3D(gl.TEXTURE_3D,1,a,n,n,n);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,n,n,n,b,c,data);const f=t.whole?gl.NEAREST:gl.LINEAR;gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,f);t.made=true;}};
+const start=()=>{
+ gl=$("view").getContext("webgl2",{alpha:false,antialias:false,powerPreference:"high-performance"});if(!gl)return false;
+ const build=(id)=>{const p=gl.createProgram();for(const [k,s] of [[gl.VERTEX_SHADER,"vertex"],[gl.FRAGMENT_SHADER,id]]){const h=gl.createShader(k);gl.shaderSource(h,$(s).textContent.trim());gl.compileShader(h);gl.attachShader(p,h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+  const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name.replace("[0]","");u[n]=gl.getUniformLocation(p,n);}return [p,u];};
+ [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(gl.createVertexArray());
+ floats=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
+ const byte=[gl.R8,gl.RED,gl.UNSIGNED_BYTE],half=[gl.R16F,gl.RED,gl.FLOAT],pair=[gl.RG16UI,gl.RG_INTEGER,gl.UNSIGNED_SHORT];
+ Object.entries({uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
+ gl.activeTexture(gl.TEXTURE0+T.uSpots.unit);gl.bindTexture(gl.TEXTURE_2D,T.uSpots.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ load3("uLand",256,G.land);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);
+ low={tex:gl.createTexture(),fbo:gl.createFramebuffer()};full={tex:gl.createTexture(),fbo:gl.createFramebuffer()};return true;};
+const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.texImage2D(gl.TEXTURE_2D,0,deep?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,deep?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,b.tex,0);};
+const hides=reach=>{const a=Object.values(WATER);if(reach>=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(reach>=a[i][0]){const k=Math.log(reach/a[i][0])/Math.log(a[i-1][0]/a[i][0]);return a[i][1]+(a[i-1][1]-a[i][1])*k;}return .85;};
+const tint=()=>{const c=COLORS[S.color];const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);return v.map(x=>x/m);};
+const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
+ const {eye,f,r,u}=frame();gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);
+ for(const k in T)gl.uniform1i(U[k],T[k].unit);
+ const c=G.city;gl.uniform2f(U.uSize,b.w,b.h);gl.uniform2f(U.uJitter,...jitter);gl.uniform3fv(U.uEye,eye);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);gl.uniform3fv(U.uFwd,f);
+ gl.uniform3fv(U.uTint,tint());gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
+ gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,D.towers.length);
+ gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
+ gl.uniform1f(U.uShow,(G.show||0)*Math.sqrt(S.bright));gl.uniform1f(U.uLit,S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*1.4);gl.uniform1f(U.uWindows,S.windows?1:0);gl.uniform1f(U.uSeed,jitter[0]*91);
+ if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
+const put=(b,part)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.useProgram(copier);gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.uniform1i(V.uFrom,15);gl.uniform1f(V.uPart,part);gl.uniform2f(V.uSize,gl.canvas.width,gl.canvas.height);gl.drawArrays(gl.TRIANGLES,0,3);};
+const SAMPLES=6,halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
+const wake=(ms=260)=>{moving=Math.max(moving,performance.now()+ms);sharp=0;strip=0;};
+const draw=now=>{requestAnimationFrame(draw);if(!gl||gl.isContextLost()||document.hidden)return;
+ const c=gl.canvas,k=Math.min(devicePixelRatio||1,2,Math.sqrt(2.2e6/(innerWidth*innerHeight))),w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h;wake();}
+ const dt=Math.min(now-lastTick,400);lastTick=now;
+ if(held.size){const h=k=>held.has(k)?1:0;fly(h("w")-h("s"),h("d")-h("a"),h("e")-h("q"),Math.min(dt,60)/1000);wake();}
+ if(settle())wake();
+ if(now<moving||!shown){if(shown&&dt<399)ease=clamp(ease*(dt>40?.93:dt<24?1.03:1),.22,.75);sized(low,Math.max(2,Math.round(w*ease)),Math.max(2,Math.round(h*ease)));paint(low,[0,0]);put(low,1);shown++;overlay();return;}
+ if(sharp>=(floats?SAMPLES:1))return;
+ sized(full,w,h,floats);if(!strip&&!sharp){gl.bindFramebuffer(gl.FRAMEBUFFER,full.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);overlay();save();}
+ if(dt>70&&strips<48)strips=Math.ceil(strips*1.5);const j=sharp?[halton(sharp,2)-.5,halton(sharp,3)-.5]:[0,0],at=i=>Math.round(h*Math.min(1,i/strips));
+ paint(full,j,at(strip),at(strip+1),floats);strip++;if(strip>=strips){strip=0;sharp++;put(full,1/sharp);}};
+
+// ---- words
+const km=v=>v>=10?`${v.toFixed(0)} km`:v>=1?`${v.toFixed(1)} km`:`${Math.round(v*1000)} m`,pct=v=>`${v<.1?(100*v).toFixed(1):Math.round(100*v)}%`;
+const say=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;};
+const overlay=()=>{const W=gl.canvas.clientWidth,H=gl.canvas.clientHeight,wide=2*cam.dist*TAN*W/H*S.scale;G.wide=wide;say("fact-view",`${km(wide)} across the view`);
+ const {eye,f,r,u}=frame(),p=add(G.city.at,eye,-1),z=dot(p,f),x=dot(p,r)/z/TAN*H/W,y=dot(p,u)/z/TAN,pin=$("pin"),size=1/S.scale/z/TAN*H/2;
+ pin.hidden=!(z>nearCut()&&Math.abs(x)<.95&&Math.abs(y)<.95&&size<60);pin.style.transform=`translate(${(x+1)/2*W}px,${(1-y)/2*H}px)`;scaleTold();};
+const scaleTold=()=>{const top=Math.max(...D.towers.map(t=>t[3]))*1000,d=G.depth;say("scale-facts",`The box is ${km(BOX*S.scale)} wide, and the view ${km(G.wide)}. The deepest water is ${km(d.most*S.scale)}, the mean ${km(d.mean*S.scale)}. The tallest tower is ${Math.round(top)} m${d.most?`, and ${Math.round(d.most*S.scale*1000/top)} of them stacked would reach up from the deepest place to the surface`:""}.`);};
+const told=()=>{const d=G.depth,rise=S.level*G.rise*S.scale;
+ say("scale-told",`${S.scale.toFixed(S.scale<10?1:0)} km`);say("level-told",Math.abs(S.level)<1e-4?"as today":`about ${km(Math.abs(rise))} ${rise>0?"higher":"lower"}`);
+ say("sea-told",d.most?`In the whole box: mean depth ${km(d.mean*S.scale)}, deepest ${km(d.most*S.scale)}. ${pct(d.share)} of the ground is under water. There is ${pct(G.volume/G.today)} as much water as today.`:"There is no water left on the ground.");
+ say("fact-sea",d.most?`Sea ${km(d.mean*S.scale)} deep on average, ${km(d.most*S.scale)} at most`:"No sea");
+ const name=Object.entries(WATER).find(([,v])=>Math.abs(Math.log(S.reach/v[0]))<.03);say("murk-told",`${km(S.reach)}${name?` (${name[0].toLowerCase()})`:""}`);
+ for(const b of $("murk-row").children)b.setAttribute("aria-pressed",!!name&&b.textContent===name[0]);for(const b of $("colors").children)b.setAttribute("aria-pressed",b.dataset.color===S.color);
+ $("share-box").hidden=S.source==="spots"||S.source==="none";const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
+ say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:"");say("bright-told",`${S.bright.toFixed(S.bright<1?2:1)} ×`);say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
+ const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
+ say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
+ for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):"off");$("city-lit").setAttribute("aria-pressed",S.windows);scaleTold();};
+const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("bright").value=Math.log10(S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
+const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
+ sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
+ light:{source:S.source,share_of_ground:S.source==="spots"||S.source==="none"?null:r(S.share),brightness:r(S.bright,3),color:S.color,hex:COLORS[S.color],own:S.own},
+ city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,
+ camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist),cut:cam.cut,fov_degrees:50}};};
+const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
+ S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,0);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.bright=num(l.brightness,.03,32,1);if(COLORS[l.color])S.color=l.color;
+ S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);
+ const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
+const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
+
+// ---- what the controls do
+let due=0,wants=new Set();const later=(...what)=>{what.forEach(w=>wants.add(w));wake(400);clearTimeout(due);due=setTimeout(()=>{if(wants.has("depth"))measureSeas();if(wants.has("light"))lightUp();if(wants.has("depth")||wants.has("city"))stand();wants.clear();told();wake(80);},170);};
+let tool=null;const pickTool=(t,text)=>{tool=tool===t?null:t;for(const [k,id] of [["city","city-put"],["add","own-add"],["move","own-move"]])$(id).setAttribute("aria-pressed",tool===k);$("hint").hidden=!tool;if(tool)$("hint").textContent=text;};
+const tap=(x,y,twice)=>{const p=pick(x,y);if(!tool){if(twice&&p){const d=Math.max(.35,cam.dist*.45),up=upAt(p);cam.at=add(p,up,.02);cam.dist=d;cam.cut=0;$("cut").value=0;told();wake(500);}return;}
+ if(!p){$("hint").textContent="No ground there. Tap a place on the land.";return;}
+ if(tool==="city"){S.city={at:absolute(p),way:cityWay(p,G.city.way[0]).map(w=>w.map(v=>+v.toFixed(5)))};pickTool("city");stand();told();wake();}
+ else{const s={at:absolute(p),reach_km:+(10**+$("reach").value).toFixed(3)};if(tool==="move"&&S.own.length)S.own[S.own.length-1].at=s.at;else S.own.push(s);if(tool==="move")pickTool("move");later("light");}};
+const held=new Set();
+const listen=()=>{
+ const on=(id,what,f)=>$(id).addEventListener(what,f),slider=(id,f)=>on(id,"input",e=>{f(+e.target.value);told();wake();});
+ slider("level",v=>{S.level=Math.abs(v)<.03?0:bySlider(v);fillSeas();later("depth");});slider("murk",v=>{for(const w of Object.values(WATER))if(Math.abs(v-Math.log10(w[0]))<.03)v=Math.log10(w[0]);S.reach=+(10**v).toFixed(3);});
+ slider("share",v=>{S.share=.005*100**v;if(Math.abs(S.share/.05-1)<.06)S.share=.05;later("light");});slider("bright",v=>{S.bright=10**(Math.abs(v)<.04?0:v);});slider("scale",v=>{S.scale=Math.abs(v-Math.log10(5))<.015?5:+(10**v).toFixed(2);stand();if(S.own.length)later("light");});
+ slider("cut",v=>{cam.cut=v;});slider("fill",v=>{S.fill=v;});slider("reach",()=>{});
+ on("source","change",e=>{S.source=e.target.value;lightUp();told();wake();});
+ for(const n in WATER){const b=document.createElement("button");b.id="murk-"+n.toLowerCase();b.textContent=n;b.onclick=()=>{S.reach=WATER[n][0];controls();told();wake();};$("murk-row").append(b);const m=document.createElement("span");m.textContent="|";m.style.left=`${(Math.log10(WATER[n][0])+1.2)/2.5*100}%`;$("murk-marks").append(m);}
+ for(const n in COLORS){const b=document.createElement("button");b.className="color";b.id="color-"+n.toLowerCase();b.dataset.color=n;b.style.setProperty("--c",COLORS[n]);b.setAttribute("aria-label",n);b.onclick=()=>{S.color=n;told();wake();};$("colors").append(b);}
+ $("share-mark").style.left=`${Math.log(10)/Math.log(100)*100}%`;$("scale-mark").style.left=`${Math.log10(5)/2*100}%`;
+ on("own-add","click",()=>pickTool("add","Tap the ground to add lights. Press Add again when done."));on("own-move","click",()=>S.own.length&&pickTool("move","Tap where your last light should go."));on("own-drop","click",()=>{S.own.pop();later("light");});
+ on("city-put","click",()=>pickTool("city","Tap the ground to put the city there."));on("city-home","click",()=>{S.city=null;stand();told();goes.city();wake();});on("city-lit","click",()=>{S.windows=!S.windows;told();wake();});
+ for(const k of ["all","deep","city"])on("go-"+k,"click",()=>{goes[k]();controls();told();wake();});
+ on("forget","click",()=>{S=fresh();fillSeas();measureSeas();lightUp();stand();goes.all();controls();told();wake();});
+ on("copy","click",async e=>{save();const b=e.target;try{await navigator.clipboard.writeText($("settings").value);b.textContent="Copied";}catch{$("settings").focus();$("settings").select();b.textContent="Select and copy below";}setTimeout(()=>{b.textContent="Copy settings";},2500);});
+ const tabs=["sea","light","city","scale","view"],open=n=>{for(const t of tabs){const o=t===n;$("sheet-"+t).hidden=!o;$("tab-"+t).setAttribute("aria-selected",o);}$("panel").classList.toggle("shut",!n);const tall=n&&innerWidth<800?$("panel").offsetHeight:0;$("fly").style.bottom=tall?`${tall+10}px`:"";$("stage").style.bottom=tall?`${tall-1}px`:"";if(gl)wake();};
+ for(const t of tabs)on("tab-"+t,"click",()=>open($("sheet-"+t).hidden?t:null));open(innerWidth>=800?"sea":null);
+ $("tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const i=tabs.findIndex(t=>"tab-"+t===document.activeElement.id);$("tab-"+tabs[(i+d+5)%5]).focus();}});
+ // touch, mouse and keys
+ const v=$("view"),downs=new Map();let from=null,span=0,mid=null,lastTap=[0,0,0];
+ v.addEventListener("pointerdown",e=>{v.setPointerCapture(e.pointerId);downs.set(e.pointerId,[e.clientX,e.clientY]);if(downs.size===1)from=[e.clientX,e.clientY,performance.now()];else{from=null;span=0;}wake();});
+ v.addEventListener("pointermove",e=>{const old=downs.get(e.pointerId);if(!old)return;const now=[e.clientX,e.clientY];downs.set(e.pointerId,now);const x=now[0]-old[0],y=now[1]-old[1];
+  if(from&&Math.hypot(now[0]-from[0],now[1]-from[1])>8)from=null;
+  if(downs.size===1){if(from)return;if(e.buttons&2||e.shiftKey)slide(x,y);else orbit(x*.006,y*.006);}
+  else{const [a,b]=[...downs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(span){cam.dist=clamp(cam.dist*span/d,.08,60);slide(m[0]-mid[0],m[1]-mid[1]);}span=d;mid=m;}wake();});
+ const lift=e=>{if(!downs.delete(e.pointerId))return;span=0;if(from&&e.type==="pointerup"&&performance.now()-from[2]<500){const now=performance.now(),twice=now-lastTap[2]<350&&Math.hypot(e.clientX-lastTap[0],e.clientY-lastTap[1])<30;lastTap=[e.clientX,e.clientY,twice?0:now];tap(e.clientX,e.clientY,twice);}from=null;wake();};
+ v.addEventListener("pointerup",lift);v.addEventListener("pointercancel",lift);v.addEventListener("contextmenu",e=>e.preventDefault());
+ v.addEventListener("wheel",e=>{e.preventDefault();cam.dist=clamp(cam.dist*Math.exp(clamp(e.deltaY,-120,120)*.0016),.08,60);wake();},{passive:false});
+ v.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),t={arrowleft:[-.08,0],arrowright:[.08,0],arrowup:[0,.08],arrowdown:[0,-.08]}[k];if(t){orbit(...t);wake();e.preventDefault();}else if("wasdqe".includes(k)&&!e.ctrlKey&&!e.metaKey){held.add(k);wake();}else if(k==="+"||k==="-"){cam.dist=clamp(cam.dist*(k==="+"?.85:1.18),.08,60);wake();}else if(k==="escape"&&tool)pickTool(tool);});
+ addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));addEventListener("blur",()=>held.clear());
+ for(const [id,k] of [["fly-on","w"],["fly-back","s"]]){on(id,"pointerdown",()=>{held.add(k);wake();});for(const w of ["pointerup","pointercancel","pointerleave"])on(id,w,()=>held.delete(k));on(id,"keydown",e=>{if(e.key===" "||e.key==="Enter")held.add(k);});on(id,"keyup",()=>held.delete(k));on(id,"contextmenu",e=>e.preventDefault());}
+ v.addEventListener("webglcontextlost",e=>{e.preventDefault();fail("The graphics stopped. Reload the page to go on, your settings are kept.");});};
+
+const run=async kept=>{
+ try{
+  const back=await fetch("land.json");if(!back.ok)throw Error("The land didn't load. Reload the page to try again.");
+  const whole=+back.headers.get("content-length")||7e6,reader=back.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;$("wait-bar").value=Math.min(1,got/whole);say("wait-told",`Loading the land, ${(got/1e6).toFixed(1)} MB`);}
+  D=JSON.parse(await new Blob(parts).text());say("wait-told","Raising the land");await new Promise(r=>setTimeout(r,30));
+  const cube=n=>[n,n,n],real=(q,s)=>{const f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=s[0]+s[1]*q[i];return f;};
+  const [l,p,h,he,sp,w,b,places,level]=await Promise.all([unpack(D.land,Uint8Array,cube(256)),unpack(D.patch.land,Uint8Array,cube(D.patch.grid)),unpack(D.high.data,Uint16Array,cube(N),[0,0,1]),unpack(D.heat.data,Uint8Array,cube(N),[2]),unpack(D.speed.data,Uint8Array,cube(N),[2]),unpack(D.whose,Uint8Array,cube(N)),unpack(D.behind.data,Uint8Array,cube(N)),unpack(D.ground.at,Uint8Array,[1,1,1]),unpack(D.ground.level,Uint8Array,[1,1,1])]);
+  G={land:l,patch:p,phi:real(h,D.high.steps),heat:real(he,D.heat.steps),speed:real(sp,D.speed.steps),whose:w,behind:real(b,D.behind.steps),level,sea:new Float32Array(N**3),seaFar:new Uint8Array(M**3),mark:new Uint8Array(M**3),glow:new Float32Array(N**3),light:new Float32Array(N**3),near:new Uint16Array(2*N**3)};
+  G.passes=D.passes.map(([i,j,v])=>[i,j,Math.max(v,D.levels[i],D.levels[j])]);
+  // pull of gravity (log, m/s²), how much of each cell is open, where the ground's skin is, and how far off the ground is
+  G.pull=new Float32Array(N**3);G.open=new Float32Array(N**3);G.skin=new Float32Array(N**3);G.far=new Uint8Array(N**3);const rock=new Uint8Array(N**3),q=G.phi;
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let z=0;z<N;z++){const i=(x*N+y)*N+z,at=(a,b,c)=>q[(mod(a,N)*N+mod(b,N))*N+mod(c,N)];
+   G.pull[i]=Math.log(8.446e-14*Math.max(1e-6,Math.hypot(at(x+1,y,z)-at(x-1,y,z),at(x,y+1,z)-at(x,y-1,z),at(x,y,z+1)-at(x,y,z-1))/(2*CELL)));
+   let o=0;for(let k=0;k<8;k++)if(l[((2*x+(k&1))*256+2*y+(k>>1&1))*256+2*z+(k>>2)]<=128)o++;G.open[i]=o/8;rock[i]=o<8?1:0;G.skin[i]=o>0&&o<8?1:0;}
+  const skins=G.skin.reduce((a,v)=>a+v,0);for(let i=0;i<G.skin.length;i++)G.skin[i]*=D.ground.area/skins;
+  const d=distances(rock,N);for(let i=0;i<d.length;i++)G.far[i]=Math.min(255,Math.sqrt(d[i])*8);
+  G.places=[];for(let i=0;i<places.length;i+=3){let s=[0,1,2].map(k=>(places[i+k]+.5)/256*BOX-HALF);for(let k=0;k<12&&land(s)>0;k++)s=add(s,upAt(s),CELL/8);G.places.push(s);}
+  {let s=D.deepest;for(let k=0;k<12&&land(s)>0;k++)s=add(s,upAt(s),CELL/8);G.places.push(s);} // the deepest place, which counts for no area
+  const forced=kept&&kept.sea;if(forced)restore(kept);else{let s=null;try{s=JSON.parse(localStorage.getItem("allsides-explorer"));}catch{}restore(s);}
+  const wished=S.level;S.level=0;fillSeas();measureSeas();G.today=G.volume;G.deepest=G.depth.where;
+  let n=0,sum=0;for(let i=0;i<G.sea.length;i+=5)if(G.whose[i]===0&&Math.abs(G.sea[i])<.3&&G.open[i]===1){sum+=8.446e-14/Math.exp(G.pull[i]);n++;}G.rise=sum/n;
+  if(wished){S.level=wished;fillSeas();measureSeas();}
+  if(!start()){fail("This page needs WebGL2 to draw in 3D, and this browser doesn't offer it. A recent Chrome, Safari or Firefox does.");return;}
+  fillSeas();stand();lightUp();if(S.camera)cam=S.camera;else goes.all();
+  listen();controls();told();$("wait").hidden=true;wake();requestAnimationFrame(draw);
+  window.allsides={get S(){return S;},get G(){return G;},get D(){return D;},get cam(){return cam;},set cam(c){cam=c;wake();},pick,settings,absolute,relative,goes,wake,done:()=>sharp>=SAMPLES,sharp:()=>sharp,land,sea,upAt};
+ }catch(e){console.error(e);fail(e.message&&e.message.length<120?e.message:"The page couldn't draw the land on this device.");}
+};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>D&&G.depth?settings():{});
+if(hot?.ready)hot.ready(run);else run(hot?.data??{});
+}
+</script>
+</body>
+</html>

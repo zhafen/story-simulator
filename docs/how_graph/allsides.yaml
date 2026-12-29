@@ -112,7 +112,8 @@ story_sim_density_surfaces:
           status: answered
     - question:
           value: Which solution for the length scale of the world is selected?
-          status: open
+          answer: 1 Mpc/h becomes 5 km (story_sim_scale_5_km).
+          status: answered
     - how_parent: story_sim_world_shapes
 
 story_sim_civilization_site:
@@ -275,18 +276,18 @@ story_sim_light_spot_place_through:
 
 story_sim_light_spot_place_along:
     - description: >
-          Ground glows where matter meets it at less than 45 degrees, 0 being flat along it and 90 straight through, whichever way it
+          Ground glows where matter meets it at less than 6 degrees, 0 being flat along it and 90 straight through, whichever way it
           goes; the angle can be changed. How bright is the size of the cross product of velocity and the way out of the ground, so twice as fast is twice as
-          bright. About 77% of the whole box's ground is lit, half of that by less than 82 km/s along it.
+          bright. About 11% of the whole box's ground glows.
     - solution:
           value: story_sim_light_spot_place_motion
           selected: true
           date: '2026-12-29'
           note: >
-              Picked by the user, for the interplay between cities needing light and cities needing a flat spot to build on. The user has
-              since set the largest angle to 6 degrees instead of 45, so 11% of the ground glows. The pictures in the Render explorer
-              were made before that.
-    - pro: Matter mostly falls straight down, so flat ground is dark and steep ground is lit. Of dry ground, 30% is lit where it slopes under 20 degrees, 88% where over 45.
+              Picked by the user, for the interplay between cities needing light and cities needing a flat spot to build on. The largest
+              angle was 45 degrees at first, when 77% of the ground was lit; the user then set it to 6 and made that official. The
+              pictures in the Render explorer were made before that.
+    - pro: Matter mostly falls straight down, so flat ground is dark and steep ground is lit. At 45 degrees, 30% of dry ground is lit where it slopes under 20 degrees, 88% where over 45.
     - con: At 45 degrees, a third of the light is under water, and Shore city's first hill stays dark, as matter falls into it at 75 degrees.
     - how_parent: story_sim_light_spot_place_motion
 
@@ -529,6 +530,8 @@ story_sim_scale_5_km:
     - solution:
           value: story_sim_length_scale
           selected: true
+          date: '2026-12-29'
+          note: Made official by the user, with the Allsides explorer's other settings.
     - pro: A city takes up a good part of the land around it, so the curve of the ground and the sea are part of living there.
     - pro: The whole box can be crossed on foot in a few days, and distances always agree.
     - con: There is room for only a few cities on each stretch of land.
@@ -653,6 +656,11 @@ story_sim_water_ocean_depth:
           much; 0.8 of that was then filled in level and laid out in drops of 0.05. Shore, Plain and Heights city lie 7 to 11 km under it.
     - solution:
           value: story_sim_water_collides
+          selected: true
+          date: '2026-12-29'
+          note: >
+              Made official by the user with the sea as it stands in the Allsides explorer, 1.57 lower in potential, which leaves the
+              seas 4.05 km deep on average. The renders' water still has to be laid out at that level.
     - known_problem:
           value: >
               Falling drops squash under their own weight, the more so the finer they are (0.075 Mpc/h lost 40% of its room), and stop
@@ -675,11 +683,11 @@ story_sim_shore_city_landmass:
           500 m cells, so the city went to fit ground 2.7 km from it on the same land.
     - solution:
           value: story_sim_ocean_town
-          selected: true
+          selected: false
           date: '2026-12-29'
           note: >
-              Picked by the user, as spot 1 of three. The pictures in the Render explorer show the city here. In the Allsides explorer it
-              has moved on to story_sim_shore_city_level.
+              Picked by the user at first, as spot 1 of three, and since replaced by story_sim_shore_city_level. The pictures in the
+              Render explorer still show the city here.
     - how_parent: story_sim_ocean_town
 
 story_sim_shore_city_level:
@@ -692,7 +700,7 @@ story_sim_shore_city_level:
           selected: true
           date: '2026-12-29'
           note: >
-              The user wants the city on this side of the land, close to the water and on level ground, both slightly ahead of standing
+              Made official by the user, with the explorer's other settings. The user wants the city on this side of the land, close to the water and on level ground, both slightly ahead of standing
               exactly where it was put. It is dry only with the sea lowered as in the explorer, by 1.57 in potential, to a mean depth of
               4.05 km. No picture has been rendered there yet.
     - pro: Its citizens can watch the water on its way from the central sea to the channel that leaves the box.
@@ -822,7 +830,7 @@ story_sim_world_explorer:
           The Allsides explorer: the whole box in 3D, with the deepest sea in the middle, where scale, sea level, how murky the water is,
           where light comes from and where Shore city stands can be changed and looked at from anywhere. Light on the land is approximate. A switch
           for any source keeps the average over all ground at midday's on Earth, however much ground is lit. Its settings can be copied, to
-          ask for a full render of what was found. It opens with the settings the user chose in it, and a button goes to the city.
+          ask for a full render of what was found. It opens with the settings the user made official for Allsides, and a button goes to the city.
           A switch stands thin lines on the ground that show which way gravity pulls, as in the dark matter explorer.
           Another puts a person, the base body 1.8 m tall, in place of the city, to feel how large everything is.
     - how: How can people play with the scale, sea, light and city of Allsides in 3D?

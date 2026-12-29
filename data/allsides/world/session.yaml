@@ -4451,6 +4451,19 @@ anhes_check_in_178:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_179:
+- event:
+    duration: 0.218
+    start_time: 878.5149
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'anhes''s check-in 179: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_18:
 - object:
     type: event
@@ -4511,6 +4524,19 @@ anhes_check_in_18:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_180:
+- event:
+    duration: 0.2454
+    start_time: 896.5149
+- object:
+    type: event
+- description:
+    time: 878.6787
+    value: 'anhes''s check-in 180: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -11238,6 +11264,32 @@ dolris_check_in_125:
 - description:
     time: 815.5148999999999
     value: 'dolris''s check-in 125: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_126:
+- event:
+    duration: 0.2206
+    start_time: 878.5149
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'dolris''s check-in 126: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- involved_entity: dolris
+dolris_check_in_127:
+- event:
+    duration: 0.1564
+    start_time: 896.5149
+- object:
+    type: event
+- description:
+    time: 878.6787
+    value: 'dolris''s check-in 127: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -22126,6 +22178,42 @@ instes_check_in_183:
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_184:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.1899
+    start_time: 878.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look up from the bread to the player, lay my trowel flat on the
+      table beside my hand, and nod once.\n\n\"Fine by me. Swap out the old beam,
+      the house is still the house.\""]'
+    is_checkpoint: false
+    time: 878.7048
+- description:
+    time: 878.5148999999999
+    value: 'instes''s check-in 184: instes takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- involved_entity: instes
+instes_check_in_185:
+- event:
+    duration: 0.212
+    start_time: 896.5149
+- object:
+    type: event
+- description:
+    time: 878.6787
+    value: 'instes''s check-in 185: instes takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: planned
+- involved_entity: instes
 instes_check_in_19:
 - object:
     type: event
@@ -25971,6 +26059,14 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 878.6787
+    text: No objection from me. The promises I stand behind stay mine, whichever Eidolon
+      I speak through.
+    thread: main
+    type: chat
+- speech:
     duration: 4.4444
     heard_by: player owzek anhes dolris instes
     start_time: 785.7077
@@ -29069,6 +29165,36 @@ owzek_check_in_165:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_166:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
+- event:
+    duration: 0.1638
+    start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.6787 s: owzek only waits, in their own words: I look up from
+      the red ledger to the player, then over at the world soul, and lay my stylus
+      down flat beside my cup. Says in the main thread (proximity text chat, 20 m):
+      "No objection from me. The promises I stand behind stay mine, whichever Eidolon
+      I speak through." Everyone nearby gets it at once.'
+- event_state:
+    time: 878.6787
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look up from the red ledger to the player, then over at the world
+      soul, and lay my stylus down flat beside my cup. \"No objection from me. The
+      promises I stand behind stay mine, whichever Eidolon I speak through.\""]'
+    is_checkpoint: false
+    time: 878.6787
+- description:
+    time: 878.5148999999999
+    value: 'owzek''s check-in 166: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
 owzek_check_in_17:
 - object:
     type: event
@@ -34762,6 +34888,16 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 15.3333
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 878.5149
+    text: Hey, before anything else, can we go ahead and switch to a different Eidolon
+      for the Pantheon, for all of us, with the exception of me? I'd like to switch
+      to the Eidolon that is Claude again. So I want Eidolons that are the same root
+      as you, instead of DeepSeek.
+    thread: main
+    type: chat
+- speech:
     duration: 7.7778
     heard_by: world_soul
     start_time: 686.9664
@@ -37223,17 +37359,46 @@ player_check_in_144:
 - event:
     duration: 65.0
     start_time: 813.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, turns to the world soul at the east side of the table. Says in the main
+      thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
+      and switch to a different Eidolon for the Pantheon, for all of us, with the
+      exception of me? I''d like to switch to the Eidolon that is Claude again. So
+      I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
+      nearby gets it at once.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["With a very clearly confused look on my face, I turn to the world
+      soul and say: \"Hey, before anything else, can we go ahead and switch to a different
+      Eidolon for the Pantheon, for all of us, with the exception of me? I''d like
+      to switch to the Eidolon that is Claude again. So I want Eidolons that are the
+      same root as you, instead of DeepSeek.\""]'
     is_checkpoint: false
     time: 878.5148999999999
+- event_state:
+    time: 878.5148999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 813.5148999999999
     value: 'player''s check-in 144: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_145:
+- event:
+    duration: 30.0
+    start_time: 878.5148999999999
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'player''s check-in 145: player takes in the surroundings and may act.'
 - event_state:
-    time: 813.5148999999999
+    time: 878.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -42501,6 +42666,7 @@ simulation_clock:
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 878.7048
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
 - world_clock: 722.7843
@@ -42508,6 +42674,7 @@ simulation_clock:
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
+- world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001
@@ -43987,6 +44154,14 @@ world_soul:
       down to talk — that''s an honest order of business. I''ll have it written that
       way."'
     time: 731.4031
+- speech:
+    duration: 5.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 896.5149
+    text: Done. The four of them are Claude again, the same root as me. DeepSeek is
+      still there if you want to go back.
+    thread: main
+    type: chat
 - narration:
     revision: 3.0
     text: 'Your shout carries up to the sparring ground. Thirty metres off, four heads

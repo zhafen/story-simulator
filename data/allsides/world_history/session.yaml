@@ -6433,6 +6433,19 @@ anhes_check_in_18:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_180:
+- event:
+    duration: 0.2454
+    start_time: 896.5149
+- object:
+    type: event
+- description:
+    time: 878.6787
+    value: 'anhes''s check-in 180: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -15482,6 +15495,19 @@ dolris_check_in_126:
 - event_state:
     time: 878.7355
     value: complete
+- involved_entity: dolris
+dolris_check_in_127:
+- event:
+    duration: 0.1564
+    start_time: 896.5149
+- object:
+    type: event
+- description:
+    time: 878.6787
+    value: 'dolris''s check-in 127: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -33609,6 +33635,12 @@ instes_check_in_184:
       wasn''t mine either. I only said what I''d do with the slice, once it was weighed.\""]'
     is_checkpoint: false
     time: 878.7048
+- pending_resolution:
+    answers: '["I look up from the bread to the player, lay my trowel flat on the
+      table beside my hand, and nod once.\n\n\"Fine by me. Swap out the old beam,
+      the house is still the house.\""]'
+    is_checkpoint: false
+    time: 878.7048
 - description:
     time: 878.5148999999999
     value: 'instes''s check-in 184: instes takes in the surroundings and may act.'
@@ -33624,6 +33656,9 @@ instes_check_in_185:
 - event:
     duration: 0.212
     start_time: 878.7355
+- event:
+    duration: 0.212
+    start_time: 896.5149
 - outcome:
     progress: complete
     value: 'World 878.9475 s: instes only waits, in their own words: I keep my hands
@@ -33641,9 +33676,15 @@ instes_check_in_185:
 - description:
     time: 878.7355
     value: 'instes''s check-in 185: instes takes in the surroundings and may act.'
+- description:
+    time: 878.6787
+    value: 'instes''s check-in 185: instes takes in the surroundings and may act.'
 - event_state:
     time: 878.9475
     value: complete
+- event_state:
+    time: 878.6787
+    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -38521,6 +38562,14 @@ owzek:
     start_time: 746.7379
     text: Then the bread's a fair thing to weigh. I'll take my slice after the beam
       has spoken.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 878.6787
+    text: No objection from me. The promises I stand behind stay mine, whichever Eidolon
+      I speak through.
     thread: main
     type: chat
 - speech:
@@ -43453,6 +43502,13 @@ owzek_check_in_166:
 - outcome:
     progress: complete
     value: 'World 878.6787 s: owzek only waits, in their own words: I look up from
+      the red ledger to the player, then over at the world soul, and lay my stylus
+      down flat beside my cup. Says in the main thread (proximity text chat, 20 m):
+      "No objection from me. The promises I stand behind stay mine, whichever Eidolon
+      I speak through." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.6787 s: owzek only waits, in their own words: I look up from
       the ledger and tilt the stylus toward Dolris. Says in the main thread (proximity
       text chat, 20 m): "That was Dolris''s weighing, not mine — the balance is hers.
       I only stand behind what''s promised once it''s said." Everyone nearby gets
@@ -43466,6 +43522,12 @@ owzek_check_in_166:
     answers: '["I look up from the ledger and tilt the stylus toward Dolris.\n\n\"That
       was Dolris''s weighing, not mine \u2014 the balance is hers. I only stand behind
       what''s promised once it''s said.\""]'
+    is_checkpoint: false
+    time: 878.6787
+- pending_resolution:
+    answers: '["I look up from the red ledger to the player, then over at the world
+      soul, and lay my stylus down flat beside my cup. \"No objection from me. The
+      promises I stand behind stay mine, whichever Eidolon I speak through.\""]'
     is_checkpoint: false
     time: 878.6787
 - description:
@@ -50398,6 +50460,16 @@ player:
       you. Thanks for your patience, first of all, with all this.
     thread: main
     type: chat
+- speech:
+    duration: 15.3333
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 878.5149
+    text: Hey, before anything else, can we go ahead and switch to a different Eidolon
+      for the Pantheon, for all of us, with the exception of me? I'd like to switch
+      to the Eidolon that is Claude again. So I want Eidolons that are the same root
+      as you, instead of DeepSeek.
+    thread: main
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -56017,6 +56089,15 @@ player_check_in_144:
 - outcome:
     progress: complete
     value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, turns to the world soul at the east side of the table. Says in the main
+      thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
+      and switch to a different Eidolon for the Pantheon, for all of us, with the
+      exception of me? I''d like to switch to the Eidolon that is Claude again. So
+      I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
+      nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
       face, asks Dolris about the weighing. Says in the main thread (proximity text
       chat, 20 m): "Can we take a second and try and understand what just happened?
       In particular, what was it that you estimated? I saw you put bread on the scale.
@@ -56033,6 +56114,14 @@ player_check_in_144:
       it that you estimated? I saw you put bread on the scale. I saw you put a bean
       on the scale. I think you put also a cup on the scale at one point in time.
       What is the calculation you''re performing?\""]'
+    is_checkpoint: false
+    time: 878.5148999999999
+- pending_resolution:
+    answers: '["With a very clearly confused look on my face, I turn to the world
+      soul and say: \"Hey, before anything else, can we go ahead and switch to a different
+      Eidolon for the Pantheon, for all of us, with the exception of me? I''d like
+      to switch to the Eidolon that is Claude again. So I want Eidolons that are the
+      same root as you, instead of DeepSeek.\""]'
     is_checkpoint: false
     time: 878.5148999999999
 - event_state:
@@ -56053,6 +56142,9 @@ player_check_in_144:
 player_check_in_145:
 - event:
     duration: 45.0
+    start_time: 878.5148999999999
+- event:
+    duration: 30.0
     start_time: 878.5148999999999
 - pending_resolution:
     answers: '[]'
@@ -64419,6 +64511,14 @@ world_soul:
       it does there, no more. What I make gets weighed the same way: what a beam carries
       against what it fed on. That''s why I never throw anything down."'
     time: 923.5149
+- speech:
+    duration: 5.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 896.5149
+    text: Done. The four of them are Claude again, the same root as me. DeepSeek is
+      still there if you want to go back.
+    thread: main
+    type: chat
 - narration:
     revision: 3.0
     text: 'Your shout carries up to the sparring ground. Thirty metres off, four heads

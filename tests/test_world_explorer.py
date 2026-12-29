@@ -277,3 +277,36 @@ def test_the_city_stands_there_at_first_and_the_choice_of_a_person_is_kept():
     assert restored(kept)["shows"] == "person"
     assert restored(kept)["camera"]["dist"] == 0.00116
     assert restored(kept | {"city": {}})["camera"]["dist"] == 0.05
+
+
+def lines_by_the_shore():
+    """Where the page puts lines on ground that rises to the right out of a level sea, with gravity straight down."""
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    code = page[page.index("const onWater=") : page.index("const waves=")] + page[page.index("const root=") : page.index("const grown=")]
+    code += next(line for line in page.splitlines() if line.startswith("const sizeOf="))
+    code += "\n" + "\n".join(next(line for line in page.splitlines() if line.startswith(f"const {name}=")) for name in ("keyOf", "grad")) + "\n"
+    ground = next(line.split("//")[0] for line in page.splitlines() if line.startswith("const onGround="))
+    world = "const CELL=BOX/128,land=p=>.3*p[0]-p[2]+.003,sea=p=>.5*(.2-p[2]),phi=p=>p[2];"
+    seek = """const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map())},out=[];
+    for(let k=3;k<7;k++)for(let i=0;i<4000;i++){const p=[(i*.8191)%1*4-1.5,(i*.6711)%1*4-2,(i*.5498)%1-.4];
+     for(const [onto,holds,skin] of [[onGround,dry,land],[onWater,afloat,sea]]){const q=onto(p);if(holds(q))root(q,k,out,skin);}}return out;"""
+    return ask_page(f"(()=>{{const G={{}};{world}{code};{ground};{seek}}})()", "leaning")
+
+
+def test_gravity_lines_stand_on_the_water_and_not_under_it():
+    lines = lines_by_the_shore()
+    water, ground = [q for q in lines if q[8]], [q for q in lines if not q[8]]
+    assert len(water) > 50 and len(ground) > 50
+    assert max(abs(q[2] - 0.2) for q in water) < 1e-3
+    assert all(q[2] >= 0.2 - 1e-9 for q in ground)  # none on the seabed
+    assert all(0.3 * q[0] + 0.003 <= q[2] for q in water)  # none within the land
+    assert all(q[7] == 2 and q[4:7] == pytest.approx([0, 0, 1]) for q in water)  # a settled sea is level
+
+
+def test_gravity_lines_neither_double_nor_leave_a_gap_at_the_shore():
+    lines = np.array([q[:4] for q in lines_by_the_shore()], float)
+    shore = lines[(abs(lines[:, 0] - (0.2 - 0.003) / 0.3) < 0.3) & (abs(lines[:, 1]) < 1.5)]
+    apart = np.linalg.norm(shore[:, None, :3] - shore[None, :, :3], axis=-1) + 9 * np.eye(len(shore))
+    finest = lines[:, 3].min()
+    assert apart.min() >= 0.75 * finest
+    assert apart.min(axis=1).max() < 3 * finest

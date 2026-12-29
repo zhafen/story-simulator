@@ -7,6 +7,8 @@ The last two light the ground itself, where gravity is strongest or weakest, wit
 The first five also give off the same total light and are shown at the same exposure, so only the pattern differs.
 The exposure is the voids' own; without voids in the list, it comes from their pictures already in OUT_DIR.
 
+WATER.npz may also be ocean.py's own water.npz, with Shore city moved to the ocean's coast. The views then look for the sea.
+
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
 region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
 apart and added up, so OUT_DIR/ROCK_LIGHTS_VIEW.jpg can be made again by `developed` without rendering.
@@ -414,7 +416,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
     grid, wet_part = 400, 4.0  # Mpc/h
     water = np.zeros((grid,) * 3, "f4")
-    apart = cKDTree(small, boxsize=box).query(saved["drops"], workers=-1)[0] > b.DROP  # where the fine drops do not reach
+    apart = cKDTree(small, boxsize=box).query(saved["drops"], distance_upper_bound=1.001 * b.DROP, workers=-1)[0] > b.DROP  # where the fine drops do not reach
     for places, size in ((small, b.DROP / b.SPLIT), (saved["drops"][apart], b.DROP)):
         here = (((places - spot + box / 2) % box - box / 2) @ way.T / wet_part + 0.5) * grid
         here = here[((here >= 0) & (here < grid)).all(axis=1)].astype(int)
@@ -525,6 +527,23 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         turn = np.radians(35)
         close = np.array([[np.cos(turn), -np.sin(turn)], [np.sin(turn), np.cos(turn)]]) @ -aim * 0.95
         views["close"] = (np.array([*close, max(ground(*close), ground(0, 0)) + 0.13]), np.array([0, 0, ground(0, 0) + 0.17]), 50)
+    if "drowned" in saved:  # by the ocean: of many places with a clear view of the city, the one that sees the most of the sea
+        free = nearby.query(sea[0])[0] > 0.15
+        waves, tilt = (v[free][:: max(1, free.sum() // 1500)] for v in (sea[0], upward(*sea)))
+        for view, (least, most, low, high_, to_, seen_city) in {"near": (1.9, 2.8, 0.15, 0.6, 0.2, 0.3), "wide": (6, 12, 0.15, 1.0, 0.2, 0.6), "close": (0.95, 1.2, 0.1, 0.4, 0.2, 0.15)}.items():
+            best, at_ = 0, np.array([0, 0, ground(0, 0) + to_])
+            for _ in range(1500):
+                turn, rise, far = rng.uniform(0, 2 * np.pi), rng.uniform(low, high_), rng.uniform(least, most)
+                e = far * np.array([np.cos(turn) * np.cos(rise), np.sin(turn) * np.cos(rise), np.sin(rise)]) + [0, 0, ground(0, 0)]
+                if nearby.query(e)[0] < 0.1 * min(far, 3) or map_coordinates(water, (e / KM / wet_part + 0.5)[:, None] * grid - 0.5, order=1)[0] > 0.1 or open_way(e, rooftops, 0.02).mean() < seen_city:
+                    continue
+                framed = in_frame(e, at_, views[view][2], waves)
+                framed[framed] = open_way(e, waves[framed], 0.05) if framed.any() else False
+                ways_ = waves[framed] - e
+                share_ = float((np.abs((ways_ * tilt[framed]).sum(axis=1)) / np.linalg.norm(ways_, axis=1) ** 3).sum()) if framed.any() else 0.0
+                if share_ > best:
+                    best, views[view] = share_, (e, at_, views[view][2])
+            print(f"{view} view: from {views[view][0].round(2)}, sea seen {best:.2f}")
     patterns = {name: {name: found} for name, found in centres.items()}
     for name, kinds in MIXES.items():
         if name not in lights.split(","):

@@ -497,6 +497,23 @@ story_sim_water_ocean_depth:
           url: https://oceanliteracy.unesco.org/pacific-ocean
     - how_parent: story_sim_water_collides
 
+story_sim_ocean_town:
+    - description: Where Shore city stands now that the ocean covers its old place by 8.8 km. The other two cities are drowned as well, and stay there.
+    - how: How is Shore city moved to the new coast?
+    - how_parent: story_sim_water_collides
+
+story_sim_shore_city_landmass:
+    - description: >
+          Dry ground on a large landmass, 120 to 410 m above the sea, with the city's edge about 600 m from the water, at (9.15, 7.53, 15.45) Mpc/h.
+          The place first shown, (9.03, 7.88, 15.06), turned out to lie about 200 m under water once looked at finer than the ocean's
+          500 m cells, so the city went to fit ground 2.7 km from it on the same land.
+    - solution:
+          value: story_sim_ocean_town
+          selected: true
+          date: '2026-12-29'
+          note: Picked by the user, as spot 1 of three.
+    - how_parent: story_sim_ocean_town
+
 story_sim_world_constitution:
     - description: The rock under everything, which sets the colour of the ground, how much light comes back off it, and what there is to build with.
     - how: How is the material of the ground decided?

@@ -3,9 +3,12 @@
     python apps/cosmic_web/ocean.py SNAPSHOT_DIR WATER.npz OUT_DIR estimate
     python apps/cosmic_web/ocean.py SNAPSHOT_DIR WATER.npz OUT_DIR run DROPS SIZE SECONDS [START.npy]
     python apps/cosmic_web/ocean.py SNAPSHOT_DIR WATER.npz OUT_DIR settle DROPS SIZE SHARE START.npy
+    python apps/cosmic_web/ocean.py SNAPSHOT_DIR WATER.npz OUT_DIR town SHARE
 
 WATER.npz is the file build.py keeps, and is only read. `settle` levels the seas START's
-drops lie in, with SHARE of their water, and lays them out again in drops a third as wide. Lengths are in Mpc/h, one of which is build.SCALE km.
+drops lie in, with SHARE of their water, and lays them out again in drops a third as wide.
+`town` then moves Shore city to the new coast, and keeps the ocean and the cities in OUT_DIR/water.npz, which render.py takes in place
+of WATER.npz. Lengths are in Mpc/h, one of which is build.SCALE km.
 
 Components
 ----------
@@ -19,13 +22,15 @@ from heapq import heappop, heappush
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, label, map_coordinates, minimum_position
+from scipy.ndimage import gaussian_filter, label, map_coordinates, minimum_filter, minimum_position
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as b  # noqa: E402
 
 DEPTH = 4.28 / b.SCALE  # mean depth of the Pacific Ocean
+SHORE = np.array([9.03, 7.88, 15.06])  # where the user wants Shore city now that its old place is drowned: on a large dry land by the sea. Finer ground shows it just under water, so the city stands on the nearest ground that fits, about 2 km off
+AMOUNT = (323_000, 0.15, 0.8)  # the ocean picked: this many drops, this wide, let fall for 100 s, and the share of their water kept
 PACKED = 0.6  # share of space that drops at rest fill
 
 
@@ -195,6 +200,53 @@ def laid(water: np.ndarray, field: np.ndarray, box: float, size: float) -> np.nd
     return np.concatenate(found) % box
 
 
+def sea_level(water: np.ndarray, land: tuple, spot: np.ndarray) -> tuple[float, float]:
+    """The potential of gravity at the surface of the largest sea near `spot`, and how much it varies.
+
+    Read between the cells on either side of the surface, away from the ground, as cells are far too coarse to say what is dry at the shore.
+
+    Components
+    ----------
+    - how: How high does a sea stand?
+    - how_parent: story_sim_ocean_town
+    """
+    field, box = land[0], land[4]
+    high, names = heights(field, box), label((water > 0.5) & (field < b.SURFACE))[0]
+    offs = np.abs((np.moveaxis(np.indices(field.shape), 0, -1) + 0.5) * box / len(field) - spot)
+    near = (np.minimum(offs, box - offs) < 2).all(axis=-1)
+    sea = np.bincount(names[near & (names > 0)]).argmax()
+    clear = minimum_filter((field < b.SURFACE).astype("u1"), 5, mode="wrap") > 0
+    found = []
+    for axis in range(3):
+        beyond = [np.roll(v, -1, axis) for v in (water, high, clear, names)]
+        edge = ((water > 0.5) != (beyond[0] > 0.5)) & clear & beyond[2] & ((names == sea) | (beyond[3] == sea))
+        part = (0.5 - water[edge]) / (beyond[0][edge] - water[edge])
+        found.append(high[edge] + part * (beyond[1][edge] - high[edge]))
+    return float(np.median(np.concatenate(found))), float(np.concatenate(found).std())
+
+
+def filled(points: np.ndarray, reach: np.ndarray, land: tuple, high: np.ndarray, level: float, spot: np.ndarray, way: np.ndarray, across: float, size: float) -> np.ndarray:
+    """Drops `size` wide laid through the sea in a cube around `spot`, up to its `level` and against the ground in full detail.
+
+    Components
+    ----------
+    - how: How does a sea meet the land where a city stands?
+    - how_parent: story_sim_ocean_town
+    """
+    field, pull, _, _, box = land
+    ground = np.log(np.maximum(b.zoomed(points, reach, box, spot, across, way), 1e-3) / b.SURFACE)
+    apart = size * (np.pi / 6 / PACKED) ** (1 / 3)
+    line, rng, found = (np.arange(int(across / apart)) + 0.5) * across / int(across / apart) - across / 2, np.random.default_rng(3), []
+    for x in line:
+        here = np.stack(np.meshgrid([x], line, line, indexing="ij"), axis=-1).reshape(-1, 3) + rng.uniform(-0.2, 0.2, (len(line) ** 2, 3)) * apart
+        here = here[map_coordinates(ground, ((here / across + 0.5) * len(ground) - 0.5).T, order=1, mode="nearest") < 0]
+        cells = lambda p: (p / box * len(field) - 0.5).T
+        places = spot + here @ way
+        under = level - map_coordinates(high, cells(places), order=1, mode="grid-wrap")
+        found.append(places[under > 0])
+    return np.concatenate(found) % box
+
+
 def shores(drops: np.ndarray, size: float, water: np.ndarray, land: tuple, count: int = 3, apart: float = 3.0) -> list[dict]:
     """The best dry, level places by open water in the whole box, at least `apart` from each other, by the test build.cities uses for its shore city.
 
@@ -242,6 +294,37 @@ def shores(drops: np.ndarray, size: float, water: np.ndarray, land: tuple, count
     return chosen
 
 
+def town(directory: str, saved: dict, out: str, share: str, land: tuple) -> None:
+    """Move Shore city to fit ground near SHORE, by the ocean settled with `share`, and keep all render.py needs in water.npz.
+
+    The other two cities stay where they were, and are marked as drowned.
+
+    Components
+    ----------
+    - how: How does a city follow the coast when the sea rises?
+    - how_parent: story_sim_ocean_town
+    """
+    field, pull, _, _, box = land
+    points = b.load(Path(directory))[0]
+    reach = cKDTree(points, boxsize=box).query(points, k=[b.NEIGHBOURS], workers=-1)[0][:, 0]
+    high, (level, spread) = heights(field, box), sea_level(np.load(f"{out}/settled_{share}.npy"), land, SHORE)
+    way, fine = b.upright(pull, box, SHORE, 0.1), b.DROP / b.SPLIT
+    steep = lambda p: np.linalg.norm([map_coordinates(part, p[:, None] / box * len(field) - 0.5, order=1, mode="grid-wrap")[0] for part in np.gradient(high, box / len(field))])
+    near = filled(points, reach, land, high, level + 0.02 * steep(SHORE), SHORE, way, 1.6, 2 * fine)  # 100 m higher, to keep the city's edge clear of the sea
+    b.ZOOM_GRID = 96
+    spot, line = b.footing(b.zoomed(points, reach, box, SHORE, 1.2, way), 1.2, SHORE, way, pull, box, cKDTree(near, boxsize=box), True)
+    way = b.upright(pull, box, spot, 0.1)
+    print("Shore city", spot.round(3), f"{np.linalg.norm(spot - SHORE) * b.SCALE:.2f} km from where it was wanted,", line)
+    b.ZOOM_GRID = 256
+    small = filled(points, reach, land, high, level, spot, way, 4.1, fine)
+    drops = np.load(f"{out}/fine_{share}.npy").astype(float)
+    drops = drops[np.abs(((drops - spot + box / 2) % box - box / 2) @ way.T).max(axis=1) > 2.05]
+    drops = np.concatenate([drops, filled(points, reach, land, high, level, spot, way, 4.1, b.DROP)])
+    towns, ways = np.vstack([spot, saved["towns"][1:]]), np.concatenate([way[None], saved["ways"][1:]])
+    np.savez(f"{out}/water.npz", drops=drops.astype("f4"), small=small.astype("f4"), towns=towns, ways=ways, drowned=np.array([False, True, True]), level=level)
+    print(len(drops), "drops", b.DROP, "wide,", len(small), "drops", fine, f"wide; the sea stands at {level:.3f}, give or take {1000 * b.SCALE * spread / steep(spot):.0f} m")
+
+
 def main(directory: str, kept: str, out: str, what: str, drops: str = "0", size: str = "0", seconds: str = "0", start: str = "") -> None:
     """Estimate how much water is needed, or let it fall and measure it.
 
@@ -258,6 +341,9 @@ def main(directory: str, kept: str, out: str, what: str, drops: str = "0", size:
         level = np.sort(high[field < b.SURFACE])
         for share in (0.002, 0.01, 0.03, 0.05, 0.07, 0.1, 0.3):
             told(f"still water in {share} of the open space", smooth((high < level[int(share * len(level))]) & (field < b.SURFACE), field), land, share * len(level) * (box / len(field)) ** 3, saved["towns"])
+        return
+    if what == "town":
+        town(directory, dict(saved), out, drops, land)
         return
     count, wide = int(drops), float(size)
     b.DROPS = count

@@ -26,7 +26,10 @@ SCENES = [
      "choices": [["Rock", {"granite": "Speckled granite", "granite_plain": "Unspeckled granite", "limestone": "Limestone", "basalt": "Basalt", "sandstone": "Sandstone"}],
                  ["Light", {"plain": "Plain light", "daylight": "Daylight", "lamp": "Classic lamp", "rainbow": "Rainbow", "palette": "World Viewer colours",
                            "ice": "Pale blue", "leaf": "Pale green", "cream": "Cream", "yellow": "Yellow", "apricot": "Apricot", "pink": "Pink", "white": "Off-white", "dark": "Dark light"}]]},
-    {"name": "Shore city", "note": "A place cut from the simulation. In limestone, the spots are bright and small ones mixed, cream as far as the city can see and in other World Viewer colours beyond, and the city's windows are lit. With light from gravity, the 5% of the simulation's ground with the strongest or the weakest gravity glows instead of the spots, brighter the further past that it is. The others are the first tries: plain brown earth, orange light and no lit windows.",
+    {"name": "Shore city, new site", "note": "Shore city moved to the coast of the new ocean, which is 4.3 km deep on average, like the Pacific. It stands on limestone 120 to 410 m above the sea, with lit windows. The spots are bright and small ones mixed, all cream within 32 km. With light from gravity, the 5% of the simulation's ground with the strongest gravity glows instead; nine tenths of that is now under water.",
+     "choices": [["Look", {"mixed": "Limestone, cream spots and lit windows", "gravity_high": "Limestone, light where gravity is strong"}],
+                 ["View", {"near": "Close up", "close": "At the city's edge", "wide": "From far off"}]]},
+    {"name": "Shore city", "note": "The first site, now 8.8 km under the new ocean, with the small lake it had. A place cut from the simulation. In limestone, the spots are bright and small ones mixed, cream as far as the city can see and in other World Viewer colours beyond, and the city's windows are lit. With light from gravity, the 5% of the simulation's ground with the strongest or the weakest gravity glows instead of the spots, brighter the further past that it is. The others are the first tries: plain brown earth, orange light and no lit windows.",
      "choices": [["Look", {"limestone": "Limestone, cream spots and lit windows", "gravity_high": "Limestone, light where gravity is strong", "gravity_low": "Limestone, light where gravity is weak", "voids": "The voids", "few": "A few bright spots", "middle": "Middling spots", "mixed": "Bright and small spots mixed", "many": "Many dim spots"}],
                  ["View", {"near": "Close up", "close": "At the city's edge", "wide": "From far off"}]]},
 ]
@@ -34,6 +37,7 @@ SCENES = [
 
 PICKED = "This draw of the spots was picked for a bright one near the city; most have none so close."
 NOTES = {f"{light}|{view}": PICKED for light in ("limestone", "few", "mixed") for view in ("near", "close", "wide")} | {f"gravity_low|{view}": "No ground near the city glows here: the nearest is 24 km off, as cities stand where gravity is strong." for view in ("near", "close", "wide")}  # what to know about a Shore city picture
+NEW_NOTES = {f"mixed|{view}": PICKED for view in ("near", "close", "wide")}
 
 
 def uri(path: Path) -> str:
@@ -53,7 +57,9 @@ def picture(scene: str, first: str, second: str) -> str | None:
     ----------
     - how: How is a mix of choices matched to a render?
     """
-    if scene == "Shore city":
+    if scene == "Shore city, new site":
+        places = [f"city_light/ocean_{first}_{second}.jpg"]
+    elif scene == "Shore city":
         places = [f"city_light/{first}_{second}.jpg"]
     else:
         places = [f"renders/{first}_{second}.jpg"] + [f"rocks/{first}_render.jpg"] * (second == "plain") + [f"light_color/{second}.jpg"] * (first == "granite")
@@ -76,7 +82,7 @@ def main(out: str, *more: str) -> None:
         (one, firsts), (two, seconds) = scene["choices"]
         pictures = {f"{a}|{b}": src for a, b in itertools.product(firsts, seconds) if (src := picture(scene["name"], a, b))}
         scenes.append({"name": scene["name"], "note": scene["note"], "choices": [[one, list(firsts.items())], [two, list(seconds.items())]], "pictures": pictures,
-                       "notes": NOTES if scene["name"] == "Shore city" else {}, "photos": photos if scene["name"] != "Shore city" else {}})
+                       "notes": {"Shore city": NOTES, "Shore city, new site": NEW_NOTES}.get(scene["name"], {}), "photos": photos if scene["name"] == "Arch and pool" else {}})
         print(f"{scene['name']}: {len(pictures)} of {len(firsts) * len(seconds)} rendered")
     back = more[1].split("=", 1) if more[:1] == ("--back",) else None
     page = Path(__file__).with_name("explorer.html").read_text()

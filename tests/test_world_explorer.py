@@ -243,3 +243,37 @@ def test_the_gravity_switch_is_off_at_first_and_kept():
     assert restored({"sea": {}})["gravity"] is False
     assert restored({"sea": {}, "gravity_lines": True})["gravity"] is True
     assert "gravity_lines:S.gravity" in (Path(b.__file__).parent / "world.html").read_text()
+
+
+def test_the_person_is_the_base_body_and_as_tall_as_a_person():
+    sys.path.insert(0, str(Path(b.__file__).parents[2] / "scripts/sprite_drafts"))
+    import base_template as body
+
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    views = json.loads(page[page.index("const VIEWS=") + 12 :].split(";\n")[0])
+    for ours, theirs in zip(views, (body.FRONT, body.SIDE, body.BACK), strict=True):
+        assert [row.rstrip() for row in ours.split("/")] == [row.replace(".", " ").rstrip() for row in theirs.splitlines()]
+    dyes = dict(re.findall(r'(\w):"(#\w+)"', page[page.index("const DYES=") :].split(";\n")[0]))
+    assert dyes == dict(part.split("=") for part in body.PALETTE.split())
+    rows = [i for i, row in enumerate(body.FRONT.splitlines()) if row.strip(".")]
+    assert rows[-1] - rows[0] + 1 == 26 and rows[-1] == 27  # the drawing's soles are on its last row
+    tall = float(re.search(r"const TALL=([\d.]+),HEAD=26,VOXEL=TALL/1000/HEAD;", page).group(1))
+    assert tall == 1.8
+
+
+@pytest.mark.parametrize("slope", [0, 0.05, 0.2])
+def test_the_person_stands_with_both_feet_on_the_ground(slope):
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    code = page[page.index("const footing=") : page.index("const embody=")]
+    ground = f"land=p=>{slope}*p[0]+.01-p[2],S={{scale:5}},VOXEL=.0018/26;"
+    feet = ask_page(f"(()=>{{const {ground}{code};const p=placed([2,3,.0101+2*{slope}],[0,0,1],[0,1,0]);return [-4,4].flatMap(x=>[-2,3].map(y=>(p[2]-(.01+{slope}*(p[0]+x*VOXEL/5)))*5e6));}})()")
+    assert max(feet) == pytest.approx(0, abs=1)  # millimeters over the ground, at the corners of the boots
+    assert min(feet) == pytest.approx(-8 * 1800 / 26 * slope, abs=1)
+
+
+def test_the_city_stands_there_at_first_and_the_choice_of_a_person_is_kept():
+    assert restored(None)["shows"] == restored({"sea": {}, "city": {"shows": "tree"}})["shows"] == "city"
+    kept = {"sea": {}, "city": {"shows": "person"}, "camera": {"looks_at_from_middle": [1, 2, 3], "eye_direction": [0, 0, 1], "up": [0, 1, 0], "distance": 0.00116}}
+    assert restored(kept)["shows"] == "person"
+    assert restored(kept)["camera"]["dist"] == 0.00116
+    assert restored(kept | {"city": {}})["camera"]["dist"] == 0.05

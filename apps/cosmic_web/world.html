@@ -65,7 +65,7 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
 </style>
 </head>
 <body>
-<div id="stage"><canvas id="view" tabindex="0" aria-label="3D view of Allsides. Drag to turn, scroll or pinch to zoom, W A S D to fly, C to go to the city, G for gravity's lines."></canvas></div>
+<div id="stage"><canvas id="view" tabindex="0" aria-label="3D view of Allsides. Drag to turn, scroll or pinch to zoom, W A S D to fly, C to go to the city or the person, G for gravity's lines."></canvas></div>
 <div id="pin" hidden><span>Shore city</span></div>
 <div id="facts"><h1>Allsides</h1><p id="fact-view"></p><p id="fact-sea"></p></div>
 <div id="hint" role="status" hidden></div>
@@ -115,6 +115,7 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
   <input type="range" id="reach" min="-1.3" max="0.5" step="0.01" value="-0.3"></div>
  </div>
  <div class="sheet" id="sheet-city" role="tabpanel" aria-labelledby="tab-city" hidden>
+  <div class="row" role="group" aria-label="What stands there"><button id="show-city" aria-pressed="true">City</button><button id="show-person" aria-pressed="false">Person</button></div>
   <div class="row"><button id="city-put" aria-pressed="false">Place on the ground</button><button id="city-home">Back to Shore city</button><button id="city-lit" aria-pressed="true">Lit windows</button></div>
   <p class="told" id="city-told"></p>
  </div>
@@ -147,6 +148,7 @@ void main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0.,1.);}
 precision highp float;precision highp int;precision highp sampler3D;precision highp usampler3D;precision highp sampler2D;
 uniform sampler3D uFine,uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
 uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt,uSlant;uniform mat3 uCityWay;
+uniform vec3 uFromFoot,uInLand,uInPatch;uniform ivec3 uAtLand,uAtPatch;uniform mat3 uBodyWay;uniform float uVoxel,uClear;uniform int uPerson;uniform sampler2D uViews;
 uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
 uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle,uMid,uExpose;uniform vec4 uRise;
 out vec4 o;
@@ -155,6 +157,12 @@ const vec3 STOPPED=vec3(1.9,1.05,.9),THROWN=vec3(.25,.74,.80),PANE=vec3(1.9,.87,
 vec3 at(vec3 p){return (p/BOX+.5).zyx;}
 float edge(vec3 p){vec3 q=abs(p-uPatchAt)/uPatchAcross;return 1.-smoothstep(.40,.48,max(q.x,max(q.y,q.z)));}
 float land(vec3 p){float v=texture(uLand,at(p)).r,w=edge(p);if(w>0.)v=mix(v,texture(uPatch,((p-uPatchAt)/uPatchAcross+.5).zyx).r,w);return v*2.-1.00392;}
+float exact(sampler3D s,ivec3 b,vec3 f){ // between cells by hand, as the graphics card's own blending is too coarse for steps under a meter
+ ivec3 i=ivec3(floor(f)),n=textureSize(s,0);f-=vec3(i);i+=b;float v=0.;
+ for(int k=0;k<8;k++){ivec3 o=ivec3(k&1,k>>1&1,k>>2);vec3 w=mix(1.-f,f,vec3(o));v+=w.x*w.y*w.z*texelFetch(s,(((i+o)%n+n)%n).zyx,0).r;}return v;}
+float solid(vec3 rd,float t){ // land along a ray from the eye; near a person, counted from their feet, where numbers are small enough to be fine
+ vec3 p=uEye+rd*t;if(uPerson==0||t>.05)return land(p);vec3 d=uFromFoot+rd*t;float w=edge(p),v=0.;
+ if(w<1.)v=exact(uLand,uAtLand,uInLand+d*float(textureSize(uLand,0).x)/BOX);if(w>0.)v=mix(v,exact(uPatch,uAtPatch,uInPatch+d*float(textureSize(uPatch,0).x)/uPatchAcross),w);return v*2.-1.00392;}
 float sea(vec3 p){return texture(uSea,at(p)).r;}
 float glow(vec3 p){return texture(uLight,at(p)).r;}
 vec3 slope(vec3 p,float e){vec2 h=vec2(e,0);return vec3(land(p+h.xyy)-land(p-h.xyy),land(p+h.yxy)-land(p-h.yxy),land(p+h.yyx)-land(p-h.yyx));}
@@ -191,6 +199,17 @@ float city(vec3 a,vec3 d,out vec3 q,out vec3 n,out int which){ // in km from the
  for(int i=0;i<uCount;i++){vec4 w=uTowers[i];vec2 h=slab(a,d,vec3(w.xy-w.z,uFeet[i]-.05),vec3(w.xy+w.z,uFeet[i]+w.w));if(h.x<h.y&&h.x>0.&&h.x<best){best=h.x;which=i;}}
  if(which>=0){q=a+d*best;vec4 w=uTowers[which];vec3 c=(q-vec3(w.xy,uFeet[which]+w.w*.5-.025))/vec3(w.z,w.z,w.w*.5+.025),b=abs(c);n=b.x>b.y&&b.x>b.z?vec3(sign(c.x),0,0):b.y>b.z?vec3(0,sign(c.y),0):vec3(0,0,sign(c.z));}
  return best;}
+vec4 seenFrom(int side,int col,int up){return texelFetch(uViews,ivec2(side*20+col,27-up),0);}
+float body(vec3 rd,out vec3 n,out vec4 cloth){ // the person, in blocks one pixel of the drawing wide: filled where both the front and the side are
+ n=vec3(0);cloth=vec4(0);vec3 a=uFromFoot*uBodyWay/uVoxel+vec3(10,11,0),d=rd*uBodyWay/uVoxel;d+=vec3(equal(d,vec3(0)))*1e-3;
+ vec2 span=slab(a,d,vec3(0),vec3(20,20,26));if(span.x>=span.y||span.y<0.)return 1e9;
+ float t=max(span.x,0.);vec3 way=sign(d),q=(vec3(0)-a)/d,w=(vec3(20,20,26)-a)/d,m=min(q,w);n=m.x>m.y&&m.x>m.z?vec3(-way.x,0,0):m.y>m.z?vec3(0,-way.y,0):vec3(0,0,-way.z);
+ vec3 v=clamp(floor(a+d*t+way*1e-3),vec3(0),vec3(19,19,25)),next=(v+max(way,0.)-a)/d,step_=abs(1./d);
+ for(int k=0;k<70;k++){ivec3 i=ivec3(v);vec4 front=seenFrom(0,i.x,i.z),side=seenFrom(1,i.y,i.z);
+  if(front.a>.5&&side.a>.5){vec4 back=seenFrom(2,19-i.x,i.z);if(back.a<.5)back=front;cloth=abs(n.x)>.5?side:n.y>.5||abs(n.z)>.5&&i.y>10?front:back;return t;}
+  if(next.x<next.y&&next.x<next.z){t=next.x;next.x+=step_.x;v.x+=way.x;n=vec3(-way.x,0,0);}else if(next.y<next.z){t=next.y;next.y+=step_.y;v.y+=way.y;n=vec3(0,-way.y,0);}else{t=next.z;next.z+=step_.z;v.z+=way.z;n=vec3(0,0,-way.z);}
+  if(any(lessThan(v,vec3(0)))||any(greaterThan(v,vec3(19,19,25))))return 1e9;}
+ return 1e9;}
 vec3 tower(vec3 p,vec3 q,vec3 n,int i,float t){
  vec4 w=uTowers[i];float up=q.z-uFeet[i],pixel=t*uTan*2./uSize.y*uScale;vec3 N=uCityWay*n;
  vec3 c=vec3(.66,.57,.44)*(lit(p,N,.9)*mix(.55,1.,clamp(up/w.w,0.,1.))+PANE*uWindows*.16*exp(-up/.12));
@@ -205,19 +224,19 @@ void main(){
  vec3 safe=rd+vec3(equal(rd,vec3(0)))*1e-6;vec2 box=slab(ro,safe,vec3(-HALF+.01),vec3(HALF-.01));
  float slant=dot(rd,uFwd),t=max(max(box.x,0.),uNearCut/slant),end=box.y;vec3 col=vec3(0),pass=vec3(1);
  if(t>=end){o=vec4(tone(sky(rd)),1);return;}
- vec3 q,cn;int which;float tc=city((ro-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,cn,which);if(tc<t)tc=1e9;
+ vec3 q,cn;int which;float tc=city((ro-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,cn,which);vec4 cloth;if(uPerson>0)tc=body(rd,cn,cloth);if(tc<t)tc=1e9;int halves=uPerson>0?22:6;
  float begin=t;vec3 p=ro+rd*t;bool wet=sea(p)>0.,done=false;vec3 absorb=STOPPED/uReach*uScale;float mean=1.1/uReach*uScale;
- if(land(p)>0.&&begin>0.01){col=ground(p,rd,t,true);if(wet)col*=vec3(.5,.75,.8);o=vec4(tone(col),1);return;}
- t+=.02*hash(vec3(gl_FragCoord.xy,uSeed));float last=t,before=0.;bool lost=true;
+ if(solid(rd,t)>0.&&begin>(uPerson>0?1e-5:.01)){col=ground(p,rd,t,true);if(wet)col*=vec3(.5,.75,.8);o=vec4(tone(col),1);return;}
+ t+=(uPerson>0?1e-5:.02)*hash(vec3(gl_FragCoord.xy,uSeed));float last=t,before=0.;bool lost=true;
  for(int i=0;i<230;i++){
   p=ro+rd*t;
-  float l=land(p),w=sea(p);bool last_one=t>=min(tc,end);
-  if(l>0.){float a=last,b=t;for(int k=0;k<6;k++){float m=(a+b)*.5;if(land(ro+rd*m)>0.)b=m;else a=m;}
+  float l=solid(rd,t),w=sea(p);bool last_one=t>=min(tc,end);
+  if(l>0.){float a=last,b=t;for(int k=0;k<halves;k++){float m=(a+b)*.5;if(solid(rd,m)>0.)b=m;else a=m;}
    t=b;p=ro+rd*b;done=true;if(!wet||t-last<1e-4)break;}
   if(wet){vec3 now=pass*exp(-absorb*(t-last));vec3 mid=ro+rd*(t+last)*.5;float under=texture(uSeaFar,at(mid)).r*32.*CELL;
    col+=(pass-now)*THROWN*(uTint*uLit*glow(mid)*exp(-under*mean*.25)*.55+uFill*.5*exp(-under*mean*.2));pass=now;if(max(pass.r,max(pass.g,pass.b))<.012){done=false;tc=1e9;pass=vec3(0);lost=false;break;}}
   if(done||last_one){lost=false;break;}
-  if((w>0.)!=wet){float a=last,b=t;for(int k=0;k<6;k++){float m=(a+b)*.5;if((sea(ro+rd*m)>0.)!=wet)b=m;else a=m;}
+  if((w>0.)!=wet){float a=last,b=t;for(int k=0;k<halves;k++){float m=(a+b)*.5;if((sea(ro+rd*m)>0.)!=wet)b=m;else a=m;}
    vec3 h=ro+rd*b,n=-normalize(seaslope(h)+1e-6);if(!wet){
     float pixel=b*uTan*2./uSize.y;vec3 r=h*26.;n=normalize(n+(vec3(noise(r),noise(r+9.),noise(r+21.))-.5)*.05*(1.-smoothstep(.005,.05,pixel)));
     float c=max(dot(n,-rd),0.),f=.03+.97*pow(1.-c,5.);vec3 back=reflect(rd,n),seen=vec3(0);
@@ -228,11 +247,13 @@ void main(){
   float rock=texture(uFar,at(p)).r*32.-1.9,shore=(texture(uSeaFar,at(p)).r*32.-3.6)*CELL,rate=i>0?abs(w-before)/max(t-last,1e-4):9.;
   shore=max(shore,abs(w)/max(rate*1.7,3.));before=w; // over open sea, the potential itself tells how far the surface is at least
   float free=min(rock,shore/CELL);
-  float fine=mix(.046,.024,edge(p))+.005*t,ds=max(fine,free*CELL);if(wet)ds=min(ds,max(fine,uReach/uScale*.7));
-  last=t;t+=ds;t=min(t,min(tc,end)+1e-4);
+  float fine=mix(.046,.024,edge(p))+.005*t;if(uPerson>0)fine=min(fine,.2*t+uClear);float ds=max(fine,free*CELL);if(wet)ds=min(ds,max(fine,uReach/uScale*.7));
+  last=t;t+=ds;t=min(t,min(tc,end)+(uPerson>0?0.:1e-4));
  }
+ if(done&&t>tc){done=false;t=tc;}
  if(max(pass.r,max(pass.g,pass.b))>.0){
-  if(done)col+=pass*ground(p,rd,t,false);
+  if(done){vec3 g=ground(p,rd,t,false);if(uPerson>0){float r=length(uFromFoot+rd*t)/uVoxel/6.;g*=1.-.5*exp(-r*r);}col+=pass*g;} // less light comes to the ground right by the feet
+  else if(uPerson>0&&t>=tc)col+=pass*pow(cloth.rgb,vec3(2.2))*lit(ro+rd*tc,uBodyWay*cn,.9)*mix(.55,1.,clamp(dot(uFromFoot+rd*tc,uBodyWay[2])/uVoxel/26.,0.,1.));
   else if(t>=tc-1e-3)col+=pass*tower(ro+rd*tc,q,cn,which,tc);
   else if(lost||t>=end-1e-3)col+=pass*(wet?THROWN*uFill*.1:sky(rd));}
  float air=0.,far=min(t,end)-begin;for(int k=0;k<6;k++){float m=begin+far*(float(k)+.5)/6.;air+=glow(ro+rd*m);}
@@ -240,21 +261,21 @@ void main(){
  o=vec4(tone(col),1);}
 </script>
 <script id="stalk" type="x-shader/x-vertex">// follows the fragment shader's own functions, so that lines are hidden by the same land, water and towers
-in vec4 aFoot,aWay;out vec4 vPlace;uniform float uTall,uApart,uLong,uPad; // sizes in points of the screen
+in vec4 aFoot,aWay;out vec4 vPlace;uniform float uTall,uApart,uLong,uPad; // the foot counted from the eye; sizes in points of the screen
 const vec3 KINDS[3]=vec3[3](vec3(1.,.490,.612),vec3(.498,.839,.910),vec3(1.,.851,.627)); // falls off, sloping, level
-float seen(vec3 p,float point,out float wet){ // whether nothing is in the way, and through how much water
- vec3 d=p-uEye;float far=length(d);d/=far;wet=0.;vec3 safe=d+vec3(equal(d,vec3(0)))*1e-6;
- float t=max(max(slab(uEye,safe,vec3(-HALF+.01),vec3(HALF-.01)).x,0.),uNearCut/dot(d,uFwd)),end=far-4.*point-.002;
- if(t>=far)return 0.;vec3 q,n;int which;float tower=city((uEye-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,n,which);if(tower>t&&tower<far)return 0.;
+float seen(vec3 d,float point,out float wet){ // whether nothing is in the way, and through how much water
+ float far=length(d);d/=far;wet=0.;vec3 safe=d+vec3(equal(d,vec3(0)))*1e-6;
+ float t=max(max(slab(uEye,safe,vec3(-HALF+.01),vec3(HALF-.01)).x,0.),uNearCut/dot(d,uFwd)),end=far-4.*point-min(.002,.02*far);
+ if(t>=far)return 0.;vec3 q,n;int which;float tower=city((uEye-uCityAt)*uCityWay*uScale,safe*uCityWay*uScale,q,n,which);vec4 cloth;if(uPerson>0)tower=body(d,n,cloth);if(tower>t&&tower<far)return 0.;
  float last=t,before=0.;
- for(int i=0;i<160;i++){vec3 at_=uEye+d*t;if(land(at_)>0.)return 0.;float w=sea(at_);
+ for(int i=0;i<160;i++){vec3 at_=uEye+d*t;if(solid(d,t)>0.)return 0.;float w=sea(at_);
   if(i>0&&(w>0.||before>0.))wet+=(t-last)*(w>0.&&before>0.?1.:max(w,before)/(abs(w)+abs(before)+1e-6));
-  before=w;last=t;if(t>=end)break;t=min(end,t+max(mix(.046,.024,edge(at_))+.005*t,(texture(uFar,at(at_)).r*32.-1.9)*CELL));}
+  before=w;last=t;if(t>=end)break;float fine=mix(.046,.024,edge(at_))+.005*t;if(uPerson>0)fine=min(fine,.2*t+uClear);t=min(end,t+max(fine,(texture(uFar,at(at_)).r*32.-1.9)*CELL));}
  return 1.;}
 void main(){
- float u=float(gl_VertexID/2)/4.,side=float(gl_VertexID%2)*2.-1.,deep=dot(aFoot.xyz-uEye,uFwd),point=2.*uTan*deep/uTall,shown=smoothstep(.7,1.4,aFoot.w/(uApart*point));
+ float u=float(gl_VertexID/2)/4.,side=float(gl_VertexID%2)*2.-1.,deep=dot(aFoot.xyz,uFwd),point=2.*uTan*deep/uTall,shown=smoothstep(.7,1.4,aFoot.w/(uApart*point));
  gl_Position=vec4(2,2,2,1);o=vec4(0);vPlace=vec4(0);if(deep<=uNearCut||shown<=0.)return;
- float tall=uLong*point*shown;vec3 p=aFoot.xyz+aWay.xyz*tall*u,a=aFoot.xyz-uEye,b=a+aWay.xyz*tall;if(dot(b,uFwd)<=.01)return;
+ float tall=uLong*point*shown;vec3 a=aFoot.xyz,b=a+aWay.xyz*tall,p=a+aWay.xyz*tall*u;if(dot(b,uFwd)<=.01*deep)return;
  vec2 wide=vec2(uSize.x/uSize.y,1),A=vec2(dot(a,uRight),dot(a,uUp))/dot(a,uFwd)/uTan*uTall*.5,B=vec2(dot(b,uRight),dot(b,uUp))/dot(b,uFwd)/uTan*uTall*.5;
  if(any(greaterThan(abs(A),wide*uTall*.5+60.)))return;
  float l=length(B-A);vec2 along=l>.01?(B-A)/l:vec2(0,1);float x=mix(-uPad,l+uPad,u);
@@ -280,7 +301,7 @@ const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=
 const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
 const USUAL={level:-1.5712,share:.0069,angle:6}; // the sea stands this much lower, in gravity's potential, than in the water that was let fall
-const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,gravity:false,
+const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,gravity:false,shows:"city",
  camera:{at:[-.6366,-4.1901,7.0647],dir:unit([-.2801,-.9127,.2976]),dist:23.2771,cut:0,up:unit([-.7894,-.1912,.5833])}}); // chosen by the user in this page
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
@@ -430,35 +451,53 @@ const stand=()=>{const c=city(),k=1/S.scale;G.city=c;
  const feet=D.towers.map((t,i)=>over(add(add(add(c.at,c.way[0],t[0]*k),c.way[1],t[1]*k),c.way[2],G.feet[i]*k)));
  let shore=null;const ways=[];for(let i=0;i<900;i++){const y=1-2*(i+.5)/900,r=Math.sqrt(1-y*y),a=i*2.399963;ways.push([Math.cos(a)*r,y,Math.sin(a)*r]);}
  for(let r=.01;r<6&&shore===null;r+=r<1?.01:.03)for(const w of ways){const p=add(middle,w,r);if(sea(p)>0&&land(p)<0){shore=r*S.scale;break;}}
+ embody(c,middle);
  G.stands={slope:Math.atan(tilt)*180/Math.PI,low:Math.min(...feet),high:Math.max(...feet),shore,middle:over(middle)};};
 
 // ---- gravity's lines: they stand on the ground, away from gravity's pull, or along it where it pulls one off
 const LEVEL=.9,APART=40,LONG=27,PAD=2.6; // level ground has gravity this straight into it; the rest in points of the screen
 const leaning=(up,out)=>{const fit=dot(up,out);return {way:fit>0?up:up.map(v=>-v),kind:fit>LEVEL?2:fit>0?1:0};};
-const sizeOf=k=>BOX/8/2**k,FINEST=10,STEM=3; // places for lines come in sets, each half as far apart as the last; all sets up to STEM are found at once, the finer ones where one looks
+const sizeOf=k=>BOX/8/2**k,FINEST=17,STEM=3; // places for lines come in sets, each half as far apart as the last; all sets up to STEM are found at once, the finer ones where one looks
 const stalks=()=>{ // of random places on the ground, first those far apart, then ever more between them
- const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map()),cells:new Map(),roots:[],coarse:[]};
+ const s=G.stalks={sets:Array.from({length:FINEST+1},()=>new Map()),cells:Array.from({length:FINEST+1},()=>new Map()),roots:[],coarse:[]};
  for(let k=0;k<=STEM;k++)for(const p of grounds())if(Math.abs(land(p))<.02)root(p,k,s.coarse);
  const M=8*2**STEM;for(let x=0;x<M;x++)for(let y=0;y<M;y++)for(let z=0;z<M;z++){let any=false;for(let i=0;i<8&&!any;i++)any=G.skin[((2*x+(i&1))*N+2*y+(i>>1&1))*N+2*z+(i>>2)]>0;if(any)s.roots.push([x,y,z]);}};
-const keyOf=(x,y,z)=>(x*8193+y)*8193+z;
+const keyOf=(x,y,z)=>x<8192&&y<8192&&z<8192?(x*8193+y)*8193+z:`${x},${y},${z}`;
 const root=(p,k,into)=>{ // a line there, unless one is close already
  const {sets}=G.stalks,near=.75*sizeOf(k);
  for(let j=0;j<=k;j++){const s=sizeOf(j),[a,b]=[-near,near].map(e=>p.map(v=>Math.floor((v+HALF+e)/s)));for(let x=a[0];x<=b[0];x++)for(let y=a[1];y<=b[1];y++)for(let z=a[2];z<=b[2];z++)for(const q of sets[j].get(keyOf(x,y,z))||[])if((q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2<near*near)return;}
  const key=keyOf(...p.map(v=>Math.floor((v+HALF)/sizeOf(k)))),{way,kind}=leaning(unit(grad(phi,p,CELL/2)),unit(grad(land,p,CELL/4)).map(v=>-v)),line=[...p,sizeOf(k),...way,kind];
  if(sets[k].has(key))sets[k].get(key).push(line);else sets[k].set(key,[line]);into.push(line);};
 const grown=(k,c)=>{ // the lines of one cell of a finer set, or nothing where it holds no ground
- const {cells}=G.stalks,key=keyOf(...c)*16+k;let got=cells.get(key);if(got!==undefined)return got;
+ const {cells}=G.stalks,key=keyOf(...c);let got=cells[k].get(key);if(got!==undefined)return got;
  const s=sizeOf(k),low=c.map(v=>v*s-HALF),mid=onGround(low.map(v=>v+s/2));got=null;
  if(Math.hypot(...mid.map((v,i)=>v-low[i]-s/2))<s){got=[];for(let n=0;n<3;n++){const p=onGround(low.map((v,i)=>v+s*mod((c[0]*.7549+c[1]*.5698+c[2]*.4302)*(i+1)*7.13+(n+1)*[.8191,.6711,.5498][i],1)));if(p.every((v,i)=>v>=low[i]&&v<low[i]+s)&&Math.abs(land(p))<.02)root(p,k,got);}}
- cells.set(key,got);return got;};
+ cells[k].set(key,got);return got;};
 const growing=()=>{ // all lines the view may show; false while there are more to find
  const {eye,f}=frame(),{coarse,roots}=G.stalks,H=gl.canvas.clientHeight,W=gl.canvas.clientWidth,point=2*TAN/H,open=Math.atan(TAN*Math.hypot(1,W/H)*1.08),out=[],view=[...eye,...f,H,W].join();if(!more&&view===G.stalks.view)return true;G.stalks.view=view;const until=performance.now()+clamp(spent*.6,10,200);let whole=true;
- const inView=(p,r)=>{const d=add(p,eye,-1),deep=dot(d,f);if(deep<-r)return -1;const far=len(d);return far<2*r||Math.acos(clamp(deep/far,-1,1))-Math.asin(Math.min(1,r/far))<open?Math.max(deep-r,.01):-1;};
+ const inView=(p,r)=>{const d=add(p,eye,-1),deep=dot(d,f);if(deep<-r)return -1;const far=len(d);return far<2*r||Math.acos(clamp(deep/far,-1,1))-Math.asin(Math.min(1,r/far))<open?Math.max(deep-r,.25*deep,1e-5):-1;};
  for(const l of coarse){const deep=inView(l,0);if(deep>0&&l[3]>.7*APART*point*deep)out.push(l);}
  const visit=(k,c)=>{const s=sizeOf(k),deep=inView(c.map(v=>(v+.5)*s-HALF),s*.87);if(deep<0||sizeOf(k+1)<=.7*APART*point*deep)return;
-  for(let i=0;i<8;i++){const d=[2*c[0]+(i&1),2*c[1]+(i>>1&1),2*c[2]+(i>>2)];if(performance.now()>until&&!G.stalks.cells.has(keyOf(...d)*16+k+1)){whole=false;continue;}const got=grown(k+1,d);if(got){out.push(...got);if(k+1<FINEST)visit(k+1,d);}}};
+  for(let i=0;i<8;i++){const d=[2*c[0]+(i&1),2*c[1]+(i>>1&1),2*c[2]+(i>>2)];if(performance.now()>until&&!G.stalks.cells[k+1].has(keyOf(...d))){whole=false;continue;}const got=grown(k+1,d);if(got){out.push(...got);if(k+1<FINEST)visit(k+1,d);}}};
  const big=sizeOf(STEM),most=(sizeOf(STEM+1)/(.7*APART*point)/Math.cos(open)+big)**2;for(const c of roots){const x=(c[0]+.5)*big-HALF-eye[0],y=(c[1]+.5)*big-HALF-eye[1],z=(c[2]+.5)*big-HALF-eye[2];if(x*x+y*y+z*z<most&&x*f[0]+y*f[1]+z*f[2]>-big)visit(STEM,c);}
- const data=new Float32Array(out.length*8);out.forEach((l,i)=>data.set(l,i*8));G.stalks.count=out.length;gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return whole;};
+ const data=new Float32Array(out.length*8);out.forEach((l,i)=>{data.set(l,i*8);for(let j=0;j<3;j++)data[i*8+j]=l[j]-eye[j];});G.stalks.count=out.length;gl.bindBuffer(gl.ARRAY_BUFFER,stalkData);gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);return whole;};
+
+// ---- a person, in place of the city: the base body all sprites are drawn from (scripts/sprite_drafts/base_template.py), from the front, facing right and from behind
+const TALL=1.8,HEAD=26,VOXEL=TALL/1000/HEAD; // meters; pixels of the drawing from soles to hair; km for each
+const DYES={k:"#2b2d3a",h:"#577277",s:"#c7cfcc",e:"#090a14",c:"#a8b5b2",d:"#819796",b:"#394a50"};
+const VIEWS=["//        hhhh/      hhhhhhhh/     hhhhhhhhhh/    hhhhhhhhhhhh/    hhsssssssshh/    hssdddsddssh/    hsssessesssh/    hsssessesssh/    hsssessesssh/     sssessesss/     ssssssssss/     ssssssssss/       ssssss/     ccdssssdcc/    cccccccccccc/    cccdccccdccc/    ccdccccccdcc/    ccdccccccdcc/    ccdccccccdcc/    ccdccccccdcc/    ssdccccccdss/      bbbbbbbb/      bbbbbbbb/      bbbbbbbb/      bbb  bbb/      kkk  kkk","//        hhhhhh/       hhhhhhhh/      hhhhhhhhhh/      hhhhhhhhhh/      hhhhhsssss/      hhhhsssdds/      hhhhsssses/      hhhhsssses/      hhhhsssses/      hhhhsssses/      hhssssssss/       sssssssss/        sssssss/         cccd/        cccccc/        cdccdc/        cdccdc/        cdccdc/        cdccdc/        cdccdc/        cssssc/         bbbb/         bbbb/         bbbb/         bbbb/         kkkkk","//        hhhh/      hhhhhhhh/     hhhhhhhhhh/    hhhhhhhhhhhh/    hhhhhhhhhhhh/    hhhhhhhhhhhh/    hhhhhhhhhhhh/    hhhhhhhhhhhh/    hhhhhhhhhhhh/     hhhhhhhhhh/      shhhhhhs/       ssssss/       cccccc/     cccccccccc/    cccccccccccc/    cccdccccdccc/    ccdccccccdcc/    ccdccccccdcc/    ccdccccccdcc/    ccdccccccdcc/    ssdccccccdss/      bbbbbbbb/      bbbbbbbb/      bbbbbbbb/      bbb  bbb/      kkk  kkk"];
+const person=()=>S.shows==="person",closest=()=>person()?.002/S.scale:.08; // how near the camera may come
+const footing=(at,up)=>{ // the ground right above or below a place that is close to it, to a millimeter
+ let a=-1e-4,b=1e-4;while(land(add(at,up,a))<=0&&a>-.1)a*=2;while(land(add(at,up,b))>0&&b<.1)b*=2;for(let k=0;k<44;k++){const m=(a+b)/2;if(land(add(at,up,m))>0)a=m;else b=m;}return (a+b)/2;};
+const placed=(at,up,ahead)=>{ // on both feet: as high as the lowest ground under the boots
+ const left=cross(up,ahead),k=VOXEL/S.scale,base=add(at,up,footing(at,up));let low=0;for(const x of [-4,4])for(const y of [-2,3])low=Math.min(low,footing(add(add(base,left,x*k),ahead,y*k),up));return add(base,up,low);};
+const embody=(c,middle)=>{
+ const facing=p=>{const up=upAt(p),to=c.watched?add(c.watched,p,-1):add(c.way[0].map(v=>v*-.5),c.way[1],-1);return [up,unit(add(to,up,-dot(to,up))).map(v=>-v)];}, // looks back at who comes to see, the water behind
+  steep=(p,up)=>Math.acos(clamp(-dot(unit(grad(land,p,.01)),up),-1,1))*180/Math.PI;
+ let best=S.city?c.at:middle,most=-1e9;if(!S.city)for(let i=0;i<400;i++){const a=i*2.399963,r=Math.sqrt(i/400),q=add(add(middle,c.way[0],Math.cos(a)*r*.15),c.way[1],Math.sin(a)*r*.15),h=footing(q,c.way[2]);if(Math.abs(h)>.09)continue;
+  const p=add(q,c.way[2],h),[up,ahead]=facing(p),eye=add(p,up,.01);let score=-.5*steep(p,up)-2*r;if(sea(p)>-.02)score-=99;if(slant(sine(field(G.slant,256,p)))<USUAL.angle+.5)score-=9;
+  for(let t=.01;t<.5;t+=.02)if(land(add(eye,add(ahead,up,-.02),-t))>0){score-=20;break;}if(score>most){most=score;best=p;}} // near the middle of the city: level, dry, not glowing itself, the way to the water open
+ const [up,ahead]=facing(best),at=placed(best,up,ahead);G.person={at,up,ahead,left:cross(up,ahead),slope:steep(at,up)};};
 
 // ---- the camera
 let cam={at:[0,0,0],dir:[0,0,1],dist:20,cut:0,up:null};
@@ -466,25 +505,29 @@ const frame=()=>{const up=cam.up||(cam.up=upAt(cam.at)),f=cam.dir.map(v=>-v),r=u
 const settle=()=>{const now=upAt(cam.at),old=cam.up||now,c=clamp(dot(old,now),-1,1);if(c<.99999){let axis=cross(old,now);axis=len(axis)<1e-6?frame().r:unit(axis);const a=Math.min(Math.acos(c),.12);cam.up=unit(turn(old,axis,a));cam.dir=unit(turn(cam.dir,axis,a));return Math.acos(c)>.12;}cam.up=now;return false;};
 const orbit=(x,y)=>{const up=cam.up;cam.dir=unit(turn(cam.dir,up,-x));const lift=Math.asin(clamp(dot(cam.dir,up),-1,1)),to=clamp(lift+y,-1.45,1.5),r=unit(cross(up,cam.dir));cam.dir=unit(turn(cam.dir,r,lift-to));};
 const slide=(x,y)=>{const {r,u}=frame(),k=2*cam.dist*TAN/gl.canvas.clientHeight;cam.at=add(add(cam.at,r,-x*k),u,y*k).map(v=>clamp(v,-HALF,HALF));};
-const fly=(way,side,rise,dt)=>{const {f,r,eye}=frame(),k=dt*clamp(cam.dist,.15,6)*.7,d=add(add(f.map(v=>v*way*k),r,side*k),cam.up,rise*k);if(land(add(eye,d,2))>0&&land(eye)<=0&&!cam.cut)return;cam.at=add(cam.at,d).map(v=>clamp(v,-HALF,HALF));};
+const fly=(way,side,rise,dt)=>{const {f,r,eye}=frame(),k=dt*clamp(cam.dist,person()?closest():.15,6)*.7,d=add(add(f.map(v=>v*way*k),r,side*k),cam.up,rise*k);if(land(add(eye,d,2))>0&&land(eye)<=0&&!cam.cut)return;cam.at=add(cam.at,d).map(v=>clamp(v,-HALF,HALF));};
 const TAN=Math.tan(25*Math.PI/180);
 const ray=(x,y)=>{const {eye,f,r,u}=frame(),b=$("view").getBoundingClientRect(),a=b.width/b.height;return {eye,way:unit(add(add(f,r,TAN*a*((x-b.left)/b.width*2-1)),u,TAN*(1-(y-b.top)/b.height*2))),f};};
 const nearCut=()=>{ // how far off the picture begins: some way toward what is looked at, so that land close by doesn't block the view, and less of it near the ground
- const x=clamp((cam.dist-.6)/3.4,0,1),least=.15+.2*x*x*(3-2*x),{eye,f}=frame();let c=(least+(1-least)*cam.cut)*cam.dist;if(cam.cut)return c;
+ const x=clamp((cam.dist-.6)/3.4,0,1),least=(.15+.2*x*x*(3-2*x))*(person()?clamp(cam.dist/.3,0,1):1),{eye,f}=frame();let c=(least+(1-least)*cam.cut)*cam.dist;if(cam.cut)return c;
  if(eye.every(v=>Math.abs(v)<HALF)&&land(eye)>0&&land(add(eye,f,c))>0)for(let d=c;d<cam.dist;d+=.03)if(land(add(eye,f,d))<=0){c=d+.05;break;}
- if(G.city){const way=add(G.city.at,eye,-1),deep=dot(way,f),size=.7/S.scale;if(deep>0&&Math.sqrt(Math.max(dot(way,way)-deep*deep,0))<deep*.8)c=Math.min(c,Math.max(0,deep-size));} // never the city
+ if(G.city){const way=add(person()?G.person.at:G.city.at,eye,-1),deep=dot(way,f),size=(person()?.0025:.7)/S.scale;if(deep>0&&Math.sqrt(Math.max(dot(way,way)-deep*deep,0))<deep*.8)c=Math.min(c,Math.max(0,deep-size));} // never the city
  return c;};
 let near=null;const easeCut=dt=>{const to=nearCut(),off=to-near;near=near===null||Math.abs(off)<.002*cam.dist?to:near+off*(1-Math.exp(-dt/90));return near!==to;}; // it moves over smoothly
 const pick=(x,y)=>{const {eye,way,f}=ray(x,y);let t=(near??nearCut())/dot(way,f);
  for(let i=0;i<3;i++){const a=(-HALF-eye[i])/way[i],b=(HALF-eye[i])/way[i];t=Math.max(t,Math.min(a,b)+.01);}
  if(land(add(eye,way,t))>0)return null;for(;t<60;){const p=add(eye,way,t);if(p.some((v,i)=>Math.abs(v)>HALF&&v*way[i]>0))return null;if(land(p)>0){let a=t-.04,b=t;for(let k=0;k<8;k++){const m=(a+b)/2;if(land(add(eye,way,m))>0)b=m;else a=m;}return add(eye,way,b);}t+=.03+.004*t;}return null;};
-const goes={all(){aim([0,0,0],[.55,-.62,.56],25,.6);},deep(){const p=G.deepest,up=upAt(p);let d=0;for(;d<6&&sea(add(p,up,d))>0;d+=.03);aim(add(p,up,d),null,8,0,.9);},city(){const c=G.city,up=c.way[2],to=c.watched&&add(c.watched,c.at,-1),back=to?unit(add(to,up,-dot(to,up))).map(v=>-v):unit(add(c.way[0].map(v=>v*.5),c.way[1],-.8)); // the water its citizens watch lies behind it
+const goes={all(){aim([0,0,0],[.55,-.62,.56],25,.6);},deep(){const p=G.deepest,up=upAt(p);let d=0;for(;d<6&&sea(add(p,up,d))>0;d+=.03);aim(add(p,up,d),null,8,0,.9);},city(){if(person())return toPerson();const c=G.city,up=c.way[2],to=c.watched&&add(c.watched,c.at,-1),back=to?unit(add(to,up,-dot(to,up))).map(v=>-v):unit(add(c.way[0].map(v=>v*.5),c.way[1],-.8)); // the water its citizens watch lies behind it
  aim(add(c.at,up,.3/S.scale),add(back,up,to?.3:.58),Math.max(2.3,.62/TAN*gl.canvas.clientHeight/gl.canvas.clientWidth)/S.scale,0,to?null:undefined); // all of the city, on narrow screens too
  while(land(frame().eye)>0&&cam.dist>.1)cam.dist*=.85;}};
+const toPerson=()=>{const p=G.person,k=.001/S.scale;aim(add(p.at,p.up,.95*k),add(p.ahead,p.up,.1),TALL/2/TAN*3*k,0,null);overGround();}; // a third of the picture high
+const overGround=(most=150)=>{ // the eye rises, a little at a time, until neither it nor the way to the person is in the ground
+ if(!person()||cam.dist>1.5||cam.cut)return;const was=cam.dir,ways=[was],hid=()=>{for(let t=0;t<.9;t+=.075)if(land(add(cam.at,cam.dir,cam.dist*(1-t)))>0)return true;return land(add(add(cam.at,cam.dir,cam.dist),cam.up,-.07*cam.dist))>0;};
+ while(hid()&&ways.length<150)ways.push(cam.dir=unit(add(cam.dir,cam.up,.02)));cam.dir=hid()?was:ways[Math.min(most,ways.length-1)];if(cam.dir!==was)wake();};
 let spent=0,more=false,trip=null;const travel=go=>{ // quickly to where `go` looks, nearing at an even pace, and over the land rather than through it
  const from={...cam};trip=null;go();const to=cam;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  trip={from,to,far:len(add(to.at,from.at,-1)),begun:performance.now()};cam={...from,cut:0};};
-const travelled=now=>{const {from,to,far,begun}=trip,x=clamp((now-begun)/1100,0,1),t=x*x*(3-2*x);if(x===1){cam=to;trip=null;return;}
+const travelled=now=>{const {from,to,far,begun}=trip,x=clamp((now-begun)/(1100+(person()?110*Math.abs(Math.log(from.dist/to.dist)):0)),0,1),t=x*x*(3-2*x);if(x===1){cam=to;trip=null;return;}
  const dist=Math.exp(Math.log(from.dist)*(1-t)+Math.log(to.dist)*t),near=Math.abs(Math.log(from.dist/to.dist))>.7?(from.dist-dist)/(from.dist-to.dist):t,mix=(a,b)=>unit(add(a.map(v=>v*(1-t)),b,t+1e-4));
  cam={at:add(from.at,add(to.at,from.at,-1),near),dir:mix(from.dir,to.dir),up:mix(from.up,to.up),dist:dist+Math.max(0,far*1.2-Math.max(from.dist,to.dist))*Math.sin(Math.PI*t),cut:0};};
 const aim=(at,dir,dist,cut,lift)=>{cam={at,dir:[0,0,1],dist,cut,up:upAt(at)};if(!dir){const c=add(G.city.at,at,-1),side=unit(add(c,cam.up,-dot(c,cam.up)));dir=add(side.map(v=>-v),cam.up,lift);}cam.dir=unit(dir);if(!cam.cut&&lift!==null)clearWay();};
@@ -507,8 +550,10 @@ const start=()=>{
  [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(plainWay=gl.createVertexArray());
  floats=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const byte=[gl.R8,gl.RED,gl.UNSIGNED_BYTE],half=[gl.R16F,gl.RED,gl.FLOAT],pair=[gl.RG16UI,gl.RG_INTEGER,gl.UNSIGNED_SHORT];
- Object.entries({uFine:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
+ Object.entries({uFine:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null,uViews:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
  gl.activeTexture(gl.TEXTURE0+T.uSpots.unit);gl.bindTexture(gl.TEXTURE_2D,T.uSpots.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ {const px=new Uint8Array(60*28*4);VIEWS.forEach((v,n)=>v.split("/").forEach((row,y)=>[...row].forEach((c,x)=>{if(DYES[c])px.set([1,3,5].map(i=>parseInt(DYES[c].slice(i,i+2),16)).concat(255),((y*60)+n*20+x)*4);})));
+  gl.activeTexture(gl.TEXTURE0+T.uViews.unit);gl.bindTexture(gl.TEXTURE_2D,T.uViews.tex);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,60,28,0,gl.RGBA,gl.UNSIGNED_BYTE,px);}
  load3("uLand",256,G.land);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);
  low={tex:gl.createTexture(),fbo:gl.createFramebuffer()};full={tex:gl.createTexture(),fbo:gl.createFramebuffer()};return true;};
 const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.texImage2D(gl.TEXTURE_2D,0,deep?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,deep?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
@@ -520,10 +565,12 @@ const tell=(U,b,jitter)=>{ // the shader all it needs to know
  const {eye,f,r,u}=frame();for(const k in T)gl.uniform1i(U[k],T[k].unit);
  const c=G.city;gl.uniform2f(U.uSize,b.w,b.h);gl.uniform2f(U.uJitter,...jitter);gl.uniform3fv(U.uEye,eye);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);gl.uniform3fv(U.uFwd,f);
  gl.uniform3fv(U.uTint,tint());gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
- gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,D.towers.length);
+ gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,person()?0:D.towers.length);
+ {const p=G.person,split=(v,n,a)=>{const q=v.map(x=>x*n-.5),i=q.map(Math.floor);gl.uniform3iv(U["uAt"+a],i);gl.uniform3fv(U["uIn"+a],q.map((x,k)=>x-i[k]));};gl.uniform1i(U.uPerson,person()?1:0);gl.uniform1f(U.uVoxel,VOXEL/S.scale);gl.uniform1f(U.uClear,person()&&cam.dist<1?Math.max(1e-5,-.3*footing(eye,cam.up)):.03);gl.uniform3fv(U.uFromFoot,add(eye,p.at,-1));gl.uniformMatrix3fv(U.uBodyWay,false,[...p.left,...p.ahead,...p.up]);
+  split(p.at.map(v=>v/BOX+.5),256,"Land");split(p.at.map((v,i)=>(v-D.patch.at[i])/D.patch.across+.5),D.patch.grid,"Patch");}
  gl.uniform4f(U.uRise,...(S.source==="rising"?[...D.rising.steps,D.against.rising*1e12,G.threshold*1e12]:[0,0,0,0]));gl.uniform3f(U.uSlant,...(slanted()?[...D.slant.steps,S.source==="along"?G.threshold:-G.threshold]:[0,0,0]));gl.uniform1f(U.uAngle,S.angle); // in units a phone's numbers hold
  gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,near??nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
- gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);};
+ gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows&&!person()?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);};
 const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
  gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);tell(U,b,jitter);
  if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
@@ -541,7 +588,7 @@ const draw=now=>{requestAnimationFrame(draw);if(!gl||gl.isContextLost()||documen
  const dt=Math.min(now-lastTick,400);lastTick=now;spent=dt;
  if(held.size){trip=null;const h=k=>held.has(k)?1:0;fly(h("w")-h("s"),h("d")-h("a"),h("e")-h("q"),Math.min(dt,60)/1000);wake();}
  if(trip){travelled(performance.now());wake();}else if(settle())wake();if(easeCut(dt))wake();
- if(now<moving||!shown||more&&S.gravity){if(shown&&dt<399)ease=clamp(ease*(dt>40?.93:dt<24?1.03:1),.22,.75);sized(low,Math.max(2,Math.round(w*ease)),Math.max(2,Math.round(h*ease)));paint(low,[0,0]);put(low,1);stroke();shown++;overlay();return;}
+ if(now<moving||!shown||more&&S.gravity){if(shown&&dt<399)ease=clamp(ease*(dt>40?.93:dt<24?1.03:1),.22,.75);if(!trip)overGround(3);sized(low,Math.max(2,Math.round(w*ease)),Math.max(2,Math.round(h*ease)));paint(low,[0,0]);put(low,1);stroke();shown++;overlay();return;}
  if(sharp>=(floats?SAMPLES:1))return;
  sized(full,w,h,floats);if(!strip&&!sharp){gl.bindFramebuffer(gl.FRAMEBUFFER,full.fbo);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);overlay();save();}
  if(dt>70&&strips<48)strips=Math.ceil(strips*1.5);const j=sharp?[halton(sharp,2)-.5,halton(sharp,3)-.5]:[0,0],at=i=>Math.round(h*Math.min(1,i/strips));
@@ -551,8 +598,8 @@ const draw=now=>{requestAnimationFrame(draw);if(!gl||gl.isContextLost()||documen
 const km=v=>v>=10?`${v.toFixed(0)} km`:v>=1?`${v.toFixed(1)} km`:`${Math.round(v*1000)} m`,pct=v=>`${v<.1?(100*v).toFixed(1):Math.round(100*v)}%`;
 const say=(id,t)=>{const e=$(id);if(e.textContent!==t)e.textContent=t;};
 const overlay=()=>{const W=gl.canvas.clientWidth,H=gl.canvas.clientHeight,wide=2*cam.dist*TAN*W/H*S.scale;G.wide=wide;say("fact-view",`${km(wide)} across the view`);
- const {eye,f,r,u}=frame(),p=add(G.city.at,eye,-1),z=dot(p,f),x=dot(p,r)/z/TAN*H/W,y=dot(p,u)/z/TAN,pin=$("pin"),size=1/S.scale/z/TAN*H/2;
- pin.hidden=!(z>(near??0)&&Math.abs(x)<.95&&Math.abs(y)<.95&&size<60);pin.style.transform=`translate(${(x+1)/2*W}px,${(1-y)/2*H}px)`;scaleTold();};
+ const {eye,f,r,u}=frame(),p=add(person()?G.person.at:G.city.at,eye,-1),z=dot(p,f),x=dot(p,r)/z/TAN*H/W,y=dot(p,u)/z/TAN,pin=$("pin"),size=(person()?TALL/1000:1)/S.scale/z/TAN*H/2;
+ pin.hidden=!(z>(near??0)&&Math.abs(x)<.95&&Math.abs(y)<.95&&size<(person()?14:60));pin.style.transform=`translate(${(x+1)/2*W}px,${(1-y)/2*H}px)`;scaleTold();};
 const scaleTold=()=>{const top=Math.max(...D.towers.map(t=>t[3]))*1000,d=G.depth;say("scale-facts",`The box is ${km(BOX*S.scale)} wide, and the view ${km(G.wide)}. The deepest water is ${km(d.most*S.scale)}, the mean ${km(d.mean*S.scale)}. The tallest tower is ${Math.round(top)} m${d.most?`, and ${Math.round(d.most*S.scale*1000/top)} of them stacked would reach up from the deepest place to the surface`:""}.`);};
 const told=()=>{const d=G.depth,rise=(S.level-USUAL.level)*G.rise*S.scale;
  say("scale-told",`${S.scale.toFixed(S.scale<10?1:0)} km`);say("level-told",Math.abs(S.level-USUAL.level)<1e-4?"as today":`about ${km(Math.abs(rise))} ${rise>0?"higher":"lower"}`);
@@ -564,7 +611,9 @@ const told=()=>{const d=G.depth,rise=(S.level-USUAL.level)*G.rise*S.scale;
  say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:against()?pct(G.capped?G.glows:S.share):S.source==="spots"?pct(G.glows||0):"");middayTold();
  say("source-told",{along:`Lit where matter slides along the ground, less steeply in or out than the angle below: 0° is flat along it, 90° straight through. Twice as fast is twice as bright: |v × n|, with v the velocity of matter and n the way straight out of the ground.`,through:"Brightest where matter moves fastest straight through the ground's surface, in or out: |v · n|, with v the velocity of matter and n the way straight out of the ground.",rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);{const v=S.midday?S.exposure:S.bright;say("bright-told",`${v.toFixed(v<1?2:1)} ×`);};say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
  const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
- say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
+ const who=person();$("show-city").setAttribute("aria-pressed",!who);$("show-person").setAttribute("aria-pressed",who);$("city-lit").hidden=who;say("go-city",who?"Go to person":"Go to city");$("pin").firstElementChild.textContent=who?"Person":"Shore city";
+ if(who)say("city-told",`A person, ${TALL} m tall, ${S.city?"where you placed them":"by where Shore city stands"}. The ground slopes ${Math.round(G.person.slope)}° there. The land is a simulation's, and has no detail finer than about ${km(D.patch.across/D.patch.grid*S.scale)}, so close by it is plain.`);
+ else say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
  for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):k==="cut"?"a little":"off");$("city-lit").setAttribute("aria-pressed",S.windows);$("gravity").setAttribute("aria-pressed",S.gravity);$("gravity-told").hidden=!S.gravity;scaleTold();};
 const lux=v=>(+(v*MIDDAY).toPrecision(2)).toLocaleString("en")+" lux";
 const middayTold=()=>{const s=G.seen;$("midday").setAttribute("aria-pressed",S.midday);say("bright-name",S.midday?"Exposure":"Brightness");
@@ -573,19 +622,19 @@ const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlid
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
  light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color],own:S.own},
- city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,gravity_lines:S.gravity,
- camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist),cut:cam.cut,fov_degrees:50}};};
+ city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows,shows:S.shows},fill:S.fill,gravity_lines:S.gravity,
+ camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x,person()?8:4)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist,person()?8:4),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
  S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color])S.color=l.color;
- S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);S.gravity=s.gravity_lines===true;
- const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
+ S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.shows=s.city&&s.city.shows==="person"?"person":"city";S.fill=num(s.fill,0,1,f.fill);S.gravity=s.gravity_lines===true;
+ const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,S.shows==="person"?1e-5:.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
 
 // ---- what the controls do
 let due=0,wants=new Set(),last=0,cost=0;const quickly=()=>{const now=performance.now();if(!S.midday||now-last<Math.max(80,3*cost))return;lightUp(true);told();last=performance.now();cost=last-now;}; // lit ground gets brighter or dimmer as the slider moves
 const later=(...what)=>{what.forEach(w=>wants.add(w));wake(400);clearTimeout(due);due=setTimeout(()=>{if(wants.has("depth"))measureSeas();if(wants.has("light"))lightUp();if(wants.has("depth")||wants.has("city"))stand();wants.clear();told();wake(80);},170);};
 let tool=null;const pickTool=(t,text)=>{tool=tool===t?null:t;for(const [k,id] of [["city","city-put"],["add","own-add"],["move","own-move"]])$(id).setAttribute("aria-pressed",tool===k);$("hint").hidden=!tool;if(tool)$("hint").textContent=text;};
-const tap=(x,y,twice)=>{const p=pick(x,y);if(!tool){if(twice&&p){const d=Math.max(.35,cam.dist*.45),up=upAt(p);cam.at=add(p,up,.02);cam.dist=d;cam.cut=0;$("cut").value=0;told();wake(500);}return;}
+const tap=(x,y,twice)=>{const p=pick(x,y);if(!tool){if(twice&&p){const d=Math.max(person()?closest():.35,cam.dist*.45),up=upAt(p);cam.at=add(p,up,.02);cam.dist=d;cam.cut=0;$("cut").value=0;told();wake(500);}return;}
  if(!p){$("hint").textContent="No ground there. Tap a place on the land.";return;}
  if(tool==="city"){S.city={at:absolute(p),way:cityWay(p,G.city.way[0]).map(w=>w.map(v=>+v.toFixed(5)))};pickTool("city");stand();told();wake();}
  else{const s={at:absolute(p),reach_km:+(10**+$("reach").value).toFixed(3)};if(tool==="move"&&S.own.length)S.own[S.own.length-1].at=s.at;else S.own.push(s);if(tool==="move")pickTool("move");later("light");}};
@@ -600,7 +649,8 @@ const listen=()=>{
  for(const n in COLORS){const b=document.createElement("button");b.className="color";b.id="color-"+n.toLowerCase();b.dataset.color=n;b.style.setProperty("--c",COLORS[n]);b.setAttribute("aria-label",n);b.onclick=()=>{S.color=n;told();wake();};$("colors").append(b);}
  for(const [id,at,text] of [["level",(1+toSlider(USUAL.level))/2,"today"],["share",Math.log(USUAL.share/.005)/Math.log(100),pct(USUAL.share)],["angle",USUAL.angle/90,`${USUAL.angle}°`]]){$(id+"-mark").style.left=`${at*100}%`;$(id+"-mark").textContent=text;}$("scale-mark").style.left=`${Math.log10(5)/2*100}%`;
  on("own-add","click",()=>pickTool("add","Tap the ground to add lights. Press Add again when done."));on("own-move","click",()=>S.own.length&&pickTool("move","Tap where your last light should go."));on("own-drop","click",()=>{S.own.pop();later("light");});
- on("city-put","click",()=>pickTool("city","Tap the ground to put the city there."));on("city-home","click",()=>{S.city=null;stand();told();travel(goes.city);controls();wake();});on("city-lit","click",()=>{S.windows=!S.windows;told();wake();});
+ on("city-put","click",()=>pickTool("city",`Tap the ground to put the ${person()?"person":"city"} there.`));on("city-home","click",()=>{S.city=null;stand();told();travel(goes.city);controls();wake();});on("city-lit","click",()=>{S.windows=!S.windows;told();wake();});
+ for(const k of ["city","person"])on("show-"+k,"click",()=>{if(S.shows===k)return;const by=cam.dist<(person()?.08:.8/S.scale);S.shows=k;told();if(by)travel(goes.city);controls();wake();});
  on("gravity","click",()=>{S.gravity=!S.gravity;told();wake();});for(const k of ["all","deep","city"])on("go-"+k,"click",()=>{travel(goes[k]);controls();told();wake();});
  on("forget","click",()=>{S=fresh();fillSeas();measureSeas();lightUp();stand();trip=null;cam=S.camera;controls();told();wake();});
  on("copy","click",async e=>{save();const b=e.target;try{await navigator.clipboard.writeText($("settings").value);b.textContent="Copied";}catch{$("settings").focus();$("settings").select();b.textContent="Select and copy below";}setTimeout(()=>{b.textContent="Copy settings";},2500);});
@@ -613,11 +663,11 @@ const listen=()=>{
  v.addEventListener("pointermove",e=>{const old=downs.get(e.pointerId);if(!old)return;const now=[e.clientX,e.clientY];downs.set(e.pointerId,now);const x=now[0]-old[0],y=now[1]-old[1];
   if(from&&Math.hypot(now[0]-from[0],now[1]-from[1])>8)from=null;
   if(downs.size===1){if(from)return;if(e.buttons&2||e.shiftKey)slide(x,y);else orbit(x*.006,y*.006);}
-  else{const [a,b]=[...downs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(span){cam.dist=clamp(cam.dist*span/d,.08,60);slide(m[0]-mid[0],m[1]-mid[1]);}span=d;mid=m;}wake();});
+  else{const [a,b]=[...downs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(span){cam.dist=clamp(cam.dist*span/d,closest(),60);slide(m[0]-mid[0],m[1]-mid[1]);}span=d;mid=m;}wake();});
  const lift=e=>{if(!downs.delete(e.pointerId))return;span=0;if(from&&e.type==="pointerup"&&performance.now()-from[2]<500){const now=performance.now(),twice=now-lastTap[2]<350&&Math.hypot(e.clientX-lastTap[0],e.clientY-lastTap[1])<30;lastTap=[e.clientX,e.clientY,twice?0:now];tap(e.clientX,e.clientY,twice);}from=null;wake();};
  v.addEventListener("pointerup",lift);v.addEventListener("pointercancel",lift);v.addEventListener("contextmenu",e=>e.preventDefault());
- v.addEventListener("wheel",e=>{e.preventDefault();trip=null;cam.dist=clamp(cam.dist*Math.exp(clamp(e.deltaY,-120,120)*.0016),.08,60);wake();},{passive:false});
- v.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),t={arrowleft:[-.08,0],arrowright:[.08,0],arrowup:[0,.08],arrowdown:[0,-.08]}[k];if(t){trip=null;orbit(...t);wake();e.preventDefault();}else if("wasdqe".includes(k)&&!e.ctrlKey&&!e.metaKey){held.add(k);wake();}else if(k==="c"&&!e.ctrlKey&&!e.metaKey)$("go-city").click();else if(k==="g"&&!e.ctrlKey&&!e.metaKey)$("gravity").click();else if(k==="+"||k==="-"){trip=null;cam.dist=clamp(cam.dist*(k==="+"?.85:1.18),.08,60);wake();}else if(k==="escape"&&tool)pickTool(tool);});
+ v.addEventListener("wheel",e=>{e.preventDefault();trip=null;cam.dist=clamp(cam.dist*Math.exp(clamp(e.deltaY,-120,120)*.0016),closest(),60);wake();},{passive:false});
+ v.addEventListener("keydown",e=>{const k=e.key.toLowerCase(),t={arrowleft:[-.08,0],arrowright:[.08,0],arrowup:[0,.08],arrowdown:[0,-.08]}[k];if(t){trip=null;orbit(...t);wake();e.preventDefault();}else if("wasdqe".includes(k)&&!e.ctrlKey&&!e.metaKey){held.add(k);wake();}else if(k==="c"&&!e.ctrlKey&&!e.metaKey)$("go-city").click();else if(k==="g"&&!e.ctrlKey&&!e.metaKey)$("gravity").click();else if(k==="+"||k==="-"){trip=null;cam.dist=clamp(cam.dist*(k==="+"?.85:1.18),closest(),60);wake();}else if(k==="escape"&&tool)pickTool(tool);});
  addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));addEventListener("blur",()=>held.clear());
  for(const [id,k] of [["fly-on","w"],["fly-back","s"]]){on(id,"pointerdown",()=>{held.add(k);wake();});for(const w of ["pointerup","pointercancel","pointerleave"])on(id,w,()=>held.delete(k));on(id,"keydown",e=>{if(e.key===" "||e.key==="Enter")held.add(k);});on(id,"keyup",()=>held.delete(k));on(id,"contextmenu",e=>e.preventDefault());}
  v.addEventListener("webglcontextlost",e=>{e.preventDefault();fail("The graphics stopped. Reload the page to go on, your settings are kept.");});};

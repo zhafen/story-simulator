@@ -6551,11 +6551,24 @@ anhes_check_in_182:
     value: complete
 - involved_entity: anhes
 anhes_check_in_183:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.218
     start_time: 923.21
 - object:
     type: event
+- pending_resolution:
+    answers: '["I look up from the gold loop on my wrist, where my fingers had been
+      turning it, and rest both hands on the table''s edge.\n\n\"Then we start by
+      finding the threads. Bountiful, healthy, long-lived \u2014 those aren''t things
+      you can build and leave standing. They''re things that go on being held. So
+      when you go up there, don''t just bring back what you find \u2014 bring back
+      how it holds together. That''s the part I can help with.\""]'
+    is_checkpoint: false
+    time: 923.428
 - description:
     time: 913.3502000000001
     value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
@@ -15915,6 +15928,13 @@ dolris_check_in_132:
 - event:
     duration: 0.1761
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
+      looks toward the player. Nothing is sent.'
+- event_state:
+    time: 915.8631
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -15926,9 +15946,25 @@ dolris_check_in_132:
     time: 915.8631
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 915.8631
+    time: 923.3861
+    value: complete
+- involved_entity: dolris
+dolris_check_in_133:
+- event:
+    duration: 1.0
+    start_time: 923.3861
+- object:
+    type: event
+- description:
+    time: 923.3861
+    value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 923.3861
     value: planned
 - involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_14:
 - description:
     time: 81.0
@@ -34176,17 +34212,33 @@ instes_check_in_187:
     value: complete
 - involved_entity: instes
 instes_check_in_188:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.1906
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.4006 s: instes only waits, in their own words: I wait, trowel
+      resting against my knee, until my last line is out.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I wait, trowel resting against my knee, until my last line is out.\n\ncontinue:
+      instes in 5.9 s"]'
+    is_checkpoint: false
+    time: 923.4006
 - description:
     time: 913.3502000000001
     value: 'instes''s check-in 188: instes takes in the surroundings and may act.'
 - event_state:
-    time: 913.3502000000001
-    value: planned
+    time: 923.4006
+    value: complete
 - involved_entity: instes
 instes_check_in_189:
 - check_in_attention:
@@ -34365,13 +34417,32 @@ instes_check_in_192:
 - event:
     duration: 6.9
     start_time: 922.3296
+- event_state:
+    time: 922.3296
+    value: planned
 - object:
     type: event
 - description:
     time: 922.3296
     value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
 - event_state:
-    time: 922.3296
+    time: 923.4006
+    value: interrupted
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
+instes_check_in_193:
+- event:
+    duration: 5.9
+    start_time: 923.4006
+- object:
+    type: event
+- description:
+    time: 923.4006
+    value: 'instes''s check-in 193: instes takes in the surroundings and may act.'
+- event_state:
+    time: 923.4006
     value: planned
 - involved_entity: instes
 - check_in_attention:
@@ -44317,31 +44388,66 @@ owzek_check_in_171:
 - event:
     duration: 11.8
     start_time: 918.3502000000001
+- event_state:
+    time: 918.3502000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 918.3502000000001
     value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 918.3502000000001
-    value: planned
+    time: 923.4039
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
     wake: true
 owzek_check_in_172:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.1939
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.4039 s: owzek only waits, in their own words: I set the brass
+      stylus down on the open leaf of the ledger and rest my hand flat beside it.'
+- event_state:
+    time: 918.3502000000001
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the brass stylus down on the open leaf of the ledger and rest
+      my hand flat beside it.\n\ncontinue: owzek in 6.7 s"]'
+    is_checkpoint: false
+    time: 923.4039
 - description:
     time: 918.3502000000001
     value: 'owzek''s check-in 172: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 918.3502000000001
+    time: 923.4039
+    value: complete
+- involved_entity: owzek
+owzek_check_in_173:
+- event:
+    duration: 6.7
+    start_time: 923.4039
+- object:
+    type: event
+- description:
+    time: 923.4039
+    value: 'owzek''s check-in 173: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 923.4039
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_18:
 - object:
     type: event
@@ -63565,6 +63671,7 @@ simulation_clock:
 - world_clock: 724.0662
 - world_clock: 922.3296
 - world_clock: 785.6896999999999
+- world_clock: 923.4039
 - world_clock: 913.4012
 - world_clock: 923.5148999999999
 - world_clock: 878.5148999999999
@@ -63580,6 +63687,7 @@ simulation_clock:
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
+- world_clock: 923.4006
 - world_clock: 913.3631
 - world_clock: 746.4531
 - world_clock: 908.7037
@@ -63605,6 +63713,7 @@ simulation_clock:
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
 - world_clock: 896.7603
+- world_clock: 923.428
 - world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999

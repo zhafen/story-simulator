@@ -414,6 +414,16 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 13.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 923.428
+    text: Then we start by finding the threads. Bountiful, healthy, long-lived — those
+      aren't things you can build and leave standing. They're things that go on being
+      held. So when you go up there, don't just bring back what you find — bring back
+      how it holds together. That's the part I can help with.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.7037
@@ -429,19 +439,19 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 6.6667
-    heard_by: player owzek anhes dolris instes
-    start_time: 785.7121
-    text: Then I'll take mine freely too — and no thread owed on either side. Sit
-      easy. The beam's said its piece; the table's for talk now.
-    thread: main
-    type: chat
-- speech:
     duration: 5.7778
     heard_by: player anhes dolris instes owzek
     start_time: 915.9012
     text: Home is where the threads hold. Bring back whatever you like from up there
       — I'll want to see what ties it to the place.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7121
+    text: Then I'll take mine freely too — and no thread owed on either side. Sit
+      easy. The beam's said its piece; the table's for talk now.
     thread: main
     type: chat
 - played_by:
@@ -6558,6 +6568,18 @@ anhes_check_in_183:
 - event:
     duration: 0.218
     start_time: 923.21
+- outcome:
+    progress: complete
+    value: 'World 923.428 s: Anhes looks up from the gold loop on his wrist and rests
+      both hands on the table''s edge. Says in the main thread (proximity text chat,
+      20 m): "Then we start by finding the threads. Bountiful, healthy, long-lived
+      — those aren''t things you can build and leave standing. They''re things that
+      go on being held. So when you go up there, don''t just bring back what you find
+      — bring back how it holds together. That''s the part I can help with." Everyone
+      nearby gets it at once.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -6573,8 +6595,8 @@ anhes_check_in_183:
     time: 913.3502000000001
     value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 913.3502000000001
-    value: planned
+    time: 923.428
+    value: complete
 - involved_entity: anhes
 anhes_check_in_184:
 - check_in_attention:
@@ -15965,6 +15987,33 @@ dolris_check_in_133:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_134:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: true
+- event:
+    duration: 0.1519
+    start_time: 923.428
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lift my eyes from the balance and let them rest on Anhes a moment,
+      then on the player.\n\n\"Then I''ll hold you to that. What a thing is worth
+      is mostly what holds it together \u2014 bring me the holding, and I''ll weigh
+      it.\"\n\ncontinue: dolris in 4 s"]'
+    is_checkpoint: false
+    time: 923.5799
+- description:
+    time: 923.428
+    value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 923.428
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 dolris_check_in_14:
 - description:
     time: 81.0
@@ -63683,6 +63732,7 @@ simulation_clock:
 - world_clock: 908.7405
 - world_clock: 908.6778
 - world_clock: 896.7269
+- world_clock: 923.5799
 - world_clock: 758.5148999999999
 - world_clock: 878.7329
 - world_clock: 896.6713

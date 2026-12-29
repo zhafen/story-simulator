@@ -516,7 +516,7 @@ const nearCut=()=>{ // how far off the picture begins: some way toward what is l
 let near=null;const easeCut=dt=>{const to=nearCut(),off=to-near;near=near===null||Math.abs(off)<.002*cam.dist?to:near+off*(1-Math.exp(-dt/90));return near!==to;}; // it moves over smoothly
 const pick=(x,y)=>{const {eye,way,f}=ray(x,y);let t=(near??nearCut())/dot(way,f);
  for(let i=0;i<3;i++){const a=(-HALF-eye[i])/way[i],b=(HALF-eye[i])/way[i];t=Math.max(t,Math.min(a,b)+.01);}
- if(land(add(eye,way,t))>0)return null;for(;t<60;){const p=add(eye,way,t);if(p.some((v,i)=>Math.abs(v)>HALF&&v*way[i]>0))return null;if(land(p)>0){let a=t-.04,b=t;for(let k=0;k<8;k++){const m=(a+b)/2;if(land(add(eye,way,m))>0)b=m;else a=m;}return add(eye,way,b);}t+=.03+.004*t;}return null;};
+ if(land(add(eye,way,t))>0)return null;for(;t<60;){const p=add(eye,way,t);if(p.some((v,i)=>Math.abs(v)>HALF&&v*way[i]>0))return null;if(land(p)>0){let a=(t-.03)/1.004,b=t;for(let k=0;k<24;k++){const m=(a+b)/2;if(land(add(eye,way,m))>0)b=m;else a=m;}return add(eye,way,b);}t+=.03+.004*t;}return null;};
 const goes={all(){aim([0,0,0],[.55,-.62,.56],25,.6);},deep(){const p=G.deepest,up=upAt(p);let d=0;for(;d<6&&sea(add(p,up,d))>0;d+=.03);aim(add(p,up,d),null,8,0,.9);},city(){if(person())return toPerson();const c=G.city,up=c.way[2],to=c.watched&&add(c.watched,c.at,-1),back=to?unit(add(to,up,-dot(to,up))).map(v=>-v):unit(add(c.way[0].map(v=>v*.5),c.way[1],-.8)); // the water its citizens watch lies behind it
  aim(add(c.at,up,.3/S.scale),add(back,up,to?.3:.58),Math.max(2.3,.62/TAN*gl.canvas.clientHeight/gl.canvas.clientWidth)/S.scale,0,to?null:undefined); // all of the city, on narrow screens too
  while(land(frame().eye)>0&&cam.dist>.1)cam.dist*=.85;}};

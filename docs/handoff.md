@@ -9,6 +9,10 @@ Work on `claude/kind-cannon-l2fp4j` in emc2p, iacs and story-simulator, and push
 another branch, start that one from this. Read each repo's CLAUDE.md, `scripts/playthrough/README.md`
 (how to run a world) and `docs/how_graph/domain_model.yaml` first.
 
+**Still being finished by the earlier session (2026-12-29):** moving Shore to its official site, and showing characters as
+pictures in the viewer. Until the user says both are done, don't edit `data/shore`, `apps/world_viewer` or
+`scripts/build_world_viewer.py`; then pull in story-simulator before scene 2. Scene 1 doesn't depend on them.
+
 ## Start up
 
 ```bash

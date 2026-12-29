@@ -6282,6 +6282,32 @@ anhes_check_in_177:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_178:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 2.0
+    start_time: 813.5148999999999
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my slice of the bread and eat it, then set my hands flat on
+      the table and look at the player.\n\n\"The bread''s settled. So \u2014 what
+      did you come to this table to ask of us?\""]'
+    is_checkpoint: false
+    time: 815.5148999999999
+- description:
+    time: 813.5148999999999
+    value: 'anhes''s check-in 178: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 813.5148999999999
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_18:
 - object:
     type: event
@@ -55612,17 +55638,44 @@ player_check_in_143:
 - event:
     duration: 30.0
     start_time: 783.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 813.5149 s: the player goes on waiting in their chair, saying nothing,
+      listening to the table.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 813.5148999999999
+- pending_resolution:
+    answers: '["I keep waiting and listening."]'
+    is_checkpoint: false
+    time: 813.5148999999999
+- event_state:
+    time: 783.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 783.5148999999999
     value: 'player''s check-in 143: player takes in the surroundings and may act.'
 - event_state:
-    time: 783.5148999999999
+    time: 813.5148999999999
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_144:
+- event:
+    duration: 65.0
+    start_time: 813.5148999999999
+- object:
+    type: event
+- description:
+    time: 813.5148999999999
+    value: 'player''s check-in 144: player takes in the surroundings and may act.'
+- event_state:
+    time: 813.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -62211,6 +62264,7 @@ simulation_clock:
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249
+- world_clock: 815.5148999999999
 - world_clock: 746.6934
 - world_clock: 813.5148999999999
 - world_clock: 724.0662

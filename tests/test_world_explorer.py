@@ -1,4 +1,9 @@
 """The world explorer's data: packing, and where water goes when seas rise."""
+import json
+import math
+import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -194,3 +199,47 @@ def test_ground_between_hides_a_place_and_ground_beside_the_line_does_not():
     wall = lambda p: np.where((np.abs(p[:, 0] - 0.5) < 0.05) & (p[:, 1] < 0.3), 1.0, -1.0)
     places = np.array([[1.0, 0, 0], [1.0, 1.0, 0], [0.4, 0, 0]])
     assert w.in_sight(wall, np.zeros(3), places).tolist() == [False, True, True]
+
+
+def ask_page(question, *names):
+    """What the page's own functions of these names answer to a question."""
+    if not shutil.which("node"):
+        pytest.skip("needs node")
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    basics = page[page.index("const add=") : page.index("const turn=")] + page[page.index("const COLORS=") : page.index("let S=fresh()")]
+    found = [next(line for line in page.splitlines() if line.startswith(f"const {name}=")) for name in names]
+    answer = subprocess.run(["node", "-e", "const BOX=25,HALF=12.5,LEVEL=.9;" + basics + "\n".join(found) + f"\nconsole.log(JSON.stringify({question}))"], capture_output=True, text=True, check=True)
+    return json.loads(answer.stdout)
+
+
+@pytest.mark.parametrize("degrees, kind", [(0, 2), (20, 2), (30, 1), (89, 1), (91, 0), (180, 0)])
+def test_gravity_lines_stand_out_of_the_ground_against_the_pull_or_along_it_where_it_pulls_one_off(degrees, kind):
+    out = [math.sin(math.radians(degrees)), 0, math.cos(math.radians(degrees))]
+    line = ask_page(f"leaning([0,0,1],{json.dumps(out)})", "leaning")
+    assert line == {"way": [0, 0, 1 if kind else -1], "kind": kind}
+    assert np.dot(line["way"], out) > 0
+
+
+def test_gravity_lines_mean_the_same_as_in_the_dark_matter_explorer():
+    folder = Path(b.__file__).parent
+    page, other = (folder / "world.html").read_text(), (folder / "template.html").read_text()
+    assert f"LEVEL={b.LEVEL}".replace("0.", ".") in page
+    drawn = page[page.index("KINDS[3]=") :]
+    colours = [[float(v) for v in part.split(",")] for part in re.findall(r"vec3\(([\d.,]+)\)", drawn[: drawn.index("\n")])]
+    listed = re.search(r"strokeStyle=\['(#\w+)','(#\w+)','(#\w+)'\]\[a\.kind\]", other).groups()
+    for colour, name in zip(colours, listed, strict=True):
+        assert name in page
+        assert np.allclose(np.multiply(colour, 255), [int(name[i : i + 2], 16) for i in (1, 3, 5)], atol=0.6)
+
+
+def restored(kept):
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    body = page[page.index("const restore=") : page.index("const save=")]
+    return ask_page(f"(()=>{{let S=fresh();{body};restore({json.dumps(kept)});return S;}})()")
+
+
+def test_the_gravity_switch_is_off_at_first_and_kept():
+    assert restored(None)["gravity"] is False
+    assert restored({"sea": {}})["gravity"] is False
+    assert restored({"sea": {}, "gravity_lines": True})["gravity"] is True
+    assert "gravity_lines:S.gravity" in (Path(b.__file__).parent / "world.html").read_text()

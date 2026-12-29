@@ -67,3 +67,12 @@ def test_matter_flowing_away_from_a_lump_rises_and_matter_falling_in_does_not():
 def test_only_rising_matter_glows_however_much_ground_is_asked_for():
     values = np.concatenate([-np.arange(1, 98.0), [1.0, 2.0, 3.0]])  # 3% rises, the top 5% would reach into what falls
     assert np.quantile(values, 0.95) < 0 < b.least_rise(values) < 1
+
+
+def test_only_flow_through_the_ground_counts_and_in_or_out_are_opposite():
+    slope = np.exp(-np.arange(16) / 4)[:, None, None] * np.ones((16, 16, 16))  # flat ground with up along the first axis
+    inner = (slice(1, -1),) * 3  # the box repeats, so its first and last layers have a cliff between them
+    flow = lambda *v: np.broadcast_to(np.array(v, float)[:, None, None, None], (3, 16, 16, 16))
+    assert np.allclose(b.through(flow(0, 30, -40), slope), 0, atol=1e-4)
+    assert np.allclose(b.through(flow(50, 30, -40), slope)[inner], 50, rtol=1e-5)
+    assert np.allclose(b.through(flow(-50, 0, 0), slope)[inner], -50, rtol=1e-5)

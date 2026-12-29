@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt, label
+from scipy.ndimage import distance_transform_edt, label, maximum_filter, minimum_filter
 from scipy.spatial import cKDTree
 from skimage.morphology import reconstruction
 from skimage.segmentation import watershed
@@ -230,19 +230,27 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
 
             np.save(path, render.averaged(directory, kind, box, GRID).astype("f4"))
         kinds[kind] = halved(moved(np.log(np.load(path))))
-    path = Path(ocean_dir) / "rising.npy"
+    path = Path(ocean_dir) / "velocity.npy"
     if not path.exists():
         import render
 
-        np.save(path, b.rising(render.averaged(directory, "velocity", box, GRID), pull).astype("f4"))
-    against = np.load(path)
+        np.save(path, render.averaged(directory, "velocity", box, GRID).astype("f4"))
+    flow = np.load(path)
+    against, crossing = b.rising(flow, pull), b.through(flow, field)
+    solid = field > b.SURFACE
+    mixed = lambda width: maximum_filter(solid, width, mode="wrap") != minimum_filter(solid, width, mode="wrap")
+    off = np.abs((np.moveaxis(np.indices(solid.shape), 0, -1) + 0.5) * box / GRID - towns[0])
+    around = (np.minimum(off, box - off) < PATCH / 2).all(axis=-1)  # the finer land there strays further from these cells' ground
+    crossing[~(mixed(3) | mixed(5) & around)] = 0  # only what is next to the ground is ever shown
     # finer steps near nothing, coarser ones for the strongest; the faintest that rises is far weaker than most that falls
-    small = {"rising": b.least_rise(against.ravel()[chosen]), "vertical": float(np.quantile(np.abs(against).ravel()[chosen], 0.95)) / 5}
+    small = {"rising": b.least_rise(against.ravel()[chosen]), "vertical": float(np.quantile(np.abs(against).ravel()[chosen], 0.95)) / 5,
+             "through": float(np.quantile(np.abs(crossing).ravel()[chosen], 0.95)) / 5}
     kinds["vertical"] = np.arcsinh(halved(moved(np.abs(against))) / small["vertical"])
     kinds["rising"] = np.arcsinh(np.maximum(moved(against) / small["rising"], -3))  # on all cells, as patches of rising matter are small; how fast matter falls is left out
+    kinds["through"] = np.arcsinh(moved(crossing) / small["through"])  # on all cells, and in or out told apart, as both change from one side of a thin strand to the other
     for kind, values in kinds.items():
-        whole, how = steps(values, 65535 if kind == "high" else 255 if kind in ("rising", "vertical") else 127)
-        data[kind] = {"steps": how, "data": packed(whole, {"high": (0, 0, 1), "rising": ()}.get(kind, (2,)))}
+        whole, how = steps(values, 65535 if kind == "high" else 255 if kind in small else 127)
+        data[kind] = {"steps": how, "data": packed(whole, {"high": (0, 0, 1), "rising": (), "through": ()}.get(kind, (2,)))}
     whole, how = steps(np.minimum(behind, 4), 255)
     data |= {"whose": packed(whose.astype("u1")), "behind": {"steps": how, "data": packed(whole)}, "levels": levels.round(5).tolist(),
              "passes": [[i, j, round(float(passes[i, j]), 5)] for i in range(len(levels)) for j in range(i) if np.isfinite(passes[i, j])]}

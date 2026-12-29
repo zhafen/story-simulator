@@ -234,6 +234,16 @@ story_sim_light_spot_place_vertical:
     - con: Nearly all of it falls (99%), and 95% of the glow is under water, as gravity is strong below the deep sea.
     - how_parent: story_sim_light_spot_place_motion
 
+story_sim_light_spot_place_through:
+    - description: >
+          Ground glows where matter moves fast straight through its surface, in or out: the absolute value of velocity dotted with the
+          way out of the ground, over about 119 km/s on the top 5% of the whole box's ground. Matter that slides along the ground gives nothing.
+    - solution:
+          value: story_sim_light_spot_place_motion
+    - pro: Shore city's own hill glows, as matter moves into it faster than into 98% of the ground, so the city is lit by more than its windows.
+    - con: Two thirds of the glowing ground is under water.
+    - how_parent: story_sim_light_spot_place_motion
+
 story_sim_light_spot_pattern:
     - description: The total light is the same in each and as much as the voids give, so only the pattern differs.
     - how: How is the light shared out among the glowing spots?

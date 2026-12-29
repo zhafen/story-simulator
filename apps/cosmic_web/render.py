@@ -50,8 +50,8 @@ SIZE = (960, 540)
 # Glowing spots: how many over all the ground of the box, and how far each reaches, in Mpc/h
 SPOTS = {"few": (90, 0.10), "middle": (900, 0.18), "many": (9000, 0.30)}
 MIXES = {"mixed": ("few", "middle")}  # kinds of spots together: an equal part of the light and of its usual number of spots for each
-FIELDS = {"gravity_high": ("gravity", 0.95), "gravity_low": ("gravity", 0.05), "hot": ("heat", 0.95), "fast": ("speed", 0.95), "rising": ("rising", 0.95), "vertical": ("vertical", 0.95)}  # ground that glows by itself where a measure is above, or for shares under a half below, what it is on this share of the whole box's ground
-UNITS = {"gravity": "m/s^2", "heat": "K", "speed": "km/s", "rising": "km/s m/s^2 against gravity", "vertical": "km/s m/s^2 along gravity, up or down"}
+FIELDS = {"gravity_high": ("gravity", 0.95), "gravity_low": ("gravity", 0.05), "hot": ("heat", 0.95), "fast": ("speed", 0.95), "rising": ("rising", 0.95), "vertical": ("vertical", 0.95), "through": ("through", 0.95)}  # ground that glows by itself where a measure is above, or for shares under a half below, what it is on this share of the whole box's ground
+UNITS = {"gravity": "m/s^2", "heat": "K", "speed": "km/s", "rising": "km/s m/s^2 against gravity", "vertical": "km/s m/s^2 along gravity, up or down", "through": "km/s straight in or out"}
 # Water: how far light gets through it before a third is left, in km, red dying out sooner, how much of what is stopped is thrown on rather than swallowed, and how much of the surface's own look shows
 WATER = {"murky": (2.5, 0.2), "deep": (0.7, 0.4), "solid": (0.1, 0.75)}
 STOPPED, THROWN = np.array([1.9, 1.05, 0.9]), [0.25, 0.74, 0.80]
@@ -647,9 +647,10 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     for name in [name for name in lights.split(",") if name in FIELDS]:
         kind, part = FIELDS[name]
         if kind not in measures:
-            if kind in ("rising", "vertical"):
-                against = b.rising(averaged(directory, "velocity", box, len(fine)), pull)
-                measures |= {"rising": against, "vertical": np.abs(against)}
+            if kind in ("rising", "vertical", "through"):
+                flow = averaged(directory, "velocity", box, len(fine))
+                against = b.rising(flow, pull)
+                measures |= {"rising": against, "vertical": np.abs(against), "through": np.abs(b.through(flow, fine))}
             else:
                 measures[kind] = np.linalg.norm(pull, axis=0) if kind == "gravity" else averaged(directory, kind, box, len(fine))
         measure, land_ = measures[kind], np.diff(upto, prepend=0) / upto[-1]

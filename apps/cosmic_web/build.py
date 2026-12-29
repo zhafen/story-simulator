@@ -167,9 +167,24 @@ def rising(flow: np.ndarray, pull: np.ndarray) -> np.ndarray:
     Components
     ----------
     - how: How is ground found where matter moves with or against the pull of gravity?
-    - how_parent: story_sim_light_spot_place_motion
+    - how_parent: render.past
     """
     return -(flow * pull).sum(axis=0)
+
+
+def through(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
+    """How fast matter moves straight out of the ground, in the units of `flow` (three components), or below nothing for into it.
+
+    Out of the ground is the way the density falls fastest. Matter that slides along the ground gives nothing.
+
+    Components
+    ----------
+    - how: How is ground found where matter flows in or out?
+    - how_parent: render.past
+    """
+    logs = np.log(np.maximum(field, 1e-6)).astype("f4")
+    out = np.stack([np.roll(logs, 1, a) - np.roll(logs, -1, a) for a in range(3)])
+    return (flow * out).sum(axis=0) / (np.linalg.norm(out, axis=0) + 1e-12)
 
 
 def least_rise(values: np.ndarray) -> float:
@@ -178,7 +193,7 @@ def least_rise(values: np.ndarray) -> float:
     Components
     ----------
     - how: How does falling matter stay dark when little ground has matter that rises?
-    - how_parent: story_sim_light_spot_place_motion
+    - how_parent: render.past
     """
     return 0.05 * float(np.median(values[values > 0]))
 

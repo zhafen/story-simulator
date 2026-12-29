@@ -6324,6 +6324,19 @@ anhes_check_in_178:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_179:
+- event:
+    duration: 0.218
+    start_time: 878.5149
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'anhes''s check-in 179: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_18:
 - object:
     type: event
@@ -15365,6 +15378,19 @@ dolris_check_in_125:
 - event_state:
     time: 815.6736
     value: complete
+- involved_entity: dolris
+dolris_check_in_126:
+- event:
+    duration: 0.2206
+    start_time: 878.5149
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'dolris''s check-in 126: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -33450,6 +33476,28 @@ instes_check_in_183:
 - involved_entity: instes
 - check_in_attention:
     wake: true
+instes_check_in_184:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 0.1899
+    start_time: 878.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand, then rest it flat on my knee.\n\n\"It
+      wasn''t mine either. I only said what I''d do with the slice, once it was weighed.\""]'
+    is_checkpoint: false
+    time: 878.7048
+- description:
+    time: 878.5148999999999
+    value: 'instes''s check-in 184: instes takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- involved_entity: instes
 instes_check_in_19:
 - object:
     type: event
@@ -38291,6 +38339,14 @@ owzek:
     heard_by: player owzek anhes dolris instes
     start_time: 785.7077
     text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.7778
+    heard_by: player anhes dolris instes owzek
+    start_time: 878.6787
+    text: That was Dolris's weighing, not mine — the balance is hers. I only stand
+      behind what's promised once it's said.
     thread: main
     type: chat
 - played_by:
@@ -43197,6 +43253,39 @@ owzek_check_in_165:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_check_in_166:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
+- event:
+    duration: 0.1638
+    start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.6787 s: owzek only waits, in their own words: I look up from
+      the ledger and tilt the stylus toward Dolris. Says in the main thread (proximity
+      text chat, 20 m): "That was Dolris''s weighing, not mine — the balance is hers.
+      I only stand behind what''s promised once it''s said." Everyone nearby gets
+      it at once.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look up from the ledger and tilt the stylus toward Dolris.\n\n\"That
+      was Dolris''s weighing, not mine \u2014 the balance is hers. I only stand behind
+      what''s promised once it''s said.\""]'
+    is_checkpoint: false
+    time: 878.6787
+- description:
+    time: 878.5148999999999
+    value: 'owzek''s check-in 166: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 878.6787
+    value: complete
+- involved_entity: owzek
 owzek_check_in_17:
 - object:
     type: event
@@ -50096,6 +50185,16 @@ player:
     store: 300.0
     time: 1.0
 - speech:
+    duration: 17.3333
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 878.5149
+    text: Can we take a second and try and understand what just happened? In particular,
+      what was it that you estimated? I saw you put bread on the scale. I saw you
+      put a bean on the scale. I think you put also a cup on the scale at one point
+      in time. What is the calculation you're performing?
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     heard_by: world_soul owzek anhes dolris instes
     start_time: 746.5149
@@ -55726,17 +55825,53 @@ player_check_in_144:
 - event:
     duration: 65.0
     start_time: 813.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, asks Dolris about the weighing. Says in the main thread (proximity text
+      chat, 20 m): "Can we take a second and try and understand what just happened?
+      In particular, what was it that you estimated? I saw you put bread on the scale.
+      I saw you put a bean on the scale. I think you put also a cup on the scale at
+      one point in time. What is the calculation you''re performing?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 878.5148999999999
+- pending_resolution:
+    answers: '["With a very clearly confused look on my face, I ask: \"Can we take
+      a second and try and understand what just happened? In particular, what was
+      it that you estimated? I saw you put bread on the scale. I saw you put a bean
+      on the scale. I think you put also a cup on the scale at one point in time.
+      What is the calculation you''re performing?\""]'
+    is_checkpoint: false
+    time: 878.5148999999999
+- event_state:
+    time: 813.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 813.5148999999999
     value: 'player''s check-in 144: player takes in the surroundings and may act.'
 - event_state:
-    time: 813.5148999999999
+    time: 878.5148999999999
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_145:
+- event:
+    duration: 45.0
+    start_time: 878.5148999999999
+- object:
+    type: event
+- description:
+    time: 878.5148999999999
+    value: 'player''s check-in 145: player takes in the surroundings and may act.'
+- event_state:
+    time: 878.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -62341,6 +62476,7 @@ simulation_clock:
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 878.7048
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
 - world_clock: 722.7843
@@ -62348,6 +62484,7 @@ simulation_clock:
 - world_clock: 722.7649
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
+- world_clock: 878.6787
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001

@@ -6515,16 +6515,16 @@ anhes_check_in_181:
     start_time: 908.5149
 - outcome:
     progress: complete
-    value: 'World 908.7037 s: Anhes turns the gold thread once around his wrist, looking
-      up at the player. Says in the main thread (proximity text chat, 20 m): "Then
-      bring back one thing that doesn''t belong to any other thing out there. That''s
-      what I''d want to see." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 908.7037 s: Anhes turns in his chair toward the player and rests
       his hands on the table. Says in the main thread (proximity text chat, 20 m):
       "I''m glad you told us. What are you hoping to find up there?" Everyone nearby
       gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 908.7037 s: Anhes turns the gold thread once around his wrist, looking
+      up at the player. Says in the main thread (proximity text chat, 20 m): "Then
+      bring back one thing that doesn''t belong to any other thing out there. That''s
+      what I''d want to see." Everyone nearby gets it at once.'
 - pending_resolution:
     answers: '["I turn the gold thread once around my wrist, looking up at the player.
       \"Then bring back one thing that doesn''t belong to any other thing out there.
@@ -6569,6 +6569,10 @@ anhes_check_in_182:
     answers: '["I wait, my eyes on the player''s face, one hand resting on the gold
       cord at my waist. When my last line is done I''ll answer.\n\ncontinue: anhes
       in 0.5 s"]'
+    is_checkpoint: false
+    time: 913.4012
+- pending_resolution:
+    answers: '["I nod at Owzek''s words and keep my eyes on the player, listening."]'
     is_checkpoint: false
     time: 913.4012
 - description:
@@ -15822,6 +15826,10 @@ dolris_check_in_129:
     progress: complete
     value: 'World 913.37 s: Dolris lifts her small balance off the table into her
       right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
+- outcome:
+    progress: complete
+    value: 'World 913.3631 s: dolris only waits, in their own words: My eyes widen,
+      and I lean forward with both elbows on the table, watching the player.'
 - event_state:
     time: 908.6778
     value: planned
@@ -15831,6 +15839,11 @@ dolris_check_in_129:
     answers: '["I lift my small balance off the table and set it back in my right
       hand, the pans swaying a moment.\n\nNot yet \u2014 I''m still finishing the
       weighing.\n\ncontinue: dolris in 2.5 s"]'
+    is_checkpoint: false
+    time: 913.3631
+- pending_resolution:
+    answers: '["My eyes widen, and I lean forward with both elbows on the table, watching
+      the player.\ncontinue: dolris in 2.5 s"]'
     is_checkpoint: false
     time: 913.3631
 - description:
@@ -16030,9 +16043,15 @@ dolris_check_in_132:
 - description:
     time: 915.8631
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
+- description:
+    time: 913.3631
+    value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
 - event_state:
     time: 923.3861
     value: complete
+- event_state:
+    time: 913.3631
+    value: planned
 - involved_entity: dolris
 dolris_check_in_133:
 - check_in_attention:
@@ -39569,6 +39588,13 @@ owzek:
       behind what's promised once it's said.
     thread: main
     type: chat
+- speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 913.36
+    text: Neighbours. I like that. It's been a small household so far.
+    thread: main
+    type: chat
 - played_by:
     time: 633.171
     value: nobody
@@ -44579,6 +44605,12 @@ owzek_check_in_168:
       open from the first day: every one of them who comes here, I stand behind what
       they''re owed. Bring that up to the surface, and I''ll write it in." Everyone
       nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
+      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
+      I like that. It''s been a small household so far." Everyone nearby gets it at
+      once.'
 - event_state:
     time: 908.6778
     value: planned
@@ -44613,6 +44645,9 @@ owzek_check_in_169:
 - event:
     duration: 5.0
     start_time: 913.3502000000001
+- event:
+    duration: 0.1774
+    start_time: 923.21
 - outcome:
     progress: complete
     value: 'World 918.3502 s: owzek only waits, in their own words: I wait, my stylus

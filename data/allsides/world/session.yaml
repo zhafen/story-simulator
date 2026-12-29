@@ -4600,16 +4600,37 @@ anhes_check_in_181:
     value: 'anhes''s check-in 181: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_182:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.2012
     start_time: 913.2
 - object:
     type: event
+- pending_resolution:
+    answers: '["I nod at Owzek''s words and keep my eyes on the player, listening."]'
+    is_checkpoint: false
+    time: 913.4012
 - description:
     time: 908.6778
     value: 'anhes''s check-in 182: anhes takes in the surroundings and may act.'
 - event_state:
     time: 908.6778
+    value: planned
+- involved_entity: anhes
+anhes_check_in_183:
+- event:
+    duration: 0.218
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
     value: planned
 - involved_entity: anhes
 anhes_check_in_19:
@@ -11435,17 +11456,30 @@ dolris_check_in_128:
     value: 'dolris''s check-in 128: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_129:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1631
     start_time: 913.2
+- outcome:
+    progress: complete
+    value: 'World 913.3631 s: dolris only waits, in their own words: My eyes widen,
+      and I lean forward with both elbows on the table, watching the player.'
+- event_state:
+    time: 913.3631
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["My eyes widen, and I lean forward with both elbows on the table, watching
+      the player.\ncontinue: dolris in 2.5 s"]'
+    is_checkpoint: false
+    time: 913.3631
 - description:
     time: 908.6778
     value: 'dolris''s check-in 129: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 908.6778
-    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -11547,6 +11581,35 @@ dolris_check_in_130:
 - check_in_attention:
     wake: true
     woken_by_speech: true
+dolris_check_in_131:
+- event:
+    duration: 2.5
+    start_time: 913.3631
+- object:
+    type: event
+- description:
+    time: 913.3631
+    value: 'dolris''s check-in 131: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 913.3631
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_132:
+- event:
+    duration: 0.1761
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3631
+    value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 913.3631
+    value: planned
+- involved_entity: dolris
 dolris_check_in_14:
 - object:
     type: event
@@ -22469,6 +22532,19 @@ instes_check_in_187:
     time: 908.6778
     value: planned
 - involved_entity: instes
+instes_check_in_188:
+- event:
+    duration: 0.1906
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'instes''s check-in 188: instes takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
+- involved_entity: instes
 instes_check_in_19:
 - object:
     type: event
@@ -26329,6 +26405,13 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 913.36
+    text: Neighbours. I like that. It's been a small household so far.
+    thread: main
+    type: chat
+- speech:
     duration: 9.7778
     heard_by: anhes dolris instes player world_soul
     start_time: 721.5382
@@ -29484,6 +29567,15 @@ owzek_check_in_168:
 - event:
     duration: 0.1502
     start_time: 913.2
+- outcome:
+    progress: complete
+    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
+      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
+      I like that. It''s been a small household so far." Everyone nearby gets it at
+      once.'
+- event_state:
+    time: 913.3502000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -29494,8 +29586,18 @@ owzek_check_in_168:
 - description:
     time: 908.6778
     value: 'owzek''s check-in 168: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+owzek_check_in_169:
+- event:
+    duration: 0.1774
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 908.6778
+    time: 913.3502000000001
     value: planned
 - involved_entity: owzek
 owzek_check_in_17:
@@ -43012,6 +43114,7 @@ simulation_clock:
 - world_clock: 815.6736
 - world_clock: 724.0662
 - world_clock: 785.6896999999999
+- world_clock: 913.4012
 - world_clock: 878.5148999999999
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
@@ -43023,6 +43126,7 @@ simulation_clock:
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
+- world_clock: 913.3631
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701

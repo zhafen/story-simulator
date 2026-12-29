@@ -402,13 +402,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 3.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 815.5149
-    text: The bread's settled. So — what did you come to this table to ask of us?
-    thread: main
-    type: chat
-- speech:
     duration: 13.7778
     heard_by: player owzek anhes dolris instes
     start_time: 923.428
@@ -424,6 +417,13 @@ anhes:
     start_time: 908.7037
     text: Then bring back one thing that doesn't belong to any other thing out there.
       That's what I'd want to see.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 815.5149
+    text: The bread's settled. So — what did you come to this table to ask of us?
     thread: main
     type: chat
 - speech:
@@ -18591,6 +18591,15 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 9.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 929.2619
+    text: That's the work I know. You eat the old beam and lay the new one in its
+      place — the holding is the eating and the building both. Bring back something
+      half-made, and I'll show you what I mean.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     heard_by: player owzek anhes dolris instes
     start_time: 908.7405
@@ -22981,11 +22990,20 @@ instes_check_in_192:
     arrival: true
     wake: true
 instes_check_in_193:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 5.9
     start_time: 923.4006
 - object:
     type: event
+- pending_resolution:
+    answers: '["I stay seated, the trowel resting flat on the table, and wait. Nothing
+      new has come that''s mine to answer."]'
+    is_checkpoint: false
+    time: 929.3006
 - description:
     time: 923.4006
     value: 'instes''s check-in 193: instes takes in the surroundings and may act.'
@@ -23030,6 +23048,16 @@ instes_check_in_195:
 - event:
     duration: 4.7
     start_time: 924.5619
+- outcome:
+    progress: complete
+    value: 'World 929.2619 s: Instes turns the trowel over in her hand, her wrist
+      resting on the table''s edge. Says in the main thread (proximity text chat,
+      20 m): "That''s the work I know. You eat the old beam and lay the new one in
+      its place — the holding is the eating and the building both. Bring back something
+      half-made, and I''ll show you what I mean." Everyone nearby gets it at once.'
+- event_state:
+    time: 929.2619000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -23042,9 +23070,6 @@ instes_check_in_195:
 - description:
     time: 924.5619
     value: 'instes''s check-in 195: instes takes in the surroundings and may act.'
-- event_state:
-    time: 924.5619
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -43695,6 +43720,7 @@ simulation_clock:
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 924.3861
+- world_clock: 929.3006
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999

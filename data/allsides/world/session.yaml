@@ -22639,6 +22639,13 @@ instes_check_in_189:
 - event:
     duration: 0.1665
     start_time: 915.8631
+- outcome:
+    progress: complete
+    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
+      to the player. Nothing is sent.'
+- event_state:
+    time: 916.0296000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22651,9 +22658,6 @@ instes_check_in_189:
 - description:
     time: 915.8631
     value: 'instes''s check-in 189: instes takes in the surroundings and may act.'
-- event_state:
-    time: 915.8631
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -22721,6 +22725,33 @@ instes_check_in_19:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_190:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 2.3
+    start_time: 916.0296000000001
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn the trowel over once in my fingers, then set it flat on the
+      table.\n\n\"Bring back whatever''s half-made, if you find one. A broken thing
+      with good bones in it. I''d sooner eat the old beam than bury it.\"\n\ncontinue:
+      instes in 4 s"]'
+    is_checkpoint: false
+    time: 918.3296
+- description:
+    time: 916.0296000000001
+    value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
+- event_state:
+    time: 916.0296000000001
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_2:
 - object:
     type: event
@@ -43283,6 +43314,7 @@ simulation_clock:
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701
+- world_clock: 918.3296
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896

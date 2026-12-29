@@ -4607,6 +4607,13 @@ anhes_check_in_182:
 - event:
     duration: 0.2012
     start_time: 913.2
+- outcome:
+    progress: complete
+    value: 'World 913.4 s: Anhes nods at Owzek''s words and keeps his eyes on the
+      player, listening. Nothing is sent.'
+- event_state:
+    time: 913.4012
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4616,9 +4623,6 @@ anhes_check_in_182:
 - description:
     time: 908.6778
     value: 'anhes''s check-in 182: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 908.6778
-    value: planned
 - involved_entity: anhes
 anhes_check_in_183:
 - event:
@@ -22520,11 +22524,19 @@ instes_check_in_186:
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
 - involved_entity: instes
 instes_check_in_187:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2181
     start_time: 913.2
 - object:
     type: event
+- pending_resolution:
+    answers: '["I sit forward, elbows on the table edge, eyes on the player, and listen."]'
+    is_checkpoint: false
+    time: 913.4181000000001
 - description:
     time: 908.6778
     value: 'instes''s check-in 187: instes takes in the surroundings and may act.'
@@ -43133,6 +43145,7 @@ simulation_clock:
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999
 - world_clock: 727.2847

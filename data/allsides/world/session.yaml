@@ -9660,6 +9660,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 915.8631
+    text: Oh, good. New people will argue with me about what matters. I've been wanting
+      that.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.6778
@@ -11593,6 +11601,15 @@ dolris_check_in_131:
 - event:
     duration: 2.5
     start_time: 913.3631
+- outcome:
+    progress: complete
+    value: 'World 915.8631 s: Dolris sits up straighter and taps the table once with
+      her free hand. Says in the main thread (proximity text chat, 20 m): "Oh, good.
+      New people will argue with me about what matters. I''ve been wanting that."
+      Everyone nearby gets it at once.'
+- event_state:
+    time: 915.8631
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -11603,9 +11620,6 @@ dolris_check_in_131:
 - description:
     time: 913.3631
     value: 'dolris''s check-in 131: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 913.3631
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -22570,6 +22584,32 @@ instes_check_in_188:
     time: 913.3502000000001
     value: planned
 - involved_entity: instes
+instes_check_in_189:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: true
+- event:
+    duration: 0.1665
+    start_time: 915.8631
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tap the flat of the trowel once against my palm, glancing at Dolris,
+      then back to the player.\n\n\"They''ll want places to live, then. I''d love
+      to help them put up the first ones.\""]'
+    is_checkpoint: false
+    time: 916.0296000000001
+- description:
+    time: 915.8631
+    value: 'instes''s check-in 189: instes takes in the surroundings and may act.'
+- event_state:
+    time: 915.8631
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 instes_check_in_19:
 - object:
     type: event
@@ -43141,6 +43181,7 @@ simulation_clock:
 - world_clock: 785.6896999999999
 - world_clock: 913.4012
 - world_clock: 878.5148999999999
+- world_clock: 916.0296000000001
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 908.7405

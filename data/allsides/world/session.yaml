@@ -22997,6 +22997,13 @@ instes_check_in_193:
 - event:
     duration: 5.9
     start_time: 923.4006
+- outcome:
+    progress: complete
+    value: 'World 930.2 s: Instes stays seated, the trowel flat on the table. Nothing
+      is sent.'
+- event_state:
+    time: 929.3006
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -23007,9 +23014,6 @@ instes_check_in_193:
 - description:
     time: 923.4006
     value: 'instes''s check-in 193: instes takes in the surroundings and may act.'
-- event_state:
-    time: 923.4006
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -30213,11 +30217,21 @@ owzek_check_in_172:
     value: 'owzek''s check-in 172: owzek takes in the surroundings and may act.'
 - involved_entity: owzek
 owzek_check_in_173:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 6.7
     start_time: 923.4039
 - object:
     type: event
+- pending_resolution:
+    answers: '["I let my gaze move from Instes to the player, and tap the stylus once
+      against the ledger''s edge.\n\n\"Then the ledger will say plainly what Allsides
+      is owed: a place worth coming home to, and what it takes to keep it so.\""]'
+    is_checkpoint: false
+    time: 930.1039000000001
 - description:
     time: 923.4039
     value: 'owzek''s check-in 173: owzek takes in the surroundings and may act.'
@@ -43731,6 +43745,7 @@ simulation_clock:
 - world_clock: 918.5312
 - world_clock: 722.7843
 - world_clock: 722.7847
+- world_clock: 930.1039000000001
 - world_clock: 913.3502000000001
 - world_clock: 722.7649
 - world_clock: 723.8847000000001

@@ -6472,6 +6472,19 @@ anhes_check_in_180:
     time: 896.7603
     value: complete
 - involved_entity: anhes
+anhes_check_in_181:
+- event:
+    duration: 0.1888
+    start_time: 908.5149
+- object:
+    type: event
+- description:
+    time: 908.5148999999999
+    value: 'anhes''s check-in 181: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -15563,6 +15576,29 @@ dolris_check_in_127:
 - event_state:
     time: 896.6713
     value: complete
+- involved_entity: dolris
+dolris_check_in_128:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1629
+    start_time: 908.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My hands go still on the table and I lean in toward the player, eyes
+      wide. \"Outside? I''d love to see something from out there. If a small thing
+      catches your eye, bring it back and tell me why you picked it up.\""]'
+    is_checkpoint: false
+    time: 908.6778
+- description:
+    time: 908.5148999999999
+    value: 'dolris''s check-in 128: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -33772,6 +33808,9 @@ instes_check_in_186:
     in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
     speech_only: false
 - event:
+    duration: 0.2256
+    start_time: 908.5149
+- event:
     duration: 4.2
     start_time: 878.9475
 - outcome:
@@ -33798,9 +33837,15 @@ instes_check_in_186:
 - description:
     time: 878.9475
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
+- description:
+    time: 908.5148999999999
+    value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
 - event_state:
     time: 883.1475
     value: complete
+- event_state:
+    time: 908.5148999999999
+    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -43614,6 +43659,19 @@ owzek_check_in_166:
     time: 878.6787
     value: complete
 - involved_entity: owzek
+owzek_check_in_167:
+- event:
+    duration: 0.2089
+    start_time: 908.5149
+- object:
+    type: event
+- description:
+    time: 908.5148999999999
+    value: 'owzek''s check-in 167: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
+    value: planned
+- involved_entity: owzek
 owzek_check_in_17:
 - object:
     type: event
@@ -50538,6 +50596,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 908.5149
+    text: I am about to go up to the surface of Illacc, outside Relere.
+    thread: main
+    type: chat
+- speech:
     duration: 15.3333
     heard_by: world_soul owzek anhes dolris instes
     start_time: 878.5149
@@ -56223,6 +56288,12 @@ player_check_in_145:
 - event:
     duration: 30.0
     start_time: 878.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 908.5149 s: the player, still in their chair, tells the table where
+      they are about to go. Says in the main thread (proximity text chat, 20 m): "I
+      am about to go up to the surface of Illacc, outside Relere." Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -56231,13 +56302,37 @@ player_check_in_145:
     answers: '[]'
     is_checkpoint: false
     time: 908.5148999999999
+- pending_resolution:
+    answers: '["I stay in my chair for now and say to everyone at the table: \"I am
+      about to go up to the surface of Illacc, outside Relere.\""]'
+    is_checkpoint: false
+    time: 908.5148999999999
+- event_state:
+    time: 878.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 878.5148999999999
     value: 'player''s check-in 145: player takes in the surroundings and may act.'
 - event_state:
-    time: 878.5148999999999
+    time: 908.5148999999999
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_146:
+- event:
+    duration: 25.0
+    start_time: 908.5148999999999
+- object:
+    type: event
+- description:
+    time: 908.5148999999999
+    value: 'player''s check-in 146: player takes in the surroundings and may act.'
+- event_state:
+    time: 908.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -62838,6 +62933,7 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 883.1475
+- world_clock: 908.6778
 - world_clock: 896.7269
 - world_clock: 758.5148999999999
 - world_clock: 878.7329

@@ -395,6 +395,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 6.6667
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7121
+    text: Then I'll take mine freely too — and no thread owed on either side. Sit
+      easy. The beam's said its piece; the table's for talk now.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: owzek dolris instes player world_soul
     start_time: 710.164
@@ -4379,6 +4387,16 @@ anhes_check_in_177:
 - event:
     duration: 0.1972
     start_time: 785.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 785.7121 s: Anhes tears a slice of bread in half with his fingers,
+      takes a bite, chews, and looks toward the player. Says in the main thread (proximity
+      text chat, 20 m): "Then I''ll take mine freely too — and no thread owed on either
+      side. Sit easy. The beam''s said its piece; the table''s for talk now." Everyone
+      nearby gets it at once.'
+- event_state:
+    time: 785.7120999999999
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4391,9 +4409,6 @@ anhes_check_in_177:
 - description:
     time: 785.5148999999999
     value: 'anhes''s check-in 177: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 785.5148999999999
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -28905,11 +28920,21 @@ owzek_check_in_163:
 - check_in_attention:
     wake: true
 owzek_check_in_164:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.2172
     start_time: 785.7076999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift the slice of dark bread from the pan with two fingers and take
+      a bite, setting the ledger flat on my knee meanwhile.\n\ncontinue: owzek in
+      4.3 s"]'
+    is_checkpoint: false
+    time: 785.9249
 - description:
     time: 785.7076999999999
     value: 'owzek''s check-in 164: owzek takes in the surroundings and may act.'
@@ -42306,6 +42331,7 @@ simulation_clock:
 - world_clock: 746.5148999999999
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
+- world_clock: 785.9249
 - world_clock: 746.6934
 - world_clock: 724.0662
 - world_clock: 785.6896999999999

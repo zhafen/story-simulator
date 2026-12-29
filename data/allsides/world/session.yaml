@@ -11032,6 +11032,25 @@ dolris_check_in_122:
     time: 746.5148999999999
     value: 'dolris''s check-in 122: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
+dolris_check_in_123:
+- check_in_attention:
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    seen: true
+- event:
+    duration: 0.2359
+    start_time: 758.5148999999999
+- event_state:
+    time: 758.7507999999999
+    value: complete
+- object:
+    type: event
+- description:
+    time: 758.5148999999999
+    value: 'dolris''s check-in 123: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
+- involved_entity: dolris
 dolris_check_in_13:
 - object:
     type: event
@@ -36794,17 +36813,42 @@ player_check_in_141:
 - event:
     duration: 12.0
     start_time: 746.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 758.5149 s: the player says nothing and waits in their chair, watching
+      to see how the table gets around to weighing the bread.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I just wait for a bit, to see how they get around to weighing the
+      bread."]'
     is_checkpoint: false
     time: 758.5148999999999
+- event_state:
+    time: 758.5148999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 746.5148999999999
     value: 'player''s check-in 141: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_142:
+- event:
+    duration: 25.0
+    start_time: 758.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 783.5148999999999
+- object:
+    type: event
+- description:
+    time: 758.5148999999999
+    value: 'player''s check-in 142: player takes in the surroundings and may act.'
 - event_state:
-    time: 746.5148999999999
+    time: 758.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -42056,10 +42100,12 @@ simulation_clock:
 - world_clock: 746.7379
 - world_clock: 746.6934
 - world_clock: 724.0662
+- world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 758.5148999999999
 - world_clock: 746.4531
 - world_clock: 746.8701
+- world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 727.2847

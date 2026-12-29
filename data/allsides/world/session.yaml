@@ -409,6 +409,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7037
+    text: I'm glad you told us. What are you hoping to find up there?
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
     start_time: 785.7121
@@ -4572,19 +4579,25 @@ anhes_check_in_181:
 - event:
     duration: 0.1888
     start_time: 908.5149
+- outcome:
+    progress: complete
+    value: 'World 908.7037 s: Anhes turns in his chair toward the player and rests
+      his hands on the table. Says in the main thread (proximity text chat, 20 m):
+      "I''m glad you told us. What are you hoping to find up there?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '["I turn in my chair toward the player and rest my hands on the table.\n\n\"I''m
       glad you told us. What are you hoping to find up there?\""]'
     is_checkpoint: false
     time: 908.7037
+- event_state:
+    time: 908.7037
+    value: complete
 - object:
     type: event
 - description:
     time: 908.5148999999999
     value: 'anhes''s check-in 181: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 908.5148999999999
-    value: planned
 - involved_entity: anhes
 anhes_check_in_182:
 - event:
@@ -11504,6 +11517,22 @@ dolris_check_in_13:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_130:
+- event:
+    duration: 0.2418
+    start_time: 908.7037
+- object:
+    type: event
+- description:
+    time: 908.7037
+    value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 908.7037
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 dolris_check_in_14:
 - object:
     type: event
@@ -29384,11 +29413,20 @@ owzek_check_in_166:
     value: 'owzek''s check-in 166: owzek takes in the surroundings and may act.'
 - involved_entity: owzek
 owzek_check_in_167:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.2089
     start_time: 908.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn in my chair to face the player, hands resting on the closed
+      red ledger, and wait to hear the rest."]'
+    is_checkpoint: false
+    time: 908.7238
 - description:
     time: 908.5148999999999
     value: 'owzek''s check-in 167: owzek takes in the surroundings and may act.'
@@ -42913,6 +42951,7 @@ simulation_clock:
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
+- world_clock: 908.7238
 - world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 785.9249

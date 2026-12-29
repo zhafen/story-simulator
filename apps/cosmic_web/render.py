@@ -1,6 +1,6 @@
 """Path-trace what someone near a city would see, lit in each way under consideration.
 
-    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS]
+    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS] [ANGLE]
 
 LIGHTS is a list out of voids, few, middle, many, mixed, ground, placed, gravity_high, gravity_low, hot and fast, with commas between.
 The last four light the ground itself, where gravity is strongest or weakest, the gas hottest or the matter fastest, with as much light as the voids give the region.
@@ -10,6 +10,7 @@ The exposure is the voids' own; without voids in the list, it comes from their p
 WATER.npz may also be ocean.py's own water.npz, with Shore city moved to the ocean's coast. The views then look for the sea.
 WATERS, with such a file, is a list out of clear, murky, deep and solid: how far one can see into the sea. All but clear also draw its surface perfectly
 still, and add their name to the pictures'. VIEWS is a list out of near, wide and close, all of them by default.
+ANGLE is for the light called along: how steeply, in degrees, matter may go into the ground or come out for the ground to glow; 45 by default.
 
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
 region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
@@ -449,7 +450,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1]
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", most: str = "45") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components
@@ -659,8 +660,10 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         threshold = of_faces[ranked[np.cumsum(land_[ranked]).searchsorted(part)]]
         if kind == "rising":
             threshold = max(threshold, b.least_rise(of_faces))
-        patterns[name] = {name: (np.zeros((0, 3)), None, f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
-        glow_at = lambda corners: past(measure, (spot + corners / KM @ way) / box * len(fine) - 0.5, threshold, part > 0.5)
+        limited = b.sliding(flow, fine, float(most)) / threshold if kind == "along" else None
+        patterns[name] = {name: (np.zeros((0, 3)), None, f"glows below {most} degrees to the ground, as much as matter is fast along it; at the city it is {own:.3g} {UNITS[kind]}" if kind == "along" else f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
+        cells_of = lambda corners: (spot + corners / KM @ way) / box * len(fine) - 0.5
+        glow_at = (lambda corners: map_coordinates(limited, cells_of(corners).T, order=1, mode="grid-wrap")) if kind == "along" else lambda corners: past(measure, cells_of(corners), threshold, part > 0.5)
         grounds[name], shares[name] = dict(bodies), {}
         for k, (corners, sides_) in bodies.items():
             for _ in range(2 if k == "near" else 3):  # finer land where the glow begins, for a smooth edge
@@ -801,4 +804,4 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:11])
+    main(*sys.argv[1:12])

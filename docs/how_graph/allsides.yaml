@@ -246,11 +246,16 @@ story_sim_light_spot_place_through:
 
 story_sim_light_spot_place_along:
     - description: >
-          Ground glows where matter moves fast along its surface, whichever way: the size of the cross product of velocity and the way
-          out of the ground, over about 185 km/s on the top 5% of the whole box's ground. Matter that goes straight in or out gives nothing.
+          Ground glows where matter meets it at less than 45 degrees, 0 being flat along it and 90 straight through, whichever way it
+          goes. How bright is the size of the cross product of velocity and the way out of the ground, so twice as fast is twice as
+          bright. About 77% of the whole box's ground is lit, half of that by less than 82 km/s along it.
     - solution:
           value: story_sim_light_spot_place_motion
-    - con: 86% of the glowing ground is under water, and Shore city's own hill stays dark.
+          selected: true
+          date: '2026-12-29'
+          note: Picked by the user, for the interplay between cities needing light and cities needing a flat spot to build on.
+    - pro: Matter mostly falls straight down, so flat ground is dark and steep ground is lit. Of dry ground, 30% is lit where it slopes under 20 degrees, 88% where over 45.
+    - con: A third of the light is under water, and Shore city's own hill stays dark, as matter falls into it at 75 degrees.
     - how_parent: story_sim_light_spot_place_motion
 
 story_sim_light_spot_pattern:

@@ -94,3 +94,38 @@ def test_flow_along_the_ground_is_the_cross_product_with_the_way_out():
     tilted, inner = np.exp(-(way[0] * x + way[1] * y + way[2] * z) / 4), (slice(1, -1),) * 3
     seen = b.along(np.broadcast_to(flow[:, None, None, None], (3, 16, 16, 16)), tilted)[inner]
     assert np.allclose(seen, np.linalg.norm(np.cross(flow, way)), rtol=1e-4)
+
+
+def tilt(degrees, speed=80.0):
+    """Flow over flat ground at this angle to it, and that ground without the cliff where the box repeats."""
+    slope = np.exp(-np.arange(16) / 4)[:, None, None] * np.ones((16, 16, 16))
+    v = speed * np.array([np.sin(np.radians(degrees)), np.cos(np.radians(degrees)), 0])
+    return np.broadcast_to(v[:, None, None, None], (3, 16, 16, 16)), slope
+
+
+def test_only_flow_flatter_than_the_largest_angle_lights_the_ground():
+    seen = lambda degrees, most, speed=80.0: float(b.sliding(*tilt(degrees, speed), most)[8, 8, 8])
+    along = lambda degrees: 80 * np.cos(np.radians(degrees))
+    assert seen(30, 45) == pytest.approx(along(30), rel=1e-4) == seen(-30, 45)
+    assert seen(60, 45) == seen(46, 45) == 0
+    assert 0 < seen(43, 45) < along(43)  # the edge is soft
+    assert seen(0, 0) == seen(20, 0) == 0
+    assert seen(0, 45) == pytest.approx(80, rel=1e-4)
+    assert seen(80, 90) == pytest.approx(along(80), rel=1e-3)
+    assert seen(90, 90) == pytest.approx(0, abs=1e-2)
+    assert seen(30, 45, 160) == pytest.approx(2 * seen(30, 45), rel=1e-4)  # twice as fast is twice as bright
+    assert seen(30, 45, 0) == 0
+
+
+def test_the_page_blends_slants_to_the_right_angle_on_bent_ground():
+    grid = 48
+    off = np.moveaxis(np.indices((grid,) * 3), 0, -1) - grid / 2 + 0.5
+    far = np.linalg.norm(off, axis=-1)
+    ball = b.SURFACE * np.exp(4 - far)  # a small ball, whose ground bends within a few cells
+    flow = np.broadcast_to(np.array([0.0, 0.0, 50.0])[:, None, None, None], (3, *ball.shape))
+    kept = w.slants(flow, ball)
+    way = np.random.default_rng(0).normal(size=(500, 3))
+    way /= np.linalg.norm(way, axis=1)[:, None]
+    seen = w.map_coordinates(kept, (4 * way + grid / 2 - 0.5).T, order=1)
+    assert np.abs(np.degrees(np.arcsin(np.clip(seen, -1, 1)) - np.arcsin(way[:, 2]))).mean() < 3
+    assert abs(np.polyfit(way[:, 2], seen, 1)[0] - 1) < 0.02

@@ -21,8 +21,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import distance_transform_edt, label, maximum_filter, minimum_filter
+from scipy.ndimage import distance_transform_edt, label, map_coordinates, maximum_filter, minimum_filter
 from scipy.spatial import cKDTree
+from skimage.measure import marching_cubes
 from skimage.morphology import reconstruction
 from skimage.segmentation import watershed
 
@@ -144,6 +145,31 @@ def seas(high: np.ndarray, free: np.ndarray, water: np.ndarray, pond: int) -> tu
     return whose, behind, levels, passes
 
 
+def slants(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
+    """How steeply matter leaves the ground around each cell: the sine of the angle to it, below nothing for matter that goes in.
+
+    The page blends neighbouring cells. Where the ground bends, their ways out differ, and blended they come out too short, which would
+    make matter look too flat along the ground. So each cell is given more, by how short they come out on the ground around it.
+
+    Components
+    ----------
+    - how: How is the angle at which matter meets the ground kept?
+    - how_parent: story_sim_world_packing
+    """
+    grid, out = len(field), b.facing(field)
+    corners, faces, *_ = marching_cubes(np.log(np.pad(field, (0, 1), mode="wrap") / b.SURFACE), 0)
+    at = corners[faces].mean(axis=1)
+    size = np.linalg.norm(np.cross(*(corners[faces[:, k]] - corners[faces[:, 0]] for k in (1, 2))), axis=1)
+    short = np.linalg.norm([map_coordinates(v, at.T, order=1, mode="grid-wrap") for v in out], axis=0)
+    first, sums = np.floor(at).astype(int), np.zeros((2, grid**3))
+    for corner in np.ndindex(2, 2, 2):
+        weight = size * np.prod(np.where(corner, at - first, 1 - at + first), axis=1)
+        cell = np.ravel_multi_index(((first + corner) % grid).T, field.shape)
+        sums += [np.bincount(cell, weight * v, grid**3) for v in (short, np.ones_like(short))]
+    short = np.where(sums[1] > 0, sums[0] / np.maximum(sums[1], 1e-30), 1).reshape(field.shape)
+    return np.clip((flow * out).sum(axis=0) / np.maximum(np.linalg.norm(flow, axis=0) * short, 1e-9), -1, 1)
+
+
 def told(town: np.ndarray, way: np.ndarray, middle: np.ndarray, box: float) -> dict:
     """Shore city's place from the middle of the page's box, and its own directions: east, north and up.
 
@@ -164,7 +190,6 @@ def spots(field: np.ndarray, box: float, middle: np.ndarray) -> list[list[float]
     - how: How does the page begin with the same glowing ground as the pictures?
     """
     import render
-    from skimage.measure import marching_cubes
 
     ground = marching_cubes(np.log(np.pad(field, (0, 1), mode="wrap") / b.SURFACE), 0)[:2]
     a, c, d = (ground[0][ground[1][:, k]] for k in range(3))
@@ -236,21 +261,20 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
 
         np.save(path, render.averaged(directory, "velocity", box, GRID).astype("f4"))
     flow = np.load(path)
-    against, crossing = b.rising(flow, pull), b.through(flow, field)
+    against, crossing = b.rising(flow, pull), slants(flow, field)
     solid = field > b.SURFACE
     mixed = lambda width: maximum_filter(solid, width, mode="wrap") != minimum_filter(solid, width, mode="wrap")
     off = np.abs((np.moveaxis(np.indices(solid.shape), 0, -1) + 0.5) * box / GRID - towns[0])
     around = (np.minimum(off, box - off) < PATCH / 2).all(axis=-1)  # the finer land there strays further from these cells' ground
     crossing[~(mixed(3) | mixed(5) & around)] = 0  # only what is next to the ground is ever shown
     # finer steps near nothing, coarser ones for the strongest; the faintest that rises is far weaker than most that falls
-    small = {"rising": b.least_rise(against.ravel()[chosen]), "vertical": float(np.quantile(np.abs(against).ravel()[chosen], 0.95)) / 5,
-             "through": float(np.quantile(np.abs(crossing).ravel()[chosen], 0.95)) / 5}
+    small = {"rising": b.least_rise(against.ravel()[chosen]), "vertical": float(np.quantile(np.abs(against).ravel()[chosen], 0.95)) / 5}
     kinds["vertical"] = np.arcsinh(halved(moved(np.abs(against))) / small["vertical"])
     kinds["rising"] = np.arcsinh(np.maximum(moved(against) / small["rising"], -3))  # on all cells, as patches of rising matter are small; how fast matter falls is left out
-    kinds["through"] = np.arcsinh(moved(crossing) / small["through"])  # on all cells, and in or out told apart, as both change from one side of a thin strand to the other
     for kind, values in kinds.items():
         whole, how = steps(values, 65535 if kind == "high" else 255 if kind in small else 127)
-        data[kind] = {"steps": how, "data": packed(whole, {"high": (0, 0, 1), "rising": (), "through": ()}.get(kind, (2,)))}
+        data[kind] = {"steps": how, "data": packed(whole, {"high": (0, 0, 1), "rising": ()}.get(kind, (2,)))}
+    data["slant"] = {"steps": [-1, 1 / 127], "data": packed(np.round((moved(crossing) + 1) * 127).astype("u1"))}  # on all cells, and in or out told apart, as both change from one side of a thin strand to the other
     whole, how = steps(np.minimum(behind, 4), 255)
     data |= {"whose": packed(whose.astype("u1")), "behind": {"steps": how, "data": packed(whole)}, "levels": levels.round(5).tolist(),
              "passes": [[i, j, round(float(passes[i, j]), 5)] for i in range(len(levels)) for j in range(i) if np.isfinite(passes[i, j])]}

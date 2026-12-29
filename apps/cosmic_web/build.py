@@ -28,6 +28,7 @@ from plot_cosmic_web import NEIGHBOURS, load  # noqa: E402
 GRID = 128  # cells along the box: one per particle on average
 HALO = 100  # times the average density: cells this dense count as halos
 SURFACE = 2.0  # times the average density: the surface of the worlds
+FADE = 4  # degrees over which ground lit by matter sliding along it gets dark, below the largest angle, as in world.html
 ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
 HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
@@ -172,19 +173,30 @@ def rising(flow: np.ndarray, pull: np.ndarray) -> np.ndarray:
     return -(flow * pull).sum(axis=0)
 
 
+def facing(field: np.ndarray) -> np.ndarray:
+    """The way straight out of the ground around each cell, one long: the way the density falls fastest.
+
+    Components
+    ----------
+    - how: How is the direction straight away from a piece of ground worked out?
+    - how_parent: build.through
+    """
+    logs = np.log(np.maximum(field, 1e-6)).astype("f4")
+    out = np.stack([np.roll(logs, 1, a) - np.roll(logs, -1, a) for a in range(3)])
+    return out / (np.linalg.norm(out, axis=0) + 1e-12)
+
+
 def through(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
     """How fast matter moves straight out of the ground, in the units of `flow` (three components), or below nothing for into it.
 
-    Out of the ground is the way the density falls fastest. Matter that slides along the ground gives nothing.
+    Matter that slides along the ground gives nothing.
 
     Components
     ----------
     - how: How is ground found where matter flows in or out?
     - how_parent: render.past
     """
-    logs = np.log(np.maximum(field, 1e-6)).astype("f4")
-    out = np.stack([np.roll(logs, 1, a) - np.roll(logs, -1, a) for a in range(3)])
-    return (flow * out).sum(axis=0) / (np.linalg.norm(out, axis=0) + 1e-12)
+    return (flow * facing(field)).sum(axis=0)
 
 
 def along(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
@@ -196,6 +208,20 @@ def along(flow: np.ndarray, field: np.ndarray) -> np.ndarray:
     - how_parent: render.past
     """
     return np.sqrt(np.maximum((flow**2).sum(axis=0) - through(flow, field) ** 2, 0))
+
+
+def sliding(flow: np.ndarray, field: np.ndarray, most: float = 45) -> np.ndarray:
+    """What `along` gives where matter moves at less than `most` degrees to the ground, 0 being flat along it and 90 straight through, and nothing elsewhere.
+
+    It fades out over the last FADE degrees, so that the lit ground has a soft edge.
+
+    Components
+    ----------
+    - how: How does ground that matter hits too steeply stay dark?
+    - how_parent: build.along
+    """
+    slides = along(flow, field)
+    return slides * np.clip((most - np.degrees(np.arctan2(np.abs(through(flow, field)), slides))) / FADE, 0, 1)
 
 
 def least_rise(values: np.ndarray) -> float:

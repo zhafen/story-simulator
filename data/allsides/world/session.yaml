@@ -25869,6 +25869,15 @@ leather:
     stiffness: 200000.0
 owzek:
 - speech:
+    duration: 8.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 790.2249
+    text: Then the weighing's done and the table's clear for talk. My ledger's open
+      if words turn to promises — otherwise I'll just sit and hear what the player
+      wants of us.
+    thread: main
+    type: chat
+- speech:
     duration: 7.3333
     heard_by: player world_soul anhes dolris instes
     start_time: 739.1138
@@ -28957,6 +28966,16 @@ owzek_check_in_165:
 - event:
     duration: 4.3
     start_time: 785.9249
+- outcome:
+    progress: complete
+    value: 'World 790.2249 s: Owzek sets their brass stylus down beside the red ledger
+      and eats their bread plainly. Says in the main thread (proximity text chat,
+      20 m): "Then the weighing''s done and the table''s clear for talk. My ledger''s
+      open if words turn to promises — otherwise I''ll just sit and hear what the
+      player wants of us." Everyone nearby gets it at once.'
+- event_state:
+    time: 790.2248999999999
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28969,9 +28988,6 @@ owzek_check_in_165:
 - description:
     time: 785.9249
     value: 'owzek''s check-in 165: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 785.9249
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -37106,6 +37122,10 @@ player_check_in_143:
 - event:
     duration: 30.0
     start_time: 783.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 813.5148999999999
 - object:
     type: event
 - description:
@@ -42365,6 +42385,7 @@ simulation_clock:
 - world_clock: 746.7379
 - world_clock: 785.9249
 - world_clock: 746.6934
+- world_clock: 813.5148999999999
 - world_clock: 724.0662
 - world_clock: 785.6896999999999
 - world_clock: 783.5148999999999

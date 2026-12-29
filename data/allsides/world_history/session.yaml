@@ -414,6 +414,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 815.5149
+    text: The bread's settled. So — what did you come to this table to ask of us?
+    thread: main
+    type: chat
+- speech:
     duration: 13.7778
     heard_by: player owzek anhes dolris instes
     start_time: 923.428
@@ -429,13 +436,6 @@ anhes:
     start_time: 908.7037
     text: Then bring back one thing that doesn't belong to any other thing out there.
       That's what I'd want to see.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 815.5149
-    text: The bread's settled. So — what did you come to this table to ask of us?
     thread: main
     type: chat
 - speech:
@@ -12964,6 +12964,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 6.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 924.3175
+    text: Then I'll hold you to that. What a thing is worth is mostly what holds it
+      together — bring me the holding, and I'll weigh it.
+    thread: main
+    type: chat
+- speech:
     duration: 47.5556
     heard_by: player owzek anhes dolris instes
     start_time: 878.7355
@@ -15972,17 +15980,35 @@ dolris_check_in_132:
     value: complete
 - involved_entity: dolris
 dolris_check_in_133:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 1.0
     start_time: 923.3861
+- outcome:
+    progress: complete
+    value: 'World 924.3861 s: dolris only waits, in their own words: I set the small
+      balance down flat on the table beside me, the pans settling level, and wait
+      for my last words to finish.'
+- event_state:
+    time: 923.3861
+    value: planned
 - object:
     type: event
+- pending_resolution:
+    answers: '["I set the small balance down flat on the table beside me, the pans
+      settling level, and wait for my last words to finish.\n\ncontinue: dolris in
+      6.4 s"]'
+    is_checkpoint: false
+    time: 924.3861
 - description:
     time: 923.3861
     value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 923.3861
-    value: planned
+    time: 924.3861
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -15995,6 +16021,15 @@ dolris_check_in_134:
 - event:
     duration: 0.1519
     start_time: 923.428
+- outcome:
+    progress: complete
+    value: 'World 924.3175 s: Dolris lifts her eyes from the balance to Anhes, then
+      to the player. Says in the main thread (proximity text chat, 20 m): "Then I''ll
+      hold you to that. What a thing is worth is mostly what holds it together — bring
+      me the holding, and I''ll weigh it." Everyone nearby gets it at once.'
+- event_state:
+    time: 923.428
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -16008,12 +16043,47 @@ dolris_check_in_134:
     time: 923.428
     value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 923.428
-    value: planned
+    time: 923.5799
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     wake: true
     woken_by_speech: true
+dolris_check_in_135:
+- event:
+    duration: 4.0
+    start_time: 923.5799
+- event_state:
+    time: 923.5799
+    value: planned
+- object:
+    type: event
+- description:
+    time: 923.5799
+    value: 'dolris''s check-in 135: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 924.3861
+    value: interrupted
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_136:
+- event:
+    duration: 6.4
+    start_time: 924.3861
+- object:
+    type: event
+- description:
+    time: 924.3861
+    value: 'dolris''s check-in 136: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 924.3861
+    value: planned
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_check_in_14:
 - description:
     time: 81.0
@@ -34497,6 +34567,28 @@ instes_check_in_193:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_194:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: true
+- event:
+    duration: 0.2444
+    start_time: 924.3175
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn the trowel over once in my hand, still seated, and keep my
+      eyes on the table.\n\ncontinue: instes in 4.7 s"]'
+    is_checkpoint: false
+    time: 924.5619
+- description:
+    time: 923.5799
+    value: 'instes''s check-in 194: instes takes in the surroundings and may act.'
+- event_state:
+    time: 923.5799
+    value: planned
+- involved_entity: instes
 instes_check_in_2:
 - object:
     type: event
@@ -63718,6 +63810,7 @@ simulation_clock:
 - world_clock: 813.5148999999999
 - world_clock: 815.6736
 - world_clock: 724.0662
+- world_clock: 924.5619
 - world_clock: 922.3296
 - world_clock: 785.6896999999999
 - world_clock: 923.4039
@@ -63747,6 +63840,7 @@ simulation_clock:
 - world_clock: 918.3502000000001
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 924.3861
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999

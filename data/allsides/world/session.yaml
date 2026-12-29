@@ -402,6 +402,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 815.5149
+    text: The bread's settled. So — what did you come to this table to ask of us?
+    thread: main
+    type: chat
+- speech:
     duration: 13.7778
     heard_by: player owzek anhes dolris instes
     start_time: 923.428
@@ -417,13 +424,6 @@ anhes:
     start_time: 908.7037
     text: Then bring back one thing that doesn't belong to any other thing out there.
       That's what I'd want to see.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    heard_by: player owzek anhes dolris instes
-    start_time: 815.5149
-    text: The bread's settled. So — what did you come to this table to ask of us?
     thread: main
     type: chat
 - speech:
@@ -11810,11 +11810,22 @@ dolris_check_in_135:
     arrival: true
     wake: true
 dolris_check_in_136:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 6.4
     start_time: 924.3861
 - object:
     type: event
+- pending_resolution:
+    answers: '["Dolris lifts her hand from the small balance and lets it hang at her
+      side.\n\n\"The ledger and the balance say the same thing, then. A place worth
+      coming home to \u2014 that''s a thing worth weighing, and I''ll have a tag for
+      it before long.\""]'
+    is_checkpoint: false
+    time: 930.7861
 - description:
     time: 924.3861
     value: 'dolris''s check-in 136: dolris takes in the surroundings and may act.'
@@ -26869,6 +26880,14 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 6.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 930.1039
+    text: 'Then the ledger will say plainly what Allsides is owed: a place worth coming
+      home to, and what it takes to keep it so.'
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player anhes dolris instes owzek
     start_time: 878.6787
@@ -30224,6 +30243,16 @@ owzek_check_in_173:
 - event:
     duration: 6.7
     start_time: 923.4039
+- outcome:
+    progress: complete
+    value: 'World 930.1039 s: Owzek looks from Instes to the player and taps the stylus
+      once against the ledger''s edge. Says in the main thread (proximity text chat,
+      20 m): "Then the ledger will say plainly what Allsides is owed: a place worth
+      coming home to, and what it takes to keep it so." Everyone nearby gets it at
+      once.'
+- event_state:
+    time: 930.1039000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -30235,9 +30264,6 @@ owzek_check_in_173:
 - description:
     time: 923.4039
     value: 'owzek''s check-in 173: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 923.4039
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -43720,6 +43746,7 @@ simulation_clock:
 - world_clock: 896.7269
 - world_clock: 923.5799
 - world_clock: 758.5148999999999
+- world_clock: 930.7861
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999

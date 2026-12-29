@@ -24,6 +24,7 @@ h1{font-size:18px;font-weight:600;margin:0}
 #facts p{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
 #pin{position:fixed;left:0;top:0;pointer-events:none;font-size:14px;text-shadow:0 1px 4px #000,0 0 2px #000;white-space:nowrap}
 #pin::before{content:"";display:block;width:9px;height:9px;margin:-5px 0 0 -5px;border:2px solid #ffd9a0;border-radius:50%}
+#midday{display:block;width:100%}
 #pin span{position:absolute;left:9px;top:-15px}
 #panel{position:fixed;left:0;right:0;bottom:0;background:var(--sheet);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 #tabs{display:flex}
@@ -99,7 +100,9 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
   <div id="angle-box"><label for="angle">Lit up to <output id="angle-told"></output></label>
   <input type="range" id="angle" min="0" max="90" step="1">
   <div class="marks"><span style="left:50%">45°</span></div></div>
-  <div><label for="bright">Brightness <output id="bright-told"></output></label>
+  <button id="midday" aria-pressed="true">Average as bright as midday on Earth</button>
+  <p class="told" id="midday-told"></p>
+  <div><label for="bright"><span id="bright-name">Brightness</span> <output id="bright-told"></output></label>
   <input type="range" id="bright" min="-1.5" max="1.5" step="0.01" value="0"></div>
   <div class="name">Color <output id="color-told"></output></div>
   <div class="row" id="colors"></div>
@@ -140,7 +143,7 @@ precision highp float;precision highp int;precision highp sampler3D;precision hi
 uniform sampler3D uFine,uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
 uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt,uSlant;uniform mat3 uCityWay;
 uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
-uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle;uniform vec4 uRise;
+uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle,uMid,uExpose;uniform vec4 uRise;
 out vec4 o;
 const float FADE=4.,BOX=25.,HALF=12.5,CELL=BOX/128.;
 const vec3 STOPPED=vec3(1.9,1.05,.9),THROWN=vec3(.25,.74,.80),PANE=vec3(1.9,.87,.23);
@@ -164,18 +167,19 @@ vec3 stone(vec3 p,float pixel){ // limestone: pale beds, bent, with fine veins; 
 vec3 spots(vec3 p){uvec2 n=texture(uNear,at(p)).rg;float g=0.;
  for(int k=0;k<2;k++){uint i=k==0?n.r:n.g;if(i==0u)continue;ivec2 c=ivec2(int(i-1u)%128,int(i-1u)/128*2);
   vec4 s=texelFetch(uSpots,c,0);float d=length(p-s.xyz)/s.w;if(d<1.)g+=texelFetch(uSpots,c+ivec2(0,1),0).r*pow(1.-d*d,2.);}
- return uTint*min(g*uLit*2.4,3.);}
+ return uTint*min(g*uLit*2.4,uMid>0.?1e4:3.);}
 vec3 windows(vec3 p){vec3 q=(p-uCityAt)*uCityWay*uScale;float r=length(q);return PANE*uWindows*(.34*exp(-r*r/.16)+.02/(.3+r*r*r));}
 vec3 lit(vec3 p,vec3 n,float open){ // light from the glowing ground, most from where there is more of it
+ if(uMid>0.){vec3 q=p+n*CELL*.8;float l=glow(q);return uTint*l*clamp(1.+.6*dot(n,lightslope(q))/max(l,1e-6),.55,1.35)*mix(.8,1.,open)+uFill*vec3(1.,.94,.85)*open;}
  vec3 q=p+n*CELL*.8,s=lightslope(q);float l=glow(q),way=dot(n,s/max(length(s),1e-6));
  return uTint*uLit*l*(.42+.58*max(way*.75+.25,0.))*mix(.45,1.,open)+uFill*(.6+.4*dot(n,normalize(uUp*.7+uRight*.3-uFwd*.6)))*vec3(1.,.94,.85)*open;}
 vec3 ground(vec3 p,vec3 rd,float t,bool cut){
  float pixel=t*uTan*2./uSize.y,e=mix(.055,.022,edge(p));vec3 n=cut?-uFwd:-normalize(slope(p,max(e,pixel))+1e-6);
  float open=clamp(texture(uFar,at(p+n*CELL*4.)).r*32./4.,0.,1.);vec3 s=stone(p,pixel);
- if(cut)return s*vec3(.34,.30,.27)*(uFill*1.6+uTint*uLit*glow(p)*.12);
+ if(cut)return s*vec3(.34,.30,.27)*(uFill*(uMid>0.?16.:1.6)+uTint*uLit*glow(p)*.12);
  float g;if(uSlant.z!=0.){float s=uSlant.x+uSlant.y*255.*texture(uFine,at(p)).r,v=exp(texture(uGlow,at(p)).r)/abs(uSlant.z);g=uSlant.z>0.?v*sliding(s):log(max(v*abs(s),1e-9));}else if(uRise.w!=0.)g=log(max(uRise.z*sinh(uRise.x+uRise.y*255.*texture(uFine,at(p)).r),1e-9)/uRise.w);else g=texture(uGlow,at(p)).r;g=min(g,4.); // in or out alike; with a slant, uGlow holds the speed
- return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+uTint*uShow*max(g,0.)*(.7+.6*s.g);}
-vec3 sky(vec3 d){vec3 c=floor(d*190.);float h=hash(c+3.);return vec3(.004,.006,.010)+(h>.9975?vec3(.5,.55,.6)*(h-.9975)*160.*(1.-smoothstep(.1,.5,length(fract(d*190.)-.5))):vec3(0));}
+ return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+uTint*uShow*max(g,0.)*(.7+.6*s.g)*(uMid>0.?1./1.06:1.);}
+vec3 sky(vec3 d){vec3 c=floor(d*190.);float h=hash(c+3.);return vec3(.004,.006,.010)+(h>.9975&&uMid==0.?vec3(.5,.55,.6)*(h-.9975)*160.*(1.-smoothstep(.1,.5,length(fract(d*190.)-.5))):vec3(0));}
 vec2 slab(vec3 a,vec3 d,vec3 lo,vec3 hi){vec3 x=(lo-a)/d,y=(hi-a)/d,m=min(x,y),M=max(x,y);return vec2(max(m.x,max(m.y,m.z)),min(M.x,min(M.y,M.z)));}
 float city(vec3 a,vec3 d,out vec3 q,out vec3 n,out int which){ // in km from the middle of the city, along east, north and up
  which=-1;float best=1e9;vec2 all=slab(a,d,vec3(-.6,-.6,-1.6),vec3(.6,.6,1.8));if(all.x>all.y||all.y<0.)return best;
@@ -189,7 +193,8 @@ vec3 tower(vec3 p,vec3 q,vec3 n,int i,float t){
   float on=step(.55,hash(vec3(k,float(i)*7.+n.x*3.+n.y*5.+40.)))*step(.2,f.x)*step(f.x,.8)*step(f.y,.5)*step(1.,g.y)*step(up,w.w-.008);
   c+=PANE*uWindows*1.5*mix(on,.135,smoothstep(.004,.012,pixel));}
  return c;}
-vec3 tone(vec3 c){c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+vec3 tone(vec3 c){if(uMid>0.){c=pow(1.2*uExpose*max(c,0.),vec3(1.25));return pow(c/(c+.9),vec3(1./2.2));} // 1 is what 100,000 lux on white paper sends back; the eye stays set for daylight, and blazing ground only nears white
+ c*=1.15;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 void main(){
  vec2 s=(gl_FragCoord.xy+uJitter)/uSize*2.-1.;vec3 rd=normalize(uFwd+uTan*(s.x*uSize.x/uSize.y*uRight+s.y*uUp)),ro=uEye;
  vec3 safe=rd+vec3(equal(rd,vec3(0)))*1e-6;vec2 box=slab(ro,safe,vec3(-HALF+.01),vec3(HALF-.01));
@@ -226,7 +231,7 @@ void main(){
   else if(t>=tc-1e-3)col+=pass*tower(ro+rd*tc,q,cn,which,tc);
   else if(lost||t>=end-1e-3)col+=pass*(wet?THROWN*uFill*.1:sky(rd));}
  float air=0.,far=min(t,end)-begin;for(int k=0;k<6;k++){float m=begin+far*(float(k)+.5)/6.;air+=glow(ro+rd*m);}
- col+=uTint*uLit*air/6.*min(far,8.)*.006;
+ col+=uTint*uLit*air/6.*min(far,8.)*(uMid>0.?.0005:.006);
  o=vec4(tone(col),1);}
 </script>
 <script id="copier" type="x-shader/x-fragment">#version 300 es
@@ -242,7 +247,7 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=cross(axis,v);return v.map((x,i)=>x*c+w[i]*s+axis[i]*k);};
 const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
-const fresh=()=>({scale:5,level:0,reach:.7,source:"along",share:.05,angle:45,bright:1,color:"Cream",own:[],city:null,windows:true,fill:.32,camera:null});
+const fresh=()=>({scale:5,level:0,reach:.7,source:"along",share:.05,angle:45,bright:1,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,camera:null});
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
 // ---- the data
@@ -277,7 +282,7 @@ const bySlider=s=>s<0?-14*s*s:9*s*s,toSlider=v=>v<0?-Math.sqrt(-v/14):Math.sqrt(
 const levelsAt=shift=>{const l=D.levels.map(v=>v+shift);if(!shift)return l;
  for(let again=0;again<l.length;again++){let moved=false;for(const [i,j,p] of G.passes)for(const [a,b] of [[i,j],[j,i]]){const most=Math.max(p,l[b]);if(l[a]>most+1e-6){l[a]=most;moved=true;}}if(!moved)break;}
  return l;};
-const fillSeas=()=>{
+const fillSeas=()=>{G.paths=null;
  const l=G.levels=levelsAt(S.level),f=G.sea;let cells=0;
  for(let i=0;i<f.length;i++){const u=l[G.whose[i]]-G.phi[i],b=G.behind[i];const v=b>.02&&u<b?Math.min(u,u-b):u;f[i]=v>4?4:v<-4?-4:v;if(v>0)cells+=G.open[i];}
  G.volume=cells*CELL**3;
@@ -308,30 +313,73 @@ const threshold=()=>{const kind=S.source;if(kind==="along"){const at=grounds().m
  if(kind==="rising"){const up=v.filter(x=>x>0),least=.05*up[up.length>>1];if(at<least){at=least;G.capped=true;}} // only what moves against gravity glows
  return {at,sign:high?1:-1,values:v};};
 const past=(v,t)=>S.source==="along"?v/t.at:against()?(v>0?Math.log(v/t.at):-4):(v-t.at)*t.sign; // by how much a place is over the threshold, as a logarithm
-const allSpots=()=>[...(S.source==="spots"?D.spots:[]),...S.own.map(s=>[...relative(s.at),s.reach_km/S.scale,1.6])];
-const lightUp=()=>{
+// With the midday switch on, 1 stands for MIDDAY lux, and for as much light given off by a square meter of ground
+const MIDDAY=1e5,SPREAD=5,PANES=.0063; // lux of the midday sun on level ground; how much wider than drawn the spots may get; a lit window at night gives off about 300 cd/m²
+const wider=()=>S.midday?Math.min(SPREAD,Math.sqrt(S.share*D.ground.area/D.spots.reduce((s,p)=>s+Math.PI*p[3]**2,0))):1; // so that the spots cover the share of the ground asked for
+const allSpots=()=>[...(S.source==="spots"?D.spots.map(s=>[s[0],s[1],s[2],s[3]*wider(),s[4]]):[]),...S.own.map(s=>[...relative(s.at),s.reach_km/S.scale,1.6])];
+const drawn=t=>{const kind=S.source,f=measureOf(kind),fast=slanted(),fine=FINE[kind];return fine?p=>past(fine(field(f,256,p),fast?Math.exp(field(G.speed,N,p)):0),t):p=>field(G.glow,N,p);}; // how brightly a place glows before all is made as bright as midday, as the shader has it
+const spotted=(spots,to,from=0)=>p=>{const c=p.map(v=>mod(Math.floor((v/BOX+.5)*N),N)),i=2*((c[0]*N+c[1])*N+c[2]);let g=0;for(const n of [G.near[i],G.near[i+1]])if(n>from&&n<=to){const s=spots[n-1],d=len(add(p,s,-1))/s[3];if(d<1)g+=s[4]*(1-d*d)**2;}return g;};
+const giving=at=>{ // the mean over all ground, the share that glows, and how bright its brightest hundredth begins; every place stands for as much ground
+ const n=G.level.length,v=new Float32Array(n);let sum=0,lit=0;for(let i=0;i<n;i++){const x=clamp(at(grounds()[i]),0,4);v[i]=x;sum+=x;if(x>0)lit++;}
+ v.sort();const mean=sum/n;return {mean,share:lit/n,top:mean?v[Math.min(n-1,n-1-Math.floor(lit*.01))]/mean:0};};
+const evened=flux=>{let sum=0;for(const v of flux)sum+=v;const k=sum?D.ground.area/sum:0;for(let i=0;i<flux.length;i++)flux[i]*=k;}; // as much light in all as there is ground
+const spread=(flux,spots,own,at)=>{ // the light of the spots, given to the ground they cover, or to one cell of it where they are smaller than that
+ for(let i=0;i<flux.length;i++)if(G.skin[i]&&(G.near[2*i]||G.near[2*i+1]))flux[i]+=G.skin[i]*at([Math.floor(i/N/N),Math.floor(i/N)%N,i%N].map(v=>(v+.5)*CELL-HALF));
+ for(let n=0;n<own;n++){const s=spots[n];if(s[3]>1.5*CELL)continue;const r=Math.ceil(s[3]/CELL),b=[0,1,2].map(k=>Math.floor((s[k]/BOX+.5)*N));let best=-1,least=99;
+  for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)for(let z=-r;z<=r;z++){const i=(mod(b[0]+x,N)*N+mod(b[1]+y,N))*N+mod(b[2]+z,N),d=x*x+y*y+z*z;flux[i]=0;if(G.skin[i]&&d<least){least=d;best=i;}}
+  if(best>=0)flux[best]+=Math.PI/3*s[3]**2*s[4];}};
+// Where light lands, with the midday switch on: from every cell with ground, paths into the open are followed once to the ground they reach, and through how much water. What glows then lights each cell by what its paths see.
+const PATHS=24,BACK=.6; // for each cell; how much of the light limestone sends on
+const follow=()=>{
+ const l=G.land,at=[],skin=G.skin,K=skin.reduce((a,v)=>a+(v>0),0),which=new Int32Array(N**3).fill(-1),cells=new Int32Array(K);let n=0;for(let i=0;i<skin.length;i++)if(skin[i]){which[i]=n;cells[n++]=i;}
+ const seen=new Int32Array(K*PATHS).fill(-1),deep=new Uint8Array(K*PATHS),ways=[];for(let k=0;k<8*PATHS;k++){const u=(k+.5)/(8*PATHS),a=2*Math.PI*((k*.6180339887)%1),r=Math.sqrt(u);ways.push([r*Math.cos(a),r*Math.sin(a),Math.sqrt(1-u)]);}
+ for(let c=0;c<K;c++){const i=cells[c],x=Math.floor(i/N/N),y=Math.floor(i/N)%N,z=i%N;let v=0,g=[0,0,0];
+  for(let k=0;k<8;k++){const a=k&1,b=k>>1&1,e=k>>2,q=l[((2*x+a)*256+2*y+b)*256+2*z+e]-128;v+=q/8;g[0]+=(2*a-1)*q/2;g[1]+=(2*b-1)*q/2;g[2]+=(2*e-1)*q/2;}
+  const m=Math.hypot(...g)||1,w=g.map(q=>-q/m),d=clamp(v/m,-.8,.8)+.35,p0=[x+.5+w[0]*d,y+.5+w[1]*d,z+.5+w[2]*d],e1=unit(cross(Math.abs(w[2])<.8?[0,0,1]:[1,0,0],w)),e2=cross(w,e1),set=(x&1)+2*(y&1)+4*(z&1); // in cells
+  for(let k=0;k<PATHS;k++){const q=ways[8*k+set],dx=e1[0]*q[0]+e2[0]*q[1]+w[0]*q[2],dy=e1[1]*q[0]+e2[1]*q[1]+w[1]*q[2],dz=e1[2]*q[0]+e2[2]*q[1]+w[2]*q[2];let X=p0[0],Y=p0[1],Z=p0[2],t=0,wet=0,last=-1;
+   for(let s=0;s<120&&t<160;s++){const a=X&127,b=Y&127,e=Z&127,j=(a*N+b)*N+e;
+    if(l[(((2*X)&255)*256+((2*Y)&255))*256+((2*Z)&255)]>128&&t>.6){seen[c*PATHS+k]=which[j]>=0?which[j]:last;break;}
+    if(which[j]>=0)last=which[j];const step=Math.max(G.far[j]/8-1,.45);if(G.sea[j]>0)wet+=step;X+=dx*step;Y+=dy*step;Z+=dz*step;t+=step;}
+   deep[c*PATHS+k]=Math.min(255,wet*4);}}
+ G.paths={cells,seen,deep,which};};
+const blurred=(f,n)=>{const out=new Float32Array(f.length),row=new Float32Array(n);out.set(f);for(const s of [1,n,n*n])for(let b=0;b<f.length;b++){if(Math.floor(b/s)%n)continue;for(let k=0;k<n;k++)row[k]=out[b+k*s];for(let k=0;k<n;k++)out[b+k*s]=.5*row[k]+.25*(row[k?k-1:n-1]+row[k<n-1?k+1:0]);}return out;};
+const landed=flux=>{ // the light that lands, bounces included, against midday's; in the open it is that of the ground around
+ const {cells,seen,deep}=G.paths||(follow(),G.paths),K=cells.length,gives=new Float32Array(K),fade=Float32Array.from({length:256},(_,k)=>Math.exp(-k/4*CELL*S.scale/S.reach*.6)),one=G.even??=blurred(G.skin.map(v=>v>0?1:0),N);
+ for(let c=0;c<K;c++)gives[c]=flux[cells[c]]/G.skin[cells[c]];let gets=new Float32Array(K),f=null;
+ for(let again=0;again<5;again++){f=new Float32Array(N**3);for(let c=0,o=0;c<K;c++){let v=0,found=0;for(let k=0;k<PATHS;k++,o++){const j=seen[o];if(j>=0){v+=(gives[j]+BACK*gets[j])*fade[deep[o]];found++;}}f[cells[c]]=found?v/found:0;}
+  f=blurred(f,N);for(let c=0;c<K;c++)gets[c]=f[cells[c]]/one[cells[c]];}
+ let v=new Float32Array(N**3),w=G.skin.map(x=>x>0?1:0);for(let c=0;c<K;c++)v[cells[c]]=gets[c];const all=[[v,w,N]];
+ while(all[all.length-1][2]>4){const [a,b,n]=all[all.length-1],h=n/2,c=new Float32Array(h**3),d=new Float32Array(h**3);for(let x=0,i=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++,i++){const o=((x>>1)*h+(y>>1))*h+(z>>1);c[o]+=a[i];d[o]+=b[i];}for(let i=0;i<c.length;i++)if(d[i]>1){c[i]/=d[i];d[i]=1;}all.push([c,d,h]);}
+ let up=null;for(const [a,b,n] of all.reverse()){if(up){const h=n/2,g=new Float32Array(n**3);for(let x=0,i=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++,i++)g[i]=up[((x>>1)*h+(y>>1))*h+(z>>1)];const s=blurred(g,n);for(let i=0;i<a.length;i++)a[i]=a[i]+(1-Math.min(1,b[i]))*s[i];}up=a;}
+ G.light.set(up);};
+const lightUp=quick=>{ // `quick` leaves out what lands on the land, while a slider moves
  const flux=new Float32Array(N**3),named=["along","through","rising","vertical","heat","speed","strong","weak"].includes(S.source),power=D.spots.reduce((s,p)=>s+Math.PI/3*p[3]**2*p[4],0);
  G.show=0;const g=G.glow;
  if(named){const t=threshold(),f=measureOf(S.source);let sum=0,lit=0;for(const v of t.values){const x=past(v,t);if(x>0){sum+=x;lit++;}}
   const mean=sum/t.values.length,k=power/(mean*D.ground.area);G.show=!lit?0:S.source==="along"?SHOWN:.75/(sum/lit);G.threshold=t.at;G.glows=t.glows??lit/t.values.length;
-  if(FINE[S.source]){const fast=slanted(),of=(q,speed)=>Math.max(0,past(FINE[S.source](q,speed),t)),table=Float32Array.from({length:256},(_,q)=>of(q));if(fast)g.set(G.speed);else g.fill(-1);
+  if(quick&&(FINE[S.source]))if(slanted())g.set(G.speed);else g.fill(-1);else if(FINE[S.source]){const fast=slanted(),of=(q,speed)=>Math.max(0,past(FINE[S.source](q,speed),t)),table=Float32Array.from({length:256},(_,q)=>of(q));if(fast)g.set(G.speed);else g.fill(-1);
    for(let i=0;i<flux.length;i++)if(G.skin[i]){const x=Math.floor(i/N/N),y=Math.floor(i/N)%N,z=i%N;let v=0;const speed=fast&&Math.exp(G.speed[i]);for(let c=0;c<8;c++){const q=f[((2*x+(c&1))*256+2*y+(c>>1&1))*256+2*z+(c>>2)];v+=fast?of(q,speed):table[q];}flux[i]=v/8*G.skin[i]*k;}
   }else for(let i=0;i<f.length;i++){const v=past(f[i],t);g[i]=v>4?4:v<-4?-4:v;if(v>0&&G.skin[i])flux[i]=v*G.skin[i]*k;}
  }else g.fill(-1);
- const spots=allSpots();G.lights=spots;
+ const spots=allSpots(),own=spots.length-S.own.length;G.lights=spots;let seen=null;
+ if(S.midday&&named){seen=giving(drawn(threshold()));G.show=seen.mean?1/seen.mean:0;if(!quick)evened(flux);}
  const near=G.near,rows=Math.max(1,Math.ceil(spots.length/128)),table=new Float32Array(128*rows*2*4),best=new Map();near.fill(0);
  spots.forEach((s,n)=>{const c=Math.floor(n/128)*2*128+n%128;table.set([s[0],s[1],s[2],s[3]],c*4);table[(c+128)*4]=s[4];
   const at=[0,1,2].map(i=>(s[i]/BOX+.5)*N),r=s[3]/CELL+.9;
   for(let x=Math.floor(at[0]-r);x<=at[0]+r;x++)for(let y=Math.floor(at[1]-r);y<=at[1]+r;y++)for(let z=Math.floor(at[2]-r);z<=at[2]+r;z++){
    const i=(mod(x,N)*N+mod(y,N))*N+mod(z,N);if(!near[2*i])near[2*i]=n+1;else if(!near[2*i+1])near[2*i+1]=n+1;else if(n>=spots.length-S.own.length)near[2*i]=n+1;}
-  const out=add(s,upAt(s),CELL),c2=out.map(v=>mod(Math.floor((v/BOX+.5)*N),N));flux[(c2[0]*N+c2[1])*N+c2[2]]+=Math.PI/3*s[3]**2*s[4];});
+  if(S.midday)return;const out=add(s,upAt(s),CELL),c2=out.map(v=>mod(Math.floor((v/BOX+.5)*N),N));flux[(c2[0]*N+c2[1])*N+c2[2]]+=Math.PI/3*s[3]**2*s[4];});
+ if(S.midday&&own>0){const at=spotted(spots,own);seen=giving(at);for(let n=0;n<own;n++)table[(Math.floor(n/128)*2*128+n%128+128)*4]=seen.mean?spots[n][4]/seen.mean/2.4:0;if(!quick){spread(flux,spots,own,at);evened(flux);}}
+ if(S.midday&&S.own.length&&!quick){const mine=new Float32Array(N**3);spread(mine,spots.slice(own),S.own.length,spotted(spots,spots.length,own));for(let i=0;i<mine.length;i++)flux[i]+=2.4*mine[i];}
+ G.seen=seen;if(seen)G.glows=S.source==="along"?G.glows:seen.share;
+ if(quick);else if(S.midday)landed(flux);else{
  // each piece of glowing ground lights what is around it, less by the square of the distance: blurs of ever more width, each half as strong
  const soft=(f,n)=>{let a=f,b=new Float32Array(f.length);for(const s of [1,n,n*n]){for(let i=0;i<a.length;i++){const k=Math.floor(i/s)%n;b[i]=.5*a[i]+.25*(a[k?i-s:i+(n-1)*s]+a[k<n-1?i+s:i-(n-1)*s]);}[a,b]=[b,a===f?new Float32Array(f.length):a];}return a;};
  const levels=[];let f=flux,n=N;while(n>=8){levels.push([f,n]);const h=n/2,c=new Float32Array(h**3);for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0,i=(x*n+y)*n,o=((x>>1)*h+(y>>1))*h;z<n;z++)c[o+(z>>1)]+=f[i+z];f=c;n=h;}
  let sum=null;for(const [v,m] of levels.reverse()){const cell=BOX/m,b=soft(v,m);for(let i=0;i<b.length;i++)b[i]*=.9/cell**2;
   if(sum){const h=m/2;const up=new Float32Array(m**3);for(let x=0;x<m;x++)for(let y=0;y<m;y++)for(let z=0;z<m;z++)up[(x*m+y)*m+z]=sum[((x>>1)*h+(y>>1))*h+(z>>1)];const s=soft(up,m);for(let i=0;i<b.length;i++)b[i]+=s[i];}sum=b;}
- for(let i=0;i<sum.length;i++)G.light[i]=48*sum[i];
- if(gl){if(FINE[S.source])load3("uFine",256,measureOf(S.source));load3("uGlow",N,g);load3("uNear",N,near);load3("uLight",N,G.light);const u=T.uSpots;gl.activeTexture(gl.TEXTURE0+u.unit);gl.bindTexture(gl.TEXTURE_2D,u.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,128,rows*2,0,gl.RGBA,gl.FLOAT,table);}};
+ for(let i=0;i<sum.length;i++)G.light[i]=48*sum[i];}
+ if(gl){if(FINE[S.source])load3("uFine",256,measureOf(S.source));load3("uGlow",N,g);load3("uNear",N,near);if(!quick)load3("uLight",N,G.light);const u=T.uSpots;gl.activeTexture(gl.TEXTURE0+u.unit);gl.bindTexture(gl.TEXTURE_2D,u.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,128,rows*2,0,gl.RGBA,gl.FLOAT,table);}};
 
 // ---- the city
 const cityWay=(p,east)=>{const up=upAt(p);let e=east||cross(Math.abs(up[2])<.9?[0,0,1]:[0,1,0],up);e=unit(add(e,up,-dot(e,up)));return [e,cross(up,e),up];};
@@ -389,7 +437,7 @@ const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTextu
  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,b.tex,0);};
 const hides=reach=>{const a=Object.values(WATER);if(reach>=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(reach>=a[i][0]){const k=Math.log(reach/a[i][0])/Math.log(a[i-1][0]/a[i][0]);return a[i][1]+(a[i-1][1]-a[i][1])*k;}return .85;};
-const tint=()=>{const c=COLORS[S.color];const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);return v.map(x=>x/m);};
+const tint=()=>{const c=COLORS[S.color];const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);const most=S.midday?.2126*v[0]+.7152*v[1]+.0722*v[2]:m;return v.map(x=>x/most);}; // the same lux in every color
 const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
  const {eye,f,r,u}=frame();gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);
  for(const k in T)gl.uniform1i(U[k],T[k].unit);
@@ -398,7 +446,7 @@ const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
  gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,D.towers.length);
  gl.uniform4f(U.uRise,...(S.source==="rising"?[...D.rising.steps,D.against.rising*1e12,G.threshold*1e12]:[0,0,0,0]));gl.uniform3f(U.uSlant,...(slanted()?[...D.slant.steps,S.source==="along"?G.threshold:-G.threshold]:[0,0,0]));gl.uniform1f(U.uAngle,S.angle); // in units a phone's numbers hold
  gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
- gl.uniform1f(U.uShow,(G.show||0)*Math.sqrt(S.bright));gl.uniform1f(U.uLit,S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*1.4);gl.uniform1f(U.uWindows,S.windows?1:0);gl.uniform1f(U.uSeed,jitter[0]*91);
+ gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);
  if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
 const put=(b,part)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.useProgram(copier);gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.uniform1i(V.uFrom,15);gl.uniform1f(V.uPart,part);gl.uniform2f(V.uSize,gl.canvas.width,gl.canvas.height);gl.drawArrays(gl.TRIANGLES,0,3);};
 const SAMPLES=6,halton=(i,b)=>{let f=1,r=0;while(i){f/=b;r+=f*(i%b);i=Math.floor(i/b);}return r;};
@@ -427,26 +475,30 @@ const told=()=>{const d=G.depth,rise=S.level*G.rise*S.scale;
  say("fact-sea",d.most?`Sea ${km(d.mean*S.scale)} deep on average, ${km(d.most*S.scale)} at most`:"No sea");
  const name=Object.entries(WATER).find(([,v])=>Math.abs(Math.log(S.reach/v[0]))<.03);say("murk-told",`${km(S.reach)}${name?` (${name[0].toLowerCase()})`:""}`);
  for(const b of $("murk-row").children)b.setAttribute("aria-pressed",!!name&&b.textContent===name[0]);for(const b of $("colors").children)b.setAttribute("aria-pressed",b.dataset.color===S.color);
- $("share-box").hidden=["along","spots","none"].includes(S.source);$("angle-box").hidden=S.source!=="along";say("angle-told",`${S.angle}°, ${pct(G.glows||0)} of the ground`);const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,through:()=>`over ${Math.round(v)} km/s`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
- say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:against()?pct(G.capped?G.glows:S.share):"");
- say("source-told",{along:`Lit where matter slides along the ground, less steeply in or out than the angle below: 0° is flat along it, 90° straight through. Twice as fast is twice as bright: |v × n|, with v the velocity of matter and n the way straight out of the ground.`,through:"Brightest where matter moves fastest straight through the ground's surface, in or out: |v · n|, with v the velocity of matter and n the way straight out of the ground.",rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);say("bright-told",`${S.bright.toFixed(S.bright<1?2:1)} ×`);say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
+ $("share-box").hidden=["along","none"].includes(S.source)||S.source==="spots"&&!S.midday;$("angle-box").hidden=S.source!=="along";say("angle-told",`${S.angle}°, ${pct(G.glows||0)} of the ground`);const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,through:()=>`over ${Math.round(v)} km/s`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
+ say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:against()?pct(G.capped?G.glows:S.share):S.source==="spots"?pct(G.glows||0):"");middayTold();
+ say("source-told",{along:`Lit where matter slides along the ground, less steeply in or out than the angle below: 0° is flat along it, 90° straight through. Twice as fast is twice as bright: |v × n|, with v the velocity of matter and n the way straight out of the ground.`,through:"Brightest where matter moves fastest straight through the ground's surface, in or out: |v · n|, with v the velocity of matter and n the way straight out of the ground.",rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);{const v=S.midday?S.exposure:S.bright;say("bright-told",`${v.toFixed(v<1?2:1)} ×`);};say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
  const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
  say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
  for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):"off");$("city-lit").setAttribute("aria-pressed",S.windows);scaleTold();};
-const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("angle").value=S.angle;$("bright").value=Math.log10(S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
+const lux=v=>(+(v*MIDDAY).toPrecision(2)).toLocaleString("en")+" lux";
+const middayTold=()=>{const s=G.seen;$("midday").setAttribute("aria-pressed",S.midday);say("bright-name",S.midday?"Exposure":"Brightness");
+ say("midday-told",!S.midday?"":!s||!s.mean?"No ground glows, so there is nothing to make as bright as midday.":`All ground gives off ${MIDDAY.toLocaleString("en")} lux on average, what the midday sun brings to level ground on Earth. The ${pct(s.share)} that glows gives off ${lux(1/s.share)}, its brightest hundredth over ${lux(s.top)}.${S.own.length?" Your own lights come on top.":""} Exposure is how open the eye is, and changes no light.`);};
+const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("angle").value=S.angle;$("bright").value=Math.log10(S.midday?S.exposure:S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
- light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),color:S.color,hex:COLORS[S.color],own:S.own},
+ light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color],own:S.own},
  city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,
  camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
- S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,0);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));S.bright=num(l.brightness,.03,32,1);if(COLORS[l.color])S.color=l.color;
+ S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,0);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,1);if(COLORS[l.color])S.color=l.color;
  S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);
  const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
 
 // ---- what the controls do
-let due=0,wants=new Set();const later=(...what)=>{what.forEach(w=>wants.add(w));wake(400);clearTimeout(due);due=setTimeout(()=>{if(wants.has("depth"))measureSeas();if(wants.has("light"))lightUp();if(wants.has("depth")||wants.has("city"))stand();wants.clear();told();wake(80);},170);};
+let due=0,wants=new Set(),last=0,cost=0;const quickly=()=>{const now=performance.now();if(!S.midday||now-last<Math.max(80,3*cost))return;lightUp(true);told();last=performance.now();cost=last-now;}; // lit ground gets brighter or dimmer as the slider moves
+const later=(...what)=>{what.forEach(w=>wants.add(w));wake(400);clearTimeout(due);due=setTimeout(()=>{if(wants.has("depth"))measureSeas();if(wants.has("light"))lightUp();if(wants.has("depth")||wants.has("city"))stand();wants.clear();told();wake(80);},170);};
 let tool=null;const pickTool=(t,text)=>{tool=tool===t?null:t;for(const [k,id] of [["city","city-put"],["add","own-add"],["move","own-move"]])$(id).setAttribute("aria-pressed",tool===k);$("hint").hidden=!tool;if(tool)$("hint").textContent=text;};
 const tap=(x,y,twice)=>{const p=pick(x,y);if(!tool){if(twice&&p){const d=Math.max(.35,cam.dist*.45),up=upAt(p);cam.at=add(p,up,.02);cam.dist=d;cam.cut=0;$("cut").value=0;told();wake(500);}return;}
  if(!p){$("hint").textContent="No ground there. Tap a place on the land.";return;}
@@ -455,11 +507,11 @@ const tap=(x,y,twice)=>{const p=pick(x,y);if(!tool){if(twice&&p){const d=Math.ma
 const held=new Set();
 const listen=()=>{
  const on=(id,what,f)=>$(id).addEventListener(what,f),slider=(id,f)=>on(id,"input",e=>{f(+e.target.value);told();wake();});
- slider("level",v=>{S.level=Math.abs(v)<.03?0:bySlider(v);fillSeas();later("depth");});slider("murk",v=>{for(const w of Object.values(WATER))if(Math.abs(v-Math.log10(w[0]))<.03)v=Math.log10(w[0]);S.reach=+(10**v).toFixed(3);});
- slider("share",v=>{S.share=.005*100**v;if(Math.abs(S.share/.05-1)<.06)S.share=.05;later("light");});slider("angle",v=>{S.angle=Math.abs(v-45)<2?45:v;later("light");});slider("bright",v=>{S.bright=10**(Math.abs(v)<.04?0:v);});slider("scale",v=>{S.scale=Math.abs(v-Math.log10(5))<.015?5:+(10**v).toFixed(2);stand();if(S.own.length)later("light");});
+ slider("level",v=>{S.level=Math.abs(v)<.03?0:bySlider(v);fillSeas();later("depth",...S.midday?["light"]:[]);});slider("murk",v=>{for(const w of Object.values(WATER))if(Math.abs(v-Math.log10(w[0]))<.03)v=Math.log10(w[0]);S.reach=+(10**v).toFixed(3);if(S.midday)later("light");});
+ slider("share",v=>{S.share=.005*100**v;if(Math.abs(S.share/.05-1)<.06)S.share=.05;quickly();later("light");});slider("angle",v=>{S.angle=Math.abs(v-45)<2?45:v;quickly();later("light");});slider("bright",v=>{S[S.midday?"exposure":"bright"]=10**(Math.abs(v)<.04?0:v);});on("midday","click",()=>{S.midday=!S.midday;lightUp();controls();told();wake();});slider("scale",v=>{S.scale=Math.abs(v-Math.log10(5))<.015?5:+(10**v).toFixed(2);stand();if(S.own.length||S.midday)later("light");});
  slider("cut",v=>{cam.cut=v;});slider("fill",v=>{S.fill=v;});slider("reach",()=>{});
  on("source","change",e=>{S.source=e.target.value;lightUp();told();wake();});
- for(const n in WATER){const b=document.createElement("button");b.id="murk-"+n.toLowerCase();b.textContent=n;b.onclick=()=>{S.reach=WATER[n][0];controls();told();wake();};$("murk-row").append(b);const m=document.createElement("span");m.textContent="|";m.style.left=`${(Math.log10(WATER[n][0])+1.2)/2.5*100}%`;$("murk-marks").append(m);}
+ for(const n in WATER){const b=document.createElement("button");b.id="murk-"+n.toLowerCase();b.textContent=n;b.onclick=()=>{S.reach=WATER[n][0];if(S.midday)later("light");controls();told();wake();};$("murk-row").append(b);const m=document.createElement("span");m.textContent="|";m.style.left=`${(Math.log10(WATER[n][0])+1.2)/2.5*100}%`;$("murk-marks").append(m);}
  for(const n in COLORS){const b=document.createElement("button");b.className="color";b.id="color-"+n.toLowerCase();b.dataset.color=n;b.style.setProperty("--c",COLORS[n]);b.setAttribute("aria-label",n);b.onclick=()=>{S.color=n;told();wake();};$("colors").append(b);}
  $("share-mark").style.left=`${Math.log(10)/Math.log(100)*100}%`;$("scale-mark").style.left=`${Math.log10(5)/2*100}%`;
  on("own-add","click",()=>pickTool("add","Tap the ground to add lights. Press Add again when done."));on("own-move","click",()=>S.own.length&&pickTool("move","Tap where your last light should go."));on("own-drop","click",()=>{S.own.pop();later("light");});

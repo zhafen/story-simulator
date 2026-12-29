@@ -129,3 +129,28 @@ def test_the_page_blends_slants_to_the_right_angle_on_bent_ground():
     seen = w.map_coordinates(kept, (4 * way + grid / 2 - 0.5).T, order=1)
     assert np.abs(np.degrees(np.arcsin(np.clip(seen, -1, 1)) - np.arcsin(way[:, 2]))).mean() < 3
     assert abs(np.polyfit(way[:, 2], seen, 1)[0] - 1) < 0.02
+
+
+@pytest.mark.parametrize("kind", ["along", "through", "rising", "vertical", "heat"])
+def test_all_ground_is_as_bright_as_midday_on_average_however_much_glows(kind):
+    rng = np.random.default_rng(1)
+    area, measure = rng.uniform(0.2, 1.8, 50_000), rng.lognormal(0, 0.7, 50_000)
+    turned = np.degrees(np.arcsin(rng.random(50_000)))
+    lit = {}
+    for asked in (15, 30, 45, 60) if kind == "along" else (0.02, 0.05, 0.1, 0.2):
+        glow = measure * np.clip((asked - turned) / b.FADE, 0, 1) if kind == "along" else np.maximum(np.log(measure / np.quantile(measure, 1 - asked)), 0)
+        given = np.minimum(glow, 4) * b.as_midday(glow, area)
+        assert (given * area).sum() / area.sum() == pytest.approx(1)
+        lit[asked] = (area[glow > 0].sum() / area.sum(), given[glow > 0].mean())
+    shares, brightness = zip(*lit.values())
+    assert list(shares) == sorted(shares) and list(brightness) == sorted(brightness, reverse=True)
+    assert np.allclose(np.multiply(shares, brightness), 1, rtol=0.05)  # half as much lit ground is twice as bright
+
+
+def test_dark_ground_stays_dark_at_midday():
+    assert b.as_midday(np.zeros(5), np.ones(5)) == 0
+
+
+def test_the_page_uses_the_same_midday():
+    page = (Path(b.__file__).parent / "world.html").read_text()
+    assert f"MIDDAY={b.MIDDAY:.0e}".replace("e+05", "e5") in page

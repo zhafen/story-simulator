@@ -1,6 +1,6 @@
 """Path-trace what someone near a city would see, lit in each way under consideration.
 
-    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS] [ANGLE]
+    python apps/cosmic_web/render.py SNAPSHOT_DIR WATER.npz OUT_DIR [CITY 0-2] [SAMPLES] [LIGHTS] [ROCK] [WIDTH] [WATERS] [VIEWS] [ANGLE] [AMOUNT]
 
 LIGHTS is a list out of voids, few, middle, many, mixed, ground, placed, gravity_high, gravity_low, hot and fast, with commas between.
 The last four light the ground itself, where gravity is strongest or weakest, the gas hottest or the matter fastest, with as much light as the voids give the region.
@@ -11,6 +11,9 @@ WATER.npz may also be ocean.py's own water.npz, with Shore city moved to the oce
 WATERS, with such a file, is a list out of clear, murky, deep and solid: how far one can see into the sea. All but clear also draw its surface perfectly
 still, and add their name to the pictures'. VIEWS is a list out of near, wide and close, all of them by default.
 ANGLE is for the light called along: how steeply, in degrees, matter may go into the ground or come out for the ground to glow; 45 by default.
+AMOUNT is empty for as much light as the voids give, or midday: then all ground of the whole box gives off as much on average as the midday sun brings to
+level ground on Earth, dark ground too. That works with ROCK, for all lights that glow at spots or by a measure. The pictures are then exposed for daylight, as in
+world.html, windows are as bright as at night on Earth, and `+midday` is added to the light's name in the pictures' names.
 
 With ROCK, one of light_colors.py's, land and towers are of that rock, the spots have the World Viewer's colours, one for each
 region of REGION km with the city's own cream, and the towers' windows are lit. The spots' light and the windows' are rendered
@@ -63,6 +66,7 @@ WHITE = 20  # how bright turns fully white, where 0.8 is what the picture is exp
 HOME, REGION = "cream", 72.0  # the colour of the spots around the city, and how far it is to the next colour, in km
 WINDOW = np.array([1.9, 0.87, 0.23])  # the colour of the windows, on average 1: warmer than the cream of the spots
 WINDOWS = 2.4  # how bright they are, where 0.8 is what the picture is exposed for
+PANES = 300 * np.pi / b.MIDDAY  # how bright a lit window is at night, in cd/m^2, against white paper under the midday sun
 EXPOSED = {"near": 2.7, "wide": 0.6, "close": 0.9}  # what each view of a rock is exposed for
 NEAR, FAR = 3.0, 12.0  # Mpc/h across the ground in full detail, and the coarser land beyond it
 
@@ -175,10 +179,11 @@ def developed(out: str, name: str, windows: float = WINDOWS) -> None:
     """
     rock, view, water = name.split("_")[0], name.split("_")[-1], name.split("_")[-2].partition("-")[2]
     spots, panes = np.load(f"{out}/{name}.npy"), np.load(f"{out}/{rock}_{named('windows', water)}_{view}.npy")
-    shown = (spots * 0.8 / EXPOSED[view] + panes * windows).astype("f4")
+    midday = "+midday" in name
+    shown = (np.pi * spots + panes * PANES if midday else spots * 0.8 / EXPOSED[view] + panes * windows).astype("f4")
     wide = shown.shape[0] / 60
     shown = 0.94 * shown + 0.06 * gaussian_filter(shown.clip(0, 30), (wide, wide, 0))  # the haze an eye sees around bright things
-    shown = shown * (1 + shown / WHITE**2) / (1 + shown)
+    shown = (1.2 * shown) ** 1.25 / ((1.2 * shown) ** 1.25 + 0.9) if midday else shown * (1 + shown / WHITE**2) / (1 + shown)
     mi.util.write_bitmap(f"{out}/{name}.png", mi.TensorXf(shown), write_async=False)
     Image.open(f"{out}/{name}.png").convert("RGB").save(f"{out}/{name}.jpg", quality=88, optimize=True)
 
@@ -450,7 +455,7 @@ def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, wa
     return corners, faces if (a * np.cross(c, d)).sum() > 0 else faces[:, ::-1]
 
 
-def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "45") -> None:
+def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "128", lights: str = "voids,few,middle,many", rock: str = "", width: str = "960", waters: str = "clear", only: str = "near,wide,close", angle: str = "45", amount: str = "") -> None:
     """Render one city in each light, from near it and from further off.
 
     Components
@@ -458,6 +463,9 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     - how: How are the ways of lighting compared?
     """
     global SIZE
+    midday = amount == "midday"
+    if midday and not rock:
+        raise SystemExit("midday needs a rock")
     SIZE = (int(width), int(width) * 9 // 16)
     points, box, _ = b.load(Path(directory))
     saved = np.load(kept)
@@ -643,7 +651,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 print(f"{name}: picked, not fair: the first of {seed} draws with a bright spot in plain view that lights the towers; it is {np.linalg.norm(places[best_one]):.1f} km off, for a brightness of about {gives[best_one]:.2f}")
                 patterns[name]["few"] = (places, normals, line)
                 break
-    shares, grounds = {}, {}
+    shares, grounds, usual = {}, {}, {}  # usual: how much light each needs for the ground of the whole box to be as bright as at midday
     measures = {}
     for name in [name for name in lights.split(",") if name in FIELDS]:
         kind, part = FIELDS[name]
@@ -664,6 +672,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
         patterns[name] = {name: (np.zeros((0, 3)), None, f"glows below {angle} degrees to the ground, as much as matter is fast along it; at the city it is {own:.3g} {UNITS[kind]}" if kind == "along" else f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
         cells_of = lambda corners: (spot + corners / KM @ way) / box * len(fine) - 0.5
         glow_at = (lambda corners: map_coordinates(limited, cells_of(corners).T, order=1, mode="grid-wrap")) if kind == "along" else lambda corners: past(measure, cells_of(corners), threshold, part > 0.5)
+        usual[name] = np.array([b.as_midday(np.maximum(map_coordinates(limited, faces_at, order=1, mode="grid-wrap"), 0) if kind == "along" else past(measure, faces_at.T, threshold, part > 0.5), land_)])
         grounds[name], shares[name] = dict(bodies), {}
         for k, (corners, sides_) in bodies.items():
             for _ in range(2 if k == "near" else 3):  # finer land where the glow begins, for a smooth edge
@@ -712,6 +721,11 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                     size = np.linalg.norm(np.cross(corners[sides_[:, 1]] - corners[sides_[:, 0]], corners[sides_[:, 2]] - corners[sides_[:, 0]]), axis=1) / 2
                     sent += [np.pi * float((size * each_[sides_].mean(axis=1)).sum()) for each_ in shares[name][k]]
                 peaks = power / len(sent) / sent
+                if midday:  # each kind of spot gives half, or all, of it; a lone spot gives off a third of what it would if it were as bright all over as in the middle
+                    whole = upto[-1] * (box / len(fine)) ** 2
+                    peaks = (usual[name] if name in FIELDS else np.array([whole / (SPOTS[kind][0] // len(patterns[name]) * np.pi / 3 * SPOTS[kind][1] ** 2) / len(sent) for kind in patterns[name]])) / np.pi
+                    share = {k: [np.minimum(v, 4) for v in each_] for k, each_ in shares[name].items()} if name in FIELDS else shares[name]
+                    shares[name] = share
                 colour, faintest = FIRE * peaks.max(), peaks.min() / peaks.max()
                 share = {k: sum(each_ * peak / peaks.max() for each_, peak in zip(shares[name][k], peaks)) for k in stood}
             glows = dict.fromkeys(stood, colour)
@@ -720,6 +734,8 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
             elif rock:  # each place in the colour of the spot nearest to it
                 places = np.concatenate([found[0] for found in patterns[name].values()])
                 glows = {k: (regions(places) * peaks.max())[cKDTree(places).query(corners)[1]] for k, (corners, _) in stood.items()}
+            if midday and name in patterns:  # as many lux in every colour
+                glows = {k: v / (np.broadcast_to(v, (len(stood[k][0]), 3)) @ [0.2126, 0.7152, 0.0722])[:, None] * peaks.max() for k, v in glows.items()}
             for k, v in stood.items():
                 pieces, given_ = glowing(k, *v, share[k], glows[k], earth, faintest * 2**-6)
                 scene |= pieces
@@ -789,7 +805,7 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
                 np.save(f"{out}/{name}_{view}_raw.npy", (plain + landed).astype("f4"))
             image = sum(np.asarray(pyoidn.denoise(part, **guides, hdr=True)) for part in (plain, landed))
             if rock:
-                kept_as = f"{rock}_{named(name, water_)}_{view}"
+                kept_as = f"{rock}_{named(name + ('+midday' if midday and name != 'windows' else ''), water_)}_{view}"
                 np.save(f"{out}/{kept_as}.npy", image.astype("f4"))
                 print(f"  {water_} {view} view: median {np.median(image.mean(axis=-1)):.4f}, clamping took {100 * lost:.2f}%", flush=True)
                 if name != "windows":
@@ -804,4 +820,4 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:12])
+    main(*sys.argv[1:13])

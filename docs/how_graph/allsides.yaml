@@ -258,6 +258,36 @@ story_sim_light_spot_place_along:
     - con: A third of the light is under water, and Shore city's own hill stays dark, as matter falls into it at 75 degrees.
     - how_parent: story_sim_light_spot_place_motion
 
+story_sim_light_amount:
+    - description: >
+          For any way of placing the glow. The unit is lux, for the light that lands on a square meter and for the light a square meter of
+          glowing ground gives off. The midday sun brings about 100,000 lux to level ground on Earth.
+    - how: How bright are the glowing places?
+    - citation:
+          title: Daylight, Wikipedia (direct sun at noon, 100,000 to 120,000 lux)
+          url: https://en.wikipedia.org/wiki/Daylight
+    - how_parent: story_sim_light_from_spots
+
+story_sim_light_amount_midday:
+    - description: >
+          All ground of the whole box, dark ground too, gives off 100,000 lux on average. So the less of it glows, the brighter the
+          glowing places are: 140,000 lux on average where 74% glows, 2,000,000 where 5% does. In the Allsides explorer it is a switch
+          that goes with every source of light, and the eye stays set for daylight.
+    - solution:
+          value: story_sim_light_amount
+          selected: true
+          date: '2026-12-29'
+          note: Asked for by the user, as a switch.
+    - pro: Dry ground, lit or not, gets about as much light as Earth does at midday when light comes from matter sliding at less than 45 degrees.
+    - con: Lit windows, about 300 cd/m^2, no longer show in the usual daylight.
+    - how_parent: story_sim_light_amount
+
+story_sim_light_amount_voids:
+    - description: As much light in all as the voids give, with no real unit, and pictures exposed for what they show.
+    - solution:
+          value: story_sim_light_amount
+    - how_parent: story_sim_light_amount
+
 story_sim_light_spot_pattern:
     - description: The total light is the same in each and as much as the voids give, so only the pattern differs.
     - how: How is the light shared out among the glowing spots?
@@ -731,8 +761,9 @@ story_sim_render_explorer:
 story_sim_world_explorer:
     - description: >
           The Allsides explorer: the whole box in 3D, with the deepest sea in the middle, where scale, sea level, how murky the water is,
-          where light comes from and where Shore city stands can be changed and looked at from anywhere. Light on the land is approximate. Its
-          settings can be copied, to ask for a full render of what was found.
+          where light comes from and where Shore city stands can be changed and looked at from anywhere. Light on the land is approximate. A switch
+          for any source keeps the average over all ground at midday's on Earth, however much ground is lit. Its settings can be copied, to
+          ask for a full render of what was found.
     - how: How can people play with the scale, sea, light and city of Allsides in 3D?
     - citation:
           title: Allsides explorer

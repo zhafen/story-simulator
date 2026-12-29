@@ -29,6 +29,7 @@ GRID = 128  # cells along the box: one per particle on average
 HALO = 100  # times the average density: cells this dense count as halos
 SURFACE = 2.0  # times the average density: the surface of the worlds
 FADE = 4  # degrees over which ground lit by matter sliding along it gets dark, below the largest angle, as in world.html
+MIDDAY = 100_000  # lux the midday sun brings to level ground on Earth, https://en.wikipedia.org/wiki/Daylight; the same in world.html
 ZOOMS = (8.0, 3.0, 1.0)  # Mpc/h across, around the most level ground of that size
 ZOOM_GRID, MARGIN = 96, 1.0  # cells across a zoom, Mpc/h of matter taken in around it
 HALF = 2.0  # Mpc/h across the box that holds one side of the chosen piece
@@ -233,6 +234,20 @@ def least_rise(values: np.ndarray) -> float:
     - how_parent: render.past
     """
     return 0.05 * float(np.median(values[values > 0]))
+
+
+def as_midday(glow: np.ndarray, area: np.ndarray, most: float = 4) -> float:
+    """What to multiply `glow` by, for pieces of ground of these areas, so that all ground gives off 1 on average, dark ground too: as many times MIDDAY.
+
+    Less glowing ground is thus brighter. No glow counts for more than `most` before, as in world.html.
+
+    Components
+    ----------
+    - how: How is a glow scaled to a set average over all ground?
+    - how_parent: story_sim_light_amount
+    """
+    mean = float((np.minimum(glow, most) * area).sum() / area.sum())
+    return 1 / mean if mean > 0 else 0.0
 
 
 def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

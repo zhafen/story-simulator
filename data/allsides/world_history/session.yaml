@@ -12739,6 +12739,25 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 47.5556
+    heard_by: player owzek anhes dolris instes
+    start_time: 878.7355
+    text: 'It was three weighings, and they answered three different questions. First
+      the bean and the cup: does what a thing *is* fix what it''s worth, or is its
+      worth its own? The cup is the cup; the bean is the bean. The beam said they''re
+      not the same weight, and nobody was surprised — so I knew the beam wasn''t broken.
+      Second, the slice: what is this worth *to us*, here, now, as bread to eat? I
+      set it on. It took a pan and moved the beam, and when I took it off and set
+      the cup''s measure back, the slice rode high — lighter than the cup. So its
+      worth at this table is small, but not nothing. Third, the bean *against* the
+      slice: which is worth more — the thing that''s a bean, or the thing that feeds
+      us? The bean was lighter. That''s the one I didn''t expect, and it''s the one
+      I''ll write down. That''s the calculation: not a price. A comparison, and then
+      the reason for it. The numbers only matter once I can say *why* they came out
+      that way.'
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes
     start_time: 746.6934
@@ -15416,6 +15435,27 @@ dolris_check_in_126:
 - event:
     duration: 0.2206
     start_time: 878.5149
+- outcome:
+    progress: complete
+    value: 'World 878.7355 s: Dolris sets her small balance down flat, the beam settling
+      level, and later lifts it again by its post. (No bean was ever on it: only the
+      cup, a slice of bread and a smaller piece.) Says in the main thread (proximity
+      text chat, 20 m): "It was three weighings, and they answered three different
+      questions. First the bean and the cup: does what a thing *is* fix what it''s
+      worth, or is its worth its own? The cup is the cup; the bean is the bean. The
+      beam said they''re not the same weight, and nobody was surprised — so I knew
+      the beam wasn''t broken. Second, the slice: what is this worth *to us*, here,
+      now, as bread to eat? I set it on. It took a pan and moved the beam, and when
+      I took it off and set the cup''s measure back, the slice rode high — lighter
+      than the cup. So its worth at this table is small, but not nothing. Third, the
+      bean *against* the slice: which is worth more — the thing that''s a bean, or
+      the thing that feeds us? The bean was lighter. That''s the one I didn''t expect,
+      and it''s the one I''ll write down. That''s the calculation: not a price. A
+      comparison, and then the reason for it. The numbers only matter once I can say
+      *why* they came out that way." Everyone nearby gets it at once.'
+- event_state:
+    time: 878.5148999999999
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -15440,8 +15480,8 @@ dolris_check_in_126:
     time: 878.5148999999999
     value: 'dolris''s check-in 126: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 878.5148999999999
-    value: planned
+    time: 878.7355
+    value: complete
 - involved_entity: dolris
 dolris_check_in_13:
 - object:
@@ -33566,6 +33606,66 @@ instes_check_in_184:
     time: 878.7048
     value: complete
 - involved_entity: instes
+instes_check_in_185:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: true
+- event:
+    duration: 0.212
+    start_time: 878.7355
+- outcome:
+    progress: complete
+    value: 'World 878.9475 s: instes only waits, in their own words: I keep my hands
+      still on the table, trowel laid flat beside my cup.'
+- event_state:
+    time: 878.7355
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep my hands still on the table, trowel laid flat beside my cup.\n\ncontinue:
+      instes in 4.2 s"]'
+    is_checkpoint: false
+    time: 878.9475
+- description:
+    time: 878.7355
+    value: 'instes''s check-in 185: instes takes in the surroundings and may act.'
+- event_state:
+    time: 878.9475
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+instes_check_in_186:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
+- event:
+    duration: 4.2
+    start_time: 878.9475
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn my trowel over once on the table, watching the beam settle.\n\n\"Three
+      comparisons, and the second one you liked least you learned most from. I''d
+      have weighed the same \u2014 a slice at a table is worth what it does there,
+      no more. What I make gets weighed the same way: what a beam carries against
+      what it fed on. That''s why I never throw anything down.\""]'
+    is_checkpoint: false
+    time: 883.1475
+- description:
+    time: 878.9475
+    value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
+- event_state:
+    time: 878.9475
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_19:
 - object:
     type: event
@@ -62538,6 +62638,7 @@ simulation_clock:
 - world_clock: 878.5148999999999
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
+- world_clock: 883.1475
 - world_clock: 758.5148999999999
 - world_clock: 878.7329
 - world_clock: 785.7076999999999
@@ -62549,6 +62650,7 @@ simulation_clock:
 - world_clock: 878.7048
 - world_clock: 727.2847
 - world_clock: 785.7120999999999
+- world_clock: 878.9475
 - world_clock: 722.7843
 - world_clock: 722.7847
 - world_clock: 722.7649

@@ -39,8 +39,7 @@ then run `scripts/playthrough/up.sh`. The worlds are rebuilt from the committed 
 - The player is the user's creator-player (they), there to guide the settler and build with them.
 - Undecided, for the user: the settler's name (suggested: the settler's own AI rates a drawn batch) and look; what the
   settler knows of the world's origin. Don't tell the settler, or invent, what isn't in the world.
-- Known mismatch: with the new sea level the site would lie under about 7.8 km of water. The save has not been moved to
-  the new coast. It doesn't affect a talk.
+- It stands at the official Shore city: on the shoreline 740 m from the city's middle, at (12.4497, 8.6936, 3.7913) Mpc/h.
 
 ## How the user likes it
 

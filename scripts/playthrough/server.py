@@ -1,11 +1,24 @@
 import asyncio, contextlib, fcntl, json, os, sys, traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from story_simulator import core, quiet
+from story_simulator import core, keyed_subagent, quiet
 import which
 class S: pass
 SAVE,PORT=sys.argv[1:] or (which.SAVE,which.PORT)
 s=S(); core.start_world(s,SAVE); loop=asyncio.new_event_loop()
 core.character.configure(s,["owzek","anhes","dolris","instes"] if SAVE=="data/allsides" else [],None)  # elsewhere `played_by` rows alone say who
+async def ask_agent(prompt,session,origin,who):
+    """GODS=session: the choice is put to the session's own agent playing `who`, who answers through god.sh."""
+    a=os.path.join(os.environ["SP"],"ask",who); os.makedirs(os.path.dirname(a),exist_ok=True)
+    if os.path.exists(a+".answer"): os.remove(a+".answer")
+    with open(a+".new","w") as f: f.write(prompt)
+    os.replace(a+".new",a+".prompt")
+    for _ in range(1000):
+        if os.path.exists(a+".answer"):
+            with open(a+".answer") as f: return f.read().strip()
+        await asyncio.sleep(.2)
+    if os.path.exists(a+".prompt"): os.remove(a+".prompt")
+    raise TimeoutError(f"{who}'s agent did not answer")
+if os.environ.get("GODS")=="session": keyed_subagent._answer_as_character=ask_agent
 @contextlib.contextmanager
 def files():
     """The save's files are written once per request, at its end, and never while after.sh is committing them."""

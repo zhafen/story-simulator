@@ -48,6 +48,10 @@ After it, turns in which somebody only waits, or says a line to another characte
 needs you: anything moving, magical, aimed at somebody, or said to the player. Never pass a SETTLED line's doings on to
 the player as something they see.
 
+The gods answer on `STORY_SIM_CHARACTER_MODEL` (DeepSeek by default). Where a cloud session may not call the Claude API
+with a key, start the server with `GODS=session` and one agent of the session for each god, each looping on
+`god.sh NAME < answer`: it hands in the answer and prints the next choice asked of that god.
+
 Who takes turns is a `played_by` row (`model`, `host`, `nobody`) on each character, kept in the save.
 
 Run `turn.sh` in the background and poll OUT for `^END`; a turn takes about 10 s.

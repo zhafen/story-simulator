@@ -1,3 +1,10 @@
+allsides:
+- object:
+    type: world
+- description: 'Allsides, the world itself: everything in this save is part of it.
+    It stands on the dark matter of the cosmic web, and the gods'' home, Relere, is
+    in it. The name is that of the user''s first idea of this world; it was called
+    Illacc until 2026-12-28.'
 allsides_archetype_bomber:
 - description:
     time: 6.0
@@ -370,14 +377,6 @@ allsides_spell_water_sculptor_water_laser:
 - likelihood: 1.0
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
-- played_by:
-    time: 684.2996
-    value: model
-- position:
-    time: 705.8456
-    x: 7.0
-    y: -0.2
-    z: 0.0
 - speech:
     duration: 3.1111
     heard_by: owzek dolris instes player world_soul
@@ -393,11 +392,6 @@ anhes:
       out after.
     thread: main
     type: chat
-- velocity:
-    time: 705.8456
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - collision:
     body_part: chest
     damage: 456.6
@@ -424,6 +418,9 @@ anhes:
     x: 0.0
     y: 42.42
     z: 1.2
+- played_by:
+    time: 684.2996
+    value: model
 - speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
@@ -1310,10 +1307,20 @@ anhes:
       with me.
 
       '
+- position:
+    time: 705.8456
+    x: 7.0
+    y: -0.2
+    z: 0.0
 - name_source:
     language: Irish
     meaning: now
     word: anois
+- velocity:
+    time: 705.8456
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: English
     meaning: fragment of cohesion
@@ -3949,9 +3956,6 @@ anhes_check_in_165:
     value: 'World 684.4523 s: Anhes turns from the open ground and walks south toward
       the table, the gold loop loose in his hand. Says: "Coming. I had wondered what
       would hold this all together once the fighting stopped."'
-- event_state:
-    time: 684.4523
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -3963,6 +3967,9 @@ anhes_check_in_165:
 - description:
     time: 684.2995999999999
     value: 'anhes''s check-in 165: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 684.4523
+    value: complete
 - involved_entity: anhes
 anhes_check_in_166:
 - check_in_attention:
@@ -3979,6 +3986,8 @@ anhes_check_in_166:
       my bare feet on the ground and resting the loop of gold thread on the table''s
       edge, beside the bread and fruit.* Owzek. It seems the fighting held nothing
       that couldn''t be straightened out after.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["*I reach the north side of the table and take the seat kept for me,
       settling my bare feet on the ground and resting the loop of gold thread on the
@@ -3986,14 +3995,12 @@ anhes_check_in_166:
       held nothing that couldn''t be straightened out after.\""]'
     is_checkpoint: false
     time: 705.8923
-- event_state:
-    time: 705.892
-    value: complete
-- object:
-    type: event
 - description:
     time: 684.4522999999999
     value: 'anhes''s check-in 166: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 705.892
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4012,9 +4019,6 @@ anhes_check_in_167:
       out: I take my seat on the north side, beside Owzek, and let my eyes go round
       the table once — Dolris nearly in, Instes still coming up from the south, the
       bread, the fruit, the tea — before I settle them on the player.'
-- event_state:
-    time: 706.354
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4027,6 +4031,9 @@ anhes_check_in_167:
 - description:
     time: 706.1054
     value: 'anhes''s check-in 167: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 706.354
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -4035,14 +4042,14 @@ anhes_check_in_168:
 - event:
     duration: 3.8
     start_time: 706.354
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 706.354
     value: 'anhes''s check-in 168: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4061,20 +4068,20 @@ anhes_check_in_169:
       out: I''m still finishing my line to Owzek, so I keep my place at the chair''s
       north side and let the loop of gold thread turn once around my left wrist, watching
       the table settle around us.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I''m still finishing my line to Owzek, so I keep my place at the chair''s
       north side and let the loop of gold thread turn once around my left wrist, watching
       the table settle around us.\n\ncontinue: anhes in 3.1 s"]'
     is_checkpoint: false
     time: 707.0235
-- event_state:
-    time: 707.024
-    value: complete
-- object:
-    type: event
 - description:
     time: 706.8509
     value: 'anhes''s check-in 169: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 707.024
+    value: complete
 - involved_entity: anhes
 anhes_check_in_17:
 - object:
@@ -4171,14 +4178,14 @@ anhes_check_in_170:
 - event:
     duration: 3.1
     start_time: 707.0235
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 707.0235
     value: 'anhes''s check-in 170: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -4190,9 +4197,6 @@ anhes_check_in_171:
 - event:
     duration: 0.2437
     start_time: 711.266
-- event_state:
-    time: 711.5097
-    value: complete
 - object:
     type: event
 - description:
@@ -4201,6 +4205,9 @@ anhes_check_in_171:
 - outcome:
     progress: complete
     value: anhes carries on; nothing new reached them.
+- event_state:
+    time: 711.5097
+    value: complete
 - involved_entity: anhes
 anhes_check_in_172:
 - check_in_attention:
@@ -4217,9 +4224,6 @@ anhes_check_in_172:
       waist and smooth it once. Weigh it, Dolris. A worth known is no less freely
       given. Then I look toward the player and the world soul across the table, and
       I sit.'
-- event_state:
-    time: 708.583
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4232,6 +4236,9 @@ anhes_check_in_172:
 - description:
     time: 708.3802000000001
     value: 'anhes''s check-in 172: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 708.583
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -4240,14 +4247,14 @@ anhes_check_in_173:
 - event:
     duration: 1.6
     start_time: 708.5830000000001
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.5830000000001
     value: 'anhes''s check-in 173: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -9283,14 +9290,6 @@ council_slate_wall:
       soul. world warper: Manipulates not just space and time, but truly the story
       and world itself.'
 dolris:
-- played_by:
-    time: 684.2996
-    value: model
-- position:
-    time: 709.8995
-    x: 6.2
-    y: -2.6
-    z: 0.0
 - speech:
     duration: 7.1111
     heard_by: anhes owzek instes player world_soul
@@ -9316,11 +9315,9 @@ dolris:
       the bread.
     thread: main
     type: chat
-- velocity:
-    time: 709.8995
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- played_by:
+    time: 684.2996
+    value: model
 - speech:
     duration: 5.3333
     heard_by: owzek anhes instes
@@ -9909,6 +9906,11 @@ dolris:
       out of my eyes, a green dress for the colour of dollars and of growing things,
       a pale band at the waist like the mark on a measure, and a small balance in
       my right hand, because I do not know a thing''s worth yet, so I weigh it.'
+- position:
+    time: 709.8995
+    x: 6.2
+    y: -2.6
+    z: 0.0
 - memory:
     content: My room is 6 m by 5 m with waist-high walls, low because worth is learned
       by comparing and I want to see out to the others. A weighing table in the centre
@@ -9919,6 +9921,11 @@ dolris:
 - name_source:
     language: English
     word: dollars
+- velocity:
+    time: 709.8995
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: French
     meaning: learned, taught
@@ -10272,9 +10279,6 @@ dolris_check_in_106:
       the table, the little balance still in her hand. Says: "Dolris, coming. And
       I''m bringing my scales — a refreshment''s worth gets weighed like anything
       else."'
-- event_state:
-    time: 684.4568
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10286,6 +10290,9 @@ dolris_check_in_106:
 - description:
     time: 684.2995999999999
     value: 'dolris''s check-in 106: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 684.4568
+    value: complete
 - involved_entity: dolris
 dolris_check_in_107:
 - check_in_attention:
@@ -10300,20 +10307,20 @@ dolris_check_in_107:
     value: 'World 709.947 s: in the chair at the table. Their own choice, carried
       out: I set the little balance down on the free corner of the table and take
       my chair on the south side, across from the bread. My hands settle in my lap.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I set the little balance down on the free corner of the table and
       take my chair on the south side, across from the bread. My hands settle in my
       lap.\n\ncontinue: dolris in 6.7 s"]'
     is_checkpoint: false
     time: 709.9467999999999
-- event_state:
-    time: 709.947
-    value: complete
-- object:
-    type: event
 - description:
     time: 684.4567999999999
     value: 'dolris''s check-in 107: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.947
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10329,6 +10336,8 @@ dolris_check_in_108:
 - outcome:
     progress: complete
     value: 'World 701.203 s: keeps walking toward the table, as before.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I walk on toward the table, my small balance swinging steady at my
       side. I glance at the tea and bread as I near, already weighing in my head what
@@ -10336,14 +10345,12 @@ dolris_check_in_108:
       I eat it \u2014 not to be dour about a kindness, only to see what it''s worth.\""]'
     is_checkpoint: false
     time: 701.2034
-- event_state:
-    time: 701.203
-    value: complete
-- object:
-    type: event
 - description:
     time: 700.9949
     value: 'dolris''s check-in 108: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 701.203
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -10359,6 +10366,8 @@ dolris_check_in_109:
     progress: complete
     value: 'World 706.78 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I keep walking to my chair on the south side, the small balance still
       in my right hand, and let Owzek''s line pass \u2014 it was said to Anhes, not
@@ -10367,14 +10376,12 @@ dolris_check_in_109:
       place.\n\ncontinue: dolris in 1.6 s"]'
     is_checkpoint: false
     time: 706.7802
-- event_state:
-    time: 706.78
-    value: complete
-- object:
-    type: event
 - description:
     time: 706.5411
     value: 'dolris''s check-in 109: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 706.78
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -10488,9 +10495,6 @@ dolris_check_in_110:
     progress: complete
     value: 'World 708.38 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 708.38
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10503,6 +10507,9 @@ dolris_check_in_110:
 - description:
     time: 706.7802
     value: 'dolris''s check-in 110: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.38
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10519,9 +10526,6 @@ dolris_check_in_111:
     progress: complete
     value: 'World 707.093 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 707.093
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10534,6 +10538,9 @@ dolris_check_in_111:
 - description:
     time: 706.8509
     value: 'dolris''s check-in 111: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 707.093
+    value: complete
 - involved_entity: dolris
 dolris_check_in_112:
 - check_in_attention:
@@ -10547,9 +10554,6 @@ dolris_check_in_112:
     progress: complete
     value: 'World 708.393 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 708.393
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10562,6 +10566,9 @@ dolris_check_in_112:
 - description:
     time: 707.0931
     value: 'dolris''s check-in 112: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.393
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10570,14 +10577,14 @@ dolris_check_in_113:
 - event:
     duration: 8.3
     start_time: 708.3931
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.3931
     value: 'dolris''s check-in 113: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10589,9 +10596,6 @@ dolris_check_in_114:
 - event:
     duration: 0.2439
     start_time: 721.5382
-- event_state:
-    time: 721.7821
-    value: complete
 - object:
     type: event
 - description:
@@ -10601,19 +10605,22 @@ dolris_check_in_114:
     progress: complete
     value: dolris carries on; woken only by other gods' speech after 8 such wakes
       since the last player check-in (the cap), so no model call.
+- event_state:
+    time: 721.7821
+    value: complete
 - involved_entity: dolris
 dolris_check_in_115:
 - event:
     duration: 0.187
     start_time: 710.164
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.5830000000001
     value: 'dolris''s check-in 115: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: dolris
 dolris_check_in_116:
 - check_in_attention:
@@ -10627,9 +10634,6 @@ dolris_check_in_116:
     progress: complete
     value: 'World 708.781 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 708.781
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10641,6 +10645,9 @@ dolris_check_in_116:
 - description:
     time: 708.6138000000001
     value: 'dolris''s check-in 116: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 708.781
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -10648,14 +10655,14 @@ dolris_check_in_117:
 - event:
     duration: 7.9
     start_time: 708.7807000000001
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.7807000000001
     value: 'dolris''s check-in 117: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10674,9 +10681,6 @@ dolris_check_in_118:
       out: *I stop beside the table, looking toward Instes, setting the balance down.*
       A table holds because its joins are remade, *I say, then lower the balance to
       the tabletop.* Which is why I mean to weigh the bread.'
-- event_state:
-    time: 716.647
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -10688,6 +10692,9 @@ dolris_check_in_118:
 - description:
     time: 709.9467999999999
     value: 'dolris''s check-in 118: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 716.647
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -10699,9 +10706,6 @@ dolris_check_in_119:
 - event:
     duration: 0.1702
     start_time: 710.164
-- event_state:
-    time: 710.3342
-    value: complete
 - object:
     type: event
 - description:
@@ -10711,6 +10715,9 @@ dolris_check_in_119:
     progress: complete
     value: dolris carries on; woken only by other gods' speech after 8 such wakes
       since the last player check-in (the cap), so no model call.
+- event_state:
+    time: 710.3342
+    value: complete
 - involved_entity: dolris
 dolris_check_in_12:
 - object:
@@ -15049,21 +15056,6 @@ enemies_appear:
 - involved_entity: enemy_2
 - involved_entity: enemy_3
 enemy_1:
-- dimensions:
-    time: 640.5772
-- position:
-    time: 640.5771
-    x: -6.6453
-    y: 36.6104
-    z: 1.0
-- velocity:
-    time: 640.5772
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- description:
-    time: 640.5772
-    value: 'Gone: cleared away by the world soul when the duel was over.'
 - object:
     type: enemy
 - sprite:
@@ -15301,6 +15293,8 @@ enemy_1:
     x: 3.6643
     y: 43.3163
     z: 1.2
+- dimensions:
+    time: 640.5772
 - magic_archetype: allsides_archetype_mover
 - character_energy:
     binding: 0.0
@@ -15309,6 +15303,14 @@ enemy_1:
 - played_by:
     time: 638.8241
     value: nobody
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
+- position:
+    time: 640.5771
+    x: -6.6453
+    y: 36.6104
+    z: 1.0
 - collision:
     body_part: chest
     damage: 2837.0346
@@ -15318,11 +15320,25 @@ enemy_1:
     x: 3.7481
     y: 43.3449
     z: 1.2
-enemy_1_ball_1:
-- dimensions:
+- velocity:
     time: 640.5772
+    x: 0.0
+    y: 0.0
+    z: 0.0
+enemy_1_ball_1:
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- position:
+    time: 638.2365
+    x: -4.2146
+    y: 31.3795
+    z: 1.4
 - velocity:
     time: 640.5772
     x: 0.0
@@ -15332,15 +15348,6 @@ enemy_1_ball_1:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- position:
-    time: 638.2365
-    x: -4.2146
-    y: 31.3795
-    z: 1.4
 enemy_1_ball_1_flight_1:
 - object:
     type: event
@@ -15388,10 +15395,19 @@ enemy_1_ball_1_flight_2:
     time: 638.207
     value: A steel ball of enemy_1's slows down as it flies on south.
 enemy_1_ball_2:
-- dimensions:
-    time: 640.5772
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- position:
+    time: 638.2374
+    x: -2.342
+    y: 30.4683
+    z: 1.4
 - velocity:
     time: 640.5772
     x: 0.0
@@ -15401,15 +15417,6 @@ enemy_1_ball_2:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- position:
-    time: 638.2374
-    x: -2.342
-    y: 30.4683
-    z: 1.4
 enemy_1_ball_2_flight_1:
 - event:
     duration: 0.1919
@@ -15699,21 +15706,6 @@ enemy_1_stone_3:
     time: 637.7556
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_2:
-- dimensions:
-    time: 640.5772
-- position:
-    time: 640.5771
-    x: -5.4294
-    y: 40.267
-    z: 1.0
-- velocity:
-    time: 640.5772
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- description:
-    time: 640.5772
-    value: 'Gone: cleared away by the world soul when the duel was over.'
 - collision:
     body_part: chest
     damage: 2870.4
@@ -15732,15 +15724,14 @@ enemy_2:
     x: -0.4852
     y: 43.169
     z: 1.2
-- character_energy:
-    binding: 0.0
-    store: 0.0
-    time: 639.231
 - object:
     type: enemy
 - played_by:
     time: 639.231
     value: nobody
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
 - sprite:
     back: '....................
 
@@ -15967,12 +15958,41 @@ enemy_2:
 - mass:
     time: 633.171
     value: 75.0
-- magic_archetype: allsides_archetype_mover
-enemy_2_ball_1:
 - dimensions:
     time: 640.5772
+- magic_archetype: allsides_archetype_mover
+- character_energy:
+    binding: 0.0
+    store: 0.0
+    time: 639.231
+- position:
+    time: 640.5771
+    x: -5.4294
+    y: 40.267
+    z: 1.0
+- velocity:
+    time: 640.5772
+    x: 0.0
+    y: 0.0
+    z: 0.0
+enemy_2_ball_1:
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 24.5
+    other: enemy_2_ball_2
+    time: 638.1497
+    x: 0.0
+    y: 37.465
+    z: 1.4
 - position:
     time: 640.5771
     x: 2.4662
@@ -15987,19 +16007,6 @@ enemy_2_ball_1:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- collision:
-    body_part: side
-    damage: 0.0
-    energy: 24.5
-    other: enemy_2_ball_2
-    time: 638.1497
-    x: 0.0
-    y: 37.465
-    z: 1.4
 enemy_2_ball_1_flight_1:
 - event:
     duration: 0.1553
@@ -16087,10 +16094,23 @@ enemy_2_ball_1_flight_4:
     value: A steel ball of enemy_2's, far off to the south, stops in the air and starts
       north again, more to the east.
 enemy_2_ball_2:
-- dimensions:
-    time: 640.5772
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 24.5
+    other: enemy_2_ball_1
+    time: 638.1497
+    x: 0.0
+    y: 37.465
+    z: 1.4
 - position:
     time: 640.5771
     x: -2.7882
@@ -16105,19 +16125,6 @@ enemy_2_ball_2:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- collision:
-    body_part: side
-    damage: 0.0
-    energy: 24.5
-    other: enemy_2_ball_1
-    time: 638.1497
-    x: 0.0
-    y: 37.465
-    z: 1.4
 enemy_2_ball_2_flight_1:
 - event:
     duration: 0.1553
@@ -16410,9 +16417,6 @@ enemy_2_check_in_6:
 - event:
     duration: 0.2239
     start_time: 639.1063
-- event_state:
-    time: 639.231
-    value: interrupted
 - object:
     type: event
 - outcome:
@@ -16421,6 +16425,9 @@ enemy_2_check_in_6:
 - description:
     time: 639.1063
     value: 'enemy_2''s check-in 6: enemy_2 takes in the surroundings and may act.'
+- event_state:
+    time: 639.231
+    value: interrupted
 - involved_entity: enemy_2
 - check_in_attention:
     wake: true
@@ -16491,21 +16498,6 @@ enemy_2_stone_3:
     time: 637.7556
     value: 'Gone: the stone was cleared from the sparring ground.'
 enemy_3:
-- dimensions:
-    time: 640.5772
-- position:
-    time: 640.5771
-    x: -4.8502
-    y: 42.9537
-    z: 1.0
-- velocity:
-    time: 640.5772
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- description:
-    time: 640.5772
-    value: 'Gone: cleared away by the world soul when the duel was over.'
 - collision:
     body_part: back
     damage: 1455.6
@@ -16524,15 +16516,14 @@ enemy_3:
     x: -4.9114
     y: 42.9673
     z: 1.2
+- object:
+    type: enemy
 - played_by:
     time: 640.5772
     value: nobody
-- object:
-    type: enemy
-- character_energy:
-    binding: 0.0
-    store: 0.0
-    time: 640.5071
+- description:
+    time: 640.5772
+    value: 'Gone: cleared away by the world soul when the duel was over.'
 - sprite:
     back: '....................
 
@@ -16759,12 +16750,41 @@ enemy_3:
 - mass:
     time: 633.171
     value: 75.0
-- magic_archetype: allsides_archetype_mover
-enemy_3_ball_1:
 - dimensions:
     time: 640.5772
+- magic_archetype: allsides_archetype_mover
+- character_energy:
+    binding: 0.0
+    store: 0.0
+    time: 640.5071
+- position:
+    time: 640.5771
+    x: -4.8502
+    y: 42.9537
+    z: 1.0
+- velocity:
+    time: 640.5772
+    x: 0.0
+    y: 0.0
+    z: 0.0
+enemy_3_ball_1:
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 17.0
+    other: enemy_3_ball_2
+    time: 638.1501
+    x: -0.3099
+    y: 37.4649
+    z: 1.4
 - position:
     time: 640.5771
     x: 85.1206
@@ -16779,19 +16799,6 @@ enemy_3_ball_1:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- collision:
-    body_part: side
-    damage: 0.0
-    energy: 17.0
-    other: enemy_3_ball_2
-    time: 638.1501
-    x: -0.3099
-    y: 37.4649
-    z: 1.4
 enemy_3_ball_1_flight_1:
 - object:
     type: event
@@ -16832,10 +16839,23 @@ enemy_3_ball_1_flight_2:
     time: 638.2001
     value: A steel ball of enemy_3's slows down as it flies on south.
 enemy_3_ball_2:
-- dimensions:
-    time: 640.5772
 - object:
     type: object
+- made_of: steel
+- mass:
+    time: 637.7555
+    value: 1.0
+- dimensions:
+    time: 640.5772
+- collision:
+    body_part: side
+    damage: 0.0
+    energy: 17.0
+    other: enemy_3_ball_1
+    time: 638.1501
+    x: -0.3099
+    y: 37.4649
+    z: 1.4
 - position:
     time: 640.5771
     x: -6.0442
@@ -16850,19 +16870,6 @@ enemy_3_ball_2:
     time: 640.5772
     value: 'Gone: the steel ball was cleared away by the world soul when the duel
       was over.'
-- made_of: steel
-- mass:
-    time: 637.7555
-    value: 1.0
-- collision:
-    body_part: side
-    damage: 0.0
-    energy: 17.0
-    other: enemy_3_ball_1
-    time: 638.1501
-    x: -0.3099
-    y: 37.4649
-    z: 1.4
 enemy_3_ball_2_flight_1:
 - object:
     type: event
@@ -17065,14 +17072,14 @@ enemy_3_check_in_10:
 - outcome:
     progress: interrupted
     value: enemy_3 is defeated and does nothing more.
-- event_state:
-    time: 640.5071
-    value: interrupted
 - object:
     type: event
 - description:
     time: 640.5070999999999
     value: 'enemy_3''s check-in 10: enemy_3 takes in the surroundings and may act.'
+- event_state:
+    time: 640.5071
+    value: interrupted
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -17198,12 +17205,6 @@ enemy_3_check_in_5:
     chose: true
     in_sight: enemy_2 player
     speech_only: false
-- description:
-    time: 639.0209
-    value: 'The player glides south-west at 5.6 m/s and glows: they are casting. They
-      are at (2.47, 42.73), 6.5 m from you, middle to middle. enemy_1 slides south-west
-      beside them, limp. Your ball 2 is on its way north, faster and faster, toward
-      (3.64, 43.37), and glows. Your ball 1 flies on away from the player.'
 - event:
     duration: 0.2139
     start_time: 638.8924000000001
@@ -17214,9 +17215,6 @@ enemy_3_check_in_5:
       player to be going. The ball stops at (10.02, 23.17) at world 639.1879 s and
       gets to that spot at 640.4342 s, 21.0 m, moving at 33.8 m/s. It glows until
       then. Store 262 -> 148 J.'
-- event_state:
-    time: 639.1063
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -17224,19 +17222,21 @@ enemy_3_check_in_5:
       position (1.86, 42.56), spending 57 J to stop it and 57 J to send it back."]'
     is_checkpoint: false
     time: 639.1063
+- description:
+    time: 639.0209
+    value: 'The player glides south-west at 5.6 m/s and glows: they are casting. They
+      are at (2.47, 42.73), 6.5 m from you, middle to middle. enemy_1 slides south-west
+      beside them, limp. Your ball 2 is on its way north, faster and faster, toward
+      (3.64, 43.37), and glows. Your ball 1 flies on away from the player.'
+- event_state:
+    time: 639.1063
+    value: complete
 - involved_entity: enemy_3
 enemy_3_check_in_6:
 - check_in_attention:
     chose: true
     in_sight: player
     speech_only: false
-- description:
-    time: 639.2871
-    value: 'The player struck enemy_2 down with their cane a moment ago. enemy_1 and
-      enemy_2 are both limp and slide south-west. The player glides on toward you,
-      west-south-west at 5.6 m/s, 4.0 m from you, middle to middle, right behind enemy_2''s
-      body, and glows: they are casting. Your ball 2 has come to a stop far off, starts
-      back toward (1.86, 42.56), and glows. Your ball 1 flies on away from the player.'
 - event:
     duration: 0.2062
     start_time: 639.1063
@@ -17248,9 +17248,6 @@ enemy_3_check_in_6:
       that spot at 640.6158 s, 22.4 m, moving at 34.6 m/s. enemy_3 glows until then.
       It steps back west with 30 J, 0.89 m/s, its 1.5 m done at world 640.9895 s.
       Its ball 1 flies on. Store 333 -> 242 J.'
-- event_state:
-    time: 639.3125
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -17258,6 +17255,16 @@ enemy_3_check_in_6:
       1.5 m (30 J) to open distance while ball 1 continues on."]'
     is_checkpoint: false
     time: 639.3125
+- description:
+    time: 639.2871
+    value: 'The player struck enemy_2 down with their cane a moment ago. enemy_1 and
+      enemy_2 are both limp and slide south-west. The player glides on toward you,
+      west-south-west at 5.6 m/s, 4.0 m from you, middle to middle, right behind enemy_2''s
+      body, and glows: they are casting. Your ball 2 has come to a stop far off, starts
+      back toward (1.86, 42.56), and glows. Your ball 1 flies on away from the player.'
+- event_state:
+    time: 639.3125
+    value: complete
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -17266,12 +17273,6 @@ enemy_3_check_in_7:
     chose: true
     in_sight: player
     speech_only: false
-- description:
-    time: 639.3877
-    value: 'The player was casting as they ran into enemy_2''s limp body from behind.
-      Their glow went out at that moment, and they are still there: nothing came of
-      the spell. They glide on toward you, west-south-west, at 4.2 m/s now, with enemy_2''s
-      body sliding on ahead of them.'
 - event:
     duration: 0.222
     start_time: 639.3125
@@ -17281,9 +17282,6 @@ enemy_3_check_in_7:
       it is at (9.66, 23.92) at 5.7 m/s, 1.6 J stop it at world 639.5483 s, and it
       gets there, 22.2 m on, at 640.2904 s, moving at 59.9 m/s with 1793 J. Its ball
       1 flies on. enemy_3 glows until the ball is there. Store 442 -> 261 J.'
-- event_state:
-    time: 639.5345
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -17294,6 +17292,15 @@ enemy_3_check_in_7:
       s. Let ball_1 fly on untouched since stopping it costs too much."]'
     is_checkpoint: false
     time: 639.5345
+- description:
+    time: 639.3877
+    value: 'The player was casting as they ran into enemy_2''s limp body from behind.
+      Their glow went out at that moment, and they are still there: nothing came of
+      the spell. They glide on toward you, west-south-west, at 4.2 m/s now, with enemy_2''s
+      body sliding on ahead of them.'
+- event_state:
+    time: 639.5345
+    value: complete
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -17302,12 +17309,6 @@ enemy_3_check_in_8:
     chose: true
     in_sight: player
     speech_only: false
-- description:
-    time: 640.2704
-    value: 'The player glowed, then vanished from in front of you a moment ago and
-      stood right behind you, west of you, 0.9 m off now, middle to middle. They glide
-      on west-south-west at 4.2 m/s, away from you, and are swinging their cane at
-      you: it is on its way.'
 - event:
     duration: 0.2179
     start_time: 640.0935
@@ -17320,9 +17321,6 @@ enemy_3_check_in_8:
       has in mind. It steps west with 40 J, 1.93 m/s now, which is toward the player.
       It sets nothing against the cane. enemy_3 glows until the ball is there. Store
       600 -> 260 J.'
-- event_state:
-    time: 640.3114
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -17331,6 +17329,15 @@ enemy_3_check_in_8:
       distance."]'
     is_checkpoint: false
     time: 640.3113999999999
+- description:
+    time: 640.2704
+    value: 'The player glowed, then vanished from in front of you a moment ago and
+      stood right behind you, west of you, 0.9 m off now, middle to middle. They glide
+      on west-south-west at 4.2 m/s, away from you, and are swinging their cane at
+      you: it is on its way.'
+- event_state:
+    time: 640.3114
+    value: complete
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -17339,12 +17346,6 @@ enemy_3_check_in_9:
     chose: true
     in_sight: player
     speech_only: false
-- description:
-    time: 640.482
-    value: 'The player, west of you and gliding away west-south-west at 4.2 m/s, has
-      just hit you square with their cane and then thrown it at you: it left their
-      hand a moment ago and is flying straight at your middle at 21 m/s, 0.15 m off
-      when you act, there 0.007 s later. Their hand is empty now.'
 - event:
     duration: 0.1516
     start_time: 640.3477
@@ -17356,9 +17357,6 @@ enemy_3_check_in_9:
       J and, at the 415 m/s² every stop so far has had, 0.051 s and 0.54 m; it is
       there in 0.0078 s. So it only slows, to 17.9 m/s, and still hits, at world 640.5071
       s. Store 429 -> 354 J. Its ball 2 goes on as sent.'
-- event_state:
-    time: 640.4993
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -17367,6 +17365,15 @@ enemy_3_check_in_9:
       s with roughly 680 J."]'
     is_checkpoint: false
     time: 640.4993000000001
+- description:
+    time: 640.482
+    value: 'The player, west of you and gliding away west-south-west at 4.2 m/s, has
+      just hit you square with their cane and then thrown it at you: it left their
+      hand a moment ago and is flying straight at your middle at 21 m/s, 0.15 m off
+      when you act, there 0.007 s later. Their hand is empty now.'
+- event_state:
+    time: 640.4993
+    value: complete
 - involved_entity: enemy_3
 - check_in_attention:
     wake: true
@@ -17496,8 +17503,8 @@ gods_choose_their_portions:
     type: event
 - description:
     time: 0.0
-    value: 'The first event in Allsides: the narrator asks each god what they want their
-      own portion of Relere to look like, before any communal areas are discussed.'
+    value: 'The first event in Allsides: the narrator asks each god what they want
+      their own portion of Relere to look like, before any communal areas are discussed.'
 - event:
     duration: 0.0
     start_time: 0.0
@@ -17524,9 +17531,9 @@ gods_hold_the_sparring_council:
     type: event
 - description:
     time: 1.0
-    value: 'The third event in Allsides: the gods meet in council, taking turns to speak,
-      to decide who spars with the newly arrived player and where Relere''s sparring
-      ground goes. Transcript: story-simulator playtests/sparring_council/transcript.md.'
+    value: 'The third event in Allsides: the gods meet in council, taking turns to
+      speak, to decide who spars with the newly arrived player and where Relere''s
+      sparring ground goes. Transcript: story-simulator playtests/sparring_council/transcript.md.'
 - event:
     duration: 0.0
     start_time: 1.0
@@ -17604,19 +17611,7 @@ human_body:
 - material:
     restitution: 0.3
     stiffness: 50000.0
-allsides:
-- object:
-    type: world
-- description: "Allsides, the world itself: everything in this save is part of it. It stands on the dark matter of the cosmic web, and the gods' home, Relere, is in it. The name is that of the user's first idea of this world; it was called Illacc until 2026-12-28."
 instes:
-- played_by:
-    time: 684.2996
-    value: model
-- position:
-    time: 717.2247
-    x: 7.0
-    y: -2.6
-    z: 0.0
 - speech:
     duration: 3.3333
     heard_by: anhes owzek dolris player world_soul
@@ -17677,11 +17672,6 @@ instes:
     text: Good clearing. Nothing left in the way, and the floor ate its own gaps.
     thread: main
     type: chat
-- velocity:
-    time: 717.2247
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 6.4444
     heard_by: owzek anhes dolris
@@ -17690,6 +17680,9 @@ instes:
       world soul built before I eat anything of it.
     thread: main
     type: chat
+- played_by:
+    time: 684.2996
+    value: model
 - speech:
     duration: 8.2222
     heard_by: player owzek anhes dolris instes
@@ -18413,6 +18406,11 @@ instes:
       soldier''s head, no mouth drawn because I chew and do not announce, a moss-green
       smock for what I turn old wood into, a lime band for the new layer laid over
       the old, and a trowel that scrapes down and lays up.'
+- position:
+    time: 717.2247
+    x: 7.0
+    y: -2.6
+    z: 0.0
 - memory:
     content: My room is a hexagon, 6 m flat to flat, because a hexagon is a cell and
       a cell can be added to on any face. Its wall is low because it is never finished,
@@ -18423,6 +18421,11 @@ instes:
     language: Spanish
     meaning: institutions
     word: instituciones
+- velocity:
+    time: 717.2247
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - name_source:
     language: English
     word: termites
@@ -20875,14 +20878,14 @@ instes_check_in_160:
 - event:
     duration: 24.4
     start_time: 627.4925999999999
-- event_state:
-    time: 640.5771
-    value: interrupted
 - object:
     type: event
 - description:
     time: 627.4925999999999
     value: 'instes''s check-in 160: instes takes in the surroundings and may act.'
+- event_state:
+    time: 640.5771
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -20901,9 +20904,6 @@ instes_check_in_161:
       the enemies are cleared away, and walks south-east toward the table, trowel
       in hand. Says: "Coming. I''ll take my chair on the south side — and I want to
       see what the world soul built before I eat anything of it."'
-- event_state:
-    time: 684.5435
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -20916,6 +20916,9 @@ instes_check_in_161:
 - description:
     time: 684.2995999999999
     value: 'instes''s check-in 161: instes takes in the surroundings and may act.'
+- event_state:
+    time: 684.5435
+    value: complete
 - involved_entity: instes
 instes_check_in_162:
 - check_in_attention:
@@ -20930,9 +20933,6 @@ instes_check_in_162:
     value: 'World 717.274 s: in the chair at the table. Their own choice, carried
       out: I set the trowel down flat beside my plate and look across at the bread.
       It will weigh what it weighs, Dolris. Cut it, and I''ll take my share.'
-- event_state:
-    time: 717.274
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -20944,6 +20944,9 @@ instes_check_in_162:
 - description:
     time: 684.5435
     value: 'instes''s check-in 162: instes takes in the surroundings and may act.'
+- event_state:
+    time: 717.274
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -20959,6 +20962,8 @@ instes_check_in_163:
 - outcome:
     progress: complete
     value: 'World 691.178 s: keeps walking toward the table, as before.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I keep walking toward the table, the trowel light in my hand, and
       glance at the ground where my two beams stood \u2014 the holes have closed over
@@ -20967,14 +20972,12 @@ instes_check_in_163:
       instes"]'
     is_checkpoint: false
     time: 691.1781
-- event_state:
-    time: 691.178
-    value: complete
-- object:
-    type: event
 - description:
     time: 691.0219
     value: 'instes''s check-in 163: instes takes in the surroundings and may act.'
+- event_state:
+    time: 691.178
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -20989,19 +20992,19 @@ instes_check_in_164:
 - outcome:
     progress: complete
     value: 'World 691.423 s: keeps walking toward the table, as before.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I keep walking south toward the table, trowel loose in my hand.\n\ncontinue:
       instes in 3.4 s"]'
     is_checkpoint: false
     time: 691.4235
-- event_state:
-    time: 691.423
-    value: complete
-- object:
-    type: event
 - description:
     time: 691.1781
     value: 'instes''s check-in 164: instes takes in the surroundings and may act.'
+- event_state:
+    time: 691.423
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -21016,9 +21019,6 @@ instes_check_in_165:
 - outcome:
     progress: complete
     value: 'World 694.823 s: keeps walking toward the table, as before.'
-- event_state:
-    time: 694.823
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21030,6 +21030,9 @@ instes_check_in_165:
 - description:
     time: 691.4235
     value: 'instes''s check-in 165: instes takes in the surroundings and may act.'
+- event_state:
+    time: 694.823
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21046,9 +21049,6 @@ instes_check_in_166:
     progress: complete
     value: 'World 706.851 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 706.851
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21063,6 +21063,9 @@ instes_check_in_166:
 - description:
     time: 706.6889
     value: 'instes''s check-in 166: instes takes in the surroundings and may act.'
+- event_state:
+    time: 706.851
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -21078,9 +21081,6 @@ instes_check_in_167:
     progress: complete
     value: 'World 709.851 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 709.851
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21092,6 +21092,9 @@ instes_check_in_167:
 - description:
     time: 706.8509
     value: 'instes''s check-in 167: instes takes in the surroundings and may act.'
+- event_state:
+    time: 709.851
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21108,9 +21111,6 @@ instes_check_in_168:
     progress: complete
     value: 'World 708.573 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 708.573
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21123,6 +21123,9 @@ instes_check_in_168:
 - description:
     time: 708.3802000000001
     value: 'instes''s check-in 168: instes takes in the surroundings and may act.'
+- event_state:
+    time: 708.573
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -21131,14 +21134,14 @@ instes_check_in_169:
 - event:
     duration: 3.0
     start_time: 708.5732
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.5732
     value: 'instes''s check-in 169: instes takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21246,9 +21249,6 @@ instes_check_in_170:
     progress: complete
     value: 'World 712.767 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 712.767
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21261,6 +21261,9 @@ instes_check_in_170:
 - description:
     time: 712.6084
     value: 'instes''s check-in 170: instes takes in the surroundings and may act.'
+- event_state:
+    time: 712.767
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -21276,9 +21279,6 @@ instes_check_in_171:
     progress: complete
     value: 'World 714.967 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
-- event_state:
-    time: 714.967
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21289,6 +21289,9 @@ instes_check_in_171:
 - description:
     time: 712.7672
     value: 'instes''s check-in 171: instes takes in the surroundings and may act.'
+- event_state:
+    time: 714.967
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21311,9 +21314,6 @@ instes_check_in_172:
       in a season or two, and I''ll do the redoing. I turn a little toward Dolris.
       Let me know what the loaf comes to, and I''ll see it fed back into something
       that holds.'
-- event_state:
-    time: 719.667
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21329,6 +21329,9 @@ instes_check_in_172:
 - description:
     time: 714.9672
     value: 'instes''s check-in 172: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.667
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21345,20 +21348,20 @@ instes_check_in_173:
     progress: complete
     value: 'World 715.34 s: still walking, a few steps from the chair kept for them,
       and goes on to it.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I keep walking, the trowel loose in my hand. \"A seat at a table is
       its own kind of join \u2014 and a join can be redone.\"\n\ncontinue: instes
       in 4.3 s"]'
     is_checkpoint: false
     time: 715.3395999999999
-- event_state:
-    time: 715.34
-    value: complete
-- object:
-    type: event
 - description:
     time: 715.1093999999999
     value: 'instes''s check-in 173: instes takes in the surroundings and may act.'
+- event_state:
+    time: 715.34
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -21375,9 +21378,6 @@ instes_check_in_174:
     value: 'World 719.64 s: in the chair at the table. Their own choice, carried out:
       I settle onto the south chair and set the trowel flat across my knees, the way
       a mason sets a tool down at the end of a course.'
-- event_state:
-    time: 719.64
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21389,6 +21389,9 @@ instes_check_in_174:
 - description:
     time: 715.3395999999999
     value: 'instes''s check-in 174: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.64
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21406,9 +21409,6 @@ instes_check_in_175:
     value: 'World 719.673 s: in the chair at the table. Their own choice, carried
       out: I set the trowel down flat on the table beside my cup, and my hands stay
       loose on the wood.'
-- event_state:
-    time: 719.673
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -21419,6 +21419,9 @@ instes_check_in_175:
 - description:
     time: 717.2735
     value: 'instes''s check-in 175: instes takes in the surroundings and may act.'
+- event_state:
+    time: 719.673
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21443,14 +21446,14 @@ instes_check_in_177:
 - event:
     duration: 4.2
     start_time: 719.6672000000001
-- event_state:
-    time: 720.0
-    value: interrupted
 - object:
     type: event
 - description:
     time: 719.6672000000001
     value: 'instes''s check-in 177: instes takes in the surroundings and may act.'
+- event_state:
+    time: 720.0
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -21459,14 +21462,14 @@ instes_check_in_178:
 - event:
     duration: 4.2
     start_time: 719.6735
-- event_state:
-    time: 720.0
-    value: interrupted
 - object:
     type: event
 - description:
     time: 719.6735
     value: 'instes''s check-in 178: instes takes in the surroundings and may act.'
+- event_state:
+    time: 720.0
+    value: interrupted
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -25351,14 +25354,6 @@ leather:
     restitution: 0.4
     stiffness: 200000.0
 owzek:
-- played_by:
-    time: 684.2996
-    value: model
-- position:
-    time: 706.1751
-    x: 6.2
-    y: -0.2
-    z: 1.0
 - speech:
     duration: 9.7778
     heard_by: anhes dolris instes player world_soul
@@ -25393,11 +25388,9 @@ owzek:
       owed gets lost in the talk.
     thread: main
     type: chat
-- velocity:
-    time: 706.1751
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- played_by:
+    time: 684.2996
+    value: model
 - speech:
     duration: 5.1111
     heard_by: anhes dolris instes
@@ -26202,6 +26195,16 @@ owzek:
     x: 0.0
     y: 39.4363
     z: 1.35
+- position:
+    time: 706.1751
+    x: 6.2
+    y: -0.2
+    z: 1.0
+- velocity:
+    time: 706.1751
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -27956,9 +27959,6 @@ owzek_check_in_151:
       toward the commons, the red ledger tucked under their left arm, brass stylus
       in their right hand. Says: "Coming. A chair and a page both wait for me — it
       would be poor practice to keep either standing."'
-- event_state:
-    time: 684.5035
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -27971,6 +27971,9 @@ owzek_check_in_151:
 - description:
     time: 684.2995999999999
     value: 'owzek''s check-in 151: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 684.5035
+    value: complete
 - involved_entity: owzek
 owzek_check_in_152:
 - check_in_attention:
@@ -27986,9 +27989,6 @@ owzek_check_in_152:
       out: I take my seat on the north side, setting the red ledger down flat before
       me, and let my chain settle against the table''s edge. I look toward the player
       across the tea.'
-- event_state:
-    time: 706.223
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28000,6 +28000,9 @@ owzek_check_in_152:
 - description:
     time: 684.5034999999999
     value: 'owzek''s check-in 152: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 706.223
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -28018,9 +28021,6 @@ owzek_check_in_153:
       out: I keep walking toward the table, the ledger tucked under my left arm, the
       stylus in my right hand. Straightened out after, and written down during. That
       is the usual order of things, Anhes.'
-- event_state:
-    time: 706.105
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28032,6 +28032,9 @@ owzek_check_in_153:
 - description:
     time: 705.8923
     value: 'owzek''s check-in 153: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 706.105
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -28043,9 +28046,6 @@ owzek_check_in_154:
 - event:
     duration: 0.2033
     start_time: 706.1054
-- event_state:
-    time: 706.3087
-    value: complete
 - object:
     type: event
 - description:
@@ -28054,6 +28054,9 @@ owzek_check_in_154:
 - outcome:
     progress: complete
     value: owzek carries on; nothing new reached them.
+- event_state:
+    time: 706.3087
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -28071,9 +28074,6 @@ owzek_check_in_155:
       out: I set the ledger down on the table, squared it, and drew up the north-side
       chair. Freely given and written down — the two sit well together. I''ll take
       a cup of the tea, and a page for Dolris''s weight of the bread beside it.'
-- event_state:
-    time: 711.223
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28086,6 +28086,9 @@ owzek_check_in_155:
 - description:
     time: 706.2235
     value: 'owzek''s check-in 155: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 711.223
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -28105,9 +28108,6 @@ owzek_check_in_156:
       of me, and let my chain settle against the tunic. I''ll sit. And while we do
       — every promise made on this ground today is in the ledger already. What''s
       said at this table I''ll write down too, so nothing owed gets lost in the talk.'
-- event_state:
-    time: 707.053
-    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -28121,19 +28121,22 @@ owzek_check_in_156:
 - description:
     time: 706.8509
     value: 'owzek''s check-in 156: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 707.053
+    value: complete
 - involved_entity: owzek
 owzek_check_in_157:
 - event:
     duration: 4.2
     start_time: 707.0528
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 707.0528
     value: 'owzek''s check-in 157: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -28153,6 +28156,8 @@ owzek_check_in_158:
       closer with my foot. Then weigh it, Dolris, and I''ll write what it comes to
       — a gift freely given is a debt on the other side of the page, and I''d as soon
       have it entered before it''s eaten.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I set the red ledger down on the table''s edge, open, and draw one
       stool closer with my foot.\n\n\"Then weigh it, Dolris, and I''ll write what
@@ -28161,14 +28166,12 @@ owzek_check_in_158:
       2.7 s"]'
     is_checkpoint: false
     time: 708.5479
-- event_state:
-    time: 708.548
-    value: complete
-- object:
-    type: event
 - description:
     time: 708.3802000000001
     value: 'owzek''s check-in 158: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 708.548
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     wake: true
@@ -28177,14 +28180,14 @@ owzek_check_in_159:
 - event:
     duration: 2.7
     start_time: 708.5479
-- event_state:
-    time: 709.8995
-    value: interrupted
 - object:
     type: event
 - description:
     time: 708.5479
     value: 'owzek''s check-in 159: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 709.8995
+    value: interrupted
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -33933,10 +33936,6 @@ owzek_walk_to_table_1:
     value: Owzek walks from the sparring ground to the chair kept for them at the
       round table on the commons, arriving at world 706.2 s.
 player:
-- character_energy:
-    binding: 14732.3
-    store: 6000.0
-    time: 673.8551
 - speech:
     duration: 7.7778
     heard_by: world_soul
@@ -33973,16 +33972,6 @@ player:
     x: -0.4852
     y: 43.169
     z: 1.2
-- position:
-    time: 673.8551
-    x: 5.2
-    y: -1.4
-    z: 1.0
-- velocity:
-    time: 673.8551
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - check_in_interval:
     max: 0.0791
     min: 0.0474
@@ -34661,6 +34650,20 @@ player:
     x: 0.0
     y: 39.221
     z: 0.45
+- position:
+    time: 673.8551
+    x: 5.2
+    y: -1.4
+    z: 1.0
+- velocity:
+    time: 673.8551
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- character_energy:
+    binding: 14732.3
+    store: 6000.0
+    time: 673.8551
 player_cane_catch_1:
 - object:
     type: event
@@ -34907,13 +34910,13 @@ player_cane_swing_8:
 - event_state:
     time: 639.231
     value: complete
+- involved_entity: player
+- involved_entity: enemy_2
+- involved_entity: sparring_cane
 - description:
     time: 639.231
     value: 'The player''s cane hit enemy_2 square on the body and took all its binding
       energy: enemy_2 is defeated.'
-- involved_entity: player
-- involved_entity: enemy_2
-- involved_entity: sparring_cane
 player_cane_swing_9:
 - object:
     type: event
@@ -34938,12 +34941,12 @@ player_cane_swing_9:
 - event_state:
     time: 640.3477
     value: complete
-- description:
-    time: 640.3477
-    value: The player's cane hit enemy_3 square on the back; it is still up.
 - involved_entity: player
 - involved_entity: enemy_3
 - involved_entity: sparring_cane
+- description:
+    time: 640.3477
+    value: The player's cane hit enemy_3 square on the back; it is still up.
 player_cane_throw_1:
 - object:
     type: event
@@ -35958,9 +35961,6 @@ player_check_in_130:
 - event:
     duration: 0.0491
     start_time: 638.9718
-- event_state:
-    time: 639.0209
-    value: complete
 - outcome:
     progress: complete
     value: 'World 639.0209 s: the player keeps the teleport going and does nothing
@@ -35975,6 +35975,9 @@ player_check_in_130:
 - description:
     time: 638.9718
     value: 'player''s check-in 130: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.0209
+    value: complete
 - involved_entity: player
 player_check_in_131:
 - event:
@@ -35990,14 +35993,14 @@ player_check_in_131:
     answers: '[]'
     is_checkpoint: false
     time: 639.1603
-- event_state:
-    time: 639.1603
-    value: complete
 - object:
     type: event
 - description:
     time: 639.1084
     value: 'player''s check-in 131: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.1603
+    value: complete
 - involved_entity: player
 player_check_in_132:
 - event:
@@ -36017,14 +36020,14 @@ player_check_in_132:
     answers: '[]'
     is_checkpoint: false
     time: 639.2871
-- event_state:
-    time: 639.2871
-    value: complete
 - object:
     type: event
 - description:
     time: 639.231
     value: 'player''s check-in 132: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.2871
+    value: complete
 - involved_entity: player
 player_check_in_133:
 - event:
@@ -36039,14 +36042,14 @@ player_check_in_133:
     answers: '[]'
     is_checkpoint: false
     time: 639.4621999999999
-- event_state:
-    time: 639.4622
-    value: complete
 - object:
     type: event
 - description:
     time: 639.3877
     value: 'player''s check-in 133: player takes in the surroundings and may act.'
+- event_state:
+    time: 639.4622
+    value: complete
 - involved_entity: player
 player_check_in_134:
 - event:
@@ -36065,14 +36068,14 @@ player_check_in_134:
     answers: '[]'
     is_checkpoint: false
     time: 640.0935
-- event_state:
-    time: 640.0935
-    value: complete
 - object:
     type: event
 - description:
     time: 639.5345
     value: 'player''s check-in 134: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.0935
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -36091,14 +36094,14 @@ player_check_in_135:
     answers: '[]'
     is_checkpoint: false
     time: 640.2704
-- event_state:
-    time: 640.2704
-    value: complete
 - object:
     type: event
 - description:
     time: 640.217
     value: 'player''s check-in 135: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.2704
+    value: complete
 - involved_entity: player
 player_check_in_136:
 - event:
@@ -36114,14 +36117,14 @@ player_check_in_136:
     answers: '[]'
     is_checkpoint: false
     time: 640.3993
-- event_state:
-    time: 640.3993
-    value: complete
 - object:
     type: event
 - description:
     time: 640.3477
     value: 'player''s check-in 136: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.3993
+    value: complete
 - involved_entity: player
 player_check_in_137:
 - event:
@@ -36142,14 +36145,14 @@ player_check_in_137:
     answers: '[]'
     is_checkpoint: false
     time: 640.5771
-- event_state:
-    time: 640.5771
-    value: complete
 - object:
     type: event
 - description:
     time: 640.5070999999999
     value: 'player''s check-in 137: player takes in the surroundings and may act.'
+- event_state:
+    time: 640.5771
+    value: complete
 - involved_entity: player
 player_check_in_138:
 - event:
@@ -36163,14 +36166,14 @@ player_check_in_138:
     answers: '["resolved; rows written.", "nothing follows"]'
     is_checkpoint: false
     time: 673.9223
-- event_state:
-    time: 673.9223
-    value: complete
 - object:
     type: event
 - description:
     time: 673.8551
     value: 'player''s check-in 138: player takes in the surroundings and may act.'
+- event_state:
+    time: 673.9223
+    value: complete
 - involved_entity: player
 player_check_in_139:
 - event:
@@ -41031,12 +41034,12 @@ player_run_in_1:
 - event_state:
     time: 639.3877
     value: complete
+- involved_entity: player
+- involved_entity: enemy_2
 - description:
     time: 639.3877
     value: The player ran into enemy_2's limp body and pushed it on ahead of them;
       the glow about the player went out.
-- involved_entity: player
-- involved_entity: enemy_2
 player_stop_1:
 - object:
     type: event
@@ -41096,11 +41099,11 @@ player_teleport_10:
 - event_state:
     time: 640.217
     value: complete
+- involved_entity: player
+- involved_entity: enemy_3
 - description:
     time: 640.217
     value: The player vanished and stood on the far side of enemy_3.
-- involved_entity: player
-- involved_entity: enemy_3
 player_teleport_2:
 - object:
     type: event
@@ -41258,12 +41261,12 @@ player_teleport_8:
 - event_state:
     time: 639.1084
     value: complete
-- description:
-    time: 639.1084
-    value: The player teleported from (2.46, 42.73) to (1.00, 44.03), beside enemy_2.
 - involved_entity: player
 - involved_entity: enemy_2
 - involved_entity: enemy_3
+- description:
+    time: 639.1084
+    value: The player teleported from (2.46, 42.73) to (1.00, 44.03), beside enemy_2.
 player_teleport_9:
 - object:
     type: event
@@ -42172,16 +42175,6 @@ sparring_cane:
     x: -4.9114
     y: 42.9673
     z: 1.2
-- position:
-    time: 640.7044
-    x: -5.812
-    y: 42.9044
-    z: 1.2
-- velocity:
-    time: 640.7044
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - equipment:
     distance: 1.035
     equipped_to: player
@@ -42189,6 +42182,11 @@ sparring_cane:
 - mass:
     time: 294.3958
     value: 1.83
+- velocity:
+    time: 640.7044
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: weapon
 - made_of: steel
@@ -42205,6 +42203,11 @@ sparring_cane:
       soul at the bench by the sparring ground's south edge at world 290.3958 s (first
       written as 0.9 m and 5.0 kg, corrected to its final size); taken up by the player
       in their right hand.
+- position:
+    time: 640.7044
+    x: -5.812
+    y: 42.9044
+    z: 1.2
 sparring_cane_flight_1:
 - object:
     type: event
@@ -42246,13 +42249,13 @@ sparring_cane_flight_2:
 - event_state:
     time: 640.5071
     value: complete
+- involved_entity: player
+- involved_entity: enemy_3
+- involved_entity: sparring_cane
 - description:
     time: 640.5071
     value: The player's thrown cane hit enemy_3 square; enemy_3 went limp, the last
       of the three.
-- involved_entity: player
-- involved_entity: enemy_3
-- involved_entity: sparring_cane
 sparring_cord:
 - equipment:
     distance: 2.205

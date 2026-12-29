@@ -159,6 +159,30 @@ def gravity(field: np.ndarray, box: float) -> np.ndarray:
     return np.stack([np.fft.irfftn(1j * w * source, s=field.shape, axes=(0, 1, 2)).astype("f4") for w in waves])
 
 
+def rising(flow: np.ndarray, pull: np.ndarray) -> np.ndarray:
+    """How strongly matter moves against gravity: minus the velocity in km/s dotted with gravity in m/s^2, three components each.
+
+    Gravity points down, so matter that falls gives less than nothing, and matter that rises more.
+
+    Components
+    ----------
+    - how: How is ground found where matter moves with or against the pull of gravity?
+    - how_parent: story_sim_light_spot_place_motion
+    """
+    return -(flow * pull).sum(axis=0)
+
+
+def least_rise(values: np.ndarray) -> float:
+    """The smallest value of `rising` that glows, a twentieth of the middle one of all places that rise. Matter falls on most ground, so a share of it can ask for more than rises.
+
+    Components
+    ----------
+    - how: How does falling matter stay dark when little ground has matter that rises?
+    - how_parent: story_sim_light_spot_place_motion
+    """
+    return 0.05 * float(np.median(values[values > 0]))
+
+
 def level_ground(field: np.ndarray, pull: np.ndarray, box: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Area of the worlds' surface in each cell, and how straight into the ground gravity points there.
 

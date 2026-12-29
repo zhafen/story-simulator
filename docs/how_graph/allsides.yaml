@@ -173,37 +173,66 @@ story_sim_light_spot_place_random:
           value: story_sim_light_spot_place
     - how_parent: story_sim_light_spot_place
 
+story_sim_light_spot_place_strength:
+    - how: How does the strength of gravity or heat decide which ground glows?
+    - how_parent: story_sim_light_spot_place
+
 story_sim_light_spot_place_gravity_high:
     - description: >
           Ground glows where gravity is stronger than on 95% of the whole box's ground, 9.2e-13 m/s^2 in the simulation.
     - solution:
-          value: story_sim_light_spot_place
+          value: story_sim_light_spot_place_strength
     - pro: Around Shore city about a sixth of the ground glows, the bed of its lake included.
-    - how_parent: story_sim_light_spot_place
+    - how_parent: story_sim_light_spot_place_strength
 
 story_sim_light_spot_place_gravity_low:
     - description: >
           Ground glows where gravity is weaker than on 95% of the whole box's ground, 6.5e-14 m/s^2 in the simulation.
     - solution:
-          value: story_sim_light_spot_place
+          value: story_sim_light_spot_place_strength
     - con: Cities stand where gravity is strong, so their surroundings stay dark. The nearest glowing ground to Shore city is 24 km off.
-    - how_parent: story_sim_light_spot_place
+    - how_parent: story_sim_light_spot_place_strength
 
 story_sim_light_spot_place_hot:
     - description: >
           Ground glows where the gas is hotter than on 95% of the whole box's ground, about 430,000 K in the simulation (averaged by mass).
     - solution:
-          value: story_sim_light_spot_place
+          value: story_sim_light_spot_place_strength
     - pro: The new Shore city stands on such ground, hotter than 96% of all.
+    - how_parent: story_sim_light_spot_place_strength
+
+story_sim_light_spot_place_motion:
+    - description: >
+          Velocity is that of all dark matter around a place together, against the box, in km/s. Gravity is in m/s^2 and points down, so
+          the two dotted are below nothing where matter rises.
+    - how: How does the motion of matter decide which ground glows?
     - how_parent: story_sim_light_spot_place
 
 story_sim_light_spot_place_fast:
     - description: >
           Ground glows where the matter as a whole moves faster through the box than on 95% of its ground, about 205 km/s in the simulation.
     - solution:
-          value: story_sim_light_spot_place
+          value: story_sim_light_spot_place_motion
     - con: Matter streams together over long stretches, so whole regions glow at once.
-    - how_parent: story_sim_light_spot_place
+    - how_parent: story_sim_light_spot_place_motion
+
+story_sim_light_spot_place_rising:
+    - description: >
+          Ground glows where velocity dotted with gravity is below nothing, so where matter moves against gravity, brightest where it is
+          the most negative.
+    - solution:
+          value: story_sim_light_spot_place_motion
+    - con: Matter falls on nearly all ground. Only about 2% has rising matter, so less than the usual 5% glows, and the nearest to Shore city is 7 km off.
+    - how_parent: story_sim_light_spot_place_motion
+
+story_sim_light_spot_place_vertical:
+    - description: >
+          Ground glows where velocity dotted with gravity is large, whether matter falls or rises: over 1.5e-10 km/s m/s^2 on the top 5% of
+          the whole box's ground.
+    - solution:
+          value: story_sim_light_spot_place_motion
+    - con: Nearly all of it falls (99%), and 95% of the glow is under water, as gravity is strong below the deep sea.
+    - how_parent: story_sim_light_spot_place_motion
 
 story_sim_light_spot_pattern:
     - description: The total light is the same in each and as much as the voids give, so only the pattern differs.

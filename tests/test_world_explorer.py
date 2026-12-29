@@ -9,6 +9,7 @@ pytest.importorskip("skimage")
 pytest.importorskip("h5py")
 pytest.importorskip("matplotlib")
 sys.path[:0] = [str(Path(__file__).parents[1] / "apps/cosmic_web"), str(Path(__file__).parents[1] / "scripts")]
+import build as b  # noqa: E402
 import build_world as w  # noqa: E402
 
 
@@ -48,3 +49,21 @@ def test_seas_know_their_pass_and_what_lies_behind_a_sill():
     assert whose[2, 0, 0] != whose[6, 0, 0]
     assert behind[9, 0, 0] == pytest.approx(0.5)  # the hollow at 6.5 floods only when the sea is over 7
     assert behind[1, 0, 0] == 0
+
+
+def test_matter_flowing_away_from_a_lump_rises_and_matter_falling_in_does_not():
+    grid, box = 32, 8.0
+    off = (np.moveaxis(np.indices((grid,) * 3), 0, -1) + 0.5) * box / grid - box / 2
+    far = np.linalg.norm(off, axis=-1)
+    pull = b.gravity(1 + 50 * np.exp(-(far**2) / 0.5), box)
+    away = np.moveaxis(off / far[..., None], -1, 0) * 100
+    near = (far > 0.5) & (far < 2.5)
+    out, into = b.rising(away, pull)[near], b.rising(-away, pull)[near]
+    assert (out > 0).all() and (into < 0).all()
+    assert np.allclose(np.abs(out), np.abs(into))  # rising or falling, the absolute value is the same
+    assert np.allclose(out, 100 * np.linalg.norm(pull, axis=0)[near], rtol=0.05)  # whole vectors, not directions
+
+
+def test_only_rising_matter_glows_however_much_ground_is_asked_for():
+    values = np.concatenate([-np.arange(1, 98.0), [1.0, 2.0, 3.0]])  # 3% rises, the top 5% would reach into what falls
+    assert np.quantile(values, 0.95) < 0 < b.least_rise(values) < 1

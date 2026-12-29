@@ -220,6 +220,8 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     finer = np.log(np.maximum(b.zoomed(points, reach, box, towns[0], PATCH), 1e-6) / b.SURFACE)
     near = lambda v: np.round(np.clip(v, -BAND, BAND) / BAND * 127 + 128).astype("u1")
     data = {"box": box, "scale": b.SCALE, "middle": middle.tolist(), "deepest": ((deepest + 0.5 - cell) * box / GRID).tolist(), "grid": GRID, "land": packed(near(moved(logs)))}
+    upto = area.ravel().cumsum(dtype="f8")
+    chosen = (upto / upto[-1]).searchsorted(np.random.default_rng(0).random(MEASURED), side="right")
     kinds = {"high": coarse_high}
     for kind in ("heat", "speed"):
         path = Path(ocean_dir) / f"{kind}.npy"
@@ -228,16 +230,25 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
 
             np.save(path, render.averaged(directory, kind, box, GRID).astype("f4"))
         kinds[kind] = halved(moved(np.log(np.load(path))))
+    path = Path(ocean_dir) / "rising.npy"
+    if not path.exists():
+        import render
+
+        np.save(path, b.rising(render.averaged(directory, "velocity", box, GRID), pull).astype("f4"))
+    against = np.load(path)
+    # finer steps near nothing, coarser ones for the strongest; the faintest that rises is far weaker than most that falls
+    small = {"rising": b.least_rise(against.ravel()[chosen]), "vertical": float(np.quantile(np.abs(against).ravel()[chosen], 0.95)) / 5}
+    kinds["vertical"] = np.arcsinh(halved(moved(np.abs(against))) / small["vertical"])
+    kinds["rising"] = np.arcsinh(np.maximum(moved(against) / small["rising"], -3))  # on all cells, as patches of rising matter are small; how fast matter falls is left out
     for kind, values in kinds.items():
-        whole, how = steps(values, 65535 if kind == "high" else 127)
-        data[kind] = {"steps": how, "data": packed(whole, (0, 0, 1) if kind == "high" else (2,))}
+        whole, how = steps(values, 65535 if kind == "high" else 255 if kind in ("rising", "vertical") else 127)
+        data[kind] = {"steps": how, "data": packed(whole, {"high": (0, 0, 1), "rising": ()}.get(kind, (2,)))}
     whole, how = steps(np.minimum(behind, 4), 255)
     data |= {"whose": packed(whose.astype("u1")), "behind": {"steps": how, "data": packed(whole)}, "levels": levels.round(5).tolist(),
              "passes": [[i, j, round(float(passes[i, j]), 5)] for i in range(len(levels)) for j in range(i) if np.isfinite(passes[i, j])]}
     data |= {"patch": {"at": told(towns[0], ways[0], middle, box)["at"], "across": PATCH, "grid": PATCH_GRID, "land": packed(near(finer))}}
-    upto = area.ravel().cumsum(dtype="f8")
-    chosen = (upto / upto[-1]).searchsorted(np.random.default_rng(0).random(MEASURED), side="right")
     where = (np.stack(np.unravel_index(chosen, area.shape), 1) + GRID // 2 - cell) % GRID
+    data["against"] = small
     data |= {"ground": {"area": round(float(area.sum()), 1), "at": packed(where.astype("u1")), "level": packed(np.round(np.where(aligned > 0.1, aligned, 0).ravel()[chosen] * 255).astype("u1"))}}
     data |= {"city": told(towns[0], ways[0], middle, box), "towers": buildings(), "spots": spots(field, box, middle)}
     Path(out).mkdir(parents=True, exist_ok=True)

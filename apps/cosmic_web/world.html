@@ -91,7 +91,8 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
  </div>
  <div class="sheet" id="sheet-light" role="tabpanel" aria-labelledby="tab-light" hidden>
   <div><label for="source">Light comes from</label>
-  <select id="source"><option value="spots">Cream spots, scattered</option><option value="heat">Hot places</option><option value="speed">Fast places</option><option value="strong">Strong gravity</option><option value="weak">Weak gravity</option><option value="none">Only my own lights</option></select></div>
+  <select id="source"><option value="rising">Rising matter</option><option value="vertical">Rising or falling matter</option><option value="spots">Cream spots, scattered</option><option value="heat">Hot places</option><option value="speed">Fast places</option><option value="strong">Strong gravity</option><option value="weak">Weak gravity</option><option value="none">Only my own lights</option></select>
+  <p class="note" id="source-told"></p></div>
   <div id="share-box"><label for="share">Ground that glows <output id="share-told"></output></label>
   <input type="range" id="share" min="0" max="1" step="0.005">
   <div class="marks"><span id="share-mark">5%</span></div></div>
@@ -133,10 +134,10 @@ void main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0.,1.);}
 </script>
 <script id="fragment" type="x-shader/x-fragment">#version 300 es
 precision highp float;precision highp int;precision highp sampler3D;precision highp usampler3D;precision highp sampler2D;
-uniform sampler3D uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
+uniform sampler3D uRising,uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
 uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt;uniform mat3 uCityWay;
 uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
-uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross;
+uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross;uniform vec4 uRise;
 out vec4 o;
 const float BOX=25.,HALF=12.5,CELL=BOX/128.;
 const vec3 STOPPED=vec3(1.9,1.05,.9),THROWN=vec3(.25,.74,.80),PANE=vec3(1.9,.87,.23);
@@ -168,7 +169,7 @@ vec3 ground(vec3 p,vec3 rd,float t,bool cut){
  float pixel=t*uTan*2./uSize.y,e=mix(.055,.022,edge(p));vec3 n=cut?-uFwd:-normalize(slope(p,max(e,pixel))+1e-6);
  float open=clamp(texture(uFar,at(p+n*CELL*4.)).r*32./4.,0.,1.);vec3 s=stone(p,pixel);
  if(cut)return s*vec3(.34,.30,.27)*(uFill*1.6+uTint*uLit*glow(p)*.12);
- float g=texture(uGlow,at(p)).r;
+ float g=uRise.w>0.?log(max(uRise.z*sinh(uRise.x+uRise.y*255.*texture(uRising,at(p)).r),1e-9)/uRise.w):texture(uGlow,at(p)).r;g=min(g,4.);
  return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+uTint*uShow*max(g,0.)*(.7+.6*s.g);}
 vec3 sky(vec3 d){vec3 c=floor(d*190.);float h=hash(c+3.);return vec3(.004,.006,.010)+(h>.9975?vec3(.5,.55,.6)*(h-.9975)*160.*(1.-smoothstep(.1,.5,length(fract(d*190.)-.5))):vec3(0));}
 vec2 slab(vec3 a,vec3 d,vec3 lo,vec3 hi){vec3 x=(lo-a)/d,y=(hi-a)/d,m=min(x,y),M=max(x,y);return vec2(max(m.x,max(m.y,m.z)),min(M.x,min(M.y,M.z)));}
@@ -237,7 +238,7 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=cross(axis,v);return v.map((x,i)=>x*c+w[i]*s+axis[i]*k);};
 const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
-const fresh=()=>({scale:5,level:0,reach:.7,source:"spots",share:.05,bright:1,color:"Cream",own:[],city:null,windows:true,fill:.32,camera:null});
+const fresh=()=>({scale:5,level:0,reach:.7,source:"rising",share:.05,bright:1,color:"Cream",own:[],city:null,windows:true,fill:.32,camera:null});
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
 // ---- the data
@@ -290,16 +291,22 @@ const measureSeas=()=>{ // up against gravity from places on the ground to the s
  G.depth={mean:wet?sum/wet:0,most,share:all?wet/all:0,where};};
 
 // ---- the light
-const measureOf=kind=>kind==="heat"?G.heat:kind==="speed"?G.speed:G.pull;
-const threshold=()=>{const kind=S.source,f=measureOf(kind),v=Float32Array.from(G.places,p=>field(f,N,p)).sort(),high=kind!=="weak";
- return {at:v[clamp(Math.round((high?1-S.share:S.share)*v.length),0,v.length-1)],sign:high?1:-1,values:v};};
+const riseAt=q=>D.against.rising*Math.sinh(D.rising.steps[0]+D.rising.steps[1]*q);
+const against=()=>S.source==="rising"||S.source==="vertical",measureOf=kind=>against()?G[kind]:kind==="heat"?G.heat:kind==="speed"?G.speed:G.pull;
+const threshold=()=>{const kind=S.source,f=measureOf(kind),v=Float32Array.from(G.places,p=>kind==="rising"?riseAt(field(f,256,p)):field(f,N,p)).sort(),high=kind!=="weak";
+ let at=v[clamp(Math.round((high?1-S.share:S.share)*v.length),0,v.length-1)];G.capped=false;
+ if(kind==="rising"){const up=v.filter(x=>x>0),least=.05*up[up.length>>1];if(at<least){at=least;G.capped=true;}} // only what moves against gravity glows
+ return {at,sign:high?1:-1,values:v};};
+const past=(v,t)=>against()?(v>0?Math.log(v/t.at):-4):(v-t.at)*t.sign; // by how much a place is over the threshold, as a logarithm
 const allSpots=()=>[...(S.source==="spots"?D.spots:[]),...S.own.map(s=>[...relative(s.at),s.reach_km/S.scale,1.6])];
 const lightUp=()=>{
- const flux=new Float32Array(N**3),named=["heat","speed","strong","weak"].includes(S.source),power=D.spots.reduce((s,p)=>s+Math.PI/3*p[3]**2*p[4],0);
+ const flux=new Float32Array(N**3),named=["rising","vertical","heat","speed","strong","weak"].includes(S.source),power=D.spots.reduce((s,p)=>s+Math.PI/3*p[3]**2*p[4],0);
  G.show=0;const g=G.glow;
- if(named){const t=threshold(),f=measureOf(S.source);let sum=0,lit=0;for(const v of t.values){const x=(v-t.at)*t.sign;if(x>0){sum+=x;lit++;}}
-  const mean=sum/t.values.length,k=power/(mean*D.ground.area);G.show=lit?.75/(sum/lit):0;G.threshold=t.at;
-  for(let i=0;i<f.length;i++){const v=(f[i]-t.at)*t.sign;g[i]=v>4?4:v<-4?-4:v;if(v>0&&G.skin[i])flux[i]=v*G.skin[i]*k;}
+ if(named){const t=threshold(),f=measureOf(S.source);let sum=0,lit=0;for(const v of t.values){const x=past(v,t);if(x>0){sum+=x;lit++;}}
+  const mean=sum/t.values.length,k=power/(mean*D.ground.area);G.show=lit?.75/(sum/lit):0;G.threshold=t.at;G.glows=lit/t.values.length;
+  if(S.source==="rising"){g.fill(-1);const table=Float32Array.from({length:256},(_,q)=>Math.max(0,past(riseAt(q),t)));
+   for(let i=0;i<flux.length;i++)if(G.skin[i]){const x=Math.floor(i/N/N),y=Math.floor(i/N)%N,z=i%N;let v=0;for(let c=0;c<8;c++)v+=table[f[((2*x+(c&1))*256+2*y+(c>>1&1))*256+2*z+(c>>2)]];flux[i]=v/8*G.skin[i]*k;}
+  }else for(let i=0;i<f.length;i++){const v=past(f[i],t);g[i]=v>4?4:v<-4?-4:v;if(v>0&&G.skin[i])flux[i]=v*G.skin[i]*k;}
  }else g.fill(-1);
  const spots=allSpots();G.lights=spots;
  const near=G.near,rows=Math.max(1,Math.ceil(spots.length/128)),table=new Float32Array(128*rows*2*4),best=new Map();near.fill(0);
@@ -364,9 +371,9 @@ const start=()=>{
  [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(gl.createVertexArray());
  floats=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const byte=[gl.R8,gl.RED,gl.UNSIGNED_BYTE],half=[gl.R16F,gl.RED,gl.FLOAT],pair=[gl.RG16UI,gl.RG_INTEGER,gl.UNSIGNED_SHORT];
- Object.entries({uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
+ Object.entries({uRising:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
  gl.activeTexture(gl.TEXTURE0+T.uSpots.unit);gl.bindTexture(gl.TEXTURE_2D,T.uSpots.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
- load3("uLand",256,G.land);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);
+ load3("uLand",256,G.land);load3("uRising",256,G.rising);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);
  low={tex:gl.createTexture(),fbo:gl.createFramebuffer()};full={tex:gl.createTexture(),fbo:gl.createFramebuffer()};return true;};
 const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.texImage2D(gl.TEXTURE_2D,0,deep?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,deep?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
@@ -379,6 +386,7 @@ const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
  const c=G.city;gl.uniform2f(U.uSize,b.w,b.h);gl.uniform2f(U.uJitter,...jitter);gl.uniform3fv(U.uEye,eye);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);gl.uniform3fv(U.uFwd,f);
  gl.uniform3fv(U.uTint,tint());gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
  gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,D.towers.length);
+ const u12=1e12;gl.uniform4f(U.uRise,D.rising.steps[0],D.rising.steps[1],D.against.rising*u12,S.source==="rising"?G.threshold*u12:0); // in units a phone's numbers hold
  gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
  gl.uniform1f(U.uShow,(G.show||0)*Math.sqrt(S.bright));gl.uniform1f(U.uLit,S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*1.4);gl.uniform1f(U.uWindows,S.windows?1:0);gl.uniform1f(U.uSeed,jitter[0]*91);
  if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
@@ -410,18 +418,19 @@ const told=()=>{const d=G.depth,rise=S.level*G.rise*S.scale;
  const name=Object.entries(WATER).find(([,v])=>Math.abs(Math.log(S.reach/v[0]))<.03);say("murk-told",`${km(S.reach)}${name?` (${name[0].toLowerCase()})`:""}`);
  for(const b of $("murk-row").children)b.setAttribute("aria-pressed",!!name&&b.textContent===name[0]);for(const b of $("colors").children)b.setAttribute("aria-pressed",b.dataset.color===S.color);
  $("share-box").hidden=S.source==="spots"||S.source==="none";const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
- say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:"");say("bright-told",`${S.bright.toFixed(S.bright<1?2:1)} ×`);say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
+ say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:against()?pct(G.capped?G.glows:S.share):"");
+ say("source-told",{rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);say("bright-told",`${S.bright.toFixed(S.bright<1?2:1)} ×`);say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
  const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
  say("city-told",`${S.city?"Placed by you":"Shore city"}, at ${p} Mpc/h. The ground slopes ${Math.round(c.slope)}° there. ${lo>=0?`It stands ${lo} to ${hi} m above the sea.`:hi<0?`It is ${-hi} to ${-lo} m under water.`:`Its low side is ${-lo} m under water, its high side ${hi} m above.`} ${c.shore===null?"No sea within 6 units.":c.shore<.55?"The sea reaches the towers.":`The nearest water is ${km(c.shore-.5)} from its edge.`}`);
  for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):"off");$("city-lit").setAttribute("aria-pressed",S.windows);scaleTold();};
 const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("bright").value=Math.log10(S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
- light:{source:S.source,share_of_ground:S.source==="spots"||S.source==="none"?null:r(S.share),brightness:r(S.bright,3),color:S.color,hex:COLORS[S.color],own:S.own},
+ light:{source:S.source,share_of_ground:S.source==="spots"||S.source==="none"?null:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),color:S.color,hex:COLORS[S.color],own:S.own},
  city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows},fill:S.fill,
  camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
- S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,0);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.bright=num(l.brightness,.03,32,1);if(COLORS[l.color])S.color=l.color;
+ S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,0);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.bright=num(l.brightness,.03,32,1);if(COLORS[l.color])S.color=l.color;
  S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.fill=num(s.fill,0,1,f.fill);
  const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
@@ -472,8 +481,8 @@ const run=async kept=>{
   const whole=+back.headers.get("content-length")||7e6,reader=back.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;$("wait-bar").value=Math.min(1,got/whole);say("wait-told",`Loading the land, ${(got/1e6).toFixed(1)} MB`);}
   D=JSON.parse(await new Blob(parts).text());say("wait-told","Raising the land");await new Promise(r=>setTimeout(r,30));
   const cube=n=>[n,n,n],real=(q,s)=>{const f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=s[0]+s[1]*q[i];return f;};
-  const [l,p,h,he,sp,w,b,places,level]=await Promise.all([unpack(D.land,Uint8Array,cube(256)),unpack(D.patch.land,Uint8Array,cube(D.patch.grid)),unpack(D.high.data,Uint16Array,cube(N),[0,0,1]),unpack(D.heat.data,Uint8Array,cube(N),[2]),unpack(D.speed.data,Uint8Array,cube(N),[2]),unpack(D.whose,Uint8Array,cube(N)),unpack(D.behind.data,Uint8Array,cube(N)),unpack(D.ground.at,Uint8Array,[1,1,1]),unpack(D.ground.level,Uint8Array,[1,1,1])]);
-  G={land:l,patch:p,phi:real(h,D.high.steps),heat:real(he,D.heat.steps),speed:real(sp,D.speed.steps),whose:w,behind:real(b,D.behind.steps),level,sea:new Float32Array(N**3),seaFar:new Uint8Array(M**3),mark:new Uint8Array(M**3),glow:new Float32Array(N**3),light:new Float32Array(N**3),near:new Uint16Array(2*N**3)};
+  const [l,p,h,he,sp,ri,ve,w,b,places,level]=await Promise.all([unpack(D.land,Uint8Array,cube(256)),unpack(D.patch.land,Uint8Array,cube(D.patch.grid)),unpack(D.high.data,Uint16Array,cube(N),[0,0,1]),unpack(D.heat.data,Uint8Array,cube(N),[2]),unpack(D.speed.data,Uint8Array,cube(N),[2]),unpack(D.rising.data,Uint8Array,cube(256)),unpack(D.vertical.data,Uint8Array,cube(N),[2]),unpack(D.whose,Uint8Array,cube(N)),unpack(D.behind.data,Uint8Array,cube(N)),unpack(D.ground.at,Uint8Array,[1,1,1]),unpack(D.ground.level,Uint8Array,[1,1,1])]);
+  G={land:l,patch:p,phi:real(h,D.high.steps),heat:real(he,D.heat.steps),speed:real(sp,D.speed.steps),rising:ri,vertical:real(ve,D.vertical.steps).map(x=>D.against.vertical*Math.sinh(x)),whose:w,behind:real(b,D.behind.steps),level,sea:new Float32Array(N**3),seaFar:new Uint8Array(M**3),mark:new Uint8Array(M**3),glow:new Float32Array(N**3),light:new Float32Array(N**3),near:new Uint16Array(2*N**3)};
   G.passes=D.passes.map(([i,j,v])=>[i,j,Math.max(v,D.levels[i],D.levels[j])]);
   // pull of gravity (log, m/s²), how much of each cell is open, where the ground's skin is, and how far off the ground is
   G.pull=new Float32Array(N**3);G.open=new Float32Array(N**3);G.skin=new Float32Array(N**3);G.far=new Uint8Array(N**3);const rock=new Uint8Array(N**3),q=G.phi;
@@ -485,6 +494,7 @@ const run=async kept=>{
   G.places=[];for(let i=0;i<places.length;i+=3){let s=[0,1,2].map(k=>(places[i+k]+.5)/256*BOX-HALF);for(let k=0;k<12&&land(s)>0;k++)s=add(s,upAt(s),CELL/8);G.places.push(s);}
   {let s=D.deepest;for(let k=0;k<12&&land(s)>0;k++)s=add(s,upAt(s),CELL/8);G.places.push(s);} // the deepest place, which counts for no area
   const forced=kept&&kept.sea;if(forced)restore(kept);else{let s=null;try{s=JSON.parse(localStorage.getItem("allsides-explorer"));}catch{}restore(s);}
+  try{if(!localStorage.getItem("allsides-rising")){S.source="rising";localStorage.setItem("allsides-rising","shown");}}catch{} // the newest light, shown once also to those with kept settings
   const wished=S.level;S.level=0;fillSeas();measureSeas();G.today=G.volume;G.deepest=G.depth.where;
   let n=0,sum=0;for(let i=0;i<G.sea.length;i+=5)if(G.whose[i]===0&&Math.abs(G.sea[i])<.3&&G.open[i]===1){sum+=8.446e-14/Math.exp(G.pull[i]);n++;}G.rise=sum/n;
   if(wished){S.level=wished;fillSeas();measureSeas();}

@@ -50,8 +50,8 @@ SIZE = (960, 540)
 # Glowing spots: how many over all the ground of the box, and how far each reaches, in Mpc/h
 SPOTS = {"few": (90, 0.10), "middle": (900, 0.18), "many": (9000, 0.30)}
 MIXES = {"mixed": ("few", "middle")}  # kinds of spots together: an equal part of the light and of its usual number of spots for each
-FIELDS = {"gravity_high": ("gravity", 0.95), "gravity_low": ("gravity", 0.05), "hot": ("heat", 0.95), "fast": ("speed", 0.95)}  # ground that glows by itself where a measure is above, or for shares under a half below, what it is on this share of the whole box's ground
-UNITS = {"gravity": "m/s^2", "heat": "K", "speed": "km/s"}
+FIELDS = {"gravity_high": ("gravity", 0.95), "gravity_low": ("gravity", 0.05), "hot": ("heat", 0.95), "fast": ("speed", 0.95), "rising": ("rising", 0.95), "vertical": ("vertical", 0.95)}  # ground that glows by itself where a measure is above, or for shares under a half below, what it is on this share of the whole box's ground
+UNITS = {"gravity": "m/s^2", "heat": "K", "speed": "km/s", "rising": "km/s m/s^2 against gravity", "vertical": "km/s m/s^2 along gravity, up or down"}
 # Water: how far light gets through it before a third is left, in km, red dying out sooner, how much of what is stopped is thrown on rather than swallowed, and how much of the surface's own look shows
 WATER = {"murky": (2.5, 0.2), "deep": (0.7, 0.4), "solid": (0.1, 0.75)}
 STOPPED, THROWN = np.array([1.9, 1.05, 0.9]), [0.25, 0.74, 0.80]
@@ -374,18 +374,18 @@ def aglow(corners: np.ndarray, centres: np.ndarray, reach: float) -> np.ndarray:
 
 
 def past(measure: np.ndarray, corners: np.ndarray, threshold: float, above: bool) -> np.ndarray:
-    """How brightly each corner glows (in cells of `measure`): by how many times the measure there is past the threshold, on a log scale, and not at all short of it.
+    """How brightly each corner glows (in cells of `measure`): by how many times the measure there is past the threshold, on a log scale, and not at all short of it. The threshold is above nothing.
 
     Components
     ----------
     - how: How do gravity, heat or speed decide which ground glows?
     """
     here = map_coordinates(measure, corners.T, order=1, mode="grid-wrap")
-    return np.maximum(np.log(here / threshold) * (1 if above else -1), 0)
+    return np.maximum(np.log(np.maximum(here / threshold, 1e-30)) * (1 if above else -1), 0)
 
 
 def averaged(directory: str, kind: str, box: float, grid: int) -> np.ndarray:
-    """The heat of the gas in K, or the speed of the dark matter in km/s, in each cell of the box.
+    """The heat of the gas in K, or the speed of the dark matter in km/s, or its velocity (three components), in each cell of the box.
 
     Each particle is blurred over the distance to its neighbours, as for the density. Heat is an average by mass. Speed is that of all matter
     in a cell together, against the box: particles that fly past each other cancel out.
@@ -412,8 +412,9 @@ def averaged(directory: str, kind: str, box: float, grid: int) -> np.ndarray:
         for total, much in zip(sums, (*(values * weights[:, None]).T, weights)):
             total += gaussian_filter(np.bincount(flat[these], much[these], grid**3).reshape((grid,) * 3).astype("f4"), 0.5 * 2 ** (step / 2), mode="wrap")
     held = sums[-1] > 1e-4 * sums[-1].mean()
-    found = np.linalg.norm(sums[:-1] / np.maximum(sums[-1], 1e-30), axis=0)
-    return found if held.all() else found[tuple(distance_transform_edt(~held, return_distances=False, return_indices=True))]  # a cell with next to nothing in it is like the nearest one that has some
+    found = sums[:-1] / np.maximum(sums[-1], 1e-30)
+    found = found if kind == "velocity" else np.linalg.norm(found, axis=0)
+    return found if held.all() else found[(..., *distance_transform_edt(~held, return_distances=False, return_indices=True))]  # a cell with next to nothing in it is like the nearest one that has some
 
 
 def still(drops: np.ndarray, field: np.ndarray, box: float, spot: np.ndarray, way: np.ndarray, level: float) -> tuple[np.ndarray, np.ndarray]:
@@ -646,11 +647,17 @@ def main(directory: str, kept: str, out: str, city: str = "0", samples: str = "1
     for name in [name for name in lights.split(",") if name in FIELDS]:
         kind, part = FIELDS[name]
         if kind not in measures:
-            measures[kind] = np.linalg.norm(pull, axis=0) if kind == "gravity" else averaged(directory, kind, box, len(fine))
+            if kind in ("rising", "vertical"):
+                against = b.rising(averaged(directory, "velocity", box, len(fine)), pull)
+                measures |= {"rising": against, "vertical": np.abs(against)}
+            else:
+                measures[kind] = np.linalg.norm(pull, axis=0) if kind == "gravity" else averaged(directory, kind, box, len(fine))
         measure, land_ = measures[kind], np.diff(upto, prepend=0) / upto[-1]
         of_faces, own = map_coordinates(measure, faces_at, order=1, mode="grid-wrap"), map_coordinates(measure, (spot / box * len(fine) - 0.5)[:, None], order=1, mode="grid-wrap")[0]
         ranked = np.argsort(of_faces)
         threshold = of_faces[ranked[np.cumsum(land_[ranked]).searchsorted(part)]]
+        if kind == "rising":
+            threshold = max(threshold, b.least_rise(of_faces))
         patterns[name] = {name: (np.zeros((0, 3)), None, f"glows past {threshold:.3g} {UNITS[kind]}; at the city it is {own:.3g}, more than on {100 * land_[of_faces < own].sum():.0f}% of the ground")}
         glow_at = lambda corners: past(measure, (spot + corners / KM @ way) / box * len(fine) - 0.5, threshold, part > 0.5)
         grounds[name], shares[name] = dict(bodies), {}

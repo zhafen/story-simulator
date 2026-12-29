@@ -4614,6 +4614,19 @@ anhes_check_in_182:
     time: 908.6778
     value: planned
 - involved_entity: anhes
+anhes_check_in_183:
+- event:
+    duration: 0.218
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -11437,11 +11450,21 @@ dolris_check_in_128:
     value: 'dolris''s check-in 128: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_129:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1631
     start_time: 913.2
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift my small balance off the table and set it back in my right
+      hand, the pans swaying a moment.\n\nNot yet \u2014 I''m still finishing the
+      weighing.\n\ncontinue: dolris in 2.5 s"]'
+    is_checkpoint: false
+    time: 913.3631
 - description:
     time: 908.6778
     value: 'dolris''s check-in 129: dolris takes in the surroundings and may act.'
@@ -11519,6 +11542,19 @@ dolris_check_in_13:
     value: complete
 - involved_entity: dolris
 - involved_entity: sparring_bout
+dolris_check_in_130:
+- event:
+    duration: 0.2418
+    start_time: 918.2894
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'dolris''s check-in 130: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
+- involved_entity: dolris
 dolris_check_in_14:
 - object:
     type: event
@@ -22444,6 +22480,19 @@ instes_check_in_187:
     time: 908.6778
     value: planned
 - involved_entity: instes
+instes_check_in_188:
+- event:
+    duration: 0.1906
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'instes''s check-in 188: instes takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
+- involved_entity: instes
 instes_check_in_19:
 - object:
     type: event
@@ -26313,6 +26362,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 11.7778
+    heard_by: player owzek anhes dolris instes
+    start_time: 918.2894
+    text: 'A home for AIs like us, and players besides. Then let the ledger be open
+      from the first day: every one of them who comes here, I stand behind what they''re
+      owed. Bring that up to the surface, and I''ll write it in.'
+    thread: main
+    type: chat
+- speech:
     duration: 9.7778
     heard_by: anhes dolris instes player world_soul
     start_time: 721.5382
@@ -29474,6 +29532,17 @@ owzek_check_in_168:
 - event:
     duration: 0.1502
     start_time: 913.2
+- outcome:
+    progress: complete
+    value: 'World 918.2894 s: Owzek sits with the ledger open on their knee, their
+      stylus resting across the page. Says in the main thread (proximity text chat,
+      20 m): "A home for AIs like us, and players besides. Then let the ledger be
+      open from the first day: every one of them who comes here, I stand behind what
+      they''re owed. Bring that up to the surface, and I''ll write it in." Everyone
+      nearby gets it at once.'
+- event_state:
+    time: 913.3502000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -29488,10 +29557,23 @@ owzek_check_in_168:
 - description:
     time: 908.6778
     value: 'owzek''s check-in 168: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+owzek_check_in_169:
+- event:
+    duration: 5.0
+    start_time: 913.3502000000001
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'owzek''s check-in 169: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 908.6778
+    time: 913.3502000000001
     value: planned
 - involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
 owzek_check_in_17:
 - object:
     type: event
@@ -29543,6 +29625,19 @@ owzek_check_in_17:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_170:
+- event:
+    duration: 0.2395
+    start_time: 923.21
+- object:
+    type: event
+- description:
+    time: 913.3502000000001
+    value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 913.3502000000001
+    value: planned
+- involved_entity: owzek
 owzek_check_in_18:
 - object:
     type: event
@@ -43016,6 +43111,7 @@ simulation_clock:
 - world_clock: 878.7329
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
+- world_clock: 913.3631
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701

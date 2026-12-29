@@ -22406,11 +22406,21 @@ instes_check_in_185:
     value: instes carries on; nothing new reached them.
 - involved_entity: instes
 instes_check_in_186:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2256
     start_time: 908.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I turn in my chair to face the player, the trowel resting flat across
+      my knees.\n\n\"I''d come along, if you want company. I''ve never seen what the
+      ground up there is made of.\""]'
+    is_checkpoint: false
+    time: 908.7405
 - description:
     time: 908.5148999999999
     value: 'instes''s check-in 186: instes takes in the surroundings and may act.'
@@ -29420,6 +29430,13 @@ owzek_check_in_167:
 - event:
     duration: 0.2089
     start_time: 908.5149
+- outcome:
+    progress: complete
+    value: 'World 908.7238 s: Owzek turns in their chair to face the player, hands
+      resting on the closed red ledger, and waits to hear the rest. Nothing is sent.'
+- event_state:
+    time: 908.7238
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -29430,9 +29447,6 @@ owzek_check_in_167:
 - description:
     time: 908.5148999999999
     value: 'owzek''s check-in 167: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 908.5148999999999
-    value: planned
 - involved_entity: owzek
 owzek_check_in_168:
 - event:
@@ -42964,6 +42978,7 @@ simulation_clock:
 - world_clock: 878.5148999999999
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
+- world_clock: 908.7405
 - world_clock: 908.6778
 - world_clock: 896.7269
 - world_clock: 758.5148999999999

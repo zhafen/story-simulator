@@ -27701,6 +27701,13 @@ instes:
     store: 600.0
     time: 522.063
 - speech:
+    duration: 2.2222
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.6897
+    text: Then it's no debt, and I'll eat it as one.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     heard_by: player owzek anhes dolris instes
     start_time: 746.7638
@@ -33305,6 +33312,15 @@ instes_check_in_183:
 - event:
     duration: 0.1748
     start_time: 785.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 785.6897 s: Instes takes a slice, presses her thumb into the crumb,
+      watches it give and hold, and takes a bite: the first at the table to eat. Says
+      in the main thread (proximity text chat, 20 m): "Then it''s no debt, and I''ll
+      eat it as one." Everyone nearby gets it at once.'
+- event_state:
+    time: 785.5148999999999
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -33317,8 +33333,8 @@ instes_check_in_183:
     time: 785.5148999999999
     value: 'instes''s check-in 183: instes takes in the surroundings and may act.'
 - event_state:
-    time: 785.5148999999999
-    value: planned
+    time: 785.6896999999999
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     wake: true
@@ -42950,11 +42966,21 @@ owzek_check_in_162:
     value: complete
 - involved_entity: owzek
 owzek_check_in_163:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.1928
     start_time: 785.5148999999999
 - object:
     type: event
+- pending_resolution:
+    answers: '["I take my slice from the loaf and set it on the table before me. \"The
+      beam has spoken, so the slice is owed to nobody \u2014 I''ll eat it as one.\"\n\ncontinue:
+      owzek"]'
+    is_checkpoint: false
+    time: 785.7076999999999
 - description:
     time: 785.5148999999999
     value: 'owzek''s check-in 163: owzek takes in the surroundings and may act.'
@@ -62062,6 +62088,7 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
 - world_clock: 758.5148999999999
+- world_clock: 785.7076999999999
 - world_clock: 746.4531
 - world_clock: 746.8701
 - world_clock: 758.7507999999999

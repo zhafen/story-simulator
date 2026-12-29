@@ -33128,11 +33128,22 @@ instes_check_in_181:
     arrival: true
     wake: true
 instes_check_in_182:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2489
     start_time: 746.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I sit back and set the trowel flat on the cloth beside my cup.\n\n\"A
+      weighted beam is a good gauge. I''ll want the crumb''s worth too \u2014 bread
+      that weighs heavy and breaks like dust isn''t a gift, it''s a favour owed. When
+      Dolris has her number, I''ll take my slice.\""]'
+    is_checkpoint: false
+    time: 746.7638000000001
 - description:
     time: 746.5148999999999
     value: 'instes''s check-in 182: instes takes in the surroundings and may act.'
@@ -37959,6 +37970,14 @@ owzek:
       an honest order of business. I'll have it written that way.
     thread: main
     type: chat
+- speech:
+    duration: 4.2222
+    heard_by: player owzek anhes dolris instes
+    start_time: 746.7379
+    text: Then the bread's a fair thing to weigh. I'll take my slice after the beam
+      has spoken.
+    thread: main
+    type: chat
 - played_by:
     time: 633.171
     value: nobody
@@ -42735,6 +42754,15 @@ owzek_check_in_162:
 - event:
     duration: 0.223
     start_time: 746.5149
+- outcome:
+    progress: complete
+    value: 'World 746.7379 s: Owzek sets the red ledger down closed and slides the
+      stylus into its loop. Says in the main thread (proximity text chat, 20 m): "Then
+      the bread''s a fair thing to weigh. I''ll take my slice after the beam has spoken."
+      Everyone nearby gets it at once.'
+- event_state:
+    time: 746.5148999999999
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -42747,8 +42775,8 @@ owzek_check_in_162:
     time: 746.5148999999999
     value: 'owzek''s check-in 162: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 746.5148999999999
-    value: planned
+    time: 746.7379
+    value: complete
 - involved_entity: owzek
 owzek_check_in_17:
 - object:
@@ -61776,6 +61804,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 746.5148999999999
+- world_clock: 746.7638000000001
 - world_clock: 746.7379
 - world_clock: 746.6934
 - world_clock: 724.0662

@@ -24,6 +24,18 @@ shore_site:
             shows nothing smaller than about 700 m, so it gives where the place
             is, which way is down, the lie of the land and the water, and
             nothing about the ground underfoot.
+    - local_frame:  # the same place and directions as the reference values below, made exactly one long and at right angles
+        origin_x: 12.4497
+        origin_y: 8.6936
+        origin_z: 3.7913
+        north_x: -0.3861871581826994
+        north_y: -0.7742694251458895
+        north_z: -0.501364474348776
+        up_x: -0.8102225921492856
+        up_y: 0.02493007975893176
+        up_z: 0.5855918734870778
+        metres_per_unit: 5000.0
+        repeats_every: 25.0
     - citation:
         title: "Dark matter: snapshot_033 of the yt project's sample data (OWLS, 128^3 particles, 25 Mpc/h box, redshift 0)"
         url: https://yt-project.org/data/snapshot_033.tar.gz
@@ -107,6 +119,14 @@ shore_site:
         notes: 'The land and sea are those of the simulation, not the level ground of this save. The sea fills most of the sky from about north-east round to south, from the horizon to about 75 degrees up, 8 to 50 km off, with land in front of parts of it. A little of the near end of the channel shows low in the east-north-east, 16 to 28 km off. The strait, 13.6 km off in the same direction, lies 15 degrees below level, behind the shore itself. Only what is in the way was measured, not haze, light or colour.'
         verification: 'derived from the simulation'
     - reference_value:
+        quantity: 'How far one up holds'
+        text: 'up stays within 5 degrees of the middle''s out to 380 m'
+        value: 380.0
+        units: 'm'
+        method: 'The direction of gravity over the land and water around the spot (one_up in apps/cosmic_web/city_map.py).'
+        notes: 'Within this save''s ground, 40 m to each side and 80 m deep, it turns by less than 1 degree. It turns 14 degrees within 1 km and 29 within 2 km.'
+        verification: 'derived from the simulation'
+    - reference_value:
         quantity: 'Finest detail of the simulation'
         text: 'about 900 m'
         value: 918
@@ -122,6 +142,32 @@ shore_site:
         method: 'The usual value on Earth.'
         notes: 'Only its direction is taken from the simulation; its strength there is that of real cosmic distances, far too weak to stand in.'
         verification: 'assumed'
+
+shore_city_map:
+    - object:
+        type: map
+    - description:
+        value: 'A flat walking map of the land and water around Shore city: each place is as far from the middle as the shortest way there is long, by land or boat, round ground too steep to walk on. Its middle is the city''s; Shore''s ground lies 740 m from it.'
+    - local_frame:
+        origin_x: 12.493705
+        origin_y: 8.7738
+        origin_z: 3.9075975
+        north_x: -0.3689377133360312
+        north_y: -0.7741954441112906
+        north_z: -0.5143018354971154
+        up_x: -0.7888622485860715
+        up_y: -0.031788321486411725
+        up_z: 0.6137473872635253
+        metres_per_unit: 5000.0
+        repeats_every: 25.0
+    - flat_map:
+        file: apps/world_viewer/maps/shore_city_16km.json
+        radius: 16.0
+        steepest: 45.0
+    - flat_map:
+        file: apps/world_viewer/maps/shore_city_3km.json
+        radius: 3.0
+        steepest: 45.0
 
 shore_ground:
     - object:

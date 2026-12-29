@@ -523,6 +523,33 @@ shore:
 - description: 'Shore, a place in Allsides, kept as a save of its own: an experiment in how
     building a civilization plays out, starting from empty ground, one person and,
     later, one building. Its name is a working one, after the place.'
+shore_city_map:
+- object:
+    type: map
+- description: 'A flat walking map of the land and water around Shore city: each place
+    is as far from the middle as the shortest way there is long, by land or boat,
+    round ground too steep to walk on. Its middle is the city''s; Shore''s ground
+    lies 740 m from it.'
+- local_frame:
+    metres_per_unit: 5000.0
+    north_x: -0.3689377133360312
+    north_y: -0.7741954441112906
+    north_z: -0.5143018354971154
+    origin_x: 12.493705
+    origin_y: 8.7738
+    origin_z: 3.9075975
+    repeats_every: 25.0
+    up_x: -0.7888622485860715
+    up_y: -0.031788321486411725
+    up_z: 0.6137473872635253
+- flat_map:
+    file: apps/world_viewer/maps/shore_city_16km.json
+    radius: 16.0
+    steepest: 45.0
+- flat_map:
+    file: apps/world_viewer/maps/shore_city_3km.json
+    radius: 3.0
+    steepest: 45.0
 shore_ground:
 - object:
     type: place
@@ -573,6 +600,18 @@ shore_site:
     The simulation shows nothing smaller than about 700 m, so it gives where the place
     is, which way is down, the lie of the land and the water, and nothing about the
     ground underfoot.'
+- local_frame:
+    metres_per_unit: 5000.0
+    north_x: -0.3861871581826994
+    north_y: -0.7742694251458895
+    north_z: -0.501364474348776
+    origin_x: 12.4497
+    origin_y: 8.6936
+    origin_z: 3.7913
+    repeats_every: 25.0
+    up_x: -0.8102225921492856
+    up_y: 0.02493007975893176
+    up_z: 0.5855918734870778
 - citation:
     title: 'Dark matter: snapshot_033 of the yt project''s sample data (OWLS, 128^3
       particles, 25 Mpc/h box, redshift 0)'
@@ -685,6 +724,16 @@ shore_site:
       not haze, light or colour.
     quantity: What can be seen from the shore
     text: the central sea stands up the eastern sky; the strait is out of sight
+    verification: derived from the simulation
+- reference_value:
+    method: The direction of gravity over the land and water around the spot (one_up
+      in apps/cosmic_web/city_map.py).
+    notes: Within this save's ground, 40 m to each side and 80 m deep, it turns by
+      less than 1 degree. It turns 14 degrees within 1 km and 29 within 2 km.
+    quantity: How far one up holds
+    text: up stays within 5 degrees of the middle's out to 380 m
+    units: m
+    value: 380.0
     verification: derived from the simulation
 - reference_value:
     method: The distance over which a simulated particle at the spot would be blurred

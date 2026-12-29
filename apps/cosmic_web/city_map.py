@@ -1,6 +1,7 @@
 """A flat map of the land and water around Shore city, by how far away places are for people who walk and sail.
 
     python apps/cosmic_web/city_map.py LAND.json OUT.png
+    python apps/cosmic_web/city_map.py --viewer LAND.json SAVE_DIR   # the files its flat_map rows name, for the World Viewer
 
 LAND.json is what build_world.py wrote, so the ground, the lowered sea and the glow are the Allsides explorer's. The ground is folded
 and hangs over itself, so a view from above hides much of it. Here each place on the surface, dry ground or the top of the water, is
@@ -16,7 +17,9 @@ Components
 """
 from __future__ import annotations
 
+import base64
 import heapq
+import io
 import json
 import sys
 from collections.abc import Callable
@@ -24,18 +27,35 @@ from math import atan2, pi, sqrt as root
 from pathlib import Path
 
 import numpy as np
+import yaml
 from scipy.ndimage import distance_transform_edt, gaussian_filter1d, map_coordinates, maximum_filter
 from skimage.measure import marching_cubes
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE)]
+sys.path[:0] = [str(HERE), str(HERE.parents[1])]
 import build as b  # noqa: E402
 import build_world as w  # noqa: E402
 import ocean  # noqa: E402
+from story_simulator.local_frame import LocalFrame  # noqa: E402
 
-NORTH, UP = np.array([-0.38618, -0.77427, -0.50137]), np.array([-0.81022, 0.02493, 0.58559])  # y and z at the Shore save, data/shore/scenario.yaml
-SAVE = np.array([12.4497, 8.6936, 3.7913])  # the site of the Shore save
+SHORE = HERE.parents[1] / "data/shore"
 TORN = 5.0  # a piece of surface drawn more than this many times too long lies across a tear
+
+
+def rows_of(save: Path, component: str) -> dict[str, list[dict]]:
+    """The rows of one component type in a save as it is now, by the entity they are on.
+
+    Components
+    ----------
+    - how: How does the flat map read what the world says about its places?
+    - how_parent: city_map.bearings
+    """
+    found = {}
+    for file in sorted((Path(save) / "world").glob("*.yaml")):
+        for who, rows in yaml.safe_load(file.read_text()).items():
+            if mine := [row[component] for row in rows if isinstance(row, dict) and component in row]:
+                found.setdefault(who, []).extend(mine)
+    return found
 
 
 def surface(inside: Callable[[np.ndarray], np.ndarray], middle: np.ndarray, half: float, cell: float) -> tuple[np.ndarray, np.ndarray]:
@@ -256,9 +276,10 @@ def bearings(land: Land, spot: np.ndarray) -> np.ndarray:
     - how: How does the flat map get the same directions as the Shore save?
     - how_parent: city_map.Land
     """
-    up = -land.down(spot[None])[0]
-    axis = np.cross(UP, up)
-    north = NORTH + np.cross(axis, NORTH) + np.cross(axis, np.cross(axis, NORTH)) / (1 + UP @ up)
+    site = LocalFrame.of(rows_of(SHORE, "local_frame")["shore_site"][0])
+    up, old, north = -land.down(spot[None])[0], np.array(site.up), np.array(site.north)
+    axis = np.cross(old, up)
+    north = north + np.cross(axis, north) + np.cross(axis, np.cross(axis, north)) / (1 + old @ up)
     north -= north @ up * up
     north /= np.linalg.norm(north)
     return np.stack([np.cross(north, up), north, up])
@@ -837,7 +858,8 @@ def drawing(path: str, out: str, most: float = MOST) -> dict:
     page.say((500, low - 38), "The nearest 3 km", 44, "Serif-Bold")
     page.place(close.picture(900, 0.1, most, True)[0], (50, low))
     page.rings((50, low), 900, CLOSE, 1, 60, 38)
-    save, middle = close.nearest(SAVE), np.array([500, low + 450])
+    site = np.array(LocalFrame.of(rows_of(SHORE, "local_frame")["shore_site"][0]).origin)
+    save, middle = close.nearest(site), np.array([500, low + 450])
     spot = on_page(close.flat[save][None], CLOSE, 900)[0] + (50, low)
     half = b.FOOTING * b.SCALE / CLOSE * 450 * 0.985
     page.pen.ellipse([*(middle - half), *(middle + half)], outline=RED, width=5)
@@ -845,7 +867,7 @@ def drawing(path: str, out: str, most: float = MOST) -> dict:
     page.say(middle + (-half - 14, 0), "Shore city", 42, "Serif-Bold", "rm")
     page.dot(spot, (40, 60, 70), 11)
     page.say(spot + (24, -20), f"site of the Shore save\n{close.reach[save] * 1000:.0f} m", 38, anchor="lm", align="left")
-    report["save, km"] = [round(float(close.reach[save]), 2), round(float(np.linalg.norm(close.corners[save] - SAVE) * b.SCALE), 2)]
+    report["save, km"] = [round(float(close.reach[save]), 2), round(float(np.linalg.norm(close.corners[save] - site) * b.SCALE), 2)]
 
     x, y = 1000, low - 20
     line = lambda text, down=0: page.say((x + 76, y + 18 + down), text, 36, anchor="lm", halo=0)
@@ -898,5 +920,78 @@ def drawing(path: str, out: str, most: float = MOST) -> dict:
     return report
 
 
+def one_up(land: Land, frame: LocalFrame, wide: float) -> tuple[float, float]:
+    """How far up turns from the middle's within a square scene `wide` metres across, in degrees, and the share of it with ground or water under other ground.
+
+    A spot counts as covered when the way straight down over it, from the scene's own width above to as much below, enters ground or
+    water more than once.
+
+    Components
+    ----------
+    - how: How is it checked that a scene is small enough for a 3/4 view?
+    - how_parent: story_sim_flat_map
+    """
+    line = np.linspace(-wide / 2, wide / 2, 17)
+    drop = np.arange(wide, -wide, -min(wide / 20, 25.0))
+    x, y, z = np.meshgrid(line, line, drop, indexing="ij")
+    axes = np.array([frame.east, frame.north, frame.up])
+    solid = land.inside(np.array(frame.origin) + np.stack([x, y, z], -1).reshape(-1, 3) @ axes / frame.metres_per_unit).reshape(x.shape) > 0
+    enters = solid[..., 0] + (solid[..., 1:] & ~solid[..., :-1]).sum(axis=-1)
+    first = np.where(solid.any(axis=-1), solid.argmax(axis=-1), len(drop) // 2)  # the ground or water one stands on
+    stood = np.array(frame.origin) + np.stack([x[..., 0], y[..., 0], drop[first]], -1).reshape(-1, 3) @ axes / frame.metres_per_unit
+    turned = np.degrees(np.arccos(np.clip(land.down(stood) @ land.down(np.array(frame.origin)[None])[0], -1, 1)))
+    return float(turned.max()), float((enters > 1).mean())
+
+
+def for_viewer(path: str, save: str) -> list[str]:
+    """Draw every map the save's `flat_map` rows name, into the files they name: the picture, names and ways on it, and the page spot of many places.
+
+    Lengths on the page are in km from the middle, x east-like and y north-like; places are in the box's units.
+
+    Components
+    ----------
+    - how: How does the World Viewer get a map that knows where every place is?
+    - how_parent: city_map.drawing
+    """
+    from PIL import Image
+
+    land, written = Land(path), []
+    frames = rows_of(Path(save), "local_frame")
+    for who, rows in rows_of(Path(save), "flat_map").items():
+        middle = np.array(LocalFrame.of(frames[who][0]).origin)
+        assert np.linalg.norm(middle - land.city) < 1e-4, f"{who} is not around the city that {path} was made for"
+        for row in rows:
+            far, most = float(row["radius"]), row.get("steepest")
+            cell = 0.045 * (far / WHOLE) ** 0.62
+            walk = Map(land, far, cell, most)
+            whole = far >= WHOLE
+            colour, _ = walk.picture(2800 if whole else 1800, 1.0 if whole else 0.1, most or 90.0, most is not None)
+            drawn = io.BytesIO()
+            Image.fromarray(colour).save(drawn, "WEBP", quality=88, method=6)
+            used = np.unique(walk.faces[walk.kept])
+            _, some = np.unique(np.floor(walk.corners[used] * b.SCALE / (far / 45)).astype(int), axis=0, return_index=True)
+            some = used[some]
+            strait = walk.nearest(ocean.WATCHED)
+            ways, names = [], []
+            if whole:
+                names = [{"text": "the strait", "at": walk.flat[strait].round(2).tolist(), "dot": True}, *NAMES]
+                for one, _, straight in [(strait, 0, None), *long_ways(walk, Map(land, far, cell, None))]:
+                    ways.append({"line": walk.road(one)[::4].round(2).tolist(), "km": round(float(walk.reach[one]), 1), "over": straight and round(straight, 1)})
+            told_ = {"radius": far, "edge": 0.985, "city": round(b.FOOTING * b.SCALE, 3), "names": names, "ways": ways, "image": "data:image/webp;base64," + base64.b64encode(drawn.getvalue()).decode(),
+                     "places": walk.corners[some].round(4).tolist(), "page": walk.flat[some].round(3).tolist()}
+            out = HERE.parents[1] / row["file"]
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(told_, separators=(",", ":")) + "\n")
+            written.append(f"{out} {out.stat().st_size // 1024} KB, {len(some)} places, picture {drawn.tell() // 1024} KB")
+    return written
+
+
+NAMES = [{"text": "the channel that\nleaves the box", "at": [-2.6, 10.4], "sea": True}, {"text": "the central sea", "at": [-1.7, -10.6], "sea": True},
+         {"text": "too steep to walk", "at": [5.4, -3.0], "soft": True}, {"text": "too steep to walk", "at": [-10.4, -0.8], "soft": True}]  # where there is room for them on the walking map
+
+
 if __name__ == "__main__":
-    print(json.dumps(drawing(*sys.argv[1:3]), indent=1))
+    if sys.argv[1] == "--viewer":
+        print("\n".join(for_viewer(*sys.argv[2:4])))
+    else:
+        print(json.dumps(drawing(*sys.argv[1:3]), indent=1))

@@ -40,6 +40,9 @@ then run `scripts/playthrough/up.sh`. The worlds are rebuilt from the committed 
 - Undecided, for the user: the settler's name (suggested: the settler's own AI rates a drawn batch) and look; what the
   settler knows of the world's origin. Don't tell the settler, or invent, what isn't in the world.
 - It stands at the official Shore city: on the shoreline 740 m from the city's middle, at (12.4497, 8.6936, 3.7913) Mpc/h.
+- `shore_site`'s `local_frame` row says where Shore's metres lie in the whole box (`story_simulator/local_frame.py` turns places
+  both ways). Up holds within 5 degrees out to 380 m from the spot: a scene larger than that needs a middle of its own.
+- The viewer's Map tab is the walking map the user picked, with ground over 45 degrees as cliffs; it marks where the player is.
 
 ## How the user likes it
 

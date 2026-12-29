@@ -857,14 +857,18 @@ story_sim_flat_map:
     - how: How is the land around a city shown on a flat page?
     - how_parent: story_sim_look_explorers
     - source_file: tests/test_city_map.py
+    - source_file: apps/world_viewer/maps
 
 story_sim_flat_map_walk:
     - description: >
           The user's idea: ground steeper than some angle to gravity isn't laid flat but can't be crossed. Each place is as far from the middle
           as the shortest way there, over gentler ground and water, is long. Directions are then fitted so that neighbours stay neighbours.
-          Cliffs are gaps, with strokes from their top to their foot. The angle is 45 degrees, as a first try.
+          Cliffs are gaps, with strokes from their top to their foot. The angle is 45 degrees.
     - solution:
           value: story_sim_flat_map
+          selected: true
+          date: '2026-12-29'
+          note: Picked by the user, with 45 degrees. It is the Map tab of Shore's World Viewer.
     - pro: Cliffs and the ways round them show, and lengths of ways from the city are true.
     - pro: Areas and shapes hardly change, within 12% and about 10 degrees out to 16 km, as most of what is folded is too steep to walk on.
     - con: Directions are only close, half of them within 3 degrees and nine in ten within 11 degrees out to 5 km.
@@ -1175,7 +1179,8 @@ story_sim_shore_scenario:
     - description: >
           A place in Allsides kept as a save of its own, the experiment in how building a civilization plays out: empty ground at a
           sea's edge in the cosmic web, below the middle of Shore city, and one stand-in person. What is taken from the simulation and what is only
-          assumed is on its shore_site entity.
+          assumed is on its shore_site entity, with where its metres lie in the box (local_frame). One up holds there out to 380 m, so its
+          80 m of ground suit a 3/4 view. The flat map around it is on shore_city_map.
     - source_file: data/shore
     - how: How does a save begin from bare ground, to see a civilization grow?
     - how_parent: story_sim_allsides_saves

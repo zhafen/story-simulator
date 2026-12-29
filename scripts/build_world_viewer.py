@@ -62,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from character_pictures import picture_views, webp_uri  # noqa: E402
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
+from viewer_map import TAB, maps  # noqa: E402
 from world_viewer_debug import debug_view  # noqa: E402
 from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log, without_offense  # noqa: E402
 
@@ -1096,7 +1097,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     items.sort(key=lambda i: i["name"])
     used = {t for rs in kept.values() for r in rs for t in r}
     followed = "player" if "player" in world else min(bodies & placed.keys(), default=None)  # whom the scene keeps in the middle
-    return {**{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items, "pics": plan.pics,
+    around = maps(kept, settings(save_dir).get("map"), moves(kept.get(followed, []), now))
+    return {**({"maps": around} if around else {}), **{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items, "pics": plan.pics,
             "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,
             "energy": energy_rows(kept), "equipment": equipment_rows(kept),
             "definitions": {t: d for t, d in component_definitions(DEFINITIONS).items() if t in used}, **timeline(save_dir, world, items0, enc, ref)}
@@ -1222,8 +1224,10 @@ def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dic
     page = build(Path(save_dir), art or {}, Path(towers) if towers else None, ppm, angle)
     data = json.dumps(page, separators=(",", ":")).replace("</", "<\\/")
     tmp = out.with_name(f".{out.name}.tmp")
+    # The Map tab's code goes only into pages that have a map.
     template = TEMPLATE.read_text().replace("<h1>Relere</h1>", f"<h1>{html.escape(page['title'])}</h1>", 1)
-    tmp.write_text(template.replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*DATA*/null", data))
+    tab = TAB.read_text() if page.get("maps") else ""
+    tmp.write_text(template.replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*MAP_TAB*/\n", tab, 1).replace("/*DATA*/null", data))
     tmp.replace(out)
     rows = len(json.loads(gzip.decompress(base64.b64decode(page["log"]))))
     return {"world_time": max(page["keys"], default=0.0), "rows": rows, "bytes": out.stat().st_size}

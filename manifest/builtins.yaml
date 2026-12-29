@@ -320,6 +320,76 @@ picture:
             time_dimension: true
             units: seconds
 
+local_frame:
+    - description: >
+        Where this place's own coordinates sit in the larger place it is part
+        of. Its own are metres from its middle: x east-like, y north-like, z
+        up against gravity there. Only the middle, north, up and the scale are
+        kept: x is north crossed with up. A world's positions stay in its own
+        metres; story_simulator/local_frame.py turns them to the larger
+        place's coordinates and back.
+    - component_type
+    - field:
+        origin_x:
+            description: The middle in the larger place, along its x.
+            type: float
+        origin_y:
+            description: The middle in the larger place, along its y.
+            type: float
+        origin_z:
+            description: The middle in the larger place, along its z.
+            type: float
+        north_x:
+            description: How far the direction of y, one long, goes along the larger place's x.
+            type: float
+        north_y:
+            description: How far the direction of y, one long, goes along the larger place's y.
+            type: float
+        north_z:
+            description: How far the direction of y, one long, goes along the larger place's z.
+            type: float
+        up_x:
+            description: How far the direction of z, one long, goes along the larger place's x.
+            type: float
+        up_y:
+            description: How far the direction of z, one long, goes along the larger place's y.
+            type: float
+        up_z:
+            description: How far the direction of z, one long, goes along the larger place's z.
+            type: float
+        metres_per_unit:
+            description: How many of this place's metres one unit of the
+                larger place is.
+            type: float
+        repeats_every:
+            description: The width after which the larger place repeats, in
+                its units. Empty if it doesn't.
+            type: float
+            nullable: true
+
+flat_map:
+    - description: >
+        A drawn flat map around a middle, which is the entity's own
+        `local_frame` origin; north on the page is that frame's. An entity
+        carries one row per map, e.g. one of the whole and one closer. The
+        file holds the drawing and which spot on the page each place has.
+    - component_type
+    - field:
+        file:
+            description: The file's path from the repository's root.
+            type: str
+        radius:
+            description: How far the map reaches from its middle, by the way
+                people travel.
+            type: float
+            units: km
+        steepest:
+            description: The steepest ground people cross, from level. Steeper
+                ground is a cliff that ways go round. Empty if all is crossed.
+            type: float
+            nullable: true
+            units: degrees
+
 physics_components:
     position:
         - description: Component containing the position of an entity.

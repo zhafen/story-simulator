@@ -90,7 +90,8 @@ class Ridge:
     city = np.zeros(3)
 
     def __init__(self):
-        self.way = np.stack([np.cross(c.NORTH, c.UP), c.NORTH, c.UP])
+        site = c.LocalFrame.of(c.rows_of(c.SHORE, "local_frame")["shore_site"][0])
+        self.way = np.array([site.east, site.north, site.up])
 
     def ground(self, places):
         x, y, z = (places @ self.way.T).T
@@ -123,3 +124,22 @@ def test_nothing_too_steep_is_crossed_and_each_place_is_drawn_once():
     assert np.allclose(line[[0, -1]], [walk.flat[beyond], [0, 0]])
     edges, rise = c.beyond(land, walk.corners, walk.faces, walk.open, walk.there)
     assert np.median(rise[np.unique(edges)]) == pytest.approx(0.3 * c.b.SCALE, rel=0.4)  # as high as the ridge
+
+
+def test_a_scene_is_checked_for_one_up_and_nothing_overhead():
+    class Ball:  # ground in a ball around nothing, 5 km across a unit, with a lid over its top
+        inside = staticmethod(lambda p: np.maximum(1 - np.linalg.norm(p, axis=1), 0.01 - np.abs(np.linalg.norm(p, axis=1) - 1.1) - (np.abs(p[:, 0]) > 0.03)))
+        down = staticmethod(lambda p: -p / np.linalg.norm(p, axis=1, keepdims=True))
+
+    frame = c.LocalFrame((0, 0, 1), (0, 1, 0), (0, 0, 1), 5000)
+    turned, covered = c.one_up(Ball, frame, 200)
+    assert turned == pytest.approx(np.degrees(np.sqrt(2) * 100 / 5000), rel=0.02) and covered == 0  # the lid is higher than the scene is wide
+    turned, covered = c.one_up(Ball, frame, 1000)
+    assert turned > 5 and 0 < covered < 1
+
+
+def test_the_maps_named_for_shore_are_there_and_around_the_city():
+    site, around = (c.LocalFrame.of(c.rows_of(c.SHORE, "local_frame")[who][0]) for who in ("shore_site", "shore_city_map"))
+    assert np.linalg.norm(site.inward(around.origin)) == pytest.approx(740, abs=2)
+    for row in c.rows_of(c.SHORE, "flat_map")["shore_city_map"]:
+        assert (c.HERE.parents[1] / row["file"]).is_file()

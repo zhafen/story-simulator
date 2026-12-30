@@ -26,15 +26,9 @@ a god's secret number) come only from `configure`, are held in this
 process's memory, and go into that god's own prompt alone: nothing here
 writes them to the registry, so they become known only if the god says them.
 
-A god's model is not called at every check-in, only when something new
-has reached it since its last choice (`news`: speech it hears, a contact,
-a character coming into or leaving sight, an event involving it ending,
-e.g. arriving at a walk's destination), or at a wake check-in it or the
-plan step asked for with `continue: <who> [in N s]` (`wants_call`).
-Otherwise `choose` returns `CARRIES_ON` and the god carries on with what it
-was doing. Where it last chose, and who was in sight then, is kept on its
-check-ins as `check_in_attention` rows, in the registry, so a server
-restart forgets nothing.
+When a character has a turn is Concordia's business
+(`story_simulator.turns`): whenever something new reaches it, or when it
+or the plan step asked with `continue: <who> [in N s]`.
 
 Components
 ----------
@@ -410,83 +404,6 @@ def _addressed(registrar, lines: list[tuple[float, dict]], types: dict, position
     return found
 
 
-def _calls_for(row: dict, types: dict) -> bool:
-    """Whether speech `row` asks its hearers for an answer even mid-exchange.
-
-    Yes for a line from the player, a shout, a whisper (only its
-    recipients hear one), a line addressing everyone, and a question or
-    request (a '?' or 'please'). Naming a god counts only on a speaker's
-    first line to it (see `_waking_speech`): two gods using each other's
-    names would otherwise never stop.
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    text = str(row.get("text") or "")
-    return (
-        types.get(row["alias"]) == "player"
-        or _speech_type(row) in ("shout", "whisper")
-        or _EVERYONE.search(text) is not None
-        or "?" in text
-        or re.search(r"\bplease\b", text, re.IGNORECASE) is not None
-    )
-
-
-def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, Spoken]] | None = None) -> list[dict]:
-    """The speech rows from others `who` hears that wake it (are news).
-
-    Any line `who` hears can, whoever it names: who answers is each one's own
-    choice, and only a whisper is private (`_hears`).
-    A line does not wake `who` in an exchange it has already answered:
-    when `who` has spoken, in the same thread (or, unthreaded, to the
-    same speaker), since the last line there that woke it and before
-    this line began (two lines at the same instant answer neither) -- unless the
-    line calls for its answer anyway (`_calls_for`), or names `who` when no
-    line of that speaker's woke it in the last SPEECH_WINDOW_S. Worked out from the
-    speech log alone, oldest first, so it needs no state of its own. Each
-    row returned has its `at`, when the line reached its hearers.
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
-    timed = sorted(
-        ((float(r["start_time"]), {**r, "text": s.text, "at": float(r["start_time"])})
-         for r, s in (_spoken_rows(registrar) if said is None else said)),
-        key=lambda x: x[0],
-    )
-
-    def exchange(row: dict, speaker: str) -> tuple:
-        thread = row.get("thread")
-        return ("thread", str(thread)) if thread else ("speaker", speaker)
-
-    spoke: dict[tuple, list[float]] = {}  # exchange -> when `who` spoke in it
-    last_woke: dict[tuple, float] = {}  # exchange -> the last line there that woke `who`
-    woken_by: dict[str, float] = {}  # speaker -> their last line that woke `who`
-    named = _name_in(who)
-    waking = []
-    for t, row in timed:
-        if row["alias"] == who:
-            # Unthreaded with no heard_by: it answers whoever was near, so any speaker.
-            listeners = [a for a in str(row.get("heard_by") or "").split() if a != who] or ["*"]
-            for key in {exchange(row, a) for a in listeners}:
-                spoke.setdefault(key, []).append(t)
-            continue
-        if not _hears(row, who, positions):
-            continue
-        key = exchange(row, row["alias"])
-        mine = spoke.get(key, []) + ([] if row.get("thread") else spoke.get(("speaker", "*"), []))
-        since = last_woke.get(key, -math.inf)
-        answered = any(since < spoke_at < t for spoke_at in mine)
-        first = t - woken_by.get(row["alias"], -math.inf) > SPEECH_WINDOW_S
-        if not answered or _calls_for(row, types) or (first and named.search(row["text"])):
-            last_woke[key] = woken_by[row["alias"]] = t
-            waking.append(row)
-    return waking
-
-
 def _story_so_far(registrar, now: float) -> list[str]:
     """The world's scene-level events (not check-ins) begun before `now`, in order.
 
@@ -524,19 +441,6 @@ def _in_sight(registrar, who: str, positions: dict) -> list[str]:
         other for other, pos in positions.items()
         if other != who and other not in ignored and types.get(other) in _CHARACTER_TYPES and math.dist(here, pos) <= SIGHT_RANGE_M
     )
-
-
-def _contacts(registrar, who: str, since: float, now: float, inclusive: bool) -> list[dict]:
-    """`who`'s collision rows from `since` up to `now` (`now` itself only if `inclusive`).
-
-    Components
-    ----------
-    - how: How is what a god perceives built from the registry?
-    """
-    return [
-        r for r in _rows(registrar, "collision", who, current=False)
-        if r.get("time") is not None and since <= float(r["time"]) and (float(r["time"]) <= now if inclusive else float(r["time"]) < now)
-    ]
 
 
 # How many of its own latest lines a character is shown. Shown six, Anhes named the same
@@ -740,17 +644,9 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
     )
 
 
-# `choose`'s answer when a model-driven character's model is not called: nothing new
-# has reached them, so they carry on with what they were doing.
-CARRIES_ON = "(nothing new has reached them: they carry on with what they were doing)"
-
-# A backstop to chatter between gods: at most this many model calls woken only by other
-# gods' speech between player check-ins; past it, such a check-in gets `CAPPED`, no call.
+# A backstop to chatter between gods: at most this many turns woken only by other
+# gods' speech between player check-ins; past it their talk gives no more turns.
 MAX_GOD_WAKES_PER_ADVANCE = 8
-CAPPED = (
-    "(woken only by other gods' speech, past the cap of god-speech wakes between player "
-    "check-ins: no model call; they carry on with what they were doing)"
-)
 
 _TERMINAL_STATES = ("complete", "interrupted")
 
@@ -760,7 +656,7 @@ def _event_ends(registrar) -> dict[str, tuple[float, float]]:
 
     Components
     ----------
-    - how: When is a god's model called?
+    - how: How are turns given for talk alone counted?
     """
     ends = {}
     for row in _rows(registrar, "event"):
@@ -775,181 +671,12 @@ def _attention(registrar) -> dict[str, dict]:
 
     Components
     ----------
-    - how: When is a god's model called?
+    - how: How are turns given for talk alone counted?
     """
     merged: dict[str, dict] = {}
     for row in _rows(registrar, "check_in_attention", current=False):
         merged.setdefault(row["alias"], {}).update({k: v for k, v in row.items() if k != "alias"})
     return merged
-
-
-def last_choice(
-    registrar, who: str, exclude: str | None = None, include_seen: bool = True
-) -> tuple[float, set[str]] | None:
-    """When `who` last took in what had reached it, and who was in sight then; None if never.
-
-    The latest end time among `who`'s check-ins marked `chose` (other than
-    `exclude`), or, if `include_seen`, marked `seen` (a check-in that
-    carried on with no call still took in its input), read from the
-    registry, so it survives a server restart.
-    A check-in's `heard_through` (speech stamped past its end that it was
-    scheduled for) counts as its end, so that speech isn't news twice.
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    ends = _event_ends(registrar)
-    best = None
-    for alias, row in _attention(registrar).items():
-        if alias == exclude or not (row.get("chose") or (include_seen and row.get("seen"))) or alias not in ends:
-            continue
-        if not alias.startswith(f"{who}_check_in_"):
-            continue
-        end = max(ends[alias][1], float(row.get("heard_through") or -math.inf))
-        if best is None or end > best[0]:
-            best = (end, set(str(row.get("in_sight") or "").split()))
-    return best
-
-
-def news(
-    registrar, who: str, now: float, exclude: str | None = None, inclusive: bool = False,
-    first: bool = True, said: list[tuple[dict, Spoken]] | None = None,
-) -> list[str]:
-    """What has newly reached `who` since its last choice, up to `now`: [] if nothing.
-
-    Counts speech from others that wakes it (`_waking_speech`: not a
-    plain line in an exchange it has already answered), contacts (collision rows), a
-    character coming into or leaving sight, and a non-check-in event
-    involving it ending (its own action finishing, e.g. a walk's arrival).
-    `now` itself counts only if `inclusive`: a check-in at `now` can't see
-    what started at that same instant, but code sweeping after an event
-    resolves at `now` must notice it. Speech counts from when it
-    is sent. Never chosen yet (no
-    check_in_attention row): ["first check-in"] if `first`, else what
-    reached it since its latest check-in ended (sight changes need a
-    choice to compare with, so they don't count). An enemy hears nothing:
-    for it, what it sees (`enemy.seen_news`) counts in place of speech.
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    last = last_choice(registrar, who, exclude)
-    ends = _event_ends(registrar)
-    if last is None:
-        if first:
-            return ["first check-in"]
-        mine = [
-            end for alias, (_, end) in ends.items()
-            if alias.startswith(f"{who}_check_in_") and alias != exclude and end <= now
-        ]
-        since, seen_then = max(mine, default=-math.inf), None
-    else:
-        since, seen_then = last
-
-    def within(t: float, upto: float = now) -> bool:
-        return since <= t and (t <= upto if inclusive else t < upto)
-
-    from story_simulator import enemy
-
-    positions = _positions(registrar)
-    found = enemy.seen_news(registrar, who, within) if enemy.is_enemy(registrar, who) else [
-        f"{row['alias']} said something"
-        for row in _waking_speech(registrar, who, positions, said)
-        if within(row["at"])
-    ]
-    found += [f"contact with {r.get('other', '?')}" for r in _contacts(registrar, who, since, now, inclusive)]
-    if seen_then is not None:
-        seen_now = set(_in_sight(registrar, who, positions))
-        found += [f"{c} came into sight" for c in sorted(seen_now - seen_then)]
-        found += [f"{c} left sight" for c in sorted(seen_then - seen_now)]
-    states = {r["alias"]: r.get("value") for r in _rows(registrar, "event_state")}
-    involved = {r["alias"] for r in _rows(registrar, "involved_entity", current=False) if r.get("value") == who}
-    found += [
-        f"{event} ended"
-        for event in sorted(involved)
-        if "_check_in_" not in event and states.get(event) != "interrupted"
-        and event in ends and within(ends[event][1])
-    ]
-    return found
-
-
-def next_heard(registrar, who: str, now: float, said: list[tuple[dict, Spoken]] | None = None) -> float | None:
-    """When the first line sent after `now` that will wake `who` is sent; None if there is none (never, for an enemy).
-
-    Components
-    ----------
-    - how: How is a line recorded ahead of the moment foreseen?
-    """
-    if _object_type(registrar, who) == "enemy":
-        return None
-    times = (row["at"] for row in _waking_speech(registrar, who, _positions(registrar), said))
-    return min((t for t in times if t > now), default=None)
-
-
-def _call_reasons(registrar, who: str, alias: str, now: float) -> list[str]:
-    """Why `who`'s model is called at its check-in `alias` (at `now`): [] if it isn't.
-
-    "replay" if it was already called there (a replayed turn); "wake" if
-    `alias` is a long action's end (`arrival`, always) or a wake check-in
-    (asked for) with no choice of `who`'s since it was scheduled; and
-    whatever is new (`news`).
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    mine = _attention(registrar).get(alias, {})
-    if mine.get("chose"):
-        return ["replay"]
-    reasons = []
-    if mine.get("arrival"):
-        reasons.append("wake")
-    elif mine.get("wake"):
-        start = _event_ends(registrar).get(alias, (now, now))[0]
-        last = last_choice(registrar, who, exclude=alias, include_seen=False)
-        if last is None or last[0] <= start:
-            reasons.append("wake")
-    return reasons + news(registrar, who, now, exclude=alias)
-
-
-def wants_call(registrar, who: str, alias: str, now: float) -> bool:
-    """Whether `who`'s model is called at its check-in `alias` (at `now`).
-
-    Yes if it was already called there (a replayed turn), if `alias` is a
-    wake check-in (asked for) with no choice of `who`'s since it was
-    scheduled, or if something new has reached `who` (`news`).
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    return bool(_call_reasons(registrar, who, alias, now))
-
-
-def _speech_only(registrar, alias: str, reasons: list[str]) -> bool:
-    """Whether `reasons` are only other gods' speech (no player, contact, sight, arrival or continue).
-
-    A wake check-in counts as speech only when the news sweep made it for
-    speech alone (its `woken_by_speech` row).
-
-    Components
-    ----------
-    - how: When is a god's model called?
-    """
-    if not reasons or "replay" in reasons:
-        return False
-    if "wake" in reasons and not _attention(registrar).get(alias, {}).get("woken_by_speech"):
-        return False
-    types = {r["alias"]: r.get("type") for r in _rows(registrar, "object")}
-    for reason in reasons:
-        if reason == "wake":
-            continue
-        speaker = reason[: -len(" said something")] if reason.endswith(" said something") else None
-        if speaker is None or types.get(speaker) == "player":
-            return False
-    return True
 
 
 def god_speech_wakes(registrar, now: float) -> int:
@@ -960,7 +687,7 @@ def god_speech_wakes(registrar, now: float) -> int:
 
     Components
     ----------
-    - how: When is a god's model called?
+    - how: How are turns given for talk alone counted?
     """
     ends = _event_ends(registrar)
     states = {r["alias"]: r.get("value") for r in _rows(registrar, "event_state")}
@@ -980,39 +707,54 @@ def _write(registrar, yaml_text: str) -> None:
 
     Components
     ----------
-    - how: When is a god's model called?
+    - how: How are turns given for talk alone counted?
     """
     from emc2p.mcp_server import SOURCE_KEY
 
     registrar.update(yaml_strings={SOURCE_KEY: yaml_text})
 
 
+def _turn_note(who: str, turn) -> str:
+    """What `turn` (`story_simulator.turns.Turn`) tells its character: a turn asked for that this one replaced; "" if none.
+
+    Components
+    ----------
+    - how: How does a character learn that a turn asked for is lost?
+    """
+    if turn is None or turn.instead_of is None or (left := turn.instead_of - turn.expiry) <= 0:
+        return ""
+    return (
+        f"(The turn {who} had asked for at {turn.instead_of:g} s is replaced by this one; if it is still needed, e.g. to "
+        f"arrive somewhere, 'continue: {who} in {left:.2f} s' asks for it again.) "
+    )
+
+
 @timed("step")
 async def choose(
-    registrar, session, who: str, alias: str, now: float, replay: TurnReplay, write=None
+    registrar, session, who: str, alias: str, now: float, replay: TurnReplay, write=None, turn=None
 ) -> str | None:
     """`who`'s own choice at check-in `alias`, or None if the world soul decides for them.
 
     The player pauses for input ("human"); a model-driven character
-    answers through "keyed_subagent" (its own model, no tools) only when
-    `wants_call` says so -- otherwise it returns `CARRIES_ON` without any
-    call -- and, when woken only by other gods' speech, only while fewer
-    than MAX_GOD_WAKES_PER_ADVANCE such calls were made since the latest
-    player check-in (`god_speech_wakes`); past that it returns `CAPPED`.
-    Either no-call answer marks `alias` `seen`, so its input is taken in. Before the call it marks `alias` `chose` (with who is in sight),
-    through `write` (a yaml-text writer; plain registrar.update by
-    default). Either answer is banked in `replay` like any judgment call.
+    answers through "keyed_subagent" (its own model, no tools). Before
+    the call `alias` is marked `chose` through `write` (a yaml-text
+    writer; plain registrar.update by default). Either answer is banked
+    in `replay` like any judgment call. `turn`
+    (`story_simulator.turns.Turn`) says why they have a turn now.
 
     Components
     ----------
     - how: How does a character's own choice reach the world soul?
     """
+    reasons = "; ".join(turn.reasons) if turn else ""
+    Span.current().note(why=reasons or None)
     if _object_type(registrar, who) == "player":
         until = speaking_until(registrar, who, now)
         still = "" if until is None else f"({who} is still speaking until {until:g} s: no new line before then.) "
+        why = f"(New: {reasons}.) " if reasons else ""
         request = JudgmentRequest(
             prompt=(
-                f"{who}'s check-in at world time {now:g} s: what does {who} do or say now? {still}"
+                f"{who}'s check-in at world time {now:g} s: what does {who} do or say now? {why}{still}{_turn_note(who, turn)}"
                 "Answer with their own choice only; the resolve step that follows records "
                 "what comes of it."
             ),
@@ -1024,23 +766,14 @@ async def choose(
     if chose and replay.call_index < len(replay.answers):
         return await replay.resolve(JudgmentRequest(prompt="", character=who), responder="keyed_subagent", session=session)
     if chose or who in model_characters(session, registrar):
-        writer = write or (lambda text: _write(registrar, text))
-        reasons = _call_reasons(registrar, who, alias, now)
-        Span.current().note(why="; ".join(reasons))
-        speech_only = _speech_only(registrar, alias, reasons)
-        if not reasons or (speech_only and god_speech_wakes(registrar, now) >= MAX_GOD_WAKES_PER_ADVANCE):
-            # No call, but what reached it is taken in: it won't wake it again.
-            sight = " ".join(_in_sight(registrar, who, _positions(registrar)))
-            writer(f"{alias}:\n    - check_in_attention:\n        seen: true\n        in_sight: '{sight}'\n")
-            return CAPPED if reasons else CARRIES_ON
         if not chose:
-            sight = " ".join(_in_sight(registrar, who, _positions(registrar)))
-            writer(
-                f"{alias}:\n    - check_in_attention:\n        chose: true\n        in_sight: '{sight}'\n"
-                f"        speech_only: {str(speech_only).lower()}\n"
+            speech_only = str(bool(turn and turn.speech_only)).lower()
+            (write or (lambda text: _write(registrar, text)))(
+                f"{alias}:\n    - check_in_attention:\n        chose: true\n        speech_only: {speech_only}\n"
             )
-        request = JudgmentRequest(
-            prompt=build_prompt(registrar, session, who, alias, now), origin="choose_action", character=who
-        )
-        return await replay.resolve(request, responder="keyed_subagent", session=session)
+        prompt = build_prompt(registrar, session, who, alias, now)
+        if note := _turn_note(who, turn):
+            prompt += "\n\n" + note.strip()
+        return await replay.resolve(
+            JudgmentRequest(prompt=prompt, origin="choose_action", character=who), responder="keyed_subagent", session=session)
     return None

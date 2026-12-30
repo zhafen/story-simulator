@@ -86,10 +86,7 @@ def quiet_rows(registrar, alias: str, choice: str) -> tuple[dict, str] | None:
 
     The outcome, the state, and the message if there is one: sent when the
     check-in ends, or as soon as its speaker is free. A message meant for
-    the player, or for everyone, is left to the host. Waiting check-ins of
-    the same character that this choice replaces are interrupted: all of
-    them if it asks for its own next one, else all but the newest; none
-    while an action of theirs is still running.
+    the player, or for everyone, is left to the host.
 
     Components
     ----------
@@ -124,27 +121,21 @@ def quiet_rows(registrar, alias: str, choice: str) -> tuple[dict, str] | None:
             else f' Still busy with the last message until {free:g} s, so the next goes out then: "{line}"'
         )
     settled = {alias: [{"outcome": {"progress": "complete", "value": value}}, {"event_state": {"value": "complete"}}], **rows}
-    for old in _replaced(registrar, who, alias, choice, ends, now):
-        settled[old] = [{"event_state": {"value": "interrupted"}}]
     return settled, f"{now} {who}: {quiet.act}" + (f' "{line}"' if line else "")
 
 
-def _replaced(registrar, who: str, alias: str, choice: str, ends: dict, now: float) -> list[str]:
-    """`who`'s other waiting check-ins that `choice`, made at `alias`, makes redundant.
+def _asked_again(registrar, alias: str) -> str:
+    """The plan for check-in `alias`, where nothing happened: the turn it replaced, if one was asked for, is still wanted.
 
     Components
     ----------
-    - how: What does the record of a turn in which nothing happens hold?
+    - how: How does somebody interrupted on the way still get told of arriving?
     """
-    states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
-    open_ = [a for a in ends if a != alias and states.get(a) not in character._TERMINAL_STATES]
-    if any(a.startswith(f"{who}_") and "_check_in_" not in a and ends[a][1] > now for a in open_):
-        return []
-    waiting = sorted(
-        (int(m["index"]), a) for a in open_ if (m := core._CHECK_IN_ALIAS.match(a)) and m["who"] == who
-    )
-    keep = 0 if who in core.continue_requests(choice) else 1
-    return [a for _, a in waiting[: len(waiting) - keep]]
+    who, now = core._CHECK_IN_ALIAS.match(alias)["who"], core._next_time_stamp(registrar)
+    asked = character._attention(registrar).get(alias, {}).get("instead_of")
+    if asked is None or float(asked) <= now:
+        return "Nothing else follows."
+    return f"Nothing else follows.\ncontinue: {who} in {float(asked) - now:.4f} s"
 
 
 async def play_on(session, result: dict, most: int = 6) -> tuple[dict, list[str]]:
@@ -169,5 +160,5 @@ async def play_on(session, result: dict, most: int = 6) -> tuple[dict, list[str]
         with Span("step", "settled_by_rule", save_dir=core.registrar_sessions.export_dir(session), event=alias):  # so the log tells it from the host's
             core.registrar_sessions.update_registry(session, yaml.safe_dump(settled[0], sort_keys=False, allow_unicode=True))
         told.append(settled[1])
-        result = await core.advance_simulation(session, alias, "resolved; rows written.", ["Nothing else follows."])
+        result = await core.advance_simulation(session, alias, "resolved; rows written.", [_asked_again(registrar, alias)])
     return result, told

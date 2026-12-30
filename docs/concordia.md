@@ -39,10 +39,23 @@ embedders are not used: a prompt is built from the registry every time.
 - **Next turn** (an `InterruptNextActing`) says "done" when nothing is left,
   where the engine would raise an error.
 - **Choice** (an act component): `character.choose`, one for everyone.
-- **Settling** (the resolution component). Concordia's own needs a memory,
-  always sets a timer and cuts a reply at another's name; this one asks the
-  host to resolve and plan, turns `continue:` lines into timers, and turns the
-  rows written into events.
+- **Settling** (the resolution component), in place of `InterruptResolution`.
+  It asks the host to resolve and plan (or `quiet.py` settles plain talk by
+  rule), turns `continue:` lines into timers, and only then turns the rows
+  that were written into events.
+
+## Every action is judged
+
+Concordia's `InterruptResolution` lets every action succeed: what a reply says
+becomes the event. Here a reply is only an attempt. The host settles what
+came of it, and what is noticed by others is the rows that were written, not
+the reply. Actions still take time and end as events.
+
+The engine also joins all replies into one "Name: ..." text, which
+`InterruptResolution` cuts apart again by name, so "I tell Bob: hello" loses
+its end. Settling never reads that text. It takes the reply whole, as it was
+given by whoever has the turn. Concordia's memory bank, which turns line
+breaks into spaces, is not used either.
 
 ## The one rule for turns
 
@@ -77,6 +90,17 @@ before). What that needs is all in the registry, so a rewind takes it back:
   delivered, who was in whose sight, and the last write-log entry taken in.
 
 A save without that row starts with everything up to now taken in.
+
+## Known flaws in Concordia to keep in mind
+
+- Open, low priority: it hands the reason of everybody's timer, and any event
+  one did not notice, to all others as missed events. Here the scheduler keeps
+  no missed events and prompts come from the registry, so nothing leaks today.
+  It would again if missed events were ever used.
+- A reply that sets no timer makes its entity act again at the same instant.
+  Here a turn is only ever given by something noticed or asked for.
+- The event queue is copied at every step, which is slow past about 100,000
+  events waiting. Ours holds only what lies ahead.
 
 ## Removed
 

@@ -228,7 +228,7 @@ def kept_from_player(alias: str, component: str, value) -> bool:
     - how: How do other characters' whispers and unplayed choices stay out of the viewer?
     - how_parent: scripts.build_world_viewer.timeline
     """
-    if component.split()[0] == "pending_resolution":
+    if component.split()[0] in ("pending_resolution", "turn_state"):
         return True
     if component.split()[0] == "outcome" and alias.startswith("enemy_") and "_check_in_" in alias:
         return True

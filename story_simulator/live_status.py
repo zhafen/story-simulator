@@ -41,7 +41,7 @@ STAGES = [
     ("answer", "Answer received"),
     ("settle", "Outcome settled (by rule or the host)"),
     ("plan", "Consequences planned"),
-    ("schedule", "Next check-ins scheduled"),
+    ("schedule", "What is new noticed, next turns set"),
     ("write", "Rows written and exported"),
     ("save", "World saved to git, viewer rebuilt"),
 ]
@@ -49,10 +49,10 @@ _ORDER = [stage for stage, _ in STAGES]
 
 # Which stage a function or span belongs to; the innermost one found decides.
 _STAGE_OF = {
-    "pop_event": "pop", "is_event_valid": "pop", "drop_sat_out_check_ins": "pop", "advance_clock": "pop",
+    "pop_event": "pop", "load": "pop", "begin": "pop",
     "choose": "perceive", "call_keyed_subagent": "ask", "_load_pending": "answer", "_resolve_args": "answer",
     "resolve_event": "settle", "quiet_rows": "settle", "settled_by_rule": "settle", "plan_events": "plan",
-    "schedule_next_check_in": "schedule", "schedule_untimed_check_ins": "schedule", "schedule_news_check_ins": "schedule",
+    "take_in": "schedule", "react": "schedule", "sync": "schedule", "save": "schedule",
     "update": "write", "update_registry": "write", "retract": "write", "rewind": "write", "flush_writes": "write",
     "_export_registry": "write", "_export_now": "write", "refresh_viewer": "write",
 }
@@ -79,7 +79,8 @@ def _frames(thread_id: int, loop) -> list:
         frame = frame.f_back
     out.reverse()
     if out and loop is not None and out[-1].f_code.co_name == "select":  # nothing runs: the event loop waits for something
-        for task in asyncio.all_tasks(loop):
+        # The newest last: what Concordia waits on is a task of its own, begun by the turn that runs it.
+        for task in sorted(asyncio.all_tasks(loop), key=lambda t: int("0" + re.sub(r"\D", "", t.get_name()))):
             step = task.get_coro()
             while (inner := getattr(step, "cr_frame", None)) is not None:
                 out.append(inner)

@@ -2,9 +2,9 @@
 
 story-simulator is *just* this server today -- no in-process agent loop
 lives here. `advance_simulation` runs ONE event-driven simulation loop (one
-function per step -- see `core._run_event_loop`), built entirely on
-`story_simulator.core`'s `pop_event`/`resolve_event`/`plan_events` -- see
-`core.py`'s own docstring for what that guarantees. World state is `event`
+engine run per call -- see `story_simulator.turns`): Concordia decides what
+happens next and who acts, `story_simulator.core`'s
+`resolve_event`/`plan_events` have it settled -- see docs/concordia.md. World state is `event`
 entities (manifest/builtins.yaml's event_components), each ready to
 resolve once world time reaches its own end_time (start_time +
 duration) -- not the acting entities (a car, a door, ...) themselves,

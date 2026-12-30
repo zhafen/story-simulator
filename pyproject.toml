@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "emc2p[agents,mcp,testing]",
+    "gdm-concordia",
     "matplotlib>=3.11.0",
     "mcp>=1.28.1",
     "psycopg[binary]>=3.2",
@@ -38,6 +39,13 @@ story-simulator-mcp = "story_simulator.mcp_server:main"
 # version pin, bumped explicitly the same way the submodule pointer used
 # to be.
 emc2p = { git = "https://github.com/zhafen/emc2p", rev = "77b2ce49c794a7872db4c64c228a0024efd2f7d8" }
+
+# The simulation core (docs/concordia.md). Its interrupt-driven game master
+# is newer than the latest release (2.4.0), hence a commit.
+#
+# For now the local clone of our fork, branch story-sim-core (4e1d1429 plus our
+# commits). To be pinned to a commit once the fork is on GitHub.
+gdm-concordia = { path = "/home/user/google-deepmind/concordia", editable = true }
 
 [tool.setuptools.packages.find]
 where = ["."]

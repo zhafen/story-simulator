@@ -787,8 +787,7 @@ event_components:
             world creation), the same axis every time_dimension'd field
             (event_state.time, position.time, state.time, location.time)
             is measured on. Written once per event pop, on a single
-            well-known entity (see story_simulator.core.process_event/
-            advance_clock), not scoped to any one MCP session -- so it
+            well-known entity (see story_simulator.turns.Game.begin), not scoped to any one MCP session -- so it
             survives an MCP disconnect/reconnect the same way every other
             piece of world state already does.
 
@@ -858,79 +857,119 @@ event_components:
                 nullable: true
                 time_dimension: true
                 units: seconds
+    attention_mask:
+        - description: >
+            What gives a character a turn, when it isn't everything they
+            notice (see story_simulator.turns and docs/concordia.md). What
+            is left out is still perceived at their next turn, and a turn
+            that was asked for always comes. A current-value fact; no row
+            means everything.
+        - component_type
+        - field:
+            value:
+                description: "Tag prefixes separated by spaces, e.g.
+                    `speech.whisper contact`, or `none`. Tags:
+                    `speech.<chat|whisper|shout>.<speaker>`,
+                    `contact.<other>`, `sight.entered.<who>`,
+                    `sight.left.<who>`, `ended.<event>`, and for enemies
+                    `moved.<who>` and `began.<event>`."
+                type: str
+            time:
+                description: World time (seconds since world creation) this
+                    row holds from. Flagged time_dimension so the row with
+                    the highest time is the current one.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     check_in_attention:
         - description: >
-            Whether a model-driven character's model is called at one of
-            its check-ins, kept on that check-in event (see
-            story_simulator.character.choose). The model is called only
-            when something new has reached the character since its last
-            choice, or at a wake check-in it or the plan step asked for
-            (`continue: <who> [in N s]`, e.g. the end of a walk). Two
-            kinds of rows, each leaving the other fields empty: one
-            written when the check-in is scheduled (wake, heard_through), one written
-            when the model is called there (chose, in_sight). An
-            accumulating log, so not time_dimension'd. Code-side
-            bookkeeping, kept in the registry rather than in the MCP
-            server's memory so it survives a restart.
+            Why a check-in is there and whether its character's model was
+            called, kept on that check-in event (see
+            story_simulator.turns and story_simulator.character.choose).
+            Two kinds of rows, each leaving the other fields empty: one
+            written with the check-in (wake, why, woken_by_speech,
+            arrival, instead_of), one when the model is called there
+            (chose, speech_only). An accumulating log, so not
+            time_dimension'd. Code-side bookkeeping, kept in the registry
+            so it survives a restart.
         - component_type
         - field:
             wake:
-                description: True when this check-in was asked for (a
-                    continue line), so the model is called here even with
-                    nothing new, unless the character has already chosen
-                    again since it was scheduled.
+                description: True on a check-in that code made.
                 type: bool
                 nullable: true
-            chose:
-                description: True once the character's model was called
-                    at this check-in; the latest such check-in's end time
-                    is the character's last choice.
-                type: bool
-                nullable: true
-            in_sight:
-                description: The characters in sight at that choice,
-                    space-separated aliases, so someone coming into or
-                    leaving sight later counts as new.
+            why:
+                description: What the character noticed that gave them this
+                    turn, separated by semicolons; none if it was asked for.
                 type: str
                 nullable: true
-            heard_through:
-                description: No longer written (a line now reaches its hearers
-                    when it ends). On a check-in scheduled because new speech
-                    reached the character, the latest start_time of speech
-                    it hears, when stamped after the check-in starts (a
-                    line its resolve recorded a hair later). Counts as the
-                    check-in's end for the last choice, so that speech is
-                    not new again once the character has chosen there.
+            instead_of:
+                description: World time of a turn that was asked for (e.g.
+                    a walk's end) and that this one replaced.
                 type: float
                 nullable: true
                 units: seconds
-            woken_by_speech:
-                description: On a check-in the news sweep scheduled, true
-                    when only other gods' speech reached the character.
+            chose:
+                description: True once the character's model was called
+                    at this check-in.
                 type: bool
                 nullable: true
-            seen:
-                description: True when the check-in carried on with no
-                    model call; what had reached the character is still
-                    taken in (it counts as its last choice for news, not
-                    for superseding a wake check-in).
+            woken_by_speech:
+                description: True when only other gods' speech gave them
+                    this turn.
                 type: bool
                 nullable: true
             arrival:
-                description: "True on a long action's end check-in
-                    (a continue line with a delay, e.g. a walk's arrival); the
-                    model is always called there, even if the character
-                    chose in between."
+                description: "True on a check-in asked for with a delay
+                    (`continue: <who> in N s`), e.g. a walk's arrival."
                 type: bool
                 nullable: true
             speech_only:
-                description: On the chose row, true when the model was
-                    called only for other gods' speech. Such calls are
-                    capped at MAX_GOD_WAKES_PER_ADVANCE between player
-                    check-ins (story_simulator.character); past the cap
-                    the check-in carries on with no call.
+                description: On the chose row, true when only other gods'
+                    speech gave them this turn. Such turns are capped at
+                    MAX_GOD_WAKES_PER_ADVANCE between player check-ins
+                    (story_simulator.character).
                 type: bool
                 nullable: true
+            in_sight:
+                description: No longer written. The characters in sight at
+                    that choice, space-separated aliases.
+                type: str
+                nullable: true
+            seen:
+                description: No longer written. True when the check-in
+                    carried on with no model call.
+                type: bool
+                nullable: true
+            heard_through:
+                description: No longer written. The latest start_time of
+                    speech the check-in was made for.
+                type: float
+                nullable: true
+                units: seconds
+    turn_state:
+        - description: >
+            Internal bookkeeping of the simulation, on simulation_clock:
+            what the next call needs besides the planned check-ins and
+            events themselves (see story_simulator.turns.Game.save). Not
+            narrative world state, and not meant to be read or written by
+            a connected agent.
+        - component_type
+        - field:
+            value:
+                description: "JSON: `queue` (events nobody has noticed yet,
+                    as Concordia's scheduler serialises them), `sight` (who
+                    sees whom) and `through` (the last write-log entry
+                    looked at)."
+                type: str
+            time:
+                description: World time this was written at. Ties are
+                    broken by write order.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     pending_resolution:
         - description: >
             Internal bookkeeping for a turn paused mid-resolution, keyed to
@@ -955,6 +994,11 @@ event_components:
                     keyed_subagent budget check-in rather than a real
                     judgment call needing the connected host's actual decision.
                 type: bool
+            saved_at:
+                description: Wall-clock time (UTC, ISO) of this pause, so
+                    that no two are the same row.
+                type: str
+                nullable: true
             time:
                 description: World time this checkpoint was recorded at,
                     backfilled on merge like state.time/event_state.time,

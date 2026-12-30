@@ -946,9 +946,9 @@ story_sim_core_simulation:
 
 story_sim_core_check_ins:
     - description: >
-          Create/time check-ins box: creating each character's next poll when a plan answer says `continue: <who>`, and timing polls by a seeded uniform draw unless the plan step gave times. Ends Process event; Pop event comes next.
+          Turns asked for (`continue: <who>` in an answer) and the seeded draw of a reaction time, unless the plan step gave times.
     - how: How are characters' polls timed without the host choosing each time?
-    - how_parent: story_simulator.core.process_event
+    - how_parent: story_simulator.turns.Game.settle
 
 story_sim_core_host_round_trip:
     - description: The pause/resume protocol with the host (stored pause state and resume-call checks), and advance_until, which keeps advancing until a time, a named event or a character's next event.

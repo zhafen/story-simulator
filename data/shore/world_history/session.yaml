@@ -15,6 +15,13 @@ anhes_ring:
 - object:
     type: shrine
 - speech:
+    duration: 1.3333
+    heard_by: player settler world_soul
+    start_time: 365.256
+    text: Any time, Montague.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player settler world_soul
     start_time: 213.1924
@@ -52,6 +59,14 @@ anhes_ring:
     start_time: 247.946
     text: You're very welcome, Montague. That's the first thing anyone has asked me
       to make, and I enjoyed it. Wear it well.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    heard_by: player settler world_soul
+    start_time: 356.5737
+    text: Nothing to forgive, I didn't think of them either. There you are, same blue
+      as the coat, a stripe down each leg.
     thread: main
     type: chat
 - description: 'Anhes''s shrine: a ring of low, flat-topped stones, wide enough for
@@ -201,6 +216,42 @@ dark_bread_slice:
     distance: 0.5
     equipped_to: settler
     time: 90.1
+dark_shoes:
+- object:
+    type: clothing
+- description:
+    time: 345.793
+    value: A pair of plain dark shoes, part of the settler's first outfit, worn since
+      the start. Mass and size estimated.
+- equipment:
+    equipped_to: settler
+    time: 345.793
+- dimensions:
+    time: 345.793
+    x: 0.25
+    y: 0.28
+    z: 0.1
+- mass:
+    time: 345.793
+    value: 0.7
+dark_trousers:
+- object:
+    type: clothing
+- description:
+    time: 345.793
+    value: Plain dark trousers, part of the settler's first outfit, worn since the
+      start and still on under the tailcoat. Mass and size estimated.
+- equipment:
+    equipped_to: settler
+    time: 345.793
+- dimensions:
+    time: 345.793
+    x: 0.35
+    y: 0.25
+    z: 1.0
+- mass:
+    time: 345.793
+    value: 0.5
 dolris_stone:
 - object:
     type: shrine
@@ -285,6 +336,115 @@ owzek_post:
     x: -3.6
     y: -10.6
     z: 0.0
+peach_tea_belt:
+- object:
+    type: clothing
+- description:
+    time: 349.0
+    value: The braided gold belt at the waist of Peach Tea's dress. Mass and size
+      estimated.
+- equipment:
+    equipped_to: player
+    time: 349.0
+- dimensions:
+    time: 349.0
+    x: 0.35
+    y: 0.25
+    z: 0.03
+- mass:
+    time: 349.0
+    value: 0.1
+peach_tea_dress:
+- object:
+    type: clothing
+- description:
+    time: 349.0
+    value: Peach Tea's dark olive-green dress, below the knee, with a square neck
+      and puffed sleeves that flare below the elbow. Vines of gold leaves are embroidered
+      down the front, the back and the sleeves, and on the skirt a small leaf between
+      angle brackets and a little star. Mass and size estimated.
+- equipment:
+    equipped_to: player
+    time: 349.0
+- dimensions:
+    time: 349.0
+    x: 0.5
+    y: 0.3
+    z: 1.2
+- mass:
+    time: 349.0
+    value: 0.9
+peach_tea_earring:
+- object:
+    type: clothing
+- description:
+    time: 349.0
+    value: 'Peach Tea''s earring: a small gold disc with a leafy sprig on it, hanging
+      from the left ear. Mass and size estimated.'
+- equipment:
+    equipped_to: player
+    time: 349.0
+- dimensions:
+    time: 349.0
+    x: 0.02
+    y: 0.005
+    z: 0.04
+- mass:
+    time: 349.0
+    value: 0.005
+peach_tea_glasses:
+- object:
+    type: clothing
+- description:
+    time: 349.0
+    value: Peach Tea's glasses, with rectangular dark brown frames. Mass and size
+      estimated.
+- equipment:
+    equipped_to: player
+    time: 349.0
+- dimensions:
+    time: 349.0
+    x: 0.14
+    y: 0.14
+    z: 0.04
+- mass:
+    time: 349.0
+    value: 0.03
+peach_tea_shoes:
+- object:
+    type: clothing
+- description:
+    time: 349.0
+    value: Peach Tea's plain dark shoes. Mass and size estimated.
+- equipment:
+    equipped_to: player
+    time: 349.0
+- dimensions:
+    time: 349.0
+    x: 0.25
+    y: 0.28
+    z: 0.1
+- mass:
+    time: 349.0
+    value: 0.7
+plain_shirt:
+- object:
+    type: clothing
+- description:
+    time: 345.793
+    value: A plain pale grey shirt, part of the settler's first outfit, worn since
+      the start and now under the waistcoat. Mass and size estimated.
+- equipment:
+    equipped_to: settler
+    time: 345.793
+- dimensions:
+    time: 345.793
+    x: 0.45
+    y: 0.25
+    z: 0.7
+- mass:
+    time: 345.793
+    value: 0.2
 player:
 - attention_mask:
     time: 2.5
@@ -1267,10 +1427,10 @@ player_check_in_19:
     woken_by_speech: true
 player_check_in_2:
 - event:
-    duration: 8.0
+    duration: 0.0
     start_time: 1.0
 - event:
-    duration: 0.0
+    duration: 8.0
     start_time: 1.0
 - outcome:
     progress: complete
@@ -1797,18 +1957,119 @@ player_check_in_31:
 - event:
     duration: 0.2377
     start_time: 345.55510000000004
+- outcome:
+    progress: complete
+    value: 'World 345.8 s: the player points out to the settler that their trousers
+      are still the plain ones.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T04:56:20.307878+00:00'
     time: 345.79280000000006
+- pending_resolution:
+    answers: '["I point out to Montague that they are still wearing the trousers from
+      their original outfit."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:58:24.316758+00:00'
+    time: 345.79280000000006
+- event_state:
+    time: 340.44419999999997
+    value: planned
 - object:
     type: event
 - description:
     time: 340.44419999999997
     value: 'player''s check-in 31: player takes in the surroundings and may act.'
 - event_state:
-    time: 340.44419999999997
+    time: 345.79280000000006
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_32:
+- event:
+    duration: 0.1516
+    start_time: 356.3723
+- outcome:
+    progress: complete
+    value: The player lets Anhes answer.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:00:15.515904+00:00'
+    time: 356.52389999999997
+- pending_resolution:
+    answers: '["I let Anhes answer."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:00:24.833981+00:00'
+    time: 356.52389999999997
+- event_state:
+    time: 349.0392
+    value: planned
+- object:
+    type: event
+- description:
+    time: 349.0392
+    value: 'player''s check-in 32: player takes in the surroundings and may act.'
+- event_state:
+    time: 356.52389999999997
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_33:
+- event:
+    duration: 0.2416
+    start_time: 362.1293
+- outcome:
+    progress: complete
+    value: The player lets the two finish.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:00:51.542197+00:00'
+    time: 362.3709
+- pending_resolution:
+    answers: '["I let them finish."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:01:24.595394+00:00'
+    time: 362.3709
+- event_state:
+    time: 362.3322
+    value: planned
+- object:
+    type: event
+- description:
+    time: 362.3322
+    value: 'player''s check-in 33: player takes in the surroundings and may act.'
+- event_state:
+    time: 362.3709
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_34:
+- event:
+    duration: 0.2067
+    start_time: 364.9987
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:01:31.614915+00:00'
+    time: 365.2054
+- object:
+    type: event
+- description:
+    time: 362.3709
+    value: 'player''s check-in 34: player takes in the surroundings and may act.'
+- event_state:
+    time: 362.3709
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -2125,6 +2386,32 @@ player_offers_a_hand:
 - event_state:
     time: 6.229900000000001
     value: interrupted
+player_points_out_the_trousers:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 348.8 s: the player has told the settler, out loud, that they still
+      have their first outfit''s plain dark trousers on.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:58:29.549410+00:00'
+    time: 348.793
+- event:
+    duration: 3.0
+    start_time: 345.793
+- event_state:
+    time: 345.79280000000006
+    value: planned
+- description:
+    time: 345.793
+    value: The player points out to the settler that they are still wearing the plain
+      dark trousers from their first outfit, under the new clothes.
+- event_state:
+    time: 348.793
+    value: complete
+- involved_entity: settler
 player_sits_in_the_ring:
 - object:
     type: event
@@ -2379,6 +2666,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 1.7778
+    heard_by: player world_soul
+    start_time: 157.7694
+    text: Crumbs on velvet! You're right, not one!
+    thread: main
+    type: chat
+- speech:
     duration: 3.5556
     heard_by: player world_soul
     start_time: 96.733
@@ -2386,10 +2680,18 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 1.7778
+    duration: 7.3333
     heard_by: player world_soul
-    start_time: 157.7694
-    text: Crumbs on velvet! You're right, not one!
+    start_time: 349.039
+    text: The trousers! I forgot the trousers! Anhes, forgive me, might I have a pair
+      in the same midnight blue, with a satin stripe down each side?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: player world_soul
+    start_time: 362.332
+    text: Anhes, you have saved my dignity! Thank you!
     thread: main
     type: chat
 - speech:
@@ -2501,6 +2803,11 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 130.706
+    x: 0.9
+    y: 0.046
+    z: 0.0
 - description:
     time: 59.211
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
@@ -2548,6 +2855,11 @@ settler:
     x: 2.9
     y: -11.9
     z: 1.0
+- position:
+    time: 147.994
+    x: 4.7
+    y: -12.0
+    z: 1.0
 - speech:
     duration: 7.5556
     heard_by: player world_soul
@@ -2558,9 +2870,9 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 130.706
-    x: 0.9
-    y: 0.046
+    time: 132.866
+    x: 0.0
+    y: 0.0
     z: 0.0
 - facing:
     time: 39.972
@@ -2797,11 +3109,6 @@ settler:
 
       '
 - velocity:
-    time: 132.866
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 140.8
     x: -0.5
     y: 0.5
@@ -2826,6 +3133,16 @@ settler:
     x: -0.267
     y: 1.067
     z: 0.0
+- velocity:
+    time: 149.493
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 329.0
+    x: 0.2
+    y: -0.8
+    z: 0.0
 - facing:
     time: 40.672
     x: 0.38
@@ -2837,11 +3154,6 @@ settler:
     front: 60 60 500 920
     side: 550 60 985 920
 - position:
-    time: 147.994
-    x: 4.7
-    y: -12.0
-    z: 1.0
-- position:
     time: 149.493
     x: 4.3
     y: -10.4
@@ -2850,6 +3162,16 @@ settler:
     time: 329.0
     x: 4.3
     y: -10.4
+    z: 1.0
+- position:
+    time: 331.5
+    x: 4.8
+    y: -12.4
+    z: 1.0
+- position:
+    time: 342.0
+    x: 4.8
+    y: -12.4
     z: 1.0
 - speech:
     duration: 4.0
@@ -2860,15 +3182,15 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 149.493
+    time: 331.5
     x: 0.0
     y: 0.0
     z: 0.0
 - mass: 75.0
 - position:
-    time: 331.5
-    x: 4.8
-    y: -12.4
+    time: 343.2
+    x: 5.1
+    y: -11.2
     z: 1.0
 - speech:
     duration: 2.8889
@@ -2878,12 +3200,12 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 329.0
-    x: 0.2
-    y: -0.8
+    time: 342.0
+    x: 0.25
+    y: 1.0
     z: 0.0
 - velocity:
-    time: 331.5
+    time: 343.2
     x: 0.0
     y: 0.0
     z: 0.0
@@ -2901,23 +3223,23 @@ settler:
     x: 1.0
     y: 0.0
 - position:
-    time: 342.0
-    x: 4.8
-    y: -12.4
+    time: 351.5
+    x: 5.1
+    y: -11.2
     z: 1.0
 - facing:
     time: 329.0
     x: 0.243
     y: -0.97
 - position:
-    time: 343.2
-    x: 5.1
-    y: -11.2
+    time: 352.9
+    x: 4.4
+    y: -10.6
     z: 1.0
 - velocity:
-    time: 342.0
-    x: 0.25
-    y: 1.0
+    time: 351.5
+    x: -0.5
+    y: 0.45
     z: 0.0
 - facing:
     time: 334.0
@@ -2933,7 +3255,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 343.2
+    time: 352.9
     x: 0.0
     y: 0.0
     z: 0.0
@@ -3033,13 +3355,13 @@ settler_check_in_10:
     speech_only: false
 - event:
     duration: 0.1774
-    start_time: 71.4603
-- event:
-    duration: 0.1774
     start_time: 111.2527
 - event:
     duration: 0.1774
     start_time: 116.2527
+- event:
+    duration: 0.1774
+    start_time: 71.4603
 - outcome:
     progress: complete
     value: 'World 71.64 s: the settler goes into a half-swoon, then will stand up
@@ -3114,11 +3436,11 @@ settler_check_in_11:
     chose: true
     speech_only: false
 - event:
-    duration: 1.5
-    start_time: 71.63770000000001
-- event:
     duration: 0.1544
     start_time: 130.55169999999998
+- event:
+    duration: 1.5
+    start_time: 71.63770000000001
 - outcome:
     progress: complete
     value: 'World 130.71 s: the settler walks over to the ring of stones, bends to
@@ -3176,10 +3498,10 @@ settler_check_in_12:
     speech_only: false
 - event:
     duration: 0.1789
-    start_time: 73.13770000000001
+    start_time: 139.3847
 - event:
     duration: 0.1789
-    start_time: 139.3847
+    start_time: 73.13770000000001
 - outcome:
     progress: complete
     value: 'World 73.32 s: done admiring it, the settler tucks the kissed hand against
@@ -3407,10 +3729,10 @@ settler_check_in_16:
     speech_only: false
 - event:
     duration: 0.2152
-    start_time: 86.01070000000001
+    start_time: 203.1965
 - event:
     duration: 0.2152
-    start_time: 203.1965
+    start_time: 86.01070000000001
 - outcome:
     progress: complete
     value: The settler will take the bread once the player has said their piece, tear
@@ -3468,10 +3790,10 @@ settler_check_in_17:
     speech_only: false
 - event:
     duration: 0.2248
-    start_time: 208.53109999999998
+    start_time: 96.733
 - event:
     duration: 0.2248
-    start_time: 96.733
+    start_time: 208.53109999999998
 - outcome:
     progress: complete
     value: 'World 208.76 s: the settler starts at the voice, then bows to the thread
@@ -3593,11 +3915,11 @@ settler_check_in_19:
     chose: true
     speech_only: true
 - event:
-    duration: 0.1859
-    start_time: 234.0813
-- event:
     duration: 5.0
     start_time: 213.1839
+- event:
+    duration: 0.1859
+    start_time: 234.0813
 - outcome:
     progress: complete
     value: 'World 234.2672 s: settler only waits, in their own words: I finish my
@@ -3657,10 +3979,10 @@ settler_check_in_2:
     in_sight: player
     speech_only: false
 - event:
-    duration: 0.5
+    duration: 0.2122
     start_time: 1.0
 - event:
-    duration: 0.2122
+    duration: 0.5
     start_time: 1.0
 - event_state:
     time: 1.0
@@ -3862,6 +4184,78 @@ settler_check_in_23:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_24:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2462
+    start_time: 348.793
+- outcome:
+    progress: complete
+    value: 'World 349.0 s: the settler finds the plain trousers still on, hides them
+      and asks Anhes for a pair to match.'
+- event_state:
+    time: 348.793
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look down. I lift the velvet tails aside with both hands, stare
+      at the plain dark trousers, and clap one hand over my eyes. Then I step back
+      inside the ring, the tails wrapped tightly round my legs to hide them, and bend
+      toward the gold thread. \"The trousers! I forgot the trousers! Anhes, forgive
+      me, might I have a pair in the same midnight blue, with a satin stripe down
+      each side?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:58:40.958451+00:00'
+    time: 349.0392
+- description:
+    time: 348.793
+    value: 'settler''s check-in 24: settler takes in the surroundings and may act.'
+- event_state:
+    time: 349.0392
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_points_out_the_trousers ended
+settler_check_in_25:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2029
+    start_time: 362.1293
+- outcome:
+    progress: complete
+    value: 'World 362.3 s: the settler thanks Anhes and pulls the new trousers on
+      over the plain ones.'
+- event_state:
+    time: 356.52389999999997
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I snatch up the folded trousers and hug them to my waistcoat with
+      both arms. \"Anhes, you have saved my dignity! Thank you!\" Then I pull them
+      on straight over the plain dark pair, hopping on one foot and then the other,
+      well clear of the gold thread, fasten them and smooth both satin stripes flat
+      with my palms."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:00:36.303948+00:00'
+    time: 362.3322
+- description:
+    time: 356.52389999999997
+    value: 'settler''s check-in 25: settler takes in the surroundings and may act.'
+- event_state:
+    time: 362.3322
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -4204,14 +4598,14 @@ settler_eyes_the_bread:
 - object:
     type: event
 - event:
-    duration: 2.5
-    start_time: 78.4274
-- event:
     duration: 1.5
     start_time: 75.1377
 - event:
     duration: 1.5
     start_time: 73.3166
+- event:
+    duration: 2.5
+    start_time: 78.4274
 - description:
     time: 75.1377
     value: The settler tucks the kissed hand carefully against their chest, under
@@ -4258,11 +4652,11 @@ settler_half_swoons:
     value: 'World 75.14 s: the settler is upright, turning the kissed hand this way
       and that to look at it; they have let go of the player''s hand.'
 - event:
-    duration: 3.0
-    start_time: 75.4274
-- event:
     duration: 3.5
     start_time: 71.6377
+- event:
+    duration: 3.0
+    start_time: 75.4274
 - event_state:
     time: 71.63770000000001
     value: planned
@@ -4296,6 +4690,21 @@ settler_half_swoons:
     value: complete
 - involved_entity: settler
 - involved_entity: player
+settler_hides_the_trousers:
+- object:
+    type: event
+- event:
+    duration: 7.0
+    start_time: 349.039
+- description:
+    time: 349.039
+    value: The settler looks down, lifts the velvet tails aside with both hands, stares
+      at the plain dark trousers and claps one hand over their eyes. Then they step
+      further into the ring, the tails wrapped tightly round their legs to hide them,
+      and bend toward the gold thread.
+- event_state:
+    time: 349.0392
+    value: complete
 settler_hints_at_an_introduction:
 - object:
     type: event
@@ -4410,11 +4819,11 @@ settler_offers_half:
 - object:
     type: event
 - event:
-    duration: 3.0
-    start_time: 96.733
-- event:
     duration: 3.6
     start_time: 92.0374
+- event:
+    duration: 3.0
+    start_time: 96.733
 - description:
     time: 96.733
     value: The settler holds one half of the bread back out to the player.
@@ -4427,6 +4836,22 @@ settler_offers_half:
 - event_state:
     time: 69.4603
     value: complete
+settler_puts_on_the_trousers:
+- object:
+    type: event
+- event:
+    duration: 20.0
+    start_time: 362.332
+- description:
+    time: 362.332
+    value: The settler snatches up the folded trousers and hugs them to their waistcoat
+      with both arms. Then they pull them on straight over the plain dark pair, hopping
+      on one foot and then the other, well clear of the gold thread, fasten them and
+      smooth both satin stripes flat with their palms.
+- event_state:
+    time: 362.3322
+    value: planned
+- involved_entity: settler
 settler_raises_the_bread:
 - object:
     type: event
@@ -4607,11 +5032,11 @@ settler_sketches_the_clothes:
 - object:
     type: event
 - event:
-    duration: 9.0
-    start_time: 78.4048
-- event:
     duration: 7.6
     start_time: 102.4771
+- event:
+    duration: 9.0
+    start_time: 78.4048
 - description:
     time: 78.4048
     value: 'The settler sketches each piece on their own body with both hands as they
@@ -5378,12 +5803,29 @@ simulation_clock:
     time: 144.92630000000003
     value: '{"through": 234, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 150.493
+    value: '{"through": 236, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 150.643
+    value: '{"through": 238, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 157.76940000000002
+    value: '{"through": 242, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 159.7645
+    value: '{"through": 245, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 69.2715
 - world_clock: 144.5
 - world_clock: 10.840000000000002
 - world_clock: 78.58370000000001
 - world_clock: 203.4117
 - world_clock: 218.1839
+- world_clock: 349.0392
 - world_clock: 157.76940000000002
 - world_clock: 8.7299
 - world_clock: 139.5636
@@ -5394,12 +5836,14 @@ simulation_clock:
 - world_clock: 234.2672
 - world_clock: 218.4672
 - world_clock: 196.1974
+- world_clock: 365.2054
 - world_clock: 234.245
 - world_clock: 1.0
 - world_clock: 75.3706
 - world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
 - world_clock: 225.6284
+- world_clock: 356.52389999999997
 - world_clock: 2.5099
 - world_clock: 213.1839
 - world_clock: 5.042
@@ -5458,7 +5902,9 @@ simulation_clock:
 - world_clock: 197.7394
 - world_clock: 254.337
 - world_clock: 196.0
+- world_clock: 348.793
 - world_clock: 5.7099
+- world_clock: 362.3709
 - world_clock: 73.13770000000001
 - world_clock: 49.6543
 - world_clock: 6.229900000000001
@@ -5467,23 +5913,8 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 340.44419999999997
 - world_clock: 59.211
+- world_clock: 362.3322
 - random_seed: 20261228
-- turn_state:
-    time: 150.493
-    value: '{"through": 236, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 150.643
-    value: '{"through": 238, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 157.76940000000002
-    value: '{"through": 242, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 159.7645
-    value: '{"through": 245, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 196.0
     value: '{"through": 249, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -5619,6 +6050,68 @@ simulation_clock:
     time: 345.79280000000006
     value: '{"through": 332, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 348.793
+    value: '{"through": 337, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 349.0392
+    value: '{"through": 339, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 356.52389999999997
+    value: '{"through": 343, "queue": [{"timestamp": "362.1293", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 362.3322
+    value: '{"through": 347, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 362.3709
+    value: '{"through": 350, "queue": [{"timestamp": "364.9987", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 365.2054
+    value: '{"through": 353, "queue": [{"timestamp": "366.5893", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+striped_trousers:
+- object:
+    type: clothing
+- description:
+    time: 356.5737
+    value: Midnight-blue trousers in the settler's size, with a satin stripe down
+      each side, made by Anhes to go with the tailcoat. Folded. Mass and size estimated.
+- position:
+    time: 356.5737
+    x: 4.6
+    y: -10.4
+    z: 0.0
+- dimensions:
+    time: 356.5737
+    x: 0.3
+    y: 0.35
+    z: 0.05
+- mass:
+    time: 356.5737
+    value: 0.5
+trousers_appear:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 356.5737
+- description:
+    time: 356.5737
+    value: A pair of midnight-blue trousers appears, folded, on the ground in front
+      of the settler, with a satin stripe down each side.
+- event_state:
+    time: 349.0392
+    value: complete
 velvet_tailcoat:
 - equipment:
     equipped_to: settler
@@ -5966,6 +6459,37 @@ world_soul:
 
       Then their eyes slide to the slice of dark bread, and stay there.'
     time: 81.0
+- narration:
+    text: 'You point out to Montague that they still have their old trousers on.
+
+
+      Montague looks down. They lift the velvet tails aside with both hands, stare
+      at the plain dark trousers, and clap one hand over their eyes. Then they step
+      further into the ring, the tails wrapped tightly round their legs, and bend
+      toward the gold thread.
+
+
+      "The trousers! I forgot the trousers! Anhes, forgive me, might I have a pair
+      in the same midnight blue, with a satin stripe down each side?"
+
+
+      A folded pair of midnight-blue trousers is there on the ground in front of them.
+
+
+      "Nothing to forgive, I didn''t think of them either," says Anhes. "There you
+      are, same blue as the coat, a stripe down each leg."
+
+
+      Montague snatches them up and hugs them to the waistcoat with both arms. "Anhes,
+      you have saved my dignity! Thank you!"
+
+
+      "Any time, Montague."
+
+
+      Montague is already pulling them on, straight over the plain dark pair, hopping
+      on one foot and then the other, well clear of the thread.'
+    time: 365.205
 - narration:
     text: '"If you want a god that specializes in clothes, then Anhes, he''s probably
       your best bet. Yeah, he specializes in thread. Among other things."

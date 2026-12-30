@@ -18,12 +18,16 @@ anhes_ring:
     y: -10.4
     z: 0.0
 dark_bread_other_half:
+- description:
+    time: 111.2527
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The player's half.
 - object:
     type: food
-- description:
-    time: 92.0374
-    value: Half a slice of dark bread from the gods' table, torn across the middle.
-      The settler has offered it to the player, who hasn't taken it yet.
+- equipment:
+    distance: 0.5
+    equipped_to: player
+    time: 111.2527
 - mass:
     time: 92.0374
     value: 0.02
@@ -32,10 +36,6 @@ dark_bread_other_half:
     x: 0.06
     y: 0.1
     z: 0.015
-- equipment:
-    distance: 0.6
-    equipped_to: settler
-    time: 92.0374
 dark_bread_slice:
 - description:
     time: 92.0374
@@ -141,6 +141,14 @@ player:
     heard_by: settler world_soul
     start_time: 67.0392
     text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.0
+    heard_by: settler world_soul
+    start_time: 110.2527
+    text: Well, in order to get us what you want, we are going to need to ask the
+      gods. And that's what those shrines are for.
     thread: main
     type: chat
 - speech:
@@ -660,23 +668,58 @@ player_check_in_17:
 - event:
     duration: 40.7924
     start_time: 69.4603
+- outcome:
+    progress: complete
+    value: 'World 110.25 s: the player takes the half of the bread the settler had
+      offered them and, as they do, says that they need to ask the gods, gesturing
+      at the shrines with the hand holding the bread.'
+- outcome:
+    progress: complete
+    value: 'World 110.25 s: the player takes the half of the bread the settler had
+      offered them and, as they do, says that they need to ask the gods, gesturing
+      at the shrines with their free hand.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I reach out and take one of the bread halves. As I do so, I say, \"Well,
+      in order to get us what you want, we are going to need to ask the gods. And
+      that''s what those shrines are for.\" and at \"those shrines\" I gesture over
+      at the shrines with the hand holding the bread."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:25:08.222290+00:00'
+    saved_at: '2026-12-30T04:27:43.212987+00:00'
     time: 110.2527
+- event_state:
+    time: 110.2527
+    value: complete
 - object:
     type: event
 - description:
     time: 69.4603
     value: 'player''s check-in 17: player takes in the surroundings and may act.'
-- event_state:
-    time: 69.4603
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_18:
+- event:
+    duration: 0.2329
+    start_time: 122.31890000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:28:13.371678+00:00'
+    time: 122.55180000000001
+- object:
+    type: event
+- description:
+    time: 116.43010000000001
+    value: 'player''s check-in 18: player takes in the surroundings and may act.'
+- event_state:
+    time: 116.43010000000001
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_2:
 - event:
     duration: 0.0
@@ -878,6 +921,19 @@ player_check_in_9:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_gestures_at_the_shrines:
+- description:
+    time: 114.5
+    value: The player gestures over at the shrines with their free hand, the one not
+      holding the bread.
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 114.5
+- event_state:
+    time: 110.2527
+    value: complete
 player_hands_over_the_bread:
 - object:
     type: event
@@ -932,6 +988,19 @@ player_offers_a_hand:
     time: 5.042
     value: The player grins at the settler and holds out their free hand to them,
       the bread still in the other.
+player_takes_half:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 110.2527
+- description:
+    time: 110.2527
+    value: The player reaches out and takes one half of the bread from the settler's
+      hand.
+- event_state:
+    time: 110.2527
+    value: complete
 player_waves:
 - object:
     type: event
@@ -985,6 +1054,13 @@ settler:
     start_time: 10.6082
     text: For me? Then it must be a grand one, with a bit of velvet in it. A name
       to be announced at the top of a staircase!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    heard_by: player world_soul
+    start_time: 119.43
+    text: Gods! And me dressed like this! Which of them does velvet?
     thread: main
     type: chat
 - speech:
@@ -1357,6 +1433,38 @@ settler_check_in_1:
       with a long gold thread lying at its centre (south-east). Nothing else is built
       here.'
 - involved_entity: settler
+settler_check_in_10:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1774
+    start_time: 116.2527
+- outcome:
+    progress: complete
+    value: 'World 116.43 s: the settler turns to look over the shrines one by one,
+      then asks which of the gods does velvet.'
+- event_state:
+    time: 116.43010000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I follow the player''s gesture and turn my whole body toward the shrines,
+      looking slowly from the post with its chain, to the rock, to the doorway, to
+      the ring of stones. My half of the bread sinks to my side, and my free hand
+      smooths down the front of my plain shirt. \"Gods! And me dressed like this!
+      Which of them does velvet?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:53.098653+00:00'
+    time: 116.43010000000001
+- description:
+    time: 110.2527
+    value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -1622,6 +1730,21 @@ settler_half_swoons:
       hand up in front of them, turning it this way and that to look at it.
 - event_state:
     time: 69.4603
+    value: complete
+settler_looks_over_the_shrines:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 116.43
+- description:
+    time: 116.43
+    value: The settler follows the player's gesture and turns their whole body toward
+      the shrines, looking slowly from the post with its chain, to the rock, to the
+      doorway, to the ring of stones. Their half of the bread sinks to their side,
+      and their free hand smooths down the front of their plain shirt.
+- event_state:
+    time: 116.43010000000001
     value: complete
 settler_looks_themselves_over:
 - object:
@@ -2120,13 +2243,14 @@ shore_site:
     verification: assumed
 simulation_clock:
 - turn_state:
-    time: 110.2527
-    value: '{"through": 183, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 122.55180000000001
+    value: '{"through": 205, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 11.2082
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 122.55180000000001
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 10.415700000000001
@@ -2151,6 +2275,7 @@ simulation_clock:
 - world_clock: 0.0
 - world_clock: 59.3852
 - world_clock: 1.2099
+- world_clock: 116.43010000000001
 - world_clock: 40.772
 - world_clock: 67.0392
 - world_clock: 2.5
@@ -2222,6 +2347,21 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
+- narration:
+    text: 'You reach out and take one of the bread halves. As you do, you say: "Well,
+      in order to get us what you want, we are going to need to ask the gods. And
+      that''s what those shrines are for." With your free hand, you gesture over at
+      them.
+
+
+      Montague turns their whole body to follow, looking slowly from the post with
+      its chain, to the rock, to the doorway, to the ring of stones. Their half of
+      the bread sinks to their side, and their free hand smooths down the front of
+      their plain shirt.
+
+
+      "Gods! And me dressed like this! Which of them does velvet?"'
+    time: 122.552
 - narration:
     text: '"All right. Well, I have a name in mind, suggested to me by someone precious
       to me. But I also want you to think about some possible names of yourself. So

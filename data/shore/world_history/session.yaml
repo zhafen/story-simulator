@@ -18,16 +18,24 @@ anhes_ring:
     y: -10.4
     z: 0.0
 dark_bread_other_half:
-- object:
-    type: food
 - description:
     time: 96.733
     value: Half a slice of dark bread from the gods' table, torn across the middle.
       The settler is holding it out to the player.
+- object:
+    type: food
 - description:
     time: 92.0374
     value: Half a slice of dark bread from the gods' table, torn across the middle.
       The settler has offered it to the player, who hasn't taken it yet.
+- description:
+    time: 111.2527
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The player's half.
+- equipment:
+    distance: 0.6
+    equipped_to: settler
+    time: 96.733
 - mass:
     time: 96.733
     value: 0.02
@@ -47,11 +55,11 @@ dark_bread_other_half:
 - equipment:
     distance: 0.6
     equipped_to: settler
-    time: 96.733
-- equipment:
-    distance: 0.6
-    equipped_to: settler
     time: 92.0374
+- equipment:
+    distance: 0.5
+    equipped_to: player
+    time: 111.2527
 dark_bread_slice:
 - description:
     time: 0.0
@@ -188,6 +196,14 @@ player:
     heard_by: settler world_soul
     start_time: 67.0392
     text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.0
+    heard_by: settler world_soul
+    start_time: 110.2527
+    text: Well, in order to get us what you want, we are going to need to ask the
+      gods. And that's what those shrines are for.
     thread: main
     type: chat
 - speech:
@@ -845,7 +861,21 @@ player_check_in_17:
     start_time: 69.4603
 - outcome:
     progress: complete
+    value: 'World 110.25 s: the player takes the half of the bread the settler had
+      offered them and, as they do, says that they need to ask the gods, gesturing
+      at the shrines with the hand holding the bread.'
+- outcome:
+    progress: complete
+    value: 'World 110.25 s: the player reaches out and takes the half of the bread
+      the settler had offered them.'
+- outcome:
+    progress: complete
     value: 'World 73.4767 s: the player answers. Flustered, I say,'
+- outcome:
+    progress: complete
+    value: 'World 110.25 s: the player takes the half of the bread the settler had
+      offered them and, as they do, says that they need to ask the gods, gesturing
+      at the shrines with their free hand.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -862,9 +892,30 @@ player_check_in_17:
     is_checkpoint: false
     saved_at: '2026-12-30T04:25:08.222290+00:00'
     time: 110.2527
+- pending_resolution:
+    answers: '["I reach out and take one of the bread halves."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:07.609595+00:00'
+    time: 110.2527
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:40.226567+00:00'
+    time: 110.2527
+- pending_resolution:
+    answers: '["I reach out and take one of the bread halves. As I do so, I say, \"Well,
+      in order to get us what you want, we are going to need to ask the gods. And
+      that''s what those shrines are for.\" and at \"those shrines\" I gesture over
+      at the shrines with the hand holding the bread."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:43.212987+00:00'
+    time: 110.2527
 - event_state:
     time: 73.31660000000001
     value: planned
+- event_state:
+    time: 73.47670000000001
+    value: complete
 - object:
     type: event
 - description:
@@ -874,11 +925,11 @@ player_check_in_17:
     time: 69.4603
     value: 'player''s check-in 17: player takes in the surroundings and may act.'
 - event_state:
-    time: 73.47670000000001
-    value: complete
-- event_state:
     time: 69.4603
     value: planned
+- event_state:
+    time: 110.2527
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -891,6 +942,9 @@ player_check_in_18:
 - event:
     duration: 0.2329
     start_time: 75.1377
+- event:
+    duration: 0.2329
+    start_time: 122.31890000000001
 - outcome:
     progress: complete
     value: 'World 75.37 s: the player is still asking their question.'
@@ -904,6 +958,16 @@ player_check_in_18:
     is_checkpoint: false
     saved_at: '2026-12-30T03:51:35.196566+00:00'
     time: 75.3706
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:28:10.577854+00:00'
+    time: 122.55180000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:28:13.371678+00:00'
+    time: 122.55180000000001
 - event_state:
     time: 73.5048
     value: planned
@@ -912,9 +976,15 @@ player_check_in_18:
 - description:
     time: 73.5048
     value: 'player''s check-in 18: player takes in the surroundings and may act.'
+- description:
+    time: 116.43010000000001
+    value: 'player''s check-in 18: player takes in the surroundings and may act.'
 - event_state:
     time: 75.3706
     value: complete
+- event_state:
+    time: 116.43010000000001
+    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -1292,6 +1362,23 @@ player_check_in_9:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_gestures_at_the_shrines:
+- description:
+    time: 114.5
+    value: The player gestures over at the shrines with the hand holding their half
+      of the bread.
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 114.5
+- description:
+    time: 114.5
+    value: The player gestures over at the shrines with their free hand, the one not
+      holding the bread.
+- event_state:
+    time: 110.2527
+    value: complete
 player_hands_over_the_bread:
 - object:
     type: event
@@ -1373,6 +1460,36 @@ player_offers_a_hand:
 - event_state:
     time: 6.229900000000001
     value: interrupted
+player_takes_half:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 111.25 s: the player has one half of the bread, the settler the
+      other.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:12.591588+00:00'
+    time: 111.2527
+- event:
+    duration: 1.0
+    start_time: 110.2527
+- event_state:
+    time: 110.2527
+    value: planned
+- description:
+    time: 110.2527
+    value: The player reaches out and takes one half of the bread from the settler's
+      hand.
+- event_state:
+    time: 111.2527
+    value: complete
+- event_state:
+    time: 110.2527
+    value: complete
+- involved_entity: player
+- involved_entity: settler
 player_waves:
 - object:
     type: event
@@ -1484,6 +1601,13 @@ settler:
     text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
       cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
       links!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    heard_by: player world_soul
+    start_time: 119.43
+    text: Gods! And me dressed like this! Which of them does velvet?
     thread: main
     type: chat
 - speech:
@@ -1971,6 +2095,16 @@ settler_check_in_10:
 - event:
     duration: 0.1774
     start_time: 71.4603
+- event:
+    duration: 0.1774
+    start_time: 111.2527
+- event:
+    duration: 0.1774
+    start_time: 116.2527
+- outcome:
+    progress: complete
+    value: 'World 116.43 s: the settler turns to look over the shrines one by one,
+      then asks which of the gods does velvet.'
 - outcome:
     progress: complete
     value: 'World 71.64 s: the settler goes into a half-swoon, then will stand up
@@ -1978,6 +2112,9 @@ settler_check_in_10:
 - event_state:
     time: 71.4603
     value: planned
+- event_state:
+    time: 71.63770000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -1988,17 +2125,51 @@ settler_check_in_10:
     is_checkpoint: false
     saved_at: '2026-12-30T03:49:41.413900+00:00'
     time: 71.63770000000001
+- pending_resolution:
+    answers: '["I lower my arms from the tailor''s pose and lift the half of the bread
+      I still hold, touching its edge lightly against the edge of the player''s half,
+      like two glasses meeting. \"To Peach Tea, and to our first supper!\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:22.146151+00:00'
+    time: 111.43010000000001
+- pending_resolution:
+    answers: '["I follow the player''s gesture and turn my whole body toward the shrines,
+      looking slowly from the post with its chain, to the rock, to the doorway, to
+      the ring of stones. My half of the bread sinks to my side, and my free hand
+      smooths down the front of my plain shirt. \"Gods! And me dressed like this!
+      Which of them does velvet?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:27:53.098653+00:00'
+    time: 116.43010000000001
 - description:
     time: 71.4603
     value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
+- description:
+    time: 111.2527
+    value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
+- description:
+    time: 110.2527
+    value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
 - event_state:
-    time: 71.63770000000001
+    time: 111.2527
+    value: planned
+- event_state:
+    time: 110.2527
+    value: planned
+- event_state:
+    time: 116.43010000000001
     value: complete
 - involved_entity: settler
 - check_in_attention:
     instead_of: 71.63770000000001
     wake: true
     why: player_kisses_the_hand ended
+- check_in_attention:
+    wake: true
+    why: player said something
+- check_in_attention:
+    wake: true
+    why: player_takes_half ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -2628,6 +2799,21 @@ settler_half_swoons:
     value: complete
 - involved_entity: settler
 - involved_entity: player
+settler_looks_over_the_shrines:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 116.43
+- description:
+    time: 116.43
+    value: The settler follows the player's gesture and turns their whole body toward
+      the shrines, looking slowly from the post with its chain, to the rock, to the
+      doorway, to the ring of stones. Their half of the bread sinks to their side,
+      and their free hand smooths down the front of their plain shirt.
+- event_state:
+    time: 116.43010000000001
+    value: complete
 settler_looks_themselves_over:
 - object:
     type: event
@@ -3338,6 +3524,26 @@ simulation_clock:
     time: 67.27149999999999
     value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 69.2715
+    value: '{"through": 120, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 69.4603
+    value: '{"through": 122, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 71.4603
+    value: '{"through": 128, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 71.63770000000001
+    value: '{"through": 130, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 73.13770000000001
+    value: '{"through": 133, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 96.9578
 - world_clock: 11.2082
@@ -3345,8 +3551,10 @@ simulation_clock:
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 122.55180000000001
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
+- world_clock: 111.43010000000001
 - world_clock: 10.415700000000001
 - world_clock: 96.733
 - world_clock: 9.0
@@ -3374,10 +3582,12 @@ simulation_clock:
 - world_clock: 69.4603
 - world_clock: 13.580000000000002
 - world_clock: 71.63770000000001
+- world_clock: 111.2527
 - world_clock: 86.01070000000001
 - world_clock: 0.0
 - world_clock: 59.3852
 - world_clock: 1.2099
+- world_clock: 116.43010000000001
 - world_clock: 40.772
 - world_clock: 67.0392
 - world_clock: 73.5048
@@ -3389,26 +3599,6 @@ simulation_clock:
 - world_clock: 96.96340000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 69.2715
-    value: '{"through": 120, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 69.4603
-    value: '{"through": 122, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 71.4603
-    value: '{"through": 128, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 71.63770000000001
-    value: '{"through": 130, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 73.13770000000001
-    value: '{"through": 133, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 73.31660000000001
     value: '{"through": 137, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -3466,6 +3656,30 @@ simulation_clock:
 - turn_state:
     time: 110.2527
     value: '{"through": 183, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 111.2527
+    value: '{"through": 191, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 111.43010000000001
+    value: '{"through": 193, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 110.2527
+    value: '{"through": 196, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 116.43010000000001
+    value: '{"through": 199, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 122.55180000000001
+    value: '{"through": 203, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 122.55180000000001
+    value: '{"through": 205, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:
@@ -3567,6 +3781,21 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
+- narration:
+    text: 'You reach out and take one of the bread halves. As you do, you say: "Well,
+      in order to get us what you want, we are going to need to ask the gods. And
+      that''s what those shrines are for." With your free hand, you gesture over at
+      them.
+
+
+      Montague turns their whole body to follow, looking slowly from the post with
+      its chain, to the rock, to the doorway, to the ring of stones. Their half of
+      the bread sinks to their side, and their free hand smooths down the front of
+      their plain shirt.
+
+
+      "Gods! And me dressed like this! Which of them does velvet?"'
+    time: 122.552
 - narration:
     text: 'You facepalm, then hold out the slice. "Clearly, you''re more interested
       in the bread than actually me, though, which is perfectly fine. That''s exactly

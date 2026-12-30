@@ -18,15 +18,6 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_10",
-  "component": "check_in_attention",
-  "fields": {
-   "chose": true,
-   "speech_only": false
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_12",
   "component": "check_in_attention",
   "fields": {
@@ -165,16 +156,6 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_18",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "settler said something",
-   "woken_by_speech": true
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_3",
   "component": "check_in_attention",
   "fields": {
@@ -236,6 +217,15 @@
   "fields": {
    "arrival": true,
    "wake": true
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_10",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "player_takes_half ended"
   },
   "n": 0
  },
@@ -474,6 +464,15 @@
   "n": 0
  },
  {
+  "alias": "settler_check_in_10",
+  "component": "description",
+  "fields": {
+   "time": 111.2527,
+   "value": "settler's check-in 10: settler takes in the surroundings and may act."
+  },
+  "n": 0
+ },
+ {
   "alias": "dark_bread_other_half",
   "component": "dimensions",
   "fields": {
@@ -535,18 +534,6 @@
   "alias": null,
   "component": "entity_id",
   "fields": {
-   "display_alias": "player_check_in_18",
-   "display_key": "player_check_in_18",
-   "filepath": "session",
-   "path": "session:player_check_in_18",
-   "value": "9194ddf07135"
-  },
-  "n": 0
- },
- {
-  "alias": null,
-  "component": "entity_id",
-  "fields": {
    "display_alias": "settler_check_in_15",
    "display_key": "settler_check_in_15",
    "filepath": "session",
@@ -564,18 +551,6 @@
    "filepath": "session",
    "path": "session:player_check_in_21",
    "value": "188adaf677af"
-  },
-  "n": 0
- },
- {
-  "alias": null,
-  "component": "entity_id",
-  "fields": {
-   "display_alias": "settler_check_in_10",
-   "display_key": "settler_check_in_10",
-   "filepath": "session",
-   "path": "session:settler_check_in_10",
-   "value": "66589144d4de"
   },
   "n": 0
  },
@@ -776,6 +751,15 @@
   "fields": {
    "duration": 8.0,
    "start_time": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_10",
+  "component": "event",
+  "fields": {
+   "duration": 0.1774,
+   "start_time": 111.2527
   },
   "n": 0
  },
@@ -1266,10 +1250,29 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_20",
-  "component": "involved_entity",
+  "alias": "player_takes_half",
+  "component": "event_state",
   "fields": {
-   "value": "player"
+   "time": 110.2527,
+   "value": "planned"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_takes_half",
+  "component": "event_state",
+  "fields": {
+   "time": 111.2527,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_10",
+  "component": "event_state",
+  "fields": {
+   "time": 111.2527,
+   "value": "planned"
   },
   "n": 0
  },
@@ -1278,6 +1281,14 @@
   "component": "involved_entity",
   "fields": {
    "value": "settler"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_20",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player"
   },
   "n": 0
  },
@@ -1299,14 +1310,6 @@
  },
  {
   "alias": "settler_check_in_12",
-  "component": "involved_entity",
-  "fields": {
-   "value": "settler"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_10",
   "component": "involved_entity",
   "fields": {
    "value": "settler"
@@ -1346,18 +1349,18 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_18",
-  "component": "involved_entity",
-  "fields": {
-   "value": "player"
-  },
-  "n": 0
- },
- {
   "alias": "settler_half_swoons",
   "component": "involved_entity",
   "fields": {
    "value": "settler"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_takes_half",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player"
   },
   "n": 0
  },
@@ -1387,6 +1390,14 @@
  },
  {
   "alias": "player_kisses_the_hand",
+  "component": "involved_entity",
+  "fields": {
+   "value": "settler"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_takes_half",
   "component": "involved_entity",
   "fields": {
    "value": "settler"
@@ -1490,22 +1501,6 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_18",
-  "component": "object",
-  "fields": {
-   "type": "event"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_16",
-  "component": "object",
-  "fields": {
-   "type": "event"
-  },
-  "n": 0
- },
- {
   "alias": "player_check_in_20",
   "component": "object",
   "fields": {
@@ -1522,23 +1517,7 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_17",
-  "component": "object",
-  "fields": {
-   "type": "event"
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_15",
-  "component": "object",
-  "fields": {
-   "type": "event"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_13",
   "component": "object",
   "fields": {
    "type": "event"
@@ -1554,7 +1533,23 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_10",
+  "alias": "settler_check_in_16",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_17",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_13",
   "component": "object",
   "fields": {
    "type": "event"
@@ -1605,6 +1600,78 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_19",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 78.5837 s: the player lets the settler finish."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_15",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 78.4 s: the settler says what they would like to wear, sketching each piece on their own body, then stands with their arms held out."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_17",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 110.25 s: the player reaches out and takes the half of the bread the settler had offered them."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_20",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 86.0107 s: the player answers. I facepalm with my free hand, then hold out the bread to them, saying,"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_kisses_the_hand",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 71.46 s: the kiss given, the player straightens up, the settler's hand still in theirs."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_arrives_in_shore",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 1.0 s: the player has stepped out of Instes's doorway and stands just in front of it with a slice of dark bread in hand, about 4 m south of the settler."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_17",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 96.9578 s: settler only waits, in their own words: I wait, one arm stretched out with Peach Tea's half of the bread on my open palm, my own half held close to my chest in the other hand. My eyes stay on Peach Tea."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_takes_half",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 111.25 s: the player has one half of the bread, the settler the other."
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_check_in_12",
   "component": "outcome",
   "fields": {
@@ -1632,15 +1699,6 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_19",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 78.5837 s: the player lets the settler finish."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_16",
   "component": "outcome",
   "fields": {
@@ -1659,33 +1717,6 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_15",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 78.4 s: the settler says what they would like to wear, sketching each piece on their own body, then stands with their arms held out."
-  },
-  "n": 0
- },
- {
-  "alias": "player_check_in_20",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 86.0107 s: the player answers. I facepalm with my free hand, then hold out the bread to them, saying,"
-  },
-  "n": 0
- },
- {
-  "alias": "player_kisses_the_hand",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 71.46 s: the kiss given, the player straightens up, the settler's hand still in theirs."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_11",
   "component": "outcome",
   "fields": {
@@ -1695,29 +1726,11 @@
   "n": 0
  },
  {
-  "alias": "player_arrives_in_shore",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 1.0 s: the player has stepped out of Instes's doorway and stands just in front of it with a slice of dark bread in hand, about 4 m south of the settler."
-  },
-  "n": 0
- },
- {
   "alias": "settler_half_swoons",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 75.14 s: the settler is upright, turning the kissed hand this way and that to look at it; they have let go of the player's hand."
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_17",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 96.9578 s: settler only waits, in their own words: I wait, one arm stretched out with Peach Tea's half of the bread on my open palm, my own half held close to my chest in the other hand. My eyes stay on Peach Tea."
   },
   "n": 0
  },
@@ -2020,6 +2033,39 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_17",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[\"I reach out and take one of the bread halves.\"]",
+   "is_checkpoint": false,
+   "saved_at": "2026-12-30T04:27:07.609595+00:00",
+   "time": 110.2527
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_takes_half",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[]",
+   "is_checkpoint": false,
+   "saved_at": "2026-12-30T04:27:12.591588+00:00",
+   "time": 111.2527
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_10",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[\"I lower my arms from the tailor's pose and lift the half of the bread I still hold, touching its edge lightly against the edge of the player's half, like two glasses meeting. \\\"To Peach Tea, and to our first supper!\\\"\"]",
+   "is_checkpoint": false,
+   "saved_at": "2026-12-30T04:27:22.146151+00:00",
+   "time": 111.43010000000001
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "position",
   "fields": {
@@ -2277,6 +2323,24 @@
   "n": 0
  },
  {
+  "alias": "simulation_clock",
+  "component": "turn_state",
+  "fields": {
+   "time": 111.2527,
+   "value": "{\"through\": 191, \"queue\": [], \"sight\": {\"player\": [\"settler\"], \"settler\": [\"player\"]}}"
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "turn_state",
+  "fields": {
+   "time": 111.43010000000001,
+   "value": "{\"through\": 193, \"queue\": [], \"sight\": {\"player\": [\"settler\"], \"settler\": [\"player\"]}}"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "velocity",
   "fields": {
@@ -2319,6 +2383,14 @@
   "component": "world_clock",
   "fields": {
    "value": 75.3706
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "world_clock",
+  "fields": {
+   "value": 111.43010000000001
   },
   "n": 0
  },
@@ -2383,6 +2455,14 @@
   "component": "world_clock",
   "fields": {
    "value": 71.63770000000001
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "world_clock",
+  "fields": {
+   "value": 111.2527
   },
   "n": 0
  },

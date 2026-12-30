@@ -1193,7 +1193,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 sizes = [r["dimensions"] for r in kept.get(a, []) if "dimensions" in r and float(r["dimensions"].get("time") or 0) < pictured[a]]
                 size = max(sizes, key=lambda d: float(d.get("time") or 0), default=placed[a].get("dimensions"))
                 bare = shape_layer(plan, a, {k: v for k, v in placed[a].items() if k != "picture"} | {"dimensions": size}, tablets)
-                shapes = [d | {"t0": pictured[a]} for d in shapes]
+                w, low, e, n = fps[a]
+                shapes = [d | {"t0": pictured[a], "house": a, "foot": [round(v, 1) for v in (plan.X(w), plan.Y(n), plan.X(e), plan.Y(low))]} for d in shapes]
                 begun += [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[a]} for d in bare]
             elif (whole := placed[a].get("parent")) in pictured:  # its whole's picture shows it from then on
                 shapes = [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[whole]} for d in shapes]
@@ -1203,6 +1204,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             if track and (a in walked or small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
                 shapes = [d | {"m": a} for d in shapes]  # the page moves it with the slider
                 movers[a] = [on_map(plan, p) for p in track]
+            if a not in bodies and a not in pictured and placed[a].get("parent") not in pictured and not flat(a) and (
+                    room := next((h for h in pictured if fps[h][0] <= fps[a][0] and fps[a][2] <= fps[h][2] and fps[h][1] <= fps[a][1] and fps[a][3] <= fps[h][3]), None)):
+                shapes = [d | {"room": room} for d in shapes]  # indoors: once the house is up, seen only while somebody is in
             if a in gone:
                 shapes = [d | {"t1": gone[a][0]} for d in shapes]  # and until then
             if shapes and not enc and not flat(a):  # the ground it stands on, for the page to draw somebody walking behind it first

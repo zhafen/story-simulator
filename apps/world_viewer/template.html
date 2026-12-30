@@ -596,10 +596,12 @@ function draw(){
    if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
  const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]})).sort((a,b)=>a.g-b.g);  // back to front, among the fighters, or with none among what stands (`g`, its ground)
+ // A finished house is seen through while somebody is in it, and what is in it shows only then.
+ const up={},full={};for(const h of D.scene)if(h.house&&T>=h.t0-1e-3){up[h.house]=1;const [x0,y0,x1,y1]=h.foot;if(moving.some(({d,g})=>d.who&&MOV[d.m].at[0]>x0&&MOV[d.m].at[0]<x1&&g>y0&&g<y1))full[h.house]=1}
  for(const d of D.scene){
-  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn with the moving
+  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined||(up[d.room]&&!full[d.room]))continue;  // not in the world yet or any more, or drawn with the moving
   while(!E&&moving.length&&d.g>moving[0].g)moverDraw(moving.shift().d);
-  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);person(d,h);continue}
+  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);ctx.globalAlpha=full[d.house]?.45:1;person(d,h);ctx.globalAlpha=1;continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);

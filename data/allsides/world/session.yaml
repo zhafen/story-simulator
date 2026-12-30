@@ -487,17 +487,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 933.7085
-    text: Homes. That's a good thing to go looking for.
-    thread: main
-    type: chat
-- speech:
     duration: 2.6667
     heard_by: player world_soul owzek dolris instes
     start_time: 1089.8914
     text: Safe travels. Say hello to the settler for me.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 933.7085
+    text: Homes. That's a good thing to go looking for.
     thread: main
     type: chat
 - speech:
@@ -5841,6 +5841,36 @@ anhes_check_in_21:
     value: complete
 - involved_entity: anhes
 - involved_entity: sparring_bout
+anhes_check_in_210:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2358
+    start_time: 1462.1073
+- outcome:
+    progress: complete
+    value: 'World 1462.3 s: Anhes leans back, picks up his bread again and listens,
+      his wrist with the thread resting on the table.'
+- event_state:
+    time: 1462.3430999999998
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lean back in my chair, pick up my bread again with my right hand,
+      and keep my left wrist with its thread resting on the table where I''ll feel
+      any pull. I say nothing and listen."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:55:59.262901+00:00'
+    time: 1462.3430999999998
+- description:
+    time: 1460.7698
+    value: 'anhes''s check-in 210: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player said something
 anhes_check_in_22:
 - object:
     type: event
@@ -19983,6 +20013,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 6.8889
+    heard_by: player anhes dolris instes owzek
+    start_time: 923.4006
+    text: Yes, count me in. I'll take 'long-lived'. A place lasts when the people
+      in it can mend it themselves, so I'd like to teach them how.
+    thread: main
+    type: chat
+- speech:
     duration: 4.8889
     heard_by: player anhes dolris instes owzek
     start_time: 1092.6404
@@ -20027,14 +20065,6 @@ instes:
     start_time: 971.573
     text: Oh, I'm jealous. That's the best job there is. If they ever want another
       builder to talk to, I'm here.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.8889
-    heard_by: player anhes dolris instes owzek
-    start_time: 923.4006
-    text: Yes, count me in. I'll take 'long-lived'. A place lasts when the people
-      in it can mend it themselves, so I'd like to teach them how.
     thread: main
     type: chat
 - speech:
@@ -38247,6 +38277,13 @@ player:
     type: chat
 - speech:
     duration: 1.3333
+    heard_by: anhes world_soul
+    start_time: 1460.774
+    text: You look great, Montague.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
     heard_by: world_soul owzek anhes dolris instes
     start_time: 1089.7149
     text: All right. Well, I'm off then.
@@ -38322,14 +38359,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 7.5556
-    heard_by: world_soul owzek anhes dolris instes
-    start_time: 938.1916
-    text: Instes, it'd be wonderful for you to come along, but not this time, not
-      yet. Definitely want to let you up there later on, though.
-    thread: main
-    type: chat
-- speech:
     duration: 17.3333
     heard_by: world_soul owzek anhes dolris instes
     start_time: 978.7582
@@ -38337,6 +38366,14 @@ player:
       And so what I'm going to need your help doing is actually creating things. You
       see, the settler and I will have limited abilities. We will rely on you for
       everything that we ask for that goes beyond our original capabilities.
+    thread: main
+    type: chat
+- speech:
+    duration: 7.5556
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 938.1916
+    text: Instes, it'd be wonderful for you to come along, but not this time, not
+      yet. Definitely want to let you up there later on, though.
     thread: main
     type: chat
 - speech:
@@ -46460,8 +46497,8 @@ simulation_clock:
 - world_clock: 1127.7223
 - world_clock: 1117.7984999999999
 - world_clock: 1011.9149999999998
-- world_clock: 746.7638000000001
 - world_clock: 1117.9851
+- world_clock: 746.7638000000001
 - world_clock: 1125.1071
 - world_clock: 746.7379
 - world_clock: 785.9249
@@ -46505,6 +46542,7 @@ simulation_clock:
 - world_clock: 1121.9149
 - world_clock: 1107.1984
 - world_clock: 1110.1967
+- world_clock: 1462.3430999999998
 - world_clock: 908.6778
 - world_clock: 908.9455
 - world_clock: 896.7269
@@ -46579,8 +46617,8 @@ simulation_clock:
 - world_clock: 1031.9290999999998
 - world_clock: 1117.8362
 - world_clock: 723.8847000000001
-- world_clock: 1107.2478
 - world_clock: 790.2248999999999
+- world_clock: 1107.2478
 - world_clock: 1369.8495
 - world_clock: 896.7603
 - world_clock: 923.428
@@ -46589,8 +46627,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1460.7698
-    value: '{"through": 3599, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1462.3430999999998
+    value: '{"through": 3604, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

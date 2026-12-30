@@ -142,6 +142,14 @@ player:
       you can decide.
     thread: main
     type: chat
+- speech:
+    duration: 4.8889
+    heard_by: settler world_soul
+    start_time: 73.4767
+    text: Well, I think we can get you more than just imaginary cuffs. What would
+      you like to wear?
+    thread: main
+    type: chat
 - attention_mask:
     time: 2.5
     value: speech contact sight
@@ -703,18 +711,85 @@ player_check_in_17:
 - event:
     duration: 0.1601
     start_time: 73.31660000000001
+- outcome:
+    progress: complete
+    value: 'World 73.4767 s: the player answers. Flustered, I say,'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T03:50:34.360872+00:00'
     time: 73.47670000000001
+- pending_resolution:
+    answers: '["Flustered, I say, \"Well, I think we can get you more than just imaginary
+      cuffs. What would you like to wear?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:06.958048+00:00'
+    time: 73.47670000000001
+- event_state:
+    time: 73.31660000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 73.31660000000001
     value: 'player''s check-in 17: player takes in the surroundings and may act.'
 - event_state:
-    time: 73.31660000000001
+    time: 73.47670000000001
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_18:
+- event:
+    duration: 0.2329
+    start_time: 75.1377
+- outcome:
+    progress: complete
+    value: 'World 75.37 s: the player is still asking their question.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:28.587307+00:00'
+    time: 75.3706
+- pending_resolution:
+    answers: '["I finish my question."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:35.196566+00:00'
+    time: 75.3706
+- event_state:
+    time: 73.5048
+    value: planned
+- object:
+    type: event
+- description:
+    time: 73.5048
+    value: 'player''s check-in 18: player takes in the surroundings and may act.'
+- event_state:
+    time: 75.3706
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_19:
+- event:
+    duration: 0.1789
+    start_time: 78.40480000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:54.978943+00:00'
+    time: 78.58370000000001
+- object:
+    type: event
+- description:
+    time: 78.40480000000001
+    value: 'player''s check-in 19: player takes in the surroundings and may act.'
+- event_state:
+    time: 78.40480000000001
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -1128,6 +1203,15 @@ settler:
     start_time: 10.6082
     text: For me? Then it must be a grand one, with a bit of velvet in it. A name
       to be announced at the top of a staircase!
+    thread: main
+    type: chat
+- speech:
+    duration: 7.5556
+    heard_by: player world_soul
+    start_time: 78.4048
+    text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
+      cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
+      links!
     thread: main
     type: chat
 - speech:
@@ -1698,18 +1782,90 @@ settler_check_in_13:
 - event:
     duration: 0.1882
     start_time: 73.31660000000001
+- event_state:
+    time: 73.47670000000001
+    value: planned
 - object:
     type: event
 - description:
     time: 73.47670000000001
     value: 'settler''s check-in 13: settler takes in the surroundings and may act.'
 - event_state:
-    time: 73.47670000000001
-    value: planned
+    time: 73.5048
+    value: interrupted
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: settler_half_swoons ended
+settler_check_in_14:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1882
+    start_time: 73.31660000000001
+- outcome:
+    progress: complete
+    value: 'World 73.5 s: at the player''s words the settler looks up from the bread,
+      grips the air with both hands and looks themselves over.'
+- event_state:
+    time: 73.47670000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My eyes snap up from the bread to Peach Tea, wide, and both my hands
+      fly up and grip the air in front of me. I look down at myself, from chest to
+      feet, and back up.\ncontinue: settler in 1.2 s"]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:17.506092+00:00'
+    time: 73.5048
+- description:
+    time: 73.47670000000001
+    value: 'settler''s check-in 14: settler takes in the surroundings and may act.'
+- event_state:
+    time: 73.5048
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_half_swoons ended; player said something
+settler_check_in_15:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 4.9
+    start_time: 73.5048
+- outcome:
+    progress: complete
+    value: 'World 78.4 s: the settler says what they would like to wear, sketching
+      each piece on their own body, then stands with their arms held out.'
+- event_state:
+    time: 75.3706
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I sketch each piece on my own body with both hands as I name it: down
+      the back of my legs, across my chest, round my throat, at my wrists. \"Tails!
+      A midnight-blue velvet tailcoat, down to the backs of my knees, a cream silk
+      waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold links!\"
+      I finish with my arms held out from my sides, standing very straight, as if
+      for a tailor."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:51:44.266138+00:00'
+    time: 78.40480000000001
+- description:
+    time: 75.3706
+    value: 'settler''s check-in 15: settler takes in the surroundings and may act.'
+- event_state:
+    time: 78.40480000000001
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_2:
 - check_in_attention:
     chose: true
@@ -2095,6 +2251,20 @@ settler_half_swoons:
     value: complete
 - involved_entity: settler
 - involved_entity: player
+settler_looks_themselves_over:
+- object:
+    type: event
+- event:
+    duration: 4.8
+    start_time: 73.5048
+- description:
+    time: 73.5048
+    value: The settler's eyes snap up from the bread to the player, wide, and both
+      their hands fly up and grip the air in front of them. They look down at themselves,
+      from chest to feet, and back up.
+- event_state:
+    time: 73.5048
+    value: complete
 settler_offers_a_hand:
 - object:
     type: event
@@ -2181,6 +2351,21 @@ settler_shakes_hand:
       leaves it there until they are done.
 - event_state:
     time: 8.7299
+    value: complete
+settler_sketches_the_clothes:
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 78.4048
+- description:
+    time: 78.4048
+    value: 'The settler sketches each piece on their own body with both hands as they
+      name it: down the backs of their legs, across their chest, round their throat,
+      at their wrists. They finish standing very straight with their arms held out
+      from their sides, as if for a tailor.'
+- event_state:
+    time: 78.40480000000001
     value: complete
 settler_stands_waiting:
 - object:
@@ -2561,7 +2746,9 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
+- world_clock: 78.58370000000001
 - world_clock: 11.2082
+- world_clock: 75.3706
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
@@ -2596,10 +2783,12 @@ simulation_clock:
 - world_clock: 1.2099
 - world_clock: 40.772
 - world_clock: 67.0392
+- world_clock: 73.5048
 - world_clock: 2.5
 - world_clock: 10.608200000000002
 - world_clock: 73.13770000000001
 - world_clock: 6.229900000000001
+- world_clock: 78.40480000000001
 - world_clock: 59.211
 - turn_state:
     time: 9.0
@@ -2699,7 +2888,6 @@ simulation_clock:
     time: 17.55
     value: '{"through": 84, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- random_seed: 20261228
 - turn_state:
     time: 17.7527
     value: '{"through": 88, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -2712,6 +2900,7 @@ simulation_clock:
     time: 40.980599999999995
     value: '{"through": 93, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- random_seed: 20261228
 - turn_state:
     time: 49.48859999999999
     value: '{"through": 98, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -2765,6 +2954,23 @@ simulation_clock:
     value: '{"through": 141, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 73.5048
+    value: '{"through": 146, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 75.3706
+    value: '{"through": 149, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 78.40480000000001
+    value: '{"through": 153, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 78.58370000000001
+    value: '{"through": 155, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -2860,6 +3066,24 @@ world_soul:
       wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
       Hello!"'
     time: 1.372
+- narration:
+    text: 'Flustered, you say: "Well, I think we can get you more than just imaginary
+      cuffs. What would you like to wear?"
+
+
+      Montague''s eyes snap up from the bread to you, wide, and both their hands fly
+      up and grip the air. They look down at themselves, from chest to feet, and back
+      up.
+
+
+      They sketch each piece on their own body as they name it. "Tails! A midnight-blue
+      velvet tailcoat, down to the backs of my knees, a cream silk waistcoat, and
+      a white bow tie. And real cuffs, Peach Tea, with gold links!"
+
+
+      They finish standing very straight, arms held out from their sides, as if for
+      a tailor.'
+    time: 78.5837
 - narration:
     text: 'You leave your hand where it is until they have finished shaking it. They
       let go, and you take it back. When they are done talking, you say: "Well, part

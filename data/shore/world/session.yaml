@@ -17,6 +17,14 @@ anhes_ring:
 - speech:
     duration: 5.1111
     heard_by: player settler world_soul
+    start_time: 213.1924
+    text: About that, yes. Just long enough for me to get some bread. It's good to
+      hear you made it down there.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.1111
+    heard_by: player settler world_soul
     start_time: 203.42
     text: I felt the knot. This is Anhes, and I'm glad to meet you, settler. What
       can I do for you both?
@@ -218,6 +226,13 @@ player:
       why don't you think about like one or two, maybe even three, come up with that
       you think you might be interested in? I'll toss mine into the mix, and then
       you can decide.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    heard_by: settler world_soul
+    start_time: 208.7507
+    text: Anhes, long time no see. I think we last talked 5 minutes ago, maybe.
     thread: main
     type: chat
 - speech:
@@ -933,18 +948,44 @@ player_check_in_24:
 - event:
     duration: 0.2195
     start_time: 208.53109999999998
+- outcome:
+    progress: complete
+    value: 'World 208.75 s: the player greets Anhes through the thread.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say to the thread, \"Anhes, long time no see. I think we last talked
+      5 minutes ago, maybe.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:40:52.901647+00:00'
+    saved_at: '2026-12-30T04:44:34.092047+00:00'
     time: 208.7506
+- event_state:
+    time: 208.7506
+    value: complete
 - object:
     type: event
 - description:
     time: 203.4117
     value: 'player''s check-in 24: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_25:
+- event:
+    duration: 0.1637
+    start_time: 218.30349999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:45:31.111820+00:00'
+    time: 218.4672
+- object:
+    type: event
+- description:
+    time: 218.4577
+    value: 'player''s check-in 25: player takes in the surroundings and may act.'
 - event_state:
-    time: 203.4117
+    time: 218.4577
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -1704,6 +1745,21 @@ settler_bows_low:
 - event_state:
     time: 59.3852
     value: complete
+settler_bows_to_the_thread:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 208.756
+- description:
+    time: 208.756
+    value: The settler starts at the voice and grabs the player's sleeve with one
+      hand. Then they let go, lay that hand on their heart and bow to the gold thread
+      from where they sit, as low as folded legs allow, looking sideways at the player
+      out of the bow, waiting to be introduced.
+- event_state:
+    time: 208.75589999999997
+    value: complete
 settler_check_in_1:
 - event_state:
     time: 0.0
@@ -1939,22 +1995,99 @@ settler_check_in_16:
     wake: true
     why: player_ties_the_knot ended
 settler_check_in_17:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2248
     start_time: 208.53109999999998
+- outcome:
+    progress: complete
+    value: 'World 208.76 s: the settler starts at the voice, then bows to the thread
+      and waits to be introduced.'
+- event_state:
+    time: 208.75589999999997
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I start at the voice and grab the player''s sleeve with one hand.
+      Then I let go, lay that hand on my heart and bow to the gold thread from where
+      I sit, as low as folded legs allow. I say nothing while the player is speaking,
+      and look at them sideways out of the bow, waiting to be introduced."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:44:41.953476+00:00'
+    time: 208.75589999999997
 - description:
     time: 208.7506
     value: 'settler''s check-in 17: settler takes in the surroundings and may act.'
-- event_state:
-    time: 208.7506
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_18:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.211
+    start_time: 212.97289999999998
+- outcome:
+    progress: complete
+    value: 'World 213.18 s: the settler sits up out of the bow and hints at being
+      introduced.'
+- event_state:
+    time: 213.1839
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I rise slowly out of the bow and sit upright again, hand still on
+      my heart. I look from the thread to the player and tilt my head toward myself,
+      twice, leaving them room to introduce me.\ncontinue: settler in 5 s"]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:44:56.317555+00:00'
+    time: 213.1839
+- description:
+    time: 208.75589999999997
+    value: 'settler''s check-in 18: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_19:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 5.0
+    start_time: 213.1839
+- outcome:
+    progress: complete
+    value: 'World 218.1839 s: settler only waits, in their own words: At the word
+      bread I glance down at my lap and flick away one last crumb. I keep quiet while
+      Anhes speaks, sitting upright with my hands folded on my knees and my eyes on
+      the gold thread.'
+- event_state:
+    time: 218.1839
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["At the word bread I glance down at my lap and flick away one last
+      crumb. I keep quiet while Anhes speaks, sitting upright with my hands folded
+      on my knees and my eyes on the gold thread."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:45:08.908601+00:00'
+    time: 218.1839
+- description:
+    time: 213.1839
+    value: 'settler''s check-in 19: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -1970,6 +2103,37 @@ settler_check_in_2:
 - involved_entity: settler
 - check_in_attention:
     wake: true
+settler_check_in_20:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1542
+    start_time: 218.30349999999999
+- outcome:
+    progress: complete
+    value: 'World 218.46 s: the settler nudges the player''s elbow and waits.'
+- event_state:
+    time: 218.4577
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["At the word bread I glance down at my lap and flick away one last
+      crumb. Then I nudge the player''s elbow lightly with mine and sit up tall, hands
+      folded on my knees, looking at them expectantly and leaving the introduction
+      to them."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:45:18.029996+00:00'
+    time: 218.4577
+- description:
+    time: 218.1839
+    value: 'settler''s check-in 20: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -2258,6 +2422,20 @@ settler_half_swoons:
 - event_state:
     time: 69.4603
     value: complete
+settler_hints_at_an_introduction:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 213.184
+- description:
+    time: 213.184
+    value: The settler rises slowly out of the bow and sits upright again, hand still
+      on their heart. They look from the thread to the player and tilt their head
+      toward themselves, twice.
+- event_state:
+    time: 213.1839
+    value: complete
 settler_looks_over_the_shrines:
 - object:
     type: event
@@ -2286,6 +2464,20 @@ settler_looks_themselves_over:
       from chest to feet, and back up.
 - event_state:
     time: 69.4603
+    value: complete
+settler_nudges_the_player:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 218.458
+- description:
+    time: 218.458
+    value: The settler glances down at their lap and flicks away one last crumb. Then
+      they nudge the player's elbow lightly with theirs and sit up tall, hands folded
+      on their knees, looking at the player expectantly.
+- event_state:
+    time: 218.4577
     value: complete
 settler_offers_a_hand:
 - object:
@@ -2851,63 +3043,68 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
-- turn_state:
-    time: 208.7506
-    value: '{"through": 264, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+- world_clock: 69.2715
+- world_clock: 144.5
+- world_clock: 10.840000000000002
+- world_clock: 203.4117
+- world_clock: 218.1839
 - world_clock: 157.76940000000002
+- world_clock: 8.7299
+- world_clock: 139.5636
 - world_clock: 11.2082
+- world_clock: 218.4672
+- world_clock: 196.1974
+- world_clock: 1.0
 - world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
+- world_clock: 213.1839
 - world_clock: 5.042
 - world_clock: 208.7506
+- world_clock: 40.980599999999995
+- world_clock: 69.4603
+- world_clock: 208.75589999999997
 - world_clock: 122.55180000000001
+- world_clock: 13.580000000000002
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 150.643
 - world_clock: 10.415700000000001
+- world_clock: 203.1965
+- world_clock: 159.7645
+- world_clock: 0.0
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
 - world_clock: 6.4457
+- world_clock: 59.3852
 - world_clock: 17.55
+- world_clock: 116.43010000000001
+- world_clock: 1.2099
+- world_clock: 40.772
+- world_clock: 144.6882
 - world_clock: 5.4957
 - world_clock: 130.7061
 - world_clock: 137.3849
+- world_clock: 67.0392
 - world_clock: 1.1698
 - world_clock: 3.7099
+- world_clock: 2.5
 - world_clock: 110.2527
+- world_clock: 218.4577
 - world_clock: 17.7527
 - world_clock: 150.493
+- world_clock: 10.608200000000002
 - world_clock: 197.7394
 - world_clock: 196.0
 - world_clock: 5.7099
 - world_clock: 49.6543
-- world_clock: 144.5
-- world_clock: 69.2715
-- world_clock: 10.840000000000002
-- world_clock: 203.4117
-- world_clock: 8.7299
-- world_clock: 139.5636
-- world_clock: 196.1974
-- world_clock: 1.0
-- world_clock: 40.980599999999995
-- world_clock: 69.4603
-- world_clock: 13.580000000000002
-- world_clock: 203.1965
-- world_clock: 159.7645
-- world_clock: 0.0
-- world_clock: 59.3852
-- world_clock: 1.2099
-- world_clock: 116.43010000000001
-- world_clock: 40.772
-- world_clock: 144.6882
-- world_clock: 67.0392
-- world_clock: 2.5
-- world_clock: 10.608200000000002
 - world_clock: 6.229900000000001
 - world_clock: 59.211
 - random_seed: 20261228
+- turn_state:
+    time: 218.4672
+    value: '{"through": 280, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: '"Let me show you. I''ll introduce you."
@@ -2956,6 +3153,24 @@ world_soul:
       They finish standing very straight, arms held out from their sides, as if for
       a tailor.'
     time: 110.2527
+- narration:
+    text: 'Montague starts at the voice and grabs your sleeve. Then they let go, lay
+      that hand on their heart and bow to the gold thread from where they sit, as
+      low as folded legs allow.
+
+
+      "Anhes, long time no see. I think we last talked 5 minutes ago, maybe."
+
+
+      "About that, yes," says Anhes. "Just long enough for me to get some bread. It''s
+      good to hear you made it down there."
+
+
+      Montague has come up out of the bow by now. They look from the thread to you
+      and tilt their head toward themselves, twice. At the word bread they flick one
+      last crumb from their lap. Then they nudge your elbow lightly with theirs and
+      sit up tall, hands folded on their knees, looking at you expectantly.'
+    time: 218.467
 - narration:
     text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
       their chest, then straightens and comes toward you at an easy pace. Their eyes

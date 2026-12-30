@@ -106,6 +106,15 @@ def test_somebody_with_a_picture_stands_smooth_on_their_spot_as_tall_as_their_bo
     assert [(v[1], v[2]) for v in walker["views"]] == [("pic:walker:front", 0), ("pic:walker:side", 1), ("pic:walker:side", 0), ("pic:walker:back", 0)]
 
 
+def test_somebody_is_shown_in_the_picture_of_each_moment(tmp_path, monkeypatch):
+    later = PICTURE.lstrip().split("\n")[0].replace("player.png", "base.png").replace("950}", "950, time: 5.0}")
+    monkeypatch.setitem(globals(), "WORLD", WORLD + PICTURE.lstrip().replace("950}", "950, time: 0.0}") + later + "\n- position: {x: 0, y: 0, z: 1, time: 6.0}\n")
+    _, data = build(tmp_path)
+    looks = next(i for i in data["items"] if i["id"] == "walker")["looks"]
+    assert [t for t, _ in looks] == [0.0, 5.0] and looks[0][1][0][1] != looks[1][1][0][1]
+    assert all(v[1] in data["pics"] for _, views in looks for v in views)
+
+
 def test_a_thing_with_a_picture_is_drawn_by_it_as_tall_or_as_wide_as_the_thing():
     plan = Plan(-40, 40, 16, 40)
     thing = {"object": {"type": "shrine"}, "position": {"x": 3, "y": -5, "z": 0}, "picture": {"file": "docs/images/characters/player.png", "front": "15 40 526 950"}}

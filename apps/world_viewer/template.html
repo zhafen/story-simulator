@@ -537,13 +537,23 @@ function renderDebug(){if(!$('p-debug').firstChild)buildDebug()}
 let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
 // A body's other views by the way it faces ("left", "right", "back"), and the one for the slider's time: the last of its `turns` by then
 // (build_world_viewer.py). Null is its front, as before the first turn and for a view it lacks.
-const SIDES={},sidesOf=id=>{if(SIDES[id])return SIDES[id];const o=SIDES[id]={},i=byId[id];
- if(i&&i.turns)for(const [k,u,flip,dx] of i.views){const way=k.split(' ')[0];if(way==='front')continue;const el=new Image();el.onload=draw;el.src=src(u);o[way]={el,flip,dx}}return o};
-const sideAt=id=>{const i=byId[id];let way=null;for(const [t,v] of (i&&i.turns)||[]){if(t>T+1e-6)break;way=v}const v=sidesOf(id)[way];return v&&v.el.complete&&v.el.naturalWidth?v:null};
+const sides=views=>{const o={};for(const [k,u,flip,dx] of views){const way=k.split(' ')[0];if(o[way])continue;const el=new Image();el.onload=draw;el.src=src(u);o[way]={el,flip,dx}}return o};
+const SIDES={},sidesOf=id=>{if(SIDES[id])return SIDES[id];const i=byId[id];return SIDES[id]=i&&i.turns?sides(i.views):{}};
+const wayAt=id=>{const i=byId[id];let way=null;for(const [t,v] of (i&&i.turns)||[]){if(t>T+1e-6)break;way=v}return way};
+const ready=v=>v&&v.el.complete&&v.el.naturalWidth?v:null;
+const sideAt=id=>{const way=wayAt(id);return way==='front'?null:ready(sidesOf(id)[way])};
+// A body whose picture changes over time (its `looks`): the pictures to draw at the slider's time, each as [front, side or null, opacity].
+// For FADE seconds after a change the old one stays under the new one coming in, then goes, so nobody changes at a stroke. Null for a body with one look.
+const FADE=2,LOOKS={},looksAt=id=>{const i=byId[id];if(!i||!i.looks)return null;const L=LOOKS[id]||(LOOKS[id]=i.looks.map(([t,v])=>[t,sides(v)]));
+ let k=0;while(k+1<L.length&&L[k+1][0]<=T+1e-6)k++;const u=k?Math.min(1,(T-L[k][0])/FADE):1,way=wayAt(id),of=(n,a)=>{const f=ready(L[n][1].front);return f&&[f.el,way==='front'?null:ready(L[n][1][way]),a]};
+ return (u<1?[of(k-1,Math.min(1,2-2*u)),of(k,Math.min(1,2*u))]:[of(k,1)]).filter(Boolean)};
 // Draws a body whose front view `front` fills x,y,w,h, or its side v at the same scale, on the same feet. `el` is v's image, or a tinted copy of it.
 function figure(front,v,x,y,w,h,pic,el){if(!v){blit(el||front,x,y,w,h,pic);return}
  const sw=w*v.el.width/front.width,sh=h*v.el.height/front.height,sx=x+(w-sw)/2+v.dx*w,sy=y+h-sh;if(!v.flip){blit(el||v.el,sx,sy,sw,sh,pic);return}
  ctx.save();ctx.translate(sx+sw,sy);ctx.scale(-1,1);blit(el||v.el,0,0,sw,sh,pic);ctx.restore()}
+// Draws a body as it looks at the slider's time: its picture of then at the height h, on the same feet, or its one look.
+function person(d,h){const L=d.who&&looksAt(d.who);if(!L||!L.length){figure(d.el,d.who?sideAt(d.who):null,d.x,d.y,d.iw,h,d.pic);return}
+ const a0=ctx.globalAlpha;for(const [f,v,a] of L){const w=h*f.width/f.height;ctx.globalAlpha=a0*a;figure(f,v,d.x+(d.iw-w)/2,d.y,w,h,d.pic)}ctx.globalAlpha=a0}
 const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=src(d.img);d.el=im;d.pic=!!PICS[d.img];d.sy=d.sy||1;return d});
 // Draws an image over w by h map px: a pixel sprite with hard pixels, a drawn figure smooth, from the smallest of its halved copies that is large enough.
 const halves=im=>{const l=[im];while(l[l.length-1].height>24){const o=l[l.length-1],c=document.createElement('canvas');c.width=Math.ceil(o.width/2);c.height=Math.ceil(o.height/2);
@@ -580,7 +590,7 @@ function draw(){
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  const moverDraw=d=>{const m=MOV[d.m];ctx.save();ctx.translate(m.at[0]-m.end[1],m.at[1]-m.end[2]);
-  if(d.who){if(d.el.complete){if(d.pic)shade(d.x+d.iw/2,d.y+d.ih,d.iw,1);figure(d.el,sideAt(d.who),d.x,d.y,d.iw,d.ih,d.pic)}}
+  if(d.who){if(d.el.complete){if(d.pic)shade(d.x+d.iw/2,d.y+d.ih,d.iw,1);person(d,d.ih)}}
   else if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
@@ -589,7 +599,7 @@ function draw(){
  for(const d of D.scene){
   if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn with the moving
   while(!E&&moving.length&&d.g>moving[0].g)moverDraw(moving.shift().d);
-  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);figure(d.el,d.who?sideAt(d.who):null,d.x,d.y,d.iw,h,d.pic);continue}
+  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);person(d,h);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);

@@ -147,6 +147,25 @@ def feet_off(img: Image.Image) -> float:
     return sum(xs) / len(xs) + .5 - a.width / 2
 
 
+def looks(alias: str, rows: list[dict], comps: dict, plan: Plan, now: float | None = None, ref: float | None = None) -> list[list]:
+    """A body's pictures over time, as [time, views (`turnaround`)], in time order; empty when it has had only one.
+
+    The first holds from the start, and the page fades each into the next.
+    What held at `ref` counts from then, and none is later than `now`.
+
+    Components
+    ----------
+    - how: How is somebody shown changing clothes or hair as time goes by?
+    - how_parent: scripts.character_pictures
+    """
+    had = {float(p.get("time") or 0): p for p in (r["picture"] for r in rows if isinstance(r.get("picture"), dict)) if now is None or float(p.get("time") or 0) <= now + 1e-3}
+    past = [t for t in sorted(had) if ref is not None and t <= ref][:-1]
+    kept = [(t, p) for t, p in sorted(had.items()) if t not in past]
+    if len(kept) < 2:
+        return []
+    return [[t, turnaround(f"{alias}@{t:g}", comps | {"picture": p}, plan)] for t, p in kept]
+
+
 def turnaround(alias: str, comps: dict, plan: Plan) -> list[list]:
     """A body's views, for its card and for the way it faces: [label, image, 1 if shown mirrored, shift]; empty when only its front is known.
 
@@ -1195,6 +1214,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods), **({"gone": gone[a][0]} if a in gone else {})}
         if a in bodies and (sides := turnaround(a, c, plan)):  # shown in its card
             item["views"] = sides
+            if had := looks(a, kept.get(a, []), c, plan, now, ref):
+                item["looks"] = had  # which picture the map shows, from when on
             if ways := turns(walks[a], kept.get(a, []), now, ref):
                 item["turns"] = ways  # which of them the map shows, from when on
         items.append(item)

@@ -389,6 +389,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    heard_by: player owzek anhes dolris instes
+    start_time: 955.8057
+    text: I'd like to meet them, when they're ready for visitors.
+    thread: main
+    type: chat
+- speech:
     duration: 6.4444
     heard_by: player owzek anhes dolris instes
     start_time: 878.72
@@ -6746,6 +6753,15 @@ anhes_check_in_186:
 - event:
     duration: 0.1697
     start_time: 955.636
+- outcome:
+    progress: complete
+    value: 'World 955.8057 s: Anhes leans forward, forearms on the table''s edge,
+      eyes on the player. Says in the main thread (proximity text chat, 20 m): "I''d
+      like to meet them, when they''re ready for visitors." Everyone nearby gets it
+      at once.'
+- event_state:
+    time: 948.679
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -6757,8 +6773,8 @@ anhes_check_in_186:
     time: 948.679
     value: 'anhes''s check-in 186: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 948.679
-    value: planned
+    time: 955.8057
+    value: complete
 - involved_entity: anhes
 anhes_check_in_19:
 - object:
@@ -34967,6 +34983,10 @@ instes_check_in_191:
     arrival: true
     wake: true
 instes_check_in_192:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.2318
     start_time: 955.636
@@ -34976,8 +34996,20 @@ instes_check_in_192:
 - event_state:
     time: 922.3296
     value: planned
+- outcome:
+    progress: complete
+    value: 'World 955.8678 s: instes only waits, in their own words: I lean in over
+      my folded hands, eyes widening on the player, and stay quiet to hear the rest.'
+- event_state:
+    time: 923.4006
+    value: interrupted
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lean in over my folded hands, eyes widening on the player, and stay
+      quiet to hear the rest."]'
+    is_checkpoint: false
+    time: 955.8678
 - description:
     time: 922.3296
     value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
@@ -34985,11 +35017,11 @@ instes_check_in_192:
     time: 948.679
     value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
 - event_state:
-    time: 923.4006
-    value: interrupted
-- event_state:
     time: 948.679
     value: planned
+- event_state:
+    time: 955.8678
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -39921,6 +39953,14 @@ owzek:
     heard_by: player owzek anhes dolris instes
     start_time: 913.36
     text: Neighbours. I like that. It's been a small household so far.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    heard_by: player anhes dolris instes owzek
+    start_time: 955.848
+    text: If they ever get in over their head down there, tell them they can call
+      on me.
     thread: main
     type: chat
 - played_by:
@@ -45117,6 +45157,10 @@ owzek_check_in_170:
     value: complete
 - involved_entity: owzek
 owzek_check_in_171:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.212
     start_time: 955.636
@@ -45126,8 +45170,23 @@ owzek_check_in_171:
 - event_state:
     time: 918.3502000000001
     value: planned
+- outcome:
+    progress: complete
+    value: 'World 955.848 s: owzek only waits, in their own words: My thumb stops
+      on the edge of the ledger and I look up at the player. Says in the main thread
+      (proximity text chat, 20 m): "If they ever get in over their head down there,
+      tell them they can call on me." Everyone nearby gets it at once.'
+- event_state:
+    time: 923.4039
+    value: interrupted
 - object:
     type: event
+- pending_resolution:
+    answers: '["My thumb stops on the edge of the ledger and I look up at the player.
+      \"If they ever get in over their head down there, tell them they can call on
+      me.\""]'
+    is_checkpoint: false
+    time: 955.848
 - description:
     time: 918.3502000000001
     value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
@@ -45135,11 +45194,11 @@ owzek_check_in_171:
     time: 948.679
     value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 923.4039
-    value: interrupted
-- event_state:
     time: 948.679
     value: planned
+- event_state:
+    time: 955.848
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -57940,6 +57999,10 @@ player_check_in_148:
 - event:
     duration: 22.9
     start_time: 948.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 971.4148999999999
 - object:
     type: event
 - description:
@@ -64550,6 +64613,7 @@ simulation_clock:
 - world_clock: 922.3296
 - world_clock: 785.6896999999999
 - world_clock: 923.4039
+- world_clock: 955.8678
 - world_clock: 955.8057
 - world_clock: 913.4012
 - world_clock: 923.5148999999999
@@ -64558,6 +64622,7 @@ simulation_clock:
 - world_clock: 916.0296000000001
 - world_clock: 783.5148999999999
 - world_clock: 722.7031
+- world_clock: 955.848
 - world_clock: 883.1475
 - world_clock: 908.7405
 - world_clock: 908.6778
@@ -64588,6 +64653,7 @@ simulation_clock:
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 948.679
+- world_clock: 971.4148999999999
 - world_clock: 908.5148999999999
 - world_clock: 915.8631
 - world_clock: 727.2847

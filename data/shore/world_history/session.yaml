@@ -207,6 +207,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 8.0
+    heard_by: settler world_soul
+    start_time: 122.5517
+    text: If you want a god that specializes in clothes, then Anhes, he's probably
+      your best bet. Yeah, he specializes in thread. Among other things.
+    thread: main
+    type: chat
+- speech:
     duration: 8.2222
     heard_by: settler world_soul
     start_time: 81.1
@@ -948,6 +956,9 @@ player_check_in_18:
 - outcome:
     progress: complete
     value: 'World 75.37 s: the player is still asking their question.'
+- outcome:
+    progress: complete
+    value: 'World 122.5517 s: the player answers.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -968,9 +979,18 @@ player_check_in_18:
     is_checkpoint: false
     saved_at: '2026-12-30T04:28:13.371678+00:00'
     time: 122.55180000000001
+- pending_resolution:
+    answers: '["\"If you want a god that specializes in clothes, then Anhes, he''s
+      probably your best bet. Yeah, he specializes in thread. Among other things.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:29:23.146403+00:00'
+    time: 122.55180000000001
 - event_state:
     time: 73.5048
     value: planned
+- event_state:
+    time: 75.3706
+    value: complete
 - object:
     type: event
 - description:
@@ -980,11 +1000,11 @@ player_check_in_18:
     time: 116.43010000000001
     value: 'player''s check-in 18: player takes in the surroundings and may act.'
 - event_state:
-    time: 75.3706
-    value: complete
-- event_state:
     time: 116.43010000000001
     value: planned
+- event_state:
+    time: 122.55180000000001
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -994,6 +1014,9 @@ player_check_in_19:
 - event:
     duration: 0.1789
     start_time: 78.40480000000001
+- event:
+    duration: 0.1789
+    start_time: 137.206
 - outcome:
     progress: complete
     value: 'World 78.5837 s: the player lets the settler finish.'
@@ -1007,6 +1030,11 @@ player_check_in_19:
     is_checkpoint: false
     saved_at: '2026-12-30T03:52:24.082630+00:00'
     time: 78.58370000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:29:53.137774+00:00'
+    time: 137.3849
 - event_state:
     time: 78.40480000000001
     value: planned
@@ -1015,9 +1043,15 @@ player_check_in_19:
 - description:
     time: 78.40480000000001
     value: 'player''s check-in 19: player takes in the surroundings and may act.'
+- description:
+    time: 130.7061
+    value: 'player''s check-in 19: player takes in the surroundings and may act.'
 - event_state:
     time: 78.58370000000001
     value: complete
+- event_state:
+    time: 130.7061
+    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -1564,6 +1598,11 @@ settler:
     x: 1.296
     y: -11.16
     z: 1.0
+- position:
+    time: 10.6082
+    x: 1.296
+    y: -11.16
+    z: 1.0
 - speech:
     duration: 1.3333
     heard_by: player world_soul
@@ -1643,9 +1682,9 @@ settler:
     time: 0.0
     value: model
 - position:
-    time: 10.6082
-    x: 1.296
-    y: -11.16
+    time: 11.2082
+    x: 1.106
+    y: -10.7
     z: 1.0
 - sexual_orientation:
     time: 0.0
@@ -1701,6 +1740,11 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 10.6082
+    x: -0.317
+    y: 0.767
+    z: 0.0
 - description:
     time: 59.211
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
@@ -1714,12 +1758,17 @@ settler:
     x: 0.38
     y: -0.925
 - position:
-    time: 11.2082
+    time: 35.772
     x: 1.106
     y: -10.7
     z: 1.0
 - position:
-    time: 35.772
+    time: 37.872
+    x: 3.206
+    y: -10.7
+    z: 1.0
+- position:
+    time: 39.972
     x: 1.106
     y: -10.7
     z: 1.0
@@ -1733,9 +1782,9 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 10.6082
-    x: -0.317
-    y: 0.767
+    time: 11.2082
+    x: 0.0
+    y: 0.0
     z: 0.0
 - sprite:
     back: '....................
@@ -1968,13 +2017,18 @@ settler:
 
       '
 - velocity:
-    time: 11.2082
-    x: 0.0
+    time: 35.772
+    x: 1.0
     y: 0.0
     z: 0.0
 - velocity:
-    time: 35.772
-    x: 1.0
+    time: 37.872
+    x: -1.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 39.972
+    x: 0.0
     y: 0.0
     z: 0.0
 - picture:
@@ -1984,15 +2038,23 @@ settler:
     front: 60 60 500 920
     side: 550 60 985 920
 - position:
-    time: 37.872
-    x: 3.206
+    time: 130.706
+    x: 1.106
     y: -10.7
     z: 1.0
+- speech:
+    duration: 4.0
+    heard_by: player world_soul
+    start_time: 133.206
+    text: Thread! Gold thread! Then this ring must be his. Peach Tea, how does one
+      address Anhes?
+    thread: main
+    type: chat
 - mass: 75.0
 - velocity:
-    time: 37.872
-    x: -1.0
-    y: 0.0
+    time: 130.706
+    x: 0.9
+    y: 0.046
     z: 0.0
 - dimensions:
     x: 0.45
@@ -2008,9 +2070,9 @@ settler:
     x: 0.38
     y: -0.925
 - position:
-    time: 39.972
-    x: 1.106
-    y: -10.7
+    time: 132.866
+    x: 3.05
+    y: -10.6
     z: 1.0
 - speech:
     duration: 8.6667
@@ -2022,7 +2084,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 39.972
+    time: 132.866
     x: 0.0
     y: 0.0
     z: 0.0
@@ -2177,6 +2239,13 @@ settler_check_in_11:
 - event:
     duration: 1.5
     start_time: 71.63770000000001
+- event:
+    duration: 0.1544
+    start_time: 130.55169999999998
+- outcome:
+    progress: complete
+    value: 'World 130.71 s: the settler walks over to the ring of stones, bends to
+      look at the gold thread and asks how one addresses Anhes.'
 - outcome:
     progress: complete
     value: 'World 73.14 s: still admiring the kissed hand, the settler will tuck it
@@ -2184,6 +2253,9 @@ settler_check_in_11:
 - event_state:
     time: 71.63770000000001
     value: planned
+- event_state:
+    time: 73.13770000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -2193,13 +2265,31 @@ settler_check_in_11:
     is_checkpoint: false
     saved_at: '2026-12-30T03:49:57.882533+00:00'
     time: 73.13770000000001
+- pending_resolution:
+    answers: '["My eyes go straight to the long gold thread at the centre of the ring
+      of stones. I walk over to the ring at a stately pace, the half of the bread
+      held against my chest, and stop just outside the stones without stepping in,
+      bending at the waist to look at the thread. \"Thread! Gold thread! Then this
+      ring must be his. Peach Tea, how does one address Anhes?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:29:32.565538+00:00'
+    time: 130.7061
 - description:
     time: 71.63770000000001
     value: 'settler''s check-in 11: settler takes in the surroundings and may act.'
+- description:
+    time: 122.55180000000001
+    value: 'settler''s check-in 11: settler takes in the surroundings and may act.'
 - event_state:
-    time: 73.13770000000001
+    time: 122.55180000000001
+    value: planned
+- event_state:
+    time: 130.7061
     value: complete
 - involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 - check_in_attention:
     arrival: true
     wake: true
@@ -2749,6 +2839,20 @@ settler_eyes_the_bread:
     value: complete
 - event_state:
     time: 69.4603
+    value: complete
+settler_goes_to_the_ring:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 130.706
+- description:
+    time: 130.706
+    value: The settler walks over to the ring of stones at a stately pace, their half
+      of the bread held against their chest, stops just outside the stones and bends
+      at the waist to look at the long gold thread at the centre.
+- event_state:
+    time: 130.7061
     value: complete
 settler_half_swoons:
 - event:
@@ -3544,6 +3648,15 @@ simulation_clock:
     time: 73.13770000000001
     value: '{"through": 133, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 73.31660000000001
+    value: '{"through": 137, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 73.47670000000001
+    value: '{"through": 141, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 96.9578
 - world_clock: 11.2082
@@ -3564,6 +3677,8 @@ simulation_clock:
 - world_clock: 6.4457
 - world_clock: 17.55
 - world_clock: 5.4957
+- world_clock: 130.7061
+- world_clock: 137.3849
 - world_clock: 1.1698
 - world_clock: 71.4603
 - world_clock: 1.5
@@ -3599,15 +3714,6 @@ simulation_clock:
 - world_clock: 96.96340000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 73.31660000000001
-    value: '{"through": 137, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 73.47670000000001
-    value: '{"through": 141, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 73.5048
     value: '{"through": 146, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
@@ -3680,6 +3786,14 @@ simulation_clock:
 - turn_state:
     time: 122.55180000000001
     value: '{"through": 205, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 130.7061
+    value: '{"through": 209, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 137.3849
+    value: '{"through": 212, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:
@@ -3850,6 +3964,19 @@ world_soul:
 
       Then their eyes slide to the slice of dark bread, and stay there.'
     time: 81.0
+- narration:
+    text: '"If you want a god that specializes in clothes, then Anhes, he''s probably
+      your best bet. Yeah, he specializes in thread. Among other things."
+
+
+      Montague''s eyes go straight to the long gold thread at the centre of the ring
+      of stones. They walk over at a stately pace, their half of the bread held against
+      their chest, stop just outside the stones and bend at the waist to look at it.
+
+
+      "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
+      Anhes?"'
+    time: 137.385
 - narration:
     revision: 1.0
     text: 'You facepalm, not at the clothes or the excitement over them, but at that

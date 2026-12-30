@@ -152,6 +152,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 8.0
+    heard_by: settler world_soul
+    start_time: 122.5517
+    text: If you want a god that specializes in clothes, then Anhes, he's probably
+      your best bet. Yeah, he specializes in thread. Among other things.
+    thread: main
+    type: chat
+- speech:
     duration: 8.2222
     heard_by: settler world_soul
     start_time: 81.1
@@ -702,18 +710,44 @@ player_check_in_18:
 - event:
     duration: 0.2329
     start_time: 122.31890000000001
+- outcome:
+    progress: complete
+    value: 'World 122.5517 s: the player answers.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["\"If you want a god that specializes in clothes, then Anhes, he''s
+      probably your best bet. Yeah, he specializes in thread. Among other things.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:28:13.371678+00:00'
+    saved_at: '2026-12-30T04:29:23.146403+00:00'
     time: 122.55180000000001
+- event_state:
+    time: 122.55180000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 116.43010000000001
     value: 'player''s check-in 18: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_19:
+- event:
+    duration: 0.1789
+    start_time: 137.206
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:29:53.137774+00:00'
+    time: 137.3849
+- object:
+    type: event
+- description:
+    time: 130.7061
+    value: 'player''s check-in 19: player takes in the surroundings and may act.'
 - event_state:
-    time: 116.43010000000001
+    time: 130.7061
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -1103,6 +1137,11 @@ settler:
       in tails, Monty in rags, and please thank your precious someone for me.
     thread: main
     type: chat
+- position:
+    time: 132.866
+    x: 3.05
+    y: -10.6
+    z: 1.0
 - speech:
     duration: 7.5556
     heard_by: player world_soul
@@ -1342,23 +1381,26 @@ settler:
       .........kkkkk......
 
       '
+- velocity:
+    time: 132.866
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - picture:
     back: 1040 60 1480 920
     faces: right
     file: docs/images/characters/base.png
     front: 60 60 500 920
     side: 550 60 985 920
-- position:
-    time: 39.972
-    x: 1.106
-    y: -10.7
-    z: 1.0
+- speech:
+    duration: 4.0
+    heard_by: player world_soul
+    start_time: 133.206
+    text: Thread! Gold thread! Then this ring must be his. Peach Tea, how does one
+      address Anhes?
+    thread: main
+    type: chat
 - mass: 75.0
-- velocity:
-    time: 39.972
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - dimensions:
     x: 0.45
     y: 0.3
@@ -1461,6 +1503,38 @@ settler_check_in_10:
 - description:
     time: 110.2527
     value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_11:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1544
+    start_time: 130.55169999999998
+- outcome:
+    progress: complete
+    value: 'World 130.71 s: the settler walks over to the ring of stones, bends to
+      look at the gold thread and asks how one addresses Anhes.'
+- event_state:
+    time: 130.7061
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My eyes go straight to the long gold thread at the centre of the ring
+      of stones. I walk over to the ring at a stately pace, the half of the bread
+      held against my chest, and stop just outside the stones without stepping in,
+      bending at the waist to look at the thread. \"Thread! Gold thread! Then this
+      ring must be his. Peach Tea, how does one address Anhes?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:29:32.565538+00:00'
+    time: 130.7061
+- description:
+    time: 122.55180000000001
+    value: 'settler''s check-in 11: settler takes in the surroundings and may act.'
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -1715,6 +1789,20 @@ settler_eyes_the_bread:
       dark bread, and stay there.
 - event_state:
     time: 69.4603
+    value: complete
+settler_goes_to_the_ring:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 130.706
+- description:
+    time: 130.706
+    value: The settler walks over to the ring of stones at a stately pace, their half
+      of the bread held against their chest, stops just outside the stones and bends
+      at the waist to look at the long gold thread at the centre.
+- event_state:
+    time: 130.7061
     value: complete
 settler_half_swoons:
 - object:
@@ -2243,8 +2331,8 @@ shore_site:
     verification: assumed
 simulation_clock:
 - turn_state:
-    time: 122.55180000000001
-    value: '{"through": 205, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 137.3849
+    value: '{"through": 212, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 11.2082
 - world_clock: 5.2547999999999995
@@ -2259,6 +2347,8 @@ simulation_clock:
 - world_clock: 6.4457
 - world_clock: 17.55
 - world_clock: 5.4957
+- world_clock: 130.7061
+- world_clock: 137.3849
 - world_clock: 1.1698
 - world_clock: 3.7099
 - world_clock: 110.2527
@@ -2404,6 +2494,19 @@ world_soul:
 
       Then their eyes slide to the slice of dark bread, and stay there.'
     time: 81.0
+- narration:
+    text: '"If you want a god that specializes in clothes, then Anhes, he''s probably
+      your best bet. Yeah, he specializes in thread. Among other things."
+
+
+      Montague''s eyes go straight to the long gold thread at the centre of the ring
+      of stones. They walk over at a stately pace, their half of the bread held against
+      their chest, stop just outside the stones and bend at the waist to look at it.
+
+
+      "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
+      Anhes?"'
+    time: 137.385
 - narration:
     text: 'You leave your hand where it is until they have finished shaking it. They
       let go, and you take it back. When they are done talking, you say: "Well, part

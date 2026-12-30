@@ -15,7 +15,7 @@ the start or end of an event (the ticks; the `,` `.` keys too); ▶ plays.
 Play runs world time at real time, or 4× or 16× (the speed button next to the
 clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
 1.4 m/s plays as a walk. Under it the tabs, all following the slider
-except Debug, which moves it:
+except Debug, which moves it, and Workflow, which does both:
 
 - **Scene** (opens first; collapsible): the map below, centred on the player
   and following them as the slider moves until you pan or zoom; "Recenter on
@@ -104,6 +104,21 @@ except Debug, which moves it:
   `world/` with `world_history/`) shows its latest row by then, as `world/`
   does; "Show all history" shows every row recorded by then. An entity
   appears with its first timed row.
+- **Workflow** (`workflow_tab.js`): the event loop as a graph, and below it
+  the call history, the Debug tab's events, newest first. The graph is what
+  `story_simulator/workflow_graph.py`'s `graph()` returns, laid out by the
+  page, which knows none of its nodes. The chosen event's path through it is
+  lit and numbered, each step with its time or, after ⏸, how long it waited
+  for an answer; the rest is dashed. The panel (at the bottom of a phone's
+  screen, beside the graph on a wide one) steps from event to event (⏮ ⏭)
+  and through the event's steps (← →, or the arrow keys), and tells of the
+  step its question, what it did, why a character was asked, and the events
+  that passed there. The last step lists the check-ins the event scheduled.
+  Tapping a node goes to it, reached or not. The slider picks the last event
+  by its time, and choosing an event moves the slider; the newest one, if
+  still waiting, opens at the step where it waits. The path is found from
+  the debug log when the page is built (`event_path` in
+  `scripts/world_viewer_debug.py`).
 - **Debug**: how long the simulation took, from the save's
   `debug_log.jsonl`. On top, count, median, total and own time (leaving out
   what was timed inside) by kind and name, slowest first. Then one row per
@@ -235,7 +250,7 @@ uv run python scripts/build_world_viewer.py data/allsides OUT.html --towers /tmp
 ## Rebuilt by the sim each turn
 
 The sim can rebuild the page itself after every export of the save, so the
-page always shows every tab (Scene, Chat, Events, Data, Debug) as of the latest
+page always shows every tab (Scene, Chat, Events, Data, Workflow, Debug) as of the latest
 registry write. It is off unless `STORY_SIM_VIEWER_OUT` is set in the
 environment the sim (the `story-simulator-mcp` server, or any in-process
 driver) runs in:

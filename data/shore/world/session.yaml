@@ -570,17 +570,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 20.0
-    heard_by: settler world_soul
-    start_time: 353341.0982
-    text: 'Montague, Dolris thanks you: she had guessed the saw, and says your reason
-      is better than hers. Tonight she''ll write a tag: an auger, worth a house, because
-      every peg holds by the hole it bored. Instes says well built, and keep the offcuts,
-      they''re the start of the next room; and Owzek is glad for you: you said you
-      would build a home, and it stands, all of it by your own hands.'
-    thread: main
-    type: chat
-- speech:
     duration: 19.5556
     heard_by: settler world_soul
     start_time: 181528.3042
@@ -589,6 +578,17 @@ anhes_ring:
       hole a hand deeper than the others, stand the post in it, then lift it tight
       under the beam and pack stones beneath. A doorway for the next room before the
       first has walls: she likes how you build, and so do I.'
+    thread: main
+    type: chat
+- speech:
+    duration: 20.0
+    heard_by: settler world_soul
+    start_time: 353341.0982
+    text: 'Montague, Dolris thanks you: she had guessed the saw, and says your reason
+      is better than hers. Tonight she''ll write a tag: an auger, worth a house, because
+      every peg holds by the hole it bored. Instes says well built, and keep the offcuts,
+      they''re the start of the next room; and Owzek is glad for you: you said you
+      would build a home, and it stands, all of it by your own hands.'
     thread: main
     type: chat
 - speech:
@@ -720,14 +720,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 6.2222
-    heard_by: player settler world_soul
-    start_time: 247.946
-    text: You're very welcome, Montague. That's the first thing anyone has asked me
-      to make, and I enjoyed it. Wear it well.
-    thread: main
-    type: chat
-- speech:
     duration: 25.7778
     heard_by: settler world_soul
     start_time: 1560715.9221
@@ -738,6 +730,14 @@ anhes_ring:
       posts to stand either side of the window and two crosspieces between them, one
       under the sill and one over the top. And she's keeping count of that pile of
       split ends.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.2222
+    heard_by: player settler world_soul
+    start_time: 247.946
+    text: You're very welcome, Montague. That's the first thing anyone has asked me
+      to make, and I enjoyed it. Wear it well.
     thread: main
     type: chat
 - speech:
@@ -837,18 +837,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 21.3333
-    heard_by: settler world_soul
-    start_time: 1291809.0534
-    text: Montague, Instes gives it gladly, and it's all beside the ring, with a plank
-      for the shelf and a thick one for the bench. Four posts are for the corners
-      and two for the door; four beams go round the top, the fifth is the ridge, and
-      the sixth is for sawing into the two one-metre posts that hold the ridge up.
-      Please save the split ends, those are her walls. And if you want hinges for
-      Owzek's door, say so and they're yours.
-    thread: main
-    type: chat
-- speech:
     duration: 30.0
     heard_by: settler world_soul
     start_time: 1107784.7499
@@ -929,6 +917,18 @@ anhes_ring:
       by my thread, for you, with Montague's love. Dolris, they're building a table
       for six next, and ask if you have a drawknife or a plane, so nobody gets a splinter
       in a sleeve. And they ask how you all are.
+    thread: main
+    type: chat
+- speech:
+    duration: 21.3333
+    heard_by: settler world_soul
+    start_time: 1291809.0534
+    text: Montague, Instes gives it gladly, and it's all beside the ring, with a plank
+      for the shelf and a thick one for the bench. Four posts are for the corners
+      and two for the door; four beams go round the top, the fifth is the ridge, and
+      the sixth is for sawing into the two one-metre posts that hold the ridge up.
+      Please save the split ends, those are her walls. And if you want hinges for
+      Owzek's door, say so and they're yours.
     thread: main
     type: chat
 - speech:
@@ -5653,7 +5653,11 @@ player:
       work with the settler, to guide them and build beside them. They have introduced
       themselves as Peach Tea.'
 - dimensions:
-    time: 441.241
+    time: 2162174.231
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
 - object:
     type: player
 - speech:
@@ -5787,9 +5791,11 @@ player:
       less thing to worry about getting dirty when your clothes arrive.
     thread: main
     type: chat
-- attention_mask:
-    time: 409.6845
-    value: none
+- position:
+    time: 2162174.231
+    x: 5.3
+    y: -10.4
+    z: 1.0
 - speech:
     duration: 4.8889
     heard_by: settler world_soul
@@ -6028,27 +6034,25 @@ player:
       .........kkkkk......
 
       '
+- velocity:
+    time: 2162174.231
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- facing:
+    time: 2162174.231
+    x: -1.0
+    y: 0.0
 - picture:
     back: 1004 40 1530 950
     faces: right
     file: docs/images/characters/player.png
     front: 15 40 526 950
     side: 527 40 1003 950
+- attention_mask:
+    time: 2162174.231
+    value: speech contact sight
 - mass: 75.0
-- position:
-    time: 142.916
-    x: 5.3
-    y: -10.4
-    z: 1.0
-- velocity:
-    time: 142.916
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- facing:
-    time: 142.916
-    x: -1.0
-    y: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -7020,6 +7024,27 @@ player_check_in_42:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+player_check_in_43:
+- event:
+    duration: 0.1944
+    start_time: 2162174.131
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:01:01.003745+00:00'
+    time: 2162174.3254
+- object:
+    type: event
+- description:
+    time: 2162174.3021
+    value: 'player''s check-in 43: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162174.3021
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler came into sight
 player_check_in_5:
 - event:
     duration: 3.67
@@ -7159,6 +7184,21 @@ player_eats_their_bread:
 - event_state:
     time: 157.76940000000002
     value: complete
+player_fades_in:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2162174.231
+- description:
+    time: 2162174.231
+    value: The player, Peach Tea, fades back into existence, clothes and all, on the
+      very spot in Anhes's ring where they faded out twenty-five days ago, an arm's
+      length from the settler.
+- event_state:
+    time: 2162174.131
+    value: planned
+- involved_entity: settler
 player_fades_out:
 - object:
     type: event
@@ -8025,6 +8065,15 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.6667
+    heard_by: player world_soul
+    start_time: 2162179.302
+    text: Peach Tea! You're back, and I'm in my shirt sleeves! I built you a home,
+      and there's a table in it, and four gods are coming to dinner. Would you like
+      to see it?
+    thread: main
+    type: chat
+- speech:
     duration: 16.0
     heard_by: world_soul
     start_time: 1107728.6918
@@ -8237,6 +8286,10 @@ settler:
       horribly jealous.
     thread: main
     type: chat
+- facing:
+    time: 2162174.3021
+    x: 1.0
+    y: 0.4
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -8536,6 +8589,11 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
+- position:
+    time: 2162131.752
+    x: 4.6
+    y: -10.7
+    z: 1.0
 - speech:
     duration: 4.2222
     heard_by: world_soul
@@ -8550,6 +8608,18 @@ settler:
     text: Ten, Dolris, and I mean to finish with ten! Thank you, all of you.
     thread: main
     type: chat
+- velocity:
+    time: 2162131.752
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- picture:
+    back: 894 79 1180 741
+    faces: right
+    file: docs/images/characters/montague_shirt_sleeves.png
+    front: 78 79 366 741
+    side: 482 79 777 741
+    time: 2162114.131
 - speech:
     duration: 8.6667
     heard_by: player world_soul
@@ -8590,16 +8660,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 14.8889
-    heard_by: world_soul
-    start_time: 658969.862
-    text: 'Anhes, the triangles hold! They creaked once, and so did I. Peach Tea''s
-      whole roof stands in outline, with nothing on the floor beneath it. My chest
-      is nearly empty: may I have food and water for another week, please? And how
-      are all of you? I only ever talk about beams.'
-    thread: main
-    type: chat
-- speech:
     duration: 1.1111
     heard_by: world_soul
     start_time: 9795.808
@@ -8628,6 +8688,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 14.8889
+    heard_by: world_soul
+    start_time: 658969.862
+    text: 'Anhes, the triangles hold! They creaked once, and so did I. Peach Tea''s
+      whole roof stands in outline, with nothing on the floor beneath it. My chest
+      is nearly empty: may I have food and water for another week, please? And how
+      are all of you? I only ever talk about beams.'
+    thread: main
+    type: chat
+- speech:
     duration: 12.0
     heard_by: world_soul
     start_time: 353296.934
@@ -8653,11 +8723,6 @@ settler:
       in my own room tonight, roof or no roof.
     thread: main
     type: chat
-- position:
-    time: 2122514.131
-    x: 21.5
-    y: -9.4
-    z: 1.0
 - speech:
     duration: 4.2222
     heard_by: world_soul
@@ -8757,15 +8822,6 @@ settler:
       a wide sill and two chairs? And Anhes, hinges for a door and two shutters, please.'
     thread: main
     type: chat
-- velocity:
-    time: 2122514.131
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- facing:
-    time: 2122516.131
-    x: 0.0
-    y: 1.0
 - speech:
     duration: 3.5556
     heard_by: world_soul
@@ -8869,13 +8925,6 @@ settler:
       back, will you all come and eat with us there?
     thread: main
     type: chat
-- picture:
-    back: 1063 74 1454 915
-    faces: right
-    file: docs/images/characters/montague_silver_chatgpt_1.png
-    front: 77 74 473 915
-    side: 566 74 964 915
-    time: 2122222.9938
 settler_admires_their_hair:
 - object:
     type: event
@@ -9262,6 +9311,39 @@ settler_check_in_10:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_100:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1711
+    start_time: 2162174.131
+- outcome:
+    progress: complete
+    value: 'World 2162174 s: the settler starts so hard they sit down backward, scrambles
+      up, and throws both arms open to the player.'
+- event_state:
+    time: 2162174.3021
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I start so hard I sit down backward on the ground, both hands flat
+      behind me. My eyes go very wide. Then I scramble up, look down at my shirt sleeves
+      in horror, brush a curl of sawdust off one, give up, and throw both arms open.\n\n\"Peach
+      Tea! You''re back, and I''m in my shirt sleeves! I built you a home, and there''s
+      a table in it, and four gods are coming to dinner. Would you like to see it?\"\n\nI
+      stay where I am, arms still out for a hug if they want one, bouncing on my heels."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:00:40.389504+00:00'
+    time: 2162174.3021
+- description:
+    time: 2162174.131
+    value: 'settler''s check-in 100: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_goes_to_the_ring_in_the_morning ended; player came into sight
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -13117,6 +13199,10 @@ settler_goes_to_the_ring_78376:
 settler_goes_to_the_ring_in_the_morning:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 2162174 s: the settler kneels by the gold thread in shirt sleeves.
+      Before they have said a word, the air beside them stirs.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -13125,15 +13211,15 @@ settler_goes_to_the_ring_in_the_morning:
 - event:
     duration: 60.0
     start_time: 2162114.131
+- event_state:
+    time: 2162174.131
+    value: complete
 - description:
     time: 2162114.131
     value: 'The next morning, in shirt sleeves, the settler goes to the ring and kneels
       by the gold thread. They mean to ask Anhes for two dozen boards, two hinges,
       and two mattresses with bedding: a bed for themself, one for the player, and
       a door for their own back doorway.'
-- event_state:
-    time: 2122477.2703
-    value: planned
 - involved_entity: settler
 settler_half_swoons:
 - object:
@@ -14010,6 +14096,21 @@ settler_stands_waiting:
 - event_state:
     time: 11.2082
     value: complete
+settler_starts_and_scrambles_up:
+- object:
+    type: event
+- event:
+    duration: 5.0
+    start_time: 2162174.3021
+- description:
+    time: 2162174.3021
+    value: The settler starts so hard that they sit down backward on the ground, both
+      hands flat behind them, eyes very wide. Then they scramble up, look down at
+      their shirt sleeves in horror, brush a curl of sawdust off one, give up, and
+      throw both arms open, bouncing on their heels.
+- event_state:
+    time: 2162174.3021
+    value: complete
 settler_steps_aside:
 - object:
     type: event
@@ -14628,6 +14729,7 @@ simulation_clock:
 - world_clock: 5.7099
 - world_clock: 362.3709
 - world_clock: 532027.4
+- world_clock: 2162174.3254
 - world_clock: 2116822.8049999997
 - world_clock: 49.6543
 - world_clock: 20066.6
@@ -14639,6 +14741,7 @@ simulation_clock:
 - world_clock: 1291719.4
 - world_clock: 10.840000000000002
 - world_clock: 203.4117
+- world_clock: 2162174.3021
 - world_clock: 1559730.623
 - world_clock: 8.7299
 - world_clock: 392226.501
@@ -14733,8 +14836,10 @@ simulation_clock:
 - world_clock: 59.211
 - random_seed: 20261228
 - turn_state:
-    time: 2162174.131
-    value: '{"through": 793, "queue": [], "sight": {"player": [], "settler": []}}'
+    time: 2162174.3254
+    value: '{"through": 805, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1925822.8052
@@ -15406,6 +15511,21 @@ world_soul:
       Soon there is no bread left.'
     time: 196.197
 - narration:
+    text: 'Morning. Twenty-five days have gone by on the shore. Montague kneels by
+      the gold thread in shirt sleeves, about to speak, when you fade back in on the
+      very spot where you left, clothes and all.
+
+
+      They start so hard they sit down backward on the ground, both hands flat behind
+      them, eyes very wide. Then they scramble up, look down at their sleeves in horror,
+      brush off a curl of sawdust, give up, and throw both arms open. “Peach Tea!
+      You''re back, and I''m in my shirt sleeves! I built you a home, and there''s
+      a table in it, and four gods are coming to dinner. Would you like to see it?”
+
+
+      They stay where they are, arms still out, bouncing on their heels.'
+    time: 2162187.97
+- narration:
     text: 'Montague starts at the voice and grabs your sleeve. Then they let go, lay
       that hand on their heart and bow to the gold thread from where they sit, as
       low as folded legs allow, watching you sideways out of the bow.
@@ -15474,31 +15594,6 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
-- narration:
-    text: '"If you want a god that specializes in clothes, then Anhes, he''s probably
-      your best bet. Yeah, he specializes in thread. Among other things."
-
-
-      Montague''s eyes go straight to the long gold thread at the centre of the ring
-      of stones. They walk over at a stately pace, their half of the bread held against
-      their chest, stop just outside the stones and bend at the waist to look at it.
-
-
-      "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
-      Anhes?"'
-    time: 137.385
-- narration:
-    text: '"You look great, Montague."
-
-
-      Montague presses their outstretched hand to the waistcoat, over the heart, and
-      stands a full inch taller. They run both thumbs down the velvet lapels, step
-      up to you and hold out a hand to help you up from the ground.
-
-
-      "Great! I shall never take it off. And you, Peach Tea, what would you wear,
-      if you could have anything?"'
-    time: 345.793
 - narration:
     text: '"Great. And are you happy with all of your appearance? You can look however
       you want."
@@ -15678,6 +15773,31 @@ world_soul:
       the back, and makes a doorway there for the next room. By the end of the fourth
       day both ends are walled to the peak, and the room has a left and a right.
     time: 255490.1
+- narration:
+    text: '"If you want a god that specializes in clothes, then Anhes, he''s probably
+      your best bet. Yeah, he specializes in thread. Among other things."
+
+
+      Montague''s eyes go straight to the long gold thread at the centre of the ring
+      of stones. They walk over at a stately pace, their half of the bread held against
+      their chest, stop just outside the stones and bend at the waist to look at it.
+
+
+      "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
+      Anhes?"'
+    time: 137.385
+- narration:
+    text: '"You look great, Montague."
+
+
+      Montague presses their outstretched hand to the waistcoat, over the heart, and
+      stands a full inch taller. They run both thumbs down the velvet lapels, step
+      up to you and hold out a hand to help you up from the ground.
+
+
+      "Great! I shall never take it off. And you, Peach Tea, what would you wear,
+      if you could have anything?"'
+    time: 345.793
 - narration:
     text: '"Okay, here we go then."
 

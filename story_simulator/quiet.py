@@ -21,6 +21,7 @@ from typing import NamedTuple
 import yaml
 
 from story_simulator import character, core
+from story_simulator.debug_log import Span
 from story_simulator.speech import spoken
 
 # What only stands by: at least one of these has to be there...
@@ -165,7 +166,8 @@ async def play_on(session, result: dict, most: int = 6) -> tuple[dict, list[str]
             break
         if (settled := quiet_rows(registrar, alias, answers[0])) is None:
             break
-        core.registrar_sessions.update_registry(session, yaml.safe_dump(settled[0], sort_keys=False, allow_unicode=True))
+        with Span("step", "settled_by_rule", save_dir=core.registrar_sessions.export_dir(session), event=alias):  # so the log tells it from the host's
+            core.registrar_sessions.update_registry(session, yaml.safe_dump(settled[0], sort_keys=False, allow_unicode=True))
         told.append(settled[1])
         result = await core.advance_simulation(session, alias, "resolved; rows written.", ["Nothing else follows."])
     return result, told

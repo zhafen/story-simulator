@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who played each turn</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#22252a;--dim:#5d646e;--line:#dcdeda;--now:#1f5fa8;--nowbg:#e6eff9;--ok:#2c6e49;--bad:#a3271f;--badbg:#fbe9e7}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e6e7e8;--dim:#a2a9b3;--line:#363b41;--now:#8fbcf0;--nowbg:#1d2c3e;--ok:#86c9a2;--bad:#f3a59d;--badbg:#3b2220}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.35rem;margin:0 0 4px}h2{font-size:1.05rem;margin:28px 0 8px}
+p{margin:6px 0}.dim{color:var(--dim);font-size:.88rem}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.warn{background:var(--badbg);color:var(--bad);border-radius:6px;padding:8px 10px;margin:8px 0;font-weight:600;overflow-wrap:anywhere}
+.big{font-size:1.12rem;font-weight:600;margin:4px 0 8px}ol{list-style:none;margin:10px 0;padding:0}
+ol li{padding:4px 8px;border-radius:5px;display:flex;gap:8px}ol li span:first-child{width:1.2em;flex:none;text-align:center}
+li.now{background:var(--nowbg);color:var(--now);font-weight:600}li.done span:first-child{color:var(--ok)}li.ahead,li.skipped{color:var(--dim)}
+code{font:.85em ui-monospace,monospace;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}th{font-size:.82rem;color:var(--dim);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button,#more{font:inherit;font-size:.92rem;min-height:40px;padding:4px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--now);color:var(--bg);border-color:var(--now)}
+details.t{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}details.bad{border-color:var(--bad)}
+summary{padding:10px 14px;cursor:pointer;list-style:none}.in summary{padding:8px 0}.in summary::before{content:"▸ "}.in details[open]>summary::before{content:"▾ "}summary::-webkit-details-marker{display:none}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.in{padding:0 14px 12px;border-top:1px solid var(--line)}
+.q{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;padding-left:10px;border-left:3px solid var(--line)}.hid{color:var(--dim);font-style:italic}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;max-height:420px;overflow:auto}.badt{color:var(--bad);font-weight:600}
+</style></head><body><main>
+<h1>Who played each turn</h1><p class="dim" id="age"></p><div id="host"></div>
+<h2>Where the simulation is</h2><div class="card" id="now"></div>
+<h2>Who answered</h2><p class="dim" id="span"></p><div class="card"><table id="sum"></table></div>
+<h2>Turns, latest first</h2><div class="chips" id="chips"></div><div id="list"></div><button id="more">Show more</button>
+</main><script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap=s=>s?s[0].toUpperCase()+s.slice(1).replace(/_/g," "):s;
+const dur=ms=>ms==null?"":ms<1000?"under 1 s":ms<90e3?(ms/1e3).toFixed(ms<1e4?1:0)+" s":ms<54e5?Math.round(ms/6e4)+" min":(ms/36e5).toFixed(1)+" h";
+const at=s=>new Date(s).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const age=()=>{const s=Date.now()/1e3-D.made;$("age").textContent=`A snapshot from ${at(D.made*1e3)}, ${s<5?"just now":dur(s*1e3)+" ago"}. It does not update by itself.`};age();setInterval(age,1000);
+if(D.host)$("host").innerHTML='<p class="warn">For the host only: this page tells what the player must not know.</p>';
+const n=D.now,mark={now:"▶",done:"✓",skipped:"–",ahead:"·"},said={now:"now",done:"done",skipped:"not needed this time",ahead:"still to come"};
+$("now").innerHTML=n.warnings.map(w=>`<p class="warn">${esc(w)}</p>`).join("")+`<p class="big">${esc(n.headline)}</p>`+
+ (n.event?`<p class="dim">Event <code>${esc(n.event)}</code>${n.world_time!=null?`, world time ${+n.world_time.toFixed(2)} s`:""}</p>`:"")+
+ (n.function?`<p>Function <code>${esc(n.function)}</code>${n.how?`<br><span class="dim">${esc(n.how)}</span>`:""}</p>`:"")+
+ `<ol>${n.stages.map(([,l,s])=>`<li class="${s}"><span aria-hidden="true">${mark[s]}</span><span>${esc(l)}${s=="skipped"?' <span class="dim">(not needed)</span>':""}</span></li>`).join("")}</ol>`+
+ (n.by_agents?`<p class="dim">Agents listening: ${esc(n.listening.map(cap).join(", ")||"none")}${n.model.some(w=>!n.listening.includes(w))?`. <span class="badt">Not listening: ${esc(n.model.filter(w=>!n.listening.includes(w)).map(cap).join(", "))}</span>`:""}</p>`:"")+
+ (n.queued.length?`<p class="dim">Queued: ${esc(n.queued.map(([t,a])=>`${a} at ${+t.toFixed(2)} s`).join(", "))}</p>`:"");
+$("span").textContent=D.from?`${D.turns.length} turns since ${at(D.from)}, as far back as this log goes.`:"No turns logged.";
+const kinds=["choice","outcome","plan"],tot={};
+for(const t of D.turns)for(const a of t.answers)if(a.status=="ok"||a.status=="error"){const r=tot[a.by]??={n:0,ms:[]};r[a.what]=(r[a.what]||0)+1;r.n++;if(a.ms!=null)r.ms.push(a.ms)}
+const med=a=>a.length?dur(a.sort((x,y)=>x-y)[a.length>>1]):"";
+const count=(k,w)=>k?`${k} ${w}${k>1?"s":""}`:"";
+$("sum").innerHTML="<tr><th>Answerer</th><th>Answers given</th></tr>"+Object.entries(tot).sort((a,b)=>b[1].n-a[1].n)
+ .map(([k,r])=>`<tr><td>${esc(cap(k))}</td><td>${kinds.map(x=>count(r[x],x)).filter(Boolean).join(", ")}${r.ms.length?`<br><span class="dim">usually ${med(r.ms)}</span>`:""}</td></tr>`).join("")+
+ `<tr><td>Not asked (skipped)</td><td>${count(D.turns.filter(t=>t.skipped).length,"turn")||"none"}</td></tr>`;
+let who="",only=false,lim=40;
+const bad=t=>t.warnings.length||t.errors.length||t.answers.some(a=>a.replies>1||a.status=="given up")||t.again;
+function chips(){$("chips").innerHTML=["",...D.who,"~"].map(w=>`<button data-w="${esc(w)}" aria-pressed="${w=="~"?only:who==w}">${w=="~"?"Only problems":w?esc(cap(w)):"Everyone"}</button>`).join("")}
+function turn(t){
+ const c=t.answers.find(a=>a.what=="choice"),hid=w=>`<p class="hid">Hidden from the player: ${w}.</p>`;
+ const by=t.skipped?"not asked":c?`${c.status=="waiting"?"waiting for "+c.by:c.status=="given up"?"asked, never answered":"answered by "+c.by}${c.ms!=null?`, ${dur(c.ms)}`:""}`:"the host decided";
+ return `<details class="t ${t.warnings.length||t.errors.length?"bad":""}"><summary><div class="top"><b>${esc(cap(t.who)||"World event")}</b><span class="dim">${t.t!=null?`world ${t.t.toFixed(2)} s · `:""}${at(t.start)}</span></div>
+ <div>${esc(by)}</div>${t.warnings.map(w=>`<div class="badt">Wrong answerer? ${esc(w)}</div>`).join("")}${t.errors.map(e=>`<div class="badt">Failed: ${esc(e)}</div>`).join("")}
+ ${c?.replies>1?`<div class="badt">Asked ${c.replies} times</div>`:""}${t.again?'<div class="dim">Played again later (retried or rewound)</div>':""}
+ ${t.lines.map(l=>`<div class="q"><b>${esc(cap(l.who))}${l.whisper?" (whisper)":""}:</b> ${esc(l.text)}</div>`).join("")}</summary><div class="in">
+ ${t.event?`<p class="dim"><code>${esc(t.event)}</code></p>`:hid("which event it was")}
+ ${D.host&&t.who&&t.who!="player"?`<p>Why: ${esc(t.skipped?t.skip:t.why)}</p>`:""}
+ <table><tr><th>Step</th><th>Answered by</th><th>Took</th></tr>${t.answers.map(a=>`<tr><td>${esc(cap(a.what))}</td><td>${esc(a.by)}${a.status!="ok"?` (${esc(a.status)})`:""}</td><td>${dur(a.ms)||"with the last"}</td></tr>`).join("")}<tr><td>Computing</td><td>the server</td><td>${dur(t.ms)}</td></tr></table>
+ ${t.choice?`<p>${t.who=="player"?"What the player chose":"What they chose"}${t.matches===true?' <span class="dim">(matches the hash taken then)</span>':t.matches===false?' <span class="badt">(differs from the hash taken then)</span>':""}</p><div class="q">${esc(t.choice)}</div>`:""}
+ ${t.hidden?hid(t.who&&!t.skipped?"why they were asked, their prompt and their choice":"what happened"):""}
+ <p class="dim">${count(t.rows,"row")||"No rows"} written${t.entries.length?`, write-log ${t.entries.length>1?"entries":"entry"} ${t.entries.join(", ")}`:""}${t.prompt_chars?`. Prompt of ${t.prompt_chars.toLocaleString()} characters`:""}${t.prompt_sha?`, hash <code>${t.prompt_sha}</code>`:""}</p>
+ ${D.host&&t.wrote.length?`<details><summary>Rows written</summary><pre>${esc(t.wrote.map(([a,k,v])=>`${a}  ${k}  ${JSON.stringify(v)}`).join("\n"))}</pre></details>`:""}
+ ${t.prompt?`<details><summary>The prompt</summary><pre>${esc(t.prompt)}</pre></details>`:""}</div></details>`}
+function draw(){const all=[...D.turns.filter(t=>(!who||t.who==who)&&(!only||bad(t))),...(who?[]:D.undone)].sort((a,b)=>a.start<b.start?1:-1);
+ $("list").innerHTML=all.slice(0,lim).map(t=>t.answers?turn(t):`<div class="card" style="margin:8px 0">The host ${t.what} <span class="dim">${at(t.start)}, write-log ${t.entries.join(", ")||"not recorded"}</span></div>`).join("")||'<p class="dim">None.</p>';
+ $("more").hidden=all.length<=lim;$("more").textContent=`Show more (${all.length-lim} left)`}
+$("chips").onclick=e=>{const w=e.target.dataset.w;if(w==null)return;if(w=="~")only=!only;else who=w;lim=40;chips();draw()};$("more").onclick=()=>{lim+=80;draw()};
+chips();draw();
+</script></body></html>

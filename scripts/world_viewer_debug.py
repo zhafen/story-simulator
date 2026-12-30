@@ -106,8 +106,8 @@ def nest(records: list[dict]) -> list[dict]:
     return nodes
 
 
-def events(nodes: list[dict]) -> list[dict]:
-    """Return one row per event processed, newest first, each with the spans that worked on it.
+def gather(nodes: list[dict]) -> list[dict]:
+    """Return one row per event processed, oldest first, each with the spans that worked on it.
 
     The host's calls into the loop (advance_simulation) are opened up, since
     one can cover several events and one event several of them. An event
@@ -134,8 +134,18 @@ def events(nodes: list[dict]) -> list[dict]:
             row = latest[event] = {"event": event, "spans": []}
             rows.append(row)
         row["spans"].append(n)
+    return rows
+
+
+def events(nodes: list[dict]) -> list[dict]:
+    """Return `gather`'s rows, newest first, as the Debug tab shows them.
+
+    Components
+    ----------
+    - how: How does the page list what was processed?
+    """
     out = []
-    for row in reversed(rows):
+    for row in reversed(gather(nodes)):
         spans = row["spans"]
         waits = [n for n in spans if n["kind"] == "agent"]
         # A pause is over once a later call took the event up again.

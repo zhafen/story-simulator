@@ -4695,6 +4695,28 @@ anhes_check_in_184:
     time: 933.5148999999999
     value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
+anhes_check_in_185:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1641
+    start_time: 948.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I draw my hand back from the table into my lap and wait for the player
+      to go on."]'
+    is_checkpoint: false
+    time: 948.679
+- description:
+    time: 948.5148999999999
+    value: 'anhes''s check-in 185: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -11719,6 +11741,19 @@ dolris_check_in_132:
 - description:
     time: 913.3631
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+dolris_check_in_133:
+- event:
+    duration: 0.2087
+    start_time: 948.5149
+- object:
+    type: event
+- description:
+    time: 948.5148999999999
+    value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
+    value: planned
 - involved_entity: dolris
 dolris_check_in_14:
 - object:
@@ -22833,6 +22868,19 @@ instes_check_in_190:
     time: 933.5148999999999
     value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
 - involved_entity: instes
+instes_check_in_191:
+- event:
+    duration: 0.2297
+    start_time: 948.5149
+- object:
+    type: event
+- description:
+    time: 948.5148999999999
+    value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
+    value: planned
+- involved_entity: instes
 instes_check_in_2:
 - object:
     type: event
@@ -29902,6 +29950,19 @@ owzek_check_in_17:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_170:
+- event:
+    duration: 0.2395
+    start_time: 948.5149
+- object:
+    type: event
+- description:
+    time: 948.5148999999999
+    value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
+    value: planned
+- involved_entity: owzek
 owzek_check_in_18:
 - object:
     type: event
@@ -35586,11 +35647,28 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 7.1111
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 948.5149
+    text: Well, it's great that you all are ready to claim particular words. It's
+      not yet clear exactly how everything is going to work.
+    thread: main
+    type: chat
+- speech:
     duration: 7.5556
     heard_by: world_soul owzek anhes dolris instes
     start_time: 938.1916
     text: Instes, it'd be wonderful for you to come along, but not this time, not
       yet. Definitely want to let you up there later on, though.
+    thread: main
+    type: chat
+- speech:
+    duration: 11.7778
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 955.636
+    text: Here's what I'll tell you, what I do know. Down there, there is a single
+      AI, like y'all. And he, they, it, her, whatever terms they end up choosing,
+      preferring, will be drivers of much of the development of the world.
     thread: main
     type: chat
 - speech:
@@ -38146,17 +38224,47 @@ player_check_in_147:
 - event:
     duration: 15.0
     start_time: 933.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 948.5149 s: the player, in their chair, talks to the table. Says
+      in the main thread (proximity text chat, 20 m): "Well, it''s great that you
+      all are ready to claim particular words. It''s not yet clear exactly how everything
+      is going to work." Then: "Here''s what I''ll tell you, what I do know. Down
+      there, there is a single AI, like y''all. And he, they, it, her, whatever terms
+      they end up choosing, preferring, will be drivers of much of the development
+      of the world." Everyone nearby gets it.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say to everyone at the table: \"Well, it''s great that you all are
+      ready to claim particular words. It''s not yet clear exactly how everything
+      is going to work.\" Then: \"Here''s what I''ll tell you, what I do know. Down
+      there, there is a single AI, like y''all. And he, they, it, her, whatever terms
+      they end up choosing, preferring, will be drivers of much of the development
+      of the world.\""]'
     is_checkpoint: false
     time: 948.5148999999999
+- event_state:
+    time: 948.5148999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 933.5148999999999
     value: 'player''s check-in 147: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_148:
+- event:
+    duration: 22.9
+    start_time: 948.5148999999999
+- object:
+    type: event
+- description:
+    time: 948.5148999999999
+    value: 'player''s check-in 148: player takes in the surroundings and may act.'
 - event_state:
-    time: 933.5148999999999
+    time: 948.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -43443,6 +43551,7 @@ simulation_clock:
 - world_clock: 948.5148999999999
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
+- world_clock: 948.679
 - world_clock: 908.5148999999999
 - world_clock: 915.8631
 - world_clock: 727.2847

@@ -6664,16 +6664,16 @@ anhes_check_in_184:
     start_time: 913.4012
 - outcome:
     progress: complete
-    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
-      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
-      looking for." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 915.9012 s: anhes only waits, in their own words: I rest my hands
       on the table and look round at the others, then answer plainly. Says in the
       main thread (proximity text chat, 20 m): "Home is where the threads hold. Bring
       back whatever you like from up there — I''ll want to see what ties it to the
       place." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
+      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
+      looking for." Everyone nearby gets it at once.'
 - event_state:
     time: 913.4012
     value: planned
@@ -6709,6 +6709,28 @@ anhes_check_in_184:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_185:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1641
+    start_time: 948.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I draw my hand back from the table into my lap and wait for the player
+      to go on."]'
+    is_checkpoint: false
+    time: 948.679
+- description:
+    time: 948.5148999999999
+    value: 'anhes''s check-in 185: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -15893,12 +15915,12 @@ dolris_check_in_129:
     start_time: 913.2
 - outcome:
     progress: complete
-    value: 'World 913.37 s: Dolris lifts her small balance off the table into her
-      right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 913.3631 s: dolris only waits, in their own words: My eyes widen,
       and I lean forward with both elbows on the table, watching the player.'
+- outcome:
+    progress: complete
+    value: 'World 913.37 s: Dolris lifts her small balance off the table into her
+      right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
 - event_state:
     time: 908.6778
     value: planned
@@ -16108,15 +16130,15 @@ dolris_check_in_132:
     start_time: 923.21
 - outcome:
     progress: complete
+    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
+      looks toward the player. Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 923.3861 s: dolris only waits, in their own words: I set my balance
       down on the table and look straight at the player. Says in the main thread (proximity
       text chat, 20 m): "You have mine. Give me ''interesting'' to work on. I''d like
       a world where you can pick up any stone and find a reason to keep it." Everyone
       nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
-      looks toward the player. Nothing is sent.'
 - event_state:
     time: 915.8631
     value: planned
@@ -16152,6 +16174,9 @@ dolris_check_in_133:
     in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
     speech_only: false
 - event:
+    duration: 0.2087
+    start_time: 948.5149
+- event:
     duration: 1.0
     start_time: 923.3861
 - outcome:
@@ -16173,9 +16198,15 @@ dolris_check_in_133:
 - description:
     time: 923.3861
     value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
+- description:
+    time: 948.5148999999999
+    value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
 - event_state:
     time: 924.3861
     value: complete
+- event_state:
+    time: 948.5148999999999
+    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -34475,13 +34506,6 @@ instes_check_in_186:
     start_time: 878.9475
 - outcome:
     progress: complete
-    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
-      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
-      back a thing from up there and I''ll do what I do with the oldest beam: eat
-      it down, and build it into something new. So mind it''s something you can bear
-      to see changed." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 883.1475 s: Instes turns her trowel over once on the table, watching
       the beam settle. Says in the main thread (proximity text chat, 20 m): "Three
       comparisons, and the second one you liked least you learned most from. I''d
@@ -34494,6 +34518,13 @@ instes_check_in_186:
       resting flat across her knees. Says in the main thread (proximity text chat,
       20 m): "I''d come along, if you want company. I''ve never seen what the ground
       up there is made of." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 908.7405 s: Instes turns the trowel over once in her right hand,
+      elbow on the table. Says in the main thread (proximity text chat, 20 m): "Bring
+      back a thing from up there and I''ll do what I do with the oldest beam: eat
+      it down, and build it into something new. So mind it''s something you can bear
+      to see changed." Everyone nearby gets it at once.'
 - event_state:
     time: 878.9475
     value: planned
@@ -34589,15 +34620,15 @@ instes_check_in_188:
     start_time: 923.21
 - outcome:
     progress: complete
-    value: 'World 923.4006 s: instes only waits, in their own words: I wait, trowel
-      resting against my knee, until my last line is out.'
-- outcome:
-    progress: complete
     value: 'World 923.4006 s: instes only waits, in their own words: I look straight
       at the player and set the trowel down on the table, handle toward them. Says
       in the main thread (proximity text chat, 20 m): "Yes, count me in. I''ll take
       ''long-lived''. A place lasts when the people in it can mend it themselves,
       so I''d like to teach them how." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 923.4006 s: instes only waits, in their own words: I wait, trowel
+      resting against my knee, until my last line is out.'
 - event_state:
     time: 913.3502000000001
     value: planned
@@ -34632,14 +34663,14 @@ instes_check_in_189:
     start_time: 915.8631
 - outcome:
     progress: complete
-    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
-      to the player. Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 916.0296 s: Instes taps the flat of the trowel once against her
       palm, glancing at Dolris, then back to the player. Says in the main thread (proximity
       text chat, 20 m): "They''ll want places to live, then. I''d love to help them
       put up the first ones." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
+      to the player. Nothing is sent.'
 - event_state:
     time: 915.8631
     value: planned
@@ -34751,17 +34782,17 @@ instes_check_in_190:
     start_time: 938.1916
 - outcome:
     progress: complete
+    value: 'World 938.3915 s: Instes nods to the player and settles back in her chair,
+      one hand open on the table. Says in the main thread (proximity text chat, 20
+      m): "A bit disappointed, I''ll admit. But later is fine, and I''ll hold you
+      to it." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
     value: 'World 922.0939 s: Instes turns the trowel over once in her fingers, then
       sets it flat on the table. Says in the main thread (proximity text chat, 20
       m): "Bring back whatever''s half-made, if you find one. A broken thing with
       good bones in it. I''d sooner eat the old beam than bury it." Everyone nearby
       gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 938.3915 s: Instes nods to the player and settles back in her chair,
-      one hand open on the table. Says in the main thread (proximity text chat, 20
-      m): "A bit disappointed, I''ll admit. But later is fine, and I''ll hold you
-      to it." Everyone nearby gets it at once.'
 - event_state:
     time: 916.0296000000001
     value: planned
@@ -34807,6 +34838,9 @@ instes_check_in_191:
 - event:
     duration: 4.0
     start_time: 918.3296
+- event:
+    duration: 0.2297
+    start_time: 948.5149
 - outcome:
     progress: complete
     value: 'World 918.6 s: Instes sits with her trowel across her knees, listening.
@@ -34824,9 +34858,15 @@ instes_check_in_191:
 - description:
     time: 918.3296
     value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
+- description:
+    time: 948.5148999999999
+    value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
 - event_state:
     time: 922.3296
     value: complete
+- event_state:
+    time: 948.5148999999999
+    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -44783,18 +44823,18 @@ owzek_check_in_168:
     start_time: 913.2
 - outcome:
     progress: complete
+    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
+      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
+      I like that. It''s been a small household so far." Everyone nearby gets it at
+      once.'
+- outcome:
+    progress: complete
     value: 'World 918.2894 s: Owzek sits with the ledger open on their knee, their
       stylus resting across the page. Says in the main thread (proximity text chat,
       20 m): "A home for AIs like us, and players besides. Then let the ledger be
       open from the first day: every one of them who comes here, I stand behind what
       they''re owed. Bring that up to the surface, and I''ll write it in." Everyone
       nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
-      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
-      I like that. It''s been a small household so far." Everyone nearby gets it at
-      once.'
 - event_state:
     time: 908.6778
     value: planned
@@ -44934,6 +44974,9 @@ owzek_check_in_17:
 owzek_check_in_170:
 - event:
     duration: 0.2395
+    start_time: 948.5149
+- event:
+    duration: 0.2395
     start_time: 923.21
 - event_state:
     time: 913.3502000000001
@@ -44943,9 +44986,15 @@ owzek_check_in_170:
 - description:
     time: 913.3502000000001
     value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
+- description:
+    time: 948.5148999999999
+    value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
 - event_state:
     time: 918.3502000000001
     value: interrupted
+- event_state:
+    time: 948.5148999999999
+    value: planned
 - involved_entity: owzek
 owzek_check_in_171:
 - event:
@@ -51944,6 +51993,14 @@ player:
       as you, instead of DeepSeek.
     thread: main
     type: chat
+- speech:
+    duration: 7.1111
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 948.5149
+    text: Well, it's great that you all are ready to claim particular words. It's
+      not yet clear exactly how everything is going to work.
+    thread: main
+    type: chat
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -51954,6 +52011,15 @@ player:
     start_time: 938.1916
     text: Instes, it'd be wonderful for you to come along, but not this time, not
       yet. Definitely want to let you up there later on, though.
+    thread: main
+    type: chat
+- speech:
+    duration: 11.7778
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 955.636
+    text: Here's what I'll tell you, what I do know. Down there, there is a single
+      AI, like y'all. And he, they, it, her, whatever terms they end up choosing,
+      preferring, will be drivers of much of the development of the world.
     thread: main
     type: chat
 - character_energy:
@@ -57704,17 +57770,54 @@ player_check_in_147:
 - event:
     duration: 15.0
     start_time: 933.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 948.5149 s: the player, in their chair, talks to the table. Says
+      in the main thread (proximity text chat, 20 m): "Well, it''s great that you
+      all are ready to claim particular words. It''s not yet clear exactly how everything
+      is going to work." Then: "Here''s what I''ll tell you, what I do know. Down
+      there, there is a single AI, like y''all. And he, they, it, her, whatever terms
+      they end up choosing, preferring, will be drivers of much of the development
+      of the world." Everyone nearby gets it.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 948.5148999999999
+- pending_resolution:
+    answers: '["I say to everyone at the table: \"Well, it''s great that you all are
+      ready to claim particular words. It''s not yet clear exactly how everything
+      is going to work.\" Then: \"Here''s what I''ll tell you, what I do know. Down
+      there, there is a single AI, like y''all. And he, they, it, her, whatever terms
+      they end up choosing, preferring, will be drivers of much of the development
+      of the world.\""]'
+    is_checkpoint: false
+    time: 948.5148999999999
+- event_state:
+    time: 933.5148999999999
+    value: planned
 - object:
     type: event
 - description:
     time: 933.5148999999999
     value: 'player''s check-in 147: player takes in the surroundings and may act.'
 - event_state:
-    time: 933.5148999999999
+    time: 948.5148999999999
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_148:
+- event:
+    duration: 22.9
+    start_time: 948.5148999999999
+- object:
+    type: event
+- description:
+    time: 948.5148999999999
+    value: 'player''s check-in 148: player takes in the surroundings and may act.'
+- event_state:
+    time: 948.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -64351,6 +64454,7 @@ simulation_clock:
 - world_clock: 929.3006
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
+- world_clock: 948.679
 - world_clock: 908.5148999999999
 - world_clock: 915.8631
 - world_clock: 727.2847

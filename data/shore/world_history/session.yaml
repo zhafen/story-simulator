@@ -910,6 +910,9 @@ player_check_in_17:
     start_time: 69.4603
 - outcome:
     progress: complete
+    value: 'World 73.4767 s: the player answers. Flustered, I say,'
+- outcome:
+    progress: complete
     value: 'World 110.25 s: the player takes the half of the bread the settler had
       offered them and, as they do, says that they need to ask the gods, gesturing
       at the shrines with the hand holding the bread.'
@@ -917,9 +920,6 @@ player_check_in_17:
     progress: complete
     value: 'World 110.25 s: the player reaches out and takes the half of the bread
       the settler had offered them.'
-- outcome:
-    progress: complete
-    value: 'World 73.4767 s: the player answers. Flustered, I say,'
 - outcome:
     progress: complete
     value: 'World 110.25 s: the player takes the half of the bread the settler had
@@ -1221,6 +1221,9 @@ player_check_in_20:
     woken_by_speech: true
 player_check_in_21:
 - event:
+    duration: 0.15
+    start_time: 150.493
+- event:
     duration: 0.2304
     start_time: 96.733
 - pending_resolution:
@@ -1233,19 +1236,33 @@ player_check_in_21:
     is_checkpoint: false
     saved_at: '2026-12-30T04:20:01.973270+00:00'
     time: 96.96340000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:33:48.809842+00:00'
+    time: 150.643
 - object:
     type: event
 - description:
     time: 96.9578
     value: 'player''s check-in 21: player takes in the surroundings and may act.'
+- description:
+    time: 150.493
+    value: 'player''s check-in 21: player takes in the surroundings and may act.'
 - event_state:
     time: 96.9578
+    value: planned
+- event_state:
+    time: 150.493
     value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler said something
     woken_by_speech: true
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_3:
 - event:
     duration: 0.1698
@@ -2350,12 +2367,12 @@ settler_check_in_10:
     start_time: 116.2527
 - outcome:
     progress: complete
-    value: 'World 116.43 s: the settler turns to look over the shrines one by one,
-      then asks which of the gods does velvet.'
-- outcome:
-    progress: complete
     value: 'World 71.64 s: the settler goes into a half-swoon, then will stand up
       again and admire the kissed hand.'
+- outcome:
+    progress: complete
+    value: 'World 116.43 s: the settler turns to look over the shrines one by one,
+      then asks which of the gods does velvet.'
 - event_state:
     time: 71.4603
     value: planned
@@ -2490,12 +2507,12 @@ settler_check_in_12:
     start_time: 139.3847
 - outcome:
     progress: complete
-    value: 'World 139.56 s: the settler tidies themselves up, steps aside from the
-      ring and stands waiting to be introduced.'
-- outcome:
-    progress: complete
     value: 'World 73.32 s: done admiring it, the settler tucks the kissed hand against
       their chest and speaks, then eyes the bread.'
+- outcome:
+    progress: complete
+    value: 'World 139.56 s: the settler tidies themselves up, steps aside from the
+      ring and stands waiting to be introduced.'
 - event_state:
     time: 73.13770000000001
     value: planned
@@ -3484,6 +3501,30 @@ settler_thinks_of_names:
 - event_state:
     time: 40.772
     value: complete
+settler_waits_in_the_ring:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler is waiting for the introduction.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:33:42.942673+00:00'
+    time: 150.493
+- event:
+    duration: 1.0
+    start_time: 149.493
+- event_state:
+    time: 144.92630000000003
+    value: planned
+- description:
+    time: 149.493
+    value: The settler sits beside the player in the ring, back very straight, looking
+      from the thread to the player, waiting.
+- event_state:
+    time: 150.493
+    value: complete
 settler_walks_over:
 - object:
     type: event
@@ -3962,6 +4003,10 @@ simulation_clock:
     time: 86.22590000000001
     value: '{"through": 164, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 96.733
+    value: '{"through": 167, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 96.9578
 - world_clock: 11.2082
@@ -3973,6 +4018,7 @@ simulation_clock:
 - world_clock: 122.55180000000001
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
+- world_clock: 150.643
 - world_clock: 111.43010000000001
 - world_clock: 10.415700000000001
 - world_clock: 96.733
@@ -3992,6 +4038,7 @@ simulation_clock:
 - world_clock: 110.2527
 - world_clock: 86.22590000000001
 - world_clock: 17.7527
+- world_clock: 150.493
 - world_clock: 73.31660000000001
 - world_clock: 5.7099
 - world_clock: 49.6543
@@ -4023,10 +4070,6 @@ simulation_clock:
 - world_clock: 96.96340000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 96.733
-    value: '{"through": 167, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 96.9578
     value: '{"through": 169, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -4110,6 +4153,14 @@ simulation_clock:
 - turn_state:
     time: 144.92630000000003
     value: '{"through": 234, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 150.493
+    value: '{"through": 236, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 150.643
+    value: '{"through": 238, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:

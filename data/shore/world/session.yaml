@@ -820,6 +820,27 @@ player_check_in_20:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_21:
+- event:
+    duration: 0.15
+    start_time: 150.493
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:33:48.809842+00:00'
+    time: 150.643
+- object:
+    type: event
+- description:
+    time: 150.493
+    value: 'player''s check-in 21: player takes in the surroundings and may act.'
+- event_state:
+    time: 150.493
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_3:
 - event:
     duration: 0.1698
@@ -2216,6 +2237,27 @@ settler_thinks_of_names:
     time: 35.772
     value: The settler paces three steps along the ground and three steps back, one
       finger tapping their chin, and looks out at the sea.
+settler_waits_in_the_ring:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler is waiting for the introduction.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:33:42.942673+00:00'
+    time: 150.493
+- event:
+    duration: 1.0
+    start_time: 149.493
+- event_state:
+    time: 150.493
+    value: complete
+- description:
+    time: 149.493
+    value: The settler sits beside the player in the ring, back very straight, looking
+      from the thread to the player, waiting.
 settler_walks_over:
 - object:
     type: event
@@ -2501,8 +2543,8 @@ shore_site:
     verification: assumed
 simulation_clock:
 - turn_state:
-    time: 144.92630000000003
-    value: '{"through": 234, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 150.643
+    value: '{"through": 238, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 11.2082
 - world_clock: 144.92630000000003
@@ -2512,6 +2554,7 @@ simulation_clock:
 - world_clock: 122.55180000000001
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
+- world_clock: 150.643
 - world_clock: 10.415700000000001
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
@@ -2524,6 +2567,7 @@ simulation_clock:
 - world_clock: 3.7099
 - world_clock: 110.2527
 - world_clock: 17.7527
+- world_clock: 150.493
 - world_clock: 5.7099
 - world_clock: 49.6543
 - world_clock: 144.5

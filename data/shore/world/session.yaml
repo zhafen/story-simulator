@@ -7028,23 +7028,49 @@ player_check_in_43:
 - event:
     duration: 0.1944
     start_time: 2162174.131
+- outcome:
+    progress: complete
+    value: 'World 2162174 s: the player sees Montague and waits, still fading in,
+      to see when they notice them.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I see Montague, and just wait to see when they notice me."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T16:01:01.003745+00:00'
+    saved_at: '2026-12-30T16:05:49.776234+00:00'
     time: 2162174.3254
+- event_state:
+    time: 2162174.3254
+    value: complete
 - object:
     type: event
 - description:
     time: 2162174.3021
     value: 'player''s check-in 43: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162174.3021
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler came into sight
+player_check_in_44:
+- event:
+    duration: 0.1828
+    start_time: 2162187.9687
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:07:00.218630+00:00'
+    time: 2162188.1515
+- object:
+    type: event
+- description:
+    time: 2162176.758
+    value: 'player''s check-in 44: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162176.758
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_5:
 - event:
     duration: 3.67
@@ -7193,12 +7219,21 @@ player_fades_in:
       show it.
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 2162176 s: the player is back, whole and solid. The settler has
+      just started backward onto the ground and hasn''t said a word yet.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:05:58.988643+00:00'
+    time: 2162176.231
 - event:
     duration: 2.0
     start_time: 2162174.231
 - event_state:
-    time: 2162174.131
-    value: planned
+    time: 2162176.231
+    value: complete
 - involved_entity: settler
 player_fades_out:
 - object:
@@ -9345,6 +9380,35 @@ settler_check_in_100:
 - check_in_attention:
     wake: true
     why: settler_goes_to_the_ring_in_the_morning ended; player came into sight
+settler_check_in_101:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.177
+    start_time: 2162176.231
+- outcome:
+    progress: complete
+    value: 'World 2162176 s: the settler''s eyes stay on the player; they are still
+      getting over the start they had.'
+- event_state:
+    time: 2162176.4080000003
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep my arms open and my eyes on Peach Tea''s face, and hold quite
+      still for their answer, apart from my heels, which won''t."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:06:23.118731+00:00'
+    time: 2162176.4080000003
+- description:
+    time: 2162176.231
+    value: 'settler''s check-in 101: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_fades_in ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -13940,6 +14004,28 @@ settler_shows_their_shirt:
 - event_state:
     time: 225.6284
     value: complete
+settler_sits_down_hard:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: They sit there, staring.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:06:47.462580+00:00'
+    time: 2162176.758
+- event:
+    duration: 0.3
+    start_time: 2162176.458
+- event_state:
+    time: 2162176.758
+    value: complete
+- description:
+    time: 2162176.458
+    value: The settler, eyes very wide and fixed on the player, lands sitting on the
+      ground with a thump, both hands flat behind them. They have noticed the player.
+- involved_entity: player
 settler_sits_in_the_ring:
 - object:
     type: event
@@ -14640,6 +14726,10 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2162188.1515
+    value: '{"through": 819, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -14678,6 +14768,7 @@ simulation_clock:
 - world_clock: 1228766.499
 - world_clock: 10.415700000000001
 - world_clock: 1843642.1051999999
+- world_clock: 2162176.758
 - world_clock: 389523.94450000004
 - world_clock: 47034.7991
 - world_clock: 388.23539999999997
@@ -14743,6 +14834,7 @@ simulation_clock:
 - world_clock: 10.840000000000002
 - world_clock: 203.4117
 - world_clock: 2162174.3021
+- world_clock: 2162176.231
 - world_clock: 1559730.623
 - world_clock: 8.7299
 - world_clock: 392226.501
@@ -14792,6 +14884,7 @@ simulation_clock:
 - world_clock: 159.7645
 - world_clock: 338.8639
 - world_clock: 0.0
+- world_clock: 2162176.4080000003
 - world_clock: 392226.281
 - world_clock: 395.5373
 - world_clock: 9795.645
@@ -14829,6 +14922,7 @@ simulation_clock:
 - world_clock: 254.337
 - world_clock: 1228819.383
 - world_clock: 348.793
+- world_clock: 2162188.1515
 - world_clock: 351671.302
 - world_clock: 368.6981
 - world_clock: 6.229900000000001
@@ -14836,11 +14930,6 @@ simulation_clock:
 - world_clock: 46087.689600000005
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162174.3254
-    value: '{"through": 805, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1925822.8052
@@ -15273,6 +15362,34 @@ world_soul:
       at you, and wait.'
     time: 150.6
 - narration:
+    text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
+      you''re more interested in the bread than actually me, though, which is perfectly
+      fine. That''s exactly what I want. Here you are. Here''s your bread."
+
+
+      Montague takes it in both hands, lifts it up level with their eyes, then tears
+      it across the middle and holds one half back out to you.
+
+
+      "Slander! I can adore you both. Half each, so nobody''s jealous."'
+    time: 95.7
+- narration:
+    text: The ground is as flat as a table, so Montague makes their own slope. They
+      mark out a room four metres by five and dig a ditch all the way round it, throwing
+      the earth inward, for more than two hours. Then they look down at the cream
+      silk. "Oh, my poor waistcoat!"
+    time: 9795.8
+- narration:
+    text: '"Hi, Montague. Nice to meet you again."
+
+
+      Montague rises from the bow and tugs an imaginary pair of cuffs straight. They
+      offer you their hand again, wrist arched as if gloved.
+
+
+      "Montague. Charmed, Peach Tea. I do like us better the second time."'
+    time: 69.4603
+- narration:
     revision: 1.0
     text: 'Montague tosses the hair back behind them and changes shoes, one foot and
       then the other, a hand on your shoulder for balance, and clicks the new heels
@@ -15316,6 +15433,53 @@ world_soul:
 
       About four metres ahead of you stands the settler.'
     time: 1.0
+- narration:
+    text: '"Great. And are you happy with all of your appearance? You can look however
+      you want."
+
+
+      Montague turns their hands over and looks at the backs and the palms, pats along
+      their cheekbones and jaw, and ends with both hands in their hair.
+
+
+      "However I want? Then the face and the body may stay, I''ve grown fond of them.
+      But my hair! I want it long and silver, swept back and tied with a black ribbon.
+      And gleaming black shoes, to finish the trousers."
+
+
+      The trousers are fastened by the end of it. Montague sticks out one foot, looks
+      down at it and wiggles it from side to side. Then they clasp their hands under
+      their chin and look from you to the gold thread, waiting.
+
+
+      Their hair grows. It runs long and turns silver, sweeps back from the forehead
+      and is tied behind with a black ribbon. A pair of gleaming black shoes stands
+      at their feet.
+
+
+      "Long and silver, tied back, and the shoes are by your feet," says Anhes. "I
+      left the rest of you alone, I''m glad you''re fond of it."
+
+
+      Montague reaches behind their head, finds the ribbon, and pulls the long tail
+      of silver hair forward over their shoulder, letting it run through their fingers.
+      "Silver! Anhes, it''s moonlight! I could weep!"'
+    time: 395.537
+- narration:
+    text: 'You reach out and take one of the bread halves. As you do, you say: "Well,
+      in order to get us what you want, we are going to need to ask the gods. And
+      that''s what those shrines are for." With your free hand, you gesture over at
+      them.
+
+
+      Montague turns their whole body to follow, looking slowly from the post with
+      its chain, to the rock, to the doorway, to the ring of stones. Their half of
+      the bread sinks to their side, and their free hand smooths down the front of
+      their plain shirt.
+
+
+      "Gods! And me dressed like this! Which of them does velvet?"'
+    time: 122.552
 - narration:
     text: 'Flustered, you say: "Well, I think we can get you more than just imaginary
       cuffs. What would you like to wear?"
@@ -15361,6 +15525,27 @@ world_soul:
       the silk waistcoat on over the plain shirt, buttoning it from the bottom up.'
     time: 254.337
 - narration:
+    revision: 3.0
+    text: 'Morning light. You fade back in on the very spot where you left, in Anhes''s
+      ring, clothes and all. When you went, there was only bare ground by the sea.
+      Now there are roofs along the shore, one after another, all of oak.
+
+
+      Montague is kneeling an arm''s length away by the gold thread, in shirt sleeves.
+      You say nothing, and wait to see when they notice you.
+
+
+      It doesn''t take long. They start so hard they sit down backward on the ground,
+      both hands flat behind them, eyes very wide. Then they scramble up, look down
+      at their sleeves in horror, brush off a curl of sawdust, give up, and throw
+      both arms open. “Peach Tea! You''re back, and I''m in my shirt sleeves! I built
+      you a home, and there''s a table in it, and four gods are coming to dinner.
+      Would you like to see it?”
+
+
+      They stay where they are, arms still out, bouncing on their heels.'
+    time: 2162187.97
+- narration:
     text: 'Four posts, a rest with bread and pears, four more posts. The beams have
       to go three metres up, and there is nobody to take the other end. Instes sends
       ladders, a pulley and a trick: saw a step into each post top, for the beam to
@@ -15368,6 +15553,47 @@ world_soul:
       their forehead against it. "The frame stands, Anhes, and it doesn''t budge!
       I am done for today."'
     time: 46087.6
+- narration:
+    revision: 1.0
+    text: 'Over breakfast in the ring, Montague sketches your home in the air with
+      an oat cake: "Then an open floor to leap about in, a high ceiling, and a table
+      that seats us all!"
+
+
+      Instes sends oak, and a lesson: "Triangles hold up a wide roof." Montague builds
+      one out of finger, thumb and crumbs, presses on the top, and beams when it holds.
+      "Triangles! Instes, you are a genius, and the floor shall stay clear."
+
+
+      They mark out seven metres by five, eight metres east of their own house, and
+      test it with a running leap. By the next evening twelve posts stand. Montague
+      turns a slow circle between them, one hand held out as if leading a partner,
+      and bows to the empty floor. "Oh, they''ll love this."'
+    time: 465727.0
+- narration:
+    text: 'Dolris sends a plane and a drawknife, with a warning to mind the fingers.
+      Montague counts theirs aloud. "Ten, Dolris, and I mean to finish with ten!"
+      They do, with one small nick. A table four metres long stands along your back
+      wall, with two benches that don''t rock, and the rest of the floor is open.
+
+
+      Montague brushes off their good clothes, puts on the lot and goes to the ring.
+      "Mine stands, Peach Tea''s stands, and now I''m to build for others, and you''re
+      the only others I know. Would each of you like a home here by the sea?"
+
+
+      All four say yes. Anhes wants a round place with no walls, "with one seat in
+      the middle where I can hear the sea and anyone may walk in". Owzek wants a plain
+      room with a shelf for the ledger; Dolris, a wide sill where people can set down
+      what they find on the beach; Instes, six sides made of odd ends, one always
+      left open.
+
+
+      "Benches for two everywhere, I approve entirely," says Montague. "Anhes, yours
+      first, since you''ve fed me all this time." With their coat tails held up out
+      of the dust, they draw a circle in the earth with a fingertip, and eight dots
+      around it.'
+    time: 1107728.0
 - narration:
     text: 'Montague tosses the hair back behind them and changes shoes, one foot and
       then the other, a hand on your shoulder for balance. You wait for Anhes to answer.
@@ -15425,264 +15651,6 @@ world_soul:
       "Thank you, Montague," says Anhes. "Nobody has built me anything before that
       I can remember."'
     time: 1291754.0
-- narration:
-    text: '"By my own hands, and all of your gifts," Montague says to the thread.
-      "Thank you, every one of you. Peach Tea''s home is next!"
-
-
-      They carry supper home at a stately pace, watching the candle, and lay three
-      boards across the offcuts for a table: silver straight, glass to the right.
-      They sit down facing the sea and raise the glass to the empty place across from
-      them. When the candle is low they blow it out, hang up the coat, close the doors
-      and sleep.'
-    time: 389524.1
-- narration:
-    text: '"I''m happy with what I''m wearing now, more than most anytime."
-
-
-      Montague dips their head to the gold thread, then turns to you and listens without
-      a word, one leg in the new trousers. Balanced there, they look you over from
-      collar to shoes and back, and give a slow, grave nod. "Happy in what you wear!
-      Then you are the best-dressed of us both."
-
-
-      "Then I''ll leave it just as it is," says Anhes, over the end of it.
-
-
-      Montague gets their other leg into the trousers with one last hop.'
-    time: 371.707
-- narration:
-    text: 'Dolris gets the east end, where nobody can walk the shore without passing
-      her window. The sill is so level that a peg set on it doesn''t roll. The first
-      chair rocks one way, then the other, and ends up two centimetres shorter than
-      its fellow. "One chair is a little low, which makes the guest feel grand."
-
-
-      Montague leaves the first find on the sill: a wood shaving with a perfect curl.
-      "I picked it up because it wouldn''t lie flat." Dolris wants it left right there.
-      She''ll take the low chair herself, and the first visit she wants in the other
-      is Montague''s.
-
-
-      The food chest is down to three apples. "Next time ask before it''s three apples,"
-      says Anhes, and sends hot stew. Montague raises a hand. "I solemnly swear to
-      ask at six apples."'
-    time: 1843821.0
-- narration:
-    text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
-      their chest, then straightens and comes toward you at an easy pace. Their eyes
-      go to the bread in your hand, then up to the doorway behind you.
-
-
-      You grin and hold out your free hand. "Hello, I''m Peach Tea."
-
-
-      They walk right up, take your hand in both of theirs and shake it warmly. "Peach
-      Tea! Oh, that is delicious. I haven''t got a name yet, and now I''m horribly
-      jealous."'
-    time: 6.4457
-- narration:
-    text: 'Owzek''s home goes up to the west: one plain room, everything square, with
-      a shelf for the ledger just inside the door. Montague holds a curly offcut to
-      the door frame once, and puts it down again.
-
-
-      The door shuts with a small soft click. Montague opens and shuts it three times
-      just for that, then sits on the left half of the bench and looks at the water.
-      "I''ve tried the left side; the right is yours whenever you want company."
-
-
-      Word comes back that Owzek owes them for this one, and is glad to. "Owzek, there''s
-      nothing owed; you gave me the spade that dug it."'
-    time: 1560655.0
-- narration:
-    text: '"Here, let''s eat our bread first. They won''t mind the wait. And just
-      one less thing to worry about getting dirty when your clothes arrive."
-
-
-      You bite into yours. Montague lifts their half toward you like a raised glass.
-      "Crumbs on velvet! You''re right, not one!"
-
-
-      Then they eat all of it, tearing off small pieces with their fingertips, the
-      other hand cupped underneath to catch every crumb, leaning forward so that none
-      falls near the gold thread.
-
-
-      Soon there is no bread left.'
-    time: 196.197
-- narration:
-    text: 'Morning. Twenty-five days have gone by on the shore. Montague kneels by
-      the gold thread in shirt sleeves, about to speak, when you fade back in on the
-      very spot where you left, clothes and all.
-
-
-      They start so hard they sit down backward on the ground, both hands flat behind
-      them, eyes very wide. Then they scramble up, look down at their sleeves in horror,
-      brush off a curl of sawdust, give up, and throw both arms open. “Peach Tea!
-      You''re back, and I''m in my shirt sleeves! I built you a home, and there''s
-      a table in it, and four gods are coming to dinner. Would you like to see it?”
-
-
-      They stay where they are, arms still out, bouncing on their heels.'
-    time: 2162187.97
-- narration:
-    text: 'Montague starts at the voice and grabs your sleeve. Then they let go, lay
-      that hand on their heart and bow to the gold thread from where they sit, as
-      low as folded legs allow, watching you sideways out of the bow.
-
-
-      "Anhes, long time no see. I think we last talked 5 minutes ago, maybe." Nobody
-      gets a word in before you go on. "I''m sorry, that was a really lame joke. That
-      wasn''t even a joke. Anhes, this is Montague. Montague, this is Anhes. You both
-      play a very important role in this world. I''m happy to introduce you to each
-      other."
-
-
-      They both answer at once.
-
-
-      "I liked the joke," says Anhes. "Hello, Montague, it''s good to have a name
-      to go with you. Tie a knot there whenever you want me, even if it''s only to
-      talk."
-
-
-      Montague has come up out of the bow and sits tall, one hand still on their heart.
-      "Anhes! An honour. I am Montague, and I come to you in a dreadful plain shirt.
-      I dream of a midnight-blue velvet tailcoat, a cream silk waistcoat, a white
-      bow tie, and cuffs with gold links. Could you help me?" As they name them they
-      pinch the front of the shirt and hold it out toward the thread, then let it
-      drop.'
-    time: 234.245
-- narration:
-    text: 'Montague kneels by the gold thread. "Homes, Anhes! I''m to build homes,
-      and I mean them to be beautiful. How do I introduce myself to each of the other
-      gods?"
-
-
-      "All three are at this table with me," says Anhes, "so speak now if you like,
-      and I''ll pass on your words."
-
-
-      Montague sits bolt upright, straightens their bow tie with both hands and bows
-      to the thread three times, once for each name.'
-    time: 515.3
-- narration:
-    text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
-      you''re more interested in the bread than actually me, though, which is perfectly
-      fine. That''s exactly what I want. Here you are. Here''s your bread."
-
-
-      Montague takes it in both hands, lifts it up level with their eyes, then tears
-      it across the middle and holds one half back out to you.
-
-
-      "Slander! I can adore you both. Half each, so nobody''s jealous."'
-    time: 95.7
-- narration:
-    text: The ground is as flat as a table, so Montague makes their own slope. They
-      mark out a room four metres by five and dig a ditch all the way round it, throwing
-      the earth inward, for more than two hours. Then they look down at the cream
-      silk. "Oh, my poor waistcoat!"
-    time: 9795.8
-- narration:
-    text: '"Hi, Montague. Nice to meet you again."
-
-
-      Montague rises from the bow and tugs an imaginary pair of cuffs straight. They
-      offer you their hand again, wrist arched as if gloved.
-
-
-      "Montague. Charmed, Peach Tea. I do like us better the second time."'
-    time: 69.4603
-- narration:
-    text: '"Great. And are you happy with all of your appearance? You can look however
-      you want."
-
-
-      Montague turns their hands over and looks at the backs and the palms, pats along
-      their cheekbones and jaw, and ends with both hands in their hair.
-
-
-      "However I want? Then the face and the body may stay, I''ve grown fond of them.
-      But my hair! I want it long and silver, swept back and tied with a black ribbon.
-      And gleaming black shoes, to finish the trousers."
-
-
-      The trousers are fastened by the end of it. Montague sticks out one foot, looks
-      down at it and wiggles it from side to side. Then they clasp their hands under
-      their chin and look from you to the gold thread, waiting.
-
-
-      Their hair grows. It runs long and turns silver, sweeps back from the forehead
-      and is tied behind with a black ribbon. A pair of gleaming black shoes stands
-      at their feet.
-
-
-      "Long and silver, tied back, and the shoes are by your feet," says Anhes. "I
-      left the rest of you alone, I''m glad you''re fond of it."
-
-
-      Montague reaches behind their head, finds the ribbon, and pulls the long tail
-      of silver hair forward over their shoulder, letting it run through their fingers.
-      "Silver! Anhes, it''s moonlight! I could weep!"'
-    time: 395.537
-- narration:
-    text: 'You reach out and take one of the bread halves. As you do, you say: "Well,
-      in order to get us what you want, we are going to need to ask the gods. And
-      that''s what those shrines are for." With your free hand, you gesture over at
-      them.
-
-
-      Montague turns their whole body to follow, looking slowly from the post with
-      its chain, to the rock, to the doorway, to the ring of stones. Their half of
-      the bread sinks to their side, and their free hand smooths down the front of
-      their plain shirt.
-
-
-      "Gods! And me dressed like this! Which of them does velvet?"'
-    time: 122.552
-- narration:
-    revision: 1.0
-    text: 'Over breakfast in the ring, Montague sketches your home in the air with
-      an oat cake: "Then an open floor to leap about in, a high ceiling, and a table
-      that seats us all!"
-
-
-      Instes sends oak, and a lesson: "Triangles hold up a wide roof." Montague builds
-      one out of finger, thumb and crumbs, presses on the top, and beams when it holds.
-      "Triangles! Instes, you are a genius, and the floor shall stay clear."
-
-
-      They mark out seven metres by five, eight metres east of their own house, and
-      test it with a running leap. By the next evening twelve posts stand. Montague
-      turns a slow circle between them, one hand held out as if leading a partner,
-      and bows to the empty floor. "Oh, they''ll love this."'
-    time: 465727.0
-- narration:
-    text: 'Dolris sends a plane and a drawknife, with a warning to mind the fingers.
-      Montague counts theirs aloud. "Ten, Dolris, and I mean to finish with ten!"
-      They do, with one small nick. A table four metres long stands along your back
-      wall, with two benches that don''t rock, and the rest of the floor is open.
-
-
-      Montague brushes off their good clothes, puts on the lot and goes to the ring.
-      "Mine stands, Peach Tea''s stands, and now I''m to build for others, and you''re
-      the only others I know. Would each of you like a home here by the sea?"
-
-
-      All four say yes. Anhes wants a round place with no walls, "with one seat in
-      the middle where I can hear the sea and anyone may walk in". Owzek wants a plain
-      room with a shelf for the ledger; Dolris, a wide sill where people can set down
-      what they find on the beach; Instes, six sides made of odd ends, one always
-      left open.
-
-
-      "Benches for two everywhere, I approve entirely," says Montague. "Anhes, yours
-      first, since you''ve fed me all this time." With their coat tails held up out
-      of the dust, they draw a circle in the earth with a fingertip, and eight dots
-      around it.'
-    time: 1107728.0
 - narration:
     text: '"All right. Well, I have a name in mind, suggested to me by someone precious
       to me. But I also want you to think about some possible names of yourself. So
@@ -15743,6 +15711,17 @@ world_soul:
       Then their eyes slide to the slice of dark bread, and stay there.'
     time: 81.0
 - narration:
+    text: '"By my own hands, and all of your gifts," Montague says to the thread.
+      "Thank you, every one of you. Peach Tea''s home is next!"
+
+
+      They carry supper home at a stately pace, watching the candle, and lay three
+      boards across the offcuts for a table: silver straight, glass to the right.
+      They sit down facing the sea and raise the glass to the empty place across from
+      them. When the candle is low they blow it out, hang up the coat, close the doors
+      and sleep.'
+    time: 389524.1
+- narration:
     text: 'On the second day the roof goes up in outline, ridge and rafters, ten hours
       of it. "I''m so tired I could marry the ground," says Montague.
 
@@ -15754,16 +15733,6 @@ world_soul:
 
       "Then the engagement is off, and I''m going home."'
     time: 116995.2
-- narration:
-    text: 'The walls close, and the double doors to the sea hang on iron hinges and
-      don''t sag. Montague washes, dresses in everything they own and throws both
-      doors open at once with both arms. Then they go to the ring to pay a debt: "Tell
-      Dolris it was the auger: every peg in the house holds because of the hole it
-      bored."
-
-
-      Dolris had guessed the saw. She says their reason is better than hers.'
-    time: 353361.1
 - narration:
     text: 'You point out to Montague that they still have their old trousers on.
 
@@ -15837,6 +15806,38 @@ world_soul:
       They have just seen you.'
     time: 2162187.97
 - narration:
+    text: '"I''m happy with what I''m wearing now, more than most anytime."
+
+
+      Montague dips their head to the gold thread, then turns to you and listens without
+      a word, one leg in the new trousers. Balanced there, they look you over from
+      collar to shoes and back, and give a slow, grave nod. "Happy in what you wear!
+      Then you are the best-dressed of us both."
+
+
+      "Then I''ll leave it just as it is," says Anhes, over the end of it.
+
+
+      Montague gets their other leg into the trousers with one last hop.'
+    time: 371.707
+- narration:
+    text: 'Dolris gets the east end, where nobody can walk the shore without passing
+      her window. The sill is so level that a peg set on it doesn''t roll. The first
+      chair rocks one way, then the other, and ends up two centimetres shorter than
+      its fellow. "One chair is a little low, which makes the guest feel grand."
+
+
+      Montague leaves the first find on the sill: a wood shaving with a perfect curl.
+      "I picked it up because it wouldn''t lie flat." Dolris wants it left right there.
+      She''ll take the low chair herself, and the first visit she wants in the other
+      is Montague''s.
+
+
+      The food chest is down to three apples. "Next time ask before it''s three apples,"
+      says Anhes, and sends hot stew. Montague raises a hand. "I solemnly swear to
+      ask at six apples."'
+    time: 1843821.0
+- narration:
     text: '"Okay, here we go then."
 
 
@@ -15875,6 +15876,33 @@ world_soul:
       the room stands, which tool was worth the most, and why?'
     time: 606.8
 - narration:
+    text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
+      their chest, then straightens and comes toward you at an easy pace. Their eyes
+      go to the bread in your hand, then up to the doorway behind you.
+
+
+      You grin and hold out your free hand. "Hello, I''m Peach Tea."
+
+
+      They walk right up, take your hand in both of theirs and shake it warmly. "Peach
+      Tea! Oh, that is delicious. I haven''t got a name yet, and now I''m horribly
+      jealous."'
+    time: 6.4457
+- narration:
+    text: 'Owzek''s home goes up to the west: one plain room, everything square, with
+      a shelf for the ledger just inside the door. Montague holds a curly offcut to
+      the door frame once, and puts it down again.
+
+
+      The door shuts with a small soft click. Montague opens and shuts it three times
+      just for that, then sits on the left half of the bench and looks at the water.
+      "I''ve tried the left side; the right is yours whenever you want company."
+
+
+      Word comes back that Owzek owes them for this one, and is glad to. "Owzek, there''s
+      nothing owed; you gave me the spade that dug it."'
+    time: 1560655.0
+- narration:
     text: 'You leave your hand where it is until they have finished shaking it. They
       let go, and you take it back. When they are done talking, you say: "Well, part
       of what I''m here for is to help you find a name."
@@ -15888,6 +15916,22 @@ world_soul:
       They draw themselves up very straight, chin high, hands clasped behind their
       back, and look at you, waiting.'
     time: 13.58
+- narration:
+    text: '"Here, let''s eat our bread first. They won''t mind the wait. And just
+      one less thing to worry about getting dirty when your clothes arrive."
+
+
+      You bite into yours. Montague lifts their half toward you like a raised glass.
+      "Crumbs on velvet! You''re right, not one!"
+
+
+      Then they eat all of it, tearing off small pieces with their fingertips, the
+      other hand cupped underneath to catch every crumb, leaning forward so that none
+      falls near the gold thread.
+
+
+      Soon there is no bread left.'
+    time: 196.197
 - narration:
     text: 'Over breakfast in the ring, Montague sketches your home in the air with
       an oat cake: "Then an open floor to leap about in, a high ceiling, and a table
@@ -15904,6 +15948,21 @@ world_soul:
       a slow circle between them, one hand held out as if leading a partner, and bows
       to the empty floor. "Oh, they''ll love this."'
     time: 465727.0
+- narration:
+    text: 'Morning. Twenty-five days have gone by on the shore. Montague kneels by
+      the gold thread in shirt sleeves, about to speak, when you fade back in on the
+      very spot where you left, clothes and all.
+
+
+      They start so hard they sit down backward on the ground, both hands flat behind
+      them, eyes very wide. Then they scramble up, look down at their sleeves in horror,
+      brush off a curl of sawdust, give up, and throw both arms open. “Peach Tea!
+      You''re back, and I''m in my shirt sleeves! I built you a home, and there''s
+      a table in it, and four gods are coming to dinner. Would you like to see it?”
+
+
+      They stay where they are, arms still out, bouncing on their heels.'
+    time: 2162187.97
 - narration:
     text: 'Instes sends only the bones of hers: posts, beams, rafters, a block. The
       walls come from the pile Montague has been saving, slanting ends from Anhes''s
@@ -15928,6 +15987,44 @@ world_soul:
       one after another, until the light is low.'
     time: 2122477.0
 - narration:
+    text: 'Montague starts at the voice and grabs your sleeve. Then they let go, lay
+      that hand on their heart and bow to the gold thread from where they sit, as
+      low as folded legs allow, watching you sideways out of the bow.
+
+
+      "Anhes, long time no see. I think we last talked 5 minutes ago, maybe." Nobody
+      gets a word in before you go on. "I''m sorry, that was a really lame joke. That
+      wasn''t even a joke. Anhes, this is Montague. Montague, this is Anhes. You both
+      play a very important role in this world. I''m happy to introduce you to each
+      other."
+
+
+      They both answer at once.
+
+
+      "I liked the joke," says Anhes. "Hello, Montague, it''s good to have a name
+      to go with you. Tie a knot there whenever you want me, even if it''s only to
+      talk."
+
+
+      Montague has come up out of the bow and sits tall, one hand still on their heart.
+      "Anhes! An honour. I am Montague, and I come to you in a dreadful plain shirt.
+      I dream of a midnight-blue velvet tailcoat, a cream silk waistcoat, a white
+      bow tie, and cuffs with gold links. Could you help me?" As they name them they
+      pinch the front of the shirt and hold it out toward the thread, then let it
+      drop.'
+    time: 234.245
+- narration:
+    text: 'The walls close, and the double doors to the sea hang on iron hinges and
+      don''t sag. Montague washes, dresses in everything they own and throws both
+      doors open at once with both arms. Then they go to the ring to pay a debt: "Tell
+      Dolris it was the auger: every peg in the house holds because of the hole it
+      bored."
+
+
+      Dolris had guessed the saw. She says their reason is better than hers.'
+    time: 353361.1
+- narration:
     text: '"The only one I have is Montague. For grand days, you go by your full name,
       Montague. And when you''re feeling a bit more humble, you go by Monty."
 
@@ -15942,3 +16039,16 @@ world_soul:
 
       And Montague drops into a low bow to you, and holds it.'
     time: 59.3852
+- narration:
+    text: 'Montague kneels by the gold thread. "Homes, Anhes! I''m to build homes,
+      and I mean them to be beautiful. How do I introduce myself to each of the other
+      gods?"
+
+
+      "All three are at this table with me," says Anhes, "so speak now if you like,
+      and I''ll pass on your words."
+
+
+      Montague sits bolt upright, straightens their bow tie with both hands and bows
+      to the thread three times, once for each name.'
+    time: 515.3

@@ -73,6 +73,16 @@ story_sim_rule_bodies_as_particles:
     - how: How is a body simplified for drawing and physics?
     - how_parent: story_sim_size_rules
 
+story_sim_rule_facing_follows_travel:
+    - description: >
+          Somebody faces the way they last went, or the front (south) if
+          they never moved. A `facing` row (a direction on the ground and
+          its time) is written only where that is wrong: seated, turned
+          on the spot, backing away. It holds until they next set off. It
+          is for drawing: no physics reads it and no character is told it.
+    - how: How is it known which way somebody faces?
+    - how_parent: story_sim_people_rules
+
 story_sim_rule_speech_recorded_as_data:
     - description: >
           Every line a person says, aloud or in the proximity text

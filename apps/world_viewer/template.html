@@ -530,12 +530,26 @@ $('p-debug').addEventListener('click',e=>{const ent=e.target.closest('[data-ent]
 function renderDebug(){if(!$('p-debug').firstChild)buildDebug()}
 // ---------- The scene, a 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
 let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
+// A body's other views by the way it faces ("left", "right", "back"), and the one for the slider's time: the last of its `turns` by then
+// (build_world_viewer.py). Null is its front, as before the first turn and for a view it lacks.
+const SIDES={},sidesOf=id=>{if(SIDES[id])return SIDES[id];const o=SIDES[id]={},i=byId[id];
+ if(i&&i.turns)for(const [k,u,flip,dx] of i.views){const way=k.split(' ')[0];if(way==='front')continue;const el=new Image();el.onload=draw;el.src=src(u);o[way]={el,flip,dx}}return o};
+const sideAt=id=>{const i=byId[id];let way=null;for(const [t,v] of (i&&i.turns)||[]){if(t>T+1e-6)break;way=v}const v=sidesOf(id)[way];return v&&v.el.complete&&v.el.naturalWidth?v:null};
+// Draws a body whose front view `front` fills x,y,w,h, or its side v at the same scale, on the same feet. `el` is v's image, or a tinted copy of it.
+function figure(front,v,x,y,w,h,pic,el){if(!v){blit(el||front,x,y,w,h,pic);return}
+ const sw=w*v.el.width/front.width,sh=h*v.el.height/front.height,sx=x+(w-sw)/2+v.dx*w,sy=y+h-sh;if(!v.flip){blit(el||v.el,sx,sy,sw,sh,pic);return}
+ ctx.save();ctx.translate(sx+sw,sy);ctx.scale(-1,1);blit(el||v.el,0,0,sw,sh,pic);ctx.restore()}
 const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=src(d.img);d.el=im;d.pic=!!PICS[d.img];d.sy=d.sy||1;return d});
 // Draws an image over w by h map px: a pixel sprite with hard pixels, a drawn figure smooth, from the smallest of its halved copies that is large enough.
 const halves=im=>{const l=[im];while(l[l.length-1].height>24){const o=l[l.length-1],c=document.createElement('canvas');c.width=Math.ceil(o.width/2);c.height=Math.ceil(o.height/2);
   const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(o,0,0,c.width,c.height);l.push(c)}return l};
 // The shadow on the ground under a figure w wide, flat under a drawn one, whose shoes are seen from the side.
 function shade(x,y,w,pic){const r=w*(pic?.3:.38);ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(x,y,r,r*P.k*(pic?.4:1),0,0,Math.PI*2);ctx.fill()}
+// An image all white (somebody struck), or grey (defeated: binding used up, for good), made once. By pixel, since Safari's canvas has no filter.
+function tinted(im,how){im.tints=im.tints||{};if(im.tints[how])return im.tints[how];const c=document.createElement('canvas'),w=c.width=im.width,h=c.height=im.height,x=c.getContext('2d');x.drawImage(im,0,0);
+ if(how==='white'){x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,w,h)}
+ else{const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=70+.6*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);x.putImageData(d,0,0)}
+ return im.tints[how]=c}
 function blit(el,x,y,w,h,pic){if(!pic){ctx.drawImage(el,x,y,w,h);return}
  const l=el.halves||(el.halves=halves(el));let k=0;while(k+1<l.length&&l[k+1].height>=h*s*dpr)k++;
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(l[k],x,y,w,h);ctx.imageSmoothingEnabled=false}
@@ -561,14 +575,16 @@ function draw(){
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  const moverDraw=d=>{const m=MOV[d.m];ctx.save();ctx.translate(m.at[0]-m.end[1],m.at[1]-m.end[2]);
-  if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
+  if(d.who){if(d.el.complete){if(d.pic)shade(d.x+d.iw/2,d.y+d.ih,d.iw,1);figure(d.el,sideAt(d.who),d.x,d.y,d.iw,d.ih,d.pic)}}
+  else if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
- const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]}));  // drawn among the fighters, back to front
+ const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]})).sort((a,b)=>a.g-b.g);  // back to front, among the fighters, or with none among what stands (`g`, its ground)
  for(const d of D.scene){
-  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn below
-  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);blit(d.el,d.x,d.y,d.iw,h,d.pic);continue}
+  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn with the moving
+  while(!E&&moving.length&&d.g>moving[0].g)moverDraw(moving.shift().d);
+  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);figure(d.el,d.who?sideAt(d.who):null,d.x,d.y,d.iw,h,d.pic);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
@@ -589,7 +605,8 @@ function draw(){
    if(!f.el.complete||away(f))continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
    shade(f.at.gx,f.at.gy,f.iw,f.pic);
    const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
-   blit(out&&f.gr||f.el,x0,y0,f.iw,f.ih,f.pic);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);blit(f.wh,x0,y0,f.iw,f.ih,f.pic);ctx.globalAlpha=1}}
+   const v=sideAt(f.id),im=v?v.el:f.el;figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,out&&tinted(im,'grey'));
+   if(f.fl>0){ctx.globalAlpha=Math.min(1,f.fl);figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,tinted(im,'white'));ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
  else for(const o of moving)moverDraw(o.d);
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
@@ -675,12 +692,7 @@ listeners.push(energyPanels);
 // (g = 9.81 m/s²) in height after any contact that launched upward; energy bars; hits; the player's reach guides.
 if(E){
  const g=9.81;
- for(const f of E.fighters){f.pic=!!PICS[f.img];f.feet=f.feet??f.ih/2;f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas'),fw=f.el.width,fh=f.el.height;c.width=fw;c.height=fh;const x=c.getContext('2d');
-  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,fw,fh);f.wh=c;
-  // Defeated (binding used up, for good) from `down` on: drawn grey, and no glow. By pixel, since Safari's canvas has no filter.
-  if(f.down<Infinity){const q=document.createElement('canvas');q.width=fw;q.height=fh;const y=q.getContext('2d');y.drawImage(f.el,0,0);
-   const d=y.getImageData(0,0,fw,fh),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=70+.6*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);y.putImageData(d,0,0);f.gr=q}
-  draw()};
+ for(const f of E.fighters){f.pic=!!PICS[f.img];f.feet=f.feet??f.ih/2;f.el=new Image();f.el.onload=draw;
   let n=f.energy.length;while(n&&f.energy[n-1][2]!==null&&f.energy[n-1][2]<=0)n--;f.down=n<f.energy.length?f.energy[n][0]:Infinity;f.el.src=src(f.img)}
  // Hits: for HIT s of bout time from each contact, a starburst whose area grows with the strike's energy
  // (radius 10 map px at 1000 J, about a third of a full strike by the player), and a flash on each fighter struck, stronger with the damage taken.

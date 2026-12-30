@@ -320,6 +320,34 @@ picture:
             time_dimension: true
             units: seconds
 
+facing:
+    - description: >
+        Which way a body's front points on the ground, in the axes of
+        `position`, for the World Viewer to choose the view it draws. Only
+        recorded where it can't be told from how the body moves: somebody
+        seated, turning on the spot or backing away. Setting off turns a body
+        the way it goes, so a row holds until the body next sets off. How long
+        the direction is doesn't matter. It doesn't turn the body's
+        `dimensions`, and nothing in the simulation reads it.
+    - component_type
+    - field:
+        x:
+            description: How far east (positive) or west (negative) the
+                direction goes.
+            type: float
+        y:
+            description: How far north (positive) or south (negative) the
+                direction goes.
+            type: float
+        time:
+            description: World time the body faced this way from, backfilled
+                on merge. Flagged time_dimension so turning again replaces
+                the old direction as the current one.
+            type: float
+            nullable: true
+            time_dimension: true
+            units: seconds
+
 local_frame:
     - description: >
         Where this place's own coordinates sit in the larger place it is part
@@ -456,8 +484,9 @@ physics_components:
         - description: The entity's size, in meters, along its own axes -- x
             is the entity's forward direction (a car's length), y its side
             to side (a car's width), z its height. Until there's an
-            orientation component, every entity counts as facing +x (east),
-            so these axes line up with `position`'s. The entity is a box
+            orientation component (`facing` only says how a body is drawn),
+            every entity counts as facing +x (east), so these axes line up
+            with `position`'s. The entity is a box
             centered on `position` in x and y, and in z spans
             position.z + z_offset to position.z + z_offset + dimensions.z
             (z_offset defaults to 0, the box resting on position). For a body whose

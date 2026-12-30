@@ -107,6 +107,14 @@ player:
     y: -11.9
     z: 1.0
 - speech:
+    duration: 8.2222
+    heard_by: settler world_soul
+    start_time: 49.4886
+    text: The only one I have is Montague. For grand days, you go by your full name,
+      Montague. And when you're feeling a bit more humble, you go by Monty.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: settler world_soul
     start_time: 10.4157
@@ -482,18 +490,68 @@ player_check_in_12:
 - event:
     duration: 0.2086
     start_time: 40.772
+- outcome:
+    progress: complete
+    value: 'World 40.9806 s: the player lets the settler finish.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I let them finish."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:44:09.375090+00:00'
+    saved_at: '2026-12-30T03:45:25.473026+00:00'
     time: 40.980599999999995
+- event_state:
+    time: 40.980599999999995
+    value: complete
 - object:
     type: event
 - description:
     time: 40.772
     value: 'player''s check-in 12: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_13:
+- event:
+    duration: 8.508
+    start_time: 40.980599999999995
+- outcome:
+    progress: complete
+    value: 'World 49.4886 s: the player answers.'
+- pending_resolution:
+    answers: '["\"The only one I have is Montague. For grand days, you go by your
+      full name, Montague. And when you''re feeling a bit more humble, you go by Monty.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:45:33.995468+00:00'
+    time: 49.48859999999999
 - event_state:
-    time: 40.772
+    time: 49.48859999999999
+    value: complete
+- object:
+    type: event
+- description:
+    time: 40.980599999999995
+    value: 'player''s check-in 13: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_14:
+- event:
+    duration: 0.1742
+    start_time: 59.211
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:46:03.105184+00:00'
+    time: 59.3852
+- object:
+    type: event
+- description:
+    time: 59.211
+    value: 'player''s check-in 14: player takes in the surroundings and may act.'
+- event_state:
+    time: 59.211
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -740,6 +798,14 @@ player_waves:
       hand, smiles at the settler and waves with the other.
 - involved_entity: player
 settler:
+- description:
+    time: 59.211
+    value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
+      They wear formal wear whenever they can get it. Mostly they can''t, and then
+      they wear rags: why bother dressing in anything if it can''t be formal wear?
+      They go through self-improvement phases. Their name is Montague, and Monty when
+      they feel more humble: Peach Tea offered it and they took it at once. No history
+      yet, the blank template''s look and an ordinary body.'
 - object:
     type: person
 - played_by:
@@ -768,11 +834,14 @@ settler:
     text: Somebody! Out of a doorway, no less. What an entrance! Hello!
     thread: main
     type: chat
-- description: 'The first person of this world. They are enthusiastic, tasteful and
-    melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
-    and then they wear rags: why bother dressing in anything if it can''t be formal
-    wear? They go through self-improvement phases. No name or history yet, the blank
-    template''s look and an ordinary body.'
+- speech:
+    duration: 7.7778
+    heard_by: player world_soul
+    start_time: 59.211
+    text: Montague! Yes. That's me, that's mine, the others can go in the sea. Montague
+      in tails, Monty in rags, and please thank your precious someone for me.
+    thread: main
+    type: chat
 - sprite:
     back: '....................
 
@@ -1255,6 +1324,37 @@ settler_check_in_7:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_8:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1657
+    start_time: 49.4886
+- outcome:
+    progress: complete
+    value: The settler takes the name Montague, Monty when in rags.
+- event_state:
+    time: 49.6543
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I go quite still, one hand spread over my heart, then sweep the other
+      arm out wide toward the sea as if to a full ballroom. \"Montague! Yes. That''s
+      me, that''s mine, the others can go in the sea. Montague in tails, Monty in
+      rags, and please thank your precious someone for me.\" I drop into a low bow
+      to Peach Tea and hold it."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:45:43.762217+00:00'
+    time: 49.6543
+- description:
+    time: 49.48859999999999
+    value: 'settler''s check-in 8: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_rocks_back:
 - object:
     type: event
@@ -1313,6 +1413,28 @@ settler_stands_waiting:
 - event_state:
     time: 11.2082
     value: complete
+settler_takes_a_name:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 59.211 s: the settler takes the name Montague, and will end in a
+      low bow to the player and hold it.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:45:57.615901+00:00'
+    time: 59.211
+- event:
+    duration: 1.5
+    start_time: 57.711
+- event_state:
+    time: 59.211
+    value: complete
+- description:
+    time: 57.711
+    value: The settler goes quite still, one hand spread over their heart, then sweeps
+      the other arm out wide toward the sea as if to a full ballroom.
 settler_takes_the_hand:
 - object:
     type: event
@@ -1646,6 +1768,7 @@ simulation_clock:
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 49.48859999999999
 - world_clock: 10.415700000000001
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
@@ -1656,20 +1779,23 @@ simulation_clock:
 - world_clock: 3.7099
 - world_clock: 17.7527
 - world_clock: 5.7099
+- world_clock: 49.6543
 - world_clock: 10.840000000000002
 - world_clock: 8.7299
 - world_clock: 1.0
 - world_clock: 40.980599999999995
 - world_clock: 13.580000000000002
 - world_clock: 0.0
+- world_clock: 59.3852
 - world_clock: 1.2099
 - world_clock: 40.772
 - world_clock: 2.5
 - world_clock: 10.608200000000002
 - world_clock: 6.229900000000001
+- world_clock: 59.211
 - turn_state:
-    time: 40.980599999999995
-    value: '{"through": 93, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 59.3852
+    value: '{"through": 107, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - random_seed: 20261228
 world_soul:
@@ -1735,3 +1861,18 @@ world_soul:
       They draw themselves up very straight, chin high, hands clasped behind their
       back, and look at you, waiting.'
     time: 13.58
+- narration:
+    text: '"The only one I have is Montague. For grand days, you go by your full name,
+      Montague. And when you''re feeling a bit more humble, you go by Monty."
+
+
+      The settler goes quite still, one hand spread over their heart. Then they sweep
+      the other arm out wide toward the sea, as if to a full ballroom.
+
+
+      "Montague! Yes. That''s me, that''s mine, the others can go in the sea. Montague
+      in tails, Monty in rags, and please thank your precious someone for me."
+
+
+      And Montague drops into a low bow to you, and holds it.'
+    time: 59.3852

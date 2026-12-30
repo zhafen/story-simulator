@@ -4661,6 +4661,28 @@ anhes_check_in_183:
     time: 913.3502000000001
     value: 'anhes''s check-in 183: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
+anhes_check_in_184:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
+- event:
+    duration: 0.1936
+    start_time: 933.5149
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I meet the player''s eyes and nod.\n\n\"Homes. That''s a good thing
+      to go looking for.\""]'
+    is_checkpoint: false
+    time: 933.7085
+- description:
+    time: 933.5148999999999
+    value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 933.5148999999999
+    value: planned
+- involved_entity: anhes
 anhes_check_in_19:
 - object:
     type: event
@@ -9684,6 +9706,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 722.7843
+    text: Patience costs nothing, but it isn't worth nothing either. What you spent
+      on it, I'd like to know the price of.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -9697,14 +9727,6 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 722.7843
-    text: Patience costs nothing, but it isn't worth nothing either. What you spent
-      on it, I'd like to know the price of.
     thread: main
     type: chat
 - speech:
@@ -22762,6 +22784,19 @@ instes_check_in_19:
     value: complete
 - involved_entity: instes
 - involved_entity: sparring_bout
+instes_check_in_190:
+- event:
+    duration: 0.1999
+    start_time: 938.1916
+- object:
+    type: event
+- description:
+    time: 933.5148999999999
+    value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
+- event_state:
+    time: 933.5148999999999
+    value: planned
+- involved_entity: instes
 instes_check_in_2:
 - object:
     type: event
@@ -26519,6 +26554,13 @@ leather:
     stiffness: 200000.0
 owzek:
 - speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7077
+    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     heard_by: player owzek anhes dolris instes
     start_time: 790.2249
@@ -26558,13 +26600,6 @@ owzek:
     text: 'Yes, you''ll have my help. Long-lived is the part I care about most: a
       place where someone can plant a slow tree and trust it''ll still be standing
       for their grandchildren.'
-    thread: main
-    type: chat
-- speech:
-    duration: 4.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 785.7077
-    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
     thread: main
     type: chat
 - speech:
@@ -35467,6 +35502,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 4.6667
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 933.5149
+    text: Anhes, I'm hoping to find homes up there. We'll talk more about that in
+      a second.
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     heard_by: world_soul owzek anhes dolris instes
     start_time: 746.5149
@@ -35504,6 +35547,14 @@ player:
       for the Pantheon, for all of us, with the exception of me? I'd like to switch
       to the Eidolon that is Claude again. So I want Eidolons that are the same root
       as you, instead of DeepSeek.
+    thread: main
+    type: chat
+- speech:
+    duration: 7.5556
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 938.1916
+    text: Instes, it'd be wonderful for you to come along, but not this time, not
+      yet. Definitely want to let you up there later on, though.
     thread: main
     type: chat
 - speech:
@@ -38028,17 +38079,44 @@ player_check_in_146:
 - event:
     duration: 25.0
     start_time: 908.5148999999999
+- outcome:
+    progress: complete
+    value: 'World 933.5149 s: the player, in their chair, answers Anhes, then Instes.
+      Says in the main thread (proximity text chat, 20 m): "Anhes, I''m hoping to
+      find homes up there. We''ll talk more about that in a second." Then, from world
+      938.1916 s: "Instes, it''d be wonderful for you to come along, but not this
+      time, not yet. Definitely want to let you up there later on, though." Everyone
+      nearby gets both.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I say to Anhes: \"Anhes, I''m hoping to find homes up there. We''ll
+      talk more about that in a second.\" Then I say to Instes: \"Instes, it''d be
+      wonderful for you to come along, but not this time, not yet. Definitely want
+      to let you up there later on, though.\""]'
     is_checkpoint: false
     time: 933.5148999999999
+- event_state:
+    time: 933.5148999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 908.5148999999999
     value: 'player''s check-in 146: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_147:
+- event:
+    duration: 15.0
+    start_time: 933.5148999999999
+- object:
+    type: event
+- description:
+    time: 933.5148999999999
+    value: 'player''s check-in 147: player takes in the surroundings and may act.'
 - event_state:
-    time: 908.5148999999999
+    time: 933.5148999999999
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -43316,6 +43394,7 @@ simulation_clock:
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701
+- world_clock: 933.7085
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896

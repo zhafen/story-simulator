@@ -353,23 +353,24 @@ player:
     binding: 1500.0
     store: 600.0
 player_arrives_in_shore:
+- event_state:
+    time: 1.0
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:32:04.841597+00:00'
+    time: 1.0
+- event:
+    duration: 1.0
+    start_time: 0.0
 - outcome:
     progress: complete
     value: 'World 1.0 s: the player has stepped out of Instes''s doorway and stands
       just in front of it with a slice of dark bread in hand, about 4 m south of the
       settler.'
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 1.0
-- event:
-    duration: 1.0
-    start_time: 0.0
-- event_state:
-    time: 1.0
-    value: complete
 - description:
     time: 0.0
     value: 'Bare, level, earth-coloured ground by the sea, whose edge lies 8 m north
@@ -395,13 +396,13 @@ player_check_in_1:
 - involved_entity: player
 player_check_in_2:
 - event:
-    duration: 8.0
+    duration: 0.0
     start_time: 1.0
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:28:40.003850+00:00'
-    time: 9.0
+    saved_at: '2026-12-30T03:32:10.690455+00:00'
+    time: 1.0
 - object:
     type: event
 - description:
@@ -420,24 +421,11 @@ settler:
 - played_by:
     time: 0.0
     value: model
-- speech:
-    duration: 6.8889
-    heard_by: player world_soul
-    start_time: 1.2099
-    text: You walked out of a door with nothing behind it! Holding bread! That is
-      the finest entrance I could have asked for. Hello!
-    thread: main
-    type: chat
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
     wear? They go through self-improvement phases. No name or history yet, the blank
     template''s look and an ordinary body.'
-- position:
-    time: 3.08
-    x: 0.84
-    y: -10.05
-    z: 1.0
 - sprite:
     back: '....................
 
@@ -668,11 +656,6 @@ settler:
       .........kkkkk......
 
       '
-- velocity:
-    time: 3.08
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - picture:
     back: 1040 60 1480 920
     faces: right
@@ -685,6 +668,14 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
+- position:
+    x: 0.0
+    y: -8.0
+    z: 1.0
+- velocity:
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -707,67 +698,17 @@ settler_check_in_1:
       here.'
 - involved_entity: settler
 settler_check_in_2:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
 - event:
-    duration: 0.5
+    duration: 0.2122
     start_time: 1.0
-- outcome:
-    progress: complete
-    value: 'World 1.5 s: settler, in their own words: I come up out of the bow and
-      walk toward the player, stopping about 2 m from them, hands clasped in front
-      of me, my eyes going to the bread and back up. Nothing is sent.'
-- event_state:
-    time: 1.5
-    value: complete
 - object:
     type: event
-- pending_resolution:
-    answers: '["I come up out of the bow and walk toward the player, stopping about
-      2 m from them, hands clasped in front of me, my eyes going to the bread and
-      back up."]'
-    is_checkpoint: false
-    time: 1.5
 - description:
     time: 1.0
     value: 'settler''s check-in 2: settler takes in the surroundings and may act.'
-- involved_entity: settler
-- check_in_attention:
-    arrival: true
-    wake: true
-settler_check_in_3:
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- event:
-    duration: 0.2099
-    start_time: 1.0
-- outcome:
-    progress: complete
-    value: 'World 1.2099 s: settler, in their own words: I start, one hand flying
-      to my chest, and stare from the empty doorway to the player. Then I tug my clothes
-      straight and give a deep bow, one arm swept out wide. Says in the main thread
-      (proximity text chat, 20 m): "You walked out of a door with nothing behind it!
-      Holding bread! That is the finest entrance I could have asked for. Hello!" Everyone
-      nearby gets it.'
-- pending_resolution:
-    answers: '["I start, one hand flying to my chest, and stare from the empty doorway
-      to the player. Then I tug my clothes straight and give a deep bow, one arm swept
-      out wide.\n\n\"You walked out of a door with nothing behind it! Holding bread!
-      That is the finest entrance I could have asked for. Hello!\""]'
-    is_checkpoint: false
-    time: 1.2099
 - event_state:
-    time: 1.2099
-    value: complete
-- object:
-    type: event
-- description:
     time: 1.0
-    value: 'settler''s check-in 3: settler takes in the surroundings and may act.'
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -1010,33 +951,23 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
-- world_clock: 9.0
-- world_clock: 1.5
 - world_clock: 1.0
 - world_clock: 0.0
-- world_clock: 1.2099
 - turn_state:
-    time: 9.0
-    value: '{"through": 17, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 1.0
+    value: '{"through": 21, "queue": [{"timestamp": "1.0", "tag": "ended.player_arrives_in_shore",
+      "source": "(the world)", "description": "{\"why\": \"player_arrives_in_shore
+      ended\", \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - random_seed: 20261228
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
-      back and the sea off to the north. The gods'' other three shrines stand around
-      you: the oak post with its brass chain, the flat grey-green rock with a bowl
-      in its top, and the ring of low stones with a gold thread at its centre.
+      back and a slice of dark bread in your hand. The sea lies off to the north.
+      The gods'' other three shrines stand around you: the oak post with its brass
+      chain, the flat grey-green rock with a bowl in its top, and the ring of low
+      stones with a gold thread at its centre.
 
 
-      The settler starts, one hand flying to their chest, and stares from the empty
-      doorway to you. Then they tug their clothes straight and give a deep bow, one
-      arm swept out wide.
-
-
-      "You walked out of a door with nothing behind it! Holding bread! That is the
-      finest entrance I could have asked for. Hello!"
-
-
-      They come up out of the bow and walk toward you, stopping about two metres away
-      with their hands clasped, looking at the bread, then back up at you.'
-    time: 9.0
+      About four metres ahead of you stands the settler.'
+    time: 1.0

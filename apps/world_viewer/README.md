@@ -14,7 +14,7 @@ moment (and stops play); ⏮ ⏭ jump to the previous or next event boundary,
 the start or end of an event (the ticks; the `,` `.` keys too); ▶ plays.
 Play runs world time at real time, or 4× or 16× (the speed button next to the
 clock cycles them): the squeezed gaps are for scrubbing only, so a walk at
-1.4 m/s plays as a walk. Under it five tabs, all following the slider
+1.4 m/s plays as a walk. Under it the tabs, all following the slider
 except Debug, which moves it:
 
 - **Scene** (opens first; collapsible): the map below, centred on the player
@@ -30,6 +30,13 @@ except Debug, which moves it:
   1 s. Bubbles are placed lowest first, each moved up clear of the others
   and of the scale label and zoom buttons (losing its tail when moved);
   tapping one opens Chat at that line.
+- **Map** (after Scene, only when `viewer.yaml` names an entity under `map`): the
+  flat maps on that entity's `flat_map` rows, with where the player is, from
+  their position by way of the world's `local_frame` (`scripts/viewer_map.py`).
+  Drag, pinch and zoom as in the Scene; a button on each opens the other. The
+  picture is embedded; names, rings, ways and the marker are drawn over it
+  (`map_tab.js`). `python apps/cosmic_web/city_map.py --viewer LAND.json SAVE_DIR`
+  redraws the files in `maps/`.
 - **Chat box** (bottom of Chat): the player writes a line (to everyone
   near, a shout or a whisper) and sees how long saying it takes. Sending
   posts it as a comment to Claude, which wakes the orchestrator's session;
@@ -190,6 +197,10 @@ as it is wide. The map's scale label (east-west) sits at the top left.
 `scripts/sprite_drafts/`: `owzek_room.py`, `anhes_room.py`, `dolris_room.py`,
 `instes_room.py`, `commons.py`; save their `_1x.png` here). The gods are not in
 the art: they stand where the registry puts them, drawn from their sprites.
+A body with a `picture` row (a drawing in `docs/images/characters/`) is shown from
+that instead, cut out by `scripts/character_pictures.py`: smooth at any zoom, as
+tall as the body, its feet on its spot (14 px lower beside pixel sprites, which
+stand that way). If the file is missing, its sprite is drawn.
 Anything without art is drawn from its position and dimensions: the great
 tablet as a framed slab, each Tower's floors as ledges with parapets, its
 stairs as switchback flights. The Towers themselves are carved spire by spire
@@ -250,7 +261,8 @@ parser, without which it took about 4 s.
 
 `viewer.yaml` in the save holds `config` rows (`key`, `value`): `title` (the
 heading), `about` (the line under "All of ..."), `background` (the colour around
-everything drawn) and `reference_time` (the world time the page starts from).
+everything drawn), `reference_time` (the world time the page starts from) and `map`
+(the entity whose flat maps the Map tab shows; without it there is no such tab).
 Left out, the first three are Relere's. In a world without a player the scene
 follows its first person, and the chat box, and the slider while nothing has
 happened yet, are left out.

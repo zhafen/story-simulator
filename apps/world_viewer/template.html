@@ -196,6 +196,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 #info .meta{color:var(--soft);font-size:14px;margin:0 0 6px}
 #info p{margin:0}
 #iviews img{width:48px;height:68px;image-rendering:pixelated;margin:8px 8px 0 0}
+.msg img.pic,#iviews img.pic{image-rendering:auto;object-fit:contain}#iviews img.pic{width:64px;height:110px}#iviews img.flip{transform:scaleX(-1)}
 #info code{font-size:12px;color:var(--soft)}
 /* Data: emc2p's registry data viewer (data_viewer.js), in this page's colours. */
 #p-data{--d0:#de9e41;--d1:#7fa3d9;--d2:#9fc28a;--d3:#c99be0;--d4:#e7837a;--d5:#6cc6c0;--d6:#e7d5b3}
@@ -341,6 +342,7 @@ $('speed').onclick=()=>{const S=[1,4,16],n=S[(S.indexOf(speed)+1)%3];speed=n;$('
 document.addEventListener('keydown',e=>{if(e.target.matches('input[type=search],select,textarea'))return;if(e.key===','||e.key==='['){keyStep(-1)}else if(e.key==='.'||e.key===']'){keyStep(1)}});
 // ---------- Tabs.
 const tabs=['map','story','chat','events','data','debug'];let tab='map';
+/*MAP_TAB*/
 // Opening Chat or Events scrolls it to the slider's time, as a slider change does.
 function showTab(n,focus){tab=n;for(const k of tabs){$('t-'+k).setAttribute('aria-selected',k===n);$('p-'+k).hidden=k!==n}
  if(focus)$('t-'+n).focus();if(n==='map')resize();window.scrollTo({top:0});jump=true;render();jump=false}
@@ -362,6 +364,8 @@ function spoken(c,t){const full=c.heard?c.heard+'—':c.words,el=t-c.t,hd=heardD
  if(el>=hd)return {text:full,live:false};if(!c.heard)return {text:full,live:true,whole:true};const n=Math.max(1,Math.round(c.words.length*el/c.dur));
  return {text:c.words.slice(0,Math.min(n,c.heard.length))+'…',live:true}}
 const GONE='<span class="tag gone">retracted</span>';
+// A drawn figure (a `picture` row) is carried in the page once, in D.pics, and named by its key; a pixel sprite is its own data URI.
+const PICS=D.pics||{},src=u=>PICS[u]||u;
 const face=id=>{const i=byId[id];return i&&i.views?i.views[0][1]:''};
 let thread=(D.threads&&D.threads[0]||{}).id,chatKey='',chatFocus=null;
 $('threads').replaceChildren(...(D.threads||[]).map(th=>{const b=document.createElement('button');b.type='button';b.textContent=th.name;
@@ -381,7 +385,7 @@ function renderChat(){const lines=(D.chat||[]).map((c,i)=>[c,i]).filter(([c])=>c
  const states=lines.map(([c],k)=>k<=at&&!c.retracted?spoken(c,T):spoken(c,Infinity));const key=thread+'|'+at+'|'+states.map(s=>s.text.length).join(',');
  if(key!==chatKey){chatKey=key;
   $('chat').replaceChildren(...lines.map(([c,i],k)=>{const s=states[k],li=document.createElement('li');li.className='msg'+(c.who==='player'?' me':'')+(k===at?' now':'')+(k>at?' later':'')+(c.retracted?' retracted':'')+(k&&lines[k-1][0].who===c.who&&lines[k-1][0].whisper===c.whisper&&c.t-lines[k-1][0].t<60?' cont':'');li.dataset.i=i;
-   li.innerHTML=(face(c.who)?'<img alt="" src="'+face(c.who)+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+(c.shout?' shout':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+(c.retracted?GONE:'')+
+   li.innerHTML=(face(c.who)?'<img alt=""'+(PICS[face(c.who)]?' class="pic"':'')+' src="'+src(face(c.who))+'">':'')+'<div class="bub'+(c.heard&&!s.live?' cut':'')+(c.whisper?' whisper':'')+(c.shout?' shout':'')+'"><div class="who"><b>'+esc(c.name)+'</b><span title="world '+fmt(c.t)+' s">'+esc(bout(c.t))+'</span></div>'+(c.whisper?'<div class="wl">'+esc(c.whisper)+'</div>':'')+(c.retracted?GONE:'')+
     '<p class="said">'+esc(s.text)+'</p>'+(s.live?'<div class="live">speaking…</div>':'')+(c.heard&&!s.live?'<div class="meant">cut off; meant: “'+esc(c.words)+'”</div>':'')+'</div>';return li}));
   $('chatnote').textContent=lines.length?(at<0?'Nothing said yet at this time; every line is still listed.':''):(D.chat||[]).length?'No lines in this thread.':'Nothing has been said yet.'}
  const to=chatFocus!==null?$('chat').querySelector('[data-i="'+chatFocus+'"]'):jump?($('chat').querySelector('.now')||$('chat').firstElementChild):null;
@@ -526,8 +530,16 @@ $('p-debug').addEventListener('click',e=>{const ent=e.target.closest('[data-ent]
 function renderDebug(){if(!$('p-debug').firstChild)buildDebug()}
 // ---------- The scene, a 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
 let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
-const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=d.img;d.el=im;d.sy=d.sy||1;return d});
-const MAXS=8,minS=()=>Math.min(W/D.w,H/D.h)*.9;
+const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=src(d.img);d.el=im;d.pic=!!PICS[d.img];d.sy=d.sy||1;return d});
+// Draws an image over w by h map px: a pixel sprite with hard pixels, a drawn figure smooth, from the smallest of its halved copies that is large enough.
+const halves=im=>{const l=[im];while(l[l.length-1].height>24){const o=l[l.length-1],c=document.createElement('canvas');c.width=Math.ceil(o.width/2);c.height=Math.ceil(o.height/2);
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(o,0,0,c.width,c.height);l.push(c)}return l};
+// The shadow on the ground under a figure w wide, flat under a drawn one, whose shoes are seen from the side.
+function shade(x,y,w,pic){const r=w*(pic?.3:.38);ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(x,y,r,r*P.k*(pic?.4:1),0,0,Math.PI*2);ctx.fill()}
+function blit(el,x,y,w,h,pic){if(!pic){ctx.drawImage(el,x,y,w,h);return}
+ const l=el.halves||(el.halves=halves(el));let k=0;while(k+1<l.length&&l[k+1].height>=h*s*dpr)k++;
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(l[k],x,y,w,h);ctx.imageSmoothingEnabled=false}
+const MAXS=Object.keys(PICS).length?14:8,minS=()=>Math.min(W/D.w,H/D.h)*.9;
 function resize(){const r=wrap.getBoundingClientRect();if(!r.width)return;dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
  if(!placed){placed=true;home()}draw()}
 function clampView(){s=Math.max(minS(),Math.min(MAXS,s));const mw=W/s,mh=H/s;
@@ -549,14 +561,14 @@ function draw(){
  ctx.setTransform(s*dpr,0,0,s*dpr,-ox*s*dpr,-oy*s*dpr);ctx.imageSmoothingEnabled=false;
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  const moverDraw=d=>{const m=MOV[d.m];ctx.save();ctx.translate(m.at[0]-m.end[1],m.at[1]-m.end[2]);
-  if(d.img){if(d.el.complete)ctx.drawImage(d.el,d.x,d.y,d.iw,d.ih*d.sy)}
+  if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
  const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]}));  // drawn among the fighters, back to front
  for(const d of D.scene){
   if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined)continue;  // not in the world yet or any more, or drawn below
-  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;ctx.drawImage(d.el,d.x,d.y,d.iw,h);continue}
+  if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic)shade(d.x+d.iw/2,d.y+h,d.iw,1);blit(d.el,d.x,d.y,d.iw,h,d.pic);continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
@@ -573,11 +585,11 @@ function draw(){
      const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;lx=nx*off;ly=ny*off;
      ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+lx,G.y+ly);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}
     ctx.strokeStyle='#253a5e';ctx.lineWidth=1.5*px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+lx,G.y+ly);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}ctx.setLineDash([])}
-  for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.ih/2})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
+  for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.feet})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
    if(!f.el.complete||away(f))continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
-   ctx.fillStyle='rgba(16,20,31,.18)';ctx.beginPath();ctx.ellipse(f.at.gx,f.at.gy,f.iw*.38,f.iw*.38*P.k,0,0,Math.PI*2);ctx.fill();  // shadow on the ground
+   shade(f.at.gx,f.at.gy,f.iw,f.pic);
    const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
-   ctx.drawImage(out&&f.gr||f.el,x0,y0);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);ctx.drawImage(f.wh,x0,y0);ctx.globalAlpha=1}}
+   blit(out&&f.gr||f.el,x0,y0,f.iw,f.ih,f.pic);if(f.fl>0&&f.wh){ctx.globalAlpha=Math.min(1,f.fl);blit(f.wh,x0,y0,f.iw,f.ih,f.pic);ctx.globalAlpha=1}}
   for(const b of E.live||[])burst(b,px)}
  else for(const o of moving)moverDraw(o.d);
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
@@ -663,18 +675,18 @@ listeners.push(energyPanels);
 // (g = 9.81 m/s²) in height after any contact that launched upward; energy bars; hits; the player's reach guides.
 if(E){
  const g=9.81;
- for(const f of E.fighters){f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas');c.width=f.iw;c.height=f.ih;const x=c.getContext('2d');
-  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,f.iw,f.ih);f.wh=c;
+ for(const f of E.fighters){f.pic=!!PICS[f.img];f.feet=f.feet??f.ih/2;f.el=new Image();f.el.onload=()=>{const c=document.createElement('canvas'),fw=f.el.width,fh=f.el.height;c.width=fw;c.height=fh;const x=c.getContext('2d');
+  x.drawImage(f.el,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,fw,fh);f.wh=c;
   // Defeated (binding used up, for good) from `down` on: drawn grey, and no glow. By pixel, since Safari's canvas has no filter.
-  if(f.down<Infinity){const q=document.createElement('canvas');q.width=f.iw;q.height=f.ih;const y=q.getContext('2d');y.drawImage(f.el,0,0);
-   const d=y.getImageData(0,0,f.iw,f.ih),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=70+.6*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);y.putImageData(d,0,0);f.gr=q}
+  if(f.down<Infinity){const q=document.createElement('canvas');q.width=fw;q.height=fh;const y=q.getContext('2d');y.drawImage(f.el,0,0);
+   const d=y.getImageData(0,0,fw,fh),p=d.data;for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=70+.6*(.3*p[i]+.59*p[i+1]+.11*p[i+2]);y.putImageData(d,0,0);f.gr=q}
   draw()};
-  let n=f.energy.length;while(n&&f.energy[n-1][2]!==null&&f.energy[n-1][2]<=0)n--;f.down=n<f.energy.length?f.energy[n][0]:Infinity;f.el.src=f.img}
+  let n=f.energy.length;while(n&&f.energy[n-1][2]!==null&&f.energy[n-1][2]<=0)n--;f.down=n<f.energy.length?f.energy[n][0]:Infinity;f.el.src=src(f.img)}
  // Hits: for HIT s of bout time from each contact, a starburst whose area grows with the strike's energy
  // (radius 10 map px at 1000 J, about a third of a full strike by the player), and a flash on each fighter struck, stronger with the damage taken.
  const HIT=.22,hitsL=E.hits||[],hitR=e=>10*Math.sqrt(Math.max(e,1)/1000),flashAmp=d=>d>0?.15+.75*Math.min(1,d/112):0;
- const ihm=E.fighters.reduce((a,f)=>a+f.ih,0)/E.fighters.length;  // a sprite's height spans the body's 1.8 m, feet at its bottom
- const hitAt=h=>({sx:X(h.x),sy:Y(h.y,0)+ihm/2-h.z*ihm/1.8});
+ const mean=k=>E.fighters.reduce((a,f)=>a+f[k],0)/E.fighters.length,ihm=mean('ih'),feet=mean('feet');  // a sprite's height spans the body's 1.8 m, feet at its bottom
+ const hitAt=h=>({sx:X(h.x),sy:Y(h.y,0)+feet-h.z*ihm/1.8});
  const at=(f,t)=>{const tr=f.track;let i=0;while(i<tr.length-1&&tr[i+1][0]<=t)i++;const r=tr[i],n=tr[i+1];
   let x=r[1],y=r[2],z=0;if(n&&t>r[0]){const u=(t-r[0])/(n[0]-r[0]),dt=t-r[0];x+=(n[1]-r[1])*u;y+=(n[2]-r[2])*u;if(r[5]>0)z=Math.max(0,r[5]*dt-g*dt*dt/2)}
   return {m:[x,y,z],v:[r[3],r[4]],speed:Math.hypot(r[3],r[4])}};
@@ -716,7 +728,7 @@ if(E){
    (q.used&&isFinite(q.t)?'<div>Later hops '+q.hops+' × '+Math.round(hopJ)+' J, store on arrival about '+Math.round(left)+' J</div>':'')};
  const sw=(col,dash)=>'<svg width="34" height="12" aria-hidden="true"><line x1="2" y1="6" x2="32" y2="6" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+dash+'"/></svg>';
  listeners.push(T=>{
-  const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2]),gx:X(a.m[0]),gy:Y(a.m[1],0)+f.ih/2};const it=byId[f.id];
+  const st=E.fighters.map(f=>{const a=at(f,T);f.at={x:X(a.m[0]),y:Y(a.m[1],a.m[2])+f.feet-f.ih/2,gx:X(a.m[0]),gy:Y(a.m[1],0)+f.feet};const it=byId[f.id];
    if(it)it.rect=away(f)?null:[f.at.x-f.iw/2,f.at.y-f.ih/2,f.at.x+f.iw/2,f.at.y+f.ih/2].map(v=>Math.round(v*10)/10);return a});
   for(const f of E.fighters)f.fl=0;E.live=[];
   for(const h of hitsL){const u=(T-h.t)/HIT;if(u<-1e-9||u>1)continue;const fade=u<.25?1:1-(u-.25)/.75,p=hitAt(h);
@@ -764,7 +776,7 @@ function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
 function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of '+D.title;$('imeta').textContent=i?i.meta:D.about;
  $('itext').textContent=i?i.text:'Every placed thing in the save. Tap anything on the map to read it.';$('iid').textContent=i?'#'+i.id:'';
- $('iviews').innerHTML=i&&i.views?i.views.map(([k,u])=>'<img alt="'+k+' view" title="'+k+'" src="'+u+'">').join(''):'';
+ $('iviews').innerHTML=i&&i.views?i.views.map(([k,u,m])=>'<img alt="'+k+' view" title="'+k+'"'+(PICS[u]?' class="pic'+(m?' flip':'')+'"':'')+' src="'+src(u)+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);
  if(!i&&location.hash)history.replaceState(null,'',location.pathname+location.search);draw()}
 function focusOn(i){show(i);if(!i||!i.rect)return;setFollow(false);if(tab!=='map')showTab('map');const [x0,y0,x1,y1]=i.rect,rw=Math.max(x1-x0,8),rh=Math.max(y1-y0,8);

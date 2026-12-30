@@ -111,3 +111,18 @@ story_sim_rule_who_takes_turns:
           unless its row says otherwise.
     - how: How is it decided who acts, and who only stands by?
     - how_parent: story_sim_simulation_rules
+
+story_sim_rule_scene_with_one_up:
+    - description: >
+          A scene at the scale of its characters is seen in a 3/4 view, tipped
+          from straight down along gravity, and keeps its positions in metres
+          from its own middle. So it covers only ground where one up will do:
+          up stays within 5 degrees of the middle's all over it, and nowhere
+          does ground or water lie under other ground. Anything larger is
+          shown on a map. Where the scene is in the larger place is one
+          `local_frame` row, in three dimensions, and any position is turned
+          to the larger place's from that; positions are never stored twice.
+          one_up in apps/cosmic_web/city_map.py measures both limits. The 5
+          degrees are a first choice.
+    - how: How does a small, flat-looking spot fit into a large, folded world?
+    - how_parent: story_sim_size_rules

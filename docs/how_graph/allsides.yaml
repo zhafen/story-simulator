@@ -831,7 +831,7 @@ story_sim_world_explorer:
           where light comes from and where Shore city stands can be changed and looked at from anywhere. Light on the land is approximate. A switch
           for any source keeps the average over all ground at midday's on Earth, however much ground is lit. Its settings can be copied, to
           ask for a full render of what was found. It opens with the settings the user made official for Allsides, and a button goes to the city.
-          A switch stands thin lines on the ground that show which way gravity pulls, as in the dark matter explorer.
+          A switch stands thin lines on dry ground and on the water that show which way gravity pulls, as in the dark matter explorer.
           Another puts a person, the base body 1.8 m tall, in place of the city, to feel how large everything is.
     - how: How can people play with the scale, sea, light and city of Allsides in 3D?
     - citation:
@@ -847,6 +847,52 @@ story_sim_world_packing:
           about 7 MB for the whole box.
     - how: How does a whole box of land fit in a page a phone can load?
     - how_parent: story_sim_world_explorer
+
+story_sim_flat_map:
+    - description: >
+          The 16 km around Shore city on one page. The ground is folded, hangs over itself and has far more surface than a flat page has
+          room for, so no map keeps everything. The strait is 14.4 km from the city, and 73% of the ground within 15 km is steeper than 45 degrees.
+          Nothing smaller than about 900 m is in the simulation, so smaller cliffs are missing. Pictures: docs/images/city_map.png, and
+          city_map_compare.png beside it with all three candidates.
+    - how: How is the land around a city shown on a flat page?
+    - how_parent: story_sim_look_explorers
+    - source_file: tests/test_city_map.py
+    - source_file: apps/world_viewer/maps
+
+story_sim_flat_map_walk:
+    - description: >
+          The user's idea: ground steeper than some angle to gravity isn't laid flat but can't be crossed. Each place is as far from the middle
+          as the shortest way there, over gentler ground and water, is long. Directions are then fitted so that neighbours stay neighbours.
+          Cliffs are gaps, with strokes from their top to their foot. The angle is 45 degrees.
+    - solution:
+          value: story_sim_flat_map
+          selected: true
+          date: '2026-12-29'
+          note: Picked by the user, with 45 degrees. It is the Map tab of Shore's World Viewer.
+    - pro: Cliffs and the ways round them show, and lengths of ways from the city are true.
+    - pro: Areas and shapes hardly change, within 12% and about 10 degrees out to 16 km, as most of what is folded is too steep to walk on.
+    - con: Directions are only close, half of them within 3 degrees and nine in ten within 11 degrees out to 5 km.
+    - con: Only 11% of the ground within 15 km can be reached in 15 km at 45 degrees. It is 3% at 30 degrees and 25% at 60 degrees, but there the map gets crowded.
+    - how_parent: story_sim_flat_map
+
+story_sim_flat_map_travel:
+    - description: >
+          The azimuthal equidistant projection, measured along the ground: each place in the direction one leaves the city and at the distance
+          one travels, as if cliffs were no trouble.
+    - solution:
+          value: story_sim_flat_map
+    - pro: Distances and directions from the city are both true, and 95% of the surface within 16 km is drawn.
+    - con: Beyond about 7 km land is squeezed into thin rays, to a twentieth of its area or less from 10 km on.
+    - con: Cliffs are flattened like any other ground.
+    - how_parent: story_sim_flat_map
+
+story_sim_flat_map_above:
+    - description: The plain view from straight above the city.
+    - solution:
+          value: story_sim_flat_map
+    - pro: Easy to understand, and close to true within 5 km.
+    - con: It hides 58% of the surface within 16 km of travel, under land and sea that hang over it.
+    - how_parent: story_sim_flat_map
 
 story_sim_allsides_home:
     - description: Relere, where the gods live, and what lies beyond it.
@@ -964,7 +1010,7 @@ story_sim_settler_looks:
     - description: >
           Open. Looks can be drawn at random and rated (story_simulator.appearance), or drawn by an image model
           (story_sim_illustration). Gemini and ChatGPT each drew the settler in rags from the base sprite on 2026-12-29;
-          neither is chosen.
+          neither is chosen. Until then the settler has the base body's drawing (docs/images/characters/base.png).
     - how: How is the first settler's appearance decided?
     - how_parent: story_sim_first_pair
     - question:
@@ -972,12 +1018,15 @@ story_sim_settler_looks:
           status: open
 
 story_sim_player_looks:
-    - description: Open. The stand-in is the base sprite with other hair and shirt colours. The same methods are at hand as for the settler.
+    - description: >
+          The user chose one of ChatGPT's drawings, made from the base body and the user's own portrait, with a leaf in angle
+          brackets on the skirt (docs/images/characters/player.png, 2026-12-29). The World Viewer shows it.
     - how: How is the creator-player's appearance decided?
     - how_parent: story_sim_first_pair
     - question:
           value: How do we decide the player's appearance?
-          status: open
+          answer: Drawn by image models from the base body and the user's own portrait; the user chose one.
+          status: answered
 
 story_sim_player_naming:
     - description: Open. The same naming process is at hand as for the gods and the settler; the player is the user's own character.
@@ -1129,8 +1178,9 @@ story_sim_allsides_tables:
 story_sim_shore_scenario:
     - description: >
           A place in Allsides kept as a save of its own, the experiment in how building a civilization plays out: empty ground at a
-          sea's edge in the cosmic web, near the Shore city spot, and one stand-in person. What is taken from the simulation and what is only
-          assumed is on its shore_site entity.
+          sea's edge in the cosmic web, below the middle of Shore city, and one stand-in person. What is taken from the simulation and what is only
+          assumed is on its shore_site entity, with where its metres lie in the box (local_frame). One up holds there out to 380 m, so its
+          80 m of ground suit a 3/4 view. The flat map around it is on shore_city_map.
     - source_file: data/shore
     - how: How does a save begin from bare ground, to see a civilization grow?
     - how_parent: story_sim_allsides_saves

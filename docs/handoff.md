@@ -39,8 +39,10 @@ then run `scripts/playthrough/up.sh`. The worlds are rebuilt from the committed 
 - The player is the user's creator-player (they), there to guide the settler and build with them.
 - Undecided, for the user: the settler's name (suggested: the settler's own AI rates a drawn batch) and look; what the
   settler knows of the world's origin. Don't tell the settler, or invent, what isn't in the world.
-- Known mismatch: with the new sea level the site would lie under about 7.8 km of water. The save has not been moved to
-  the new coast. It doesn't affect a talk.
+- It stands at the official Shore city: on the shoreline 740 m from the city's middle, at (12.4497, 8.6936, 3.7913) Mpc/h.
+- `shore_site`'s `local_frame` row says where Shore's metres lie in the whole box (`story_simulator/local_frame.py` turns places
+  both ways). Up holds within 5 degrees out to 380 m from the spot: a scene larger than that needs a middle of its own.
+- The viewer's Map tab is the walking map the user picked, with ground over 45 degrees as cliffs; it marks where the player is.
 
 ## How the user likes it
 
@@ -62,8 +64,9 @@ then run `scripts/playthrough/up.sh`. The worlds are rebuilt from the committed 
 
 ## Waiting, not to be started unasked
 
-- **Characters:** the player's look is `docs/images/characters/player.png`; the viewer needs to learn to show pictures.
-  The settler and the gods have no look in this style yet.
+- **Characters:** the player's look is `docs/images/characters/player.png`; the settler has the base
+  body (`base.png`) until their look is chosen. Shore's viewer shows both, from `picture` rows; more can be drawn along the
+  way. The gods have no look in this style yet and keep their pixel sprites.
 - **Renders:** haze is dark by default (`apps/cosmic_web/render.py`). Before Shore city is rendered at its new place, the sea
   must be laid out again. Known bugs: the `ground` light with a rock set, and renders without a rock.
 - **emc2p:** the integration branch waits for the user's sign-off to main. After that: write `world/` on demand, append

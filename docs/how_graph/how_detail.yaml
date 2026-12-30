@@ -38,7 +38,7 @@ TestDeterministicWalkthrough__CENTER:
 - source_file: tests/test_human_validated/test_scenarios/parking_collision/test_scenario.py::TestDeterministicWalkthrough.CENTER
 - how_parent: story_sim_walkthrough_script
 TestDeterministicWalkthrough__WALKTHROUGH:
-- description: (event_alias, car_alias, outcome, region the car ends up in, end_time). Order matches pop_event's
+- description: (event_alias, car_alias, outcome, region the car ends up in, end_time). Order matches the schedule's
     sort (soonest end_time first).
 - source_file: tests/test_human_validated/test_scenarios/parking_collision/test_scenario.py::TestDeterministicWalkthrough.WALKTHROUGH
 - how_parent: story_sim_walkthrough_script
@@ -160,8 +160,8 @@ core__DEFAULT_CHECK_IN_INTERVAL:
     own `check_in_interval` overrides it.
 - source_file: story_simulator/core.py::DEFAULT_CHECK_IN_INTERVAL
 core__WORLD_CLOCK_ALIAS:
-- description: The single well-known entity `process_event` writes each popped event's end_time onto,
-    as a `world_clock` component -- see `_next_time_stamp`.
+- description: The single well-known entity that the time of each turn is written onto, as a `world_clock`
+    component -- see `_next_time_stamp`.
 - source_file: story_simulator/core.py::WORLD_CLOCK_ALIAS
 - how_parent: story_simulator.turns.Game.begin
 core__WORLD_DIRNAME:

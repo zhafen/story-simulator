@@ -216,7 +216,7 @@ def test_plan_step_creates_a_new_event_that_gets_picked_up_next(tmp_path):
     Components
     ----------
     - tests:
-          value: core._run_event_loop
+          value: turns.Game.play
     - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)

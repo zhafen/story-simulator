@@ -6,9 +6,13 @@ Concordia decides what happens next and who acts. This project keeps the world
 adapters are in `story_simulator/turns.py`.
 
 What Concordia lacked and others could use too is in our fork,
-github.com/zhafen/concordia, branch `story-sim-core`, one commit per change,
-each with its tests and with Concordia's defaults left as they were.
-`pyproject.toml` pins a commit of it.
+github.com/zhafen/concordia, one commit per change, each with its tests and
+with Concordia's defaults left as they were. Its branches build on each other:
+
+1. `fix-truncated-replies`: a small fix, meant as the first pull request.
+2. `whole-responses`: each reply is handed over separately.
+3. `story-sim-support`: the rest of the table below. `pyproject.toml` pins a
+   commit of it, and further changes go there.
 
 ## What maps to what
 

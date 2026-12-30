@@ -570,17 +570,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 19.5556
-    heard_by: settler world_soul
-    start_time: 181528.3042
-    text: 'Montague, Instes has given you two more posts, same as the first eight,
-      beside the ring. The beam is already up there, so saw the step first, dig the
-      hole a hand deeper than the others, stand the post in it, then lift it tight
-      under the beam and pack stones beneath. A doorway for the next room before the
-      first has walls: she likes how you build, and so do I.'
-    thread: main
-    type: chat
-- speech:
     duration: 20.0
     heard_by: settler world_soul
     start_time: 353341.0982
@@ -589,6 +578,17 @@ anhes_ring:
       every peg holds by the hole it bored. Instes says well built, and keep the offcuts,
       they''re the start of the next room; and Owzek is glad for you: you said you
       would build a home, and it stands, all of it by your own hands.'
+    thread: main
+    type: chat
+- speech:
+    duration: 19.5556
+    heard_by: settler world_soul
+    start_time: 181528.3042
+    text: 'Montague, Instes has given you two more posts, same as the first eight,
+      beside the ring. The beam is already up there, so saw the step first, dig the
+      hole a hand deeper than the others, stand the post in it, then lift it tight
+      under the beam and pack stones beneath. A doorway for the next room before the
+      first has walls: she likes how you build, and so do I.'
     thread: main
     type: chat
 - speech:
@@ -720,6 +720,14 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 6.2222
+    heard_by: player settler world_soul
+    start_time: 247.946
+    text: You're very welcome, Montague. That's the first thing anyone has asked me
+      to make, and I enjoyed it. Wear it well.
+    thread: main
+    type: chat
+- speech:
     duration: 25.7778
     heard_by: settler world_soul
     start_time: 1560715.9221
@@ -730,14 +738,6 @@ anhes_ring:
       posts to stand either side of the window and two crosspieces between them, one
       under the sill and one over the top. And she's keeping count of that pile of
       split ends.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.2222
-    heard_by: player settler world_soul
-    start_time: 247.946
-    text: You're very welcome, Montague. That's the first thing anyone has asked me
-      to make, and I enjoyed it. Wear it well.
     thread: main
     type: chat
 - speech:
@@ -5769,6 +5769,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 1.3333
+    heard_by: settler world_soul
+    start_time: 2162189.652
+    text: Yes, I would love to see.
+    thread: main
+    type: chat
+- speech:
     duration: 8.2222
     heard_by: settler world_soul
     start_time: 81.1
@@ -7053,18 +7060,44 @@ player_check_in_44:
 - event:
     duration: 0.1828
     start_time: 2162187.9687
+- outcome:
+    progress: complete
+    value: 'World 2162188 s: the player smiles, gives a small, awkward wave from where
+      they stand, and as it ends says yes.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I smile and give a small, awkward wave, with just my hand and elbow."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T16:07:00.218630+00:00'
+    saved_at: '2026-12-30T16:38:37.786380+00:00'
     time: 2162188.1515
+- event_state:
+    time: 2162188.1515
+    value: complete
 - object:
     type: event
 - description:
     time: 2162176.758
     value: 'player''s check-in 44: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_45:
+- event:
+    duration: 0.1677
+    start_time: 2162196.1868
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:41:16.229041+00:00'
+    time: 2162196.3545
+- object:
+    type: event
+- description:
+    time: 2162191.4587
+    value: 'player''s check-in 45: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162176.758
+    time: 2162191.4587
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -7443,6 +7476,29 @@ player_waves:
     value: The player, just out of the doorway with the slice of dark bread in one
       hand, smiles at the settler and waves with the other.
 - involved_entity: player
+player_waves_and_says_yes:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: A small, awkward wave, a smile, and a yes.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:40:19.746688+00:00'
+    time: 2162190.985
+- event:
+    duration: 2.833
+    start_time: 2162188.152
+- event_state:
+    time: 2162190.985
+    value: complete
+- description:
+    time: 2162188.152
+    value: 'The player smiles and gives a small, short wave, a little awkwardly: only
+      the hand and forearm move, the elbow stays at their side. They stay where they
+      stand. As the wave ends they answer the settler aloud.'
+- involved_entity: settler
 prop_is_drawn_out:
 - object:
     type: event
@@ -8265,6 +8321,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: player world_soul
+    start_time: 2162192.409
+    text: Then come along! It's just past mine, and you can't miss it, it's the big
+      one.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     heard_by: world_soul
     start_time: 658992.156
@@ -8323,7 +8387,7 @@ settler:
     thread: main
     type: chat
 - facing:
-    time: 2162174.3021
+    time: 2162191.2094
     x: 1.0
     y: 0.4
 - sexual_orientation:
@@ -8625,11 +8689,6 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- position:
-    time: 2162131.752
-    x: 4.6
-    y: -10.7
-    z: 1.0
 - speech:
     duration: 4.2222
     heard_by: world_soul
@@ -8644,11 +8703,6 @@ settler:
     text: Ten, Dolris, and I mean to finish with ten! Thank you, all of you.
     thread: main
     type: chat
-- velocity:
-    time: 2162131.752
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - picture:
     back: 894 79 1180 741
     faces: right
@@ -8668,6 +8722,11 @@ settler:
 - character_energy:
     binding: 1500.0
     store: 600.0
+- position:
+    time: 2162224.323
+    x: 35.5
+    y: -8.4
+    z: 1.0
 - speech:
     duration: 9.7778
     heard_by: world_soul
@@ -8695,6 +8754,11 @@ settler:
       of it.
     thread: main
     type: chat
+- velocity:
+    time: 2162224.323
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     heard_by: world_soul
@@ -9409,6 +9473,71 @@ settler_check_in_101:
 - check_in_attention:
     wake: true
     why: player_fades_in ended
+settler_check_in_102:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2244
+    start_time: 2162190.985
+- outcome:
+    progress: complete
+    value: 'World 2162191 s: the settler waves back in just the same way, then sets
+      off east along the shore toward the player''s home, looking back at them.'
+- event_state:
+    time: 2162191.2094
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lower my arms and give exactly the same small wave back, elbow at
+      my side, and my shoulders come down. \"Then come along! It''s just past mine,
+      and you can''t miss it, it''s the big one.\"\n\nI step out of the ring, careful
+      of the stones, and set off east along the shore toward Peach Tea''s house at
+      an easy walk, half sideways so I can keep looking back at them, one hand held
+      out ahead at the roofs."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:40:36.659405+00:00'
+    time: 2162191.2094
+- description:
+    time: 2162190.985
+    value: 'settler''s check-in 102: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_waves_and_says_yes ended; player said something
+settler_check_in_103:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2493
+    start_time: 2162191.2094
+- outcome:
+    progress: complete
+    value: The settler means to look back at the doors, go back for the player if
+      they aren't along, and leave the doors for them to open.
+- event_state:
+    time: 2162191.4587
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stop in front of Peach Tea''s doors and look back. If they aren''t
+      with me, I wave them on with one whole arm, and walk back along the shore until
+      we''re side by side, and go at their pace.\n\nAt the house I leave the doors
+      shut. I stand to one side of them with my hands clasped behind my back, and
+      tip my head at the handle, so Peach Tea can open them first."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:41:01.811606+00:00'
+    time: 2162191.4587
+- description:
+    time: 2162191.2094
+    value: 'settler''s check-in 103: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_waves_back ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -13387,6 +13516,22 @@ settler_lays_the_roof:
       its other end to be pegged to. The ends and the sea side have a post within
       reach everywhere. The settler has had only an apple and water all day.'
 - involved_entity: settler
+settler_leads_the_way:
+- object:
+    type: event
+- event:
+    duration: 31.914
+    start_time: 2162192.409
+- description:
+    time: 2162192.409
+    value: The settler steps out of the ring, careful of the stones, and sets off
+      east along the shore toward the player's home at an easy walk, half sideways
+      so they can keep looking back at the player, one hand held out ahead at the
+      roofs.
+- event_state:
+    time: 2162191.2094
+    value: planned
+- involved_entity: settler
 settler_leaves_sawdust_for_instes:
 - object:
     type: event
@@ -14406,15 +14551,18 @@ settler_waves_back:
     saved_at: '2026-12-30T03:36:19.399946+00:00'
     time: 2.5099
 - event:
+    duration: 1.2
+    start_time: 2162191.2094
+- event:
     duration: 1.3
     start_time: 1.2099
-- event_state:
-    time: 2.5099
-    value: complete
 - description:
-    time: 1.2099
-    value: The settler turns to face the player, throws one arm up high and waves
-      back in a great wide sweep.
+    time: 2162191.2094
+    value: The settler lowers their arms and gives exactly the same small wave back,
+      elbow at their side, and their shoulders come down.
+- event_state:
+    time: 2162191.2094
+    value: complete
 - involved_entity: settler
 settlers_hair_changes:
 - object:
@@ -14727,8 +14875,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162188.1515
-    value: '{"through": 819, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162196.3545
+    value: '{"through": 844, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
@@ -14806,6 +14954,7 @@ simulation_clock:
 - world_clock: 351671.462
 - world_clock: 606.8751000000001
 - world_clock: 236.97439999999997
+- world_clock: 2162191.2094
 - world_clock: 772059.5989999999
 - world_clock: 116341.367
 - world_clock: 1023585.784
@@ -14867,11 +15016,13 @@ simulation_clock:
 - world_clock: 69.4603
 - world_clock: 655.1345
 - world_clock: 243.7695
+- world_clock: 2162191.4587
 - world_clock: 13.580000000000002
 - world_clock: 1843641.893
 - world_clock: 532027.5692
 - world_clock: 2116822.9938
 - world_clock: 1560741.8927
+- world_clock: 2162196.3545
 - world_clock: 439.43330000000003
 - world_clock: 203.1965
 - world_clock: 353361.118
@@ -14880,6 +15031,7 @@ simulation_clock:
 - world_clock: 46087.508
 - world_clock: 1023314.1559
 - world_clock: 654.898
+- world_clock: 2162190.985
 - world_clock: 28059.213900000002
 - world_clock: 159.7645
 - world_clock: 338.8639
@@ -15481,6 +15633,23 @@ world_soul:
       "Gods! And me dressed like this! Which of them does velvet?"'
     time: 122.552
 - narration:
+    text: 'You smile and give a small, awkward wave, just your hand and elbow. Montague
+      lowers their arms, their shoulders come down, and they give exactly the same
+      small wave back, elbow at their side.
+
+
+      “Yes, I would love to see,” you say.
+
+
+      “Then come along! It''s just past mine, and you can''t miss it, it''s the big
+      one.”
+
+
+      They step out of the ring, careful of the stones, and set off east along the
+      shore at an easy walk, half sideways so they can keep looking back at you, one
+      hand held out ahead at the roofs.'
+    time: 2162196.19
+- narration:
     text: 'Flustered, you say: "Well, I think we can get you more than just imaginary
       cuffs. What would you like to wear?"
 
@@ -15524,6 +15693,23 @@ world_soul:
       Montague is already scrambling to their feet, clear of the thread, and pulling
       the silk waistcoat on over the plain shirt, buttoning it from the bottom up.'
     time: 254.337
+- narration:
+    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
+      kiss.
+
+
+      Montague lays the back of their free hand against their forehead and dips at
+      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
+      they are upright again, turning the kissed hand this way and that to look at
+      it.
+
+
+      They tuck it carefully against their chest, under the other one, and look at
+      you. "I shall never wash it."
+
+
+      Then their eyes slide to the slice of dark bread, and stay there.'
+    time: 81.0
 - narration:
     revision: 3.0
     text: 'Morning light. You fade back in on the very spot where you left, in Anhes''s
@@ -15693,23 +15879,6 @@ world_soul:
       wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
       Hello!"'
     time: 1.372
-- narration:
-    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
-      kiss.
-
-
-      Montague lays the back of their free hand against their forehead and dips at
-      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
-      they are upright again, turning the kissed hand this way and that to look at
-      it.
-
-
-      They tuck it carefully against their chest, under the other one, and look at
-      you. "I shall never wash it."
-
-
-      Then their eyes slide to the slice of dark bread, and stay there.'
-    time: 81.0
 - narration:
     text: '"By my own hands, and all of your gifts," Montague says to the thread.
       "Thank you, every one of you. Peach Tea''s home is next!"

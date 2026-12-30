@@ -138,3 +138,11 @@ story_sim_rule_scene_with_one_up:
           degrees are a first choice.
     - how: How does a small, flat-looking spot fit into a large, folded world?
     - how_parent: story_sim_size_rules
+
+story_sim_rule_clothes:
+    - description: >
+          What a character wears is an entity of its own per piece, of object type `clothing`: a description, a size, a mass, and
+          an `equipment` row with no distance saying who has it on. Taking a piece off is a new row with nobody. The pieces agree
+          with the character's picture. Clothes are never offered as something to fight or guard with.
+    - how: How is what a character wears kept, and changed?
+    - how_parent: story_sim_simulation_rules

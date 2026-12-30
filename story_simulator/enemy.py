@@ -111,6 +111,7 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     - how: How is a fighter told what it can do?
     """
     masses, balls = _masses(registrar), _own_balls(registrar, who)
+    clothes = {r["alias"] for r in character._rows(registrar, "object") if r.get("type") == "clothing"}
     lines = [f"Your body: {masses.get(who, BODY_KG):g} kg."]
     if (left := energy(registrar, who, now)) is not None:
         lines[0] += (
@@ -120,7 +121,7 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     held = [r for r in character._rows(registrar, "equipment") if who in str(r.get("equipped_to") or "").split()]
     strikes = []
     for row in sorted(held, key=lambda r: r["alias"]):
-        if row["alias"] in balls:
+        if row["alias"] in balls or row["alias"] in clothes:
             continue
         if row.get("distance") is None:
             strikes.append(f"{row['alias']} (to guard with)")

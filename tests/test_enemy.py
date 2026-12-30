@@ -149,6 +149,18 @@ def test_an_enemy_prompt_is_only_its_body_and_what_it_sees(registrar):
         assert part not in prompt, part
 
 
+def test_clothes_are_not_something_to_fight_with(registrar):
+    """What an enemy wears isn't listed among what it holds.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    _write(registrar, "coat:\n    - object: {type: clothing}\n    - equipment: {equipped_to: enemy_1, time: 0.0}\n")
+    prompt = character.build_prompt(registrar, MagicMock(), "enemy_1", "enemy_1_check_in_1", 10.0)
+    assert "You hold nothing" in prompt and "coat" not in prompt
+
+
 def test_what_gives_an_enemy_a_turn(registrar):
     """The player moving, a blow begun at it and a contact do; speech, a move by another enemy and its own action don't.
 

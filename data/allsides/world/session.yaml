@@ -487,17 +487,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
-    thread: main
-    type: chat
-- speech:
     duration: 2.4444
     heard_by: player owzek anhes dolris instes
     start_time: 933.7085
     text: Homes. That's a good thing to go looking for.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
     thread: main
     type: chat
 - speech:
@@ -5738,6 +5738,36 @@ anhes_check_in_208:
     wake: true
     why: anhes_ring_below said something
     woken_by_speech: true
+anhes_check_in_209:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1991
+    start_time: 1460.5707
+- outcome:
+    progress: complete
+    value: 'World 1460.8 s: Anhes rests two fingers on the thread at his wrist, bows
+      his head a little and listens, leaving the answer to the one who was asked.'
+- event_state:
+    time: 1460.7698
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I rest two fingers on the thread at my wrist and bow my head a little,
+      then sit still and listen, leaving the answer to the one who was asked."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:54:13.059239+00:00'
+    time: 1460.7698
+- description:
+    time: 1369.8495
+    value: 'anhes''s check-in 209: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: anhes_ring_below said something
+    woken_by_speech: true
 anhes_check_in_21:
 - object:
     type: event
@@ -10005,7 +10035,7 @@ anhes_ring_below:
 - object:
     type: shrine
 - description:
-    time: 1358.8427000000001
+    time: 1369.8495
     value: What Anhes hears from the settler, down in his ring of stones in Shore.
 - speech:
     duration: 11.1111
@@ -10014,6 +10044,14 @@ anhes_ring_below:
     text: Anhes! An honour. I am Montague, and I come to you in a dreadful plain shirt.
       I dream of a midnight-blue velvet tailcoat, a cream silk waistcoat, a white
       bow tie, and cuffs with gold links. Could you help me?
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    heard_by: anhes world_soul
+    start_time: 1455.904
+    text: The first thing you ever made, Anhes, and not one seam pulls! Well, Peach
+      Tea? How do I look?
     thread: main
     type: chat
 - speech:
@@ -46422,8 +46460,8 @@ simulation_clock:
 - world_clock: 1127.7223
 - world_clock: 1117.7984999999999
 - world_clock: 1011.9149999999998
-- world_clock: 1117.9851
 - world_clock: 746.7638000000001
+- world_clock: 1117.9851
 - world_clock: 1125.1071
 - world_clock: 746.7379
 - world_clock: 785.9249
@@ -46485,6 +46523,7 @@ simulation_clock:
 - world_clock: 746.4531
 - world_clock: 908.7037
 - world_clock: 746.8701
+- world_clock: 1460.7698
 - world_clock: 1031.9561999999999
 - world_clock: 1122.1535
 - world_clock: 1011.9360999999998
@@ -46540,8 +46579,8 @@ simulation_clock:
 - world_clock: 1031.9290999999998
 - world_clock: 1117.8362
 - world_clock: 723.8847000000001
-- world_clock: 790.2248999999999
 - world_clock: 1107.2478
+- world_clock: 790.2248999999999
 - world_clock: 1369.8495
 - world_clock: 896.7603
 - world_clock: 923.428
@@ -46550,8 +46589,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1369.8495
-    value: '{"through": 3594, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1460.7698
+    value: '{"through": 3599, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

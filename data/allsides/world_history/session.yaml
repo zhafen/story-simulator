@@ -463,6 +463,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1069.7584
+    text: Mine's there now, a few steps from the others. There's a gap on the south
+      side to walk in by.
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes
     start_time: 923.428
@@ -6996,6 +7004,47 @@ anhes_check_in_190:
     time: 1041.7318
     value: complete
 - involved_entity: anhes
+anhes_check_in_191:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2435
+    start_time: 1069.5149
+- outcome:
+    progress: complete
+    value: 'World 1069.7584 s: anhes, at their place at the table, in their own words:
+      I draw a slow circle in the air above the table with one finger, and near the
+      settler I manifest my shrine: a ring of low, flat-topped stones, wide enough
+      for two people to sit inside, open on the south, with a long gold thread lying
+      loose at its centre. What they manifest as the player asked appears on the surface
+      of Allsides, near the settler, at no cost to them: the player gave the gods
+      this power, on request only. Says in the main thread (proximity text chat, 20
+      m): "Mine''s there now, a few steps from the others. There''s a gap on the south
+      side to walk in by." Everyone nearby gets it.'
+- event_state:
+    time: 1069.5149
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I draw a slow circle in the air above the table with one finger, and
+      near the settler I manifest my shrine: a ring of low, flat-topped stones, wide
+      enough for two people to sit inside, open on the south, with a long gold thread
+      lying loose at its centre.\n\n\"Mine''s there now, a few steps from the others.
+      There''s a gap on the south side to walk in by.\""]'
+    is_checkpoint: false
+    time: 1069.7584
+- description:
+    time: 1069.5149
+    value: 'anhes''s check-in 191: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 1069.7584
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_2:
 - object:
     type: event
@@ -13339,6 +13388,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 6.0
+    heard_by: player world_soul owzek anhes instes
+    start_time: 1069.7324
+    text: There. Mine's down, about knee high, so you can sit beside it. The bowl's
+      empty, so one of you gets to be first.
+    thread: main
+    type: chat
+- speech:
     duration: 4.0
     heard_by: player owzek anhes dolris instes
     start_time: 955.7879
@@ -16141,12 +16198,12 @@ dolris_check_in_129:
     start_time: 913.2
 - outcome:
     progress: complete
-    value: 'World 913.37 s: Dolris lifts her small balance off the table into her
-      right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 913.3631 s: dolris only waits, in their own words: My eyes widen,
       and I lean forward with both elbows on the table, watching the player.'
+- outcome:
+    progress: complete
+    value: 'World 913.37 s: Dolris lifts her small balance off the table into her
+      right hand, the pans swaying a moment, and goes on listening. Nothing is sent.'
 - event_state:
     time: 908.6778
     value: planned
@@ -16356,15 +16413,15 @@ dolris_check_in_132:
     start_time: 923.21
 - outcome:
     progress: complete
+    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
+      looks toward the player. Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 923.3861 s: dolris only waits, in their own words: I set my balance
       down on the table and look straight at the player. Says in the main thread (proximity
       text chat, 20 m): "You have mine. Give me ''interesting'' to work on. I''d like
       a world where you can pick up any stone and find a reason to keep it." Everyone
       nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 922.4 s: Dolris settles the small balance in her right hand and
-      looks toward the player. Nothing is sent.'
 - event_state:
     time: 915.8631
     value: planned
@@ -16468,15 +16525,15 @@ dolris_check_in_134:
     start_time: 923.428
 - outcome:
     progress: complete
-    value: 'World 955.7879 s: Dolris''s hands go still on the table. Says in the main
-      thread (proximity text chat, 20 m): "Just the one? That''s a lot to put on somebody
-      who''s by themselves." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 924.3175 s: Dolris lifts her eyes from the balance to Anhes, then
       to the player. Says in the main thread (proximity text chat, 20 m): "Then I''ll
       hold you to that. What a thing is worth is mostly what holds it together — bring
       me the holding, and I''ll weigh it." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 955.7879 s: Dolris''s hands go still on the table. Says in the main
+      thread (proximity text chat, 20 m): "Just the one? That''s a lot to put on somebody
+      who''s by themselves." Everyone nearby gets it at once.'
 - event_state:
     time: 923.428
     value: planned
@@ -16699,6 +16756,47 @@ dolris_check_in_138:
     time: 1041.6542
     value: complete
 - involved_entity: dolris
+dolris_check_in_139:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2175
+    start_time: 1069.5149
+- outcome:
+    progress: complete
+    value: 'World 1069.7324 s: dolris, at their place at the table, in their own words:
+      I close my eyes, press my palm flat to the table and manifest my stone down
+      near the settler: one flat grey-green rock, knee high, wide as a tabletop, with
+      a smooth shallow bowl in the middle. Then I open my eyes and look at the player.
+      What they manifest as the player asked appears on the surface of Allsides, near
+      the settler, at no cost to them: the player gave the gods this power, on request
+      only. Says in the main thread (proximity text chat, 20 m): "There. Mine''s down,
+      about knee high, so you can sit beside it. The bowl''s empty, so one of you
+      gets to be first." Everyone nearby gets it.'
+- event_state:
+    time: 1069.5149
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I close my eyes, press my palm flat to the table and manifest my stone
+      down near the settler: one flat grey-green rock, knee high, wide as a tabletop,
+      with a smooth shallow bowl in the middle. Then I open my eyes and look at the
+      player. \"There. Mine''s down, about knee high, so you can sit beside it. The
+      bowl''s empty, so one of you gets to be first.\""]'
+    is_checkpoint: false
+    time: 1069.7323999999999
+- description:
+    time: 1069.5149
+    value: 'dolris''s check-in 139: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 1069.7323999999999
+    value: complete
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
 dolris_check_in_14:
 - description:
     time: 81.0
@@ -29221,6 +29319,13 @@ instes:
       you can bear to see changed.'
     thread: main
     type: chat
+- speech:
+    duration: 2.4444
+    heard_by: player world_soul owzek anhes dolris
+    start_time: 1069.6699
+    text: With pleasure. One door, going up near the settler.
+    thread: main
+    type: chat
 - played_by:
     time: 633.171
     value: nobody
@@ -35023,14 +35128,14 @@ instes_check_in_187:
     start_time: 913.2
 - outcome:
     progress: complete
-    value: 'World 913.43 s: Instes sits forward, elbows on the table edge, eyes on
-      the player, and listens. Nothing is sent.'
-- outcome:
-    progress: complete
     value: 'World 918.3061 s: Instes turns the trowel over slowly in her hand and
       looks up along the table toward the player. Says in the main thread (proximity
       text chat, 20 m): "Then it''s a cell that keeps growing. Good — that''s how
       I''d build it anyway." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 913.43 s: Instes sits forward, elbows on the table edge, eyes on
+      the player, and listens. Nothing is sent.'
 - event_state:
     time: 908.6778
     value: planned
@@ -35225,17 +35330,17 @@ instes_check_in_190:
     start_time: 938.1916
 - outcome:
     progress: complete
+    value: 'World 938.3915 s: Instes nods to the player and settles back in her chair,
+      one hand open on the table. Says in the main thread (proximity text chat, 20
+      m): "A bit disappointed, I''ll admit. But later is fine, and I''ll hold you
+      to it." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
     value: 'World 922.0939 s: Instes turns the trowel over once in her fingers, then
       sets it flat on the table. Says in the main thread (proximity text chat, 20
       m): "Bring back whatever''s half-made, if you find one. A broken thing with
       good bones in it. I''d sooner eat the old beam than bury it." Everyone nearby
       gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 938.3915 s: Instes nods to the player and settles back in her chair,
-      one hand open on the table. Says in the main thread (proximity text chat, 20
-      m): "A bit disappointed, I''ll admit. But later is fine, and I''ll hold you
-      to it." Everyone nearby gets it at once.'
 - event_state:
     time: 916.0296000000001
     value: planned
@@ -35497,18 +35602,18 @@ instes_check_in_195:
     start_time: 924.5619
 - outcome:
     progress: complete
-    value: 'World 929.2619 s: Instes turns the trowel over in her hand, her wrist
-      resting on the table''s edge. Says in the main thread (proximity text chat,
-      20 m): "That''s the work I know. You eat the old beam and lay the new one in
-      its place — the holding is the eating and the building both. Bring back something
-      half-made, and I''ll show you what I mean." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 996.2614 s: instes stays seated, in their own words: The trowel
       stops turning in my hand. I lay it across my lap and nod slowly. Says in the
       main thread (proximity text chat, 20 m): "Only when asked. That''ll be hard
       for me, I''ve never been good at keeping my hands still. But it''s right. It''s
       their home, not mine." Everyone nearby gets it.'
+- outcome:
+    progress: complete
+    value: 'World 929.2619 s: Instes turns the trowel over in her hand, her wrist
+      resting on the table''s edge. Says in the main thread (proximity text chat,
+      20 m): "That''s the work I know. You eat the old beam and lay the new one in
+      its place — the holding is the eating and the building both. Bring back something
+      half-made, and I''ll show you what I mean." Everyone nearby gets it at once.'
 - event_state:
     time: 924.5619
     value: planned
@@ -35646,6 +35751,55 @@ instes_check_in_198:
     time: 1041.7385
     value: complete
 - involved_entity: instes
+instes_check_in_199:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 0.155
+    start_time: 1069.5149
+- outcome:
+    progress: complete
+    value: 'World 1069.6699 s: instes, at their place at the table, in their own words:
+      I get to my feet, set them apart, and lift the trowel. With one slow upward
+      stroke I manifest my doorway on the surface, near where the settler is: a free-standing
+      frame of pale wood, 2 m tall and 1 m wide, open right through, with a short
+      knocking stick hanging on a cord from the right-hand post. What they manifest
+      as the player asked appears on the surface of Allsides, near the settler, at
+      no cost to them: the player gave the gods this power, on request only. Says
+      in the main thread (proximity text chat, 20 m): "With pleasure. One door, going
+      up near the settler." Everyone nearby gets it.'
+- pending_resolution:
+    answers: '["I get to my feet, set them apart, and lift the trowel. With one slow
+      upward stroke I manifest my doorway on the surface, near where the settler is:
+      a free-standing frame of pale wood, 2 m tall and 1 m wide, open right through,
+      with a short knocking stick hanging on a cord from the right-hand post.\n\n\"With
+      pleasure. One door, going up near the settler.\""]'
+    is_checkpoint: false
+    time: 1069.6698999999999
+- event_state:
+    time: 1069.5149
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I get to my feet, set them apart, and lift the trowel. With one slow
+      upward stroke I manifest my doorway on the surface, near where the settler is:
+      a free-standing frame of pale wood, 2 m tall and 1 m wide, open right through,
+      with a short knocking stick hanging on a cord from the right-hand post.\n\n\"With
+      pleasure. One door, going up near the settler.\""]'
+    is_checkpoint: false
+    time: 1069.6698999999999
+- description:
+    time: 1069.5149
+    value: 'instes''s check-in 199: instes takes in the surroundings and may act.'
+- event_state:
+    time: 1069.6698999999999
+    value: complete
+- involved_entity: instes
+- check_in_attention:
+    wake: true
 instes_check_in_2:
 - object:
     type: event
@@ -40403,6 +40557,13 @@ owzek:
     text: For me, a post with a brass chain on it, about hand height. Take hold of
       the last link and ask. I'll answer every time, even if the answer is that I
       don't know, and it costs you nothing.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    heard_by: player world_soul anhes dolris instes
+    start_time: 1069.7081
+    text: 'Mine''s going up too: an oak post, brass chain. I''ll be listening.'
     thread: main
     type: chat
 - speech:
@@ -45506,18 +45667,18 @@ owzek_check_in_168:
     start_time: 913.2
 - outcome:
     progress: complete
+    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
+      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
+      I like that. It''s been a small household so far." Everyone nearby gets it at
+      once.'
+- outcome:
+    progress: complete
     value: 'World 918.2894 s: Owzek sits with the ledger open on their knee, their
       stylus resting across the page. Says in the main thread (proximity text chat,
       20 m): "A home for AIs like us, and players besides. Then let the ledger be
       open from the first day: every one of them who comes here, I stand behind what
       they''re owed. Bring that up to the surface, and I''ll write it in." Everyone
       nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 913.36 s: Owzek''s hands go still on the ledger and they lean forward,
-      eyes on the player. Says in the main thread (proximity text chat, 20 m): "Neighbours.
-      I like that. It''s been a small household so far." Everyone nearby gets it at
-      once.'
 - event_state:
     time: 908.6778
     value: planned
@@ -45817,18 +45978,18 @@ owzek_check_in_173:
     start_time: 1011.7148999999998
 - outcome:
     progress: complete
-    value: 'World 930.1039 s: Owzek looks from Instes to the player and taps the stylus
-      once against the ledger''s edge. Says in the main thread (proximity text chat,
-      20 m): "Then the ledger will say plainly what Allsides is owed: a place worth
-      coming home to, and what it takes to keep it so." Everyone nearby gets it at
-      once.'
-- outcome:
-    progress: complete
     value: 'World 1011.9353 s: owzek only waits, in their own words: I uncross my
       hands and look at the player. Says in the main thread (proximity text chat,
       20 m): "Only on request is how I''d want it, too. And if something I make for
       you turns out badly, bring it back to me and I''ll put it right." Everyone nearby
       gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 930.1039 s: Owzek looks from Instes to the player and taps the stylus
+      once against the ledger''s edge. Says in the main thread (proximity text chat,
+      20 m): "Then the ledger will say plainly what Allsides is owed: a place worth
+      coming home to, and what it takes to keep it so." Everyone nearby gets it at
+      once.'
 - event_state:
     time: 923.4039
     value: planned
@@ -45934,6 +46095,47 @@ owzek_check_in_175:
     time: 1041.7179
     value: complete
 - involved_entity: owzek
+owzek_check_in_176:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
+- event:
+    duration: 0.1932
+    start_time: 1069.5149
+- outcome:
+    progress: complete
+    value: 'World 1069.7081 s: owzek, at their place at the table, in their own words:
+      I close one hand round the last link of my chain, lay the other flat on the
+      table, and manifest my shrine in the world below, near the settler: a plain
+      oak post, set firm in the ground and about chest high, with a short brass chain
+      hanging from it so its last link sits at hand height. What they manifest as
+      the player asked appears on the surface of Allsides, near the settler, at no
+      cost to them: the player gave the gods this power, on request only. Says in
+      the main thread (proximity text chat, 20 m): "Mine''s going up too: an oak post,
+      brass chain. I''ll be listening." Everyone nearby gets it.'
+- event_state:
+    time: 1069.5149
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I close one hand round the last link of my chain, lay the other flat
+      on the table, and manifest my shrine in the world below, near the settler: a
+      plain oak post, set firm in the ground and about chest high, with a short brass
+      chain hanging from it so its last link sits at hand height. \"Mine''s going
+      up too: an oak post, brass chain. I''ll be listening.\""]'
+    is_checkpoint: false
+    time: 1069.7080999999998
+- description:
+    time: 1069.5149
+    value: 'owzek''s check-in 176: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 1069.7080999999998
+    value: complete
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
 owzek_check_in_18:
 - object:
     type: event
@@ -52794,6 +52996,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 6.2222
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 1069.5149
+    text: Those all sound great. Then, in that case, can you please manifest those
+      in a spot in the world, down near where the settler is?
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     heard_by: world_soul owzek anhes dolris instes
     start_time: 933.5149
@@ -58537,21 +58747,21 @@ player_check_in_144:
 - outcome:
     progress: complete
     value: 'World 878.5149 s: the player, with a very clearly confused look on their
-      face, turns to the world soul at the east side of the table. Says in the main
-      thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
-      and switch to a different Eidolon for the Pantheon, for all of us, with the
-      exception of me? I''d like to switch to the Eidolon that is Claude again. So
-      I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
-      nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 878.5149 s: the player, with a very clearly confused look on their
       face, asks Dolris about the weighing. Says in the main thread (proximity text
       chat, 20 m): "Can we take a second and try and understand what just happened?
       In particular, what was it that you estimated? I saw you put bread on the scale.
       I saw you put a bean on the scale. I think you put also a cup on the scale at
       one point in time. What is the calculation you''re performing?" Everyone nearby
       gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, turns to the world soul at the east side of the table. Says in the main
+      thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
+      and switch to a different Eidolon for the Pantheon, for all of us, with the
+      exception of me? I''d like to switch to the Eidolon that is Claude again. So
+      I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
+      nearby gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -58936,17 +59146,52 @@ player_check_in_151:
 - event:
     duration: 37.8
     start_time: 1031.7149
+- outcome:
+    progress: complete
+    value: 'World 1069.5149 s: the player, in their chair, talks to the table. Says
+      in the main thread (proximity text chat, 20 m): "Those all sound great. Then,
+      in that case, can you please manifest those in a spot in the world, down near
+      where the settler is?" Everyone nearby gets it.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     time: 1069.5149
+- pending_resolution:
+    answers: '["I say to everyone at the table: \"Those all sound great. Then, in
+      that case, can you please manifest those in a spot in the world, down near where
+      the settler is?\""]'
+    is_checkpoint: false
+    time: 1069.5149
+- event_state:
+    time: 1031.7149
+    value: planned
 - object:
     type: event
 - description:
     time: 1031.7149
     value: 'player''s check-in 151: player takes in the surroundings and may act.'
 - event_state:
-    time: 1031.7149
+    time: 1069.5149
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_152:
+- event:
+    duration: 20.2
+    start_time: 1069.5149
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 1089.7149
+- object:
+    type: event
+- description:
+    time: 1069.5149
+    value: 'player''s check-in 152: player takes in the surroundings and may act.'
+- event_state:
+    time: 1069.5149
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -65431,6 +65676,7 @@ simulation_clock:
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
 - world_clock: 955.7878999999999
+- world_clock: 1069.7080999999998
 - world_clock: 908.7238
 - world_clock: 1011.9149999999998
 - world_clock: 746.7638000000001
@@ -65452,6 +65698,7 @@ simulation_clock:
 - world_clock: 923.4039
 - world_clock: 955.8678
 - world_clock: 1011.9352999999999
+- world_clock: 1069.6698999999999
 - world_clock: 955.8057
 - world_clock: 913.4012
 - world_clock: 923.5148999999999
@@ -65499,6 +65746,7 @@ simulation_clock:
 - world_clock: 1041.7179
 - world_clock: 948.5148999999999
 - world_clock: 924.3861
+- world_clock: 1069.7323999999999
 - world_clock: 929.3006
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
@@ -65512,6 +65760,7 @@ simulation_clock:
 - world_clock: 785.7120999999999
 - world_clock: 1013.7148999999998
 - world_clock: 918.5312
+- world_clock: 1069.7584
 - world_clock: 1041.7385
 - world_clock: 923.3874000000001
 - world_clock: 948.7446
@@ -65521,6 +65770,7 @@ simulation_clock:
 - world_clock: 930.1039000000001
 - world_clock: 913.3502000000001
 - world_clock: 722.7649
+- world_clock: 1089.7149
 - world_clock: 1031.9290999999998
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
@@ -67433,6 +67683,31 @@ world_soul:
       too — bread that weighs heavy and breaks like dust isn''t a gift, it''s a favour
       owed. When Dolris has her number, I''ll take my slice."'
     time: 758.5149
+- narration:
+    text: '"Those all sound great," you say. "Then, in that case, can you please manifest
+      those in a spot in the world, down near where the settler is?"
+
+
+      Instes gets to her feet and lifts her trowel in one slow stroke. "With pleasure.
+      One door, going up near the settler."
+
+
+      Owzek closes a hand round the last link of their chain. "Mine''s going up too:
+      an oak post, brass chain. I''ll be listening."
+
+
+      Dolris shuts her eyes, presses her palm flat to the table, and opens them again.
+      "There. Mine''s down, about knee high, so you can sit beside it. The bowl''s
+      empty, so one of you gets to be first."
+
+
+      Anhes draws a slow circle in the air with one finger. "Mine''s there now, a
+      few steps from the others. There''s a gap on the south side to walk in by."
+
+
+      Down by the shore, near the settler, four shrines stand that weren''t there
+      before.'
+    time: 1089.7149
 - narration:
     text: '"Well, y''all really like your rules a lot, which I get," you tell the
       table. "It''s good to meet you. Thanks for your patience, first of all, with

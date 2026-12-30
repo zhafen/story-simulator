@@ -7,6 +7,9 @@ Keep them as they are; edit no more than needed.
   with only the moon on the skirt changed, to a leaf in angle brackets.
 - `player_original_with_moon.png`: the same, exactly as ChatGPT drew it.
 - `base.png`: the base body for new characters. By Gemini, made a little thinner by ChatGPT.
+- `montague_chatgpt_1.png`, `montague_chatgpt_2.png`, `montague_gemini_1.png`, `montague_gemini_2.png`: Montague (the settler) in the
+  formal wear Anhes made, each drawn from `base.png` by one prompt. None chosen yet. In `montague_gemini_1.png` the trousers
+  came out grey.
 - `settler_rags_gemini.png`, `settler_rags_chatgpt.png`: earlier pixel drafts of the settler, none chosen.
 
 The World Viewer shows them for whoever has a `picture` row (the file and the box of each view in it, see

@@ -103,6 +103,13 @@ player:
     y: -8.0
     z: 1.0
 - speech:
+    duration: 3.1111
+    heard_by: settler world_soul
+    start_time: 10.4157
+    text: Well, part of what I'm here for is to help you find a name.
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     heard_by: settler world_soul
     start_time: 5.042
@@ -431,6 +438,27 @@ player_check_in_1:
     time: 0.0
     value: interrupted
 - involved_entity: player
+player_check_in_10:
+- event:
+    duration: 2.74
+    start_time: 10.840000000000002
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:40:21.151166+00:00'
+    time: 13.580000000000002
+- object:
+    type: event
+- description:
+    time: 11.2082
+    value: 'player''s check-in 10: player takes in the surroundings and may act.'
+- event_state:
+    time: 11.2082
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_2:
 - event:
     duration: 8.0
@@ -612,23 +640,102 @@ player_check_in_7:
 - event:
     duration: 0.95
     start_time: 5.4957
+- outcome:
+    progress: complete
+    value: 'World 6.45 s: the player lets the settler finish shaking their hand and
+      finish talking.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T03:37:55.065855+00:00'
     time: 6.4457
+- pending_resolution:
+    answers: '["I wait for them to finish shaking my hand before I pull it away, and
+      until they''re finished talking."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:39:19.709175+00:00'
+    time: 6.4457
+- event_state:
+    time: 5.7099
+    value: planned
 - object:
     type: event
 - description:
     time: 5.7099
     value: 'player''s check-in 7: player takes in the surroundings and may act.'
 - event_state:
-    time: 5.7099
-    value: planned
+    time: 6.4457
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_8:
+- event:
+    duration: 3.97
+    start_time: 6.4457
+- outcome:
+    progress: complete
+    value: 'World 10.42 s: once the settler is done talking, the player tells them
+      that part of what they are here for is to help them find a name.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:39:28.332254+00:00'
+    time: 10.415700000000001
+- pending_resolution:
+    answers: '["I say, \"Well, part of what I''m here for is to help you find a name.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:39:34.572631+00:00'
+    time: 10.415700000000001
+- event_state:
+    time: 8.7299
+    value: planned
+- object:
+    type: event
+- description:
+    time: 8.7299
+    value: 'player''s check-in 8: player takes in the surroundings and may act.'
+- event_state:
+    time: 10.415700000000001
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_9:
+- event:
+    duration: 0.2318
+    start_time: 10.608200000000002
+- outcome:
+    progress: complete
+    value: 'World 10.84 s: the player is still saying their line.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:40:02.421535+00:00'
+    time: 10.840000000000002
+- pending_resolution:
+    answers: '["I finish what I''m saying."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:40:11.748332+00:00'
+    time: 10.840000000000002
+- event_state:
+    time: 10.608200000000002
+    value: planned
+- object:
+    type: event
+- description:
+    time: 10.608200000000002
+    value: 'player''s check-in 9: player takes in the surroundings and may act.'
+- event_state:
+    time: 10.840000000000002
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_offers_a_hand:
 - object:
     type: event
@@ -696,12 +803,25 @@ settler:
     x: 0.0
     y: -8.0
     z: 1.0
+- position:
+    time: 5.7099
+    x: 1.03
+    y: -10.51
+    z: 1.0
 - speech:
     duration: 6.8889
     heard_by: player world_soul
     start_time: 1.2099
     text: You walked out of a door with nothing behind it! Holding bread! That is
       the finest entrance I could have asked for. Hello!
+    thread: main
+    type: chat
+- speech:
+    duration: 6.8889
+    heard_by: player world_soul
+    start_time: 10.6082
+    text: For me? Then it must be a grand one, with a bit of velvet in it. A name
+      to be announced at the top of a staircase!
     thread: main
     type: chat
 - speech:
@@ -719,6 +839,11 @@ settler:
 - played_by:
     time: 0.0
     value: model
+- position:
+    time: 6.2299
+    x: 1.296
+    y: -11.16
+    z: 1.0
 - speech:
     duration: 3.7778
     heard_by: player world_soul
@@ -745,16 +870,30 @@ settler:
     x: 0.512
     y: -1.249
     z: 0.0
+- velocity:
+    time: 5.7099
+    x: 0.512
+    y: -1.249
+    z: 0.0
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
     wear? They go through self-improvement phases. No name or history yet, the blank
     template''s look and an ordinary body.'
 - position:
-    time: 5.7099
-    x: 1.03
-    y: -10.51
+    time: 10.6082
+    x: 1.296
+    y: -11.16
     z: 1.0
+- velocity:
+    time: 6.2299
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- facing:
+    time: 11.2082
+    x: 0.38
+    y: -0.925
 - sprite:
     back: '....................
 
@@ -986,9 +1125,9 @@ settler:
 
       '
 - velocity:
-    time: 5.7099
-    x: 0.512
-    y: -1.249
+    time: 10.6082
+    x: -0.317
+    y: 0.767
     z: 0.0
 - picture:
     back: 1040 60 1480 920
@@ -1003,12 +1142,12 @@ settler:
     z: 1.8
     z_offset: -1.0
 - position:
-    time: 6.2299
-    x: 1.296
-    y: -11.16
+    time: 11.2082
+    x: 1.106
+    y: -10.7
     z: 1.0
 - velocity:
-    time: 6.2299
+    time: 11.2082
     x: 0.0
     y: 0.0
     z: 0.0
@@ -1246,6 +1385,106 @@ settler_check_in_5:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_6:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1925
+    start_time: 10.415700000000001
+- outcome:
+    progress: complete
+    value: 'World 10.61 s: the settler presses both palms to their chest and rocks
+      back a step (their hands had parted from the player''s already), exclaims, then
+      draws themselves up very straight and waits.'
+- event_state:
+    time: 10.415700000000001
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I let go of their hand, press both palms to my chest and rock back
+      a step, eyes wide. \"For me? Then it must be a grand one, with a bit of velvet
+      in it. A name to be announced at the top of a staircase!\" I draw myself up
+      very straight, chin high, hands clasped behind my back, and look at Peach Tea,
+      waiting."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:39:44.839653+00:00'
+    time: 10.608200000000002
+- description:
+    time: 10.415700000000001
+    value: 'settler''s check-in 6: settler takes in the surroundings and may act.'
+- event_state:
+    time: 10.608200000000002
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_rocks_back:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 11.21 s: the settler stands about 1.3 m from the player and draws
+      themselves up very straight, chin high, hands clasped behind their back, looking
+      at the player, waiting.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:40:15.974693+00:00'
+    time: 11.2082
+- event:
+    duration: 0.6
+    start_time: 10.6082
+- event_state:
+    time: 10.608200000000002
+    value: planned
+- description:
+    time: 10.6082
+    value: The settler presses both palms to their chest and rocks back a step, eyes
+      wide.
+- event_state:
+    time: 11.2082
+    value: complete
+settler_shakes_hand:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 8.73 s: the handshake is over; the settler lets go and the player
+      takes their hand back.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:39:24.043891+00:00'
+    time: 8.7299
+- event:
+    duration: 2.5
+    start_time: 6.2299
+- event_state:
+    time: 6.4457
+    value: planned
+- description:
+    time: 6.2299
+    value: The settler shakes the player's hand warmly in both of theirs; the player
+      leaves it there until they are done.
+- event_state:
+    time: 8.7299
+    value: complete
+settler_stands_waiting:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 11.2082
+- description:
+    time: 11.2082
+    value: The settler draws themselves up very straight, chin high, hands clasped
+      behind their back, and looks at the player, waiting.
+- event_state:
+    time: 11.2082
+    value: complete
 settler_takes_the_hand:
 - object:
     type: event
@@ -1561,9 +1800,11 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
+- world_clock: 11.2082
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 10.415700000000001
 - world_clock: 9.0
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
@@ -1573,10 +1814,14 @@ simulation_clock:
 - world_clock: 1.5
 - world_clock: 3.7099
 - world_clock: 5.7099
+- world_clock: 10.840000000000002
+- world_clock: 8.7299
 - world_clock: 1.0
+- world_clock: 13.580000000000002
 - world_clock: 0.0
 - world_clock: 1.2099
 - world_clock: 2.5
+- world_clock: 10.608200000000002
 - world_clock: 6.229900000000001
 - turn_state:
     time: 9.0
@@ -1616,7 +1861,6 @@ simulation_clock:
     time: 2.7403
     value: '{"through": 41, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- random_seed: 20261228
 - turn_state:
     time: 2.7403
     value: '{"through": 43, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -1625,6 +1869,7 @@ simulation_clock:
     time: 3.7099
     value: '{"through": 45, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- random_seed: 20261228
 - turn_state:
     time: 5.042
     value: '{"through": 47, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -1648,6 +1893,30 @@ simulation_clock:
 - turn_state:
     time: 6.4457
     value: '{"through": 61, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 8.7299
+    value: '{"through": 66, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 10.415700000000001
+    value: '{"through": 68, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 10.608200000000002
+    value: '{"through": 71, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 10.840000000000002
+    value: '{"through": 74, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 11.2082
+    value: '{"through": 78, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 13.580000000000002
+    value: '{"through": 80, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:
@@ -1700,3 +1969,17 @@ world_soul:
       wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
       Hello!"'
     time: 1.372
+- narration:
+    text: 'You leave your hand where it is until they have finished shaking it. They
+      let go, and you take it back. When they are done talking, you say: "Well, part
+      of what I''m here for is to help you find a name."
+
+
+      The settler presses both palms to their chest and rocks back a step, eyes wide.
+      "For me? Then it must be a grand one, with a bit of velvet in it. A name to
+      be announced at the top of a staircase!"
+
+
+      They draw themselves up very straight, chin high, hands clasped behind their
+      back, and look at you, waiting.'
+    time: 13.58

@@ -58,7 +58,7 @@ def test_shore_shows_only_catalogued_images(rows):
 
     Components
     ----------
-    - how: How is it checked that a world shows nothing uncatalogued?
+    - how: How is a world caught showing an uncatalogued image?
     - how_parent: scripts.assets.users
     """
     assert set(assets.users(ROOT / "data" / "shore")) <= set(rows["file"])
@@ -83,7 +83,7 @@ def test_a_texture_covers_filled_shapes_only():
 
     Components
     ----------
-    - how: How is it checked which faces a drawn material covers?
+    - how: How is the choice of faces that a drawn material covers checked?
     - how_parent: scripts.build_world_viewer.textured
     """
     plan = Plan(0, 10, 16, 40)

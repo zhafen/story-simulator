@@ -11,7 +11,7 @@ to its model and saves the picture. The key is the network's (or GEMINI_API_KEY)
 
 Components
 ----------
-- how: How are the game's images catalogued with the model that made them?
+- how: How is the origin of each game image kept track of?
 - how_parent: story_sim_illustration
 """
 
@@ -61,7 +61,7 @@ def users(save: Path) -> dict[str, list[str]]:
 
     Components
     ----------
-    - how: How is it found which images a world uses?
+    - how: How are the images that a world uses found?
     """
     used: dict[str, list[str]] = {}
     for alias, comps in current_components(save).items():
@@ -76,7 +76,7 @@ def draw(row: dict) -> str:
 
     Components
     ----------
-    - how: How is a catalogued image drawn by Gemini?
+    - how: How does Gemini make a missing image?
     """
     shown = [{"inlineData": {"mimeType": "image/png", "data": base64.b64encode((ROOT / f).read_bytes()).decode()}} for f in row["references"].split()]
     body = {"contents": [{"parts": [{"text": row["prompt"]}, *shown]}],

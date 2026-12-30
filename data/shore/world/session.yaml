@@ -113,6 +113,9 @@ owzek_post:
     y: -10.6
     z: 0.0
 player:
+- attention_mask:
+    time: 2.5
+    value: speech contact sight
 - description:
     time: 5.042
     value: 'The creator-player: the human player''s own body in this world, made to
@@ -181,9 +184,6 @@ player:
       you like to wear?
     thread: main
     type: chat
-- attention_mask:
-    time: 2.5
-    value: speech contact sight
 - sprite:
     back: '....................
 
@@ -803,7 +803,7 @@ player_check_in_21:
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:53:14.575762+00:00'
+    saved_at: '2026-12-30T04:20:01.973270+00:00'
     time: 96.96340000000001
 - object:
     type: event
@@ -1065,6 +1065,10 @@ settler:
       They go through self-improvement phases. Their name is Montague, and Monty when
       they feel more humble: Peach Tea offered it and they took it at once. No history
       yet, the blank template''s look and an ordinary body.'
+- gender:
+    pronouns: they/them
+    time: 0.0
+    value: nonbinary
 - object:
     type: person
 - played_by:
@@ -1123,10 +1127,9 @@ settler:
       horribly jealous.
     thread: main
     type: chat
-- gender:
-    pronouns: they/them
+- sexual_orientation:
     time: 0.0
-    value: nonbinary
+    value: asexual
 - speech:
     duration: 3.7778
     heard_by: player world_soul
@@ -1142,9 +1145,6 @@ settler:
       in tails, Monty in rags, and please thank your precious someone for me.
     thread: main
     type: chat
-- sexual_orientation:
-    time: 0.0
-    value: asexual
 - sprite:
     back: '....................
 
@@ -2487,6 +2487,10 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
+- turn_state:
+    time: 96.96340000000001
+    value: '{"through": 177, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 96.9578
 - world_clock: 11.2082
@@ -2535,10 +2539,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 96.96340000000001
-    value: '{"through": 172, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your

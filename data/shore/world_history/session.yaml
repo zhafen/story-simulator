@@ -129,6 +129,9 @@ owzek_post:
     y: -10.6
     z: 0.0
 player:
+- attention_mask:
+    time: 2.5
+    value: speech contact sight
 - description: 'The creator-player: the human player''s own body in this world, made
     to work with the settler, to guide them and build beside them. No name yet.'
 - object:
@@ -193,9 +196,6 @@ player:
       you like to wear?
     thread: main
     type: chat
-- attention_mask:
-    time: 2.5
-    value: speech contact sight
 - description:
     time: 5.042
     value: 'The creator-player: the human player''s own body in this world, made to
@@ -957,6 +957,11 @@ player_check_in_21:
     is_checkpoint: false
     saved_at: '2026-12-30T03:53:14.575762+00:00'
     time: 96.96340000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:20:01.973270+00:00'
+    time: 96.96340000000001
 - object:
     type: event
 - description:
@@ -1279,6 +1284,14 @@ settler:
     and then they wear rags: why bother dressing in anything if it can''t be formal
     wear? They go through self-improvement phases. No name or history yet, the blank
     template''s look and an ordinary body.'
+- facing:
+    time: 1.2099
+    x: 0.38
+    y: -0.925
+- gender:
+    pronouns: they/them
+    time: 0.0
+    value: nonbinary
 - object:
     type: person
 - played_by: nobody
@@ -1372,14 +1385,6 @@ settler:
       horribly jealous.
     thread: main
     type: chat
-- facing:
-    time: 1.2099
-    x: 0.38
-    y: -0.925
-- gender:
-    pronouns: they/them
-    time: 0.0
-    value: nonbinary
 - played_by:
     time: 0.0
     value: model
@@ -1388,6 +1393,9 @@ settler:
     x: 1.296
     y: -11.16
     z: 1.0
+- sexual_orientation:
+    time: 0.0
+    value: asexual
 - speech:
     duration: 3.7778
     heard_by: player world_soul
@@ -1432,9 +1440,6 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
-- sexual_orientation:
-    time: 0.0
-    value: asexual
 - description:
     time: 59.211
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
@@ -1443,6 +1448,10 @@ settler:
       They go through self-improvement phases. Their name is Montague, and Monty when
       they feel more humble: Peach Tea offered it and they took it at once. No history
       yet, the blank template''s look and an ordinary body.'
+- facing:
+    time: 11.2082
+    x: 0.38
+    y: -0.925
 - position:
     time: 11.2082
     x: 1.106
@@ -1458,10 +1467,6 @@ settler:
     x: -0.317
     y: 0.767
     z: 0.0
-- facing:
-    time: 11.2082
-    x: 0.38
-    y: -0.925
 - sprite:
     back: '....................
 
@@ -1728,15 +1733,15 @@ settler:
     time: 39.972
     x: 0.0
     y: 1.0
+- facing:
+    time: 40.672
+    x: 0.38
+    y: -0.925
 - position:
     time: 39.972
     x: 1.106
     y: -10.7
     z: 1.0
-- facing:
-    time: 40.672
-    x: 0.38
-    y: -0.925
 - speech:
     duration: 8.6667
     heard_by: player world_soul
@@ -2988,55 +2993,6 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
-- world_clock: 78.58370000000001
-- world_clock: 96.9578
-- world_clock: 11.2082
-- world_clock: 75.3706
-- world_clock: 5.2547999999999995
-- world_clock: 2.5099
-- world_clock: 5.042
-- world_clock: 67.27149999999999
-- world_clock: 49.48859999999999
-- world_clock: 10.415700000000001
-- world_clock: 96.733
-- world_clock: 9.0
-- world_clock: 1.3719999999999999
-- world_clock: 73.47670000000001
-- world_clock: 2.7403
-- world_clock: 6.4457
-- world_clock: 17.55
-- world_clock: 5.4957
-- world_clock: 1.1698
-- world_clock: 71.4603
-- world_clock: 1.5
-- world_clock: 3.7099
-- world_clock: 86.22590000000001
-- world_clock: 17.7527
-- world_clock: 73.31660000000001
-- world_clock: 5.7099
-- world_clock: 49.6543
-- world_clock: 69.2715
-- world_clock: 10.840000000000002
-- world_clock: 8.7299
-- world_clock: 1.0
-- world_clock: 40.980599999999995
-- world_clock: 69.4603
-- world_clock: 13.580000000000002
-- world_clock: 71.63770000000001
-- world_clock: 86.01070000000001
-- world_clock: 0.0
-- world_clock: 59.3852
-- world_clock: 1.2099
-- world_clock: 40.772
-- world_clock: 67.0392
-- world_clock: 73.5048
-- world_clock: 2.5
-- world_clock: 10.608200000000002
-- world_clock: 73.13770000000001
-- world_clock: 6.229900000000001
-- world_clock: 96.96340000000001
-- world_clock: 78.40480000000001
-- world_clock: 59.211
 - turn_state:
     time: 9.0
     value: '{"through": 17, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -3159,11 +3115,60 @@ simulation_clock:
     time: 59.211
     value: '{"through": 105, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- random_seed: 20261228
 - turn_state:
     time: 59.3852
     value: '{"through": 107, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 78.58370000000001
+- world_clock: 96.9578
+- world_clock: 11.2082
+- world_clock: 75.3706
+- world_clock: 5.2547999999999995
+- world_clock: 2.5099
+- world_clock: 5.042
+- world_clock: 67.27149999999999
+- world_clock: 49.48859999999999
+- world_clock: 10.415700000000001
+- world_clock: 96.733
+- world_clock: 9.0
+- world_clock: 1.3719999999999999
+- world_clock: 73.47670000000001
+- world_clock: 2.7403
+- world_clock: 6.4457
+- world_clock: 17.55
+- world_clock: 5.4957
+- world_clock: 1.1698
+- world_clock: 71.4603
+- world_clock: 1.5
+- world_clock: 3.7099
+- world_clock: 86.22590000000001
+- world_clock: 17.7527
+- world_clock: 73.31660000000001
+- world_clock: 5.7099
+- world_clock: 49.6543
+- world_clock: 69.2715
+- world_clock: 10.840000000000002
+- world_clock: 8.7299
+- world_clock: 1.0
+- world_clock: 40.980599999999995
+- world_clock: 69.4603
+- world_clock: 13.580000000000002
+- world_clock: 71.63770000000001
+- world_clock: 86.01070000000001
+- world_clock: 0.0
+- world_clock: 59.3852
+- world_clock: 1.2099
+- world_clock: 40.772
+- world_clock: 67.0392
+- world_clock: 73.5048
+- world_clock: 2.5
+- world_clock: 10.608200000000002
+- world_clock: 73.13770000000001
+- world_clock: 6.229900000000001
+- world_clock: 96.96340000000001
+- world_clock: 78.40480000000001
+- world_clock: 59.211
+- random_seed: 20261228
 - turn_state:
     time: 67.0392
     value: '{"through": 113, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -3237,6 +3242,10 @@ simulation_clock:
 - turn_state:
     time: 96.96340000000001
     value: '{"through": 172, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 96.96340000000001
+    value: '{"through": 177, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:

@@ -3,6 +3,29 @@
 Energy-based combat, worked out by playing player vs. TDTFB by hand.
 Reference data: `docs/research/aggregated_table.md`.
 
+## Where each rule is in code
+
+Tools a game master calls (story_simulator/combat_tools.py): `plan_action`,
+`spend_energy`, `walk`, `settle_contest`, `resolve_collision`, `judge_by_eye`.
+Behind them, in story_simulator/:
+
+| Rule | Code |
+|---|---|
+| Every number: materials, masses, reaches, P, E, H, magic's factors | `combat_values.py`; one character's own E, P and H in their `energy_limits` row |
+| Strikes, limbs, the least energy for a deadline, a swing's energy so far | `combat.strike`, `least_energy`, `built_up` |
+| Thrown weapons | `combat.throw`, `least_throw_energy` |
+| Steps and dodges from a standing or moving start | `combat.step`, `least_step_energy` |
+| Reaction time by store cap | `combat.reaction_time` (not used in play: check-ins draw their own) |
+| Collisions (spring model), parries | `combat.collide`, `parrying` |
+| Blocks, grabs and any uncertain outcome; holding still; judging by eye | `contest.attempt`, `hold_time`, `estimate` |
+| Mover, teleporter, preserver, constructor | `specialties.push` and `stop_energy`, `teleport_time`, `freeze_time`, `beam`, each with its least energy |
+| Walking (docs/combat/jumping_movement.md) | `movement.walk` |
+| Paying from the store, refilling, wounds, changing course on the way | `exertion.spend`, `changed`, `set_off` |
+| How long a line keeps its speaker busy | `speech.py` |
+
+Left to the game master: who is in reach or in sight, what a cast shows, breaking a
+cast off, spots that are taken, and writing a knockback's new velocity.
+
 ## Entity parameters
 
 | Symbol | Meaning | Default (professional, 75 kg) |

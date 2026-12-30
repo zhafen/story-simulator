@@ -32,7 +32,7 @@ is a separate, unsolved problem, deliberately out of scope here.
 ```mermaid
 flowchart LR
     Human(("Human player")) <--> Client["MCP-aware chat client<br/>(the narrator/game master)"]
-    Client -- "start_world, advance_simulation,<br/>view_registry, view_entity,<br/>update_registry" --> Server["story-simulator-mcp"]
+    Client -- "start_world, advance_simulation,<br/>view_registry, view_entity,<br/>update_registry, combat tools" --> Server["story-simulator-mcp"]
     Server -- "reads/writes" --> DB[("registry database<br/>(one schema per save_dir)")]
 ```
 
@@ -78,6 +78,22 @@ but is not attached to, or needed by, an actual played session.
 > shelved modules' `character`/`memory`/`agenda`/`active`/`origin`/`size`/
 > `appearance`/`agent`, were removed -- restore them alongside any shelved
 > code that needs them.
+
+## Combat tools
+
+The rules of [`docs/combat/rules.md`](combat/rules.md) are callable as six
+tools (`story_simulator/combat_tools.py`). `plan_action` (time, speed, least
+energy), `settle_contest` (does a guard or grab succeed) and `judge_by_eye`
+(what an observer makes of an action) only work something out.
+`spend_energy`, `walk` and `resolve_collision` also write it:
+`story_simulator/exertion.py` replaces the `character_energy`, `position` and
+`velocity` rows recorded for later that a new cost, wound or course makes
+outdated, taking the old ones back with emc2p's logged `retract`. A character
+stronger than usual has an `energy_limits` row.
+
+A walk's later rows are written when it starts. Current-state reads
+(`view_entity`, `check_collisions`, a character's prompt) take the row with the
+highest time, so until the arrival they show the walker at its goal.
 
 ## The event-driven turn loop
 

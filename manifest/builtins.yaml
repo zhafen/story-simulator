@@ -704,6 +704,36 @@ physics_components:
                 nullable: true
                 time_dimension: true
                 units: seconds
+    energy_limits:
+        - description: How much energy a character can hold and how fast its
+            store fills, for one stronger or weaker than usual. Without a
+            row the usual values of story_simulator/combat_values.py hold.
+            What it holds at a moment is `character_energy`.
+        - component_type
+        - field:
+            store:
+                description: Energy the store holds when full, E, in joules
+                    (usually 600).
+                type: float
+                units: joules
+            power:
+                description: Rate P at which the store refills, in watts
+                    (usually 900).
+                type: float
+                units: W
+            binding:
+                description: Binding energy H of an unhurt body, in joules
+                    (usually 1500).
+                type: float
+                units: joules
+            time:
+                description: World time (seconds since world creation) from
+                    which the row holds. Flagged time_dimension, so the row
+                    with the highest time is the current one.
+                type: float
+                nullable: true
+                time_dimension: true
+                units: seconds
     collision:
         - description: One contact between this body and another (a blow
             landing, a block), as this body felt it. A collision between

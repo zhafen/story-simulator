@@ -71,7 +71,7 @@ from __future__ import annotations
 from mcp.server.fastmcp import Context, FastMCP
 
 from story_simulator.config import instant_speech
-from story_simulator import core
+from story_simulator import combat_tools, core
 
 server = FastMCP(
     "story-simulator",
@@ -145,6 +145,10 @@ server = FastMCP(
         "being undone in the world.\n\n"
         "For anything physical, use check_collisions (position/dimensions/mass) rather than "
         "eyeballing coordinates -- e.g. to test whether a spot is free before moving into it.\n\n"
+        "In a fight, don't work the rules out by hand: plan_action gives an action's time, speed and least "
+        "energy, spend_energy pays for it, walk moves somebody on foot and pays for that, settle_contest says "
+        "whether a guard, grab or other contest succeeds, resolve_collision what a blow that lands does to "
+        "both sides, and judge_by_eye what somebody makes of another's action. Every energy is in joules.\n\n"
         "Use view_registry/view_entity to look up what's already known before deciding — "
         "don't invent entities or details nothing has established."
     ),
@@ -303,6 +307,174 @@ def check_collisions(
         "how": "How does the host check whether a move fits?",
     }
     return core.check_collisions(ctx.request_context.session, alias, x, y, z)
+
+
+@server.tool()
+def plan_action(
+    kind: str, ctx: Context, energy: float | None = None, deadline: float | None = None, who: str | None = None,
+    item: str | None = None, distance: float | None = None, mass: float | None = None, reach: float | None = None,
+    speed: float = 0.0, on_other: bool = False, rise: float = 0.0, time: float | None = None,
+) -> dict:
+    """What an action in a fight takes and gives. Works it out only: nothing is written or paid (see spend_energy).
+
+    Give `energy` (J) to learn how long the action takes, or `deadline`
+    (seconds from its start) to learn the least energy that is in time.
+    Masses and reaches come from the world where recorded.
+
+    Kinds:
+        strike: a swing with `item`, or bare ("kick", the default, or
+            "punch"). With `distance`, says whether the target is in reach
+            when it lands.
+        throw: `item` swung and let go, to a target `distance` m away.
+        limb: a limb, or a held `item` and the arm, moved `distance` m to a
+            spot: a block, parry, grab or shin check (give the limb's
+            `mass`; 1.25 kg is an arm meeting a blow). `holds_for` is how
+            long the energy then backs a guard held still.
+        step: the whole body moved `distance` m, as in a dodge.
+        push: a mover sends `item` (or, without one, `who`) `distance` m.
+        stop: a mover halts `item`, going at `speed`; the energy it takes.
+        teleport: `who` with all they hold, or `item`, appears `distance` m
+            away, `rise` m of it upwards.
+        freeze: a preserver keeps `item` (or `who`) as it is; `deadline` is
+            how long it should last.
+        beam: a constructor's beam rises `distance` m from `who`. It appears
+            after `appears` and is fully grown, 2 m, at `time`; x m long it
+            delivers x/2 of `delivered`.
+
+    Args:
+        who: Who acts. Adds what their store holds and whether it is enough.
+        speed: For a strike or throw, how fast the two near each other,
+            besides the swing (m/s); for a step, the speed already had that
+            way; for a stop, that of the thing.
+        on_other: The magic is on another's body or on something another
+            holds: half as strong, and settle_contest comes first.
+        mass, reach: Used in place of the recorded ones.
+        time: World time `who`'s store is read at; now if left out.
+
+    Returns the `energy`, the moving `mass`, the `time` in seconds and, for
+    what hits, the `contact_speed` resolve_collision wants.
+    """
+    __iacs__ = {
+        "how": "How does the host learn what an action would take?",
+        "how_parent": "story_simulator.combat_tools.plan_action",
+    }
+    return combat_tools.plan_action(
+        ctx.request_context.session, kind, energy, deadline, who, item, distance, mass, reach, speed, on_other, rise, time)
+
+
+@server.tool()
+def spend_energy(who: str, energy: float, ctx: Context, time: float | None = None) -> dict:
+    """Pay `energy` joules for an action out of `who`'s store, at world `time` (now if left out), and record it.
+
+    Do this once per action, at its start, whether or not it succeeds. If
+    the store can't pay, this fails, says how much could be spent, and
+    writes nothing. The store refills by itself. Costs already recorded for
+    later, such as the stop at the end of a walk, are kept and have to stay
+    payable. Don't write `character_energy` rows by hand as well.
+    """
+    __iacs__ = {
+        "how": "How does the host have an action paid for?",
+        "how_parent": "story_simulator.combat_tools.spend_energy",
+    }
+    return combat_tools.spend_energy(ctx.request_context.session, who, energy, time)
+
+
+@server.tool()
+def walk(who: str, points: list[list[float]], speed: float, ctx: Context, time: float | None = None) -> dict:
+    """Send `who` on foot through `points` ([[x, y], ...], the last one the goal), from where they are at world `time`.
+
+    Writes their position, velocity and energy up to the arrival, so don't
+    write those yourself. The pace is `speed` m/s, or less if the store
+    can't pay for it: see `speed` in the result. A walk still under way is
+    replaced from `time` on, and turning or stopping is paid for. Obstacles
+    aren't checked. Use `takes` for the character's next check-in, `continue:
+    <who> in <takes> s`.
+    """
+    __iacs__ = {
+        "how": "How does the host send a character somewhere on foot?",
+        "how_parent": "story_simulator.combat_tools.walk",
+    }
+    return combat_tools.walk(ctx.request_context.session, who, points, speed, time)
+
+
+@server.tool()
+def settle_contest(
+    event: str, energy: float, ctx: Context, opposing: float = 0.0, takes: float = 0.0, deadline: float | None = None,
+    material: str | None = None, opposing_material: str | None = None, weight: float = 1.0, opposing_weight: float = 1.0,
+) -> dict:
+    """Settle whether an uncertain action succeeds: a block, a parry, a grab, a push, magic on another, or anything else.
+
+    One that `takes` longer than `deadline` (seconds) fails. Otherwise the
+    chance is w E / (w E + w' E'), with `energy` E behind it and `opposing`
+    E' against it, both as spent (magic isn't counted tenfold here). Nothing
+    opposing, it succeeds; a dodge is only that check of time.
+
+    For a guard against a strike, give the `material` of the guard and the
+    `opposing_material` of the strike, each a material, an item or a
+    character: their stiffness is the weight. For events without a rule, set
+    the weights yourself, beforehand. The draw is fixed by the world's seed
+    and `event` (the alias of the action's event), so asking again doesn't
+    change it. Writes nothing.
+    """
+    __iacs__ = {
+        "how": "How does the host find out whether a contested action succeeds?",
+        "how_parent": "story_simulator.combat_tools.settle_contest",
+    }
+    return combat_tools.settle_contest(
+        ctx.request_context.session, event, energy, opposing, takes, deadline, material, opposing_material, weight, opposing_weight)
+
+
+@server.tool()
+def resolve_collision(
+    target: str, speed: float, ctx: Context, striker: str | None = None, weapon: str | None = None,
+    guard: str | None = None, struck_mass: float | None = None, moving_mass: float | None = None,
+    time: float | None = None, body_part: str = "chest", contact: list[float] | None = None, record: bool = True,
+) -> dict:
+    """What a blow that lands does to both sides, recorded: binding energy lost, and a `collision` row on each.
+
+    Settle a guard first (settle_contest), and name it here only if it held.
+
+    Args:
+        target: Who is hit.
+        speed: How fast the two meet, in m/s (plan_action's `contact_speed`).
+        striker: Who strikes, with `weapon` in hand or bare. Leave it out
+            for something flying by itself, such as a thrown weapon or a
+            pushed ball, and give that as `weapon`.
+        guard: The item that stops the blow, which then absorbs the
+            target's share; or "bare" for a bare-limb parry.
+        struck_mass: The mass that takes the blow, if it isn't the whole
+            body: 4 kg for a lifted leg. A bare parry counts 1.25 kg unless
+            the limb is braced against the body: then give the body's mass.
+        moving_mass: Used in place of the recorded one, 4 kg if bare.
+        contact: The [x, y, z] of the blow; the target's place if left out.
+        record: False only works it out, writing nothing.
+
+    `damage` is the binding energy each body loses, `binding_left` what it
+    has then (at 0 it is beaten). `target_knockback` is the change in the
+    target's speed, in m/s, away from the blow: it isn't written, so record
+    the new velocity yourself.
+    """
+    __iacs__ = {
+        "how": "How does the host find out what a blow does?",
+        "how_parent": "story_simulator.combat_tools.resolve_collision",
+    }
+    return combat_tools.resolve_collision(
+        ctx.request_context.session, target, speed, striker, weapon, guard, struck_mass, moving_mass, time, body_part, contact, record)
+
+
+@server.tool()
+def judge_by_eye(event: str, observer: str, energy: float, time_left: float, ctx: Context, sensor: bool = False) -> dict:
+    """What `observer` makes of another's action `event`: its energy and the time left, each with a give-or-take.
+
+    Give the true `energy` (J) and `time_left` (s); tell the observer only
+    the result. Asking again gives the same misjudgement. A `sensor` is far
+    more exact. Writes nothing.
+    """
+    __iacs__ = {
+        "how": "How does the host learn what a fighter makes of an incoming blow?",
+        "how_parent": "story_simulator.combat_tools.judge_by_eye",
+    }
+    return combat_tools.judge_by_eye(ctx.request_context.session, event, observer, energy, time_left, sensor)
 
 
 # Mounts view_registry/view_entity/update_registry/consolidate_review and

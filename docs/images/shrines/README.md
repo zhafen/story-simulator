@@ -1,5 +1,7 @@
 # The gods' shrines, in the characters' vector style
 
+Which model made each, with its whole prompt: `data/assets/catalog.yaml` (`uv run python scripts/assets.py list`).
+
 One front view each, by ChatGPT and by Gemini, from the prompt each god wrote for their own shrine, with
 `../characters/player.png` as the style reference. Which of the two a shrine uses is in its `picture` row in `data/shore`.
 

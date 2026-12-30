@@ -1,5 +1,7 @@
 # Characters, in a vector style
 
+Which model made each, with its whole prompt: `data/assets/catalog.yaml` (`uv run python scripts/assets.py list`).
+
 Pictures, not real vector shapes: front, side facing right, and back in a row.
 Keep them as they are; edit no more than needed.
 

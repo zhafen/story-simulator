@@ -288,3 +288,13 @@ everything drawn), `reference_time` (the world time the page starts from) and `m
 Left out, the first three are Relere's. In a world without a player the scene
 follows its first person, and the chat box, and the slider while nothing has
 happened yet, are left out.
+
+## Pictures
+
+An entity with a `picture` row is drawn from that image, and one with a
+`texture` row keeps its shape with that image repeated over it (ground, sea,
+boards). Both name a file in `docs/images`; `data/assets/catalog.yaml` says
+which model made each. To add one: write its catalogue entry with the prompt,
+run `uv run python scripts/assets.py draw`, look at it, then give the entity
+its row. `scripts/assets.py list --save data/shore` shows what a world uses,
+and warns of images that aren't catalogued.

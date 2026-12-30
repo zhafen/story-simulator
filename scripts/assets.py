@@ -112,7 +112,7 @@ def main() -> None:
         rows, used = catalog(args.model), users(args.save) if args.save else None
         for r in rows.to_dict("records"):
             if used is None or r["file"] in used:
-                print(f"{r['kind']:10}{r['model'] or '(no model)':26}{r['file']}", *([" <-", *used[r["file"]]] if used else []))
+                print(f"{r['kind']:10}{r['model'] or '(no model)':26}{r['file']}", *([] if (ROOT / r["file"]).exists() else [" NOT DRAWN YET"]), *([" <-", *used[r["file"]]] if used else []))
         if used and not args.model and (missing := used.keys() - set(rows["file"])):
             print("NOT CATALOGUED:", *sorted(missing))
         return

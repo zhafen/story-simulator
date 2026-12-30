@@ -11795,11 +11795,20 @@ dolris_check_in_133:
     value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_134:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1519
     start_time: 955.636
 - object:
     type: event
+- pending_resolution:
+    answers: '["My hands go still on the table. \"Just the one? That''s a lot to put
+      on somebody who''s by themselves.\""]'
+    is_checkpoint: false
+    time: 955.7878999999999
 - description:
     time: 948.679
     value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
@@ -30036,6 +30045,13 @@ owzek_check_in_170:
 - event:
     duration: 0.2395
     start_time: 948.5149
+- outcome:
+    progress: complete
+    value: 'World 948.7544 s: Owzek nods once to the player, sits back in their chair
+      and folds their hands over the ledger, listening. Nothing is sent.'
+- event_state:
+    time: 948.7544
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -30046,9 +30062,6 @@ owzek_check_in_170:
 - description:
     time: 948.5148999999999
     value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 948.5148999999999
-    value: planned
 - involved_entity: owzek
 owzek_check_in_171:
 - event:
@@ -43614,6 +43627,7 @@ simulation_clock:
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
+- world_clock: 955.7878999999999
 - world_clock: 908.7238
 - world_clock: 746.7638000000001
 - world_clock: 746.7379

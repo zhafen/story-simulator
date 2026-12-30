@@ -22928,6 +22928,13 @@ instes_check_in_191:
 - event:
     duration: 0.2297
     start_time: 948.5149
+- outcome:
+    progress: complete
+    value: 'World 948.7446 s: Instes nods once, folds her hands on the table, and
+      keeps her eyes on the player. Nothing is sent.'
+- event_state:
+    time: 948.7446
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22938,9 +22945,6 @@ instes_check_in_191:
 - description:
     time: 948.5148999999999
     value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
-- event_state:
-    time: 948.5148999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_192:
 - event:
@@ -30025,11 +30029,20 @@ owzek_check_in_17:
 - involved_entity: owzek
 - involved_entity: sparring_bout
 owzek_check_in_170:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 instes player
+    speech_only: false
 - event:
     duration: 0.2395
     start_time: 948.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I nod once to the player, sit back in my chair and fold my hands over
+      the ledger, listening."]'
+    is_checkpoint: false
+    time: 948.7544
 - description:
     time: 948.5148999999999
     value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
@@ -43610,6 +43623,7 @@ simulation_clock:
 - world_clock: 746.6934
 - world_clock: 813.5148999999999
 - world_clock: 815.6736
+- world_clock: 948.7544
 - world_clock: 724.0662
 - world_clock: 785.6896999999999
 - world_clock: 913.4012

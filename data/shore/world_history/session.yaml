@@ -31,11 +31,27 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 6.6667
+    heard_by: player settler world_soul
+    start_time: 236.9387
+    text: Gladly, Montague. They're in front of you now, all four, made to your size.
+      If a seam pulls anywhere, tell me and I'll fix it.
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     heard_by: player settler world_soul
     start_time: 225.6369
     text: I liked the joke. Hello, Montague, it's good to have a name to go with you.
       Tie a knot there whenever you want me, even if it's only to talk.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.2222
+    heard_by: player settler world_soul
+    start_time: 247.946
+    text: You're very welcome, Montague. That's the first thing anyone has asked me
+      to make, and I enjoyed it. Wear it well.
     thread: main
     type: chat
 - description: 'Anhes''s shrine: a ring of low, flat-topped stones, wide enough for
@@ -54,6 +70,21 @@ anhes_ring:
     x: 4.8
     y: -10.4
     z: 0.0
+clothes_appear:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 236.9387
+- description:
+    time: 236.9387
+    value: 'A neat stack of folded clothes appears on the ground in front of the settler,
+      inside the ring beside the gold thread: a midnight-blue velvet tailcoat, a cream
+      silk waistcoat, a white bow tie, and a pair of cuffs with gold links, all in
+      the settler''s size.'
+- event_state:
+    time: 234.245
+    value: complete
 dark_bread_other_half:
 - description:
     time: 96.733
@@ -208,6 +239,26 @@ instes_doorway:
     x: 1.6
     y: -12.1
     z: 0.0
+linked_cuffs:
+- object:
+    type: clothing
+- description:
+    time: 236.9387
+    value: A pair of cuffs with gold links, made by Anhes for the settler. Mass and
+      size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.5
+    z: 0.11
+- dimensions:
+    time: 236.9387
+    x: 0.08
+    y: 0.1
+    z: 0.07
+- mass:
+    time: 236.9387
+    value: 0.06
 owzek_post:
 - object:
     type: shrine
@@ -1491,6 +1542,9 @@ player_check_in_25:
 - event:
     duration: 0.1637
     start_time: 234.0813
+- outcome:
+    progress: complete
+    value: 'World 234.2 s: the player waits and lets Montague and Anhes talk.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -1501,6 +1555,14 @@ player_check_in_25:
     is_checkpoint: false
     saved_at: '2026-12-30T04:47:08.207952+00:00'
     time: 234.245
+- pending_resolution:
+    answers: '["I wait for the exchange to play out."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:49:09.527118+00:00'
+    time: 234.245
+- event_state:
+    time: 218.4577
+    value: planned
 - object:
     type: event
 - description:
@@ -1510,10 +1572,131 @@ player_check_in_25:
     time: 225.6284
     value: 'player''s check-in 25: player takes in the surroundings and may act.'
 - event_state:
-    time: 218.4577
+    time: 225.6284
     value: planned
 - event_state:
-    time: 225.6284
+    time: 234.245
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_26:
+- event:
+    duration: 0.2353
+    start_time: 236.73909999999998
+- outcome:
+    progress: complete
+    value: 'World 237.0 s: the player goes on waiting while the two talk.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:49:24.210605+00:00'
+    time: 236.97439999999997
+- pending_resolution:
+    answers: '["I wait for the exchange to play out."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:49:30.186977+00:00'
+    time: 236.97439999999997
+- event_state:
+    time: 234.2672
+    value: planned
+- object:
+    type: event
+- description:
+    time: 234.2672
+    value: 'player''s check-in 26: player takes in the surroundings and may act.'
+- event_state:
+    time: 236.97439999999997
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_27:
+- event:
+    duration: 0.1641
+    start_time: 243.6054
+- outcome:
+    progress: complete
+    value: The player goes on waiting while the two talk.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:25.338074+00:00'
+    time: 243.7695
+- pending_resolution:
+    answers: '["I wait for the exchange to play out."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:32.506800+00:00'
+    time: 243.7695
+- event_state:
+    time: 243.7596
+    value: planned
+- object:
+    type: event
+- description:
+    time: 243.7596
+    value: 'player''s check-in 27: player takes in the surroundings and may act.'
+- event_state:
+    time: 243.7695
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_28:
+- event:
+    duration: 0.1769
+    start_time: 247.76
+- outcome:
+    progress: complete
+    value: The player goes on waiting while the two talk.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:38.811122+00:00'
+    time: 247.93689999999998
+- pending_resolution:
+    answers: '["I wait for the exchange to play out."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:42.199964+00:00'
+    time: 247.93689999999998
+- event_state:
+    time: 243.7695
+    value: planned
+- object:
+    type: event
+- description:
+    time: 243.7695
+    value: 'player''s check-in 28: player takes in the surroundings and may act.'
+- event_state:
+    time: 247.93689999999998
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_29:
+- event:
+    duration: 0.1688
+    start_time: 254.16819999999998
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:48.825989+00:00'
+    time: 254.337
+- object:
+    type: event
+- description:
+    time: 247.93689999999998
+    value: 'player''s check-in 29: player takes in the surroundings and may act.'
+- event_state:
+    time: 247.93689999999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -2036,6 +2219,14 @@ settler:
     x: 1.106
     y: -10.7
     z: 1.0
+- speech:
+    duration: 4.0
+    heard_by: player world_soul
+    start_time: 243.76
+    text: Oh, it's real! Anhes, thank you, it's magnificent! Peach Tea, touch this,
+      touch it!
+    thread: main
+    type: chat
 - speech:
     duration: 1.3333
     heard_by: player world_soul
@@ -3241,12 +3432,20 @@ settler_check_in_19:
 - check_in_attention:
     chose: true
     speech_only: false
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.1859
     start_time: 234.0813
 - event:
     duration: 5.0
     start_time: 213.1839
+- outcome:
+    progress: complete
+    value: 'World 234.2672 s: settler only waits, in their own words: I finish my
+      line, dip my head to the gold thread at his welcome, then clasp my hands tightly
+      under my chin and wait for his answer, leaning toward the thread.'
 - outcome:
     progress: complete
     value: 'World 218.1839 s: settler only waits, in their own words: At the word
@@ -3256,6 +3455,9 @@ settler_check_in_19:
 - event_state:
     time: 213.1839
     value: planned
+- event_state:
+    time: 218.1839
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -3265,6 +3467,13 @@ settler_check_in_19:
     is_checkpoint: false
     saved_at: '2026-12-30T04:45:08.908601+00:00'
     time: 218.1839
+- pending_resolution:
+    answers: '["I finish my line, dip my head to the gold thread at his welcome, then
+      clasp my hands tightly under my chin and wait for his answer, leaning toward
+      the thread."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:49:18.039217+00:00'
+    time: 234.2672
 - description:
     time: 213.1839
     value: 'settler''s check-in 19: settler takes in the surroundings and may act.'
@@ -3272,11 +3481,11 @@ settler_check_in_19:
     time: 234.245
     value: 'settler''s check-in 19: settler takes in the surroundings and may act.'
 - event_state:
-    time: 218.1839
-    value: complete
-- event_state:
     time: 234.245
     value: planned
+- event_state:
+    time: 234.2672
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -3333,13 +3542,23 @@ settler_check_in_20:
     speech_only: true
 - event:
     duration: 0.1542
+    start_time: 243.6054
+- event:
+    duration: 0.1542
     start_time: 218.30349999999999
+- outcome:
+    progress: complete
+    value: 'World 243.8 s: the settler touches the velvet, thanks Anhes and calls
+      the player to touch it too, then gets up to dress.'
 - outcome:
     progress: complete
     value: 'World 218.46 s: the settler nudges the player''s elbow and waits.'
 - event_state:
     time: 218.1839
     value: planned
+- event_state:
+    time: 218.4577
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -3350,12 +3569,45 @@ settler_check_in_20:
     is_checkpoint: false
     saved_at: '2026-12-30T04:45:18.029996+00:00'
     time: 218.4577
+- pending_resolution:
+    answers: '["Both my hands fly to the sides of my head. I reach out and stroke
+      the velvet with one fingertip, then lay my whole palm on it. \"Oh, it''s real!
+      Anhes, thank you, it''s magnificent! Peach Tea, touch this, touch it!\" Then
+      I scramble to my feet, clear of the gold thread, and put it all on over my plain
+      shirt: the waistcoat first, buttoned from the bottom up, then the cuffs with
+      their gold links, the bow tie, and last the tailcoat, one arm at a time."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:49:41.092861+00:00'
+    time: 243.7596
 - description:
     time: 218.1839
     value: 'settler''s check-in 20: settler takes in the surroundings and may act.'
+- description:
+    time: 236.97439999999997
+    value: 'settler''s check-in 20: settler takes in the surroundings and may act.'
 - event_state:
-    time: 218.4577
+    time: 236.97439999999997
+    value: planned
+- event_state:
+    time: 243.7596
     value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+settler_check_in_21:
+- event:
+    duration: 0.1906
+    start_time: 254.16819999999998
+- object:
+    type: event
+- description:
+    time: 254.337
+    value: 'settler''s check-in 21: settler takes in the surroundings and may act.'
+- event_state:
+    time: 254.337
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -3645,6 +3897,22 @@ settler_check_in_9:
 - check_in_attention:
     wake: true
     why: player said something
+settler_dresses:
+- object:
+    type: event
+- event:
+    duration: 75.0
+    start_time: 249.5
+- description:
+    time: 249.5
+    value: 'The settler scrambles to their feet, clear of the gold thread, and puts
+      the clothes on over their plain shirt: the waistcoat first, buttoned from the
+      bottom up, then the cuffs with their gold links, the bow tie, and last the tailcoat,
+      one arm at a time.'
+- event_state:
+    time: 243.7596
+    value: planned
+- involved_entity: settler
 settler_eats_their_bread:
 - object:
     type: event
@@ -4085,6 +4353,19 @@ settler_steps_aside:
 - event_state:
     time: 139.5636
     value: complete
+settler_strokes_the_velvet:
+- object:
+    type: event
+- event:
+    duration: 5.5
+    start_time: 243.76
+- description:
+    time: 243.76
+    value: Both of the settler's hands fly to the sides of their head. They reach
+      out and stroke the velvet with one fingertip, then lay their whole palm on it.
+- event_state:
+    time: 243.7596
+    value: complete
 settler_takes_a_name:
 - object:
     type: event
@@ -4488,6 +4769,26 @@ shore_site:
     units: m/s^2
     value: 9.81
     verification: assumed
+silk_waistcoat:
+- object:
+    type: clothing
+- description:
+    time: 236.9387
+    value: A cream silk waistcoat in the settler's size, made by Anhes. Folded. Mass
+      and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.4
+    z: 0.08
+- dimensions:
+    time: 236.9387
+    x: 0.28
+    y: 0.35
+    z: 0.03
+- mass:
+    time: 236.9387
+    value: 0.25
 simulation_clock:
 - turn_state:
     time: 9.0
@@ -4729,10 +5030,31 @@ simulation_clock:
     time: 130.7061
     value: '{"through": 209, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 137.3849
+    value: '{"through": 212, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 139.5636
+    value: '{"through": 217, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 144.5
+    value: '{"through": 220, "queue": [{"timestamp": "144.68890000000002", "tag":
+      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
+      said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 144.6882
+    value: '{"through": 222, "queue": [{"timestamp": "144.68890000000002", "tag":
+      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
+      said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 157.76940000000002
 - world_clock: 96.9578
 - world_clock: 11.2082
+- world_clock: 234.2672
 - world_clock: 75.3706
 - world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
@@ -4763,6 +5085,7 @@ simulation_clock:
 - world_clock: 1.5
 - world_clock: 3.7099
 - world_clock: 110.2527
+- world_clock: 236.97439999999997
 - world_clock: 218.4577
 - world_clock: 86.22590000000001
 - world_clock: 17.7527
@@ -4779,12 +5102,15 @@ simulation_clock:
 - world_clock: 218.1839
 - world_clock: 8.7299
 - world_clock: 139.5636
+- world_clock: 243.7596
+- world_clock: 247.93689999999998
 - world_clock: 218.4672
 - world_clock: 196.1974
 - world_clock: 234.245
 - world_clock: 1.0
 - world_clock: 40.980599999999995
 - world_clock: 69.4603
+- world_clock: 243.7695
 - world_clock: 13.580000000000002
 - world_clock: 71.63770000000001
 - world_clock: 203.1965
@@ -4801,32 +5127,13 @@ simulation_clock:
 - world_clock: 73.5048
 - world_clock: 2.5
 - world_clock: 10.608200000000002
+- world_clock: 254.337
 - world_clock: 73.13770000000001
 - world_clock: 6.229900000000001
 - world_clock: 96.96340000000001
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 137.3849
-    value: '{"through": 212, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 139.5636
-    value: '{"through": 217, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 144.5
-    value: '{"through": 220, "queue": [{"timestamp": "144.68890000000002", "tag":
-      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
-      said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
-- turn_state:
-    time: 144.6882
-    value: '{"through": 222, "queue": [{"timestamp": "144.68890000000002", "tag":
-      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
-      said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - turn_state:
     time: 144.92630000000003
     value: '{"through": 225, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -4934,6 +5241,81 @@ simulation_clock:
       "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
       said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 234.2672
+    value: '{"through": 296, "queue": [{"timestamp": "236.73909999999998", "tag":
+      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
+      said something\", \"reaches\": [\"player\"]}"}, {"timestamp": "243.6054", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 236.97439999999997
+    value: '{"through": 298, "queue": [{"timestamp": "243.6054", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 243.7596
+    value: '{"through": 302, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 243.7695
+    value: '{"through": 305, "queue": [{"timestamp": "247.76", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}, {"timestamp": "254.16819999999998", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 247.93689999999998
+    value: '{"through": 308, "queue": [{"timestamp": "254.16819999999998", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 254.337
+    value: '{"through": 312, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+velvet_tailcoat:
+- object:
+    type: clothing
+- description:
+    time: 236.9387
+    value: A midnight-blue velvet tailcoat in the settler's size, made by Anhes. Folded.
+      Mass and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.4
+    z: 0.0
+- dimensions:
+    time: 236.9387
+    x: 0.3
+    y: 0.4
+    z: 0.08
+- mass:
+    time: 236.9387
+    value: 1.4
+white_bow_tie:
+- object:
+    type: clothing
+- description:
+    time: 236.9387
+    value: A white bow tie, made by Anhes for the settler. Mass and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.35
+    z: 0.11
+- dimensions:
+    time: 236.9387
+    x: 0.06
+    y: 0.12
+    z: 0.015
+- mass:
+    time: 236.9387
+    value: 0.02
 world_soul:
 - narration:
     text: '"Let me show you. I''ll introduce you."
@@ -4982,6 +5364,32 @@ world_soul:
       They finish standing very straight, arms held out from their sides, as if for
       a tailor.'
     time: 110.2527
+- narration:
+    text: 'You wait. For a breath nothing happens.
+
+
+      Then a neat stack of folded clothes is there on the ground in front of Montague,
+      beside the gold thread: midnight-blue velvet, cream silk, a white bow tie, and
+      a pair of cuffs with gold links.
+
+
+      "Gladly, Montague," says Anhes. "They''re in front of you now, all four, made
+      to your size. If a seam pulls anywhere, tell me and I''ll fix it."
+
+
+      Both of Montague''s hands fly to the sides of their head. They reach out and
+      stroke the velvet with one fingertip, then lay their whole palm on it. "Oh,
+      it''s real! Anhes, thank you, it''s magnificent! Peach Tea, touch this, touch
+      it!"
+
+
+      "You''re very welcome, Montague," says Anhes. "That''s the first thing anyone
+      has asked me to make, and I enjoyed it. Wear it well."
+
+
+      Montague is already scrambling to their feet, clear of the thread, and pulling
+      the silk waistcoat on over the plain shirt, buttoning it from the bottom up.'
+    time: 254.337
 - narration:
     text: 'Montague starts at the voice and grabs your sleeve. Then they let go, lay
       that hand on their heart and bow to the gold thread from where they sit, as

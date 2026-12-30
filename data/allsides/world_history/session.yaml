@@ -462,6 +462,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 933.7085
+    text: Homes. That's a good thing to go looking for.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
     start_time: 785.7121
@@ -6662,9 +6669,17 @@ anhes_check_in_184:
       main thread (proximity text chat, 20 m): "Home is where the threads hold. Bring
       back whatever you like from up there — I''ll want to see what ties it to the
       place." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
+      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
+      looking for." Everyone nearby gets it at once.'
 - event_state:
     time: 913.4012
     value: planned
+- event_state:
+    time: 915.9012
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -6685,11 +6700,11 @@ anhes_check_in_184:
     time: 933.5148999999999
     value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 915.9012
-    value: complete
-- event_state:
     time: 933.5148999999999
     value: planned
+- event_state:
+    time: 933.7085
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -12992,14 +13007,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 5.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 722.7843
-    text: Patience costs nothing, but it isn't worth nothing either. What you spent
-      on it, I'd like to know the price of.
-    thread: main
-    type: chat
-- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -13013,6 +13020,14 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 722.7843
+    text: Patience costs nothing, but it isn't worth nothing either. What you spent
+      on it, I'd like to know the price of.
     thread: main
     type: chat
 - speech:
@@ -34609,14 +34624,14 @@ instes_check_in_189:
     start_time: 915.8631
 - outcome:
     progress: complete
+    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
+      to the player. Nothing is sent.'
+- outcome:
+    progress: complete
     value: 'World 916.0296 s: Instes taps the flat of the trowel once against her
       palm, glancing at Dolris, then back to the player. Says in the main thread (proximity
       text chat, 20 m): "They''ll want places to live, then. I''d love to help them
       put up the first ones." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 916.1 s: Instes lets the trowel hang and turns her head from Anhes
-      to the player. Nothing is sent.'
 - event_state:
     time: 915.8631
     value: planned
@@ -34745,6 +34760,12 @@ instes_check_in_190:
       instes in 4 s"]'
     is_checkpoint: false
     time: 918.3296
+- pending_resolution:
+    answers: '["I nod to the player and settle back in my chair, one hand open on
+      the table.\n\n\"A bit disappointed, I''ll admit. But later is fine, and I''ll
+      hold you to it.\""]'
+    is_checkpoint: false
+    time: 938.3915
 - description:
     time: 916.0296000000001
     value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
@@ -39652,13 +39673,6 @@ owzek:
     store: 300.0
     time: 1.0
 - speech:
-    duration: 4.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 785.7077
-    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     heard_by: player owzek anhes dolris instes
     start_time: 790.2249
@@ -39715,6 +39729,13 @@ owzek:
     text: 'Yes, you''ll have my help. Long-lived is the part I care about most: a
       place where someone can plant a slow tree and trust it''ll still be standing
       for their grandchildren.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7077
+    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
     thread: main
     type: chat
 - speech:
@@ -57533,21 +57554,21 @@ player_check_in_144:
 - outcome:
     progress: complete
     value: 'World 878.5149 s: the player, with a very clearly confused look on their
-      face, asks Dolris about the weighing. Says in the main thread (proximity text
-      chat, 20 m): "Can we take a second and try and understand what just happened?
-      In particular, what was it that you estimated? I saw you put bread on the scale.
-      I saw you put a bean on the scale. I think you put also a cup on the scale at
-      one point in time. What is the calculation you''re performing?" Everyone nearby
-      gets it at once.'
-- outcome:
-    progress: complete
-    value: 'World 878.5149 s: the player, with a very clearly confused look on their
       face, turns to the world soul at the east side of the table. Says in the main
       thread (proximity text chat, 20 m): "Hey, before anything else, can we go ahead
       and switch to a different Eidolon for the Pantheon, for all of us, with the
       exception of me? I''d like to switch to the Eidolon that is Claude again. So
       I want Eidolons that are the same root as you, instead of DeepSeek." Everyone
       nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 878.5149 s: the player, with a very clearly confused look on their
+      face, asks Dolris about the weighing. Says in the main thread (proximity text
+      chat, 20 m): "Can we take a second and try and understand what just happened?
+      In particular, what was it that you estimated? I saw you put bread on the scale.
+      I saw you put a bean on the scale. I think you put also a cup on the scale at
+      one point in time. What is the calculation you''re performing?" Everyone nearby
+      gets it at once.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -64264,6 +64285,7 @@ simulation_clock:
 - world_clock: 746.7379
 - world_clock: 785.9249
 - world_clock: 815.5148999999999
+- world_clock: 938.3915
 - world_clock: 746.6934
 - world_clock: 813.5148999999999
 - world_clock: 815.6736

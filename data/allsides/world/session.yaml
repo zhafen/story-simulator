@@ -424,6 +424,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 933.7085
+    text: Homes. That's a good thing to go looking for.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: player owzek anhes dolris instes
     start_time: 785.7121
@@ -4669,6 +4676,14 @@ anhes_check_in_184:
 - event:
     duration: 0.1936
     start_time: 933.5149
+- outcome:
+    progress: complete
+    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
+      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
+      looking for." Everyone nearby gets it at once.'
+- event_state:
+    time: 933.7085
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4679,9 +4694,6 @@ anhes_check_in_184:
 - description:
     time: 933.5148999999999
     value: 'anhes''s check-in 184: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 933.5148999999999
-    value: planned
 - involved_entity: anhes
 anhes_check_in_19:
 - object:
@@ -9706,14 +9718,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 5.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 722.7843
-    text: Patience costs nothing, but it isn't worth nothing either. What you spent
-      on it, I'd like to know the price of.
-    thread: main
-    type: chat
-- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -9727,6 +9731,14 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 722.7843
+    text: Patience costs nothing, but it isn't worth nothing either. What you spent
+      on it, I'd like to know the price of.
     thread: main
     type: chat
 - speech:
@@ -22785,11 +22797,21 @@ instes_check_in_19:
 - involved_entity: instes
 - involved_entity: sparring_bout
 instes_check_in_190:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris enemy_1 enemy_2 enemy_3 owzek player
+    speech_only: false
 - event:
     duration: 0.1999
     start_time: 938.1916
 - object:
     type: event
+- pending_resolution:
+    answers: '["I nod to the player and settle back in my chair, one hand open on
+      the table.\n\n\"A bit disappointed, I''ll admit. But later is fine, and I''ll
+      hold you to it.\""]'
+    is_checkpoint: false
+    time: 938.3915
 - description:
     time: 933.5148999999999
     value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
@@ -26554,13 +26576,6 @@ leather:
     stiffness: 200000.0
 owzek:
 - speech:
-    duration: 4.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 785.7077
-    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     heard_by: player owzek anhes dolris instes
     start_time: 790.2249
@@ -26600,6 +26615,13 @@ owzek:
     text: 'Yes, you''ll have my help. Long-lived is the part I care about most: a
       place where someone can plant a slow tree and trust it''ll still be standing
       for their grandchildren.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7077
+    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
     thread: main
     type: chat
 - speech:
@@ -43371,6 +43393,7 @@ simulation_clock:
 - world_clock: 746.7379
 - world_clock: 785.9249
 - world_clock: 815.5148999999999
+- world_clock: 938.3915
 - world_clock: 746.6934
 - world_clock: 813.5148999999999
 - world_clock: 815.6736

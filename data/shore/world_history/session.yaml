@@ -423,6 +423,10 @@ player_check_in_2:
 - event:
     duration: 0.0
     start_time: 1.0
+- outcome:
+    progress: complete
+    value: 'World 1.0 s: the player, just out of the doorway, smiles and waves at
+      the settler with the free hand, the bread in the other.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -437,6 +441,14 @@ player_check_in_2:
     is_checkpoint: false
     saved_at: '2026-12-30T03:32:10.690455+00:00'
     time: 1.0
+- pending_resolution:
+    answers: '["As I step out the door, I smile and wave at the settler."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:33:26.466866+00:00'
+    time: 1.0
+- event_state:
+    time: 1.0
+    value: planned
 - object:
     type: event
 - description:
@@ -444,11 +456,79 @@ player_check_in_2:
     value: 'player''s check-in 2: player takes in the surroundings and may act.'
 - event_state:
     time: 1.0
-    value: planned
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_3:
+- event:
+    duration: 0.1698
+    start_time: 1.0
+- outcome:
+    progress: complete
+    value: 'World 1.17 s: the player is still waving.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:33:45.462682+00:00'
+    time: 1.1698
+- pending_resolution:
+    answers: '["I go on smiling and waving."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:33:53.608103+00:00'
+    time: 1.1698
+- event_state:
+    time: 1.0
+    value: planned
+- object:
+    type: event
+- description:
+    time: 1.0
+    value: 'player''s check-in 3: player takes in the surroundings and may act.'
+- event_state:
+    time: 1.1698
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: player_arrives_in_shore ended
+player_check_in_4:
+- event:
+    duration: 0.1621
+    start_time: 1.2099
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:34:29.246734+00:00'
+    time: 1.3719999999999999
+- object:
+    type: event
+- description:
+    time: 1.2099
+    value: 'player''s check-in 4: player takes in the surroundings and may act.'
+- event_state:
+    time: 1.2099
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_waves:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 1.0
+- description:
+    time: 1.0
+    value: The player, just out of the doorway with the slice of dark bread in one
+      hand, smiles at the settler and waves with the other.
+- event_state:
+    time: 1.0
+    value: planned
+- involved_entity: player
 settler:
 - object:
     type: person
@@ -465,9 +545,20 @@ settler:
       the finest entrance I could have asked for. Hello!
     thread: main
     type: chat
+- facing:
+    time: 1.2099
+    x: 0.38
+    y: -0.925
 - played_by:
     time: 0.0
     value: model
+- speech:
+    duration: 3.7778
+    heard_by: player world_soul
+    start_time: 1.2099
+    text: Somebody! Out of a doorway, no less. What an entrance! Hello!
+    thread: main
+    type: chat
 - velocity:
     x: 0.0
     y: 0.0
@@ -774,14 +865,17 @@ settler_check_in_2:
 - event:
     duration: 0.2122
     start_time: 1.0
+- event_state:
+    time: 1.0
+    value: planned
 - outcome:
     progress: complete
     value: 'World 1.5 s: settler, in their own words: I come up out of the bow and
       walk toward the player, stopping about 2 m from them, hands clasped in front
       of me, my eyes going to the bread and back up. Nothing is sent.'
 - event_state:
-    time: 1.0
-    value: planned
+    time: 1.5
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -794,8 +888,8 @@ settler_check_in_2:
     time: 1.0
     value: 'settler''s check-in 2: settler takes in the surroundings and may act.'
 - event_state:
-    time: 1.5
-    value: complete
+    time: 1.1698
+    value: interrupted
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -806,6 +900,9 @@ settler_check_in_3:
 - check_in_attention:
     chose: true
     in_sight: player
+    speech_only: false
+- check_in_attention:
+    chose: true
     speech_only: false
 - event:
     duration: 0.2099
@@ -818,6 +915,12 @@ settler_check_in_3:
       (proximity text chat, 20 m): "You walked out of a door with nothing behind it!
       Holding bread! That is the finest entrance I could have asked for. Hello!" Everyone
       nearby gets it.'
+- outcome:
+    progress: complete
+    value: 'World 1.21 s: the settler turns to the player and starts waving back in
+      a great wide sweep, calling out. Still to come, unless something changes it:
+      a deep, formal bow with one hand on their chest, then a walk to about 1.5 m
+      from the player, looking from them to the bread.'
 - pending_resolution:
     answers: '["I start, one hand flying to my chest, and stare from the empty doorway
       to the player. Then I tug my clothes straight and give a deep bow, one arm swept
@@ -837,15 +940,48 @@ settler_check_in_3:
       That is the finest entrance I could have asked for. Hello!\""]'
     is_checkpoint: false
     time: 1.2099
+- pending_resolution:
+    answers: '["I turn to face the player, throw one arm up high and wave back in
+      a great wide sweep, then finish with a deep, formal bow, one hand on my chest.
+      \"Somebody! Out of a doorway, no less. What an entrance! Hello!\" Then I straighten
+      and walk toward them, stopping about 1.5 m away, my eyes going from them to
+      the slice of bread."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:34:04.698606+00:00'
+    time: 1.2099
 - description:
     time: 1.0
+    value: 'settler''s check-in 3: settler takes in the surroundings and may act.'
+- description:
+    time: 1.1698
     value: 'settler''s check-in 3: settler takes in the surroundings and may act.'
 - event_state:
     time: 1.2099
     value: complete
+- event_state:
+    time: 1.1698
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
+- check_in_attention:
+    instead_of: 1.2122
+    wake: true
+    why: player_arrives_in_shore ended
+settler_waves_back:
+- object:
+    type: event
+- event:
+    duration: 1.3
+    start_time: 1.2099
+- description:
+    time: 1.2099
+    value: The settler turns to face the player, throws one arm up high and waves
+      back in a great wide sweep.
+- event_state:
+    time: 1.2099
+    value: planned
+- involved_entity: settler
 shore:
 - object:
     type: world
@@ -1086,6 +1222,8 @@ shore_site:
     verification: assumed
 simulation_clock:
 - world_clock: 9.0
+- world_clock: 1.3719999999999999
+- world_clock: 1.1698
 - world_clock: 1.5
 - world_clock: 1.0
 - world_clock: 0.0
@@ -1104,7 +1242,19 @@ simulation_clock:
       "source": "(the world)", "description": "{\"why\": \"player_arrives_in_shore
       ended\", \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 1.1698
+    value: '{"through": 26, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 1.2099
+    value: '{"through": 30, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - random_seed: 20261228
+- turn_state:
+    time: 1.3719999999999999
+    value: '{"through": 32, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -1135,3 +1285,11 @@ world_soul:
       They come up out of the bow and walk toward you, stopping about two metres away
       with their hands clasped, looking at the bread, then back up at you.'
     time: 9.0
+- narration:
+    text: 'You smile and wave with your free hand as you step out of the door.
+
+
+      The settler turns to face you, throws one arm up high and waves back in a great
+      wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
+      Hello!"'
+    time: 1.372

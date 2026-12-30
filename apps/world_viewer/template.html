@@ -29,9 +29,9 @@ h1{font:700 20px/1.1 var(--px);margin:0;letter-spacing:.5px;color:var(--brass)}
 #now b{color:var(--brass);font-weight:600}
 #now .l1,#now .l2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 #now .l2{color:var(--soft)}
-.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
-.tabs button{min-height:46px;border:0;border-radius:10px 10px 0 0;background:var(--card);font-weight:600;font-size:15px;color:var(--soft)}
-@media(max-width:520px){.tabs button{font-size:13.5px;padding:0}}
+.tabs{display:flex;gap:4px}
+.tabs button{flex:1 1 auto;min-height:46px;border:0;border-radius:10px 10px 0 0;background:var(--card);font-weight:600;font-size:15px;color:var(--soft)}
+@media(max-width:520px){.tabs{gap:3px}.tabs button{font-size:13px;padding:0 1px}}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--deep)}
 section[role=tabpanel]{padding-top:10px}
 section[hidden],.tlrow[hidden],#speed[hidden],#now[hidden],.chips[hidden],#say[hidden],.wide[hidden]{display:none}
@@ -255,7 +255,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
   <div class="tltrack"><input id="tlr" type="range" min="0" max="10000" step="1" aria-label="World time"><div id="tlticks" aria-hidden="true"></div></div></div>
  <button id="now" aria-label="Current event: open in the event list"><span class="l1"></span><span class="l2"></span></button>
  <nav class="tabs" role="tablist" aria-label="Views">
-  <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true">Scene</button><button role="tab" id="t-story" aria-controls="p-story" aria-selected="false">Story</button><button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false">Chat</button><button role="tab" id="t-events" aria-controls="p-events" aria-selected="false">Events</button><button role="tab" id="t-data" aria-controls="p-data" aria-selected="false">Data</button><button role="tab" id="t-debug" aria-controls="p-debug" aria-selected="false">Debug</button>
+  <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true">Scene</button><button role="tab" id="t-story" aria-controls="p-story" aria-selected="false">Story</button><button role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false">Chat</button><button role="tab" id="t-events" aria-controls="p-events" aria-selected="false">Events</button><button role="tab" id="t-data" aria-controls="p-data" aria-selected="false">Data</button><button role="tab" id="t-workflow" aria-controls="p-workflow" aria-selected="false">Workflow</button><button role="tab" id="t-debug" aria-controls="p-debug" aria-selected="false">Debug</button>
  </nav>
 </header>
 <section id="p-story" role="tabpanel" aria-labelledby="t-story" hidden>
@@ -278,6 +278,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
 <section id="p-data" role="tabpanel" aria-labelledby="t-data" hidden>
  <div id="dv"><p class="muted">Unpacking the registry rows…</p></div>
 </section>
+<section id="p-workflow" role="tabpanel" aria-labelledby="t-workflow" hidden></section>
 <section id="p-debug" role="tabpanel" aria-labelledby="t-debug" hidden></section>
 <section id="p-map" role="tabpanel" aria-labelledby="t-map">
  <details id="mapbox" open><summary>Scene</summary>
@@ -341,7 +342,7 @@ $('speed').onclick=()=>{const S=[1,4,16],n=S[(S.indexOf(speed)+1)%3];speed=n;$('
  $('speed').setAttribute('aria-label','Play speed '+n+'× real time; tap for '+S[(S.indexOf(n)+1)%3]+'×')};
 document.addEventListener('keydown',e=>{if(e.target.matches('input[type=search],select,textarea'))return;if(e.key===','||e.key==='['){keyStep(-1)}else if(e.key==='.'||e.key===']'){keyStep(1)}});
 // ---------- Tabs.
-const tabs=['map','story','chat','events','data','debug'];let tab='map';
+const tabs=['map','story','chat','events','data','workflow','debug'];let tab='map';
 /*MAP_TAB*/
 // Opening Chat or Events scrolls it to the slider's time, as a slider change does.
 function showTab(n,focus){tab=n;for(const k of tabs){$('t-'+k).setAttribute('aria-selected',k===n);$('p-'+k).hidden=k!==n}
@@ -498,8 +499,9 @@ function renderEvents(){if(!ROWS){$('evlist').innerHTML='<p class="muted">Unpack
 $('evlist').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.ev'))return;const id=d.dataset.id;
  if(d.open){OPEN.add(id);const b=d.querySelector('.body');const fl=b.querySelector(':scope>.fl');b.innerHTML=(fl?fl.outerHTML:'')+bodyHtml(id)}else OPEN.delete(id)},true);
 $('evlist').addEventListener('click',e=>{const b=e.target.closest('[data-ent]');if(b){fEnt.value=b.dataset.ent;evKey='';render();$('p-events').scrollIntoView()}});
-function render(){if(tab==='story')renderStory();else if(tab==='chat')renderChat();else if(tab==='events')renderEvents();else if(tab==='data'){if(DV)DV.setTime(T)}else if(tab==='debug')renderDebug();else draw()}
+function render(){if(tab==='story')renderStory();else if(tab==='chat')renderChat();else if(tab==='events')renderEvents();else if(tab==='data'){if(DV)DV.setTime(T)}else if(tab==='workflow')renderWorkflow();else if(tab==='debug')renderDebug();else draw()}
 // ---------- Debug: how long the simulation took, from the save's debug log (scripts/world_viewer_debug.py); one row per event.
+const when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const DBG=D.debug,KINDS={step:'Steps',agent:'Answers',call:'Function calls'};let dbgOpen=null;
 const dur=ms=>ms==null?'…':ms>=6e4?Math.floor(ms/6e4)+'m '+Math.round(ms%6e4/1e3)+'s':ms>=1e3?(ms/1e3).toFixed(ms<1e4?2:1)+' s':Math.round(ms)+' ms';
 const barHtml=(ms,max,c)=>'<i class="tb '+c+'"><i style="width:'+(ms?Math.max(.5,Math.min(100,ms/max*100)):0).toFixed(1)+'%"></i></i>';
@@ -509,17 +511,19 @@ function spanHtml(k,max,d=0){return '<div class="sp" style="--d:'+d+'"><div clas
 function dbgBody(s){const rs=[...(ROWS?s.rows.map(i=>ROWS[i]):[]),...(s.kept||[])].sort((a,b)=>(a[2]??Infinity)-(b[2]??Infinity)||0),max=Math.max(1,...s.kids.map(k=>k.ms||0));
  return s.kids.map(k=>spanHtml(k,max)).join('')+(s.t==null?'':'<button class="wide" type="button" data-state>All data at world '+fmt(s.t)+' s →</button>')+
   '<h4>'+rs.length+' row'+(rs.length===1?'':'s')+' written</h4>'+rowsHtml(rs,200)}
+// What a card says of its event while closed, here and in the Workflow tab, with its bar against the longest, max.
+function dbgHead(s,max,name=s.event||s.name){return '<div class="hd"><b>'+esc(name)+'</b>'+(s.status==='ok'?'':'<span class="tag">'+esc(s.status)+'</span>')+'<span class="tag st">'+esc(when(s.start))+(s.t==null?'':' · world '+fmt(s.t)+' s')+'</span></div>'+
+ '<div class="ln"><span>ran '+dur(s.ms)+(s.wait?' · waited '+dur(s.wait)+' for an answer':'')+'</span></div>'+barHtml(s.ms,max,'step')}
 function buildDebug(){const p=$('p-debug');if(!DBG){p.innerHTML='<p class="muted">This save has no debug log: the simulation has not run on it since timing was added.</p>';return}
  const own=rs=>rs.reduce((a,r)=>a+r.own,0),few=own(DBG.summary.filter(r=>r.kind!=='agent'))/100;
- const S=DBG.steps,max=Math.max(1,...S.map(s=>s.ms)),when=t=>new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const S=DBG.steps,max=Math.max(1,...S.map(s=>s.ms));
  p.innerHTML='<details class="card ev" id="dbgsum" open><summary><div class="hd"><b>Where the time goes</b></div></summary><div class="body"><p class="muted">Everything logged since '+esc(when(DBG.since))+'. “Own” leaves out what was timed inside it; slowest own time first.</p>'+
   Object.entries(KINDS).map(([k,label])=>[label,k,DBG.summary.filter(r=>r.kind===k)]).map(x=>[...x,own(x[2])]).filter(x=>x[2].length).sort((a,b)=>b[3]-a[3]).map(([label,k,all,sum])=>{
    const rs=all.filter(r=>r.own>=few),m=Math.max(1,...rs.map(r=>r.own)),rest=all.length-rs.length;
    return '<table class="dt"><thead><tr><th>'+label+'</th><th>×</th><th>median</th><th>total</th><th>own</th></tr></thead><tbody>'+rs.map(r=>'<tr><td>'+esc(r.name)+barHtml(r.own,m,k)+'</td><td>'+r.n+'</td><td>'+dur(r.median)+'</td><td>'+dur(r.total)+'</td><td>'+dur(r.own)+'</td></tr>').join('')+(rest?'<tr><td class="muted">'+rest+' more, each under 1%</td><td></td><td></td><td></td><td>'+dur(own(all)-own(rs))+'</td></tr>':'')+
     '<tr class="tot"><td>All</td><td></td><td></td><td></td><td>'+dur(sum)+'</td></tr></tbody></table>'}).join('')+'</div></details>'+
   '<p class="muted">'+(DBG.total>S.length?'The latest '+S.length+' of '+DBG.total+' entries, newest first; the older ones are left out of the page.':S.length+(S.length===1?' entry':' entries, newest first')+'.')+' Tap an event to move the slider to its time and see its steps and the rows it wrote.</p>'+
-  S.map((s,i)=>'<details class="card ev dbg" data-i="'+i+'"><summary><div class="hd"><b>'+esc(s.event||s.name)+'</b>'+(s.status==='ok'?'':'<span class="tag">'+esc(s.status)+'</span>')+'<span class="tag st">'+esc(when(s.start))+(s.t==null?'':' · world '+fmt(s.t)+' s')+'</span></div>'+
-   '<div class="ln"><span>ran '+dur(s.ms)+(s.wait?' · waited '+dur(s.wait)+' for an answer':'')+'</span></div>'+barHtml(s.ms,max,'step')+'</summary><div class="body"></div></details>').join('')}
+  S.map((s,i)=>'<details class="card ev dbg" data-i="'+i+'"><summary>'+dbgHead(s,max)+'</summary><div class="body"></div></details>').join('')}
 // Tapping an event moves the slider to it and draws its steps; one is open at a time.
 $('p-debug').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('.dbg'))return;const s=DBG.steps[d.dataset.i];
  if(!d.open){if(dbgOpen===d)dbgOpen=null;return}
@@ -528,6 +532,7 @@ $('p-debug').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.ma
 $('p-debug').addEventListener('click',e=>{const ent=e.target.closest('[data-ent]');if(!ent&&!e.target.closest('[data-state]'))return;
  showTab('data');if(ent&&DV)DV.go(ent.dataset.ent)});
 function renderDebug(){if(!$('p-debug').firstChild)buildDebug()}
+/*WORKFLOW_TAB*/
 // ---------- The scene, a 3/4 view: map pixels D.ppm per metre east-west, foreshortened north-south by P.k, heights lifted P.tilt per metre.
 let s=1,ox=0,oy=0,sel=null,W=0,H=0,dpr=1,anim=null,placed=false;
 // A body's other views by the way it faces ("left", "right", "back"), and the one for the slider's time: the last of its `turns` by then

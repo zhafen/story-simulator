@@ -1,8 +1,7 @@
 // ---------- The Map tab, only on pages of saves that name a map (scripts/viewer_map.py): drawn maps of the land around, with where the scene is.
 // Lengths on a map are km from its middle, x to the right and y up; the picture is a circle, and everything else is drawn over it so it stays sharp.
 {const M=D.maps,steep=M[0].steepest,css=document.createElement('style');
-css.textContent=`.tabs{grid-template-columns:repeat(7,1fr)}
-@media(max-width:520px){.tabs{gap:3px}.tabs button{font-size:12.5px}#pwrap .zoom{flex-direction:row}}
+css.textContent=`@media(max-width:520px){.tabs button{font-size:12.5px}#pwrap .zoom{flex-direction:row}}
 #pwrap{position:relative;height:min(72vh,900px,max(420px,100vw + 70px));border-radius:10px;overflow:hidden;background:var(--deep);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #pwrap.drag{cursor:grabbing}#pmap{display:block;width:100%;height:100%}
 #preach{position:absolute;left:8px;top:8px;display:flex;gap:4px}

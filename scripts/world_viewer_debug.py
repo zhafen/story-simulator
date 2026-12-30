@@ -1,4 +1,4 @@
-"""Read a save's debug log into what the world viewer's Debug tab shows.
+"""Read a save's debug log into what the world viewer's Debug and Workflow tabs show.
 
 The log (story_simulator/debug_log.py) is a flat list of timed spans. The
 tab wants one row per event the loop processed: all the calls that worked
@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 from collections import Counter, defaultdict
 from datetime import datetime
+from fnmatch import fnmatchcase
 from pathlib import Path
 from statistics import median
 
@@ -24,6 +25,7 @@ from emc2p.mcp_server import SOURCE_KEY, WRITE_LOG_FILENAME
 from emc2p.registry import row_key
 from emc2p.utils import dhash
 from story_simulator.debug_log import read_log
+from story_simulator.workflow_graph import graph
 
 from world_viewer_timeline import page_row
 
@@ -64,6 +66,12 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
         s["rows"] = sorted(i for e in entries for i in wrote.get(e, []))
         if unseen := [r for e in entries for r in kept.get(e, [])]:
             s["kept"] = unseen
+    # Who was given a check-in at an event's time, only where this tab already lists its timing.
+    listed = {r[0] for s in shown for r in s.get("kept", []) if r[1] == "event"}
+    planned = scheduled(history, listed, index)
+    for s in shown:
+        if s["t"] is not None and s["path"] and (coming := planned.get(round(s["t"], 4))):
+            s["next"] = coming
     return {"steps": shown, "total": len(steps), "since": min(r["start"] for r in records), "summary": summary(nodes)}
 
 
@@ -144,7 +152,7 @@ def events(nodes: list[dict]) -> list[dict]:
     ----------
     - how: How does the page list what was processed?
     """
-    out = []
+    out, workflow = [], graph()
     for row in reversed(gather(nodes)):
         spans = row["spans"]
         waits = [n for n in spans if n["kind"] == "agent"]
@@ -155,9 +163,117 @@ def events(nodes: list[dict]) -> list[dict]:
             "t": next((round(n["world_time"], 6) for n in spans if n["name"] == "process_event" and "world_time" in n), None),
             "ms": round(sum(n.get("ms") or 0 for n in spans if n not in waits), 2), "wait": round(sum(n.get("ms") or 0 for n in waits), 2),
             "entries": sorted({e for n in spans for e in [*n.get("entries", []), *(e for k in n["kids"] for e in k.get("entries", []))]}),
-            "kids": [_shown(n) for n in spans],
+            "kids": [_shown(n) for n in spans], "path": event_path(spans, workflow) if row["event"] else [],
         })
     return out
+
+
+def event_path(spans: list[dict], workflow: dict) -> list[dict]:
+    """Return the steps of `workflow` (story_simulator/workflow_graph.py) an event went through, in order.
+
+    `spans` are the event's top-level spans, as `gather` gives them. Each
+    step has its ``node``; ``ms``, the time spent there and in no other
+    step; ``wait``, a [who, ms] for each stop (ms None while unanswered);
+    ``why`` the character was asked; ``error`` if the turn broke off there;
+    and ``at``, where its spans are in the event's ``kids``. A step only passed through on the
+    way, which logs nothing, has its ``node`` alone.
+
+    A resumed turn runs from the top again up to where it stopped: what it
+    passes again is added to the steps already there. A span inside another
+    stays part of that step unless the workflow leads on to a step of its own.
+
+    Components
+    ----------
+    - how: How is a workflow's drawing matched with what really ran?
+    """
+    nodes = {n["id"]: n.get("spans") or [] for n in workflow["nodes"]}
+    after = defaultdict(list)
+    for e in workflow["edges"]:
+        after[e["from"]].append(e["to"])
+
+    def between(a: str, b: str) -> list[str] | None:
+        """The steps that log nothing on the shortest way from `a` to `b`; None if there is no such way."""
+        ways, seen = [[n] for n in after[a]], set()
+        for way in ways:
+            if way[-1] == b:
+                return way[:-1]
+            if way[-1] not in seen and not nodes[way[-1]]:
+                seen.add(way[-1])
+                ways += [[*way, n] for n in after[way[-1]]]
+        return None
+
+    steps, here, again = [], None, False
+
+    def visit(span: dict, at: list[int], inside: dict | None) -> None:
+        """Add `span`, at index path `at` and inside step `inside`, then what ran in it."""
+        nonlocal here, again
+        been = [s["node"] for s in reversed(steps)]
+        claims = [n for n, names in nodes.items() if any(fnmatchcase(span["name"], name) for name in names)]
+        node = here["node"] if here and here["node"] in claims else next((n for n in been if n in claims), claims[0] if claims else None)
+        known = here if here and here["node"] == node else next((s for s in reversed(steps) if again and s["node"] == node), None)
+        if node and inside and not known and between(here["node"], node) is None:
+            node = None
+        if node is None and here is None:
+            return
+        step = known or (inside or here if node is None else None)
+        if step is None:
+            step = {"node": node, "ms": 0, "wait": [], "at": []}
+            steps.append(step)
+            again = False
+        if node:
+            here = step
+            step["at"].append(at)
+            if span["kind"] == "agent" and not inside:
+                step["wait"].append([span["name"], span.get("ms")])
+            else:
+                step["ms"] += span.get("ms") or 0
+                step["error"] = span.get("error")
+                if inside and inside is not step:
+                    inside["ms"] -= span.get("ms") or 0
+                elif inside:
+                    step["ms"] -= span.get("ms") or 0  # already counted with the span around it
+            if span.get("why") and (span["why"] != "replay" or "why" not in step):
+                step["why"] = span["why"]
+        for i, k in enumerate(span["kids"]):
+            visit(k, [*at, i], step)
+
+    waited = None
+    for i, span in enumerate(spans):
+        if waited and waited.get("ms") and seconds(span) < seconds(waited) + waited["ms"] / 1000 and here["wait"]:
+            here["wait"].pop()  # it was answered by this very step
+        again = waited is not None
+        visit(span, [i], None)
+        if span["kind"] == "agent":
+            waited = span
+    path = []
+    for step in steps:
+        if path and path[-1]["node"] != step["node"]:
+            path += [{"node": n} for n in between(path[-1]["node"], step["node"]) or []]
+        if step is not steps[-1]:  # an error passes out through the steps around it
+            step.pop("error", None)
+        path.append({k: v for k, v in step.items() if v not in (None, [])} | {"ms": round(max(step["ms"], 0), 2)})
+    return path
+
+
+def scheduled(history: dict[str, list[dict]], listed: set[str], index: dict[int, int]) -> dict[float, list[list]]:
+    """Return the check-ins made at each world time, as [check-in, when it ends], soonest first.
+
+    Only those whose timing the page shows anyway: in `listed`, or a row in
+    `index`. A check-in is made as ``planned`` at the very time of the event
+    that scheduled it, which is what ties the two together.
+
+    Components
+    ----------
+    - how: How does the page know whom an event gave another turn?
+    """
+    out = defaultdict(list)
+    for alias, rows in history.items():
+        timing = [r for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None and r["event"].get("duration") is not None]
+        made = [r["event_state"].get("time") for r in rows if isinstance(r.get("event_state"), dict) and r["event_state"].get("value") == "planned"]
+        if "_check_in_" in alias and timing and made and made[0] is not None and (alias in listed or any(id(r) in index for r in timing)):
+            event = timing[-1]["event"]
+            out[round(float(made[0]), 4)].append([alias, round(float(event["start_time"]) + float(event["duration"]), 4)])
+    return {t: sorted(found, key=lambda f: f[1]) for t, found in out.items()}
 
 
 def _shown(node: dict) -> dict:

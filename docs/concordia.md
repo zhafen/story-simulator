@@ -68,8 +68,10 @@ which turns line breaks into spaces, is not used.
 Whoever notices something gets a turn after their reaction time, and it
 replaces the turn they had. Players, gods and enemies alike; whoever sits out
 is not an entity. If the replaced turn was asked for (`continue: X in 5 s`),
-the new one says so (`instead_of`), so it can be asked for again. A turn asked
-for by somebody else does not push away a reaction that comes sooner.
+the new one says so (`instead_of`), so it can be asked for again. Whoever is
+already reacting to something keeps the sooner time: a stream of things to
+notice would put their turn off for ever. A turn asked for by somebody else
+does not push away a reaction that comes sooner either.
 
 `attention_mask` on a character narrows what gives it a turn: tag prefixes
 separated by spaces, e.g. `speech.whisper contact`, or `none`. No row means

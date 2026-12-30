@@ -455,6 +455,8 @@ class Game:
     def react(self, who: str, event: interrupt_scheduling.Event) -> Turn | None:
         """The turn that noticing `event` gives `who`, after their reaction time, in place of the one they had.
 
+        If they were already reacting to something, the sooner time holds:
+        otherwise one thing after another would put their turn off for ever.
         None, leaving theirs as it is, for a model's character past the cap
         on turns woken by others' talk alone (`character.MAX_GOD_WAKES_PER_ADVANCE`).
 
@@ -471,7 +473,10 @@ class Game:
             return None
         asked = None if had is None else had.instead_of if had.reasons else had.expiry
         self.drop(had)
-        return self.planned(who, event.timestamp, reasons=reasons, speech_only=speech_only, instead_of=asked)
+        turn = self.planned(who, event.timestamp, reasons=reasons, speech_only=speech_only, instead_of=asked)
+        if had and had.reasons and had.expiry <= turn.expiry:
+            turn = dataclasses.replace(turn, start=had.start, expiry=had.expiry)
+        return turn
 
     def talked_out(self, who: str) -> bool:
         """Whether the turns others' talk alone may give are used up, counting those already waiting.

@@ -190,6 +190,22 @@ def test_a_newer_turn_replaces_the_players(tmp_path, monkeypatch):
     assert states["player_check_in_1"] == "interrupted"
 
 
+def test_a_stream_of_talk_does_not_put_a_turn_off(tmp_path, monkeypatch):
+    """Lines that keep coming faster than the player can react leave their turn a reaction time after the first.
+
+    Components
+    ----------
+    - how: Does somebody who keeps noticing things still get to act?
+    """
+    crowd = [f"guest_{i}" for i in range(6)]
+    t = Table(tmp_path, monkeypatch, player=("player", 0.0), **{w: ("person", 2.0 + i) for i, w in enumerate(crowd)})
+    t.write("guest_0_check_in_1:\n    - event: {start_time: 0.0, duration: 1.0}\n    - event_state: {value: planned}\n")
+    t.go()
+    r = t.settle("".join(said(w, 1 + i / 10, "Look!", "player") for i, w in enumerate(crowd)))
+    assert (r["step"], r["event"][:6]) == ("choose", "player")
+    assert DRAWN[0] <= t.now() - 1.0 <= DRAWN[1]
+
+
 def test_a_mask_narrows_what_gives_a_turn(tmp_path, monkeypatch):
     """With a mask of whispers and contacts, a chat line leaves the player's turn where it was; a contact doesn't.
 

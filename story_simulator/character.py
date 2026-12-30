@@ -49,7 +49,7 @@ import re
 from typing import Any
 
 from story_simulator.config import model_driven_characters
-from story_simulator.debug_log import timed
+from story_simulator.debug_log import Span, timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
 from story_simulator.speech import WORDS_PER_S, Spoken, spoken
 
@@ -1026,6 +1026,7 @@ async def choose(
     if chose or who in model_characters(session, registrar):
         writer = write or (lambda text: _write(registrar, text))
         reasons = _call_reasons(registrar, who, alias, now)
+        Span.current().note(why="; ".join(reasons))
         speech_only = _speech_only(registrar, alias, reasons)
         if not reasons or (speech_only and god_speech_wakes(registrar, now) >= MAX_GOD_WAKES_PER_ADVANCE):
             # No call, but what reached it is taken in: it won't wake it again.

@@ -427,8 +427,8 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     if "slate" in alias:
         return slate_layer(plan, fp, z0, h)
     sprite = comps.get("sprite")
-    top = sorted(sprite["palette"].split())[0].split("=")[1] if sprite else STONE[1]
-    return plan.box(fp, z0, h, top, STONE[3])
+    colours = [c.split("=")[1] for c in sorted(sprite["palette"].split())] if sprite else [STONE[1]]
+    return plan.box(fp, z0, h, colours[0], colours[1] if len(colours) == 2 and len(sprite["pixels"]) == 1 else STONE[3])  # a plain box: its top, its side
 
 
 def placed_after(comps: dict, place: dict) -> bool:
@@ -1126,12 +1126,13 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     - how: How is a save turned into one map where every entity can be found?
     """
     world = current_components(save_dir)
-    for f in sorted((save_dir / "world").glob("*.yaml")):  # descriptions are often plain values, not dicts
+    for f in sorted((save_dir / "world").glob("*.yaml")):  # descriptions and parents are often plain values, not dicts
         for alias, rows in (load_yaml(f) or {}).items():
             for row in rows if isinstance(rows, list) else []:
-                if isinstance(row, dict) and "description" in row and alias in world:
-                    d = row["description"]
-                    world[alias]["description"] = d.get("value") if isinstance(d, dict) else d
+                for part in ("description", "parent") if isinstance(row, dict) and alias in world else ():
+                    if part in row:
+                        d = row[part]
+                        world[alias][part] = d.get("value") if isinstance(d, dict) else d
     kept = without_offense(split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)[0])
     now = world_now(kept)
     for a, c in world.items():  # a move under way shows as far as it has got
@@ -1150,7 +1151,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
     ref = reference_time(save_dir)
     # What was cleared away during the replay is still there before that: with its last size, and the time it goes.
-    gone = {a: g for a, c in world.items() if ref is not None and c.get("position") and retired(c) and (g := cleared(kept.get(a, []))) and g[0] > ref}
+    gone = {a: g for a, c in world.items() if c.get("position") and retired(c) and (g := cleared(kept.get(a, []))) and g[0] > (ref or 0)}
     placed = {a: c | {"dimensions": gone[a][1]} if a in gone else c for a, c in world.items()
               if c.get("position") and (a in gone or not retired(c)) and not held(c)}
     fps = {a: footprint(c) for a, c in placed.items()}
@@ -1176,18 +1177,27 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         enc = encounter_since(enc, ref)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
+    pictured = {a: t for a in drawn if a not in bodies and (t := float((placed[a].get("picture") or {}).get("time") or 0)) > (ref or 0)}  # drawn once it was finished
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
     under = lambda a: [fps[b][1] for b in drawn if b != a and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
                        and fps[b][0] <= (fps[a][0] + fps[a][2]) / 2 <= fps[b][2] and fps[b][1] <= (fps[a][1] + fps[a][3]) / 2 <= fps[b][3]]
     order = sorted(drawn, key=lambda a: (not flat(a), -min([fps[a][1], *under(a)]), z0s[a]))  # flat grounds first, then north to south, hung things last
-    scene, movers = [], {}
+    scene, movers, begun = [], {}, []
     for a in order:
         if a in art:
             scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
         else:
             shapes = shape_layer(plan, a, placed[a], tablets)
-            if (a in walked or (placed[a].get("object") or {}).get("type") == "object") and (born := first_placed(kept.get(a, []))):
+            if a in pictured:  # its plain shape until its picture
+                sizes = [r["dimensions"] for r in kept.get(a, []) if "dimensions" in r and float(r["dimensions"].get("time") or 0) < pictured[a]]
+                size = max(sizes, key=lambda d: float(d.get("time") or 0), default=placed[a].get("dimensions"))
+                bare = shape_layer(plan, a, {k: v for k, v in placed[a].items() if k != "picture"} | {"dimensions": size}, tablets)
+                shapes = [d | {"t0": pictured[a]} for d in shapes]
+                begun += [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[a]} for d in bare]
+            elif (whole := placed[a].get("parent")) in pictured:  # its whole's picture shows it from then on
+                shapes = [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[whole]} for d in shapes]
+            elif (born := first_placed(kept.get(a, []))) > (0 if a in walked else ref or 0):
                 shapes = [d | {"t0": born} for d in shapes]  # the page draws it from then on
             track = walks[a] if a in walked else moves(kept.get(a, []), now) if (placed[a].get("object") or {}).get("type") in ("object", "weapon") else []
             if track and (a in walked or small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
@@ -1198,6 +1208,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             if shapes and not enc and not flat(a):  # the ground it stands on, for the page to draw somebody walking behind it first
                 shapes[0] = shapes[0] | {"g": round(plan.Y(float(placed[a]["position"]["y"]) if a in bodies else min([fps[a][1], *under(a)])), 1)}
             scene += shapes
+    level = next((i for i, d in enumerate(scene) if "g" in d), len(scene))
+    scene[level:level] = begun  # what was begun lies on the ground, under all that stands
     items = []
     for a, c in placed.items():
         z0 = float(c["position"].get("z") or 0)
@@ -1224,7 +1236,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             items.append({"id": a, "rect": None, "kind": (c.get("object") or {}).get("type"), **describe(a, c, gods)})
     items.sort(key=lambda i: i["name"])
     used = {t for rs in kept.values() for r in rs for t in r}
-    followed = "player" if "player" in world else min(bodies & placed.keys(), default=None)  # whom the scene keeps in the middle
+    here = bodies & placed.keys() - gone.keys()
+    followed = "player" if "player" in world and ("player" in here or not here) else min(here, default=None)  # whom the scene keeps in the middle
     around = maps(kept, settings(save_dir).get("map"), moves(kept.get(followed, []), now))
     return {**({"maps": around} if around else {}), **{k: settings(save_dir).get(k, v) for k, v in PAGE.items()}, "follow": followed, "w": round(plan.X(east)), "h": round(plan.Y(south)), "ppm": ppm, "scene": scene, "items": items, "pics": plan.pics,
             "movers": movers, "plan": {"west": west, "north": north, "tilt": round(plan.tilt, 4), "k": round(plan.k, 4)}, "encounter": enc,

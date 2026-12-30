@@ -115,6 +115,41 @@ def test_somebody_is_shown_in_the_picture_of_each_moment(tmp_path, monkeypatch):
     assert all(v[1] in data["pics"] for _, views in looks for v in views)
 
 
+HOUSE = """
+house:
+- object: {type: home}
+- position: {x: 6, y: 0, z: 0, time: 2.0}
+- dimensions: {x: 5, y: 4, z: .1, time: 2.0}
+- dimensions: {x: 5, y: 4, z: 4, time: 9.0}
+- picture: {file: docs/images/characters/player.png, front: 15 40 526 950, time: 9.0}
+post:
+- object: {type: timber}
+- parent: house
+- position: {x: 4, y: 0, z: 0, time: 4.0}
+- dimensions: {x: .1, y: .1, z: 3, time: 4.0}
+stack:
+- object: {type: timber}
+- sprite: {palette: "a=#be772b b=#884b2b", pixels: a}
+- position: {x: 12, y: 0, z: 0, time: 3.0}
+- dimensions: {x: 2, y: 1, z: 1, time: 3.0}
+- dimensions: {time: 8.0}
+"""
+
+
+def test_a_house_is_there_from_when_it_was_begun_and_pictured_once_it_was_finished(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), "WORLD", WORLD.rstrip() + HOUSE)
+    _, data = build(tmp_path)
+    when = [(d.get("t0"), d.get("t1")) for d in data["scene"]]
+    assert {(2.0, 9.0), (9.0, None), (4.0, 9.0), (3.0, 8.0)} <= set(when)  # its floor, its picture, a post of it, and the used-up stack
+    assert "#884b2b" in {d.get("f") for d in data["scene"]}  # wooden sides
+
+
+def test_the_view_follows_whoever_is_left_once_the_player_has_gone(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), "WORLD", WORLD.rstrip() + "\n- dimensions: {time: 5.0}\nother:\n- object: {type: person}\n- position: {x: 2, y: 0, z: 0, time: 0.0}\n- dimensions: {x: .5, y: .3, z: 1.8, time: 0.0}\n- sprite: {palette: 'a=#be772b', pixels: a}\n")
+    _, data = build(tmp_path)
+    assert data["follow"] == "other"
+
+
 def test_a_thing_with_a_picture_is_drawn_by_it_as_tall_or_as_wide_as_the_thing():
     plan = Plan(-40, 40, 16, 40)
     thing = {"object": {"type": "shrine"}, "position": {"x": 3, "y": -5, "z": 0}, "picture": {"file": "docs/images/characters/player.png", "front": "15 40 526 950"}}

@@ -7,6 +7,7 @@ Keep them as they are; edit no more than needed.
   with only the moon on the skirt changed, to a leaf in angle brackets.
 - `player_original_with_moon.png`: the same, exactly as ChatGPT drew it.
 - `base.png`: the base body for new characters. By Gemini, made a little thinner by ChatGPT.
+- `montague_shirt_sleeves.png`: Montague at work on their home, coat, waistcoat, bow tie and cuffs off: drawn by Gemini after `montague_silver_chatgpt_1.png`.
 - `montague_plain_trousers.png`: Montague before the striped trousers: `montague_gemini_1.png`, its cuffs shaded the same way.
 - `montague.png`: Montague's look in the formal wear, before the silver hair: `montague_gemini_2.png` with only the white cuffs shaded
   a little, so that they aren't cut away with the paper.

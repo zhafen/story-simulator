@@ -201,6 +201,13 @@ A body with a `picture` row (a drawing in `docs/images/characters/`) is shown fr
 that instead, cut out by `scripts/character_pictures.py`: smooth at any zoom, as
 tall as the body, its feet on its spot (14 px lower beside pixel sprites, which
 stand that way). If the file is missing, its sprite is drawn.
+
+A body shows the side it faces at the slider's time: its front facing south
+(towards you), its back facing north, its left or right side facing west or
+east. Setting off turns it the way it goes, and it stays so once it stops. A
+recorded `facing` (`manifest/builtins.yaml`) turns it where that can't be told:
+seated, turned on the spot, backing away. It holds until the body next sets
+off. Before any of these, or for a view it lacks, it is seen from the front.
 Anything without art is drawn from its position and dimensions: the great
 tablet as a framed slab, each Tower's floors as ledges with parapets, its
 stairs as switchback flights. The Towers themselves are carved spire by spire

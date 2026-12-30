@@ -72,6 +72,7 @@ DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Pat
 INK, GOLD = "#10141f", "#e8c170"
 SPRITE_FEET = 14.0  # px: a pixel sprite is centred on its spot, so its feet are half of its 28 px lower
 SLATE, LEAF = "#4e5a63", "#6a9c5b"  # hung slate; a tree's crown
+WALK = 0.25  # m/s: anything slower is a body shuffling or settling, which turns nobody round
 BODIES = ("god", "player", "enemy", "person", "world soul")  # object types drawn and listed by their sprites
 STONE = ["#ebede9", "#c7cfcc", "#a8b5b2", "#819796", "#577277", "#394a50"]  # Apollo greys, light to dark
 
@@ -124,8 +125,27 @@ def look(alias: str, comps: dict, plan: Plan) -> dict | None:
     return None
 
 
+def feet_off(img: Image.Image) -> float:
+    """How far right of an image's middle its feet are, in its own pixels: the mean of what is drawn in its lowest rows.
+
+    Components
+    ----------
+    - how: How is it found where a figure stands in a view with hair or a hand to one side?
+    - how_parent: scripts.build_world_viewer.turnaround
+    """
+    a = img.convert("RGBA").getchannel("A").point(lambda v: 255 * (v > 60))
+    if not (box := a.getbbox()):
+        return 0.0
+    low = a.crop((0, box[3] - max(1, (box[3] - box[1]) // 25), a.width, box[3]))
+    xs = [i % a.width for i, v in enumerate(low.tobytes()) if v]
+    return sum(xs) / len(xs) + .5 - a.width / 2
+
+
 def turnaround(alias: str, comps: dict, plan: Plan) -> list[list]:
-    """A body's views for its card: [label, image, 1 if shown mirrored]; empty when only its front is known.
+    """A body's views, for its card and for the way it faces: [label, image, 1 if shown mirrored, shift]; empty when only its front is known.
+
+    A label's first word is the way (`facing_view`). The shift, a share of
+    the front view's width, puts a view's feet where the front view's are.
 
     Components
     ----------
@@ -136,10 +156,14 @@ def turnaround(alias: str, comps: dict, plan: Plan) -> list[list]:
         for name, img in drawn.items():
             plan.pics.setdefault(f"pic:{alias}:{name}", webp_uri(img))
         shown = (("front", "front", 0), ("side", "left side (the right side mirrored)", 1), ("side", "right side", 0), ("back", "back", 0))
-        return [[label, f"pic:{alias}:{name}", flip] for name, label, flip in shown if name in drawn]
+        off, wide = {name: feet_off(img) for name, img in drawn.items()}, drawn["front"].width
+        return [[label, f"pic:{alias}:{name}", flip, round((off["front"] - off[name] * (-1 if flip else 1)) / wide, 4)] for name, label, flip in shown if name in drawn]
     sp = comps.get("sprite") or {}
-    return [[k, png_uri(sprite_image({"palette": sp["palette"], "pixels": sp[f]}))]
-            for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)] if sp.get("side") else []
+    if not sp.get("side"):
+        return []
+    sides = {k: sprite_image({"palette": sp["palette"], "pixels": sp[f]}) for f, k in (("pixels", "front"), ("left", "left side"), ("side", "right side"), ("back", "back")) if sp.get(f)}
+    front = sides["front"]
+    return [[k, png_uri(img), 0, round(feet_off(front) - feet_off(img)) / front.width] for k, img in sides.items()]  # by whole pixels
 
 
 def describe(alias: str, comps: dict, gods: set[str] = frozenset()) -> dict:
@@ -307,14 +331,14 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     kind = (comps.get("object") or {}).get("type")
     if kind in BODIES and (drawn := look(alias, comps, plan)) and "feet" in drawn:  # a drawn figure stands on its spot, over a soft shadow
         x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(float(comps["position"]["y"])) + plan.feet, drawn.pop("iw")
-        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
+        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"], "who": alias}]
     if kind not in BODIES and (drawn := look(alias, comps, plan) if "picture" in comps else None):  # a drawn thing fills its ground from its near edge up
         x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(footprint(comps)[1]), drawn["iw"]
         return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"], "thing": 1}]
     if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),
-                 "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height}]
+                 "y": round(plan.Y(float(p["y"])) - sp.height // 2, 1), "iw": sp.width, "ih": sp.height, "who": alias}]
     fp = footprint(comps)
     if small_round(comps):
         w, n, e, s = small_rect(plan, comps)
@@ -553,9 +577,28 @@ def hold_until_teleports(track: list[list[float]], times: list[float]) -> list[l
     held = []
     for point in track:
         if held and any(abs(point[0] - t) < 1e-3 for t in times):
-            held.append([point[0] - 1e-6, *held[-1][1:3], 0.0, 0.0, 0.0])
+            held.append([point[0] - 1e-6, *held[-1][1:-3], 0.0, 0.0, 0.0])
         held.append(point)
     return held
+
+
+def teleports(who: str, history: dict[str, list[dict]]) -> list[float]:
+    """Return when each teleport of `who` was over: the ends of their completed events named `<who>_teleport_<n>`.
+
+    Components
+    ----------
+    - how: How does the viewer know which moves were teleports?
+    - how_parent: scripts.build_world_viewer.hold_until_teleports
+    """
+    out = []
+    for alias, rows in history.items():
+        if "_teleport_" not in alias or not any(r.get("involved_entity") == who for r in rows):
+            continue
+        ev = [r["event"] for r in rows if isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None]
+        states = [r["event_state"] for r in rows if isinstance(r.get("event_state"), dict)]
+        if ev and states and max(states, key=lambda v: float(v.get("time") or 0)).get("value") == "complete":
+            out.append(float(ev[-1]["start_time"]) + float(ev[-1].get("duration") or 0))
+    return out
 
 
 def until(track: list[list[float]], now: float | None) -> list[list[float]]:
@@ -657,9 +700,7 @@ def encounter(save_dir: Path, world: dict, bodies: set[str], items: list[dict], 
             v = vel[max((tv for tv in vel if tv <= t), default=None)] if any(tv <= t for tv in vel) else {}
             track.append([max(t, start), float(pos[t]["x"]), float(pos[t]["y"]),
                           float(v.get("x") or 0), float(v.get("y") or 0), float(v.get("z") or 0)])
-        jumps = [float(world[e]["event"]["start_time"]) + float(world[e]["event"].get("duration") or 0) for e in events
-                 if "_teleport_" in e and a in involved.get(e, []) and (world[e].get("event_state") or {}).get("value") == "complete"]
-        track = hold_until_teleports(track, jumps)
+        track = hold_until_teleports(track, teleports(a, history))
         track = until(track, now)
         if not track:
             continue
@@ -946,14 +987,15 @@ def first_placed(rows: list[dict]) -> float:
     return min((float(r["position"].get("time") or 0) for r in rows if isinstance(r.get("position"), dict)), default=0.0)
 
 
-def moves(rows: list[dict], now: float | None = None) -> list[list]:
+def moves(rows: list[dict], now: float | None = None, jumps: list[float] = ()) -> list[list]:
     """Return an entity's recorded places as [time, x, y, z, vx, vy, vz], in time order, none later than `now`.
 
     The velocity is the one recorded at that same time, else None each. A
     move still under way at `now` ends in a point where the thing is by
     then, so neither its goal nor its arrival is carried; so does one that
     flies on past its last row at the speed recorded there. Rows tied on time
-    keep the export's write order: the later (corrected) one wins.
+    keep the export's write order: the later (corrected) one wins. `jumps`
+    are the ends of teleports, which are no way travelled.
 
     Components
     ----------
@@ -962,7 +1004,7 @@ def moves(rows: list[dict], now: float | None = None) -> list[list]:
     """
     at = lambda kind: {float(r[kind].get("time") or 0): [float(r[kind].get(k) or 0) for k in "xyz"] for r in rows if isinstance(r.get(kind), dict)}
     pos, vel = at("position"), at("velocity")
-    track = [[t, *pos[t], *vel.get(t, [None] * 3)] for t in sorted(pos)]
+    track = hold_until_teleports([[t, *pos[t], *vel.get(t, [None] * 3)] for t in sorted(pos)], jumps)
     if now is None or not track:
         return track
     past = [p for p in track if p[0] <= now + 1e-3]
@@ -1000,6 +1042,53 @@ def place_at(track: list[list], t: float) -> list[float]:
     return out
 
 
+def walk(who: str, history: dict[str, list[dict]], now: float | None) -> list[list]:
+    """Return a body's track (`moves`), evenly and straight between its recorded places, as an encounter's fighters go.
+
+    Components
+    ----------
+    - how: How does the map show somebody on their way outside a fight?
+    - how_parent: scripts.build_world_viewer.moves
+    """
+    return moves([r for r in history.get(who, []) if "velocity" not in r], now, teleports(who, history))
+
+
+def facing_view(x: float, y: float) -> str:
+    """Return which view shows somebody facing x metres east and y metres north: front (south), back (north), left (west) or right (east).
+
+    Components
+    ----------
+    - how: How does a direction on the ground become one of four views?
+    - how_parent: scripts.build_world_viewer.turns
+    """
+    return ("right" if x > 0 else "left") if abs(x) >= abs(y) else "back" if y > 0 else "front"
+
+
+def turns(track: list[list], rows: list[dict], now: float | None = None, ref: float | None = None) -> list[list]:
+    """Return which view of a body shows from when on, as [time, view (`facing_view`)], in time order; before the first it is the front.
+
+    Setting off somewhere turns a body that way, and it stays so after it
+    stops. A recorded `facing` turns it from its own time on, until it next
+    sets off, or, recorded as it sets off, all the way (somebody backing
+    away). None is later than `now`, and what held at `ref` counts from then.
+
+    Components
+    ----------
+    - how: How is it decided which way somebody is seen to face at each moment?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    out = [[a[0], facing_view(b[1] - a[1], b[2] - a[2])] for a, b in zip(track, track[1:])
+           if b[0] - a[0] > 1e-3 and math.hypot(b[1] - a[1], b[2] - a[2]) >= WALK * (b[0] - a[0])]
+    for f in (r["facing"] for r in rows if isinstance(r.get("facing"), dict)):
+        t, x, y = (float(f.get(k) or 0) for k in ("time", "x", "y"))
+        if (x or y) and (now is None or t <= now + 1e-3):
+            out.append([t, facing_view(x, y)])
+    out = [list(r) for r in sorted(dict(out).items())]  # at one time the recorded one, put in last, wins
+    if ref is not None:
+        out = [[ref, v] for t, v in out if t <= ref][-1:] + [r for r in out if r[0] > ref]
+    return [r for k, r in enumerate(out) if k == 0 or r[1] != out[k - 1][1]]
+
+
 def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Path | None, ppm: int, angle: float) -> dict:
     """Return the whole map (drawables in drawing order, every entity's tappable rectangle and description) and the timeline.
 
@@ -1024,13 +1113,15 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         ahead = now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3
         flying = c.get("position") and any(float((c.get("velocity") or {}).get(k) or 0) for k in "xyz") and (c.get("object") or {}).get("type") == "object"
         if ahead or flying:
-            if track := moves(kept.get(a, []), now):
+            if track := walk(a, kept, now) if (c.get("object") or {}).get("type") in BODIES else moves(kept.get(a, []), now):
                 c["position"] = dict(zip(("time", "x", "y", "z"), track[-1][:4]))
             else:
                 del c["position"]
     tablets = layout(tower_data(tower_page)) if tower_page else {}
     gods = {a for a, c in world.items() if (c.get("object") or {}).get("type") == "god"}
     bodies = {a for a, c in world.items() if (c.get("object") or {}).get("type") in BODIES}
+    walks = {a: walk(a, kept, now) for a in bodies}
+    walked = {a for a, track in walks.items() if any(p[1:4] != q[1:4] for p, q in zip(track, track[1:]))}
     held = lambda c: bool((c.get("equipment") or {}).get("equipped_to"))  # it is with whoever holds it, not where it was picked up
     ref = reference_time(save_dir)
     # What was cleared away during the replay is still there before that: with its last size, and the time it goes.
@@ -1051,8 +1142,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         w, s, e, n = fps[p]
         for a, f in fps.items():
             if a != p and a not in art and w <= (f[0] + f[2]) / 2 <= e and s <= (f[1] + f[3]) / 2 <= n:
-                if a not in bodies and placed_after(placed[a], placed[p]):
-                    continue  # put there after the place was drawn, so not in its art: drawn from its shape
+                if a in walked or (a not in bodies and placed_after(placed[a], placed[p])):
+                    continue  # it comes and goes, or was put there after the place was drawn, so isn't in its art: drawn by itself
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0, plan)
@@ -1071,14 +1162,16 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
         else:
             shapes = shape_layer(plan, a, placed[a], tablets)
-            if (placed[a].get("object") or {}).get("type") == "object" and (born := first_placed(kept.get(a, []))):
+            if (a in walked or (placed[a].get("object") or {}).get("type") == "object") and (born := first_placed(kept.get(a, []))):
                 shapes = [d | {"t0": born} for d in shapes]  # the page draws it from then on
-            track = moves(kept.get(a, []), now) if (placed[a].get("object") or {}).get("type") in ("object", "weapon") else []
-            if track and (small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
+            track = walks[a] if a in walked else moves(kept.get(a, []), now) if (placed[a].get("object") or {}).get("type") in ("object", "weapon") else []
+            if track and (a in walked or small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
                 shapes = [d | {"m": a} for d in shapes]  # the page moves it with the slider
                 movers[a] = [on_map(plan, p) for p in track]
             if a in gone:
                 shapes = [d | {"t1": gone[a][0]} for d in shapes]  # and until then
+            if shapes and not enc and not flat(a):  # the ground it stands on, for the page to draw somebody walking behind it first
+                shapes[0] = shapes[0] | {"g": round(plan.Y(float(placed[a]["position"]["y"]) if a in bodies else min([fps[a][1], *under(a)])), 1)}
             scene += shapes
     items = []
     for a, c in placed.items():
@@ -1096,6 +1189,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 "pos": [float(c["position"]["x"]), float(c["position"]["y"])], **describe(a, c, gods), **({"gone": gone[a][0]} if a in gone else {})}
         if a in bodies and (sides := turnaround(a, c, plan)):  # shown in its card
             item["views"] = sides
+            if ways := turns(walks[a], kept.get(a, []), now, ref):
+                item["turns"] = ways  # which of them the map shows, from when on
         items.append(item)
     for a, c in world.items():  # things with no place on the map can still be found and read
         if a not in placed and (c.get("object") or {}).get("type") not in (None, "event", "player"):

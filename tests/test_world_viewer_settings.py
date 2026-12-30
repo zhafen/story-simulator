@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_world_viewer import PAGE, Plan, settings, shape_layer, write_viewer  # noqa: E402
+from build_world_viewer import PAGE, Plan, settings, shape_layer, turns, walk, write_viewer  # noqa: E402
 from character_pictures import cut_out, picture_views  # noqa: E402
 
 WORLD = """
@@ -149,3 +149,69 @@ def test_the_saved_pictures_have_their_views():
         for who in ("player", "settler"):
             drawn = picture_views({"picture": next(r["picture"] for r in rows[who] if "picture" in r)})
             assert set(drawn) == {"front", "side", "back"} and all(abs(v.height - 512) < 12 for v in drawn.values())
+
+
+def test_a_body_turns_the_way_it_goes_and_a_recorded_facing_turns_it_where_it_stands():
+    track = [[0.0, 0, 0], [1.0, 0, 0], [2.0, 3, 1], [5.0, 3, 1], [6.0, 3, 4], [7.0, 0, 4], [8.0, 0, 0], [12.0, .1, 0]]
+    assert turns(track, []) == [[1.0, "right"], [5.0, "back"], [6.0, "left"], [7.0, "front"]]  # and no shuffle turns it
+    faces = [{"facing": {"time": t, "x": x, "y": y}} for t, x, y in ((3.0, 0, -1), (6.0, 1, 0), (9.0, 0, 2))]
+    assert turns(track, faces) == [[1.0, "right"], [3.0, "front"], [5.0, "back"], [6.0, "right"], [7.0, "front"], [9.0, "back"]]  # backs away from 6 to 7
+    assert turns(track, faces, now=8.0)[-1] == [7.0, "front"]
+    assert turns(track, faces, ref=4.0)[:2] == [[4.0, "front"], [5.0, "back"]]
+
+
+def test_a_teleport_turns_nobody():
+    row = lambda t, x: {"position": {"time": t, "x": x, "y": 0, "z": 1}}
+    history = {"ann": [row(0.0, 0), row(5.0, 9)], "ann_teleport_1": [{"event": {"start_time": 4.0, "duration": 1.0}}, {"involved_entity": "ann"}, {"event_state": {"time": 5.0, "value": "complete"}}]}
+    assert turns(walk("ann", history, None), []) == []
+    del history["ann_teleport_1"]
+    assert turns(walk("ann", history, None), []) == [[0.0, "right"]]
+
+
+@pytest.mark.parametrize("figure", ["picture", "sprite"])
+def test_somebody_walking_is_drawn_from_their_side_at_that_time_on_the_same_feet(tmp_path, monkeypatch, figure):
+    sides = "- sprite: {palette: 'a=#111111 b=#222222', pixels: 'aaaa .aa.', side: 'bb.. bb..', left: '..bb ..bb'}\n"
+    steps = "- position: {x: 4, y: 0, z: 1.0, time: 3.0}\n- position: {x: 4, y: 0, z: 1.0, time: 5.0}\n- facing: {x: 0, y: 1, time: 5.0}\n"
+    monkeypatch.setitem(globals(), "WORLD", WORLD + (PICTURE.lstrip() if figure == "picture" else sides) + steps)
+    page, data = build(tmp_path)
+    ground, body = data["scene"]
+    who = next(i for i in data["items"] if i["id"] == "walker")
+    assert body["who"] == body["m"] == "walker" and [p[0] for p in data["movers"]["walker"]] == [0.0, 3.0, 5.0]
+    assert who["turns"] == [[0.0, "right"], [5.0, "back"]]
+    views = {v[0].split()[0]: v for v in who["views"]}
+    if figure == "sprite":
+        assert "back" not in views  # so the page keeps to the front
+        assert (views["right"][3], views["left"][3]) == (.25, -.25)  # a pixel over, to stand where the front does
+        assert page.count(views["right"][1]) == 1
+    else:
+        assert views["left"][1] == views["right"][1] and (views["left"][2], views["right"][2]) == (1, 0)
+        assert page.count(data["pics"]["pic:walker:side"]) == 1
+
+
+def test_somebody_walking_behind_something_that_stands_is_drawn_before_it(tmp_path, monkeypatch):
+    """The page draws a moving body once it reaches anything standing further south (`g`)."""
+    monkeypatch.setitem(globals(), "WORLD", WORLD + "- position: {x: 4, y: 0, z: 1.0, time: 3.0}\n" +
+                        "wall:\n- object: {type: wall}\n- position: {x: 2, y: -2, z: 0, time: 0.0}\n- dimensions: {x: 2, y: 1, z: 2, time: 0.0}\n")
+    page, data = build(tmp_path)
+    grounds = [d["g"] for d in data["scene"] if "g" in d and "m" not in d]
+    assert len(grounds) == 1 and grounds[0] > data["movers"]["walker"][0][3]
+    assert "d.g>moving[0].g" in page
+
+
+@pytest.mark.slow
+def test_a_recorded_facing_keeps_its_history_and_moves_nothing(tmp_path):
+    from unittest.mock import MagicMock
+
+    from emc2p.registrar import Registrar
+    from story_simulator import core
+
+    registrar, session = Registrar(), MagicMock()
+    registrar.update(input_dirs=[str(ROOT / "manifest")])
+    core.registrar_sessions.set_registrar(session, registrar, export_dir=tmp_path)
+    write = lambda text: core.registrar_sessions.update_registry(session, text)
+    write("ann:\n- object: {type: person}\n- position: {x: 1, y: 2, z: 1, time: 0.0}\n- facing: {x: 0, y: 1, time: 1.0}\n")
+    write("ann:\n- facing: {x: 1, y: 0, time: 2.0}\n")
+    rows = lambda part: [r for f in (tmp_path / part).glob("*.yaml") for r in yaml.safe_load(f.read_text())["ann"]]
+    ways = lambda part: [(r["facing"]["x"], r["facing"]["y"]) for r in rows(part) if "facing" in r]
+    assert ways("world") == [(1, 0)] and sorted(ways("world_history")) == [(0, 1), (1, 0)]
+    assert len([r for r in rows("world_history") if "position" in r]) == 1

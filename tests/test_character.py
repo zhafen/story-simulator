@@ -1117,39 +1117,8 @@ def test_persona_card_shows_every_quirk(registrar):
         assert field in quirk
 
 
-def test_a_line_wakes_only_the_one_it_is_meant_for(registrar):
-    """Named, or the other side of the speaker's exchange or fight; everybody still hears it.
-
-    Components
-    ----------
-    - how_parent: story_sim_judgment_tests
-    """
-    def woken(*after):
-        """Who each of the player's lines from `after` on wakes."""
-        found = {}
-        for who in ("owzek", "anhes", "instes"):
-            for row in character._waking_speech(registrar, who, character._positions(registrar)):
-                if row["alias"] in ("player", "anhes") and row["at"] >= after[0]:
-                    found.setdefault(row["at"], set()).add(who)
-        return found
-
-    _say(registrar, "player", 300.0, "Instes, I will start here.")
-    _say(registrar, "anhes", 300.5, "The player has taken their mark.")
-    _say(registrar, "player", 301.0, "Confirmed.")
-    _say(registrar, "anhes", 302.0, "Player, may I watch?")
-    _say(registrar, "player", 303.0, "Yes.")
-    assert woken(300.0) == {300.0: {"instes"}, 300.5: {"owzek", "instes"}, 301.0: {"instes"}, 303.0: {"anhes"}}
-    assert "Confirmed." in character.perception(registrar, "owzek", "owzek_check_in_1", 302.5)
-    assert not any("player" in found for found in character.news(registrar, "owzek", 303.5, first=False) if "said" in found)
-
-    registrar.update(yaml_strings={SOURCE_KEY: "owzek:\n    - collision: {time: 304.0, other: player, body_part: arm}\n"})
-    _say(registrar, "player", 305.0, "Ready.")
-    _say(registrar, "player", 306.0, "Everyone, look.")
-    assert woken(304.0) == {305.0: {"owzek"}, 306.0: {"owzek", "anhes", "instes"}}
-
-
-def test_a_line_naming_nobody_reaches_everyone_the_speaker_fights_or_all_who_hear_it(registrar):
-    """Both of two opponents are meant; a partner out of hearing leaves a line for whoever does hear it.
+def test_a_line_wakes_everyone_who_hears_it_and_a_whisper_only_its_recipient(registrar):
+    """Whoever a line names, each hearer may choose to react; nobody out of earshot or outside a whisper does.
 
     Components
     ----------
@@ -1158,16 +1127,13 @@ def test_a_line_naming_nobody_reaches_everyone_the_speaker_fights_or_all_who_hea
     def woken(t):
         """Who the player's line at `t` wakes."""
         positions = character._positions(registrar)
-        return {w for w in ("owzek", "anhes", "instes") if any(r["at"] == t for r in character._waking_speech(registrar, w, positions))}
+        return {w for w in ("owzek", "anhes", "dolris", "instes") if any(r["at"] == t for r in character._waking_speech(registrar, w, positions))}
 
+    _say(registrar, "player", 300.0, "Instes, I will start here.")
+    _say(registrar, "player", 301.0, "Confirmed.")
     registrar.update(yaml_strings={SOURCE_KEY: """
-owzek:
-    - collision: {time: 304.0, other: player}
 player:
-    - collision: {time: 304.5, other: anhes}
+    - speech: {start_time: 302.0, text: "Instes, a word.", heard_by: instes, type: whisper}
 """})
-    _say(registrar, "player", 305.0, "Ready.")
-    assert woken(305.0) == {"owzek", "anhes"}
-    _say(registrar, "player", 306.0, "Dolris, come.")  # 30 m off
-    _say(registrar, "player", 307.0, "Now then.")
-    assert woken(306.0) == set() and woken(307.0) == {"owzek", "anhes", "instes"}
+    everyone = {"owzek", "anhes", "instes"}  # dolris is 30 m off
+    assert woken(300.0) == everyone and woken(301.0) == everyone and woken(302.0) == {"instes"}

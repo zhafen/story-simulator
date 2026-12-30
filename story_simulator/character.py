@@ -436,8 +436,8 @@ def _calls_for(row: dict, types: dict) -> bool:
 def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, Spoken]] | None = None) -> list[dict]:
     """The speech rows from others `who` hears that wake it (are news).
 
-    Only a line meant for `who` can (`_addressed`); one meant for somebody
-    else is still heard, and is in what `who` perceives next time.
+    Any line `who` hears can, whoever it names: who answers is each one's own
+    choice, and only a whisper is private (`_hears`).
     A line does not wake `who` in an exchange it has already answered:
     when `who` has spoken, in the same thread (or, unthreaded, to the
     same speaker), since the last line there that woke it and before
@@ -467,14 +467,14 @@ def _waking_speech(registrar, who: str, positions: dict, said: list[tuple[dict, 
     woken_by: dict[str, float] = {}  # speaker -> their last line that woke `who`
     named = _name_in(who)
     waking = []
-    for (t, row), meant_for in zip(timed, _addressed(registrar, timed, types, positions)):
+    for t, row in timed:
         if row["alias"] == who:
             # Unthreaded with no heard_by: it answers whoever was near, so any speaker.
             listeners = [a for a in str(row.get("heard_by") or "").split() if a != who] or ["*"]
             for key in {exchange(row, a) for a in listeners}:
                 spoke.setdefault(key, []).append(t)
             continue
-        if not _hears(row, who, positions) or (meant_for is not None and who not in meant_for):
+        if not _hears(row, who, positions):
             continue
         key = exchange(row, row["alias"])
         mine = spoke.get(key, []) + ([] if row.get("thread") else spoke.get(("speaker", "*"), []))

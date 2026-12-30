@@ -332,10 +332,22 @@ player:
 - character_energy:
     binding: 1500.0
     store: 600.0
+player_check_in_1:
+- object:
+    type: event
+- description:
+    time: 0.0
+    value: 'player''s check-in 1: player takes in the surroundings and may act.'
+- event_state:
+    time: 0.0
+    value: planned
+- involved_entity: player
 settler:
 - object:
     type: person
-- played_by: nobody
+- played_by:
+    time: 0.0
+    value: model
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
@@ -594,6 +606,24 @@ settler:
 - character_energy:
     binding: 1500.0
     store: 600.0
+settler_check_in_1:
+- object:
+    type: event
+- description:
+    time: 0.0
+    value: 'settler''s check-in 1: settler takes in the surroundings and may act.
+      They stand on bare, level, earth-coloured ground by a shoreline; the sea lies
+      8 m to the north. The player stands 1.5 m to the east. To the south, a few steps
+      off, stand four things: a chest-high oak post with a short brass chain hanging
+      from it (south-west); a knee-high flat grey-green rock with a smooth shallow
+      bowl in its top; a free-standing doorway of pale wood, 2 m tall, open right
+      through, with a knocking stick on a cord; and a ring of low flat-topped stones
+      with a long gold thread lying at its centre (south-east). Nothing else is built
+      here.'
+- event_state:
+    time: 0.0
+    value: planned
+- involved_entity: settler
 shore:
 - object:
     type: world

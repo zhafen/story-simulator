@@ -417,6 +417,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 6.6667
+    heard_by: owzek dolris instes world_soul
+    start_time: 1358.8427
+    text: Gladly, Montague. They're in front of you now, all four, made to your size.
+      If a seam pulls anywhere, tell me and I'll fix it.
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     heard_by: owzek dolris instes world_soul
     start_time: 1347.5409
@@ -456,13 +464,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 3.1111
-    heard_by: player owzek anhes dolris instes
-    start_time: 908.7037
-    text: I'm glad you told us. What are you hoping to find up there?
-    thread: main
-    type: chat
-- speech:
     duration: 5.1111
     heard_by: player world_soul owzek dolris instes
     start_time: 1069.7584
@@ -476,6 +477,13 @@ anhes:
     start_time: 923.428
     text: 'I''ll help, gladly. Let me look after ''healthy'': clean water, good soil,
       and nobody falling ill alone.'
+    thread: main
+    type: chat
+- speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7037
+    text: I'm glad you told us. What are you hoping to find up there?
     thread: main
     type: chat
 - speech:
@@ -520,6 +528,14 @@ anhes:
     heard_by: player world_soul owzek dolris instes
     start_time: 1122.1456
     text: I was ready to wave a second time, just in case.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.2222
+    heard_by: owzek dolris instes world_soul
+    start_time: 1369.8495
+    text: You're very welcome, Montague. That's the first thing anyone has asked me
+      to make, and I enjoyed it. Wear it well.
     thread: main
     type: chat
 - speech:
@@ -5656,6 +5672,72 @@ anhes_check_in_206:
 - check_in_attention:
     wake: true
     why: player said something
+anhes_check_in_207:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1876
+    start_time: 1358.6551000000002
+- outcome:
+    progress: complete
+    value: 'World 1358.8 s: Anhes draws a length of gold thread out from the loop
+      on his wrist and pulls it tight between his hands; down in Shore, the clothes
+      Montague asked for appear in front of them.'
+- event_state:
+    time: 1358.8427000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I draw a length of gold thread out from the loop on my wrist and pull
+      it tight between my hands. Down at the ring, in front of Montague, the clothes
+      appear, folded in a neat stack in Montague''s size: a midnight-blue velvet tailcoat,
+      a cream silk waistcoat, a white bow tie, and a pair of cuffs with gold links.
+      \"Gladly, Montague. They''re in front of you now, all four, made to your size.
+      If a seam pulls anywhere, tell me and I''ll fix it.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:48:39.980553+00:00'
+    time: 1358.8427000000001
+- description:
+    time: 1347.5409
+    value: 'anhes''s check-in 207: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: anhes_ring_below said something
+    woken_by_speech: true
+anhes_check_in_208:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1855
+    start_time: 1369.664
+- outcome:
+    progress: complete
+    value: 'World 1369.8 s: Anhes lets the thread go slack and winds it back round
+      his wrist, sitting a little taller in his chair.'
+- event_state:
+    time: 1369.8495
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I let the thread go slack and wind it back round my wrist, sitting
+      a little taller in my chair. \"You''re very welcome, Montague. That''s the first
+      thing anyone has asked me to make, and I enjoyed it. Wear it well.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:50:02.275205+00:00'
+    time: 1369.8495
+- description:
+    time: 1358.8427000000001
+    value: 'anhes''s check-in 208: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: anhes_ring_below said something
+    woken_by_speech: true
 anhes_check_in_21:
 - object:
     type: event
@@ -9919,6 +10001,29 @@ anhes_reads_open_slate:
 - involved_entity: council_slate_wall
 - involved_entity: world_soul
 - involved_entity: sparring_bout
+anhes_ring_below:
+- object:
+    type: shrine
+- description:
+    time: 1358.8427000000001
+    value: What Anhes hears from the settler, down in his ring of stones in Shore.
+- speech:
+    duration: 11.1111
+    heard_by: anhes world_soul
+    start_time: 1347.544
+    text: Anhes! An honour. I am Montague, and I come to you in a dreadful plain shirt.
+      I dream of a midnight-blue velvet tailcoat, a cream silk waistcoat, a white
+      bow tie, and cuffs with gold links. Could you help me?
+    thread: main
+    type: chat
+- speech:
+    duration: 4.0
+    heard_by: anhes world_soul
+    start_time: 1365.664
+    text: Oh, it's real! Anhes, thank you, it's magnificent! Peach Tea, touch this,
+      touch it!
+    thread: main
+    type: chat
 anhes_room:
 - object:
     type: place
@@ -10467,13 +10572,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    heard_by: player world_soul owzek anhes instes
-    start_time: 1093.1465
-    text: I don't know either, sorry. At least there's still bread.
-    thread: main
-    type: chat
-- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -10487,6 +10585,13 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    heard_by: player world_soul owzek anhes instes
+    start_time: 1093.1465
+    text: I don't know either, sorry. At least there's still bread.
     thread: main
     type: chat
 - speech:
@@ -38179,6 +38284,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 7.5556
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 938.1916
+    text: Instes, it'd be wonderful for you to come along, but not this time, not
+      yet. Definitely want to let you up there later on, though.
+    thread: main
+    type: chat
+- speech:
     duration: 17.3333
     heard_by: world_soul owzek anhes dolris instes
     start_time: 978.7582
@@ -38186,14 +38299,6 @@ player:
       And so what I'm going to need your help doing is actually creating things. You
       see, the settler and I will have limited abilities. We will rely on you for
       everything that we ask for that goes beyond our original capabilities.
-    thread: main
-    type: chat
-- speech:
-    duration: 7.5556
-    heard_by: world_soul owzek anhes dolris instes
-    start_time: 938.1916
-    text: Instes, it'd be wonderful for you to come along, but not this time, not
-      yet. Definitely want to let you up there later on, though.
     thread: main
     type: chat
 - speech:
@@ -46388,6 +46493,7 @@ simulation_clock:
 - world_clock: 758.7507999999999
 - world_clock: 1122.3064
 - world_clock: 1041.7318
+- world_clock: 1358.8427000000001
 - world_clock: 1089.9514
 - world_clock: 731.4031
 - world_clock: 746.6896
@@ -46436,6 +46542,7 @@ simulation_clock:
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
 - world_clock: 1107.2478
+- world_clock: 1369.8495
 - world_clock: 896.7603
 - world_clock: 923.428
 - world_clock: 1106.6149
@@ -46443,8 +46550,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1347.5409
-    value: '{"through": 3584, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1369.8495
+    value: '{"through": 3594, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

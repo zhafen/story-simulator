@@ -1,6 +1,27 @@
+anhes_answers_the_knot:
+- object:
+    type: event
+- event:
+    duration: 5.5
+    start_time: 203.42
+- description:
+    time: 203.42
+    value: The voice of Anhes, the god whose shrine this is, comes from the gold thread
+      at the centre of the ring. He hears what is said in the ring.
+- event_state:
+    time: 203.1965
+    value: complete
 anhes_ring:
 - object:
     type: shrine
+- speech:
+    duration: 5.1111
+    heard_by: player settler world_soul
+    start_time: 203.42
+    text: I felt the knot. This is Anhes, and I'm glad to meet you, settler. What
+      can I do for you both?
+    thread: main
+    type: chat
 - description: 'Anhes''s shrine: a ring of low, flat-topped stones, wide enough for
     two people to sit inside, open on the south, with a long gold thread lying loose
     at its centre. Sit down, tie a knot in the thread, and ask Anhes while tying.
@@ -223,6 +244,13 @@ player:
     heard_by: settler world_soul
     start_time: 67.0392
     text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    heard_by: settler world_soul
+    start_time: 196.1965
+    text: Okay, here we go then.
     thread: main
     type: chat
 - speech:
@@ -1342,22 +1370,57 @@ player_check_in_23:
 - event:
     duration: 0.1974
     start_time: 196.0
+- outcome:
+    progress: complete
+    value: 'World 196.2 s: the player gathers up the gold thread, ties a slip knot
+      in it and waits.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T04:35:45.835415+00:00'
     time: 196.1974
+- pending_resolution:
+    answers: '["I say, \"Okay, here we go then.\" I gather the thread in my hand and
+      tie a slip knot. And wait."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:38:04.882390+00:00'
+    time: 196.1974
+- event_state:
+    time: 196.0
+    value: planned
 - object:
     type: event
 - description:
     time: 196.0
     value: 'player''s check-in 23: player takes in the surroundings and may act.'
 - event_state:
-    time: 196.0
+    time: 196.1974
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+player_check_in_24:
+- event:
+    duration: 0.2195
+    start_time: 208.53109999999998
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:40:52.901647+00:00'
+    time: 208.7506
+- object:
+    type: event
+- description:
+    time: 203.4117
+    value: 'player''s check-in 24: player takes in the surroundings and may act.'
+- event_state:
+    time: 203.4117
     value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 player_check_in_3:
 - event:
     duration: 0.1698
@@ -1755,6 +1818,33 @@ player_takes_half:
     value: complete
 - event_state:
     time: 110.2527
+    value: complete
+- involved_entity: player
+- involved_entity: settler
+player_ties_the_knot:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 203.2 s: the slip knot is tied. Up in Allsides, Anhes feels it,
+      and his voice comes from the thread at the centre of the ring.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:38:54.521924+00:00'
+    time: 203.1965
+- event:
+    duration: 7.0
+    start_time: 196.1965
+- event_state:
+    time: 196.1974
+    value: planned
+- description:
+    time: 196.1965
+    value: The player gathers the long gold thread into their hand and ties a slip
+      knot in it.
+- event_state:
+    time: 203.1965
     value: complete
 - involved_entity: player
 - involved_entity: settler
@@ -2786,13 +2876,22 @@ settler_check_in_15:
 - event:
     duration: 4.9
     start_time: 73.5048
+- event:
+    duration: 0.2096
+    start_time: 197.5298
 - outcome:
     progress: complete
     value: 'World 78.4 s: the settler says what they would like to wear, sketching
       each piece on their own body, then stands with their arms held out.'
+- outcome:
+    progress: complete
+    value: 'World 197.74 s: the settler watches the knot being tied.'
 - event_state:
     time: 75.3706
     value: planned
+- event_state:
+    time: 78.40480000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -2805,16 +2904,32 @@ settler_check_in_15:
     is_checkpoint: false
     saved_at: '2026-12-30T03:51:44.266138+00:00'
     time: 78.40480000000001
+- pending_resolution:
+    answers: '["I dust off my palms over my own lap, fold my hands and sit up even
+      straighter. I lean a little toward the player, eyes wide and fixed on the slip
+      knot in the gold thread, and keep quiet and still."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:38:29.916165+00:00'
+    time: 197.7394
 - description:
     time: 75.3706
     value: 'settler''s check-in 15: settler takes in the surroundings and may act.'
+- description:
+    time: 196.1974
+    value: 'settler''s check-in 15: settler takes in the surroundings and may act.'
 - event_state:
-    time: 78.40480000000001
+    time: 196.1974
+    value: planned
+- event_state:
+    time: 197.7394
     value: complete
 - involved_entity: settler
 - check_in_attention:
     arrival: true
     wake: true
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_16:
 - check_in_attention:
     chose: true
@@ -2822,6 +2937,13 @@ settler_check_in_16:
 - event:
     duration: 0.2152
     start_time: 86.01070000000001
+- event:
+    duration: 0.2152
+    start_time: 203.1965
+- outcome:
+    progress: complete
+    value: 'World 203.41 s: the settler sits and waits, their eyes moving from the
+      knot up to the air above the ring and back again.'
 - outcome:
     progress: complete
     value: The settler will take the bread once the player has said their piece, tear
@@ -2829,6 +2951,9 @@ settler_check_in_16:
 - event_state:
     time: 86.01070000000001
     value: planned
+- event_state:
+    time: 86.22590000000001
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -2838,20 +2963,38 @@ settler_check_in_16:
     is_checkpoint: false
     saved_at: '2026-12-30T03:52:46.237533+00:00'
     time: 86.22590000000001
+- pending_resolution:
+    answers: '["I stay seated beside the player with my hands folded, and wait, my
+      eyes moving from the knot up to the air above the ring and back again."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:40:42.570044+00:00'
+    time: 203.4117
 - description:
     time: 86.01070000000001
     value: 'settler''s check-in 16: settler takes in the surroundings and may act.'
+- description:
+    time: 203.1965
+    value: 'settler''s check-in 16: settler takes in the surroundings and may act.'
 - event_state:
-    time: 86.22590000000001
+    time: 203.1965
+    value: planned
+- event_state:
+    time: 203.4117
     value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player said something
+- check_in_attention:
+    wake: true
+    why: player_ties_the_knot ended
 settler_check_in_17:
 - check_in_attention:
     chose: true
     speech_only: false
+- event:
+    duration: 0.2248
+    start_time: 208.53109999999998
 - event:
     duration: 0.2248
     start_time: 96.733
@@ -2875,13 +3018,23 @@ settler_check_in_17:
 - description:
     time: 96.733
     value: 'settler''s check-in 17: settler takes in the surroundings and may act.'
+- description:
+    time: 208.7506
+    value: 'settler''s check-in 17: settler takes in the surroundings and may act.'
 - event_state:
     time: 96.9578
     value: complete
+- event_state:
+    time: 208.7506
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: settler_shares_the_bread ended
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_2:
 - check_in_attention:
     chose: true
@@ -3731,6 +3884,20 @@ settler_walks_over:
     time: 5.7099
     value: interrupted
 - involved_entity: settler
+settler_watches_the_knot:
+- object:
+    type: event
+- event:
+    duration: 5.4
+    start_time: 197.739
+- description:
+    time: 197.739
+    value: The settler dusts off their palms over their own lap, folds their hands
+      and sits up even straighter, leaning a little toward the player, eyes wide and
+      fixed on the slip knot in the gold thread, quiet and still.
+- event_state:
+    time: 197.7394
+    value: complete
 settler_waves_back:
 - object:
     type: event
@@ -4199,6 +4366,18 @@ simulation_clock:
     time: 96.96340000000001
     value: '{"through": 177, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 69.4603
+    value: '{"through": 179, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 110.2527
+    value: '{"through": 183, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 111.2527
+    value: '{"through": 191, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 157.76940000000002
 - world_clock: 96.9578
@@ -4208,6 +4387,7 @@ simulation_clock:
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 208.7506
 - world_clock: 122.55180000000001
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
@@ -4233,12 +4413,14 @@ simulation_clock:
 - world_clock: 17.7527
 - world_clock: 150.493
 - world_clock: 73.31660000000001
+- world_clock: 197.7394
 - world_clock: 196.0
 - world_clock: 5.7099
 - world_clock: 49.6543
 - world_clock: 144.5
 - world_clock: 69.2715
 - world_clock: 10.840000000000002
+- world_clock: 203.4117
 - world_clock: 8.7299
 - world_clock: 139.5636
 - world_clock: 196.1974
@@ -4247,6 +4429,7 @@ simulation_clock:
 - world_clock: 69.4603
 - world_clock: 13.580000000000002
 - world_clock: 71.63770000000001
+- world_clock: 203.1965
 - world_clock: 111.2527
 - world_clock: 86.01070000000001
 - world_clock: 159.7645
@@ -4266,18 +4449,6 @@ simulation_clock:
 - world_clock: 96.96340000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 69.4603
-    value: '{"through": 179, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 110.2527
-    value: '{"through": 183, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 111.2527
-    value: '{"through": 191, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 111.43010000000001
     value: '{"through": 193, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -4361,6 +4532,24 @@ simulation_clock:
 - turn_state:
     time: 196.1974
     value: '{"through": 251, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 197.7394
+    value: '{"through": 256, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 203.1965
+    value: '{"through": 259, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 203.4117
+    value: '{"through": 261, "queue": [{"timestamp": "208.53109999999998", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 208.7506
+    value: '{"through": 264, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:
@@ -4579,6 +4768,21 @@ world_soul:
       "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
       Anhes?"'
     time: 137.385
+- narration:
+    text: '"Okay, here we go then."
+
+
+      You gather the gold thread into your hand and tie a slip knot in it. Montague
+      dusts off their palms, folds their hands and sits up even straighter, leaning
+      a little toward you, eyes wide and fixed on the knot. They keep quiet and still.
+
+
+      The knot closes. You wait.
+
+
+      A voice comes from the thread. "I felt the knot. This is Anhes, and I''m glad
+      to meet you, settler. What can I do for you both?"'
+    time: 208.7507
 - narration:
     revision: 1.0
     text: 'You facepalm, not at the clothes or the excitement over them, but at that

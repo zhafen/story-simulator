@@ -359,21 +359,21 @@ player:
 player_arrives_in_shore:
 - object:
     type: event
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    time: 1.0
 - outcome:
     progress: complete
     value: 'World 1.0 s: the player has stepped out of Instes''s doorway and stands
       just in front of it with a slice of dark bread in hand, about 4 m south of the
       settler.'
-- event_state:
-    time: 0.0
-    value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 1.0
 - event:
     duration: 1.0
     start_time: 0.0
+- event_state:
+    time: 0.0
+    value: planned
 - description:
     time: 0.0
     value: 'Bare, level, earth-coloured ground by the sea, whose edge lies 8 m north
@@ -391,11 +391,11 @@ player_arrives_in_shore:
 - involved_entity: player
 - involved_entity: settler
 player_check_in_1:
-- object:
-    type: event
 - event_state:
     time: 0.0
     value: planned
+- object:
+    type: event
 - description:
     time: 0.0
     value: 'player''s check-in 1: player takes in the surroundings and may act.'
@@ -410,6 +410,11 @@ player_check_in_2:
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
+    time: 9.0
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:28:40.003850+00:00'
     time: 9.0
 - object:
     type: event
@@ -717,11 +722,11 @@ settler:
     binding: 1500.0
     store: 600.0
 settler_check_in_1:
-- object:
-    type: event
 - event_state:
     time: 0.0
     value: planned
+- object:
+    type: event
 - description:
     time: 0.0
     value: 'settler''s check-in 1: settler takes in the surroundings and may act.
@@ -738,6 +743,10 @@ settler_check_in_1:
     value: interrupted
 - involved_entity: settler
 settler_check_in_2:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
 - event:
     duration: 0.5
     start_time: 1.0
@@ -746,15 +755,11 @@ settler_check_in_2:
     value: 'World 1.5 s: settler, in their own words: I come up out of the bow and
       walk toward the player, stopping about 2 m from them, hands clasped in front
       of me, my eyes going to the bread and back up. Nothing is sent.'
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- object:
-    type: event
 - event_state:
     time: 1.0
     value: planned
+- object:
+    type: event
 - pending_resolution:
     answers: '["I come up out of the bow and walk toward the player, stopping about
       2 m from them, hands clasped in front of me, my eyes going to the bread and
@@ -772,16 +777,13 @@ settler_check_in_2:
     arrival: true
     wake: true
 settler_check_in_3:
+- check_in_attention:
+    chose: true
+    in_sight: player
+    speech_only: false
 - event:
     duration: 0.2099
     start_time: 1.0
-- pending_resolution:
-    answers: '["I start, one hand flying to my chest, and stare from the empty doorway
-      to the player. Then I tug my clothes straight and give a deep bow, one arm swept
-      out wide.\n\n\"You walked out of a door with nothing behind it! Holding bread!
-      That is the finest entrance I could have asked for. Hello!\""]'
-    is_checkpoint: false
-    time: 1.2099
 - outcome:
     progress: complete
     value: 'World 1.2099 s: settler, in their own words: I start, one hand flying
@@ -790,15 +792,18 @@ settler_check_in_3:
       (proximity text chat, 20 m): "You walked out of a door with nothing behind it!
       Holding bread! That is the finest entrance I could have asked for. Hello!" Everyone
       nearby gets it.'
-- check_in_attention:
-    chose: true
-    in_sight: player
-    speech_only: false
-- object:
-    type: event
+- pending_resolution:
+    answers: '["I start, one hand flying to my chest, and stare from the empty doorway
+      to the player. Then I tug my clothes straight and give a deep bow, one arm swept
+      out wide.\n\n\"You walked out of a door with nothing behind it! Holding bread!
+      That is the finest entrance I could have asked for. Hello!\""]'
+    is_checkpoint: false
+    time: 1.2099
 - event_state:
     time: 1.0
     value: planned
+- object:
+    type: event
 - pending_resolution:
     answers: '["I start, one hand flying to my chest, and stare from the empty doorway
       to the player. Then I tug my clothes straight and give a deep bow, one arm swept
@@ -1059,6 +1064,10 @@ simulation_clock:
 - world_clock: 1.0
 - world_clock: 0.0
 - world_clock: 1.2099
+- turn_state:
+    time: 9.0
+    value: '{"through": 17, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - random_seed: 20261228
 world_soul:
 - narration:

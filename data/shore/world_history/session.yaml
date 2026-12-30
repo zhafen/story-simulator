@@ -24,11 +24,23 @@ dark_bread_other_half:
     time: 96.733
     value: Half a slice of dark bread from the gods' table, torn across the middle.
       The settler is holding it out to the player.
+- description:
+    time: 92.0374
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The settler has offered it to the player, who hasn't taken it yet.
 - mass:
     time: 96.733
     value: 0.02
+- mass:
+    time: 92.0374
+    value: 0.02
 - dimensions:
     time: 96.733
+    x: 0.06
+    y: 0.1
+    z: 0.015
+- dimensions:
+    time: 92.0374
     x: 0.06
     y: 0.1
     z: 0.015
@@ -36,30 +48,46 @@ dark_bread_other_half:
     distance: 0.6
     equipped_to: settler
     time: 96.733
+- equipment:
+    distance: 0.6
+    equipped_to: settler
+    time: 92.0374
 dark_bread_slice:
 - description:
     time: 0.0
     value: A slice of dark bread from the gods' table, given by Dolris to the player
       for the settler.
+- description:
+    time: 96.733
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The settler's half.
 - object:
     type: food
 - description:
-    time: 96.733
+    time: 92.0374
     value: Half a slice of dark bread from the gods' table, torn across the middle.
       The settler's half.
 - mass:
     time: 0.0
     value: 0.04
+- mass:
+    time: 96.733
+    value: 0.02
 - dimensions:
     time: 0.0
     x: 0.12
     y: 0.1
     z: 0.015
-- mass:
-    time: 96.733
-    value: 0.02
 - dimensions:
     time: 96.733
+    x: 0.06
+    y: 0.1
+    z: 0.015
+- mass:
+    time: 92.0374
+    value: 0.02
+- dimensions:
+    time: 92.0374
     x: 0.06
     y: 0.1
     z: 0.015
@@ -71,6 +99,10 @@ dark_bread_slice:
     distance: 0.5
     equipped_to: settler
     time: 94.8
+- equipment:
+    distance: 0.5
+    equipped_to: settler
+    time: 90.1
 dolris_stone:
 - object:
     type: shrine
@@ -132,6 +164,9 @@ player:
 - attention_mask:
     time: 2.5
     value: speech contact sight
+- attention_mask:
+    time: 69.4603
+    value: none
 - description: 'The creator-player: the human player''s own body in this world, made
     to work with the settler, to guide them and build beside them. No name yet.'
 - object:
@@ -153,6 +188,14 @@ player:
     heard_by: settler world_soul
     start_time: 67.0392
     text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- speech:
+    duration: 8.2222
+    heard_by: settler world_soul
+    start_time: 81.1
+    text: Clearly, you're more interested in the bread than actually me, though, which
+      is perfectly fine. That's exactly what I want. Here you are. Here's your bread.
     thread: main
     type: chat
 - speech:
@@ -201,6 +244,14 @@ player:
     value: 'The creator-player: the human player''s own body in this world, made to
       work with the settler, to guide them and build beside them. They have introduced
       themselves as Peach Tea.'
+- speech:
+    duration: 4.8889
+    heard_by: settler world_soul
+    start_time: 95.8
+    text: Well, I think we can get you more than just imaginary cuffs. What would
+      you like to wear?
+    thread: main
+    type: chat
 - sprite:
     back: '....................
 
@@ -739,6 +790,12 @@ player_check_in_16:
     start_time: 69.2715
 - outcome:
     progress: complete
+    value: 'World 69.46 s: the player hears the settler out, then takes the offered
+      hand and kisses it. What followed, up to the settler''s answer about clothes
+      at 102.5 s, is recorded as events and speech, re-recorded in this order at the
+      player''s request.'
+- outcome:
+    progress: complete
     value: 'World 69.46 s: the player takes the settler''s offered hand, leans over
       it and gives the back of it a professional, gentlewomanly kiss.'
 - pending_resolution:
@@ -751,6 +808,17 @@ player_check_in_16:
       gentlewomanly kiss."]'
     is_checkpoint: false
     saved_at: '2026-12-30T03:49:22.896756+00:00'
+    time: 69.4603
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:24:56.615785+00:00'
+    time: 69.4603
+- pending_resolution:
+    answers: '["I take their offered hand, lean over it and give it a professional,
+      gentlewomanly kiss."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:25:01.829059+00:00'
     time: 69.4603
 - event_state:
     time: 69.2715
@@ -772,6 +840,9 @@ player_check_in_17:
 - event:
     duration: 0.1601
     start_time: 73.31660000000001
+- event:
+    duration: 40.7924
+    start_time: 69.4603
 - outcome:
     progress: complete
     value: 'World 73.4767 s: the player answers. Flustered, I say,'
@@ -786,6 +857,11 @@ player_check_in_17:
     is_checkpoint: false
     saved_at: '2026-12-30T03:51:06.958048+00:00'
     time: 73.47670000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:25:08.222290+00:00'
+    time: 110.2527
 - event_state:
     time: 73.31660000000001
     value: planned
@@ -794,10 +870,19 @@ player_check_in_17:
 - description:
     time: 73.31660000000001
     value: 'player''s check-in 17: player takes in the surroundings and may act.'
+- description:
+    time: 69.4603
+    value: 'player''s check-in 17: player takes in the surroundings and may act.'
 - event_state:
     time: 73.47670000000001
     value: complete
+- event_state:
+    time: 69.4603
+    value: planned
 - involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 - check_in_attention:
     wake: true
     why: settler said something
@@ -1207,6 +1292,31 @@ player_check_in_9:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_hands_over_the_bread:
+- object:
+    type: event
+- event:
+    duration: 8.2222
+    start_time: 81.1
+- description:
+    time: 81.1
+    value: The player facepalms with their free hand over the hand the settler had
+      held out to them, then holds out the slice of dark bread to the settler.
+- event_state:
+    time: 69.4603
+    value: complete
+player_is_flustered:
+- object:
+    type: event
+- event:
+    duration: 4.9
+    start_time: 95.8
+- description:
+    time: 95.8
+    value: The player is flustered as they speak.
+- event_state:
+    time: 69.4603
+    value: complete
 player_kisses_the_hand:
 - object:
     type: event
@@ -1221,6 +1331,9 @@ player_kisses_the_hand:
     time: 71.4603
 - event:
     duration: 2.0
+    start_time: 73.25
+- event:
+    duration: 2.0
     start_time: 69.4603
 - event_state:
     time: 69.4603
@@ -1229,8 +1342,15 @@ player_kisses_the_hand:
     time: 69.4603
     value: The player takes the settler's offered hand, leans over it and gives the
       back of it a professional, gentlewomanly kiss.
+- description:
+    time: 73.25
+    value: The player takes the settler's offered hand, leans over it and gives the
+      back of it a professional, gentlewomanly kiss.
 - event_state:
     time: 71.4603
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 - involved_entity: player
 - involved_entity: settler
@@ -1279,6 +1399,9 @@ player_waves:
     value: complete
 - involved_entity: player
 settler:
+- attention_mask:
+    time: 69.4603
+    value: none
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
@@ -1340,6 +1463,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 1.3333
+    heard_by: player world_soul
+    start_time: 78.4274
+    text: I shall never wash it.
+    thread: main
+    type: chat
+- speech:
     duration: 6.8889
     heard_by: player world_soul
     start_time: 10.6082
@@ -1396,6 +1526,13 @@ settler:
 - sexual_orientation:
     time: 0.0
     value: asexual
+- speech:
+    duration: 3.5556
+    heard_by: player world_soul
+    start_time: 92.0374
+    text: Slander! I can adore you both. Half each, so nobody's jealous.
+    thread: main
+    type: chat
 - speech:
     duration: 3.7778
     heard_by: player world_soul
@@ -1462,6 +1599,15 @@ settler:
     x: 1.106
     y: -10.7
     z: 1.0
+- speech:
+    duration: 7.5556
+    heard_by: player world_soul
+    start_time: 102.4771
+    text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
+      cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
+      links!
+    thread: main
+    type: chat
 - velocity:
     time: 10.6082
     x: -0.317
@@ -2404,6 +2550,9 @@ settler_eyes_the_bread:
 - object:
     type: event
 - event:
+    duration: 2.5
+    start_time: 78.4274
+- event:
     duration: 1.5
     start_time: 75.1377
 - event:
@@ -2419,8 +2568,16 @@ settler_eyes_the_bread:
     value: The settler tucks the kissed hand carefully against their chest, under
       the other one, and looks at the player. Then their eyes slide to the slice of
       dark bread, and stay there.
+- description:
+    time: 78.4274
+    value: The settler tucks the kissed hand carefully against their chest, under
+      the other one, and looks at the player. Then their eyes slide to the slice of
+      dark bread, and stay there.
 - event_state:
     time: 73.31660000000001
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 settler_half_swoons:
 - event:
@@ -2432,6 +2589,9 @@ settler_half_swoons:
     progress: complete
     value: 'World 75.14 s: the settler is upright, turning the kissed hand this way
       and that to look at it; they have let go of the player''s hand.'
+- event:
+    duration: 3.0
+    start_time: 75.4274
 - event:
     duration: 3.5
     start_time: 71.6377
@@ -2451,11 +2611,20 @@ settler_half_swoons:
       dips at the knees in a slow, swaying half-swoon, keeping hold of the player's
       hand for balance. Then they stand upright again and hold the kissed hand up
       in front of them, turning it this way and that to look at it.
+- description:
+    time: 75.4274
+    value: The settler lays the back of their free hand against their forehead and
+      dips at the knees in a slow, swaying half-swoon, keeping hold of the player's
+      hand for balance. Then they stand upright again, let go and hold the kissed
+      hand up in front of them, turning it this way and that to look at it.
 - event_state:
     time: 73.31660000000001
     value: complete
 - event_state:
     time: 73.31660000000001
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 - involved_entity: settler
 - involved_entity: player
@@ -2465,13 +2634,24 @@ settler_looks_themselves_over:
 - event:
     duration: 4.8
     start_time: 73.5048
+- event:
+    duration: 1.6
+    start_time: 100.8771
 - description:
     time: 73.5048
     value: The settler's eyes snap up from the bread to the player, wide, and both
       their hands fly up and grip the air in front of them. They look down at themselves,
       from chest to feet, and back up.
+- description:
+    time: 100.8771
+    value: The settler's eyes snap up from the bread to the player, wide, and both
+      their hands fly up, a half of the bread in each. They look down at themselves,
+      from chest to feet, and back up.
 - event_state:
     time: 73.5048
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 settler_offers_a_hand:
 - object:
@@ -2491,11 +2671,20 @@ settler_offers_half:
 - event:
     duration: 3.0
     start_time: 96.733
+- event:
+    duration: 3.6
+    start_time: 92.0374
 - description:
     time: 96.733
     value: The settler holds one half of the bread back out to the player.
+- description:
+    time: 92.0374
+    value: The settler holds one half of the bread back out to the player.
 - event_state:
     time: 96.733
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 settler_rises:
 - object:
@@ -2587,6 +2776,9 @@ settler_shares_the_bread:
 - event:
     duration: 2.5
     start_time: 94.233
+- event:
+    duration: 2.5
+    start_time: 89.5374
 - event_state:
     time: 86.22590000000001
     value: planned
@@ -2594,8 +2786,15 @@ settler_shares_the_bread:
     time: 94.233
     value: The settler takes the slice from the player in both hands, lifts it up
       level with their eyes and tears it across the middle.
+- description:
+    time: 89.5374
+    value: The settler takes the slice from the player in both hands, lifts it up
+      level with their eyes and tears it across the middle.
 - event_state:
     time: 96.733
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 - involved_entity: settler
 - involved_entity: dark_bread_slice
@@ -2605,14 +2804,26 @@ settler_sketches_the_clothes:
 - event:
     duration: 9.0
     start_time: 78.4048
+- event:
+    duration: 7.6
+    start_time: 102.4771
 - description:
     time: 78.4048
     value: 'The settler sketches each piece on their own body with both hands as they
       name it: down the backs of their legs, across their chest, round their throat,
       at their wrists. They finish standing very straight with their arms held out
       from their sides, as if for a tailor.'
+- description:
+    time: 102.4771
+    value: 'The settler sketches each piece on their own body with both hands as they
+      name it, a half of the bread still in each: down the backs of their legs, across
+      their chest, round their throat, at their wrists. They finish standing very
+      straight with their arms held out from their sides, as if for a tailor.'
 - event_state:
     time: 78.40480000000001
+    value: complete
+- event_state:
+    time: 69.4603
     value: complete
 settler_stands_waiting:
 - object:
@@ -3119,6 +3330,14 @@ simulation_clock:
     time: 59.3852
     value: '{"through": 107, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 67.0392
+    value: '{"through": 113, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 67.27149999999999
+    value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 78.58370000000001
 - world_clock: 96.9578
 - world_clock: 11.2082
@@ -3141,6 +3360,7 @@ simulation_clock:
 - world_clock: 71.4603
 - world_clock: 1.5
 - world_clock: 3.7099
+- world_clock: 110.2527
 - world_clock: 86.22590000000001
 - world_clock: 17.7527
 - world_clock: 73.31660000000001
@@ -3165,18 +3385,10 @@ simulation_clock:
 - world_clock: 10.608200000000002
 - world_clock: 73.13770000000001
 - world_clock: 6.229900000000001
-- world_clock: 96.96340000000001
 - world_clock: 78.40480000000001
+- world_clock: 96.96340000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 67.0392
-    value: '{"through": 113, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 67.27149999999999
-    value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 69.2715
     value: '{"through": 120, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -3247,6 +3459,14 @@ simulation_clock:
     time: 96.96340000000001
     value: '{"through": 177, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 69.4603
+    value: '{"through": 179, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 110.2527
+    value: '{"through": 183, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -3258,6 +3478,24 @@ world_soul:
 
       About four metres ahead of you stands the settler.'
     time: 1.0
+- narration:
+    text: 'Flustered, you say: "Well, I think we can get you more than just imaginary
+      cuffs. What would you like to wear?"
+
+
+      Montague''s eyes snap up from the bread to you, wide, and both their hands fly
+      up, a half of the bread in each. They look down at themselves, from chest to
+      feet, and back up.
+
+
+      They sketch each piece on their own body as they name it. "Tails! A midnight-blue
+      velvet tailcoat, down to the backs of my knees, a cream silk waistcoat, and
+      a white bow tie. And real cuffs, Peach Tea, with gold links!"
+
+
+      They finish standing very straight, arms held out from their sides, as if for
+      a tailor.'
+    time: 110.2527
 - narration:
     text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
       their chest, then straightens and comes toward you at an easy pace. Their eyes
@@ -3308,6 +3546,18 @@ world_soul:
       Then their eyes slide to the slice of dark bread, and stay there.'
     time: 73.4767
 - narration:
+    text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
+      you''re more interested in the bread than actually me, though, which is perfectly
+      fine. That''s exactly what I want. Here you are. Here''s your bread."
+
+
+      Montague takes it in both hands, lifts it up level with their eyes, then tears
+      it across the middle and holds one half back out to you.
+
+
+      "Slander! I can adore you both. Half each, so nobody''s jealous."'
+    time: 95.7
+- narration:
     text: '"Hi, Montague. Nice to meet you again."
 
 
@@ -3354,6 +3604,23 @@ world_soul:
       wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
       Hello!"'
     time: 1.372
+- narration:
+    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
+      kiss.
+
+
+      Montague lays the back of their free hand against their forehead and dips at
+      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
+      they are upright again, turning the kissed hand this way and that to look at
+      it.
+
+
+      They tuck it carefully against their chest, under the other one, and look at
+      you. "I shall never wash it."
+
+
+      Then their eyes slide to the slice of dark bread, and stay there.'
+    time: 81.0
 - narration:
     revision: 1.0
     text: 'You facepalm, not at the clothes or the excitement over them, but at that

@@ -437,6 +437,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 1527.6594
+    text: Weep if you like, Montague. Moonlight suits you, and the ribbon will hold.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: owzek dolris instes world_soul
     start_time: 1358.8427
@@ -487,13 +494,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 1.7778
-    heard_by: owzek dolris instes world_soul
-    start_time: 1491.6841
-    text: Then I'll leave it just as it is.
-    thread: main
-    type: chat
-- speech:
     duration: 5.1111
     heard_by: player owzek anhes dolris instes
     start_time: 908.7037
@@ -506,6 +506,13 @@ anhes:
     heard_by: player owzek anhes dolris instes
     start_time: 815.5149
     text: The bread's settled. So — what did you come to this table to ask of us?
+    thread: main
+    type: chat
+- speech:
+    duration: 1.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 1491.6841
+    text: Then I'll leave it just as it is.
     thread: main
     type: chat
 - speech:
@@ -540,17 +547,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
-    thread: main
-    type: chat
-- speech:
     duration: 2.4444
     heard_by: player owzek anhes dolris instes
     start_time: 933.7085
     text: Homes. That's a good thing to go looking for.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
     thread: main
     type: chat
 - speech:
@@ -8232,6 +8239,104 @@ anhes_check_in_215:
 - check_in_attention:
     wake: true
     why: montague_finishes_asking ended
+anhes_check_in_216:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1936
+    start_time: 1520.93
+- outcome:
+    progress: complete
+    value: 'World 1521.1 s: Anhes rests two fingers on the thread round his wrist
+      and listens.'
+- event_state:
+    time: 1520.93
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay in my chair, eyes lowered to the gold loop on my left wrist,
+      and rest two fingers on it where the thread hums.\n\n\"Then weep, Montague,
+      the ribbon will hold. It suits you.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:39:43.429166+00:00'
+    time: 1521.1236000000001
+- description:
+    time: 1520.93
+    value: 'anhes''s check-in 216: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 1521.1236000000001
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: montague_thanks_anhes ended
+anhes_check_in_217:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1984
+    start_time: 1524.2
+- outcome:
+    progress: complete
+    value: 'World 1524.4 s: Anhes rests two fingers on the thread round his wrist
+      and listens.'
+- event_state:
+    time: 1524.2
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay in my chair, eyes lowered to the gold loop on my left wrist,
+      and rest two fingers on the thread.\n\n\"Then weep, Montague, the ribbon will
+      hold. Moonlight suits you.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:40:25.608193+00:00'
+    time: 1524.3984
+- description:
+    time: 1524.2
+    value: 'anhes''s check-in 217: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 1524.3984
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player_waits_for_anhes ended
+anhes_check_in_218:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1594
+    start_time: 1527.5
+- outcome:
+    progress: complete
+    value: 'World 1527.7 s: Anhes touches the gold loop on his left wrist and speaks
+      down the thread.'
+- event_state:
+    time: 1527.5
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I touch the gold loop on my left wrist and say aloud, down the thread:
+      \"Weep if you like, Montague. Moonlight suits you, and the ribbon will hold.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:41:16.096637+00:00'
+    time: 1527.6594
+- description:
+    time: 1527.5
+    value: 'anhes''s check-in 218: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 1527.6594
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player_wants_an_answer ended
 anhes_check_in_22:
 - object:
     type: event
@@ -14339,6 +14444,9 @@ council_slate_wall:
       soul. world warper: Manipulates not just space and time, but truly the story
       and world itself.'
 dolris:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - description: 'Dolris, a god (an AI persona) residing at Relere. No role has been
     assigned yet. The name is a blend of two random tokenizer words: dollars and appris
     (French, "learned").'
@@ -14524,9 +14632,6 @@ dolris:
       its own weight, no favour owed.'
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - played_by:
     time: 633.171
     value: nobody
@@ -30638,6 +30743,9 @@ human_body:
     restitution: 0.3
     stiffness: 50000.0
 instes:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -30833,9 +30941,6 @@ instes:
     text: With pleasure. One door, going up near the settler.
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - played_by:
     time: 633.171
     value: nobody
@@ -42422,7 +42527,35 @@ montague_finishes_asking:
     time: 1511.0
     value: complete
 - involved_entity: anhes
+montague_thanks_anhes:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1520.9 s: Montague has finished speaking to Anhes.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:39:28.872390+00:00'
+    time: 1520.93
+- event:
+    duration: 3.5
+    start_time: 1517.43
+- event_state:
+    time: 1511.1959
+    value: planned
+- description:
+    time: 1517.43
+    value: Down at the ring, Montague pulls the long silver hair over their shoulder,
+      looks at it and calls out to Anhes, by name, through the thread.
+- event_state:
+    time: 1520.93
+    value: complete
+- involved_entity: anhes
 owzek:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -42579,9 +42712,6 @@ owzek:
       on me.
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - played_by:
     time: 633.171
     value: nobody
@@ -55228,6 +55358,9 @@ owzek_walk_to_table_1:
     value: Owzek walks from the sparring ground to the chair kept for them at the
       round table on the commons, arriving at world 706.2 s.
 player:
+- attention_mask:
+    time: 1125.1071
+    value: none
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -55403,9 +55536,6 @@ player:
       you want.
     thread: main
     type: chat
-- attention_mask:
-    time: 1125.1071
-    value: none
 - character_energy:
     binding: 1500.0
     store: 300.0
@@ -67842,6 +67972,31 @@ player_teleport_9:
 - description:
     time: 639.2871
     value: 'The player is casting a spell: a glow gathers about them.'
+player_waits_for_anhes:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1524.2 s: they are still waiting for his answer.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:40:10.186032+00:00'
+    time: 1524.2
+- event:
+    duration: 3.0
+    start_time: 1521.2
+- event_state:
+    time: 1521.1236000000001
+    value: planned
+- description:
+    time: 1521.2
+    value: Down at the ring, the player and Montague look to the gold thread. Montague
+      spoke to Anhes by name, and the player waits to hear what he answers.
+- event_state:
+    time: 1524.2
+    value: complete
+- involved_entity: anhes
 player_walk_to_commons_1:
 - object:
     type: event
@@ -67905,6 +68060,32 @@ player_walk_to_commons_2:
 - description:
     time: 661.9104
     value: The player walks on to the commons and to the chair kept for them.
+player_wants_an_answer:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1527.5 s: the player and Montague are listening for his answer.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:41:01.504262+00:00'
+    time: 1527.5
+- event:
+    duration: 3.0
+    start_time: 1524.5
+- event_state:
+    time: 1524.3984
+    value: planned
+- description:
+    time: 1524.5
+    value: 'The player wants Anhes to answer Montague out loud: what Montague said
+      about their silver hair was said to him, and it is his turn to speak. What he
+      says is up to him.'
+- event_state:
+    time: 1527.5
+    value: complete
+- involved_entity: anhes
 relere:
 - description: 'Relere, the home of the gods (this world''s Mount Olympus equivalent)
     and, for now, the root of the world''s infrastructure: everything else that gets
@@ -68184,170 +68365,6 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
-- world_clock: 1325.1
-- world_clock: 1478.4777
-- world_clock: 785.5148999999999
-- world_clock: 746.5148999999999
-- world_clock: 878.7355
-- world_clock: 1089.8914
-- world_clock: 955.7878999999999
-- world_clock: 1069.7080999999998
-- world_clock: 1092.6737
-- world_clock: 908.7238
-- world_clock: 1127.7223
-- world_clock: 1117.7984999999999
-- world_clock: 1011.9149999999998
-- world_clock: 1117.9851
-- world_clock: 746.7638000000001
-- world_clock: 1125.1071
-- world_clock: 746.7379
-- world_clock: 785.9249
-- world_clock: 1347.5409
-- world_clock: 815.5148999999999
-- world_clock: 938.3915
-- world_clock: 1011.9389999999999
-- world_clock: 1012.7148999999998
-- world_clock: 746.6934
-- world_clock: 813.5148999999999
-- world_clock: 815.6736
-- world_clock: 948.7544
-- world_clock: 1511.1959
-- world_clock: 724.0662
-- world_clock: 1092.7678
-- world_clock: 924.5619
-- world_clock: 1106.8196
-- world_clock: 929.2619000000001
-- world_clock: 922.3296
-- world_clock: 785.6896999999999
-- world_clock: 923.4039
-- world_clock: 1122.3220999999999
-- world_clock: 955.8678
-- world_clock: 1011.9352999999999
-- world_clock: 1069.6698999999999
-- world_clock: 1110.2431
-- world_clock: 955.8057
-- world_clock: 913.4012
-- world_clock: 923.5148999999999
-- world_clock: 1117.7655
-- world_clock: 878.5148999999999
-- world_clock: 1106.8391000000001
-- world_clock: 915.9012
-- world_clock: 916.0296000000001
-- world_clock: 1014.7148999999998
-- world_clock: 1041.6542
-- world_clock: 783.5148999999999
-- world_clock: 1092.5997
-- world_clock: 971.573
-- world_clock: 996.2614
-- world_clock: 722.7031
-- world_clock: 1122.0946
-- world_clock: 955.848
-- world_clock: 979.0026
-- world_clock: 883.1475
-- world_clock: 908.7405
-- world_clock: 1122.1163
-- world_clock: 1092.2404
-- world_clock: 1121.9149
-- world_clock: 1107.1984
-- world_clock: 1110.1967
-- world_clock: 1462.3430999999998
-- world_clock: 908.6778
-- world_clock: 908.9455
-- world_clock: 896.7269
-- world_clock: 1069.5149
-- world_clock: 923.5799
-- world_clock: 758.5148999999999
-- world_clock: 930.7861
-- world_clock: 878.7329
-- world_clock: 896.6713
-- world_clock: 1335.0964
-- world_clock: 785.7076999999999
-- world_clock: 923.4006
-- world_clock: 1107.0064
-- world_clock: 1106.7784000000001
-- world_clock: 1487.1553999999999
-- world_clock: 1117.9561
-- world_clock: 1092.2465
-- world_clock: 1031.8912
-- world_clock: 913.3631
-- world_clock: 746.4531
-- world_clock: 908.7037
-- world_clock: 746.8701
-- world_clock: 1460.7698
-- world_clock: 918.3296
-- world_clock: 1031.9561999999999
-- world_clock: 1122.1535
-- world_clock: 1011.9360999999998
-- world_clock: 1122.3491999999999
-- world_clock: 933.7085
-- world_clock: 1511.0
-- world_clock: 758.7507999999999
-- world_clock: 1122.3064
-- world_clock: 1041.7318
-- world_clock: 1358.8427000000001
-- world_clock: 1089.9514
-- world_clock: 1499.0538000000001
-- world_clock: 918.3502000000001
-- world_clock: 731.4031
-- world_clock: 746.6896
-- world_clock: 1129.1754999999998
-- world_clock: 948.7236
-- world_clock: 933.5148999999999
-- world_clock: 1031.9332
-- world_clock: 1041.7179
-- world_clock: 948.5148999999999
-- world_clock: 924.3861
-- world_clock: 1069.7323999999999
-- world_clock: 929.3006
-- world_clock: 913.4181000000001
-- world_clock: 1092.2737
-- world_clock: 1092.6404
-- world_clock: 1110.1921
-- world_clock: 878.7048
-- world_clock: 1092.1997
-- world_clock: 948.679
-- world_clock: 1093.1465
-- world_clock: 971.4148999999999
-- world_clock: 908.5148999999999
-- world_clock: 915.8631
-- world_clock: 1031.7149
-- world_clock: 727.2847
-- world_clock: 923.3861
-- world_clock: 785.7120999999999
-- world_clock: 1013.7148999999998
-- world_clock: 1116.4149
-- world_clock: 1325.3175999999999
-- world_clock: 1089.9474
-- world_clock: 1117.7583
-- world_clock: 918.5312
-- world_clock: 1106.8588
-- world_clock: 1069.7584
-- world_clock: 1041.7385
-- world_clock: 1110.2346
-- world_clock: 923.3874000000001
-- world_clock: 1125.3858
-- world_clock: 948.7446
-- world_clock: 878.9475
-- world_clock: 722.7843
-- world_clock: 1089.9243
-- world_clock: 722.7847
-- world_clock: 930.1039000000001
-- world_clock: 1491.6841
-- world_clock: 913.3502000000001
-- world_clock: 722.7649
-- world_clock: 1089.7149
-- world_clock: 1031.9290999999998
-- world_clock: 1117.8362
-- world_clock: 723.8847000000001
-- world_clock: 790.2248999999999
-- world_clock: 1107.2478
-- world_clock: 1369.8495
-- world_clock: 896.7603
-- world_clock: 923.428
-- world_clock: 1106.6149
-- world_clock: 1122.1456
-- world_clock: 1011.7148999999998
-- world_clock: 878.6787
 - turn_state:
     time: 1125.1071
     value: '{"through": 3555, "queue": [{"timestamp": "1125.2274", "tag": "speech.chat.dolris",
@@ -68523,7 +68540,6 @@ simulation_clock:
     value: '{"through": 3636, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
-- world_clock: 712.7672
 - turn_state:
     time: 1511.1959
     value: '{"through": 3639, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -68534,6 +68550,212 @@ simulation_clock:
     value: '{"through": 3641, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1520.93
+    value: '{"through": 3644, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1521.1236000000001
+    value: '{"through": 3646, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- world_clock: 1325.1
+- world_clock: 1478.4777
+- world_clock: 785.5148999999999
+- world_clock: 746.5148999999999
+- world_clock: 878.7355
+- world_clock: 1089.8914
+- world_clock: 955.7878999999999
+- world_clock: 1069.7080999999998
+- world_clock: 1092.6737
+- world_clock: 908.7238
+- world_clock: 1127.7223
+- world_clock: 1117.7984999999999
+- world_clock: 1011.9149999999998
+- world_clock: 1117.9851
+- world_clock: 746.7638000000001
+- world_clock: 1125.1071
+- world_clock: 746.7379
+- world_clock: 785.9249
+- world_clock: 1347.5409
+- world_clock: 815.5148999999999
+- world_clock: 938.3915
+- world_clock: 1011.9389999999999
+- world_clock: 1012.7148999999998
+- world_clock: 746.6934
+- world_clock: 813.5148999999999
+- world_clock: 815.6736
+- world_clock: 948.7544
+- world_clock: 1511.1959
+- world_clock: 724.0662
+- world_clock: 1092.7678
+- world_clock: 924.5619
+- world_clock: 1106.8196
+- world_clock: 929.2619000000001
+- world_clock: 922.3296
+- world_clock: 785.6896999999999
+- world_clock: 923.4039
+- world_clock: 1122.3220999999999
+- world_clock: 955.8678
+- world_clock: 1011.9352999999999
+- world_clock: 1069.6698999999999
+- world_clock: 1110.2431
+- world_clock: 1520.93
+- world_clock: 955.8057
+- world_clock: 913.4012
+- world_clock: 923.5148999999999
+- world_clock: 1117.7655
+- world_clock: 878.5148999999999
+- world_clock: 1106.8391000000001
+- world_clock: 915.9012
+- world_clock: 916.0296000000001
+- world_clock: 1014.7148999999998
+- world_clock: 1041.6542
+- world_clock: 783.5148999999999
+- world_clock: 1092.5997
+- world_clock: 971.573
+- world_clock: 1524.2
+- world_clock: 996.2614
+- world_clock: 722.7031
+- world_clock: 1122.0946
+- world_clock: 955.848
+- world_clock: 979.0026
+- world_clock: 883.1475
+- world_clock: 908.7405
+- world_clock: 1122.1163
+- world_clock: 1092.2404
+- world_clock: 1121.9149
+- world_clock: 1107.1984
+- world_clock: 1110.1967
+- world_clock: 1462.3430999999998
+- world_clock: 908.6778
+- world_clock: 908.9455
+- world_clock: 896.7269
+- world_clock: 1069.5149
+- world_clock: 923.5799
+- world_clock: 758.5148999999999
+- world_clock: 930.7861
+- world_clock: 878.7329
+- world_clock: 896.6713
+- world_clock: 1335.0964
+- world_clock: 785.7076999999999
+- world_clock: 923.4006
+- world_clock: 1107.0064
+- world_clock: 1106.7784000000001
+- world_clock: 1487.1553999999999
+- world_clock: 1117.9561
+- world_clock: 1092.2465
+- world_clock: 1031.8912
+- world_clock: 913.3631
+- world_clock: 746.4531
+- world_clock: 908.7037
+- world_clock: 746.8701
+- world_clock: 1460.7698
+- world_clock: 918.3296
+- world_clock: 1031.9561999999999
+- world_clock: 1122.1535
+- world_clock: 1011.9360999999998
+- world_clock: 1122.3491999999999
+- world_clock: 933.7085
+- world_clock: 1511.0
+- world_clock: 758.7507999999999
+- world_clock: 1122.3064
+- world_clock: 1041.7318
+- world_clock: 1358.8427000000001
+- world_clock: 1089.9514
+- world_clock: 1499.0538000000001
+- world_clock: 918.3502000000001
+- world_clock: 731.4031
+- world_clock: 746.6896
+- world_clock: 1129.1754999999998
+- world_clock: 948.7236
+- world_clock: 1527.6594
+- world_clock: 933.5148999999999
+- world_clock: 1031.9332
+- world_clock: 1041.7179
+- world_clock: 948.5148999999999
+- world_clock: 924.3861
+- world_clock: 1069.7323999999999
+- world_clock: 929.3006
+- world_clock: 913.4181000000001
+- world_clock: 1092.2737
+- world_clock: 1092.6404
+- world_clock: 1110.1921
+- world_clock: 878.7048
+- world_clock: 1092.1997
+- world_clock: 948.679
+- world_clock: 1093.1465
+- world_clock: 971.4148999999999
+- world_clock: 908.5148999999999
+- world_clock: 915.8631
+- world_clock: 1031.7149
+- world_clock: 727.2847
+- world_clock: 923.3861
+- world_clock: 785.7120999999999
+- world_clock: 1013.7148999999998
+- world_clock: 1116.4149
+- world_clock: 1325.3175999999999
+- world_clock: 1089.9474
+- world_clock: 1117.7583
+- world_clock: 918.5312
+- world_clock: 1106.8588
+- world_clock: 1069.7584
+- world_clock: 1041.7385
+- world_clock: 1110.2346
+- world_clock: 923.3874000000001
+- world_clock: 1125.3858
+- world_clock: 948.7446
+- world_clock: 878.9475
+- world_clock: 722.7843
+- world_clock: 1089.9243
+- world_clock: 722.7847
+- world_clock: 1524.3984
+- world_clock: 930.1039000000001
+- world_clock: 1491.6841
+- world_clock: 913.3502000000001
+- world_clock: 722.7649
+- world_clock: 1089.7149
+- world_clock: 1527.5
+- world_clock: 1031.9290999999998
+- world_clock: 1117.8362
+- world_clock: 723.8847000000001
+- world_clock: 790.2248999999999
+- world_clock: 1107.2478
+- world_clock: 1369.8495
+- world_clock: 896.7603
+- world_clock: 1521.1236000000001
+- world_clock: 923.428
+- world_clock: 1106.6149
+- world_clock: 1122.1456
+- world_clock: 1011.7148999999998
+- world_clock: 878.6787
+- turn_state:
+    time: 1524.2
+    value: '{"through": 3649, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1524.3984
+    value: '{"through": 3651, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1527.5
+    value: '{"through": 3654, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1527.6594
+    value: '{"through": 3656, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1527.6594
+    value: '{"through": 3659, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001
 - world_clock: 708.6138000000001

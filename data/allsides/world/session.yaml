@@ -425,6 +425,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 1527.6594
+    text: Weep if you like, Montague. Moonlight suits you, and the ribbon will hold.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: owzek dolris instes world_soul
     start_time: 1358.8427
@@ -465,17 +472,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 1.7778
-    heard_by: owzek dolris instes world_soul
-    start_time: 1491.6841
-    text: Then I'll leave it just as it is.
-    thread: main
-    type: chat
-- speech:
     duration: 3.7778
     heard_by: player owzek anhes dolris instes
     start_time: 815.5149
     text: The bread's settled. So — what did you come to this table to ask of us?
+    thread: main
+    type: chat
+- speech:
+    duration: 1.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 1491.6841
+    text: Then I'll leave it just as it is.
     thread: main
     type: chat
 - speech:
@@ -502,17 +509,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
-    thread: main
-    type: chat
-- speech:
     duration: 2.4444
     heard_by: player owzek anhes dolris instes
     start_time: 933.7085
     text: Homes. That's a good thing to go looking for.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
     thread: main
     type: chat
 - speech:
@@ -6059,6 +6066,95 @@ anhes_check_in_215:
 - check_in_attention:
     wake: true
     why: montague_finishes_asking ended
+anhes_check_in_216:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1936
+    start_time: 1520.93
+- outcome:
+    progress: complete
+    value: 'World 1521.1 s: Anhes rests two fingers on the thread round his wrist
+      and listens.'
+- event_state:
+    time: 1521.1236000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay in my chair, eyes lowered to the gold loop on my left wrist,
+      and rest two fingers on it where the thread hums.\n\n\"Then weep, Montague,
+      the ribbon will hold. It suits you.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:39:43.429166+00:00'
+    time: 1521.1236000000001
+- description:
+    time: 1520.93
+    value: 'anhes''s check-in 216: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: montague_thanks_anhes ended
+anhes_check_in_217:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1984
+    start_time: 1524.2
+- outcome:
+    progress: complete
+    value: 'World 1524.4 s: Anhes rests two fingers on the thread round his wrist
+      and listens.'
+- event_state:
+    time: 1524.3984
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay in my chair, eyes lowered to the gold loop on my left wrist,
+      and rest two fingers on the thread.\n\n\"Then weep, Montague, the ribbon will
+      hold. Moonlight suits you.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:40:25.608193+00:00'
+    time: 1524.3984
+- description:
+    time: 1524.2
+    value: 'anhes''s check-in 217: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player_waits_for_anhes ended
+anhes_check_in_218:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1594
+    start_time: 1527.5
+- outcome:
+    progress: complete
+    value: 'World 1527.7 s: Anhes touches the gold loop on his left wrist and speaks
+      down the thread.'
+- event_state:
+    time: 1527.6594
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I touch the gold loop on my left wrist and say aloud, down the thread:
+      \"Weep if you like, Montague. Moonlight suits you, and the ribbon will hold.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:41:16.096637+00:00'
+    time: 1527.6594
+- description:
+    time: 1527.5
+    value: 'anhes''s check-in 218: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player_wants_an_answer ended
 anhes_check_in_22:
 - object:
     type: event
@@ -10904,6 +11000,9 @@ council_slate_wall:
       soul. world warper: Manipulates not just space and time, but truly the story
       and world itself.'
 dolris:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - speech:
     duration: 3.1111
     heard_by: player world_soul owzek anhes instes
@@ -11042,9 +11141,6 @@ dolris:
       its own weight, no favour owed.'
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - speech:
     duration: 7.1111
     heard_by: anhes owzek instes player world_soul
@@ -20265,6 +20361,9 @@ human_body:
     restitution: 0.3
     stiffness: 50000.0
 instes:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - speech:
     duration: 11.3333
     heard_by: player world_soul owzek anhes dolris
@@ -20405,9 +20504,6 @@ instes:
     text: With pleasure. One door, going up near the settler.
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - speech:
     duration: 3.3333
     heard_by: anhes owzek dolris player world_soul
@@ -29103,7 +29199,32 @@ montague_finishes_asking:
     value: Down at the ring, Montague says how they would like to look, and Anhes
       hears it all through the thread.
 - involved_entity: anhes
+montague_thanks_anhes:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1520.9 s: Montague has finished speaking to Anhes.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:39:28.872390+00:00'
+    time: 1520.93
+- event:
+    duration: 3.5
+    start_time: 1517.43
+- event_state:
+    time: 1520.93
+    value: complete
+- description:
+    time: 1517.43
+    value: Down at the ring, Montague pulls the long silver hair over their shoulder,
+      looks at it and calls out to Anhes, by name, through the thread.
+- involved_entity: anhes
 owzek:
+- attention_mask:
+    time: 1122.3491999999999
+    value: none
 - speech:
     duration: 0.8889
     heard_by: player world_soul anhes dolris instes
@@ -29222,9 +29343,6 @@ owzek:
       on me.
     thread: main
     type: chat
-- attention_mask:
-    time: 1122.3491999999999
-    value: none
 - speech:
     duration: 9.7778
     heard_by: anhes dolris instes player world_soul
@@ -38634,6 +38752,9 @@ owzek_walk_to_table_1:
     value: Owzek walks from the sparring ground to the chair kept for them at the
       round table on the commons, arriving at world 706.2 s.
 player:
+- attention_mask:
+    time: 1125.1071
+    value: none
 - speech:
     duration: 10.0
     heard_by: world_soul owzek anhes dolris instes
@@ -38777,9 +38898,6 @@ player:
       you want.
     thread: main
     type: chat
-- attention_mask:
-    time: 1125.1071
-    value: none
 - speech:
     duration: 16.0
     heard_by: world_soul owzek anhes dolris instes
@@ -46677,6 +46795,28 @@ player_teleport_9:
 - description:
     time: 639.2871
     value: 'The player is casting a spell: a glow gathers about them.'
+player_waits_for_anhes:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1524.2 s: they are still waiting for his answer.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:40:10.186032+00:00'
+    time: 1524.2
+- event:
+    duration: 3.0
+    start_time: 1521.2
+- event_state:
+    time: 1524.2
+    value: complete
+- description:
+    time: 1521.2
+    value: Down at the ring, the player and Montague look to the gold thread. Montague
+      spoke to Anhes by name, and the player waits to hear what he answers.
+- involved_entity: anhes
 player_walk_to_commons_1:
 - object:
     type: event
@@ -46720,6 +46860,29 @@ player_walk_to_commons_2:
 - description:
     time: 661.9104
     value: The player walks on to the commons and to the chair kept for them.
+player_wants_an_answer:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 1527.5 s: the player and Montague are listening for his answer.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T10:41:01.504262+00:00'
+    time: 1527.5
+- event:
+    duration: 3.0
+    start_time: 1524.5
+- event_state:
+    time: 1527.5
+    value: complete
+- description:
+    time: 1524.5
+    value: 'The player wants Anhes to answer Montague out loud: what Montague said
+      about their silver hair was said to him, and it is his turn to speak. What he
+      says is up to him.'
+- involved_entity: anhes
 relere:
 - object:
     type: place
@@ -46924,6 +47087,11 @@ return_to_ground_1:
 - involved_entity: instes
 simulation_clock:
 - random_seed: 20261224
+- turn_state:
+    time: 1527.6594
+    value: '{"through": 3659, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 1325.1
 - world_clock: 1478.4777
 - world_clock: 785.5148999999999
@@ -46961,6 +47129,7 @@ simulation_clock:
 - world_clock: 1011.9352999999999
 - world_clock: 1069.6698999999999
 - world_clock: 1110.2431
+- world_clock: 1520.93
 - world_clock: 955.8057
 - world_clock: 913.4012
 - world_clock: 1117.7655
@@ -46972,6 +47141,7 @@ simulation_clock:
 - world_clock: 783.5148999999999
 - world_clock: 1092.5997
 - world_clock: 971.573
+- world_clock: 1524.2
 - world_clock: 996.2614
 - world_clock: 722.7031
 - world_clock: 1122.0946
@@ -47020,6 +47190,7 @@ simulation_clock:
 - world_clock: 746.6896
 - world_clock: 1129.1754999999998
 - world_clock: 948.7236
+- world_clock: 1527.6594
 - world_clock: 933.5148999999999
 - world_clock: 1031.9332
 - world_clock: 1041.7179
@@ -47055,10 +47226,12 @@ simulation_clock:
 - world_clock: 722.7843
 - world_clock: 1089.9243
 - world_clock: 722.7847
+- world_clock: 1524.3984
 - world_clock: 1491.6841
 - world_clock: 913.3502000000001
 - world_clock: 722.7649
 - world_clock: 1089.7149
+- world_clock: 1527.5
 - world_clock: 1031.9290999999998
 - world_clock: 1117.8362
 - world_clock: 723.8847000000001
@@ -47066,16 +47239,12 @@ simulation_clock:
 - world_clock: 1107.2478
 - world_clock: 1369.8495
 - world_clock: 896.7603
+- world_clock: 1521.1236000000001
 - world_clock: 923.428
 - world_clock: 1106.6149
 - world_clock: 1122.1456
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
-- turn_state:
-    time: 1511.1959
-    value: '{"through": 3641, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672
 - world_clock: 640.5070999999999
 - world_clock: 719.6672000000001

@@ -310,7 +310,7 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
         return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
     if kind not in BODIES and (drawn := look(alias, comps, plan) if "picture" in comps else None):  # a drawn thing fills its ground from its near edge up
         x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(footprint(comps)[1]), drawn["iw"]
-        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
+        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"], "thing": 1}]
     if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
         return [{"img": png_uri(sp), "x": round(plan.X(float(p["x"])) - sp.width // 2, 1),

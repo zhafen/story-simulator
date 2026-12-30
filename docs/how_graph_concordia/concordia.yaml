@@ -1,0 +1,1489 @@
+file_info:
+    - description: >
+          How Google DeepMind's Concordia works (github.com/google-deepmind/concordia,
+          commit 4e1d142 of main), as a how graph: start at concordia_mission and
+          open each answer until it is a class or function. Every
+          ((source_file)) is the address of those lines on GitHub. "Main only"
+          means not in release 2.4.0. Kept in a folder of its own, since it
+          describes another project's code: the joined how graph and the audit
+          of this project don't load it. Shown on the Concordia tab of the
+          Commons page.
+    - file_info
+
+concordia_mission:
+    - description: >
+          Concordia is Google DeepMind's Python library for simulating people (or other actors)
+          with language models. It works like a tabletop role-playing game: each actor is an
+          "entity" that says in plain language what it tries to do, and a special entity, the game
+          master, tells everyone what they notice and what really happens. The links go to the
+          code on GitHub at commit 4e1d142 of its main branch. Some parts are not in the latest
+          release, 2.4.0 (March 2026); their cards say "main only".
+    - how: How does Concordia let actors live in a shared world and see what comes of each action?
+
+concordia_interrupt_driven:
+    - description: >
+          A kind of game master for simulations where time jumps from one event to the next.
+          Nobody is asked anything while nothing concerns them. Each entity says which events may
+          interrupt it (its "mask") and when it wants to be asked again anyway (its "timer"). This
+          is the part closest to our own simulation loop. Main only: none of it is in release
+          2.4.0.
+    - how: How can time jump straight to the next thing that matters to somebody?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L97-L324
+        kind: class
+
+concordia_interrupt_step:
+    - description: >
+          One turn of the loop, from finding the next event to the replies that schedule the
+          events after it. The "engine" (the outer loop) asks the game master one question after
+          another, and the scheduler answers most of them without a language model. Only the
+          entities that were woken call the model. Our own step has the same shape (find the next
+          event, advance the clock, ask, schedule), but handles one event of one character at a
+          time.
+    - how: How does one turn go, from the next event to the replies?
+    - how_parent: concordia_interrupt_driven
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L240-L435
+        kind: method
+    - image:
+        value: docs/how_graph_concordia/interrupt_step.svg
+        alt: >-
+          Diagram of one step, top to bottom. 1, the scheduler takes the earliest event or timer
+          and moves the clock there. 2, a timer wakes its owner, an event everyone who listens for
+          its tag; if nobody wakes, the event is kept as missed and step 1 starts again. 3, they
+          read what happened and act, all at once; only here is the language model called. 4, each
+          reply gives an action, a new mask and a new timer. The action becomes a new event in the
+          queue, and the loop starts again.
+        caption: One step of the interrupt-driven simulation.
+
+concordia_begin_turn:
+    - description: >
+          First the engine asks the game master whether the simulation is over (here the answer is
+          always no), waits if someone paused it, and asks which game master is in charge. With
+          one game master that is always the same one.
+    - how_parent: concordia_interrupt_step
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L264-L278
+        kind: code
+
+concordia_find_event:
+    - description: >
+          The engine asks "who acts next?". The component InterruptNextActing answers by moving
+          through the schedule until it finds something that at least one entity reacts to. No
+          language model is involved. Main only.
+    - how: How does the game master skip to the next moment somebody reacts to?
+    - how_parent: concordia_interrupt_step
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_next_acting.py#L60-L192
+        kind: method
+
+concordia_earliest:
+    - description: >
+          Compare the first event in the queue with the timer that runs out soonest, and take the
+          earlier one. At the same time, the timer goes first. A timer that runs out becomes an
+          event tagged "timer.expired.<name>". With no event and no timer left, the answer is an
+          empty name, which makes the engine stop with an error (tried out). In our simulation the
+          next event is the one that ends soonest, looked up in the database.
+    - how_parent: concordia_find_event
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_next_acting.py#L104-L141
+        kind: code
+
+concordia_clock_jump:
+    - description: >
+          Set the clock to the time of that event. Time only moves here, never between a question
+          and its answer, and never backwards.
+    - how_parent: concordia_find_event
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L252-L265
+        kind: method
+
+concordia_who_wakes:
+    - description: >
+          A timer wakes only its owner. Any other event wakes every entity whose mask matches the
+          event's tag, except the one that caused the event. They wake at that very instant. In
+          our simulation, something new gives a character a check-in that ends after a drawn
+          reaction time, so people don't all answer at once.
+    - how_parent: concordia_find_event
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L385-L422
+        kind: method
+
+concordia_unheard:
+    - description: >
+          If no mask matches, the event is kept for everyone as "missed" and the search goes on
+          with the next one. This costs no engine step and no model call, so quiet stretches pass
+          for free.
+    - how_parent: concordia_find_event
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_next_acting.py#L149-L154
+        kind: code
+
+concordia_polling:
+    - description: >
+          Each entity that wakes is "polled": its mask and timer are cleared, since its answer
+          will set new ones. Everyone else gets the event in their list of missed events. Then the
+          names of those polled go back to the engine, separated by commas.
+    - how_parent: concordia_find_event
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_next_acting.py#L156-L192
+        kind: code
+
+concordia_ask_and_act:
+    - description: >
+          Each polled entity is told what happened and asked what it does next. These are the only
+          model calls in a step.
+    - how: How do the entities that woke up learn what happened and respond?
+    - how_parent: concordia_interrupt_step
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L303-L374
+        kind: code
+
+concordia_call_to_action:
+    - description: >
+          The question every polled entity gets: "What does <name> do next?", then a small JSON
+          object with the tags, the mask and the timer. It explains the format with three
+          examples. You can replace this text through the prefab's "call_to_action" setting.
+    - how_parent: concordia_ask_and_act
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L61-L89
+        kind: text
+
+concordia_catch_up:
+    - description: >
+          What the entity reads before it acts: the current time, the events it missed while it
+          was focused (with their times), and the event that woke it. It is put together from the
+          stored events, without a model. Main only.
+    - how_parent: concordia_ask_and_act
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_make_observation.py#L63-L109
+        kind: method
+
+concordia_acting_together:
+    - description: >
+          All polled entities act at the same time, each in its own thread, so none sees what the
+          others do in this step. The engine waits for all of them. If one fails, that is only
+          logged as a warning and the others go on.
+    - how_parent: concordia_ask_and_act
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L357-L374
+        kind: code
+
+concordia_take_in_replies:
+    - description: >
+          The engine hands all replies to the game master as one text. The component
+          InterruptResolution takes it apart and turns it into new masks, timers and events. No
+          model judges whether an action succeeds: what an entity says it does is what happens. In
+          our simulation, a responder decides what came of an event before anything new is
+          planned. Main only.
+    - how: How does what the entities say become the next events?
+    - how_parent: concordia_interrupt_step
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L86-L221
+        kind: method
+
+concordia_split_replies:
+    - description: >
+          Find each polled entity's part of the text by looking for its name and a colon. An
+          entity that writes another one's name with a colon inside its reply cuts its own reply
+          short there, and loses the JSON after it.
+    - how_parent: concordia_take_in_replies
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L92-L148
+        kind: code
+
+concordia_parse_reply:
+    - description: >
+          Separate the action from the JSON at the end, and read the mask, timer and tags from it.
+          Without a mask, the entity listens to everything. Main only. The JSON is the last
+          complete {...} in the reply, and what comes before it is the action.
+    - how_parent: concordia_take_in_replies
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_response_parsing.py#L117-L162
+        kind: function
+
+concordia_new_mask_timer:
+    - description: >
+          Store the new mask and set the new timer. A clock time ("until") wins over a duration
+          ("time"). With neither, the timer is set to now, so the entity is asked again at once,
+          without any time passing (tried out: an entity that never writes the JSON keeps the
+          clock standing still).
+    - how_parent: concordia_take_in_replies
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L157-L188
+        kind: code
+
+concordia_action_event:
+    - description: >
+          Put the action in the queue as an event tagged "action.<name>", at the current time. So
+          an action takes no time at all, and others can react to it at the same instant. In our
+          simulation an event has a start and a duration, and takes effect when it ends.
+    - how_parent: concordia_take_in_replies
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L190-L198
+        kind: code
+
+concordia_extra_tags:
+    - description: >
+          For every tag the entity added (such as "chat.kitchen"), one more event with the same
+          text goes in the queue. This lets entities agree on channels. An entity whose mask
+          matches both tags is woken by the first, and by the second too if its new mask still
+          matches.
+    - how_parent: concordia_take_in_replies
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L200-L208
+        kind: code
+
+concordia_end_turn:
+    - description: >
+          After the game master has taken in the replies, the engine writes the log, saves a
+          checkpoint if asked to, and reports the step to whoever is watching. Then the next turn
+          begins.
+    - how_parent: concordia_interrupt_step
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L397-L435
+        kind: code
+
+concordia_scheduler:
+    - description: >
+          The object that holds the state of the schedule, in memory: a sorted queue of events,
+          one mask, one timer and one list of missed events per entity, and the clock. It is a
+          component of the game master, so it is saved with the checkpoint. Our simulation keeps
+          its events in the database instead. Main only.
+    - how: How does the game master know what happens when, and who cares?
+    - how_parent: concordia_interrupt_driven
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L157-L575
+        kind: class
+
+concordia_event:
+    - description: >
+          Something that happens at one moment: a time, a tag (a dotted name such as
+          "action.Alice"), a source (who caused it) and a description in words. Events have no
+          duration. They are sorted by time, then by tag. Main only.
+    - how_parent: concordia_scheduler
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L42-L66
+        kind: class
+
+concordia_mask:
+    - description: >
+          A list of beginnings of tags that may interrupt the entity. The entity chooses it itself
+          with every reply. In our simulation the code decides what counts as new for a character:
+          speech in earshot, a touch, someone coming into sight. Main only. An event matches if
+          its tag starts with one of the listed beginnings: "chat." matches "chat.kitchen". An
+          empty text matches everything, and an empty list matches nothing, so that only the timer
+          can wake the entity.
+    - how_parent: concordia_scheduler
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L69-L94
+        kind: class
+
+concordia_timer:
+    - description: >
+          When the entity wants to be asked again if nothing interrupts it, and why ("look up from
+          my book"). Every entity has at most one, and no mask can block it. It is the counterpart
+          of our "continue: Alice in 30 s". Main only.
+    - how_parent: concordia_scheduler
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L127-L147
+        kind: class
+
+concordia_missed:
+    - description: >
+          The events an entity was not woken for. It reads them all the next time it is polled,
+          and then the list is emptied. Its own actions are in there too.
+    - how_parent: concordia_scheduler
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L360-L362
+        kind: method
+
+concordia_schedule_state:
+    - description: >
+          Queue, masks, timers, missed events and clock can be written out as plain data and read
+          back, so a run can stop and go on from a checkpoint.
+    - how_parent: concordia_scheduler
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L449-L508
+        kind: method
+
+concordia_time_model:
+    - description: >
+          The scheduler doesn't know what a time is. A "time model" gives the start time, adds a
+          duration written in words ("30m"), reads a clock time and shows a time as text. Pass
+          another one through the prefab's "time_model" setting. Main only.
+    - how: How can calendar dates, plain numbers and invented calendars all work alike?
+    - how_parent: concordia_interrupt_driven
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_time_model.py#L83-L165
+        kind: class
+
+concordia_calendar_time:
+    - description: >
+          The default: normal dates and times. A clock time that has already passed today means
+          tomorrow. Main only.
+    - how_parent: concordia_time_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_time_model.py#L168-L232
+        kind: class
+
+concordia_durations:
+    - description: >
+          How the default reads durations: only whole hours and minutes, such as "2h" or "1h30m".
+          Seconds are not understood; anything it can't read, such as "30s", counts as one hour.
+          Our simulation works in fractions of a second, so it would need another time model. Main
+          only.
+    - how_parent: concordia_time_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_time_model.py#L40-L57
+        kind: function
+
+concordia_numeric_time:
+    - description: >
+          Time as a plain number with units of your choice, decimals included. With the second as
+          base unit, this fits a simulation with reaction times under a second (tried out). A unit
+          it doesn't know stops the run with an error. Contributed code. Main only.
+    - how_parent: concordia_time_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/components/game_master/numeric_time.py#L142-L214
+        kind: class
+
+concordia_generative_time:
+    - description: >
+          Counts seconds inside, but lets the language model phrase the time in the style of the
+          story ("the third bell"). Main only.
+    - how_parent: concordia_time_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_time_model.py#L235-L378
+        kind: class
+
+concordia_setup:
+    - description: >
+          A "prefab" is a ready-made recipe for an entity. This one puts the scheduler, the time
+          model and the three interrupt components together into a game master. It is made for the
+          simultaneous engine.
+    - how: How is such a game master made ready to run?
+    - how_parent: concordia_interrupt_driven
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L150-L324
+        kind: method
+
+concordia_settings:
+    - description: >
+          The settings: start time, the first part of action tags, the question to the entities,
+          events and entity states to begin with, and extra components.
+    - how_parent: concordia_setup
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L135-L147
+        kind: code
+
+concordia_first_events:
+    - description: >
+          Outside events, such as an alarm at noon, can be put in the queue beforehand. Entities
+          can begin with a mask and a timer. Without them, everyone listens to everything and has
+          a timer that is due at the start, so everyone acts once at the beginning, one after
+          another.
+    - how_parent: concordia_setup
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L208-L247
+        kind: code
+
+concordia_standard_answers:
+    - description: >
+          Each interrupt component is registered under the standard name for its question ("who is
+          next?", "what do they see?", "what happens?"). That is why the usual engine works
+          without knowing about interrupts.
+    - how_parent: concordia_setup
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/interrupt_driven.py#L249-L315
+        kind: code
+
+concordia_player_setup:
+    - description: >
+          Any entity will do as a player, with one condition: its reply must not begin with its
+          own name (setting "prefix_entity_name" off), or the name ends up in the action text.
+    - how_parent: concordia_setup
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/concat_act_component.py#L40-L73
+        kind: method
+
+concordia_scheduling_examples:
+    - description: >
+          Four small runnable stories with scripted answers instead of a model: a coffee shop, a
+          kitchen timer, a morning routine and a study hall. The best place to see the log of a
+          real run. Start with: python -m examples.interrupt_driven.scheduling_examples. Main
+          only.
+    - how_parent: concordia_setup
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/interrupt_driven/scheduling_examples.py
+        kind: file
+
+concordia_gaps:
+    - description: >
+          Things to know before building on it. They come from reading the code. All but the one
+          about judging actions were also seen in small test runs with scripted answers.
+    - how: How does the code behave in ways a reader might not expect?
+    - how_parent: concordia_interrupt_driven
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py
+        kind: file
+
+concordia_gap_ending:
+    - description: >
+          The setting "max_ticks" does nothing by itself: no part of the prefab or engine looks at
+          it. A run ends only at the engine's own "max_steps".
+    - how_parent: concordia_gaps
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L434-L438
+        kind: method
+
+concordia_gap_no_judge:
+    - description: >
+          Actions always succeed, and two entities can do contradictory things at the same
+          instant. A simulation with physics, distance or hearing has to replace or extend this
+          component. Our own rules on who hears and sees what would go here and in the choice of
+          who wakes.
+    - how_parent: concordia_gaps
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L37-L235
+        kind: class
+
+concordia_gap_no_timer:
+    - description: >
+          A reply without a timer makes the entity act again at the same instant, although the
+          parser's description promises one hour. One entity that ignores the format can use up
+          all steps.
+    - how_parent: concordia_gaps
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_resolution.py#L160-L162
+        kind: code
+
+concordia_gap_failure:
+    - description: >
+          If a model call fails, the entity has already lost its mask and timer and gets no new
+          ones. After that, only an event can wake it. When it was the only one left, the run
+          stops with an error.
+    - how_parent: concordia_gaps
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_scheduling.py#L372-L383
+        kind: method
+
+concordia_gap_leak:
+    - description: >
+          A timer wakes only its owner, but its text is still added to everyone else's missed
+          events. So others later read "Timer expired for Bob: secret plan".
+    - how_parent: concordia_gaps
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/interrupt_next_acting.py#L160-L163
+        kind: code
+
+concordia_entities:
+    - description: >
+          An "entity" is anyone who can observe and act: a character, but also the game master. It
+          is a thin shell. What it knows and how it thinks comes from its "components", small
+          parts plugged into it by name, such as an instruction, a memory or a plan.
+    - how: How can a character made of small parts perceive and act?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L196-L227
+        kind: class
+
+concordia_entity_interface:
+    - description: >
+          What every entity can do, seen from outside: it has a name, it observes and it acts.
+    - how: How does the rest of the library talk to a character, whatever is inside?
+    - how_parent: concordia_entities
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity.py#L204-L247
+        kind: class
+
+concordia_observe:
+    - description: >
+          Take in one piece of text about what the entity notices. Nothing is returned.
+    - how_parent: concordia_entity_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity.py#L240-L247
+        kind: method
+
+concordia_act:
+    - description: >
+          Answer one question, given as an "action spec", with a text.
+    - how_parent: concordia_entity_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity.py#L225-L238
+        kind: method
+
+concordia_action_spec:
+    - description: >
+          The question put to an entity: the wording ("What does Alice do next?"), the kind of
+          answer wanted, and the options if it is a choice.
+    - how_parent: concordia_entity_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity.py#L73-L135
+        kind: class
+
+concordia_output_type:
+    - description: >
+          The kinds of answers. Players give free text, a choice or a number. The game master has
+          kinds of its own: what does someone observe, who is next, what are they asked, what
+          happens, is it over, which game master is next.
+    - how_parent: concordia_entity_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity.py#L25-L40
+        kind: class
+
+concordia_context_component:
+    - description: >
+          The most common kind of part. When the entity is about to act, it adds a piece of text
+          to the "context", which becomes the prompt for the model. It is also told of every
+          observation and every action, so it can keep its own state.
+    - how: How does one small part add to what the entity thinks?
+    - how_parent: concordia_entities
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L230-L314
+        kind: class
+
+concordia_pre_act:
+    - description: >
+          Called before the entity acts. The component looks at the question and returns its text
+          for the prompt.
+    - how_parent: concordia_context_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L237-L253
+        kind: method
+
+concordia_post_act:
+    - description: >
+          Called with what the entity decided to do, so that a component can remember it.
+    - how_parent: concordia_context_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L255-L271
+        kind: method
+
+concordia_pre_observe:
+    - description: >
+          Called with every new observation. The memory-writing component stores it here. There is
+          a post_observe too.
+    - how_parent: concordia_context_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L273-L290
+        kind: method
+
+concordia_update:
+    - description: >
+          Called last, after acting or observing, to settle changes. The memory really stores new
+          entries only here, so that all components see the same memory during a phase.
+    - how_parent: concordia_context_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L306-L314
+        kind: method
+
+concordia_cached_component:
+    - description: >
+          The base of most ready-made components: its text doesn't depend on the question, is
+          computed once per turn, and can be read by other components. That is how one component
+          builds on another.
+    - how_parent: concordia_context_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/action_spec_ignored.py#L26-L159
+        kind: class
+
+concordia_cycle:
+    - description: >
+          The standard entity. It takes its components through a fixed series of phases for every
+          action and every observation.
+    - how: How does an entity go from a question to an answer, and from an event to a memory?
+    - how_parent: concordia_entities
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/agents/entity_agent.py#L31-L256
+        kind: class
+
+concordia_act_path:
+    - description: >
+          Acting: ask all components for their text (pre_act), let the acting component decide
+          with those texts, tell all components what was decided (post_act), then update.
+    - how_parent: concordia_cycle
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/agents/entity_agent.py#L151-L185
+        kind: method
+
+concordia_observe_path:
+    - description: >
+          Observing: show the observation to all components (pre_observe, then post_observe), then
+          update. The model is not asked to do anything here unless a component does so.
+    - how_parent: concordia_cycle
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/agents/entity_agent.py#L187-L213
+        kind: method
+
+concordia_parallel_calls:
+    - description: >
+          In each phase all components run at the same time in threads. Several of them may call
+          the model, so this saves a lot of waiting.
+    - how_parent: concordia_cycle
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/agents/entity_agent.py#L107-L149
+        kind: method
+
+concordia_acting_component:
+    - description: >
+          Every entity has exactly one. It gets the texts of all the other components and returns
+          the action.
+    - how: How is the final decision of an entity made from everything gathered?
+    - how_parent: concordia_entities
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L317-L340
+        kind: class
+
+concordia_concat_act:
+    - description: >
+          The usual one: join all texts in order, add the question, and ask the model.
+    - how_parent: concordia_acting_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/concat_act_component.py#L27-L172
+        kind: class
+
+concordia_select_act:
+    - description: >
+          Like the usual one, but the prompt holds the text of one chosen component only, not of
+          all of them. Main only.
+    - how_parent: concordia_acting_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/select_act_component.py#L25-L136
+        kind: class
+
+concordia_puppet_act:
+    - description: >
+          Gives fixed answers to certain questions, and asks the model for the rest. Handy for
+          experiments. ScriptedActComponent (scripted_act.py) goes further and follows a whole
+          script, line by line.
+    - how_parent: concordia_acting_component
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/puppet_act.py#L25-L121
+        kind: class
+
+concordia_thinking:
+    - description: >
+          Ready-made context components for minds. Mostly each one asks the model something and
+          adds the answer to the prompt.
+    - how: How is an entity given character, goals and reflection before the decision?
+    - how_parent: concordia_entities
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/question_of_recent_memories.py
+        kind: file
+
+concordia_instructions:
+    - description: >
+          A fixed text: play this person as realistically as possible, in the third person. It
+          builds on Constant, a component for any fixed text, such as a goal.
+    - how_parent: concordia_thinking
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/instructions.py#L22-L43
+        kind: class
+
+concordia_three_questions:
+    - description: >
+          Asks the model a question about the latest memories. The best-known use is three in a
+          row: What situation is this? What kind of person am I? What would such a person do here?
+    - how_parent: concordia_thinking
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/question_of_recent_memories.py#L52-L206
+        kind: class
+
+concordia_plan:
+    - description: >
+          Keeps a current plan, and asks the model at each turn whether to change it.
+    - how_parent: concordia_thinking
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/plan.py#L27-L187
+        kind: class
+
+concordia_relevant_memories:
+    - description: >
+          Sums up the present situation with the model and fetches the memories most like it.
+    - how_parent: concordia_thinking
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/all_similar_memories.py#L28-L125
+        kind: class
+
+concordia_slow_thinking:
+    - description: >
+          Lets a slow component think in the background, while the entity goes on acting with the
+          latest finished result. A Subscriber component reads what is published. Main only.
+    - how_parent: concordia_thinking
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/pubsub.py#L231-L658
+        kind: class
+
+concordia_game_master:
+    - description: >
+          The game master is an entity like the others, with other components. It plays the world:
+          it decides who acts, what they notice and what comes of it. Our simulation has no such
+          person; that work is split between code and a responder that interprets each event.
+    - how: How does one special entity run everything around the players?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/switch_act.py#L55-L382
+        kind: class
+
+concordia_switch:
+    - description: >
+          The game master's acting component. It looks at which kind of question the engine asks
+          and gives the answer of the component registered for it. Only when there is none does it
+          ask the model. This is why a game master can run partly or wholly on plain code.
+    - how_parent: concordia_game_master
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/switch_act.py#L274-L338
+        kind: method
+
+concordia_turn_order:
+    - description: >
+          Components that answer "who acts next?" and "what are they asked?".
+    - how: How does the game master choose who does something next, and in answer to what?
+    - how_parent: concordia_game_master
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/next_acting.py
+        kind: file
+
+concordia_model_picks:
+    - description: >
+          The model picks the next player from the names, given what has happened.
+    - how_parent: concordia_turn_order
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/next_acting.py#L47-L136
+        kind: class
+
+concordia_fixed_order:
+    - description: >
+          Round and round in a fixed sequence. NextActingInRandomOrder in the same file goes by
+          chance instead.
+    - how_parent: concordia_turn_order
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/next_acting.py#L257-L336
+        kind: class
+
+concordia_everyone_acts:
+    - description: >
+          Everyone, every time. For the simultaneous engine.
+    - how_parent: concordia_turn_order
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/next_acting.py#L139-L189
+        kind: class
+
+concordia_next_question:
+    - description: >
+          Lets the model word the question for the next player, and choose between free text and
+          options. FixedActionSpec in the same file always asks the same thing.
+    - how_parent: concordia_turn_order
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/next_acting.py#L495-L615
+        kind: class
+
+concordia_noticing:
+    - description: >
+          Answers "what does this player notice now?". If a text is waiting for the player in a
+          queue, such as the first lines of a scene, the player gets that. Otherwise the model
+          writes what the player sees, from the state of the world.
+    - how_parent: concordia_game_master
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/make_observation.py#L85-L270
+        kind: class
+
+concordia_resolution:
+    - description: >
+          A player only says what they try to do. The game master then decides what really
+          happens, usually in several small thinking steps with the model. This is the counterpart
+          of our responder that interprets an event.
+    - how: How does an attempt become what really happens?
+    - how_parent: concordia_game_master
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L40-L286
+        kind: class
+
+concordia_thought_chain:
+    - description: >
+          Runs a list of thinking steps, each of which takes the event so far and returns a better
+          version. You choose the steps. Others imagine the most likely outcome, or restate who
+          did what, where.
+    - how: How is the account of an event made more believable, bit by bit?
+    - how_parent: concordia_resolution
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L1290-L1316
+        kind: function
+
+concordia_success_step:
+    - description: >
+          Does the attempt work, and why?
+    - how_parent: concordia_thought_chain
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L596-L634
+        kind: function
+
+concordia_agency_step:
+    - description: >
+          If the event makes someone else act, ask that entity whether they would. If not, rewrite
+          the event.
+    - how_parent: concordia_thought_chain
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L841-L953
+        kind: class
+
+concordia_push_step:
+    - description: >
+          If the story repeats itself, add a complication.
+    - how_parent: concordia_thought_chain
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L1152-L1209
+        kind: function
+
+concordia_tell_witnesses:
+    - description: >
+          Asks the model for each player whether that player is aware of the event, and if so
+          queues it for them. In our simulation, positions and distances decide who hears and
+          sees.
+    - how_parent: concordia_resolution
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/event_resolution.py#L371-L539
+        kind: class
+
+concordia_world:
+    - description: >
+          Further components a game master can have to keep the world and the story in order.
+    - how: How does the game master keep the story consistent from turn to turn?
+    - how_parent: concordia_game_master
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/world_state.py
+        kind: file
+
+concordia_facts:
+    - description: >
+          The state of the world kept as short texts, which the model updates after each event.
+          There is no database and no fixed set of fields, unlike our registry of typed
+          components. Locations and GenerativeClock in the same file do the same for where
+          everyone is and what time the story says it is.
+    - how_parent: concordia_world
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/world_state.py#L35-L173
+        kind: class
+
+concordia_goods:
+    - description: >
+          Who owns how much of what. The model says what changed, and the component keeps the
+          numbers.
+    - how_parent: concordia_world
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/inventory.py#L80-L402
+        kind: class
+
+concordia_payoffs:
+    - description: >
+          For games: turns the players' choices into scores by a function you write, and tells the
+          players.
+    - how_parent: concordia_world
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/payoff_matrix.py#L37-L237
+        kind: class
+
+concordia_scenes:
+    - description: >
+          Leads the players through a list of scenes, each with its people, opening text and
+          number of rounds.
+    - how_parent: concordia_world
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/scene_tracker.py#L51-L547
+        kind: class
+
+concordia_ending:
+    - description: >
+          Answers "is it over?". Others in the same file never end, or end when the scenes are
+          done.
+    - how_parent: concordia_world
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/terminate.py#L25-L66
+        kind: class
+
+concordia_engines:
+    - description: >
+          An "engine" is the outer loop. It has no knowledge of the world: it asks the game master
+          its questions in a certain order and passes texts between players and game master.
+    - how: How is everything kept going, turn after turn?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engine.py#L30-L87
+        kind: class
+
+concordia_sequential:
+    - description: >
+          One player acts per step. Everyone observes first, then the game master picks one, who
+          acts, and the action is resolved.
+    - how_parent: concordia_engines
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/sequential.py#L223-L390
+        kind: method
+
+concordia_simultaneous:
+    - description: >
+          Several players act in the same step, and their actions are resolved together. The
+          interrupt-driven game master uses this one.
+    - how_parent: concordia_engines
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/simultaneous.py#L69-L465
+        kind: class
+
+concordia_asynchronous:
+    - description: >
+          Every player has a loop of its own in its own thread and acts at its own pace in real
+          time. There is no common simulated clock, so the order of things depends on how fast the
+          model answers.
+    - how_parent: concordia_engines
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/engines/asynchronous.py#L132-L687
+        kind: class
+
+concordia_step_control:
+    - description: >
+          Play, pause, one step, stop. The engine waits here before each step.
+    - how_parent: concordia_engines
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/environment/step_controller.py#L40-L198
+        kind: class
+
+concordia_simulation:
+    - description: >
+          You describe a simulation as data: which kinds of entities there are, who takes part,
+          with which settings. One object then builds everything and runs it.
+    - how: How do participants, rules and an opening text come together into something that runs?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L42-L726
+        kind: class
+
+concordia_prefab:
+    - description: >
+          A "prefab" is a recipe for an entity: a class with default settings and a "build" method
+          that makes the components and plugs them together. Many prefabs accept further
+          components of your own, so you can extend one without copying it.
+    - how_parent: concordia_simulation
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/prefab.py#L34-L133
+        kind: class
+
+concordia_config:
+    - description: >
+          The description of one simulation: the available prefabs, the list of participants, the
+          opening text and the highest number of steps.
+    - how: How does a description say who takes part, and as what?
+    - how_parent: concordia_simulation
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/prefab.py#L143-L148
+        kind: class
+
+concordia_instance:
+    - description: >
+          One participant: which prefab, which role, and the settings, such as name and goal.
+    - how_parent: concordia_config
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/prefab.py#L136-L140
+        kind: class
+
+concordia_role:
+    - description: >
+          Entity (a player), game master, or initializer (a game master that runs first, to set
+          things up).
+    - how_parent: concordia_config
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/prefab.py#L28-L31
+        kind: class
+
+concordia_building_running:
+    - description: >
+          The object that builds all participants from the description and hands them to the
+          engine.
+    - how: How does a written description come to life?
+    - how_parent: concordia_simulation
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L45-L116
+        kind: method
+
+concordia_add_player:
+    - description: >
+          Builds a player with a memory of their own. Game masters are built the same way, but
+          share one memory among themselves.
+    - how_parent: concordia_building_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L183-L233
+        kind: method
+
+concordia_play:
+    - description: >
+          Runs the engine's loop, initializers first, and returns the log.
+    - how_parent: concordia_building_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L235-L347
+        kind: method
+
+concordia_ready_players:
+    - description: >
+          Recipes for players that come with the library.
+    - how: How do the characters that come with the library differ?
+    - how_parent: concordia_simulation
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/entity/basic.py
+        kind: file
+
+concordia_basic_player:
+    - description: >
+          Asks itself the three questions about situation, person and what such a person would do.
+          A good starting point. There is a version with a plan too.
+    - how_parent: concordia_ready_players
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/entity/basic.py#L34-L241
+        kind: class
+
+concordia_minimal_player:
+    - description: >
+          Only instructions and recent observations, with room for your own components. The
+          cheapest: one model call per action.
+    - how_parent: concordia_ready_players
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/entity/minimal.py#L33-L176
+        kind: class
+
+concordia_rational_player:
+    - description: >
+          Weighs the options and takes the best one for its goal, rather than acting in character.
+    - how_parent: concordia_ready_players
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/entity/rational.py#L46-L221
+        kind: class
+
+concordia_ready_masters:
+    - description: >
+          Recipes for game masters. There are about a dozen; these show the range.
+    - how: How do the recipes for running a world differ?
+    - how_parent: concordia_simulation
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/generic.py
+        kind: file
+
+concordia_generic_master:
+    - description: >
+          For general purposes. The model decides nearly everything, with thinking steps you can
+          add.
+    - how_parent: concordia_ready_masters
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/generic.py#L31-L299
+        kind: class
+
+concordia_dialogic_master:
+    - description: >
+          For conversations: what someone says is simply said, with nothing to resolve.
+    - how_parent: concordia_ready_masters
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/dialogic.py#L30-L258
+        kind: class
+
+concordia_situated_master:
+    - description: >
+          Adds places and a state of the world. Another version adds a clock.
+    - how_parent: concordia_ready_masters
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/situated.py#L31-L320
+        kind: class
+
+concordia_game_theory_master:
+    - description: >
+          For decision games with scores, played in scenes.
+    - how_parent: concordia_ready_masters
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/game_theoretic_and_dramaturgic.py#L120-L319
+        kind: class
+
+concordia_backstory_master:
+    - description: >
+          An initializer: runs before the others and gives each player memories of a childhood and
+          youth, written by the model.
+    - how_parent: concordia_ready_masters
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/game_master/formative_memories_initializer.py#L171-L239
+        kind: class
+
+concordia_memory_and_model:
+    - description: >
+          Everything an entity remembers is a list of short texts, and every bit of thinking is a
+          prompt to a language model. Both sit behind small interfaces, so either can be
+          exchanged.
+    - how: How does an entity keep the past in mind and think?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/language_model/language_model.py#L37-L104
+        kind: class
+
+concordia_bank:
+    - description: >
+          The store: a table of texts, each with an "embedding", a list of numbers that is similar
+          for texts of similar meaning. You supply the function that makes the embeddings.
+    - how: How are remembered texts stored and found again?
+    - how_parent: concordia_memory_and_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/associative_memory/basic_associative_memory.py#L30-L274
+        kind: class
+
+concordia_bank_add:
+    - description: >
+          Store one text. Line breaks become spaces, and by default an exact repeat is dropped.
+    - how_parent: concordia_bank
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/associative_memory/basic_associative_memory.py#L91-L118
+        kind: method
+
+concordia_bank_similar:
+    - description: >
+          The texts closest in meaning to a query.
+    - how_parent: concordia_bank
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/associative_memory/basic_associative_memory.py#L188-L213
+        kind: method
+
+concordia_bank_recent:
+    - description: >
+          The latest texts, in the order they were stored.
+    - how_parent: concordia_bank
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/associative_memory/basic_associative_memory.py#L233-L252
+        kind: method
+
+concordia_remembering:
+    - description: >
+          The component that gives an entity access to its store. New entries wait until the end
+          of the phase.
+    - how: How do observations get into storage and back into the prompt?
+    - how_parent: concordia_memory_and_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/memory.py#L113-L235
+        kind: class
+
+concordia_observation_store:
+    - description: >
+          Writes each observation to memory, marked "[observation]".
+    - how_parent: concordia_remembering
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/observation.py#L30-L73
+        kind: class
+
+concordia_last_observations:
+    - description: >
+          Adds the latest observations to the prompt.
+    - how_parent: concordia_remembering
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/observation.py#L76-L153
+        kind: class
+
+concordia_model_interface:
+    - description: >
+          A model needs only two methods, so connecting another one is little work.
+    - how: How can any company's language model be connected?
+    - how_parent: concordia_memory_and_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/language_model/language_model.py
+        kind: file
+
+concordia_sample_text:
+    - description: >
+          Continue a prompt with free text.
+    - how_parent: concordia_model_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/language_model/language_model.py#L40-L76
+        kind: method
+
+concordia_sample_choice:
+    - description: >
+          Pick one of several answers.
+    - how_parent: concordia_model_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/language_model/language_model.py#L78-L104
+        kind: method
+
+concordia_vendors:
+    - description: >
+          Connections to the services of Google, OpenAI, Amazon, Mistral, Groq, Together and
+          others, and to models on your own computer (Ollama, vLLM), chosen by name.
+    - how_parent: concordia_model_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/language_models/__init__.py#L62-L98
+        kind: function
+
+concordia_wrappers:
+    - description: >
+          Models can be wrapped in others. This one tries again after an error; another limits the
+          number of calls, and a third measures them. NoLanguageModel gives empty texts and random
+          choices, for tests of the machinery without cost.
+    - how_parent: concordia_model_interface
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/language_model/retry_wrapper.py#L24-L130
+        kind: class
+
+concordia_document:
+    - description: >
+          Most prompts are built as a "document": statements are added, a question is asked, and
+          the answer becomes part of the text. So a later question sees the earlier thinking.
+    - how: How is a prompt built up from earlier questions and answers?
+    - how_parent: concordia_memory_and_model
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/document/interactive_document.py#L47-L356
+        kind: class
+
+concordia_open_question:
+    - description: >
+          Ask the model and keep the answer in the document.
+    - how_parent: concordia_document
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/document/interactive_document.py#L142-L195
+        kind: method
+
+concordia_choice_question:
+    - description: >
+          Let the model pick from lettered options, in random order by default so that position
+          doesn't matter.
+    - how_parent: concordia_document
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/document/interactive_document.py#L303-L343
+        kind: method
+
+concordia_running:
+    - description: >
+          What surrounds a simulation in use: records of what happened, saving and restoring,
+          people taking part, and code by others to build on.
+    - how: How is a simulation followed, kept, joined and extended?
+    - how_parent: concordia_mission
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/utils/simulation_server.py#L40-L1153
+        kind: class
+
+concordia_logging:
+    - description: >
+          Every component reports what it did, with the prompts it used. The result is one log per
+          run that can be searched, saved as JSON or shown as a web page.
+    - how: How can a reader find out afterwards why somebody did something?
+    - how_parent: concordia_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/utils/structured_logging.py#L200-L630
+        kind: class
+
+concordia_log_page:
+    - description: >
+          Turns the log into a web page with steps, entities and prompts to open.
+    - how_parent: concordia_logging
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/utils/structured_logging_html.py#L34-L470
+        kind: function
+
+concordia_log_query:
+    - description: >
+          Lets a program, or an AI assistant, look things up in the log: one entity's timeline,
+          one step, one component. The command-line tool concordia_log does the same in a
+          terminal.
+    - how_parent: concordia_logging
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/utils/structured_logging.py#L633-L1034
+        kind: class
+
+concordia_checkpoints:
+    - description: >
+          Everything needed to go on later: the state of every component of every entity. Our
+          simulation needs no such file, since its state is always in the database.
+    - how: How can a run stop today and go on tomorrow?
+    - how_parent: concordia_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L349-L400
+        kind: method
+
+concordia_save:
+    - description: >
+          Writes one JSON file per step.
+    - how_parent: concordia_checkpoints
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L586-L608
+        kind: method
+
+concordia_restore:
+    - description: >
+          Puts the saved states back, and adds entities that are missing. The engine's own
+          position in its loop is not restored.
+    - how_parent: concordia_checkpoints
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/prefabs/simulation/generic.py#L610-L657
+        kind: method
+
+concordia_component_state:
+    - description: >
+          Every component must be able to give its state as plain data and take it back. A
+          component of your own needs this too.
+    - how_parent: concordia_checkpoints
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/typing/entity_component.py#L164-L181
+        kind: code
+
+concordia_people:
+    - description: >
+          Ways for a person to play a character or steer the simulation.
+    - how: How can a human play or steer?
+    - how_parent: concordia_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/human_act_component.py
+        kind: file
+
+concordia_human_act:
+    - description: >
+          An acting component that asks a person instead of the model. It waits for the answer,
+          and asks again if it doesn't fit the question. The step waits with it. Main only.
+    - how_parent: concordia_people
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/agent/human_act_component.py#L114-L218
+        kind: class
+
+concordia_live_server:
+    - description: >
+          A small web server that shows a running simulation, with play, pause and step, and lets
+          you change the state of components.
+    - how_parent: concordia_people
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/utils/simulation_server.py#L40-L60
+        kind: code
+
+concordia_roster:
+    - description: >
+          Lets players join and leave while the simulation runs. Main only.
+    - how_parent: concordia_people
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/components/game_master/player_roster.py#L99-L333
+        kind: class
+
+concordia_contrib:
+    - description: >
+          Code contributed by others, less settled than the core. Much of it is main only.
+    - how: How does the community extend the core?
+    - how_parent: concordia_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/__init__.py
+        kind: file
+
+concordia_topic_bus:
+    - description: >
+          Named channels on which any part can publish and others listen, with the time of each
+          message. Main only.
+    - how: How do parts of a simulation send messages to each other?
+    - how_parent: concordia_contrib
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/pubsub/topics.py#L251-L749
+        kind: class
+
+concordia_message_to_event:
+    - description: >
+          Turns a message into an event for the interrupt scheduler, with the topic as its tag.
+          Main only.
+    - how_parent: concordia_topic_bus
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/pubsub/topics.py#L200-L218
+        kind: function
+
+concordia_transport:
+    - description: >
+          Makes a channel imperfect: messages arrive late, garbled or not at all. A delay per
+          message, such as by distance, is possible. That is the nearest thing here to our
+          reaction times. Main only.
+    - how_parent: concordia_topic_bus
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/pubsub/operators.py#L498-L797
+        kind: function
+
+concordia_tick_clock:
+    - description: >
+          Runs background thinking on simulated time instead of real time, so that a run can be
+          repeated exactly. Main only.
+    - how_parent: concordia_topic_bus
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/pubsub/sim_time.py#L89-L299
+        kind: class
+
+concordia_location_filter:
+    - description: >
+          Works out with the model who is where, and limits what each one learns to their own
+          place. Main only.
+    - how_parent: concordia_contrib
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/components/game_master/location_based_filter.py#L25-L219
+        kind: class
+
+concordia_ledger:
+    - description: >
+          Exact bookkeeping of goods in code, without a model. An example of hard state next to a
+          language model. Main only.
+    - how_parent: concordia_contrib
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/components/game_master/stock_flow_ledger.py#L711-L763
+        kind: class
+
+concordia_mcp_tools:
+    - description: >
+          Lets entities use tools offered by an MCP server, the same protocol our simulation
+          offers its tools through. Main only.
+    - how_parent: concordia_contrib
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/concordia/contrib/components/game_master/mcp_tool_executor.py#L27-L173
+        kind: class
+
+concordia_examples:
+    - description: >
+          Complete simulations to run and to copy from.
+    - how: How can a reader see the library in use?
+    - how_parent: concordia_running
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/README.md
+        kind: file
+
+concordia_deep_time:
+    - description: >
+          A game about a planet over millions of years. It uses the interrupt scheduler on its
+          own, without the interrupt-driven game master: species act only when a matching event or
+          their timer wakes them. A good model for using only the scheduler. Main branch.
+    - how_parent: concordia_examples
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/deep_time/wakeups.py#L63-L200
+        kind: class
+
+concordia_adventure:
+    - description: >
+          Interactive fiction with a human player, on the asynchronous engine. Characters a little
+          way off take turns through the interrupt scheduler. Main branch.
+    - how_parent: concordia_examples
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/adventure/adventure_specific_components.py
+        kind: file
+
+concordia_island:
+    - description: >
+          A town of residents with homes, jobs and daily routines, on the asynchronous engine.
+          Main branch.
+    - how_parent: concordia_examples
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/concordia_island/README.md
+        kind: file
+
+concordia_games:
+    - description: >
+          Small games with one common runner: haggling, choosing a pub together, a reality show
+          and others.
+    - how_parent: concordia_examples
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/games/run.py
+        kind: file
+
+concordia_tutorial:
+    - description: >
+          A notebook that leads through a first simulation. Start here to try the library.
+    - how_parent: concordia_examples
+    - source_file:
+        value: https://github.com/google-deepmind/concordia/blob/4e1d1429e39f1a7656e7b7ad1116ecd0569f167d/examples/tutorial.ipynb
+        kind: file

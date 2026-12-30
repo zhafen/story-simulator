@@ -236,3 +236,20 @@ def character_model() -> str:
     - how_parent: story_sim_config_keyed_subagent
     """
     return os.environ.get("STORY_SIM_CHARACTER_MODEL") or keyed_subagent_model()
+
+
+def instant_speech() -> bool:
+    """Whether hearers get a line whole the moment it starts, like a chat message, instead of hearing it as it is said.
+
+    Read from STORY_SIM_INSTANT_SPEECH: "yes" or "no" (the default). Either
+    way saying a line keeps its speaker busy for as long as it takes.
+
+    Components
+    ----------
+    - how: How is it chosen whether lines are delivered at once?
+    - how_parent: story_sim_talk_takes_time
+    """
+    value = os.environ.get("STORY_SIM_INSTANT_SPEECH", "no").strip().lower()
+    if value not in ("yes", "no"):
+        raise ValueError(f"STORY_SIM_INSTANT_SPEECH must be yes or no, got {value!r}")
+    return value == "yes"

@@ -70,6 +70,7 @@ from __future__ import annotations
 
 from mcp.server.fastmcp import Context, FastMCP
 
+from story_simulator.config import instant_speech
 from story_simulator import core
 
 server = FastMCP(
@@ -99,7 +100,7 @@ server = FastMCP(
         "\"interrupted\"), that event's own `event_state` transition, and anything it changes "
         "about the entities it involves. Each line anyone says "
         "is a `speech` row on its speaker, written when it starts (start_time, text, "
-        "heard_by, thread, type), not only quoted in the outcome. Hearers have heard it once it is over, and "
+        "heard_by, thread, type), not only quoted in the outcome. Hearers " + ("get it at once" if instant_speech() else "have heard it once it is over") + ", and "
         "saying it keeps the speaker busy: the row's duration is filled in for you, and a line started while its speaker is still saying another is refused. "
         "A whisper (a direct message) is a speech row with type whisper and heard_by naming "
         "its recipients (only those within 20 m) plus the speaker: no one else hears it. "

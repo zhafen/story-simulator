@@ -48,6 +48,7 @@ from story_simulator.config import (
     DEFAULT_WORLD_DIR,
     MANIFEST_DIR,
     event_responder,
+    instant_speech,
     keyed_subagent_time_budget_seconds,
     registry_schema_name,
     registry_url,
@@ -600,7 +601,7 @@ async def resolve_event(
             f"record each line as a `speech` row on its speaker "
             f"when it starts: start_time, text, heard_by, thread, type (its "
             f"duration, the time saying it takes, is filled in for you; hearers "
-            f"have heard it once it is over, and nobody can start a "
+            f"{'get it at once' if instant_speech() else 'have heard it once it is over'}, and nobody can start a "
             f"line while still saying another) -- see view_entity('speech'). A whisper (a "
             f"character's line 'whisper <alias>: \"...\"') is a speech row "
             f"with type whisper and heard_by its speaker plus the named "

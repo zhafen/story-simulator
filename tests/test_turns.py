@@ -249,7 +249,8 @@ def test_a_pause_outlives_a_restart(tmp_path, monkeypatch, restart):
     assert r["status"] == "done"
     chosen = [e for step, e, _ in seen if step == "resolve"]
     assert sorted(chosen) == ["bob_check_in_1", "bob_check_in_2", "player_check_in_1", "player_check_in_2"]
-    assert all(1.0 < at < 1.3 or 3.0 < at < 3.3 for _, _, at in seen)
+    over = speech.speaking_time("Look.")  # as long as "There!"
+    assert all(1.0 < at - over < 1.3 or 3.0 < at - over < 3.3 for _, _, at in seen)
 
 
 def test_a_rewind_takes_the_waiting_turns_back(tmp_path, monkeypatch):
@@ -345,7 +346,7 @@ def test_state_is_one_row_of_json(tmp_path, monkeypatch):
     t.write("bob_check_in_1:\n    - event: {start_time: 0.0, duration: 2.0}\n    - event_state: {value: planned}\n")
     t.settle(said("ann", 7.0, "Later.", "bob"))
     state = json.loads(t.registrar.safe_view_current("turn_state.value", core.WORLD_CLOCK_ALIAS).to_scalar())
-    assert [(e["timestamp"], e["tag"]) for e in state["queue"]] == [("7.0", "speech.chat.ann")]
+    assert [(e["timestamp"], e["tag"]) for e in state["queue"]] == [(str(7.0 + speech.speaking_time("Later.")), "speech.chat.ann")]
     assert state["sight"] == {"ann": ["bob"], "bob": ["ann"]}
 
 
@@ -413,3 +414,21 @@ def test_a_line_is_noticed_once_it_is_over_and_heard_in_part_before(tmp_path, mo
     at = next(at for at, who in t.asked if who == "ann")
     assert 4.0 + DRAWN[0] <= at <= 4.0 + DRAWN[1]
     assert "bread" in t.prompts["ann"]
+
+
+def test_lines_can_still_be_delivered_at_once(tmp_path, monkeypatch):
+    """With STORY_SIM_INSTANT_SPEECH=yes the hearer has the whole line, and a turn, a reaction time after its start.
+
+    Components
+    ----------
+    - how: Does the setting for instant delivery bring the old rule back?
+    """
+    monkeypatch.setenv("STORY_SIM_INSTANT_SPEECH", "yes")
+    t = Table(tmp_path, monkeypatch, player=("player", 0.0), ann=("person", 2.0))
+    t.write("player:\n    - speech: {start_time: 0.0, duration: 4.0, text: Come and look at this bread, heard_by: ann}\n")
+    t.go()
+    assert t.asked[0][1] == "ann" and DRAWN[0] <= t.asked[0][0] <= DRAWN[1]
+    assert "look at this bread" in t.prompts["ann"] and "start another yet:\n- player" in t.prompts["ann"]
+    monkeypatch.setenv("STORY_SIM_INSTANT_SPEECH", "maybe")
+    with pytest.raises(ValueError, match="yes or no"):
+        t.settle()

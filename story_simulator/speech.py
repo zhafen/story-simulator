@@ -2,7 +2,8 @@
 
 Saying a line out loud takes `speaking_time`. Everyone in reach hears it
 word by word (`so_far`) and has heard it once it is over, which is when
-they notice it. Its speaker can't start another until then
+they notice it (all at once instead with `config.instant_speech`). Its
+speaker can't start another until then
 (`time_speech`). The player and the model-driven characters follow the
 same rule.
 
@@ -22,6 +23,8 @@ import re
 from typing import NamedTuple
 
 import yaml
+
+from story_simulator.config import instant_speech
 
 SYLLABLES_PER_S = 4.5
 # What that rate comes to in the characters' own lines, for the prompt.
@@ -97,6 +100,16 @@ def spoken(row: dict) -> Spoken:
         heard = str(row["heard"])
         return Spoken(start + min(duration, speaking_time(heard)), heard, True)
     return Spoken(start + duration, text, False)
+
+
+def heard_at(row: dict) -> float:
+    """When its hearers have heard speech `row`: once it is over, or at its start with `config.instant_speech`.
+
+    Components
+    ----------
+    - how: When has a line reached those who hear it?
+    """
+    return float(row["start_time"]) if instant_speech() else spoken(row).end
 
 
 def time_speech(yaml_text: str, said: list[dict]) -> str:

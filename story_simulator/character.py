@@ -42,10 +42,10 @@ import math
 import re
 from typing import Any
 
-from story_simulator.config import model_driven_characters
+from story_simulator.config import instant_speech, model_driven_characters
 from story_simulator.debug_log import Span, timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
-from story_simulator.speech import WORDS_PER_S, Spoken, so_far, spoken
+from story_simulator.speech import WORDS_PER_S, Spoken, heard_at, so_far, spoken
 
 EARSHOT_M = 20.0
 # A shout (speech type shout) reaches everyone strictly within this range.
@@ -306,8 +306,7 @@ def _heard(
 ) -> list[tuple[bool, str, float]]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line, when).
 
-    When is the line's end, as it is heard once it is said, or its start for
-    `who`'s own.
+    When is `heard_at`, or the line's start for `who`'s own.
 
     A line counts when that is strictly before `now` and `_hears` says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
     'you whispered to Y: "..."' for `who`'s own); a shout 'X shouted: "..."'
@@ -320,7 +319,7 @@ def _heard(
     heard = []
     for row, line in _spoken_rows(registrar) if said is None else said:
         start = row["start_time"]
-        when = float(start) if own else line.end
+        when = float(start) if own else heard_at(row)
         if not (now - SPEECH_WINDOW_S <= when < now):
             continue
         if not _hears(row, who, positions):
@@ -548,11 +547,12 @@ def perception(
     seen = _seen_lines(registrar, who, now, positions)
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
     talking = [
-        f'- {row["alias"]}: "{so_far(s.text, (now - float(row["start_time"])) / (s.end - float(row["start_time"])))}..."' for row, s in said
-        if row["alias"] != who and float(row["start_time"]) < now <= s.end and _hears(row, who, positions)
+        f"- {row['alias']}" if instant_speech() else f'- {row["alias"]}: "{so_far(s.text, (now - float(row["start_time"])) / (s.end - float(row["start_time"])))}..."' for row, s in said
+        if row["alias"] != who and float(row["start_time"]) < now < s.end + (0 if instant_speech() else 1e-9) and _hears(row, who, positions)
     ]
     if talking:
-        lines.append("Still speaking, with what you have heard of it so far:\n" + "\n".join(talking))
+        lines.append(("Still busy saying their last line, so they can't start another yet" if instant_speech()
+                      else "Still speaking, with what you have heard of it so far") + ":\n" + "\n".join(talking))
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
     felt = _contact_lines(registrar, who, now)
     if felt:
@@ -617,7 +617,7 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"{private}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now, said)}\n\n"
         "Rules: you communicate only by speaking aloud, heard by everyone within "
-        f"{EARSHOT_M:g} m (strictly). Saying a line takes time, about {WORDS_PER_S:g} words a second, and it is only heard whole once you are done: "
+        f"{EARSHOT_M:g} m (strictly). Saying a line takes time, about {WORDS_PER_S:g} words a second, and it is {'heard at once all the same' if instant_speech() else 'only heard whole once you are done'}: "
         "you stay free to move and act meanwhile, but can't start another until then. " + _room_to_talk(registrar, who, now, said) + "To whisper "
         "instead (a private message only the one you name gets, if within "
         f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. To shout "

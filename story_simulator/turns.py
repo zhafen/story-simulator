@@ -588,7 +588,7 @@ class Game:
 
         for r in new["speech"]:
             who, at = r["alias"], r.get("start_time")
-            end = speech.spoken(r).end if at is not None else None  # a line is noticed once it is said
+            end = speech.heard_at(r) if at is not None else None
             if at is not None and not (first and end < now):
                 happens(f"speech.{character._speech_type(r)}.{who}", f"{who} said something",
                         [w for w in self.takers if w != who and w not in foes and character._hears(r, w, positions)], end, who)

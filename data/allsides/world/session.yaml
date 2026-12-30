@@ -9718,6 +9718,14 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player anhes dolris instes owzek
+    start_time: 722.7843
+    text: Patience costs nothing, but it isn't worth nothing either. What you spent
+      on it, I'd like to know the price of.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -9731,14 +9739,6 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.5556
-    heard_by: player anhes dolris instes owzek
-    start_time: 722.7843
-    text: Patience costs nothing, but it isn't worth nothing either. What you spent
-      on it, I'd like to know the price of.
     thread: main
     type: chat
 - speech:
@@ -18463,6 +18463,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 938.3915
+    text: A bit disappointed, I'll admit. But later is fine, and I'll hold you to
+      it.
+    thread: main
+    type: chat
+- speech:
     duration: 2.2222
     heard_by: player owzek anhes dolris instes
     start_time: 785.6897
@@ -22804,6 +22812,15 @@ instes_check_in_190:
 - event:
     duration: 0.1999
     start_time: 938.1916
+- outcome:
+    progress: complete
+    value: 'World 938.3915 s: Instes nods to the player and settles back in her chair,
+      one hand open on the table. Says in the main thread (proximity text chat, 20
+      m): "A bit disappointed, I''ll admit. But later is fine, and I''ll hold you
+      to it." Everyone nearby gets it at once.'
+- event_state:
+    time: 938.3915
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -22815,9 +22832,6 @@ instes_check_in_190:
 - description:
     time: 933.5148999999999
     value: 'instes''s check-in 190: instes takes in the surroundings and may act.'
-- event_state:
-    time: 933.5148999999999
-    value: planned
 - involved_entity: instes
 instes_check_in_2:
 - object:
@@ -38132,6 +38146,10 @@ player_check_in_147:
 - event:
     duration: 15.0
     start_time: 933.5148999999999
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 948.5148999999999
 - object:
     type: event
 - description:
@@ -43422,6 +43440,7 @@ simulation_clock:
 - world_clock: 731.4031
 - world_clock: 746.6896
 - world_clock: 933.5148999999999
+- world_clock: 948.5148999999999
 - world_clock: 913.4181000000001
 - world_clock: 878.7048
 - world_clock: 908.5148999999999

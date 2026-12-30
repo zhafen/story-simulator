@@ -79,6 +79,35 @@ literature_review:
             - reference:
                   title: interrupt_scheduling.py
                   url: https://github.com/google-deepmind/concordia/blob/main/concordia/components/game_master/interrupt_scheduling.py
+        one_rule_for_every_component:
+            - description: >
+                  In DEVS, a formalism for event-based models, each component
+                  has at most one scheduled event of its own. An event from
+                  outside reaches it first by the same rule for all: it
+                  drops the scheduled one and decides anew. Concordia's queue
+                  is alike: one timer per entity, cleared when it is polled,
+                  and a mask saying which events poll it. Engagement Process
+                  has LLM agents sleep until a time or a new observation.
+                  (Second pass, 2026-12-30: Concordia read in code, the
+                  others from search summaries only.)
+            - reference:
+                  title: An Introduction to Classic DEVS (arXiv:1701.07697)
+                  url: https://arxiv.org/pdf/1701.07697
+            - reference:
+                  title: Engagement Process (arXiv:2605.11484)
+                  url: https://arxiv.org/pdf/2605.11484
+        story_sim_is_partly_event_based:
+            - description: >
+                  The kernel is event-based: the clock jumps to the earliest
+                  end of a scheduled event. The wake-ups around it are not
+                  quite: a sweep after each event looks for what is new
+                  (closer to activity scanning), players are left out, a
+                  reaction doesn't replace a turn already scheduled, and the
+                  staleness check never drops anything. Sedgewick and Wayne,
+                  whom the loop follows, do drop events made stale by a later one.
+            - reference:
+                  title: Event-driven simulation (Algorithms, 4th ed., 6.1)
+                  url: https://algs4.cs.princeton.edu/61event/
     predicting_outcomes:
         data:
             - description: Using LLMs to predict outcomes.

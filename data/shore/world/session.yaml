@@ -54,6 +54,13 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 1.7778
+    heard_by: player settler world_soul
+    start_time: 369.776
+    text: Then I'll leave it just as it is.
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     heard_by: player settler world_soul
     start_time: 356.5737
@@ -439,6 +446,13 @@ player:
     heard_by: settler world_soul
     start_time: 10.4157
     text: Well, part of what I'm here for is to help you find a name.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    heard_by: settler world_soul
+    start_time: 365.205
+    text: I'm happy with what I'm wearing now, more than most anytime.
     thread: main
     type: chat
 - speech:
@@ -1453,23 +1467,73 @@ player_check_in_34:
 - event:
     duration: 0.2067
     start_time: 364.9987
+- outcome:
+    progress: complete
+    value: 'World 365.205 s: the player answers.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["\"I''m happy with what I''m wearing now, more than most anytime.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T05:01:31.614915+00:00'
+    saved_at: '2026-12-30T05:36:25.503300+00:00'
     time: 365.2054
+- event_state:
+    time: 365.2054
+    value: complete
 - object:
     type: event
 - description:
     time: 362.3709
     value: 'player''s check-in 34: player takes in the surroundings and may act.'
-- event_state:
-    time: 362.3709
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_35:
+- event:
+    duration: 0.2103
+    start_time: 366.5893
+- outcome:
+    progress: complete
+    value: The player finishes speaking and listens.
+- pending_resolution:
+    answers: '["I finish speaking and listen."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:37:01.956107+00:00'
+    time: 366.7996
+- event_state:
+    time: 366.7996
+    value: complete
+- object:
+    type: event
+- description:
+    time: 365.2054
+    value: 'player''s check-in 35: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_36:
+- event:
+    duration: 0.1532
+    start_time: 371.5538
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:37:39.207546+00:00'
+    time: 371.70700000000005
+- object:
+    type: event
+- description:
+    time: 368.6981
+    value: 'player''s check-in 36: player takes in the surroundings and may act.'
+- event_state:
+    time: 368.6981
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
     woken_by_speech: true
 player_check_in_4:
 - event:
@@ -1880,6 +1944,13 @@ settler:
     heard_by: player world_soul
     start_time: 119.43
     text: Gods! And me dressed like this! Which of them does velvet?
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    heard_by: player world_soul
+    start_time: 368.698
+    text: Happy in what you wear! Then you are the best-dressed of us both.
     thread: main
     type: chat
 - speech:
@@ -2845,6 +2916,86 @@ settler_check_in_25:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_26:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2281
+    start_time: 366.5893
+- outcome:
+    progress: complete
+    value: 'World 366.8 s: the settler dips their head to the thread, then turns to
+      the player and listens without a word. Their hands are still busy with the trousers,
+      so they can''t be clasped yet.'
+- event_state:
+    time: 366.81739999999996
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I dip my head to the gold thread, then turn to the player as they
+      speak, hands clasped behind my back under the velvet tails, my eyes on them,
+      and listen without a word."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:37:10.457526+00:00'
+    time: 366.81739999999996
+- description:
+    time: 366.7996
+    value: 'settler''s check-in 26: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+settler_check_in_27:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1598
+    start_time: 368.5383
+- outcome:
+    progress: complete
+    value: 'World 368.7 s: the settler looks the player over, approves, and goes on
+      with the trousers.'
+- event_state:
+    time: 368.6981
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["Balanced on one leg, I look the player over from collar to shoes and
+      back, and give a slow, grave nod. \"Happy in what you wear! Then you are the
+      best-dressed of us both.\" I get my other leg into the new trousers with one
+      last hop, fasten them and smooth both satin stripes flat with my palms."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:37:26.029220+00:00'
+    time: 368.6981
+- description:
+    time: 366.81739999999996
+    value: 'settler''s check-in 27: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_28:
+- event:
+    duration: 0.2286
+    start_time: 371.5538
+- object:
+    type: event
+- description:
+    time: 371.70700000000005
+    value: 'settler''s check-in 28: settler takes in the surroundings and may act.'
+- event_state:
+    time: 371.70700000000005
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -3189,6 +3340,19 @@ settler_is_dressed:
 - event_state:
     time: 324.5
     value: complete
+settler_listens_to_the_player:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 366.817
+- description:
+    time: 366.817
+    value: The settler dips their head to the gold thread, then turns to the player
+      as they speak and listens without a word, eyes on them, one leg in the new trousers.
+- event_state:
+    time: 366.81739999999996
+    value: complete
 settler_looks_over_the_shrines:
 - object:
     type: event
@@ -3203,6 +3367,20 @@ settler_looks_over_the_shrines:
       and their free hand smooths down the front of their plain shirt.
 - event_state:
     time: 116.43010000000001
+    value: complete
+settler_looks_the_player_over:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 368.698
+- description:
+    time: 368.698
+    value: Balanced on one leg, the settler looks the player over from collar to shoes
+      and back, and gives a slow, grave nod. Then they get their other leg into the
+      new trousers with one last hop.
+- event_state:
+    time: 368.6981
     value: complete
 settler_looks_themselves_over:
 - object:
@@ -3878,84 +4056,87 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 365.2054
-    value: '{"through": 353, "queue": [{"timestamp": "366.5893", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
-- world_clock: 69.2715
-- world_clock: 144.5
-- world_clock: 10.840000000000002
-- world_clock: 203.4117
+    time: 371.70700000000005
+    value: '{"through": 367, "queue": [{"timestamp": "372.2536", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 349.0392
 - world_clock: 157.76940000000002
-- world_clock: 8.7299
-- world_clock: 139.5636
-- world_clock: 243.7596
 - world_clock: 11.2082
-- world_clock: 247.93689999999998
 - world_clock: 234.2672
-- world_clock: 196.1974
-- world_clock: 365.2054
-- world_clock: 234.245
-- world_clock: 1.0
 - world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
 - world_clock: 225.6284
 - world_clock: 356.52389999999997
 - world_clock: 2.5099
 - world_clock: 5.042
-- world_clock: 345.79280000000006
 - world_clock: 208.7506
-- world_clock: 40.980599999999995
-- world_clock: 69.4603
 - world_clock: 208.75589999999997
-- world_clock: 243.7695
 - world_clock: 122.55180000000001
-- world_clock: 13.580000000000002
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 150.643
 - world_clock: 10.415700000000001
-- world_clock: 203.1965
-- world_clock: 159.7645
-- world_clock: 338.8639
-- world_clock: 0.0
+- world_clock: 371.70700000000005
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
 - world_clock: 6.4457
-- world_clock: 59.3852
 - world_clock: 17.55
-- world_clock: 116.43010000000001
-- world_clock: 1.2099
-- world_clock: 40.772
-- world_clock: 144.6882
 - world_clock: 5.4957
 - world_clock: 130.7061
 - world_clock: 137.3849
-- world_clock: 67.0392
-- world_clock: 324.6928
 - world_clock: 1.1698
-- world_clock: 254.35879999999997
 - world_clock: 3.7099
-- world_clock: 2.5
 - world_clock: 110.2527
 - world_clock: 236.97439999999997
 - world_clock: 17.7527
 - world_clock: 150.493
-- world_clock: 10.608200000000002
 - world_clock: 197.7394
-- world_clock: 254.337
 - world_clock: 196.0
-- world_clock: 348.793
+- world_clock: 366.7996
 - world_clock: 5.7099
 - world_clock: 362.3709
 - world_clock: 49.6543
+- world_clock: 340.44419999999997
+- world_clock: 362.3322
+- world_clock: 69.2715
+- world_clock: 144.5
+- world_clock: 10.840000000000002
+- world_clock: 203.4117
+- world_clock: 8.7299
+- world_clock: 139.5636
+- world_clock: 243.7596
+- world_clock: 247.93689999999998
+- world_clock: 196.1974
+- world_clock: 365.2054
+- world_clock: 234.245
+- world_clock: 1.0
+- world_clock: 345.79280000000006
+- world_clock: 40.980599999999995
+- world_clock: 69.4603
+- world_clock: 243.7695
+- world_clock: 13.580000000000002
+- world_clock: 203.1965
+- world_clock: 159.7645
+- world_clock: 338.8639
+- world_clock: 0.0
+- world_clock: 59.3852
+- world_clock: 116.43010000000001
+- world_clock: 1.2099
+- world_clock: 40.772
+- world_clock: 144.6882
+- world_clock: 67.0392
+- world_clock: 324.6928
+- world_clock: 366.81739999999996
+- world_clock: 254.35879999999997
+- world_clock: 2.5
+- world_clock: 10.608200000000002
+- world_clock: 254.337
+- world_clock: 348.793
+- world_clock: 368.6981
 - world_clock: 6.229900000000001
 - world_clock: 324.5
-- world_clock: 340.44419999999997
 - world_clock: 59.211
-- world_clock: 362.3322
 - random_seed: 20261228
 striped_trousers:
 - object:
@@ -4128,6 +4309,21 @@ world_soul:
       Montague is already scrambling to their feet, clear of the thread, and pulling
       the silk waistcoat on over the plain shirt, buttoning it from the bottom up.'
     time: 254.337
+- narration:
+    text: '"I''m happy with what I''m wearing now, more than most anytime."
+
+
+      Montague dips their head to the gold thread, then turns to you and listens without
+      a word, one leg in the new trousers. Balanced there, they look you over from
+      collar to shoes and back, and give a slow, grave nod. "Happy in what you wear!
+      Then you are the best-dressed of us both."
+
+
+      "Then I''ll leave it just as it is," says Anhes, over the end of it.
+
+
+      Montague gets their other leg into the trousers with one last hop.'
+    time: 371.707
 - narration:
     text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
       their chest, then straightens and comes toward you at an easy pace. Their eyes

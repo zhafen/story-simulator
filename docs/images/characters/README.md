@@ -9,6 +9,8 @@ Keep them as they are; edit no more than needed.
 - `base.png`: the base body for new characters. By Gemini, made a little thinner by ChatGPT.
 - `montague.png`: Montague's look since Anhes made their formal wear: `montague_gemini_2.png` with only the white cuffs shaded
   a little, so that they aren't cut away with the paper.
+- `montague_silver_chatgpt_1.png`, `montague_silver_chatgpt_2.png`, `montague_silver_gemini_1.png`, `montague_silver_gemini_2.png`:
+  the same with the long silver hair, black ribbon and black shoes Anhes made next, each drawn from `montague.png`. None chosen yet.
 - `montague_chatgpt_1.png`, `montague_chatgpt_2.png`, `montague_gemini_1.png`, `montague_gemini_2.png`: Montague (the settler) in the
   formal wear Anhes made, each drawn from `base.png` by one prompt. Gemini's second was chosen. In `montague_gemini_1.png` the trousers
   came out grey.

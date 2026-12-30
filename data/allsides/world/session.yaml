@@ -417,6 +417,14 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 8.4444
+    heard_by: owzek dolris instes world_soul
+    start_time: 1347.5409
+    text: I liked the joke. Hello, Montague, it's good to have a name to go with you.
+      Tie a knot there whenever you want me, even if it's only to talk.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: player owzek anhes dolris instes
     start_time: 722.7649
@@ -448,6 +456,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 908.7037
+    text: I'm glad you told us. What are you hoping to find up there?
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player world_soul owzek dolris instes
     start_time: 1069.7584
@@ -461,13 +476,6 @@ anhes:
     start_time: 923.428
     text: 'I''ll help, gladly. Let me look after ''healthy'': clean water, good soil,
       and nobody falling ill alone.'
-    thread: main
-    type: chat
-- speech:
-    duration: 3.1111
-    heard_by: player owzek anhes dolris instes
-    start_time: 908.7037
-    text: I'm glad you told us. What are you hoping to find up there?
     thread: main
     type: chat
 - speech:
@@ -5618,6 +5626,36 @@ anhes_check_in_205:
 - check_in_attention:
     wake: true
     why: knot_tied_in_anhes_ring ended
+anhes_check_in_206:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2195
+    start_time: 1347.3214
+- outcome:
+    progress: complete
+    value: 'World 1347.5 s: Anhes''s shoulders loosen; he keeps his hand on the thread
+      and greets Montague.'
+- event_state:
+    time: 1347.5409
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My shoulders loosen, and I keep my hand on the thread. \"I liked the
+      joke. Hello, Montague, it''s good to have a name to go with you. Tie a knot
+      there whenever you want me, even if it''s only to talk.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:46:25.891573+00:00'
+    time: 1347.5409
+- description:
+    time: 1325.3175999999999
+    value: 'anhes''s check-in 206: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player said something
 anhes_check_in_21:
 - object:
     type: event
@@ -28585,13 +28623,6 @@ owzek:
     thread: main
     type: chat
 - speech:
-    duration: 4.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 785.7077
-    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
-    thread: main
-    type: chat
-- speech:
     duration: 4.2222
     heard_by: player owzek anhes dolris instes
     start_time: 746.7379
@@ -28622,6 +28653,13 @@ owzek:
     text: 'Yes, you''ll have my help. Long-lived is the part I care about most: a
       place where someone can plant a slow tree and trust it''ll still be standing
       for their grandchildren.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 785.7077
+    text: The beam has spoken, so the slice is owed to nobody — I'll eat it as one.
     thread: main
     type: chat
 - speech:
@@ -38047,6 +38085,16 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 16.6667
+    heard_by: anhes world_soul
+    start_time: 1330.6547
+    text: Anhes, long time no see. I think we last talked 5 minutes ago, maybe. I'm
+      sorry, that was a really lame joke. That wasn't even a joke. Anhes, this is
+      Montague. Montague, this is Anhes. You both play a very important role in this
+      world. I'm happy to introduce you to each other.
+    thread: main
+    type: chat
+- speech:
     duration: 7.5556
     heard_by: world_soul owzek anhes dolris instes
     start_time: 923.21
@@ -46274,6 +46322,7 @@ simulation_clock:
 - world_clock: 1125.1071
 - world_clock: 746.7379
 - world_clock: 785.9249
+- world_clock: 1347.5409
 - world_clock: 815.5148999999999
 - world_clock: 938.3915
 - world_clock: 1011.9389999999999
@@ -46394,8 +46443,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1325.3175999999999
-    value: '{"through": 3573, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1347.5409
+    value: '{"through": 3584, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

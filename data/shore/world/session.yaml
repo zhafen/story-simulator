@@ -570,17 +570,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 20.0
-    heard_by: settler world_soul
-    start_time: 353341.0982
-    text: 'Montague, Dolris thanks you: she had guessed the saw, and says your reason
-      is better than hers. Tonight she''ll write a tag: an auger, worth a house, because
-      every peg holds by the hole it bored. Instes says well built, and keep the offcuts,
-      they''re the start of the next room; and Owzek is glad for you: you said you
-      would build a home, and it stands, all of it by your own hands.'
-    thread: main
-    type: chat
-- speech:
     duration: 19.5556
     heard_by: settler world_soul
     start_time: 181528.3042
@@ -589,6 +578,17 @@ anhes_ring:
       hole a hand deeper than the others, stand the post in it, then lift it tight
       under the beam and pack stones beneath. A doorway for the next room before the
       first has walls: she likes how you build, and so do I.'
+    thread: main
+    type: chat
+- speech:
+    duration: 20.0
+    heard_by: settler world_soul
+    start_time: 353341.0982
+    text: 'Montague, Dolris thanks you: she had guessed the saw, and says your reason
+      is better than hers. Tonight she''ll write a tag: an auger, worth a house, because
+      every peg holds by the hole it bored. Instes says well built, and keep the offcuts,
+      they''re the start of the next room; and Owzek is glad for you: you said you
+      would build a home, and it stands, all of it by your own hands.'
     thread: main
     type: chat
 - speech:
@@ -720,14 +720,6 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
-    duration: 6.2222
-    heard_by: player settler world_soul
-    start_time: 247.946
-    text: You're very welcome, Montague. That's the first thing anyone has asked me
-      to make, and I enjoyed it. Wear it well.
-    thread: main
-    type: chat
-- speech:
     duration: 25.7778
     heard_by: settler world_soul
     start_time: 1560715.9221
@@ -738,6 +730,14 @@ anhes_ring:
       posts to stand either side of the window and two crosspieces between them, one
       under the sill and one over the top. And she's keeping count of that pile of
       split ends.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.2222
+    heard_by: player settler world_soul
+    start_time: 247.946
+    text: You're very welcome, Montague. That's the first thing anyone has asked me
+      to make, and I enjoyed it. Wear it well.
     thread: main
     type: chat
 - speech:
@@ -5798,11 +5798,6 @@ player:
       less thing to worry about getting dirty when your clothes arrive.
     thread: main
     type: chat
-- position:
-    time: 2162174.231
-    x: 5.3
-    y: -10.4
-    z: 1.0
 - speech:
     duration: 4.8889
     heard_by: settler world_soul
@@ -6041,11 +6036,6 @@ player:
       .........kkkkk......
 
       '
-- velocity:
-    time: 2162174.231
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - facing:
     time: 2162174.231
     x: -1.0
@@ -6063,6 +6053,16 @@ player:
 - character_energy:
     binding: 1500.0
     store: 600.0
+- position:
+    time: 2162223.148
+    x: 34.4
+    y: -8.5
+    z: 1.0
+- velocity:
+    time: 2162223.148
+    x: 0.0
+    y: 0.0
+    z: 0.0
 player_arrives_in_shore:
 - event_state:
     time: 1.0
@@ -6094,6 +6094,29 @@ player_arrives_in_shore:
       it, somebody steps: the player, a slice of dark bread in one hand. They stop
       just in front of it, about 4 m from the settler.'
 - involved_entity: player
+- involved_entity: settler
+player_catches_up:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player is level with the settler and falls into the same easy walk,
+      on the landward side.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:46:53.668086+00:00'
+    time: 2162198.0519999997
+- event:
+    duration: 1.698
+    start_time: 2162196.354
+- event_state:
+    time: 2162198.0519999997
+    value: complete
+- description:
+    time: 2162196.354
+    value: The player hurries after the settler at a little trot, until they're walking
+      side by side.
 - involved_entity: settler
 player_check_in_1:
 - event_state:
@@ -7086,18 +7109,43 @@ player_check_in_45:
 - event:
     duration: 0.1677
     start_time: 2162196.1868
+- outcome:
+    progress: complete
+    value: 'World 2162196 s: the player sets off after the settler at a little trot.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I hurry up to catch up with them, kind of at a little trot."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T16:41:16.229041+00:00'
+    saved_at: '2026-12-30T16:46:45.417834+00:00'
     time: 2162196.3545
+- event_state:
+    time: 2162196.3545
+    value: complete
 - object:
     type: event
 - description:
     time: 2162191.4587
     value: 'player''s check-in 45: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_46:
+- event:
+    duration: 0.1671
+    start_time: 2162228.4897
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:48:10.922021+00:00'
+    time: 2162228.6568
+- object:
+    type: event
+- description:
+    time: 2162228.4899999998
+    value: 'player''s check-in 46: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162191.4587
+    time: 2162228.4899999998
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -8273,6 +8321,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.6667
+    heard_by: player world_soul
+    start_time: 2162225.823
+    text: Here it is, Peach Tea. It's your door, so you go first.
+    thread: main
+    type: chat
+- speech:
     duration: 7.3333
     heard_by: world_soul
     start_time: 439.4333
@@ -8321,18 +8376,18 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    heard_by: world_soul
+    start_time: 658992.156
+    text: And your voice is the best part of mine, Anhes.
+    thread: main
+    type: chat
+- speech:
     duration: 3.7778
     heard_by: player world_soul
     start_time: 2162192.409
     text: Then come along! It's just past mine, and you can't miss it, it's the big
       one.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    heard_by: world_soul
-    start_time: 658992.156
-    text: And your voice is the best part of mine, Anhes.
     thread: main
     type: chat
 - speech:
@@ -8386,10 +8441,6 @@ settler:
       horribly jealous.
     thread: main
     type: chat
-- facing:
-    time: 2162191.2094
-    x: 1.0
-    y: 0.4
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -8415,6 +8466,11 @@ settler:
       in tails, Monty in rags, and please thank your precious someone for me.
     thread: main
     type: chat
+- position:
+    time: 2162225.741
+    x: 37.0
+    y: -9.2
+    z: 1.0
 - speech:
     duration: 7.5556
     heard_by: player world_soul
@@ -8661,6 +8717,15 @@ settler:
       .........kkkkk......
 
       '
+- velocity:
+    time: 2162225.741
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- facing:
+    time: 2162225.741
+    x: -1.0
+    y: 0.3
 - speech:
     duration: 4.0
     heard_by: player world_soul
@@ -8722,11 +8787,6 @@ settler:
 - character_energy:
     binding: 1500.0
     store: 600.0
-- position:
-    time: 2162224.323
-    x: 35.5
-    y: -8.4
-    z: 1.0
 - speech:
     duration: 9.7778
     heard_by: world_soul
@@ -8754,11 +8814,6 @@ settler:
       of it.
     thread: main
     type: chat
-- velocity:
-    time: 2162224.323
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     heard_by: world_soul
@@ -9538,6 +9593,65 @@ settler_check_in_103:
 - check_in_attention:
     wake: true
     why: settler_waves_back ended
+settler_check_in_104:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2069
+    start_time: 2162198.0519999997
+- outcome:
+    progress: complete
+    value: The settler walks on beside the player to the double doors of the player's
+      home, and there steps to one side of them.
+- event_state:
+    time: 2162198.2589
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I go to the double doors, step to one side of them and clasp my hands
+      behind my back so I can''t open them myself. I tip my head at the handles.\n\n\"Here
+      it is, Peach Tea. It''s your door, so you go first.\"\n\nMy eyes stay on their
+      face."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:47:19.860617+00:00'
+    time: 2162198.2589
+- description:
+    time: 2162198.0519999997
+    value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_catches_up ended
+settler_check_in_105:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1944
+    start_time: 2162224.323
+- outcome:
+    progress: complete
+    value: The settler waits beside the doors, up on their toes and down again.
+- event_state:
+    time: 2162224.5174
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay where I am beside the doors, hands clasped tight behind my
+      back, up on my toes and down again, and leave the opening to Peach Tea."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:47:49.015735+00:00'
+    time: 2162224.5174
+- description:
+    time: 2162224.323
+    value: 'settler''s check-in 105: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_leads_the_way ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -13519,18 +13633,26 @@ settler_lays_the_roof:
 settler_leads_the_way:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: They are at the doors of the player's home.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:47:34.667782+00:00'
+    time: 2162224.323
 - event:
     duration: 31.914
     start_time: 2162192.409
+- event_state:
+    time: 2162224.323
+    value: complete
 - description:
     time: 2162192.409
     value: The settler steps out of the ring, careful of the stones, and sets off
       east along the shore toward the player's home at an easy walk, half sideways
       so they can keep looking back at the player, one hand held out ahead at the
       roofs.
-- event_state:
-    time: 2162191.2094
-    value: planned
 - involved_entity: settler
 settler_leaves_sawdust_for_instes:
 - object:
@@ -14315,6 +14437,29 @@ settler_sleeps_under_the_roof:
 - event_state:
     time: 181548.032
     value: complete
+settler_stands_by_the_doors:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: They have said their line, and wait.
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:48:02.032259+00:00'
+    time: 2162228.4899999998
+- event:
+    duration: 4.167
+    start_time: 2162224.323
+- event_state:
+    time: 2162228.4899999998
+    value: complete
+- description:
+    time: 2162224.323
+    value: The settler steps to one side of the double doors, clasps their hands behind
+      their back so that they can't open them themselves, and tips their head at the
+      handles. Their eyes stay on the player's face.
+- involved_entity: player
 settler_stands_waiting:
 - object:
     type: event
@@ -14874,12 +15019,9 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2162196.3545
-    value: '{"through": 844, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
+- world_clock: 2162224.323
 - world_clock: 349.0392
 - world_clock: 157.76940000000002
 - world_clock: 441.241
@@ -14919,6 +15061,7 @@ simulation_clock:
 - world_clock: 2162176.758
 - world_clock: 389523.94450000004
 - world_clock: 47034.7991
+- world_clock: 2162228.4899999998
 - world_clock: 388.23539999999997
 - world_clock: 78376.56490000001
 - world_clock: 409.6845
@@ -14927,7 +15070,9 @@ simulation_clock:
 - world_clock: 1107814.77
 - world_clock: 515.2059
 - world_clock: 390184.80120000005
+- world_clock: 2162198.2589
 - world_clock: 1.3719999999999999
+- world_clock: 2162224.5174
 - world_clock: 1228819.5398
 - world_clock: 255489.499
 - world_clock: 78376.32500000001
@@ -14966,6 +15111,7 @@ simulation_clock:
 - world_clock: 181548.032
 - world_clock: 606.8000000000001
 - world_clock: 196.0
+- world_clock: 2162228.6568
 - world_clock: 366.7996
 - world_clock: 5.7099
 - world_clock: 362.3709
@@ -15048,6 +15194,7 @@ simulation_clock:
 - world_clock: 772213.8910000001
 - world_clock: 116.43010000000001
 - world_clock: 1.2099
+- world_clock: 2162198.0519999997
 - world_clock: 465727.1897
 - world_clock: 40.772
 - world_clock: 144.6882
@@ -15082,6 +15229,10 @@ simulation_clock:
 - world_clock: 46087.689600000005
 - world_clock: 59.211
 - random_seed: 20261228
+- turn_state:
+    time: 2162228.6568
+    value: '{"through": 861, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1925822.8052
@@ -15514,6 +15665,21 @@ world_soul:
       at you, and wait.'
     time: 150.6
 - narration:
+    text: 'You hurry after Montague at a little trot. A few strides and you''re level
+      with them, and you fall into the same easy walk, side by side, the sea on your
+      left.
+
+
+      At the big house, Montague steps to one side of the wide double doors. They
+      clasp their hands behind their back, so that they can''t open them themselves,
+      and tip their head at the handles. “Here it is, Peach Tea. It''s your door,
+      so you go first.”
+
+
+      They wait, up on their toes and down again, their eyes on your face. The doors
+      are shut.'
+    time: 2162228.47
+- narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly
       fine. That''s exactly what I want. Here you are. Here''s your bread."
@@ -15694,23 +15860,6 @@ world_soul:
       the silk waistcoat on over the plain shirt, buttoning it from the bottom up.'
     time: 254.337
 - narration:
-    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
-      kiss.
-
-
-      Montague lays the back of their free hand against their forehead and dips at
-      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
-      they are upright again, turning the kissed hand this way and that to look at
-      it.
-
-
-      They tuck it carefully against their chest, under the other one, and look at
-      you. "I shall never wash it."
-
-
-      Then their eyes slide to the slice of dark bread, and stay there.'
-    time: 81.0
-- narration:
     revision: 3.0
     text: 'Morning light. You fade back in on the very spot where you left, in Anhes''s
       ring, clothes and all. When you went, there was only bare ground by the sea.
@@ -15879,6 +16028,23 @@ world_soul:
       wide sweep, calling out: "Somebody! Out of a doorway, no less. What an entrance!
       Hello!"'
     time: 1.372
+- narration:
+    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
+      kiss.
+
+
+      Montague lays the back of their free hand against their forehead and dips at
+      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
+      they are upright again, turning the kissed hand this way and that to look at
+      it.
+
+
+      They tuck it carefully against their chest, under the other one, and look at
+      you. "I shall never wash it."
+
+
+      Then their eyes slide to the slice of dark bread, and stay there.'
+    time: 81.0
 - narration:
     text: '"By my own hands, and all of your gifts," Montague says to the thread.
       "Thank you, every one of you. Peach Tea''s home is next!"

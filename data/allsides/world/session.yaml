@@ -395,13 +395,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 933.7085
-    text: Homes. That's a good thing to go looking for.
-    thread: main
-    type: chat
-- speech:
     duration: 5.5556
     heard_by: player world_soul owzek dolris instes
     start_time: 1092.5997
@@ -415,13 +408,6 @@ anhes:
     start_time: 1011.915
     text: That suits me. Whatever either of you asks me for, I'd like to hear what
       it's for, too. I'll make it better if I know.
-    thread: main
-    type: chat
-- speech:
-    duration: 1.3333
-    heard_by: owzek dolris instes world_soul
-    start_time: 1487.1554
-    text: Any time, Montague.
     thread: main
     type: chat
 - speech:
@@ -479,10 +465,10 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
+    duration: 1.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 1491.6841
+    text: Then I'll leave it just as it is.
     thread: main
     type: chat
 - speech:
@@ -513,6 +499,20 @@ anhes:
     heard_by: player owzek anhes dolris instes
     start_time: 908.7037
     text: I'm glad you told us. What are you hoping to find up there?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 933.7085
+    text: Homes. That's a good thing to go looking for.
     thread: main
     type: chat
 - speech:
@@ -551,6 +551,13 @@ anhes:
     start_time: 1369.8495
     text: You're very welcome, Montague. That's the first thing anyone has asked me
       to make, and I enjoyed it. Wear it well.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    heard_by: owzek dolris instes world_soul
+    start_time: 1487.1554
+    text: Any time, Montague.
     thread: main
     type: chat
 - speech:
@@ -5951,6 +5958,35 @@ anhes_check_in_212:
     wake: true
     why: anhes_ring_below said something
     woken_by_speech: true
+anhes_check_in_213:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2468
+    start_time: 1491.4373
+- outcome:
+    progress: complete
+    value: 'World 1491.7 s: Anhes nods, his hand resting easy on the thread at his
+      wrist.'
+- event_state:
+    time: 1491.6841
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I nod, my hand resting easy on the thread at my wrist. \"Then I''ll
+      leave it just as it is.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:36:38.289453+00:00'
+    time: 1491.6841
+- description:
+    time: 1487.1553999999999
+    value: 'anhes''s check-in 213: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: player said something
 anhes_check_in_22:
 - object:
     type: event
@@ -10145,7 +10181,7 @@ anhes_ring_below:
 - object:
     type: shrine
 - description:
-    time: 1478.4777
+    time: 1491.6841
     value: What Anhes hears from the settler, down in his ring of stones in Shore.
 - speech:
     duration: 11.1111
@@ -10177,6 +10213,13 @@ anhes_ring_below:
     start_time: 1365.664
     text: Oh, it's real! Anhes, thank you, it's magnificent! Peach Tea, touch this,
       touch it!
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    heard_by: anhes world_soul
+    start_time: 1491.904
+    text: Happy in what you wear! Then you are the best-dressed of us both.
     thread: main
     type: chat
 - speech:
@@ -38561,6 +38604,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.3333
+    heard_by: anhes world_soul
+    start_time: 1488.104
+    text: I'm happy with what I'm wearing now, more than most anytime.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     heard_by: world_soul owzek anhes dolris instes
     start_time: 722.5435
@@ -46769,8 +46819,8 @@ simulation_clock:
 - world_clock: 1127.7223
 - world_clock: 1117.7984999999999
 - world_clock: 1011.9149999999998
-- world_clock: 1117.9851
 - world_clock: 746.7638000000001
+- world_clock: 1117.9851
 - world_clock: 1125.1071
 - world_clock: 746.7379
 - world_clock: 785.9249
@@ -46884,14 +46934,15 @@ simulation_clock:
 - world_clock: 722.7843
 - world_clock: 1089.9243
 - world_clock: 722.7847
+- world_clock: 1491.6841
 - world_clock: 913.3502000000001
 - world_clock: 722.7649
 - world_clock: 1089.7149
 - world_clock: 1031.9290999999998
 - world_clock: 1117.8362
 - world_clock: 723.8847000000001
-- world_clock: 790.2248999999999
 - world_clock: 1107.2478
+- world_clock: 790.2248999999999
 - world_clock: 1369.8495
 - world_clock: 896.7603
 - world_clock: 923.428
@@ -46900,8 +46951,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1487.1553999999999
-    value: '{"through": 3619, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1491.6841
+    value: '{"through": 3626, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

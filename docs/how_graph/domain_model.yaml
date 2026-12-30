@@ -146,3 +146,34 @@ story_sim_rule_clothes:
           with the character's picture. Clothes are never offered as something to fight or guard with.
     - how: How is what a character wears kept, and changed?
     - how_parent: story_sim_simulation_rules
+
+story_sim_building_materials:
+    - description: >
+          Where oak, iron and tools come from for settlers, the people like Montague who build in a world (a working name for the
+          group). Open. So far, in Shore, the gods make them when asked.
+    - how: How are settlers supplied with building materials?
+    - how_parent: story_sim_simulation_rules
+    - question:
+          value: How do we supply building materials for Montague, and others like them, at all?
+          status: open
+    - question:
+          value: What is the group called that Montague belongs to?
+          suggestion: Settlers, the working name used here.
+          answer: null
+          status: open
+
+story_sim_character_energy_supply:
+    - description: What fills a character's store of energy again, such as food and sleep. Open.
+    - how: How do characters get energy?
+    - how_parent: story_sim_simulation_rules
+    - question:
+          value: How do characters get their energy?
+          status: open
+
+story_sim_energy_use_check:
+    - description: A check that what a character does over hours or days, such as building, costs the energy it should. Open.
+    - how: How is the energy that actions use up, such as building, checked?
+    - how_parent: story_sim_character_energy_supply
+    - question:
+          value: How do we check that the characters are using up their energy appropriately during their actions, such as building?
+          status: open

@@ -96,8 +96,14 @@ def nest(records: list[dict]) -> list[dict]:
     ----------
     - how: How is the time of one span shared between the span and what ran inside?
     """
-    nodes = sorted(({**r, "kids": []} for r in records), key=lambda n: (seconds(n), -(n.get("ms") or 0)))
-    by_id = {n["id"]: n for n in nodes}
+    by_id = {r["id"]: {**r, "kids": [], "nth": i} for i, r in enumerate(records)}
+
+    def depth(n: dict) -> int:
+        """How many spans are around `n`."""
+        return 1 + depth(by_id[n["parent"]]) if n.get("parent") in by_id else 0
+
+    # Within one millisecond the log can't tell which began first: a span before what ran inside it, else in the order they ended.
+    nodes = sorted(by_id.values(), key=lambda n: (seconds(n), depth(n), n["nth"]))
     wait = None
     for n in nodes:
         parent = by_id.get(n.get("parent"))
@@ -135,7 +141,7 @@ def gather(nodes: list[dict]) -> list[dict]:
                 parts[-1]["entries"] = [*parts[-1].get("entries", []), *(e for e in n.get("entries", []) if e not in own)]
             top += parts
     rows, latest = [], {}
-    for n in sorted(top, key=seconds):
+    for n in sorted(top, key=lambda n: (seconds(n), n["nth"])):
         event = n.get("event")
         row = latest.get(event)
         if row is None or event is None or (n["name"] == "pop_event" and any(k["name"] == "process_event" for k in row["spans"])):

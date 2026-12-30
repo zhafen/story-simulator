@@ -303,7 +303,7 @@ class TestWorkflowTab:
             record("pe2", "step", "process_event", 7.1, 300, "a2", **e),
             record("c2", "step", "choose", 7.1, 30, "pe2", why="replay", **e),
             record("r2", "step", "resolve_event", 7.14, 1, "pe2", **e),
-            record("pl", "step", "plan_events", 7.15, 2, "pe2", **e),
+            record("pl", "step", "plan_events", 7.14, 2, "pe2", **e),  # in the same millisecond, and longer
             record("u", "step", "schedule_untimed_check_ins", 7.2, 50, "pe2", **e),
             record("n", "step", "schedule_news_check_ins", 7.3, 60, "pe2", **e),
             record("nc", "step", "schedule_next_check_in", 7.31, 40, "n", **e),

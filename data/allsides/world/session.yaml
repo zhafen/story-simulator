@@ -4703,6 +4703,13 @@ anhes_check_in_185:
 - event:
     duration: 0.1641
     start_time: 948.5149
+- outcome:
+    progress: complete
+    value: 'World 948.68 s: Anhes draws his hand back from the table into his lap
+      and waits for the player to go on. Nothing is sent.'
+- event_state:
+    time: 948.679
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -4713,8 +4720,18 @@ anhes_check_in_185:
 - description:
     time: 948.5148999999999
     value: 'anhes''s check-in 185: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+anhes_check_in_186:
+- event:
+    duration: 0.1697
+    start_time: 955.636
+- object:
+    type: event
+- description:
+    time: 948.679
+    value: 'anhes''s check-in 186: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 948.5148999999999
+    time: 948.679
     value: planned
 - involved_entity: anhes
 anhes_check_in_19:
@@ -11743,16 +11760,38 @@ dolris_check_in_132:
     value: 'dolris''s check-in 132: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 dolris_check_in_133:
+- check_in_attention:
+    chose: true
+    in_sight: anhes enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.2087
     start_time: 948.5149
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lift both hands off the table, palms up, then fold them again and
+      keep my eyes on the player. \"Fair. I got ahead of you there. Go on, I''m listening.\""]'
+    is_checkpoint: false
+    time: 948.7236
 - description:
     time: 948.5148999999999
     value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
 - event_state:
     time: 948.5148999999999
+    value: planned
+- involved_entity: dolris
+dolris_check_in_134:
+- event:
+    duration: 0.1519
+    start_time: 955.636
+- object:
+    type: event
+- description:
+    time: 948.679
+    value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 948.679
     value: planned
 - involved_entity: dolris
 dolris_check_in_14:
@@ -22881,6 +22920,19 @@ instes_check_in_191:
     time: 948.5148999999999
     value: planned
 - involved_entity: instes
+instes_check_in_192:
+- event:
+    duration: 0.2318
+    start_time: 955.636
+- object:
+    type: event
+- description:
+    time: 948.679
+    value: 'instes''s check-in 192: instes takes in the surroundings and may act.'
+- event_state:
+    time: 948.679
+    value: planned
+- involved_entity: instes
 instes_check_in_2:
 - object:
     type: event
@@ -29961,6 +30013,19 @@ owzek_check_in_170:
     value: 'owzek''s check-in 170: owzek takes in the surroundings and may act.'
 - event_state:
     time: 948.5148999999999
+    value: planned
+- involved_entity: owzek
+owzek_check_in_171:
+- event:
+    duration: 0.212
+    start_time: 955.636
+- object:
+    type: event
+- description:
+    time: 948.679
+    value: 'owzek''s check-in 171: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 948.679
     value: planned
 - involved_entity: owzek
 owzek_check_in_18:
@@ -43547,6 +43612,7 @@ simulation_clock:
 - world_clock: 758.7507999999999
 - world_clock: 731.4031
 - world_clock: 746.6896
+- world_clock: 948.7236
 - world_clock: 933.5148999999999
 - world_clock: 948.5148999999999
 - world_clock: 913.4181000000001

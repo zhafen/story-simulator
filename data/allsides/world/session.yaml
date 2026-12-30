@@ -4722,11 +4722,20 @@ anhes_check_in_185:
     value: 'anhes''s check-in 185: anhes takes in the surroundings and may act.'
 - involved_entity: anhes
 anhes_check_in_186:
+- check_in_attention:
+    chose: true
+    in_sight: dolris enemy_1 enemy_2 enemy_3 instes owzek player
+    speech_only: false
 - event:
     duration: 0.1697
     start_time: 955.636
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lean forward, forearms on the table''s edge, eyes on the player.\n\n\"I''d
+      like to meet them, when they''re ready for visitors.\""]'
+    is_checkpoint: false
+    time: 955.8057
 - description:
     time: 948.679
     value: 'anhes''s check-in 186: anhes takes in the surroundings and may act.'
@@ -9811,6 +9820,13 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    heard_by: player owzek anhes dolris instes
+    start_time: 955.7879
+    text: Just the one? That's a lot to put on somebody who's by themselves.
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 785.5149
@@ -11802,6 +11818,14 @@ dolris_check_in_134:
 - event:
     duration: 0.1519
     start_time: 955.636
+- outcome:
+    progress: complete
+    value: 'World 955.7879 s: Dolris''s hands go still on the table. Says in the main
+      thread (proximity text chat, 20 m): "Just the one? That''s a lot to put on somebody
+      who''s by themselves." Everyone nearby gets it at once.'
+- event_state:
+    time: 955.7878999999999
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -11812,9 +11836,6 @@ dolris_check_in_134:
 - description:
     time: 948.679
     value: 'dolris''s check-in 134: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 948.679
-    value: planned
 - involved_entity: dolris
 dolris_check_in_14:
 - object:
@@ -43640,6 +43661,7 @@ simulation_clock:
 - world_clock: 948.7544
 - world_clock: 724.0662
 - world_clock: 785.6896999999999
+- world_clock: 955.8057
 - world_clock: 913.4012
 - world_clock: 878.5148999999999
 - world_clock: 916.0296000000001

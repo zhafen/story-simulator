@@ -15,7 +15,8 @@ registry as of the slider's time, drawn by emc2p's shared registry data
 viewer (emc2p.entity_graph.data_viewer_js, the same code as the topics
 page's World registry tab) under this page's style; and Debug, how long
 each step, answer and function call of the simulation took
-(world_viewer_debug.py). The Scene, a 3/4 view,
+(world_viewer_debug.py); and Workflow, each event's path through the
+steps of the event loop (story_simulator/workflow_graph.py). The Scene, a 3/4 view,
 draws every entity with a position on one map, looking down
 --angle degrees from straight down: floor depth foreshortened by
 cos(angle), heights lifted ppm * sin(angle) px per metre. A place with
@@ -58,6 +59,8 @@ import yaml
 from emc2p.entity_graph import data_viewer_js
 from PIL import Image
 
+from story_simulator.workflow_graph import graph
+
 sys.path.insert(0, str(Path(__file__).parent))
 from character_pictures import picture_views, webp_uri  # noqa: E402
 from relere_towers import layout, tower_data  # noqa: E402
@@ -67,6 +70,9 @@ from world_viewer_debug import debug_view  # noqa: E402
 from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log, without_offense  # noqa: E402
 
 TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
+
+# The Workflow tab's code, put into the template.
+WORKFLOW_TAB = TEMPLATE.with_name("workflow_tab.js")
 # Where component types are defined: emc2p's own, then this project's (which win).
 DEFINITIONS = [Path(emc2p.__file__).parent / "builtins" / "components.yaml", Path(__file__).parent.parent / "manifest" / "builtins.yaml"]
 INK, GOLD = "#10141f", "#e8c170"
@@ -1206,7 +1212,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
 
 
 def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, ref: float | None = None) -> dict:
-    """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the narration, the current-value types and the debug log.
+    """Return the slider's key times, the conversation by thread, the events, the compressed history rows, the narration, the current-value types, the debug log and the workflow it is read against.
 
     Every line is in one thread, the encounter's ground ("Sparring ground"),
     until lines record their topic; a thread is just an id and a name, so
@@ -1266,7 +1272,7 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
         keys = {k for k in keys if k > ref} | {round(ref, 4)}
     events.sort(key=lambda e: (e["t"] + e["dur"], e["id"]))
     return {"keys": sorted(keys), "chat": chat, "story": story, "threads": [{"id": ground, "name": names.get(ground, "Conversation")}],
-            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, shown, since=ref),
+            "events": events, "log": registry_log(history, gone), "debug": debug_view(save_dir, raw, shown, since=ref), "workflow": graph(),
             "collapse": collapse}
 
 
@@ -1307,7 +1313,7 @@ def arg_parser() -> argparse.ArgumentParser:
 
 def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dict[str, tuple[Path, int, int]] | None = None,
                  ppm: int = 16, angle: float = 40) -> dict:
-    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events, Data, Debug) at once; return what it shows.
+    """Write the viewer page for save_dir to out, every tab (Scene, Chat, Events, Data, Workflow, Debug) at once; return what it shows.
 
     The page is written to a temporary file beside `out` and moved into
     place, so a reader never sees half a page. Returns the latest world
@@ -1328,7 +1334,7 @@ def write_viewer(save_dir: Path, out: Path, towers: Path | None = None, art: dic
     # The Map tab's code goes only into pages that have a map.
     template = TEMPLATE.read_text().replace("<h1>Relere</h1>", f"<h1>{html.escape(page['title'])}</h1>", 1)
     tab = TAB.read_text() if page.get("maps") else ""
-    tmp.write_text(template.replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*MAP_TAB*/\n", tab, 1).replace("/*DATA*/null", data))
+    tmp.write_text(template.replace("/*DATA_VIEWER*/", data_viewer_js(), 1).replace("/*MAP_TAB*/\n", tab, 1).replace("/*WORKFLOW_TAB*/", WORKFLOW_TAB.read_text(), 1).replace("/*DATA*/null", data))
     tmp.replace(out)
     rows = len(json.loads(gzip.decompress(base64.b64decode(page["log"]))))
     return {"world_time": max(page["keys"], default=0.0), "rows": rows, "bytes": out.stat().st_size}

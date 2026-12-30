@@ -318,7 +318,8 @@ class Game:
         ----------
         - how: How is a run taken up again after a pause, a restart or a rewind?
         """
-        self.open("pop_event")
+        # A resumed turn is no new one in the debug log.
+        self.open("load", event=self.resuming) if self.resuming else self.open("pop_event")
         now = self.scheduler.get_current_time()
         self.saved = self.registrar.safe_view_current("turn_state.value", core.WORLD_CLOCK_ALIAS).to_scalar()
         state = json.loads(self.saved) if self.saved else {}
@@ -584,7 +585,7 @@ class Game:
             who, at = r["alias"], r.get("start_time")
             if at is not None and not (first and float(at) < now):
                 happens(f"speech.{character._speech_type(r)}.{who}", f"{who} said something",
-                        [w for w in self.takers if w not in foes and character._hears(r, w, positions)], float(at), who)
+                        [w for w in self.takers if w != who and w not in foes and character._hears(r, w, positions)], float(at), who)
         for r in new["collision"]:
             at, other = r.get("time"), str(r.get("other", "?"))
             if at is not None and not (first and float(at) < now):
@@ -675,6 +676,7 @@ class Game:
         ----------
         - how: How does Concordia's state outlive a pause or a restart?
         """
+        Span.current().note(event=self.turn.alias if self.turn else None)
         for who in self.takers:
             if (turn := self.scheduler.get_timer(who)) and turn.alias is None:
                 self.scheduler.set_timer(who, self.record(turn))

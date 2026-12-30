@@ -230,7 +230,7 @@ def test_the_page_has_scene_chat_events_and_data_tabs_and_no_log_search_or_jump(
     page = (Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html").read_text()
     tabs = re.findall(r'role="tab" id="t-(\w+)"[^>]*aria-selected="(\w+)">([^<]+)<', page)
     assert tabs == [("map", "true", "Scene"), ("story", "false", "Story"), ("chat", "false", "Chat"), ("events", "false", "Events"), ("data", "false", "Data"),
-                    ("debug", "false", "Debug")]
+                    ("workflow", "false", "Workflow"), ("debug", "false", "Debug")]
     assert 'id="recenter"' in page and 'id="p-log"' not in page and 'id="jump"' not in page and 'id="q"' not in page
 
 

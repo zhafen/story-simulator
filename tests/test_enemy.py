@@ -10,10 +10,10 @@ import asyncio
 from unittest.mock import MagicMock
 
 import pytest
-
 from emc2p.mcp_server import SOURCE_KEY
 from emc2p.registrar import Registrar
 
+from conftest import noticed, play
 from story_simulator import character, core, enemy
 from story_simulator.config import MANIFEST_DIR
 from story_simulator.resolve import TurnReplay
@@ -149,32 +149,33 @@ def test_an_enemy_prompt_is_only_its_body_and_what_it_sees(registrar):
         assert part not in prompt, part
 
 
-def test_what_wakes_an_enemy(registrar):
+def test_what_gives_an_enemy_a_turn(registrar):
     """The player moving, a blow begun at it and a contact do; speech, a move by another enemy and its own action don't.
 
     Components
     ----------
     - how_parent: story_sim_judgment_tests
     """
-    _write(registrar, _check_in("enemy_1", 1, 9.1, chose=True))
-    assert character.news(registrar, "enemy_1", 10.0) == ["player_swing began"]
-    _write(registrar, _check_in("enemy_1", 2, 10.0, chose=True).replace("in_sight: player", "in_sight: enemy_2 player") + """
+    found = noticed(registrar, """
 enemy_2:
-    - object: {type: enemy}
     - position: {x: 1.0, y: 0.0, z: 0.0, time: 10.15}
 enemy_1_throw:
     - object: {type: event}
     - event: {start_time: 10.15, duration: 1.0}
     - event_state: {value: planned, time: 10.15}
     - involved_entity: enemy_1
+player_kick:
+    - object: {type: event}
+    - event: {start_time: 10.15, duration: 1.0}
+    - event_state: {value: planned, time: 10.15}
+    - involved_entity: enemy_1
 player:
     - speech: {start_time: 10.15, text: "Enemy_1?"}
+    - position: {x: 1.0, y: 1.0, z: 0.0, time: 10.16}
+enemy_1:
+    - collision: {time: 10.17, other: player, body_part: chest}
 """)
-    assert character.news(registrar, "enemy_1", 10.2) == []
-    assert character.next_heard(registrar, "enemy_1", 10.1) is None
-    _write(registrar, "player:\n    - position: {x: 1.0, y: 1.0, z: 0.0, time: 10.16}\n"
-           "enemy_1:\n    - collision: {time: 10.17, other: player, body_part: chest}\n")
-    assert character.news(registrar, "enemy_1", 10.2) == ["player moved", "contact with player"]
+    assert {tag for tag, who in found.items() if "enemy_1" in who} == {"began.player_kick", "moved.player", "contact.player"}
 
 
 def test_who_plays_whom_is_kept_in_the_save(registrar):
@@ -205,7 +206,7 @@ def test_someone_sitting_out_holds_nothing_up(registrar, fake_llm):  # noqa: F81
     character.configure(session, ["owzek"])
     _write(registrar, _check_in("owzek", 1, 9.0) + _check_in("owzek", 2, 9.1) + _check_in("enemy_1", 1, 9.2)
            + "simulation_clock:\n    - world_clock: {value: 8.0}\n")
-    alias, replay, _, responder, _, step = asyncio.run(core._run_event_loop(registrar, session))
+    alias, replay, _, responder, _, step = asyncio.run(play(registrar, session))
     assert (alias, responder, step) == ("enemy_1_check_in_1", "host", "resolve")
     assert "You are enemy_1" in fake_llm[0]["prompt"] and len(fake_llm) == 1
     states = {r["alias"]: r["value"] for r in character._rows(registrar, "event_state")}
@@ -214,7 +215,7 @@ def test_someone_sitting_out_holds_nothing_up(registrar, fake_llm):  # noqa: F81
 
     _write(registrar, "enemy_1_check_in_1:\n    - event_state: {value: complete, time: 9.3}\n")
     replay = TurnReplay(answers=[*replay.answers, "resolved", "continue: owzek, enemy_1 in 0.5 s"])
-    asyncio.run(core.process_event(registrar, alias, replay, session))
+    asyncio.run(play(registrar, session, alias, replay))
     planned = {r["alias"] for r in character._rows(registrar, "event_state") if r["value"] == "planned" and "_check_in_" in r["alias"]}
     assert planned == {"enemy_1_check_in_2"}
     assert enemy.energy(registrar, "enemy_1", 12.0) == (600.0, 1500.0)
@@ -235,8 +236,8 @@ def test_a_ball_too_costly_to_stop_now_says_what_is_missing(monkeypatch):
     assert b == "; stopping it takes 20 J" and c == ""
 
 
-def test_a_steady_glide_wakes_no_enemy(registrar):
-    """Rows that only follow the player along the same course are no news; a changed velocity, or a place off it, is.
+def test_a_steady_glide_gives_no_enemy_a_turn(registrar):
+    """Rows that only follow the player along the same course are nothing to notice; a changed velocity, or a place off it, is.
 
     Components
     ----------
@@ -246,12 +247,9 @@ def test_a_steady_glide_wakes_no_enemy(registrar):
         return (f"player:\n    - position: {{x: 0.0, y: {y}, z: 0.0, time: {t}}}\n"
                 f"    - velocity: {{x: 0.0, y: {vy}, z: 0.0, time: {t}}}\n")
 
-    _write(registrar, _check_in("enemy_1", 1, 10.0, chose=True) + rows(3.6, -2.0, 10.2))
-    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.1) == []
-    _write(registrar, rows(3.4, -4.0, 10.3))
-    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.1) == ["player moved"]
-    _write(registrar, rows(9.0, -4.0, 10.4))
-    assert enemy.seen_news(registrar, "enemy_1", lambda t: t >= 10.35) == ["player moved"]
+    assert "moved.player" not in noticed(registrar, rows(3.6, -2.0, 10.2))
+    assert "enemy_1" in noticed(registrar, rows(3.4, -4.0, 10.3))["moved.player"]
+    assert "enemy_1" in noticed(registrar, rows(9.0, -4.0, 10.4))["moved.player"]
 
 
 def test_an_enemy_is_told_what_its_shots_take(registrar):

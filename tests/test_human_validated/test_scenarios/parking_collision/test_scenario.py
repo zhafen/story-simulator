@@ -62,7 +62,7 @@ class TestDeterministicWalkthrough:
     }
 
     # (event_alias, car_alias, outcome, region the car ends up in, end_time).
-    # Order matches pop_event's sort (soonest end_time first).
+    # Order matches the schedule's sort (soonest end_time first).
     WALKTHROUGH: ClassVar[list[tuple[str, str, str, str, int]]] = [
         ("car_b_drive", "car_b", "car_b_drive resolved -- car_b arrived.", "restaurant", 1020),
         ("car_b_park", "car_b", "car_b_park resolved -- car_b parked in parking_spot_1.", "parking_spot_1", 1030),

@@ -28,7 +28,6 @@ __iacs__ = {
 
 import hashlib
 import json
-import math
 import re
 import shutil
 import subprocess
@@ -56,8 +55,8 @@ from story_simulator.config import (
 )
 from story_simulator.world_viewer_refresh import ViewerRefreshingSessions
 from story_simulator import character, debug_log, physics
-from story_simulator.debug_log import Span, TimedRegistrar, timed
-from story_simulator.resolve import JudgmentRequest, NeedsExternalInput, TurnReplay
+from story_simulator.debug_log import TimedRegistrar, timed
+from story_simulator.resolve import JudgmentRequest, TurnReplay
 
 # save_dir's two export subdirectories, each holding one EC yaml file per
 # original source -- directories, not fixed filenames, so a save can be split.

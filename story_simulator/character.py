@@ -707,7 +707,7 @@ def _write(registrar, yaml_text: str) -> None:
 
     Components
     ----------
-    - how: How are turns given for talk alone counted?
+    - how: How is a choice recorded when the caller has no writer of its own?
     """
     from emc2p.mcp_server import SOURCE_KEY
 

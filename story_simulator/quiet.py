@@ -22,7 +22,6 @@ import yaml
 
 from story_simulator import character, core
 from story_simulator.debug_log import Span
-from story_simulator.speech import spoken
 
 # What only stands by: at least one of these has to be there...
 _STILL = re.compile(

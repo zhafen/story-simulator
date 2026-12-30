@@ -46,7 +46,7 @@ def test_only_a_plain_wait_is_quiet(choice, expected):
 
 @pytest.mark.slow
 def test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed(tmp_path):
-    """Two turns by rule (a wait whose line goes out once its speaker is free, older check-ins interrupted), then a line to the player stops it.
+    """Two turns by rule (a wait whose line goes out once its speaker is free, an older check-in interrupted), then a line to the player stops it.
 
     Components
     ----------
@@ -60,9 +60,11 @@ def test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed(tmp_path):
     event = "    - object: {{type: event}}\n    - event: {{start_time: {}, duration: 0.1}}\n    - event_state: planned\n    - involved_entity: {}\n"
     registrar.update(input_dirs=[str(MANIFEST_DIR)], yaml_strings={SOURCE_KEY: WORLD.split("owzek_check_in_1:")[0] + "".join(
         f"{who}_check_in_{n}:\n" + event.format(start, who)
-        for who, n, start in (("owzek", 1, 10.5), ("owzek", 2, 50.0), ("owzek", 3, 60.0), ("anhes", 1, 10.8), ("instes", 1, 70.0))
-    ) + "anhes_note:\n    - speech: {start_time: 1.0, text: none}\n"})
-    registrar.update(yaml_strings={SOURCE_KEY: "owzek:\n    - speech: {start_time: 10.4, duration: 2.0, text: Instes and I count.}\n"})
+        for who, n, start in (("owzek", 1, 50.0), ("owzek", 2, 10.5), ("anhes", 1, 10.8), ("instes", 1, 70.0))
+    ) + "anhes_note:\n    - speech: {start_time: 1.0, text: none}\n"
+        "simulation_clock:\n    - world_clock: {value: 10.45}\n"})
+    registrar.update(yaml_strings={SOURCE_KEY: "owzek:\n    - speech: {start_time: 10.4, duration: 2.0, text: Instes and I count.}\n"
+                                    "player:\n    - attention_mask: {value: none}\n"})  # or every line would give the player a turn
     core.registrar_sessions.set_registrar(session, registrar, export_dir=tmp_path)
     character.configure(session, ["owzek", "anhes", "instes"])
     said = {"owzek": 'I wait.\n"The ledger is open, Instes."', "anhes": 'I watch.\n"Player, are you well?"', "instes": "I wait."}
@@ -83,7 +85,7 @@ def test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed(tmp_path):
     assert result["step"] == "resolve" and result["event"].startswith("anhes_check_in_")
     assert told and told[0].startswith("10.6 owzek: I wait.") and len(exports) == 1
     states = {r["alias"]: r["value"] for r in character._rows(registrar, "event_state")}
-    assert (states["owzek_check_in_1"], states["owzek_check_in_2"], states["owzek_check_in_3"]) == ("complete", "interrupted", "planned")
+    assert (states["owzek_check_in_1"], states["owzek_check_in_2"]) == ("interrupted", "complete")  # the newest holds
     # Rows come back in no set order, so the line is found by when it starts.
     line = max(character._rows(registrar, "speech", "owzek", current=False), key=lambda r: r["start_time"])
     assert line["start_time"] == pytest.approx(12.401) and line["text"] == "The ledger is open, Instes."

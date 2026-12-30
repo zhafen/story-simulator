@@ -1,10 +1,14 @@
 # Concordia as the simulation core
 
-The event loop is Concordia's (github.com/google-deepmind/concordia, pinned
-to a commit, since its interrupt-driven game master is not in a release
-yet). Concordia decides what happens next and who acts. This project keeps
-the world (the registry), what a character perceives, the prompts, and the
-pauses for outside answers. The adapters are in `story_simulator/turns.py`.
+The event loop is Concordia's (github.com/google-deepmind/concordia).
+Concordia decides what happens next and who acts. This project keeps the world
+(the registry), what a character perceives, the prompts, and the judging. The
+adapters are in `story_simulator/turns.py`.
+
+What Concordia lacked and others could use too is in our fork,
+github.com/zhafen/concordia, branch `story-sim-core`, one commit per change,
+each with its tests and with Concordia's defaults left as they were.
+`pyproject.toml` pins a commit of it.
 
 ## What maps to what
 
@@ -18,44 +22,42 @@ pauses for outside answers. The adapters are in `story_simulator/turns.py`.
 | What a character wants to be disturbed by (`attention_mask`) | its `InterruptMask` |
 | The host's resolve and plan | the game master's resolution component |
 
-## Used as they are
+## In the fork
 
-`Simultaneous` (the engine and its loop), `InterruptNextActing` (earliest of
-timers and events, moves time, picks who acts), `InterruptMakeObservation`,
-`SwitchAct`, `FixedActionSpec`, `NeverTerminate`, `EntityAgent`,
-`NumericTimeModel`. Nothing in Concordia is copied or changed. Its memory and
-embedders are not used: a prompt is built from the registry every time.
+| Change | Used here for |
+|---|---|
+| Replies are kept whole, by who gave them (`PutativeEvent`). Before, "I tell Bob: hello" was cut at "Bob:", and its mask and timer were lost | every choice |
+| `judge_fn` on `InterruptResolution`: an action is only attempted until a judge says what occurs | not used: the host judges a whole turn, so `Settling` overrides `resolve_reply`, which the same work made a method of its own |
+| `audience_fn` on `EntityScheduler`: whom an event reaches beyond its tag | hearing, whispers, sight, own body |
+| `reaction_fn` on `EntityScheduler`: noticing sets a new timer in place of the old one, instead of polling at once | reaction times, and the one rule for turns |
+| `InterruptTerminate`: the run ends when nothing is left, where it raised an error; `max_ticks` works | "done" |
+| `SimulationPaused`: an entity can leave the loop for an answer from outside, where its error was logged and the step went on without it | questions to the player and the host |
+| Entities are polled in a fixed order, not in that of a set | the same run every time |
 
-## The adapters
+## Ours
 
-- **Scheduler** (an `EntityScheduler`). Concordia polls whoever an event
-  matches at the event's own instant. Here noticing sets that entity's timer
-  to the event's time plus its drawn reaction time, and nobody is polled yet.
-  As an entity has one timer, this replaces any turn it had. It also narrows a
-  match to those the event reaches (hearing, whispers, sight, own body), and
-  when a timer fires it writes the clock, or stops for `advance_until`. It
-  keeps no missed events: Concordia would hand everyone the reasons of others'
-  timers and whispers not meant for them. What was missed is in the registry.
-- **Next turn** (an `InterruptNextActing`) says "done" when nothing is left,
-  where the engine would raise an error.
+Used as they are: `Simultaneous` (the engine and its loop),
+`InterruptNextActing` (earliest of timers and events, moves time, picks who
+acts), `InterruptMakeObservation`, `InterruptTerminate`, `SwitchAct`,
+`FixedActionSpec`, `EntityAgent`, `NumericTimeModel`. The memory and embedders
+are not used: a prompt is built from the registry every time.
+
+Adapted, because it knows the registry:
+
+- **Scheduler** (an `EntityScheduler`): who takes part can change during a run,
+  ties are broken by rule, and when a timer fires it writes the clock, or
+  stops for `advance_until`.
 - **Choice** (an act component): `character.choose`, one for everyone.
-- **Settling** (the resolution component), in place of `InterruptResolution`.
-  It asks the host to resolve and plan (or `quiet.py` settles plain talk by
-  rule), turns `continue:` lines into timers, and only then turns the rows
-  that were written into events.
+- **Settling** (an `InterruptResolution`): asks the host to resolve and plan
+  (or `quiet.py` settles plain talk by rule), turns `continue:` lines into
+  timers, and only then turns the rows that were written into events.
 
 ## Every action is judged
 
-Concordia's `InterruptResolution` lets every action succeed: what a reply says
-becomes the event. Here a reply is only an attempt. The host settles what
-came of it, and what is noticed by others is the rows that were written, not
-the reply. Actions still take time and end as events.
-
-The engine also joins all replies into one "Name: ..." text, which
-`InterruptResolution` cuts apart again by name, so "I tell Bob: hello" loses
-its end. Settling never reads that text. It takes the reply whole, as it was
-given by whoever has the turn. Concordia's memory bank, which turns line
-breaks into spaces, is not used either.
+A reply is only an attempt. Concordia hands it over whole, the host settles
+what came of it, and what others notice is the rows that were written, not the
+reply. Actions still take time and end as events. Concordia's memory bank,
+which turns line breaks into spaces, is not used.
 
 ## The one rule for turns
 
@@ -91,12 +93,13 @@ before). What that needs is all in the registry, so a rewind takes it back:
 
 A save without that row starts with everything up to now taken in.
 
-## Known flaws in Concordia to keep in mind
+## Known flaws in Concordia, not fixed in the fork
 
-- Open, low priority: it hands the reason of everybody's timer, and any event
-  one did not notice, to all others as missed events. Here the scheduler keeps
-  no missed events and prompts come from the registry, so nothing leaks today.
-  It would again if missed events were ever used.
+- Open, low priority: it hands the reason of everybody's timer to all others,
+  among the events they missed. Here the scheduler keeps no missed events and
+  prompts come from the registry, so nothing leaks today. It would again if
+  missed events were ever used.
+- Its default time model reads "30s" as an hour. Ours has one unit, seconds.
 - A reply that sets no timer makes its entity act again at the same instant.
   Here a turn is only ever given by something noticed or asked for.
 - The event queue is copied at every step, which is slow past about 100,000
@@ -117,3 +120,5 @@ news and when a model is called (`news`, `last_choice`, `next_heard`,
 - The seeded draw: a reaction time must follow from the registry alone.
 - The write batching: one registry update takes over a second.
 - Resolve, plan and the rule for quiet turns: the host is the judge here.
+- Rebuilding a paused run from the registry and replaying its answers, so that
+  a restart or a rewind needs nothing but the save.

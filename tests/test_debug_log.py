@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import time
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 import pytest
@@ -21,10 +22,11 @@ from story_simulator import debug_log
 from story_simulator.debug_log import LOG_FILENAME, Span, answered, read_log, timed, waiting
 from story_simulator.mcp_server import advance_simulation, start_world
 from story_simulator.resolve import NeedsExternalInput
+from story_simulator.workflow_graph import graph
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from build_world_viewer import write_viewer  # noqa: E402
-from world_viewer_debug import debug_view  # noqa: E402
+from world_viewer_debug import debug_view, event_path, events, hide_whispers, nest  # noqa: E402
 
 
 def by_name(save: Path) -> dict[str, dict]:
@@ -183,6 +185,7 @@ class TestDebugTab:
         ]
         (tmp_path / LOG_FILENAME).write_text("".join(json.dumps(line) + "\n" for line in lines))
         view = debug_view(tmp_path, {}, {})
+        assert [p["node"] for p in view["steps"][0]["path"]] == ["pop", "player"]  # nothing logged between them here
         assert [s["event"] for s in view["steps"]] == ["e2", "e1"]
         e2, e1 = view["steps"]
         assert e2["status"] == "waiting" and e1["status"] == "ok" and e1["t"] == 4.0
@@ -208,7 +211,7 @@ class TestDebugTab:
         assert [(w["name"], w["step"], w["status"]) for w in waits] == [("host", "resolve", "ok"), ("host", "plan", "waiting")]
         names = {r["name"] for r in read_log(save)}
         assert {"start_world", "advance_simulation", "pop_event", "process_event", "resolve_event", "plan_events", "_save_pending",
-                "update", "_export_registry", "update_registry", "view_current"} <= names
+                "update", "_export_registry", "update_registry", "sync", "take_in", "save"} <= names
         out = tmp_path / "viewer.html"
         write_viewer(save, out)
         data = json.loads(re.search(r"const D=(.*?);\nconst \$", out.read_text(), re.S).group(1))
@@ -222,6 +225,10 @@ class TestDebugTab:
         assert not any(component == "pending_resolution" for _, component in wrote)  # holds choices not yet played
         assert ["bell", "position"] not in wrote and "SECRET" not in json.dumps(log_rows)
         assert any(row[1] == "pending_resolution" for row in step["kept"])
+        assert data["workflow"] == graph() and "/*WORKFLOW_TAB*/" not in out.read_text()
+        assert [p["node"] for p in step["path"]] == ["pop", "clock", "act", "resolve", "plan"]
+        assert step["path"][3]["wait"][0][0] == "host" and step["path"][3]["wait"][0][1] > 0 and step["path"][4]["wait"] == [["host", None]]
+        assert unmapped(read_log(save)) == set()
 
     def test_a_save_without_a_log_builds_a_page_that_says_so(self, tmp_path):
         """debug is null, and the page has the words for it."""
@@ -233,3 +240,115 @@ class TestDebugTab:
         write_viewer(save, tmp_path / "v.html")
         page = (tmp_path / "v.html").read_text()
         assert '"debug":null' in page and "This save has no debug log" in page
+
+
+def unmapped(records: list[dict]) -> set[str]:
+    """The names of the steps and answers logged for an event that no node of the workflow claims.
+
+    Components
+    ----------
+    - how_parent: TestWorkflowTab
+    """
+    names = [pattern for node in graph()["nodes"] for pattern in node["spans"]]
+    return {r["name"] for r in records if r.get("event") and r["kind"] in ("step", "agent") and not any(fnmatchcase(r["name"], p) for p in names)}
+
+
+class TestWorkflowTab:
+    """The workflow's graph, and an event's path through it.
+
+    Components
+    ----------
+    - how: How is the drawing of the event loop checked against what the loop logs?
+    """
+
+    def test_edges_name_real_nodes_and_every_node_is_reachable(self):
+        """From the first node, by its edges; ids are unique and every node has a label and a question."""
+        nodes, edges = graph()["nodes"], graph()["edges"]
+        ids = [n["id"] for n in nodes]
+        assert len(ids) == len(set(ids)) and all(n["label"] and n["how"].endswith("?") for n in nodes)
+        assert {e[k] for e in edges for k in ("from", "to")} <= set(ids)
+        reached = [ids[0]]
+        for node in reached:
+            reached += [e["to"] for e in edges if e["from"] == node and e["to"] not in reached]
+        assert set(reached) == set(ids)
+
+    def test_every_step_and_answer_the_loop_logs_for_an_event_has_a_node(self):
+        """The functions timed as steps in the loop's own modules, and every name in the committed saves' logs."""
+        root = Path(__file__).parent.parent
+        source = "".join((root / "story_simulator" / f"{m}.py").read_text() for m in ("core", "character", "quiet", "turns"))
+        steps = re.findall(r'@timed\("step"\)\n(?:async )?def (\w+)', source) + re.findall(r'(?:Span\("step", |self\.open\()"(\w+)"', source)
+        assert {"process_event", "choose", "pop_event", "settled_by_rule"} <= set(steps)
+        assert unmapped([{"event": "e", "kind": "step", "name": name} for name in steps]) == set()
+        agents = ("character:owzek", "keyed_subagent", "host", "subagent", "human", "host (time-budget check-in)")
+        assert unmapped([{"event": "e", "kind": "agent", "name": name} for name in agents]) == set()
+        for save in (root / "data").glob("*/debug_log.jsonl"):
+            assert unmapped(read_log(save.parent)) == set()
+
+    def path(self, *lines):
+        """The path of the one event `lines` are about."""
+        return events(nest(list(lines)))[0]["path"]
+
+    def test_a_resumed_turn_is_one_path_and_its_waits_belong_to_the_step_that_stopped(self):
+        """What a resumed call runs again adds to the steps already passed; own time leaves out other steps' time."""
+        e = {"event": "owzek_check_in_1"}
+        path = self.path(
+            record("p", "step", "pop_event", 1, 10, "a1", **e),
+            record("pe1", "step", "process_event", 1.02, 900, "a1", status="paused", **e),
+            record("c1", "step", "choose", 1.1, 500, "pe1", why="player said something", **e),
+            record("g", "agent", "character:owzek", 1.2, 400, "c1", **e),
+            record("r1", "step", "resolve_event", 1.7, 20, "pe1", status="paused", **e),
+            record("s", "step", "_save_pending", 1.95, 5, "a1", **e),
+            record("a1", "call", "advance_simulation", 1, 1000),
+            record("w", "agent", "host", 2, 5000, step="resolve", **e),
+            record("pe2", "step", "process_event", 7.1, 300, "a2", **e),
+            record("c2", "step", "choose", 7.1, 30, "pe2", why="replay", **e),
+            record("r2", "step", "resolve_event", 7.14, 1, "pe2", **e),
+            record("pl", "step", "plan_events", 7.14, 2, "pe2", **e),  # in the same millisecond, and longer
+            record("u", "step", "sync", 7.2, 50, "pe2", **e),
+            record("n", "step", "take_in", 7.3, 60, "pe2", **e),
+            record("a2", "call", "advance_simulation", 7, 500))
+        assert [p["node"] for p in path] == ["pop", "clock", "act", "choose", "character", "resolve", "plan", "asked", "news"]
+        steps = {p["node"]: p for p in path}
+        assert steps["act"] == {"node": "act"} and steps["choose"]["why"] == "player said something"
+        assert steps["choose"]["ms"] == 130 and steps["character"]["ms"] == 400 and steps["news"]["ms"] == 60
+        assert steps["clock"]["ms"] == (900 - 520) + (300 - 30 - 1 - 2 - 50 - 60)
+        assert steps["resolve"]["wait"] == [["host", 5000]] and sum("wait" in p for p in path) == 1
+
+    def test_a_rule_and_an_error_each_show(self):
+        """A step run inside a wait answered it. An error ends the path."""
+        e = {"event": "owzek_check_in_1"}
+        top = record("p", "step", "pop_event", 1, 10, "a1", **e), record("a1", "call", "advance_simulation", 1, 900)
+        ruled = self.path(*top, record("pe", "step", "process_event", 1.1, 500, "a1", status="paused", **e),
+                          record("r", "step", "resolve_event", 1.2, 5, "pe", status="paused", **e), record("w", "agent", "host", 2, 900, **e),
+                          record("q", "step", "settled_by_rule", 2.1, 700, **e), record("pe2", "step", "process_event", 3, 100, "a2", **e),
+                          record("r2", "step", "resolve_event", 3.01, 5, "pe2", **e), record("pl", "step", "plan_events", 3.02, 5, "pe2", **e),
+                          record("a2", "call", "advance_simulation", 2.9, 300))
+        assert [p["node"] for p in ruled][1:] == ["clock", "act", "resolve", "rule", "plan"] and not any("wait" in p for p in ruled)
+        broken = self.path(*top, record("pe", "step", "process_event", 1.1, 500, "a1", **e | {"status": "error", "error": "ValueError"}),
+                           record("c", "step", "choose", 1.2, 100, "pe", **e | {"status": "error", "error": "ValueError"}))
+        assert broken[-1]["error"] == "ValueError" and not any("error" in p for p in broken[:-1])
+
+    def test_another_graph_is_followed_too(self):
+        """Nothing in the path depends on this graph's own ids."""
+        other = {"nodes": [{"id": "x", "label": "X", "how": "X?", "spans": ["pop_event"]}, {"id": "y", "label": "Y", "how": "Y?", "spans": []},
+                           {"id": "z", "label": "Z", "how": "Z?", "spans": ["process_event"]}], "edges": [{"from": "x", "to": "y"}, {"from": "y", "to": "z"}]}
+        nodes = nest([record("p", "step", "pop_event", 1, 10, event="e"), record("q", "step", "process_event", 2, 10, event="e")])
+        assert [p["node"] for p in event_path(nodes, other)] == ["x", "y", "z"]
+
+    def test_the_check_ins_an_event_scheduled_are_named_only_if_the_page_shows_their_timing(self, tmp_path):
+        """They are the ones planned at its world time; one whose rows are left out of the page stays out here."""
+        (tmp_path / LOG_FILENAME).write_text("".join(json.dumps(r) + "\n" for r in (
+            record("p", "step", "pop_event", 1, 10, event="bell"), record("q", "step", "process_event", 2, 10, event="bell", world_time=4.0))))
+        made = {f"{who}_check_in_2": [{"event": {"start_time": 4.0, "duration": 0.2}}, {"event_state": {"value": "planned", "time": 4.0}}] for who in ("anhes", "owzek")}
+        index = {id(made["anhes_check_in_2"][0]): 0}
+        assert debug_view(tmp_path, made, index)["steps"][0]["next"] == [["anhes_check_in_2", 4.2]]
+        assert "next" not in debug_view(tmp_path, made, {})["steps"][0]
+
+    def test_a_whisper_the_player_missed_is_not_hinted_at(self):
+        """The reason somebody was asked doesn't name a speaker with a private whisper; what the player could hear stays."""
+        steps = [{"path": [{"why": "wake; owzek said something; dolris said something"}]}, {"path": []}]
+        hide_whispers(steps, {
+            "owzek": [{"speech": {"type": "whisper", "heard_by": "anhes", "text": "hush"}}],
+            "dolris": [{"speech": {"type": "whisper", "heard_by": "player", "text": "psst"}}],
+        })
+        assert steps[0]["path"][0]["why"] == "wake; something new; dolris said something"

@@ -596,18 +596,45 @@ player_check_in_16:
 - event:
     duration: 0.1888
     start_time: 69.2715
+- outcome:
+    progress: complete
+    value: 'World 69.46 s: the player takes the settler''s offered hand, leans over
+      it and gives the back of it a professional, gentlewomanly kiss.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I take their offered hand, lean over it and give it a professional,
+      gentlewomanly kiss."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:47:42.210481+00:00'
+    saved_at: '2026-12-30T03:49:22.896756+00:00'
     time: 69.4603
+- event_state:
+    time: 69.4603
+    value: complete
 - object:
     type: event
 - description:
     time: 69.2715
     value: 'player''s check-in 16: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_17:
+- event:
+    duration: 0.1601
+    start_time: 73.31660000000001
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:50:34.360872+00:00'
+    time: 73.47670000000001
+- object:
+    type: event
+- description:
+    time: 73.31660000000001
+    value: 'player''s check-in 17: player takes in the surroundings and may act.'
 - event_state:
-    time: 69.2715
+    time: 73.31660000000001
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -815,6 +842,30 @@ player_check_in_9:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_kisses_the_hand:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 71.46 s: the kiss given, the player straightens up, the settler''s
+      hand still in theirs.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:49:27.423904+00:00'
+    time: 71.4603
+- event:
+    duration: 2.0
+    start_time: 69.4603
+- event_state:
+    time: 71.4603
+    value: complete
+- description:
+    time: 69.4603
+    value: The player takes the settler's offered hand, leans over it and gives the
+      back of it a professional, gentlewomanly kiss.
+- involved_entity: player
+- involved_entity: settler
 player_offers_a_hand:
 - object:
     type: event
@@ -868,6 +919,13 @@ settler:
     time: 0.0
     value: model
 - speech:
+    duration: 1.3333
+    heard_by: player world_soul
+    start_time: 75.1377
+    text: I shall never wash it.
+    thread: main
+    type: chat
+- speech:
     duration: 6.8889
     heard_by: player world_soul
     start_time: 10.6082
@@ -880,6 +938,13 @@ settler:
     heard_by: player world_soul
     start_time: 69.2715
     text: Montague. Charmed, Peach Tea. I do like us better the second time.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    heard_by: player world_soul
+    start_time: 73.3166
+    text: I shall never wash it.
     thread: main
     type: chat
 - speech:
@@ -1233,6 +1298,114 @@ settler_check_in_1:
       with a long gold thread lying at its centre (south-east). Nothing else is built
       here.'
 - involved_entity: settler
+settler_check_in_10:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1774
+    start_time: 71.4603
+- outcome:
+    progress: complete
+    value: 'World 71.64 s: the settler goes into a half-swoon, then will stand up
+      again and admire the kissed hand.'
+- event_state:
+    time: 71.63770000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lay the back of my free hand against my forehead and let my knees
+      dip in a slow, swaying half-swoon, keeping hold of Peach Tea''s hand for balance.
+      Then I stand upright again and hold the kissed hand up in front of me, turning
+      it this way and that to look at it.\ncontinue: settler in 1.5 s"]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:49:41.413900+00:00'
+    time: 71.63770000000001
+- description:
+    time: 71.4603
+    value: 'settler''s check-in 10: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 71.63770000000001
+    wake: true
+    why: player_kisses_the_hand ended
+settler_check_in_11:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 1.5
+    start_time: 71.63770000000001
+- outcome:
+    progress: complete
+    value: 'World 73.14 s: still admiring the kissed hand, the settler will tuck it
+      against their chest next and speak.'
+- event_state:
+    time: 73.13770000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tuck the kissed hand carefully against my chest, under the other
+      one, and look at Peach Tea. \"I shall never wash it.\" Then my eyes slide to
+      the slice of dark bread, and stay there."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:49:57.882533+00:00'
+    time: 73.13770000000001
+- description:
+    time: 71.63770000000001
+    value: 'settler''s check-in 11: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_12:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1789
+    start_time: 73.13770000000001
+- outcome:
+    progress: complete
+    value: 'World 73.32 s: done admiring it, the settler tucks the kissed hand against
+      their chest and speaks, then eyes the bread.'
+- event_state:
+    time: 73.31660000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tuck the kissed hand carefully against my chest, under the other
+      one, and look at Peach Tea. \"I shall never wash it.\" Then my eyes slide to
+      the slice of dark bread, and stay there."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:50:16.573678+00:00'
+    time: 73.31660000000001
+- description:
+    time: 73.13770000000001
+    value: 'settler''s check-in 12: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_half_swoons ended
+settler_check_in_13:
+- event:
+    duration: 0.1882
+    start_time: 73.31660000000001
+- object:
+    type: event
+- description:
+    time: 73.47670000000001
+    value: 'settler''s check-in 13: settler takes in the surroundings and may act.'
+- event_state:
+    time: 73.47670000000001
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_half_swoons ended
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -1470,6 +1643,51 @@ settler_check_in_9:
 - check_in_attention:
     wake: true
     why: player said something
+settler_eyes_the_bread:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 75.1377
+- event:
+    duration: 1.5
+    start_time: 73.3166
+- description:
+    time: 75.1377
+    value: The settler tucks the kissed hand carefully against their chest, under
+      the other one, and looks at the player. Then their eyes slide to the slice of
+      dark bread, and stay there.
+- event_state:
+    time: 73.31660000000001
+    value: complete
+settler_half_swoons:
+- event:
+    duration: 1.6789
+    start_time: 71.6377
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 75.14 s: the settler is upright, turning the kissed hand this way
+      and that to look at it; they have let go of the player''s hand.'
+- event:
+    duration: 3.5
+    start_time: 71.6377
+- outcome:
+    progress: complete
+    value: 'World 73.32 s: the settler is upright again, has let go of the player''s
+      hand and has looked the kissed hand over.'
+- description:
+    time: 71.6377
+    value: The settler lays the back of their free hand against their forehead and
+      dips at the knees in a slow, swaying half-swoon, keeping hold of the player's
+      hand for balance. Then they stand upright again and hold the kissed hand up
+      in front of them, turning it this way and that to look at it.
+- event_state:
+    time: 73.31660000000001
+    value: complete
+- involved_entity: settler
+- involved_entity: player
 settler_offers_a_hand:
 - object:
     type: event
@@ -1920,13 +2138,16 @@ simulation_clock:
 - world_clock: 49.48859999999999
 - world_clock: 10.415700000000001
 - world_clock: 1.3719999999999999
+- world_clock: 73.47670000000001
 - world_clock: 2.7403
 - world_clock: 6.4457
 - world_clock: 17.55
 - world_clock: 5.4957
 - world_clock: 1.1698
+- world_clock: 71.4603
 - world_clock: 3.7099
 - world_clock: 17.7527
+- world_clock: 73.31660000000001
 - world_clock: 5.7099
 - world_clock: 49.6543
 - world_clock: 69.2715
@@ -1936,6 +2157,7 @@ simulation_clock:
 - world_clock: 40.980599999999995
 - world_clock: 69.4603
 - world_clock: 13.580000000000002
+- world_clock: 71.63770000000001
 - world_clock: 0.0
 - world_clock: 59.3852
 - world_clock: 1.2099
@@ -1943,12 +2165,14 @@ simulation_clock:
 - world_clock: 67.0392
 - world_clock: 2.5
 - world_clock: 10.608200000000002
+- world_clock: 73.13770000000001
 - world_clock: 6.229900000000001
 - world_clock: 59.211
 - turn_state:
-    time: 69.4603
-    value: '{"through": 122, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 73.47670000000001
+    value: '{"through": 141, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - random_seed: 20261228
 world_soul:
 - narration:
@@ -1974,6 +2198,23 @@ world_soul:
       Tea! Oh, that is delicious. I haven''t got a name yet, and now I''m horribly
       jealous."'
     time: 6.4457
+- narration:
+    text: 'You take the offered hand, lean over it and give it a professional, gentlewomanly
+      kiss.
+
+
+      Montague lays the back of their free hand against their forehead and dips at
+      the knees in a slow, swaying half-swoon, holding on to you for balance. Then
+      they are upright again, turning the kissed hand this way and that to look at
+      it.
+
+
+      They tuck it carefully against their chest, under the other one, and look at
+      you. "I shall never wash it."
+
+
+      Then their eyes slide to the slice of dark bread, and stay there.'
+    time: 73.4767
 - narration:
     text: '"Hi, Montague. Nice to meet you again."
 

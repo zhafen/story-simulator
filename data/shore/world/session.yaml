@@ -22,6 +22,14 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 6.0
+    heard_by: player settler world_soul
+    start_time: 389.296
+    text: Long and silver, tied back, and the shoes are by your feet. I left the rest
+      of you alone, I'm glad you're fond of it.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     heard_by: player settler world_soul
     start_time: 203.42
@@ -84,6 +92,24 @@ anhes_ring:
     x: 4.8
     y: -10.4
     z: 0.0
+black_hair_ribbon:
+- object:
+    type: clothing
+- description:
+    time: 389.296
+    value: A black ribbon, made by Anhes, tying back the settler's long silver hair.
+      Mass and size estimated.
+- equipment:
+    equipped_to: settler
+    time: 389.296
+- dimensions:
+    time: 389.296
+    x: 0.1
+    y: 0.03
+    z: 0.08
+- mass:
+    time: 389.296
+    value: 0.005
 clothes_appear:
 - object:
     type: event
@@ -154,12 +180,12 @@ dark_shoes:
     time: 345.793
     value: 0.7
 dark_trousers:
+- description:
+    time: 382.332
+    value: Plain dark trousers, part of the settler's first outfit, worn since the
+      start and still on, hidden under the striped ones. Mass and size estimated.
 - object:
     type: clothing
-- description:
-    time: 345.793
-    value: Plain dark trousers, part of the settler's first outfit, worn since the
-      start and still on under the tailcoat. Mass and size estimated.
 - equipment:
     equipped_to: settler
     time: 345.793
@@ -190,6 +216,26 @@ dolris_stone:
     x: -1.7
     y: -12.1
     z: 0.0
+gleaming_black_shoes:
+- object:
+    type: clothing
+- description:
+    time: 389.296
+    value: A pair of gleaming black shoes in the settler's size, made by Anhes. Mass
+      and size estimated.
+- position:
+    time: 389.296
+    x: 4.55
+    y: -10.75
+    z: 0.0
+- dimensions:
+    time: 389.296
+    x: 0.25
+    y: 0.28
+    z: 0.1
+- mass:
+    time: 389.296
+    value: 0.8
 instes_doorway:
 - object:
     type: shrine
@@ -453,6 +499,14 @@ player:
     heard_by: settler world_soul
     start_time: 365.205
     text: I'm happy with what I'm wearing now, more than most anytime.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    heard_by: settler world_soul
+    start_time: 372.304
+    text: Great. And are you happy with all of your appearance? You can look however
+      you want.
     thread: main
     type: chat
 - speech:
@@ -1517,23 +1571,96 @@ player_check_in_36:
 - event:
     duration: 0.1532
     start_time: 371.5538
+- outcome:
+    progress: complete
+    value: 'World 371.707 s: the player lets the settler finish.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I let them finish."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T05:37:39.207546+00:00'
+    saved_at: '2026-12-30T05:45:03.952265+00:00'
     time: 371.70700000000005
+- event_state:
+    time: 371.70700000000005
+    value: complete
 - object:
     type: event
 - description:
     time: 368.6981
     value: 'player''s check-in 36: player takes in the surroundings and may act.'
-- event_state:
-    time: 368.6981
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_37:
+- event:
+    duration: 0.597
+    start_time: 371.70700000000005
+- outcome:
+    progress: complete
+    value: 'World 372.304 s: the player answers.'
+- event_state:
+    time: 372.4052
+    value: complete
+- object:
+    type: event
+- description:
+    time: 371.7824
+    value: 'player''s check-in 37: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_38:
+- event:
+    duration: 0.1516
+    start_time: 372.2536
+- outcome:
+    progress: complete
+    value: The player asks their question.
+- pending_resolution:
+    answers: '["I ask it and listen."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:45:33.731437+00:00'
+    time: 372.4052
+- event_state:
+    time: 372.4052
+    value: complete
+- object:
+    type: event
+- description:
+    time: 371.7824
+    value: 'player''s check-in 38: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    instead_of: 372.30400000000003
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_39:
+- event:
+    duration: 0.1525
+    start_time: 388.0829
+- outcome:
+    progress: complete
+    value: 'World 388.2 s: the player waits while Anhes answers.'
+- pending_resolution:
+    answers: '["I wait for Anhes."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:47:33.145466+00:00'
+    time: 388.23539999999997
+- event_state:
+    time: 388.23539999999997
+    value: complete
+- object:
+    type: event
+- description:
+    time: 382.55719999999997
+    value: 'player''s check-in 39: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_4:
 - event:
@@ -1559,6 +1686,28 @@ player_check_in_4:
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_40:
+- event:
+    duration: 0.2413
+    start_time: 395.296
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:48:02.426457+00:00'
+    time: 395.5373
+- object:
+    type: event
+- description:
+    time: 395.52049999999997
+    value: 'player''s check-in 40: player takes in the surroundings and may act.'
+- event_state:
+    time: 395.52049999999997
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
     woken_by_speech: true
 player_check_in_5:
 - event:
@@ -1875,13 +2024,19 @@ player_waves:
 - involved_entity: player
 settler:
 - description:
-    time: 59.211
+    time: 389.296
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
       They wear formal wear whenever they can get it. Mostly they can''t, and then
       they wear rags: why bother dressing in anything if it can''t be formal wear?
       They go through self-improvement phases. Their name is Montague, and Monty when
       they feel more humble: Peach Tea offered it and they took it at once. No history
-      yet, the blank template''s look and an ordinary body.'
+      yet. The blank template''s face and an ordinary body, both of which they have
+      grown fond of; long silver hair, swept back and tied behind with a black ribbon,
+      as they asked of Anhes.'
+- facing:
+    time: 366.817
+    x: 0.976
+    y: 0.217
 - gender:
     pronouns: they/them
     time: 0.0
@@ -1904,6 +2059,15 @@ settler:
     start_time: 334.0
     text: The first thing you ever made, Anhes, and not one seam pulls! Well, Peach
       Tea? How do I look?
+    thread: main
+    type: chat
+- speech:
+    duration: 10.8889
+    heard_by: player world_soul
+    start_time: 377.194
+    text: However I want? Then the face and the body may stay, I've grown fond of
+      them. But my hair! I want it long and silver, swept back and tied with a black
+      ribbon. And gleaming black shoes, to finish the trousers.
     thread: main
     type: chat
 - speech:
@@ -1944,6 +2108,13 @@ settler:
     start_time: 10.6082
     text: For me? Then it must be a grand one, with a bit of velvet in it. A name
       to be announced at the top of a staircase!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    heard_by: player world_soul
+    start_time: 395.52
+    text: Silver! Anhes, it's moonlight! I could weep!
     thread: main
     type: chat
 - speech:
@@ -2292,10 +2463,6 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- facing:
-    time: 334.0
-    x: 0.243
-    y: 0.97
 - speech:
     duration: 8.6667
     heard_by: player world_soul
@@ -2308,6 +2475,20 @@ settler:
 - character_energy:
     binding: 1500.0
     store: 600.0
+settler_admires_their_hair:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 395.52
+- description:
+    time: 395.52
+    value: The settler reaches behind their head with both hands, finds the ribbon,
+      and pulls the long tail of silver hair forward over their shoulder to look at
+      it, letting it run through their fingers. Then they toss it back behind them.
+- event_state:
+    time: 395.52049999999997
+    value: complete
 settler_bows:
 - object:
     type: event
@@ -2371,6 +2552,21 @@ settler_bows_to_the_thread:
 - event_state:
     time: 208.75589999999997
     value: complete
+settler_changes_shoes:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 399.52
+- description:
+    time: 399.52
+    value: The settler steps out of their plain dark shoes and into the gleaming black
+      ones, one foot and then the other, holding on to the player's shoulder for balance,
+      and clicks the heels together.
+- event_state:
+    time: 395.52049999999997
+    value: planned
+- involved_entity: settler
 settler_check_in_1:
 - event_state:
     time: 0.0
@@ -2981,22 +3177,75 @@ settler_check_in_27:
     wake: true
     why: player said something
 settler_check_in_28:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2286
     start_time: 371.5538
+- outcome:
+    progress: complete
+    value: 'World 371.7824 s: settler only waits, in their own words: I fasten the
+      new trousers, smooth both satin stripes flat with my palms and let the velvet
+      tails fall straight behind me. Then I stand tall beside the player, hands clasped
+      behind my back, and look past the ring at the other three shrines, one after
+      another: the post with its chain, the bowled rock, the doorway.'
+- event_state:
+    time: 371.7824
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I fasten the new trousers, smooth both satin stripes flat with my
+      palms and let the velvet tails fall straight behind me. Then I stand tall beside
+      the player, hands clasped behind my back, and look past the ring at the other
+      three shrines, one after another: the post with its chain, the bowled rock,
+      the doorway."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:45:13.144806+00:00'
+    time: 371.7824
 - description:
     time: 371.70700000000005
     value: 'settler''s check-in 28: settler takes in the surroundings and may act.'
-- event_state:
-    time: 371.70700000000005
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_29:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2233
+    start_time: 376.97069999999997
+- outcome:
+    progress: complete
+    value: 'World 377.2 s: the settler keeps their face and body, and wishes for long
+      silver hair tied with a black ribbon, and gleaming black shoes.'
+- event_state:
+    time: 377.19399999999996
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn my hands over and look at the backs and the palms, pat along
+      my cheekbones and jaw with my fingertips, and end with both hands in my hair.
+      \"However I want? Then the face and the body may stay, I''ve grown fond of them.
+      But my hair! I want it long and silver, swept back and tied with a black ribbon.
+      And gleaming black shoes, to finish the trousers.\" I sweep both hands back
+      over my head to the nape of my neck to show how it should fall, then stick out
+      one foot and look down at it."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:45:46.172986+00:00'
+    time: 377.19399999999996
+- description:
+    time: 372.4052
+    value: 'settler''s check-in 29: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -3032,6 +3281,69 @@ settler_check_in_3:
     instead_of: 1.2122
     wake: true
     why: player_arrives_in_shore ended
+settler_check_in_30:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2252
+    start_time: 382.332
+- outcome:
+    progress: complete
+    value: 'World 382.6 s: the settler finishes what they are saying and waits.'
+- event_state:
+    time: 382.55719999999997
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I go on with what I am saying, wiggling the foot I have stuck out
+      from side to side, then set it down beside the other, hands clasped under my
+      chin, and look from the player to the gold thread, waiting."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:46:39.579357+00:00'
+    time: 382.55719999999997
+- description:
+    time: 382.332
+    value: 'settler''s check-in 30: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_puts_on_the_trousers ended
+settler_check_in_31:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2245
+    start_time: 395.296
+- outcome:
+    progress: complete
+    value: 'World 395.5 s: the settler admires their silver hair and changes into
+      the gleaming black shoes, holding on to the player''s shoulder.'
+- event_state:
+    time: 395.52049999999997
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I reach behind my head with both hands, find the ribbon, and pull
+      the long tail of silver hair forward over my shoulder to look at it, letting
+      it run through my fingers. \"Silver! Anhes, it''s moonlight! I could weep!\"
+      I toss it back behind me, then step into the gleaming black shoes, one foot
+      and then the other, holding on to the player''s shoulder for balance, and click
+      the heels together."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:47:45.047858+00:00'
+    time: 395.52049999999997
+- description:
+    time: 388.23539999999997
+    value: 'settler''s check-in 31: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_4:
 - check_in_attention:
     chose: true
@@ -3219,6 +3531,22 @@ settler_check_in_9:
 - check_in_attention:
     wake: true
     why: player said something
+settler_considers_their_looks:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 377.194
+- description:
+    time: 377.194
+    value: The settler turns their hands over and looks at the backs and the palms,
+      pats along their cheekbones and jaw with their fingertips, and ends with both
+      hands in their hair. They sweep both hands back over their head to the nape
+      of their neck to show how it should fall, then stick out one foot and look down
+      at it.
+- event_state:
+    time: 377.19399999999996
+    value: complete
 settler_dresses:
 - object:
     type: event
@@ -3438,18 +3766,27 @@ settler_offers_half:
 settler_puts_on_the_trousers:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 382.3 s: the new trousers are on, over the plain dark pair, fastened,
+      both satin stripes smooth.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:46:00.887277+00:00'
+    time: 382.332
 - event:
     duration: 20.0
     start_time: 362.332
+- event_state:
+    time: 382.332
+    value: complete
 - description:
     time: 362.332
     value: The settler snatches up the folded trousers and hugs them to their waistcoat
       with both arms. Then they pull them on straight over the plain dark pair, hopping
       on one foot and then the other, well clear of the gold thread, fasten them and
       smooth both satin stripes flat with their palms.
-- event_state:
-    time: 362.3322
-    value: planned
 - involved_entity: settler
 settler_raises_the_bread:
 - object:
@@ -3714,6 +4051,20 @@ settler_thinks_of_names:
     time: 35.772
     value: The settler paces three steps along the ground and three steps back, one
       finger tapping their chin, and looks out at the sea.
+settler_waits_for_an_answer:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 386.5
+- description:
+    time: 386.5
+    value: The settler wiggles the foot they have stuck out from side to side, then
+      sets it down beside the other. Hands clasped under their chin, they look from
+      the player to the gold thread, waiting.
+- event_state:
+    time: 382.55719999999997
+    value: complete
 settler_waits_in_the_ring:
 - object:
     type: event
@@ -3794,6 +4145,20 @@ settler_waves_back:
     value: The settler turns to face the player, throws one arm up high and waves
       back in a great wide sweep.
 - involved_entity: settler
+settlers_hair_changes:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 389.296
+- description:
+    time: 389.296
+    value: The settler's hair grows long and turns silver, sweeps back from the forehead
+      and is tied behind with a black ribbon. A pair of gleaming black shoes appears
+      on the ground at their feet. Their face and body stay as they were.
+- event_state:
+    time: 388.23539999999997
+    value: complete
 shore:
 - object:
     type: world
@@ -4056,11 +4421,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 371.70700000000005
-    value: '{"through": 367, "queue": [{"timestamp": "372.2536", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 349.0392
 - world_clock: 157.76940000000002
 - world_clock: 11.2082
@@ -4078,6 +4438,7 @@ simulation_clock:
 - world_clock: 49.48859999999999
 - world_clock: 150.643
 - world_clock: 10.415700000000001
+- world_clock: 388.23539999999997
 - world_clock: 371.70700000000005
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
@@ -4086,6 +4447,7 @@ simulation_clock:
 - world_clock: 5.4957
 - world_clock: 130.7061
 - world_clock: 137.3849
+- world_clock: 371.7824
 - world_clock: 1.1698
 - world_clock: 3.7099
 - world_clock: 110.2527
@@ -4108,10 +4470,13 @@ simulation_clock:
 - world_clock: 139.5636
 - world_clock: 243.7596
 - world_clock: 247.93689999999998
+- world_clock: 372.4052
+- world_clock: 382.332
 - world_clock: 196.1974
 - world_clock: 365.2054
 - world_clock: 234.245
 - world_clock: 1.0
+- world_clock: 395.52049999999997
 - world_clock: 345.79280000000006
 - world_clock: 40.980599999999995
 - world_clock: 69.4603
@@ -4121,11 +4486,14 @@ simulation_clock:
 - world_clock: 159.7645
 - world_clock: 338.8639
 - world_clock: 0.0
+- world_clock: 395.5373
+- world_clock: 377.19399999999996
 - world_clock: 59.3852
 - world_clock: 116.43010000000001
 - world_clock: 1.2099
 - world_clock: 40.772
 - world_clock: 144.6882
+- world_clock: 382.55719999999997
 - world_clock: 67.0392
 - world_clock: 324.6928
 - world_clock: 366.81739999999996
@@ -4139,13 +4507,23 @@ simulation_clock:
 - world_clock: 324.5
 - world_clock: 59.211
 - random_seed: 20261228
+- turn_state:
+    time: 395.5373
+    value: '{"through": 396, "queue": [{"timestamp": "397.74219999999997", "tag":
+      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
+      said something\", \"reaches\": [\"player\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 striped_trousers:
+- equipment:
+    equipped_to: settler
+    time: 382.332
 - object:
     type: clothing
 - description:
-    time: 356.5737
+    time: 382.332
     value: Midnight-blue trousers in the settler's size, with a satin stripe down
-      each side, made by Anhes to go with the tailcoat. Folded. Mass and size estimated.
+      each side, made by Anhes to go with the tailcoat. Worn by the settler over their
+      plain dark pair. Mass and size estimated.
 - position:
     time: 356.5737
     x: 4.6
@@ -4404,6 +4782,38 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
+- narration:
+    text: '"Great. And are you happy with all of your appearance? You can look however
+      you want."
+
+
+      Montague turns their hands over and looks at the backs and the palms, pats along
+      their cheekbones and jaw, and ends with both hands in their hair.
+
+
+      "However I want? Then the face and the body may stay, I''ve grown fond of them.
+      But my hair! I want it long and silver, swept back and tied with a black ribbon.
+      And gleaming black shoes, to finish the trousers."
+
+
+      The trousers are fastened by the end of it. Montague sticks out one foot, looks
+      down at it and wiggles it from side to side. Then they clasp their hands under
+      their chin and look from you to the gold thread, waiting.
+
+
+      Their hair grows. It runs long and turns silver, sweeps back from the forehead
+      and is tied behind with a black ribbon. A pair of gleaming black shoes stands
+      at their feet.
+
+
+      "Long and silver, tied back, and the shoes are by your feet," says Anhes. "I
+      left the rest of you alone, I''m glad you''re fond of it."
+
+
+      Montague reaches behind their head, finds the ribbon, and pulls the long tail
+      of silver hair forward over their shoulder, letting it run through their fingers.
+      "Silver! Anhes, it''s moonlight! I could weep!"'
+    time: 395.537
 - narration:
     text: 'You reach out and take one of the bread halves. As you do, you say: "Well,
       in order to get us what you want, we are going to need to ask the gods. And

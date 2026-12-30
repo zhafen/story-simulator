@@ -111,6 +111,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.2222
+    heard_by: settler world_soul
+    start_time: 67.0392
+    text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- speech:
     duration: 3.1111
     heard_by: settler world_soul
     start_time: 10.4157
@@ -596,18 +603,83 @@ player_check_in_14:
 - event:
     duration: 0.1742
     start_time: 59.211
+- outcome:
+    progress: complete
+    value: 'World 59.3852 s: the player lets the settler finish.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T03:46:03.105184+00:00'
     time: 59.3852
+- pending_resolution:
+    answers: '["I let them finish."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:07.742181+00:00'
+    time: 59.3852
+- event_state:
+    time: 59.211
+    value: planned
 - object:
     type: event
 - description:
     time: 59.211
     value: 'player''s check-in 14: player takes in the surroundings and may act.'
 - event_state:
-    time: 59.211
+    time: 59.3852
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_15:
+- event:
+    duration: 7.654
+    start_time: 59.3852
+- outcome:
+    progress: complete
+    value: 'World 67.0392 s: the player answers.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:12.932780+00:00'
+    time: 67.0392
+- pending_resolution:
+    answers: '["\"Hi, Montague. Nice to meet you again.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:15.460984+00:00'
+    time: 67.0392
+- event_state:
+    time: 59.3852
+    value: planned
+- object:
+    type: event
+- description:
+    time: 59.3852
+    value: 'player''s check-in 15: player takes in the surroundings and may act.'
+- event_state:
+    time: 67.0392
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_16:
+- event:
+    duration: 0.1888
+    start_time: 69.2715
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:42.210481+00:00'
+    time: 69.4603
+- object:
+    type: event
+- description:
+    time: 69.2715
+    value: 'player''s check-in 16: player takes in the surroundings and may act.'
+- event_state:
+    time: 69.2715
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -987,6 +1059,13 @@ settler:
     start_time: 10.6082
     text: For me? Then it must be a grand one, with a bit of velvet in it. A name
       to be announced at the top of a staircase!
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    heard_by: player world_soul
+    start_time: 69.2715
+    text: Montague. Charmed, Peach Tea. I do like us better the second time.
     thread: main
     type: chat
 - speech:
@@ -1395,6 +1474,21 @@ settler_bows:
 - event_state:
     time: 3.7099
     value: complete
+settler_bows_low:
+- event:
+    duration: 7.8715
+    start_time: 59.4
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 59.4
+- description:
+    time: 59.4
+    value: The settler drops into a low bow to the player and holds it.
+- event_state:
+    time: 59.3852
+    value: complete
 settler_check_in_1:
 - event_state:
     time: 0.0
@@ -1709,6 +1803,75 @@ settler_check_in_8:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_9:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2323
+    start_time: 67.0392
+- outcome:
+    progress: complete
+    value: The settler will rise from the bow as the player speaks, then offer their
+      hand again.
+- event_state:
+    time: 67.0392
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I rise from the bow, tug an imaginary pair of cuffs straight, and
+      offer Peach Tea my hand again, wrist arched as if gloved. \"Montague. Charmed,
+      Peach Tea. I do like us better the second time.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:25.295195+00:00'
+    time: 67.27149999999999
+- description:
+    time: 67.0392
+    value: 'settler''s check-in 9: settler takes in the surroundings and may act.'
+- event_state:
+    time: 67.27149999999999
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_offers_a_hand:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 69.2715
+- description:
+    time: 69.2715
+    value: The settler offers the player their hand again, wrist arched as if gloved.
+- event_state:
+    time: 69.2715
+    value: complete
+settler_rises:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 69.27 s: upright, the settler offers the player their hand again,
+      wrist arched as if gloved.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:47:36.340247+00:00'
+    time: 69.2715
+- event:
+    duration: 2.0
+    start_time: 67.2715
+- event_state:
+    time: 67.27149999999999
+    value: planned
+- description:
+    time: 67.2715
+    value: The settler rises from the bow and tugs an imaginary pair of cuffs straight.
+- event_state:
+    time: 69.2715
+    value: complete
 settler_rocks_back:
 - object:
     type: event
@@ -2143,6 +2306,7 @@ simulation_clock:
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 10.415700000000001
 - world_clock: 9.0
@@ -2157,15 +2321,18 @@ simulation_clock:
 - world_clock: 17.7527
 - world_clock: 5.7099
 - world_clock: 49.6543
+- world_clock: 69.2715
 - world_clock: 10.840000000000002
 - world_clock: 8.7299
 - world_clock: 1.0
 - world_clock: 40.980599999999995
+- world_clock: 69.4603
 - world_clock: 13.580000000000002
 - world_clock: 0.0
 - world_clock: 59.3852
 - world_clock: 1.2099
 - world_clock: 40.772
+- world_clock: 67.0392
 - world_clock: 2.5
 - world_clock: 10.608200000000002
 - world_clock: 6.229900000000001
@@ -2240,7 +2407,6 @@ simulation_clock:
     time: 6.4457
     value: '{"through": 61, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- random_seed: 20261228
 - turn_state:
     time: 8.7299
     value: '{"through": 66, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -2253,6 +2419,7 @@ simulation_clock:
     time: 10.608200000000002
     value: '{"through": 71, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- random_seed: 20261228
 - turn_state:
     time: 10.840000000000002
     value: '{"through": 74, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -2297,6 +2464,22 @@ simulation_clock:
     time: 59.3852
     value: '{"through": 107, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 67.0392
+    value: '{"through": 113, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 67.27149999999999
+    value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 69.2715
+    value: '{"through": 120, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 69.4603
+    value: '{"through": 122, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -2340,6 +2523,16 @@ world_soul:
       They come up out of the bow and walk toward you, stopping about two metres away
       with their hands clasped, looking at the bread, then back up at you.'
     time: 9.0
+- narration:
+    text: '"Hi, Montague. Nice to meet you again."
+
+
+      Montague rises from the bow and tugs an imaginary pair of cuffs straight. They
+      offer you their hand again, wrist arched as if gloved.
+
+
+      "Montague. Charmed, Peach Tea. I do like us better the second time."'
+    time: 69.4603
 - narration:
     text: '"All right. Well, I have a name in mind, suggested to me by someone precious
       to me. But I also want you to think about some possible names of yourself. So

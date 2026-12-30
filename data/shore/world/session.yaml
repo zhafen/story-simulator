@@ -123,11 +123,6 @@ player:
       themselves as Peach Tea.'
 - object:
     type: player
-- position:
-    time: 0.0
-    x: 1.6
-    y: -11.9
-    z: 1.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -165,6 +160,13 @@ player:
     start_time: 81.1
     text: Clearly, you're more interested in the bread than actually me, though, which
       is perfectly fine. That's exactly what I want. Here you are. Here's your bread.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.0
+    heard_by: settler world_soul
+    start_time: 137.3847
+    text: Let me show you. I'll introduce you.
     thread: main
     type: chat
 - speech:
@@ -437,15 +439,25 @@ player:
     front: 15 40 526 950
     side: 527 40 1003 950
 - mass: 75.0
+- position:
+    time: 142.916
+    x: 5.3
+    y: -10.4
+    z: 1.0
 - dimensions:
     x: 0.45
     y: 0.3
     z: 1.8
     z_offset: -1.0
 - velocity:
+    time: 142.916
     x: 0.0
     y: 0.0
     z: 0.0
+- facing:
+    time: 142.916
+    x: -1.0
+    y: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -736,19 +748,22 @@ player_check_in_19:
 - event:
     duration: 0.1789
     start_time: 137.206
+- outcome:
+    progress: complete
+    value: 'World 137.3847 s: the player answers.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["\"Let me show you. I''ll introduce you.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:29:53.137774+00:00'
+    saved_at: '2026-12-30T04:31:45.439444+00:00'
     time: 137.3849
+- event_state:
+    time: 137.3849
+    value: complete
 - object:
     type: event
 - description:
     time: 130.7061
     value: 'player''s check-in 19: player takes in the surroundings and may act.'
-- event_state:
-    time: 130.7061
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -779,6 +794,32 @@ player_check_in_2:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_20:
+- event:
+    duration: 0.2374
+    start_time: 144.68890000000002
+- outcome:
+    progress: complete
+    value: 'World 144.93 s: the player sits in the ring while the settler comes to
+      join them.'
+- pending_resolution:
+    answers: '["I sit, leaving the space for Montague."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:32:55.813783+00:00'
+    time: 144.92630000000003
+- event_state:
+    time: 144.92630000000003
+    value: complete
+- object:
+    type: event
+- description:
+    time: 144.6882
+    value: 'player''s check-in 20: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_3:
 - event:
     duration: 0.1698
@@ -1022,6 +1063,31 @@ player_offers_a_hand:
     time: 5.042
     value: The player grins at the settler and holds out their free hand to them,
       the bread still in the other.
+player_sits_in_the_ring:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 144.5 s: the player is sitting in the ring of stones, by the gold
+      thread, with a place left beside them.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:32:15.626350+00:00'
+    time: 144.5
+- event:
+    duration: 5.0
+    start_time: 139.5
+- event_state:
+    time: 144.5
+    value: complete
+- description:
+    time: 139.5
+    value: The player walks round to the open south side of the ring of stones, steps
+      in and sits down on the ground inside, on the far side of the gold thread, leaving
+      space beside them for the settler.
+- involved_entity: player
+- involved_entity: settler
 player_takes_half:
 - object:
     type: event
@@ -1137,11 +1203,6 @@ settler:
       in tails, Monty in rags, and please thank your precious someone for me.
     thread: main
     type: chat
-- position:
-    time: 132.866
-    x: 3.05
-    y: -10.6
-    z: 1.0
 - speech:
     duration: 7.5556
     heard_by: player world_soul
@@ -1381,11 +1442,6 @@ settler:
       .........kkkkk......
 
       '
-- velocity:
-    time: 132.866
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - picture:
     back: 1040 60 1480 920
     faces: right
@@ -1401,15 +1457,32 @@ settler:
     thread: main
     type: chat
 - mass: 75.0
+- speech:
+    duration: 2.8889
+    heard_by: player world_soul
+    start_time: 141.8
+    text: Introduce me as Montague. This is a grand day.
+    thread: main
+    type: chat
 - dimensions:
     x: 0.45
     y: 0.3
     z: 1.8
     z_offset: -1.0
+- position:
+    time: 149.493
+    x: 4.3
+    y: -10.4
+    z: 1.0
+- velocity:
+    time: 149.493
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
-    time: 40.672
-    x: 0.38
-    y: -0.925
+    time: 149.493
+    x: 1.0
+    y: 0.0
 - speech:
     duration: 8.6667
     heard_by: player world_soul
@@ -1539,6 +1612,69 @@ settler_check_in_11:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_12:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1789
+    start_time: 139.3847
+- outcome:
+    progress: complete
+    value: 'World 139.56 s: the settler tidies themselves up, steps aside from the
+      ring and stands waiting to be introduced.'
+- event_state:
+    time: 139.5636
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I straighten up at once, brush the crumbs from my shirt and comb my
+      hair flat with my fingers. Then I step aside to leave the player the place in
+      front of the ring, tuck the bread behind my back and stand tall with my heels
+      together, watching them. \"Introduce me as Montague. This is a grand day.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:31:58.416531+00:00'
+    time: 139.5636
+- description:
+    time: 137.3849
+    value: 'settler''s check-in 12: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_13:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1882
+    start_time: 144.5
+- outcome:
+    progress: complete
+    value: The settler goes round to the open side of the ring, steps in and sits
+      down beside the player.
+- event_state:
+    time: 144.6882
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I walk round the ring to its open south side, the way the player went,
+      and step in with my toes pointed, keeping well clear of the gold thread. I sit
+      down on the ground in the space beside the player, back very straight, legs
+      folded, the half of the bread resting in my lap in both hands. I look at the
+      thread, then at the player, and wait."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:32:29.225693+00:00'
+    time: 144.6882
+- description:
+    time: 144.5
+    value: 'settler''s check-in 13: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_sits_in_the_ring ended
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -1951,6 +2087,25 @@ settler_shares_the_bread:
 - event_state:
     time: 69.4603
     value: complete
+settler_sits_in_the_ring:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler is sitting beside the player in the ring.
+- event:
+    duration: 5.805
+    start_time: 144.688
+- event_state:
+    time: 144.92630000000003
+    value: complete
+- description:
+    time: 144.688
+    value: The settler walks round the ring to its open south side, steps in with
+      their toes pointed, keeping well clear of the gold thread, and sits down on
+      the ground beside the player, back very straight, legs folded, their half of
+      the bread in their lap in both hands. They look at the thread, then at the player,
+      and wait.
 settler_sketches_the_clothes:
 - object:
     type: event
@@ -1978,6 +2133,21 @@ settler_stands_waiting:
       behind their back, and looks at the player, waiting.
 - event_state:
     time: 11.2082
+    value: complete
+settler_steps_aside:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 139.564
+- description:
+    time: 139.564
+    value: The settler straightens up at once, brushes the crumbs from their shirt
+      and combs their hair flat with their fingers. They step aside to leave the player
+      the place in front of the ring, tuck the bread behind their back and stand tall
+      with their heels together, watching the player.
+- event_state:
+    time: 139.5636
     value: complete
 settler_takes_a_name:
 - object:
@@ -2331,10 +2501,11 @@ shore_site:
     verification: assumed
 simulation_clock:
 - turn_state:
-    time: 137.3849
-    value: '{"through": 212, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 144.92630000000003
+    value: '{"through": 234, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 11.2082
+- world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
 - world_clock: 2.5099
 - world_clock: 5.042
@@ -2355,9 +2526,11 @@ simulation_clock:
 - world_clock: 17.7527
 - world_clock: 5.7099
 - world_clock: 49.6543
+- world_clock: 144.5
 - world_clock: 69.2715
 - world_clock: 10.840000000000002
 - world_clock: 8.7299
+- world_clock: 139.5636
 - world_clock: 1.0
 - world_clock: 40.980599999999995
 - world_clock: 69.4603
@@ -2367,6 +2540,7 @@ simulation_clock:
 - world_clock: 1.2099
 - world_clock: 116.43010000000001
 - world_clock: 40.772
+- world_clock: 144.6882
 - world_clock: 67.0392
 - world_clock: 2.5
 - world_clock: 10.608200000000002
@@ -2374,6 +2548,25 @@ simulation_clock:
 - world_clock: 59.211
 - random_seed: 20261228
 world_soul:
+- narration:
+    text: '"Let me show you. I''ll introduce you."
+
+
+      Montague straightens up at once, brushes the crumbs from their shirt and combs
+      their hair flat with their fingers. They step aside for you, tuck the bread
+      behind their back and stand tall, heels together. "Introduce me as Montague.
+      This is a grand day."
+
+
+      You walk round to the open side of the ring and sit down inside, leaving space
+      beside you.
+
+
+      Montague goes round the way you went and steps in, toes pointed, keeping well
+      clear of the gold thread. They sit down next to you, back very straight, legs
+      folded, their half of the bread in their lap. They look at the thread, then
+      at you, and wait.'
+    time: 150.6
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
       back and a slice of dark bread in your hand. The sea lies off to the north.

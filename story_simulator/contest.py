@@ -20,9 +20,8 @@ from statistics import NormalDist
 
 from emc2p.registrar import Registrar
 
+from story_simulator.combat_values import GRAVITY
 from story_simulator.core import WORLD_CLOCK_ALIAS
-
-GRAVITY = 9.81  # m/s^2
 
 
 def action_time(distance: float, mass: float, energy: float) -> float:

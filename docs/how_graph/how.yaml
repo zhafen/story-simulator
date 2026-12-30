@@ -709,6 +709,36 @@ story_sim_physics_tests:
     - how: How is collision geometry checked?
     - how_parent: story_sim_runtime_tests
 
+story_sim_motion_tests:
+    - description: Strikes, throws and steps against the worked examples of docs/combat/rules.md.
+    - how: How are times and speeds of movements checked?
+    - how_parent: tests.test_combat
+
+story_sim_specialty_tests:
+    - description: Each kind of magic against the worked examples of docs/combat/rules.md.
+    - how: How are the numbers of magic checked?
+    - how_parent: tests.test_combat
+
+story_sim_exertion_test_helpers:
+    - description: A small world in memory, and readers of a character's energy rows.
+    - how: How do the checks of the energy record share fixtures?
+    - how_parent: tests.test_exertion
+
+story_sim_spending_tests:
+    - description: Costs paid while standing still.
+    - how: How are single expenses checked?
+    - how_parent: tests.test_exertion
+
+story_sim_moving_cost_tests:
+    - description: Costs and wounds in the middle of a walk.
+    - how: How is energy lost on the way checked?
+    - how_parent: tests.test_exertion
+
+story_sim_course_change_tests:
+    - description: Walks that replace a walk still under way.
+    - how: How are changes of route checked?
+    - how_parent: tests.test_exertion
+
 story_sim_human_validated_tests:
     - description: Whole scenarios with person-validated outcomes, run scripted and live.
     - how: How are whole play scenarios checked?

@@ -20,10 +20,9 @@ import math
 import re
 
 from story_simulator import character
+from story_simulator.combat_values import ARM_KG, BARE_REACH_M, BODY_KG, POWER_W
 
 ENEMY_TYPE = "enemy"
-# Defaults of docs/combat/rules.md, used where the registry records nothing.
-BODY_KG, ARM_KG, POWER_W, BARE_REACH_M = 75.0, 3.75, 900.0, 1.0
 # How far off a loose thing is still listed, and how many at most.
 LOOSE_RANGE_M, LOOSE_SHOWN = 20.0, 8
 # How far off its course (m), or its velocity (m/s), somebody seen has to be to have moved, past rounding.

@@ -14,12 +14,7 @@ from __future__ import annotations
 
 import math
 
-from story_simulator.contest import GRAVITY
-from story_simulator.enemy import BODY_KG, POWER_W
-
-STORE_J = 600.0  # what a character's store holds when full
-HOP_S = 0.15  # least time in the air per step
-CHARGE_S = 0.001  # a cost is a row just before it and one this long after
+from story_simulator.combat_values import BINDING_J, BODY_KG, CHARGE_S, GRAVITY, HOP_S, POWER_W, STORE_J
 
 
 def hop_power(mass: float = BODY_KG) -> float:
@@ -62,59 +57,83 @@ def _legs(points: list[tuple[float, float]], speed: float) -> list[tuple[float, 
     return legs
 
 
-def _store_course(legs, store, cap, mass, power) -> tuple[list[tuple[float, float]], float]:
-    """(time, store) points along `legs`, with a last one when it is full again, and the joules spent.
+def store_course(
+    t: float, store: float, costs: list[tuple[float, float]], drains: list[tuple[float, float]], cap: float, power: float,
+) -> list[tuple[float, float]]:
+    """(time, joules) points of a store holding `store` J at `t`, through all `costs` to when it is full again.
+
+    `costs` are (time, joules), each a point just before it and one just
+    after; `drains` are (time, watts), what steps use from that time on.
+    A point below 0 is a cost the store can't pay.
 
     Components
     ----------
-    - how: How does the store fall and fill along a route?
+    - how: How do the joules somebody holds fall and rise over time?
     """
-    points, spent, t, now = [], 0.0, 0.0, (0.0, 0.0)
-
-    def fill(watts: float, seconds: float) -> None:
-        nonlocal t, store
-        if watts > 0 and store < cap and (full := (cap - store) / watts) < seconds:
-            points.append((t + full, cap))
-        t, store = t + seconds, min(cap, store + watts * seconds)
-
-    for seconds, velocity in [*legs, (0.0, (0.0, 0.0))]:
-        cost = turn_cost(now, velocity, mass)
-        points += [(t, store), (t + CHARGE_S, store - cost)]
-        store, spent, now = store - cost, spent + cost + hop_power(mass) * seconds, velocity
-        fill(power - hop_power(mass), seconds)
-    points.append((t + (cap - store) / power, cap))
-    return points, spent
+    due: dict[float, float] = {}
+    for at, cost in costs:
+        due[max(at, t)] = due.get(max(at, t), 0.0) + cost
+    times = sorted({t, *due, *(at for at, _ in drains if at > t)})
+    points = []
+    for now, until in zip(times, [*times[1:], math.inf]):
+        points.append((now, store))
+        if now in due:
+            store -= due[now]
+            points.append((now + CHARGE_S, store))
+        rate = power - next((watts for at, watts in reversed(drains) if at <= now), 0.0)
+        if rate > 0 and store < cap and (full := (cap - store) / rate) < until - now:
+            points.append((now + full, cap))
+        if until < math.inf:
+            store = min(cap, store + rate * (until - now))
+    return points
 
 
 def walk(
     t: float, points: list[tuple[float, float]], speed: float, *, z: float = 1.0, mass: float = BODY_KG,
-    store: float = STORE_J, cap: float = STORE_J, power: float = POWER_W, binding: float = 1500.0,
+    store: float = STORE_J, cap: float = STORE_J, power: float = POWER_W, binding: float = BINDING_J,
+    moving: tuple[float, float] = (0.0, 0.0), others: list[tuple[float, float]] | None = None,
 ) -> tuple[list[dict], float, float]:
     """Rows of a walk along `points` from world time `t`, its arrival time and the joules it takes.
 
     `speed` is the pace the character chose, in m/s; it goes slower if its
-    store can't pay for that. The rows are its position, velocity and
-    `character_energy`.
+    store can't pay for that. `moving` is the velocity it has already, and
+    `others` the (time, joules) it spends on other things meanwhile. The
+    rows are its position, velocity and `character_energy`.
 
     Components
     ----------
     - how: How is a chosen pace held to what a character can pay for?
     """
-    if speed <= 0 or not (legs := _legs(points, speed)):
+    if speed <= 0 or not _legs(points, speed):
         raise ValueError("A walk needs a pace above 0 and two different points.")
-    course, spent = _store_course(legs, store, cap, mass, power)
-    while min(s for _, s in course) < 0:
-        speed *= 0.98
-        if speed < 0.01:
+    while True:
+        stretches, costs, now, before = [], [], t, moving
+        for seconds, velocity in [*_legs(points, speed), (0.0, (0.0, 0.0))]:
+            costs.append((now, turn_cost(before, velocity, mass)))
+            stretches.append((now, seconds, velocity))
+            now, before = now + seconds, velocity
+        course = store_course(t, store, [*costs, *(others or [])], [(t, hop_power(mass)), (now, 0.0)], cap, power)
+        if min(joules for _, joules in course) >= -1e-9:
+            break
+        if (speed := speed * 0.98) < 0.01:
             raise ValueError("The store is too empty to set off.")
-        legs = _legs(points, speed)
-        course, spent = _store_course(legs, store, cap, mass, power)
-    rows, (x, y), now = [], points[0], t
-    for seconds, (vx, vy) in [*legs, (0.0, (0.0, 0.0))]:
-        at = round(now, 3)
+    rows, (x, y) = [], points[0]
+    for start, seconds, (vx, vy) in stretches:
+        at = round(start, 4)
         rows += [{"position": {"time": at, "x": round(x, 4), "y": round(y, 4), "z": z}},
                  {"velocity": {"time": at, "x": round(vx, 4), "y": round(vy, 4), "z": 0.0}}]
-        now, x, y = now + seconds, x + vx * seconds, y + vy * seconds
-    energy = {round(t + s, 3): round(j, 1) for s, j in course}
-    rows += [{"character_energy": {"time": s, "store": j, "binding": binding}} for s, j in sorted(energy.items())]
-    return rows, round(now, 3), round(spent, 1)
+        x, y = x + vx * seconds, y + vy * seconds
+    rows += energy_rows(course, binding)
+    return rows, round(now, 4), round(sum(cost for _, cost in costs) + hop_power(mass) * (now - t), 1)
+
+
+def energy_rows(course: list[tuple[float, float]], binding: float) -> list[dict]:
+    """`course` (`store_course`) as `character_energy` rows, one per moment.
+
+    Components
+    ----------
+    - how: How is the course of a store written down?
+    - how_parent: story_simulator.movement.store_course
+    """
+    joules = {round(at, 4): round(max(held, 0.0), 2) for at, held in course}
+    return [{"character_energy": {"time": at, "store": held, "binding": binding}} for at, held in sorted(joules.items())]

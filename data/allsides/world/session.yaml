@@ -464,6 +464,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     heard_by: player owzek anhes dolris instes
     start_time: 933.7085
@@ -472,9 +479,9 @@ anhes:
     type: chat
 - speech:
     duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
+    heard_by: player anhes dolris instes owzek
+    start_time: 1110.1921
+    text: Two ways out now. A minute ago we had none.
     thread: main
     type: chat
 - speech:
@@ -5109,6 +5116,93 @@ anhes_check_in_194:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_195:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2242
+    start_time: 1106.6149
+- outcome:
+    progress: complete
+    value: 'World 1106.8391 s: anhes, at their place at the table, in their own words:
+      I stand up from my chair and turn to watch Instes and her door, one hand resting
+      on the chair''s back. I say nothing. Nothing is sent.'
+- pending_resolution:
+    answers: '["I stand up from my chair and turn to watch Instes and her door, one
+      hand resting on the chair''s back. I say nothing."]'
+    is_checkpoint: false
+    time: 1106.8391000000001
+- event_state:
+    time: 1106.8391000000001
+    value: complete
+- object:
+    type: event
+- description:
+    time: 1106.6149
+    value: 'anhes''s check-in 195: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_196:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- event:
+    duration: 0.155
+    start_time: 1110.0371
+- outcome:
+    progress: complete
+    value: 'World 1110.1921 s: anhes only waits, in their own words: I look from the
+      door to the world soul and back to the player. Says in the main thread (proximity
+      text chat, 20 m): "Two ways out now. A minute ago we had none." Everyone nearby
+      gets it at once.'
+- event_state:
+    time: 1110.1921
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look from the door to the world soul and back to the player. \"Two
+      ways out now. A minute ago we had none.\""]'
+    is_checkpoint: false
+    time: 1110.1921
+- description:
+    time: 1106.6149
+    value: 'anhes''s check-in 196: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+anhes_check_in_197:
+- check_in_attention:
+    chose: true
+    in_sight: dolris instes owzek player
+    speech_only: true
+- event:
+    duration: 0.2414
+    start_time: 1107.0064
+- outcome:
+    progress: complete
+    value: 'World 1107.2478 s: anhes, at their place at the table, in their own words:
+      I stay standing by my chair, my eyes going from Dolris''s hands to the door
+      and back to the player. I wait and say nothing. Nothing is sent.'
+- event_state:
+    time: 1107.2478
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay standing by my chair, my eyes going from Dolris''s hands to
+      the door and back to the player. I wait and say nothing."]'
+    is_checkpoint: false
+    time: 1107.2478
+- description:
+    time: 1107.0064
+    value: 'anhes''s check-in 197: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 anhes_check_in_2:
 - object:
     type: event
@@ -10076,6 +10170,13 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    heard_by: player world_soul owzek anhes instes
+    start_time: 1093.1465
+    text: I don't know either, sorry. At least there's still bread.
+    thread: main
+    type: chat
+- speech:
     duration: 7.1111
     heard_by: player anhes dolris instes owzek
     start_time: 923.3861
@@ -10089,13 +10190,6 @@ dolris:
     start_time: 915.8631
     text: Oh, good. New people will argue with me about what matters. I've been wanting
       that.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    heard_by: player world_soul owzek anhes instes
-    start_time: 1093.1465
-    text: I don't know either, sorry. At least there's still bread.
     thread: main
     type: chat
 - speech:
@@ -10119,6 +10213,13 @@ dolris:
     start_time: 722.7843
     text: Patience costs nothing, but it isn't worth nothing either. What you spent
       on it, I'd like to know the price of.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.5556
+    heard_by: player world_soul owzek anhes instes
+    start_time: 1107.1984
+    text: Here, take this for the settler.
     thread: main
     type: chat
 - speech:
@@ -12572,6 +12673,88 @@ dolris_check_in_143:
 - description:
     time: 1092.5997
     value: 'dolris''s check-in 143: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
+dolris_check_in_144:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: false
+- event:
+    duration: 0.2439
+    start_time: 1106.6149
+- outcome:
+    progress: complete
+    value: 'World 1106.8588 s: dolris only waits, in their own words: I stand up from
+      my chair, balance held in against my side, and lean out past Instes to get a
+      good look at the door. I stay where I am and watch, saying nothing.'
+- event_state:
+    time: 1106.8588
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stand up from my chair, balance held in against my side, and lean
+      out past Instes to get a good look at the door. I stay where I am and watch,
+      saying nothing."]'
+    is_checkpoint: false
+    time: 1106.8588
+- description:
+    time: 1106.6149
+    value: 'dolris''s check-in 144: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    wake: true
+dolris_check_in_145:
+- check_in_attention:
+    in_sight: anhes instes owzek player
+    seen: true
+- event:
+    duration: 0.1975
+    start_time: 1110.0371
+- event_state:
+    time: 1110.2346
+    value: complete
+- object:
+    type: event
+- description:
+    time: 1106.6149
+    value: 'dolris''s check-in 145: dolris takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: dolris carries on; nothing new reached them.
+- involved_entity: dolris
+dolris_check_in_146:
+- check_in_attention:
+    chose: true
+    in_sight: anhes instes owzek player
+    speech_only: true
+- event:
+    duration: 0.192
+    start_time: 1107.0064
+- outcome:
+    progress: complete
+    value: 'World 1107.1984 s: dolris, at their place at the table, in their own words:
+      I nod to Owzek, eyes still on the door, and take a slice of the dark bread from
+      the table. I hold it out to the player across the corner. Says in the main thread
+      (proximity text chat, 20 m): "Here, take this for the settler." Everyone nearby
+      gets it.'
+- event_state:
+    time: 1107.1984
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I nod to Owzek, eyes still on the door, and take a slice of the dark
+      bread from the table. I hold it out to the player across the corner. \"Here,
+      take this for the settler.\""]'
+    is_checkpoint: false
+    time: 1107.1984
+- description:
+    time: 1107.0064
+    value: 'dolris''s check-in 146: dolris takes in the surroundings and may act.'
 - involved_entity: dolris
 - check_in_attention:
     wake: true
@@ -19308,6 +19491,14 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    heard_by: player world_soul owzek anhes dolris
+    start_time: 1106.8196
+    text: I think so. My door's already down there, so here's the other side of it.
+      Open it and walk through.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     heard_by: player world_soul owzek anhes dolris
     start_time: 1069.6699
@@ -24147,6 +24338,61 @@ instes_check_in_202:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_203:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris owzek player
+    speech_only: false
+- event:
+    duration: 0.2047
+    start_time: 1106.6149
+- outcome:
+    progress: complete
+    value: 'World 1106.8196 s: instes, at their place at the table, in their own words:
+      I push my chair back, stand, and lift the trowel toward the open ground just
+      south of the table. I raise a door there: a frame of pale beams, 2 m tall and
+      1 m wide, with a plain wooden door hung in it, made to open out of the door
+      I put up near the settler. Says in the main thread (proximity text chat, 20
+      m): "I think so. My door''s already down there, so here''s the other side of
+      it. Open it and walk through." Everyone nearby gets it.'
+- event_state:
+    time: 1106.8196
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I push my chair back, stand, and lift the trowel toward the open ground
+      just south of the table. I raise a door there: a frame of pale beams, 2 m tall
+      and 1 m wide, with a plain wooden door hung in it, made to open out of the door
+      I put up near the settler.\n\n\"I think so. My door''s already down there, so
+      here''s the other side of it. Open it and walk through.\""]'
+    is_checkpoint: false
+    time: 1106.8196
+- description:
+    time: 1106.6149
+    value: 'instes''s check-in 203: instes takes in the surroundings and may act.'
+- involved_entity: instes
+- check_in_attention:
+    wake: true
+instes_check_in_204:
+- check_in_attention:
+    in_sight: anhes dolris owzek player
+    seen: true
+- event:
+    duration: 0.206
+    start_time: 1110.0371
+- event_state:
+    time: 1110.2431
+    value: complete
+- object:
+    type: event
+- description:
+    time: 1106.6149
+    value: 'instes''s check-in 204: instes takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: instes carries on; nothing new reached them.
+- involved_entity: instes
 instes_check_in_21:
 - object:
     type: event
@@ -27644,6 +27890,29 @@ instes_sleeping_hollow:
     x: 12.5
     y: -2.0
     z: 0.0
+instes_table_door:
+- object:
+    type: door
+- description:
+    time: 1107.8196
+    value: 'Instes''s door at the commons: a frame of pale beams, 2 m tall and 1 m
+      wide, standing free on the open ground just south of the table, with a plain
+      wooden door hung in it, closed. Made by Instes when the player asked for a way
+      to the settler. It opens out of the doorway shrine Instes put up near the settler
+      in Shore: whoever opens it and walks through comes out there.'
+- dimensions:
+    time: 1107.8196
+    x: 1.0
+    y: 0.12
+    z: 2.0
+- mass:
+    time: 1107.8196
+    value: 55.0
+- position:
+    time: 1107.8196
+    x: 6.6
+    y: -5.0
+    z: 0.0
 instes_walk_to_table_1:
 - object:
     type: event
@@ -27761,6 +28030,13 @@ leather:
     restitution: 0.4
     stiffness: 200000.0
 owzek:
+- speech:
+    duration: 0.8889
+    heard_by: player world_soul anhes dolris instes
+    start_time: 1107.0064
+    text: Now that's neat work.
+    thread: main
+    type: chat
 - speech:
     duration: 8.4444
     heard_by: player owzek anhes dolris instes
@@ -31481,6 +31757,87 @@ owzek_check_in_18:
     value: complete
 - involved_entity: owzek
 - involved_entity: sparring_bout
+owzek_check_in_180:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: false
+- event:
+    duration: 0.1635
+    start_time: 1106.6149
+- outcome:
+    progress: complete
+    value: 'World 1106.7784 s: owzek, at their place at the table, in their own words:
+      I turn my head from the player to Instes, then to the world soul''s chair, both
+      hands resting on the closed ledger, and wait to see who takes it up. Nothing
+      is sent.'
+- event_state:
+    time: 1106.7784000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn my head from the player to Instes, then to the world soul''s
+      chair, both hands resting on the closed ledger, and wait to see who takes it
+      up."]'
+    is_checkpoint: false
+    time: 1106.7784000000001
+- description:
+    time: 1106.6149
+    value: 'owzek''s check-in 180: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+owzek_check_in_181:
+- check_in_attention:
+    in_sight: anhes dolris instes player
+    seen: true
+- event:
+    duration: 0.1596
+    start_time: 1110.0371
+- event_state:
+    time: 1110.1967
+    value: complete
+- object:
+    type: event
+- description:
+    time: 1106.6149
+    value: 'owzek''s check-in 181: owzek takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: owzek carries on; nothing new reached them.
+- involved_entity: owzek
+owzek_check_in_182:
+- check_in_attention:
+    chose: true
+    in_sight: anhes dolris instes player
+    speech_only: true
+- event:
+    duration: 0.1868
+    start_time: 1106.8196
+- outcome:
+    progress: complete
+    value: 'World 1107.0064 s: owzek, at their place at the table, in their own words:
+      I turn in my chair to look at the door, tuck the ledger back under my arm, and
+      give Instes a slow nod. Says in the main thread (proximity text chat, 20 m):
+      "Now that''s neat work." Everyone nearby gets it.'
+- event_state:
+    time: 1107.0064
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn in my chair to look at the door, tuck the ledger back under
+      my arm, and give Instes a slow nod.\n\n\"Now that''s neat work.\""]'
+    is_checkpoint: false
+    time: 1107.0064
+- description:
+    time: 1106.8196
+    value: 'owzek''s check-in 182: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    wake: true
+    woken_by_speech: true
 owzek_check_in_19:
 - object:
     type: event
@@ -37080,6 +37437,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 1.3333
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 1089.7149
+    text: All right. Well, I'm off then.
+    thread: main
+    type: chat
+- speech:
     duration: 7.3333
     heard_by: world_soul owzek anhes dolris instes
     start_time: 971.4149
@@ -37103,18 +37467,18 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 1.3333
-    heard_by: world_soul owzek anhes dolris instes
-    start_time: 1089.7149
-    text: All right. Well, I'm off then.
-    thread: main
-    type: chat
-- speech:
     duration: 6.6667
     heard_by: world_soul owzek anhes dolris instes
     start_time: 722.5435
     text: Well, y'all really like your rules a lot, which I get. It's good to meet
       you. Thanks for your patience, first of all, with all this.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    heard_by: world_soul owzek anhes dolris instes
+    start_time: 1106.6149
+    text: Think you could send me up to the settler?
     thread: main
     type: chat
 - speech:
@@ -40043,17 +40407,44 @@ player_check_in_153:
 - event:
     duration: 16.9
     start_time: 1089.7149
+- outcome:
+    progress: complete
+    value: 'World 1106.6149 s: the player turns in their chair to the world soul and
+      says in the main thread (proximity text chat, 20 m): "Think you could send me
+      up to the settler?" The world soul answers there from 1110.0371 s: "I can. Let
+      go of the chair, and I''ll set you down beside them." Everyone nearby gets both.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I turn to the world soul and say: \"Think you could send me up to
+      the settler?\""]'
     is_checkpoint: false
     time: 1106.6149
+- event_state:
+    time: 1106.6149
+    value: complete
 - object:
     type: event
 - description:
     time: 1089.7149
     value: 'player''s check-in 153: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_154:
+- event:
+    duration: 9.8
+    start_time: 1106.6149
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    time: 1116.4149
+- object:
+    type: event
+- description:
+    time: 1106.6149
+    value: 'player''s check-in 154: player takes in the surroundings and may act.'
 - event_state:
-    time: 1089.7149
+    time: 1106.6149
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -45226,13 +45617,16 @@ simulation_clock:
 - world_clock: 948.7544
 - world_clock: 724.0662
 - world_clock: 1092.7678
+- world_clock: 1106.8196
 - world_clock: 785.6896999999999
 - world_clock: 955.8678
 - world_clock: 1011.9352999999999
 - world_clock: 1069.6698999999999
+- world_clock: 1110.2431
 - world_clock: 955.8057
 - world_clock: 913.4012
 - world_clock: 878.5148999999999
+- world_clock: 1106.8391000000001
 - world_clock: 916.0296000000001
 - world_clock: 1014.7148999999998
 - world_clock: 1041.6542
@@ -45245,6 +45639,8 @@ simulation_clock:
 - world_clock: 979.0026
 - world_clock: 908.7405
 - world_clock: 1092.2404
+- world_clock: 1107.1984
+- world_clock: 1110.1967
 - world_clock: 908.6778
 - world_clock: 908.9455
 - world_clock: 896.7269
@@ -45254,6 +45650,8 @@ simulation_clock:
 - world_clock: 896.6713
 - world_clock: 785.7076999999999
 - world_clock: 923.4006
+- world_clock: 1107.0064
+- world_clock: 1106.7784000000001
 - world_clock: 1092.2465
 - world_clock: 1031.8912
 - world_clock: 913.3631
@@ -45277,6 +45675,7 @@ simulation_clock:
 - world_clock: 913.4181000000001
 - world_clock: 1092.2737
 - world_clock: 1092.6404
+- world_clock: 1110.1921
 - world_clock: 878.7048
 - world_clock: 1092.1997
 - world_clock: 948.679
@@ -45289,9 +45688,12 @@ simulation_clock:
 - world_clock: 923.3861
 - world_clock: 785.7120999999999
 - world_clock: 1013.7148999999998
+- world_clock: 1116.4149
 - world_clock: 1089.9474
+- world_clock: 1106.8588
 - world_clock: 1069.7584
 - world_clock: 1041.7385
+- world_clock: 1110.2346
 - world_clock: 923.3874000000001
 - world_clock: 948.7446
 - world_clock: 722.7843
@@ -45303,6 +45705,7 @@ simulation_clock:
 - world_clock: 1031.9290999999998
 - world_clock: 723.8847000000001
 - world_clock: 790.2248999999999
+- world_clock: 1107.2478
 - world_clock: 896.7603
 - world_clock: 923.428
 - world_clock: 1106.6149
@@ -46860,6 +47263,30 @@ world_soul:
       if handing the planks over.'
     time: 1031.7149
 - narration:
+    text: 'You turn to the world soul. "Think you could send me up to the settler?"
+
+
+      Instes is quicker. She stands, lifts her trowel toward the open ground just
+      south of the table, and a door rises there: a frame of pale beams with a plain
+      wooden door hung in it. "I think so. My door''s already down there, so here''s
+      the other side of it. Open it and walk through."
+
+
+      "Now that''s neat work," says Owzek, with a slow nod.
+
+
+      Dolris takes a slice of the dark bread from the table and holds it out to you
+      across the corner. "Here, take this for the settler."
+
+
+      "I can," says the world soul. "Let go of the chair, and I''ll set you down beside
+      them."
+
+
+      Anhes looks from the door to the world soul and back to you. "Two ways out now.
+      A minute ago we had none."'
+    time: 1116.4149
+- narration:
     text: '"Instes, don''t worry, you''ll get your chance to go, and you will also
       get a chance to help," you say. "You will be spending more time in the long
       term, probably, building than anybody else will."
@@ -46899,21 +47326,6 @@ world_soul:
       I''ll answer through the door. If you want to show me something you''re building,
       hold it up in the opening."'
     time: 1069.5149
-- narration:
-    text: '"Anhes, I''m hoping to find homes up there," you say. "We''ll talk more
-      about that in a second."
-
-
-      Anhes meets your eyes and nods. "Homes. That''s a good thing to go looking for."
-
-
-      "Instes, it''d be wonderful for you to come along, but not this time, not yet.
-      Definitely want to let you up there later on, though."
-
-
-      Instes nods and settles back in her chair, one hand open on the table. "A bit
-      disappointed, I''ll admit. But later is fine, and I''ll hold you to it."'
-    time: 948.5149
 - narration:
     text: 'You say nothing, and watch the balance. The beam comes to rest: cup down,
       bread high.
@@ -47036,6 +47448,21 @@ world_soul:
       way."'
     time: 731.4031
 - narration:
+    text: '"Anhes, I''m hoping to find homes up there," you say. "We''ll talk more
+      about that in a second."
+
+
+      Anhes meets your eyes and nods. "Homes. That''s a good thing to go looking for."
+
+
+      "Instes, it''d be wonderful for you to come along, but not this time, not yet.
+      Definitely want to let you up there later on, though."
+
+
+      Instes nods and settles back in her chair, one hand open on the table. "A bit
+      disappointed, I''ll admit. But later is fine, and I''ll hold you to it."'
+    time: 948.5149
+- narration:
     text: 'Your confusion is plain on your face. You turn to the world soul. "Hey,
       before anything else, can we go ahead and switch to a different Eidolon for
       the Pantheon, for all of us, with the exception of me? I''d like to switch to
@@ -47103,6 +47530,13 @@ world_soul:
       Dolris puts a hand over her eyes, laughing silently, then lowers it. "I don''t
       know either, sorry. At least there''s still bread."'
     time: 1106.6149
+- speech:
+    duration: 3.3333
+    heard_by: player owzek anhes dolris instes
+    start_time: 1110.0371
+    text: I can. Let go of the chair, and I'll set you down beside them.
+    thread: main
+    type: chat
 - speech:
     duration: 5.5556
     heard_by: player owzek anhes dolris instes

@@ -152,12 +152,15 @@ instes_doorway:
     y: -12.1
     z: 0.0
 linked_cuffs:
+- equipment:
+    equipped_to: settler
+    time: 324.5
 - object:
     type: clothing
 - description:
-    time: 236.9387
-    value: A pair of cuffs with gold links, made by Anhes for the settler. Mass and
-      size estimated.
+    time: 324.5
+    value: A pair of cuffs with gold links, made by Anhes for the settler, who wears
+      them at their wrists. Mass and size estimated.
 - position:
     time: 236.9387
     x: 4.6
@@ -1132,19 +1135,22 @@ player_check_in_29:
 - event:
     duration: 0.1688
     start_time: 254.16819999999998
+- outcome:
+    progress: complete
+    value: 'World 254.3 s: the player waits while the settler dresses.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I wait for Montague to put his clothes on."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:50:48.825989+00:00'
+    saved_at: '2026-12-30T04:53:12.237423+00:00'
     time: 254.337
+- event_state:
+    time: 254.337
+    value: complete
 - object:
     type: event
 - description:
     time: 247.93689999999998
     value: 'player''s check-in 29: player takes in the surroundings and may act.'
-- event_state:
-    time: 247.93689999999998
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -1174,6 +1180,28 @@ player_check_in_3:
 - check_in_attention:
     wake: true
     why: player_arrives_in_shore ended
+player_check_in_30:
+- event:
+    duration: 0.1972
+    start_time: 338.6667
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:54:30.039869+00:00'
+    time: 338.8639
+- object:
+    type: event
+- description:
+    time: 324.6928
+    value: 'player''s check-in 30: player takes in the surroundings and may act.'
+- event_state:
+    time: 324.6928
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_4:
 - event:
     duration: 0.1621
@@ -1507,6 +1535,14 @@ settler:
 - played_by:
     time: 0.0
     value: model
+- speech:
+    duration: 4.6667
+    heard_by: player world_soul
+    start_time: 334.0
+    text: The first thing you ever made, Anhes, and not one seam pulls! Well, Peach
+      Tea? How do I look?
+    thread: main
+    type: chat
 - speech:
     duration: 4.0
     heard_by: player world_soul
@@ -1846,7 +1882,17 @@ settler:
       address Anhes?
     thread: main
     type: chat
+- velocity:
+    time: 331.5
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - mass: 75.0
+- position:
+    time: 331.5
+    x: 4.8
+    y: -12.4
+    z: 1.0
 - speech:
     duration: 2.8889
     heard_by: player world_soul
@@ -1859,20 +1905,10 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- position:
-    time: 149.493
-    x: 4.3
-    y: -10.4
-    z: 1.0
-- velocity:
-    time: 149.493
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - facing:
-    time: 149.493
-    x: 1.0
-    y: 0.0
+    time: 334.0
+    x: 0.243
+    y: 0.97
 - speech:
     duration: 8.6667
     heard_by: player world_soul
@@ -1919,6 +1955,19 @@ settler_bows_low:
     value: The settler drops into a low bow to the player and holds it.
 - event_state:
     time: 59.3852
+    value: complete
+settler_bows_to_anhes:
+- object:
+    type: event
+- event:
+    duration: 4.3
+    start_time: 324.693
+- description:
+    time: 324.693
+    value: The settler tugs each cuff straight so the gold links catch the light,
+      and bows deeply to the gold thread, the velvet tails swinging up behind them.
+- event_state:
+    time: 324.6928
     value: complete
 settler_bows_to_the_thread:
 - object:
@@ -2316,22 +2365,73 @@ settler_check_in_20:
     why: anhes_ring said something
     woken_by_speech: true
 settler_check_in_21:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.1906
     start_time: 254.16819999999998
+- outcome:
+    progress: complete
+    value: 'World 254.4 s: the settler goes on dressing; the bow, the turn and the
+      words they have in mind come once they are dressed.'
+- event_state:
+    time: 254.35879999999997
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I finish dressing, tug each cuff straight so the gold links catch
+      the light, and roll my shoulders. I bow deeply to the gold thread, the velvet
+      tails swinging up behind me. Then I step out of the ring by the open south side,
+      where there is room, and turn once all the way round on my heel, tails flying,
+      ending face to face with the player, one arm held out toward them, sleeve first.
+      \"The first thing you ever made, Anhes, and not one seam pulls! Well, Peach
+      Tea? How do I look?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:53:20.819576+00:00'
+    time: 254.35879999999997
 - description:
     time: 254.337
     value: 'settler''s check-in 21: settler takes in the surroundings and may act.'
-- event_state:
-    time: 254.337
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_22:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1928
+    start_time: 324.5
+- outcome:
+    progress: complete
+    value: 'World 324.7 s: the settler bows to the thread, steps out of the ring,
+      turns once round and shows the player their clothes.'
+- event_state:
+    time: 324.6928
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tug each cuff straight so the gold links catch the light, and bow
+      deeply to the gold thread, the velvet tails swinging up behind me. Then I step
+      out of the ring by the open south side and turn once all the way round on my
+      heel, tails flying, ending face to face with the player, one arm held out toward
+      them, sleeve first. \"The first thing you ever made, Anhes, and not one seam
+      pulls! Well, Peach Tea? How do I look?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:53:51.874134+00:00'
+    time: 324.6928
+- description:
+    time: 324.5
+    value: 'settler''s check-in 22: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_dresses ended
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -2557,18 +2657,27 @@ settler_check_in_9:
 settler_dresses:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 324.5 s: the settler is dressed: waistcoat, cuffs, bow tie and tailcoat
+      over the plain shirt. Everything fits.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:53:41.151015+00:00'
+    time: 324.5
 - event:
     duration: 75.0
     start_time: 249.5
+- event_state:
+    time: 324.5
+    value: complete
 - description:
     time: 249.5
     value: 'The settler scrambles to their feet, clear of the gold thread, and puts
       the clothes on over their plain shirt: the waistcoat first, buttoned from the
       bottom up, then the cuffs with their gold links, the bow tie, and last the tailcoat,
       one arm at a time.'
-- event_state:
-    time: 243.7596
-    value: planned
 - involved_entity: settler
 settler_eats_their_bread:
 - object:
@@ -2635,6 +2744,22 @@ settler_half_swoons:
       hand up in front of them, turning it this way and that to look at it.
 - event_state:
     time: 69.4603
+    value: complete
+settler_is_dressed:
+- object:
+    type: event
+- event:
+    duration: 0.1
+    start_time: 324.4
+- description:
+    time: 324.4
+    value: 'The settler is fully dressed, still standing in the ring. Now comes what
+      they had in mind while dressing, none of it done or said yet: tug the cuffs
+      straight, bow deeply to the gold thread, step out of the ring by the open south
+      side, turn once all the way round, end facing the player with one arm held out,
+      sleeve first, and speak to Anhes and to Peach Tea about how they look.'
+- event_state:
+    time: 324.5
     value: complete
 settler_looks_over_the_shrines:
 - object:
@@ -2780,6 +2905,20 @@ settler_shares_the_bread:
       level with their eyes and tears it across the middle.
 - event_state:
     time: 69.4603
+    value: complete
+settler_shows_their_clothes:
+- object:
+    type: event
+- event:
+    duration: 5.0
+    start_time: 329.0
+- description:
+    time: 329.0
+    value: The settler steps out of the ring by its open south side and turns once
+      all the way round on their heel, tails flying, ending face to face with the
+      player, one arm held out toward them, sleeve first.
+- event_state:
+    time: 324.6928
     value: complete
 settler_shows_their_shirt:
 - object:
@@ -3257,12 +3396,15 @@ shore_site:
     value: 9.81
     verification: assumed
 silk_waistcoat:
+- equipment:
+    equipped_to: settler
+    time: 324.5
 - object:
     type: clothing
 - description:
-    time: 236.9387
-    value: A cream silk waistcoat in the settler's size, made by Anhes. Folded. Mass
-      and size estimated.
+    time: 324.5
+    value: A cream silk waistcoat in the settler's size, made by Anhes. Worn by the
+      settler over their plain shirt, buttoned. Mass and size estimated.
 - position:
     time: 236.9387
     x: 4.6
@@ -3278,78 +3420,85 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 254.337
-    value: '{"through": 312, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 338.8639
+    value: '{"through": 324, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 69.2715
+- world_clock: 144.5
+- world_clock: 10.840000000000002
+- world_clock: 203.4117
 - world_clock: 157.76940000000002
+- world_clock: 8.7299
+- world_clock: 139.5636
+- world_clock: 243.7596
 - world_clock: 11.2082
+- world_clock: 247.93689999999998
 - world_clock: 234.2672
+- world_clock: 196.1974
+- world_clock: 234.245
+- world_clock: 1.0
 - world_clock: 144.92630000000003
 - world_clock: 5.2547999999999995
 - world_clock: 225.6284
 - world_clock: 2.5099
 - world_clock: 5.042
 - world_clock: 208.7506
+- world_clock: 40.980599999999995
+- world_clock: 69.4603
 - world_clock: 208.75589999999997
+- world_clock: 243.7695
 - world_clock: 122.55180000000001
+- world_clock: 13.580000000000002
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 150.643
 - world_clock: 10.415700000000001
+- world_clock: 203.1965
+- world_clock: 159.7645
+- world_clock: 338.8639
+- world_clock: 0.0
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
 - world_clock: 6.4457
-- world_clock: 17.55
-- world_clock: 5.4957
-- world_clock: 130.7061
-- world_clock: 137.3849
-- world_clock: 1.1698
-- world_clock: 3.7099
-- world_clock: 110.2527
-- world_clock: 236.97439999999997
-- world_clock: 17.7527
-- world_clock: 150.493
-- world_clock: 197.7394
-- world_clock: 196.0
-- world_clock: 5.7099
-- world_clock: 49.6543
-- world_clock: 69.2715
-- world_clock: 144.5
-- world_clock: 10.840000000000002
-- world_clock: 203.4117
-- world_clock: 8.7299
-- world_clock: 139.5636
-- world_clock: 243.7596
-- world_clock: 247.93689999999998
-- world_clock: 196.1974
-- world_clock: 234.245
-- world_clock: 1.0
-- world_clock: 40.980599999999995
-- world_clock: 69.4603
-- world_clock: 243.7695
-- world_clock: 13.580000000000002
-- world_clock: 203.1965
-- world_clock: 159.7645
-- world_clock: 0.0
 - world_clock: 59.3852
+- world_clock: 17.55
 - world_clock: 116.43010000000001
 - world_clock: 1.2099
 - world_clock: 40.772
 - world_clock: 144.6882
+- world_clock: 5.4957
+- world_clock: 130.7061
+- world_clock: 137.3849
 - world_clock: 67.0392
+- world_clock: 324.6928
+- world_clock: 1.1698
+- world_clock: 254.35879999999997
+- world_clock: 3.7099
 - world_clock: 2.5
+- world_clock: 110.2527
+- world_clock: 236.97439999999997
+- world_clock: 17.7527
+- world_clock: 150.493
 - world_clock: 10.608200000000002
+- world_clock: 197.7394
 - world_clock: 254.337
+- world_clock: 196.0
+- world_clock: 5.7099
+- world_clock: 49.6543
 - world_clock: 6.229900000000001
+- world_clock: 324.5
 - world_clock: 59.211
 - random_seed: 20261228
 velvet_tailcoat:
+- equipment:
+    equipped_to: settler
+    time: 324.5
 - object:
     type: clothing
 - description:
-    time: 236.9387
-    value: A midnight-blue velvet tailcoat in the settler's size, made by Anhes. Folded.
-      Mass and size estimated.
+    time: 324.5
+    value: A midnight-blue velvet tailcoat in the settler's size, made by Anhes. Worn
+      by the settler, over everything else. Mass and size estimated.
 - position:
     time: 236.9387
     x: 4.6
@@ -3364,11 +3513,15 @@ velvet_tailcoat:
     time: 236.9387
     value: 1.4
 white_bow_tie:
+- equipment:
+    equipped_to: settler
+    time: 324.5
 - object:
     type: clothing
 - description:
-    time: 236.9387
-    value: A white bow tie, made by Anhes for the settler. Mass and size estimated.
+    time: 324.5
+    value: A white bow tie, made by Anhes for the settler, who wears it at their collar.
+      Mass and size estimated.
 - position:
     time: 236.9387
     x: 4.6
@@ -3402,6 +3555,24 @@ world_soul:
       folded, their half of the bread in their lap. They look at the thread, then
       at you, and wait.'
     time: 150.6
+- narration:
+    text: 'You wait. The waistcoat, then the cuffs, then the bow tie, and last the
+      tailcoat, one arm at a time.
+
+
+      Montague tugs each cuff straight so the gold links catch the light, and bows
+      deeply to the gold thread, the velvet tails swinging up behind them. Then they
+      step out of the ring by its open south side and turn once all the way round
+      on their heel, tails flying, ending face to face with you, one arm held out,
+      sleeve first.
+
+
+      "The first thing you ever made, Anhes, and not one seam pulls! Well, Peach Tea?
+      How do I look?"
+
+
+      No answer comes from the thread.'
+    time: 338.864
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
       back and a slice of dark bread in your hand. The sea lies off to the north.

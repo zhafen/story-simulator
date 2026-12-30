@@ -116,6 +116,17 @@ player:
     text: Hello, I'm Peach Tea.
     thread: main
     type: chat
+- speech:
+    duration: 18.2222
+    heard_by: settler world_soul
+    start_time: 17.55
+    text: All right. Well, I have a name in mind, suggested to me by someone precious
+      to me. But I also want you to think about some possible names of yourself. So
+      why don't you think about like one or two, maybe even three, come up with that
+      you think you might be interested in? I'll toss mine into the mix, and then
+      you can decide.
+    thread: main
+    type: chat
 - attention_mask:
     time: 2.5
     value: speech contact sight
@@ -442,23 +453,93 @@ player_check_in_10:
 - event:
     duration: 2.74
     start_time: 10.840000000000002
+- outcome:
+    progress: complete
+    value: 'World 13.58 s: the player lets the settler finish their line.'
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2026-12-30T03:40:21.151166+00:00'
     time: 13.580000000000002
+- pending_resolution:
+    answers: '["I let them finish."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:43:26.820880+00:00'
+    time: 13.580000000000002
+- event_state:
+    time: 11.2082
+    value: planned
 - object:
     type: event
 - description:
     time: 11.2082
     value: 'player''s check-in 10: player takes in the surroundings and may act.'
 - event_state:
-    time: 11.2082
-    value: planned
+    time: 13.580000000000002
+    value: complete
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_11:
+- event:
+    duration: 3.97
+    start_time: 13.580000000000002
+- outcome:
+    progress: complete
+    value: 'World 17.55 s: the player answers, asking the settler to come up with
+      names of their own first.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:43:32.004953+00:00'
+    time: 17.55
+- pending_resolution:
+    answers: '["\"All right. Well, I have a name in mind, suggested to me by someone
+      precious to me. But I also want you to think about some possible names of yourself.
+      So why don''t you think about like one or two, maybe even three, come up with
+      that you think you might be interested in? I''ll toss mine into the mix, and
+      then you can decide.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:43:34.440872+00:00'
+    time: 17.55
+- event_state:
+    time: 13.580000000000002
+    value: planned
+- object:
+    type: event
+- description:
+    time: 13.580000000000002
+    value: 'player''s check-in 11: player takes in the surroundings and may act.'
+- event_state:
+    time: 17.55
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_12:
+- event:
+    duration: 0.2086
+    start_time: 40.772
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:44:09.375090+00:00'
+    time: 40.980599999999995
+- object:
+    type: event
+- description:
+    time: 40.772
+    value: 'player''s check-in 12: player takes in the surroundings and may act.'
+- event_state:
+    time: 40.772
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_2:
 - event:
     duration: 8.0
@@ -808,6 +889,11 @@ settler:
     x: 1.03
     y: -10.51
     z: 1.0
+- position:
+    time: 6.2299
+    x: 1.296
+    y: -11.16
+    z: 1.0
 - speech:
     duration: 6.8889
     heard_by: player world_soul
@@ -840,7 +926,7 @@ settler:
     time: 0.0
     value: model
 - position:
-    time: 6.2299
+    time: 10.6082
     x: 1.296
     y: -11.16
     z: 1.0
@@ -875,20 +961,30 @@ settler:
     x: 0.512
     y: -1.249
     z: 0.0
+- velocity:
+    time: 6.2299
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
     wear? They go through self-improvement phases. No name or history yet, the blank
     template''s look and an ordinary body.'
 - position:
-    time: 10.6082
-    x: 1.296
-    y: -11.16
+    time: 11.2082
+    x: 1.106
+    y: -10.7
+    z: 1.0
+- position:
+    time: 35.772
+    x: 1.106
+    y: -10.7
     z: 1.0
 - velocity:
-    time: 6.2299
-    x: 0.0
-    y: 0.0
+    time: 10.6082
+    x: -0.317
+    y: 0.767
     z: 0.0
 - facing:
     time: 11.2082
@@ -1125,9 +1221,14 @@ settler:
 
       '
 - velocity:
-    time: 10.6082
-    x: -0.317
-    y: 0.767
+    time: 11.2082
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 35.772
+    x: 1.0
+    y: 0.0
     z: 0.0
 - picture:
     back: 1040 60 1480 920
@@ -1135,19 +1236,46 @@ settler:
     file: docs/images/characters/base.png
     front: 60 60 500 920
     side: 550 60 985 920
+- position:
+    time: 37.872
+    x: 3.206
+    y: -10.7
+    z: 1.0
 - mass: 75.0
+- velocity:
+    time: 37.872
+    x: -1.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     x: 0.45
     y: 0.3
     z: 1.8
     z_offset: -1.0
+- facing:
+    time: 39.972
+    x: 0.0
+    y: 1.0
 - position:
-    time: 11.2082
+    time: 39.972
     x: 1.106
     y: -10.7
     z: 1.0
+- facing:
+    time: 40.672
+    x: 0.38
+    y: -0.925
+- speech:
+    duration: 8.6667
+    heard_by: player world_soul
+    start_time: 40.772
+    text: Three, then! Marcelline, for sweeping into rooms. Octavian, for posing beside
+      columns. And Plum, for the days when I'm in rags. Now yours, please, I can hardly
+      stand it.
+    thread: main
+    type: chat
 - velocity:
-    time: 11.2082
+    time: 39.972
     x: 0.0
     y: 0.0
     z: 0.0
@@ -1421,6 +1549,42 @@ settler_check_in_6:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_7:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2027
+    start_time: 17.55
+- outcome:
+    progress: complete
+    value: The settler hears the player out, then will pace up and down over it and
+      answer with three names.
+- event_state:
+    time: 17.55
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I pace three steps along the sand-coloured ground and three steps
+      back, one finger tapping my chin, look out at the sea, then spin round to Peach
+      Tea and count off on my raised fingers. \"Three, then! Marcelline, for sweeping
+      into rooms. Octavian, for posing beside columns. And Plum, for the days when
+      I''m in rags.\" I hold out an open hand to them, palm up. \"Now yours, please,
+      I can hardly stand it.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:43:44.900175+00:00'
+    time: 17.7527
+- description:
+    time: 17.55
+    value: 'settler''s check-in 7: settler takes in the surroundings and may act.'
+- event_state:
+    time: 17.7527
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_rocks_back:
 - object:
     type: event
@@ -1509,6 +1673,32 @@ settler_takes_the_hand:
       hand in both of theirs, shaking it warmly.
 - event_state:
     time: 6.229900000000001
+    value: complete
+settler_thinks_of_names:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 40.772 s: back where they started, the settler spins round to the
+      player, counts three names off on raised fingers and holds out an open hand,
+      palm up.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:44:03.075400+00:00'
+    time: 40.772
+- event:
+    duration: 5.0
+    start_time: 35.772
+- event_state:
+    time: 17.7527
+    value: planned
+- description:
+    time: 35.772
+    value: The settler paces three steps along the ground and three steps back, one
+      finger tapping their chin, and looks out at the sea.
+- event_state:
+    time: 40.772
     value: complete
 settler_walks_over:
 - object:
@@ -1809,17 +1999,21 @@ simulation_clock:
 - world_clock: 1.3719999999999999
 - world_clock: 2.7403
 - world_clock: 6.4457
+- world_clock: 17.55
 - world_clock: 5.4957
 - world_clock: 1.1698
 - world_clock: 1.5
 - world_clock: 3.7099
+- world_clock: 17.7527
 - world_clock: 5.7099
 - world_clock: 10.840000000000002
 - world_clock: 8.7299
 - world_clock: 1.0
+- world_clock: 40.980599999999995
 - world_clock: 13.580000000000002
 - world_clock: 0.0
 - world_clock: 1.2099
+- world_clock: 40.772
 - world_clock: 2.5
 - world_clock: 10.608200000000002
 - world_clock: 6.229900000000001
@@ -1869,7 +2063,6 @@ simulation_clock:
     time: 3.7099
     value: '{"through": 45, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- random_seed: 20261228
 - turn_state:
     time: 5.042
     value: '{"through": 47, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -1882,6 +2075,7 @@ simulation_clock:
     time: 5.4957
     value: '{"through": 53, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- random_seed: 20261228
 - turn_state:
     time: 5.7099
     value: '{"through": 57, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -1917,6 +2111,22 @@ simulation_clock:
 - turn_state:
     time: 13.580000000000002
     value: '{"through": 80, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 17.55
+    value: '{"through": 84, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 17.7527
+    value: '{"through": 88, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 40.772
+    value: '{"through": 91, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 40.980599999999995
+    value: '{"through": 93, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 world_soul:
 - narration:
@@ -1961,6 +2171,23 @@ world_soul:
       They come up out of the bow and walk toward you, stopping about two metres away
       with their hands clasped, looking at the bread, then back up at you.'
     time: 9.0
+- narration:
+    text: '"All right. Well, I have a name in mind, suggested to me by someone precious
+      to me. But I also want you to think about some possible names of yourself. So
+      why don''t you think about like one or two, maybe even three, come up with that
+      you think you might be interested in? I''ll toss mine into the mix, and then
+      you can decide."
+
+
+      The settler hears you out. Then they pace three steps along the bare ground
+      and three steps back, one finger tapping their chin, and look out at the sea.
+
+
+      They spin round to you and count off on raised fingers. "Three, then! Marcelline,
+      for sweeping into rooms. Octavian, for posing beside columns. And Plum, for
+      the days when I''m in rags." They hold out an open hand to you, palm up. "Now
+      yours, please, I can hardly stand it."'
+    time: 40.9806
 - narration:
     text: 'You smile and wave with your free hand as you step out of the door.
 

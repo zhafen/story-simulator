@@ -455,6 +455,23 @@ def test_a_call_when_speech_arrives(registrar, fake_llm):
     assert len(fake_llm) == 1
 
 
+def test_what_was_cleared_away_is_not_seen(registrar):
+    """A character whose dimensions were emptied is gone, though its last position stays on record.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    assert "dolris" in character._in_sight(registrar, "owzek", character._positions(registrar))
+    registrar.update(yaml_strings={SOURCE_KEY: """
+dolris:
+    - dimensions:
+        time: 10.0
+"""}, time=10.0)
+    assert "dolris" not in character._in_sight(registrar, "owzek", character._positions(registrar))
+    assert "- dolris:" not in character.perception(registrar, "owzek", "owzek_check_in_1", 10.3)
+
+
 def test_sight_contact_and_a_finished_action_are_news(registrar):
     """Someone leaving sight, a contact, or the god's own action ending all count.
 

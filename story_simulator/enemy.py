@@ -142,16 +142,6 @@ def _body_lines(registrar, who: str, now: float) -> list[str]:
     return lines
 
 
-def _gone(registrar) -> set[str]:
-    """Things cleared from the world: their current `dimensions` row gives no size.
-
-    Components
-    ----------
-    - how: How is a thing that was cleared away told from one still there?
-    """
-    return {r["alias"] for r in character._rows(registrar, "dimensions") if not any(axis in r for axis in ("x", "y", "z"))}
-
-
 _BALL = re.compile(r"_ball_\d+$")
 
 
@@ -162,7 +152,7 @@ def _own_balls(registrar, who: str) -> list[str]:
     ----------
     - how: How is a fighter told what it can do?
     """
-    return sorted(a for a in character._positions(registrar).keys() - _gone(registrar) if _BALL.sub("", a) == who and _BALL.search(a))
+    return sorted(a for a in character._positions(registrar) if _BALL.sub("", a) == who and _BALL.search(a))
 
 
 def _things(registrar, now: float, aliases: list[str]) -> list[str]:
@@ -244,7 +234,7 @@ def _loose_things(registrar, here: tuple, positions: dict) -> list[str]:
     """
     masses, types = _masses(registrar), {r["alias"]: r.get("type") for r in character._rows(registrar, "object")}
     held = {r["alias"] for r in character._rows(registrar, "equipment") if str(r.get("equipped_to") or "").strip()}
-    gone = _gone(registrar)
+    gone = character._gone(registrar)
     near = sorted(
         (math.dist(here, positions[a]), a) for a in masses
         if a in positions and a not in held and a not in gone and types.get(a) not in character._CHARACTER_TYPES

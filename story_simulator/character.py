@@ -175,16 +175,27 @@ def _object_type(registrar, who: str) -> str | None:
     return next((r.get("type") for r in _rows(registrar, "object", who)), None)
 
 
+def _gone(registrar) -> set[str]:
+    """Things cleared from the world: their current `dimensions` row gives no size.
+
+    Components
+    ----------
+    - how: How is a thing that was cleared away told from one still there?
+    """
+    return {r["alias"] for r in _rows(registrar, "dimensions") if not any(axis in r for axis in ("x", "y", "z"))}
+
+
 def _positions(registrar) -> dict[str, tuple[float, ...]]:
-    """Current (x, y, z) per alias, for every entity with a position.
+    """Current (x, y, z) per alias, for every entity with a position that is still in the world (`_gone`).
 
     Components
     ----------
     - how: How does a character's prompt read the registry?
     """
+    gone = _gone(registrar)
     return {
         row["alias"]: tuple(float(row.get(axis, 0.0) or 0.0) for axis in ("x", "y", "z"))
-        for row in _rows(registrar, "position")
+        for row in _rows(registrar, "position") if row["alias"] not in gone
     }
 
 

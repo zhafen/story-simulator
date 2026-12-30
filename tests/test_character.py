@@ -596,9 +596,8 @@ def test_continue_in_n_seconds_wakes_the_god_then(registrar, fake_llm):
     assert span == pytest.approx((20.2, 25.2))
 
 
-def test_a_line_is_heard_at_once_while_its_speaker_stays_busy(registrar):
-    """A hearer has the whole line as soon as it is sent, and sees who can't
-    send another yet; the speaker is told to send nothing until then.
+def test_a_line_is_heard_word_by_word_while_its_speaker_stays_busy(registrar):
+    """A hearer has only the words said so far until the line is over; the speaker is told to send nothing until then.
 
     Components
     ----------
@@ -613,10 +612,11 @@ anhes:
         text: One two three four.
         duration: 2.0
 """})
-    during = character.perception(registrar, "owzek", "owzek_check_in_1", 12.1)
-    assert 'anhes: "One two three four."' in during
-    assert "can't send another yet: anhes" in during
-    assert "can't send another yet" not in character.perception(registrar, "owzek", "owzek_check_in_1", 14.1)
+    during = character.perception(registrar, "owzek", "owzek_check_in_1", 13.0)
+    assert 'Still speaking, with what you have heard of it so far:\n- anhes: "One two..."' in during
+    assert "three" not in during
+    after = character.perception(registrar, "owzek", "owzek_check_in_1", 14.1)
+    assert 'anhes: "One two three four."' in after and "Still speaking" not in after
     assert "for 1.0 s more: send no message now" in character.build_prompt(registrar, session, "anhes", "x", 13.0)
     assert "still saying your last line" not in character.build_prompt(registrar, session, "owzek", "x", 13.0)
 

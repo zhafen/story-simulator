@@ -50,7 +50,7 @@ from concordia.language_model.no_language_model import NoLanguageModel
 from concordia.typing import entity as entity_lib
 from concordia.typing import entity_component
 
-from story_simulator import character, core, enemy
+from story_simulator import character, core, enemy, speech
 from story_simulator.config import event_responder
 from story_simulator.debug_log import Span, timed
 from story_simulator.resolve import NeedsExternalInput, TurnReplay
@@ -588,9 +588,10 @@ class Game:
 
         for r in new["speech"]:
             who, at = r["alias"], r.get("start_time")
-            if at is not None and not (first and float(at) < now):
+            end = speech.spoken(r).end if at is not None else None  # a line is noticed once it is said
+            if at is not None and not (first and end < now):
                 happens(f"speech.{character._speech_type(r)}.{who}", f"{who} said something",
-                        [w for w in self.takers if w != who and w not in foes and character._hears(r, w, positions)], float(at), who)
+                        [w for w in self.takers if w != who and w not in foes and character._hears(r, w, positions)], end, who)
         for r in new["collision"]:
             at, other = r.get("time"), str(r.get("other", "?"))
             if at is not None and not (first and float(at) < now):

@@ -116,8 +116,8 @@ def quiet_rows(registrar, alias: str, choice: str) -> tuple[dict, str] | None:
             return None
         rows[who] = [{"speech": row}]
         value += (
-            f' Says in the main thread (proximity text chat, 20 m): "{line}" Everyone nearby gets it at once.' if at == now
-            else f' Still busy with the last message until {free:g} s, so the next goes out then: "{line}"'
+            f' Says aloud: "{line}" Everyone within 20 m hears it.' if at == now
+            else f' Still busy with the last line until {free:g} s, so the next goes out then: "{line}"'
         )
     settled = {alias: [{"outcome": {"progress": "complete", "value": value}}, {"event_state": {"value": "complete"}}], **rows}
     return settled, f"{now} {who}: {quiet.act}" + (f' "{line}"' if line else "")

@@ -16,7 +16,7 @@ import json
 import pytest
 
 from conftest import _make_ctx, update_registry
-from story_simulator import character, core, turns
+from story_simulator import character, core, speech, turns
 from story_simulator.mcp_server import advance_simulation, start_world
 
 pytestmark = pytest.mark.slow
@@ -100,7 +100,7 @@ def said(who, at, text, heard_by, kind="chat"):
 
 
 def test_a_greeting_gives_the_player_a_turn_before_the_greeter_acts_again(tmp_path, monkeypatch):
-    """A newcomer 4 m off is greeted: their turn comes a reaction time after the line, and the greeter's older turn is gone.
+    """A newcomer 4 m off is greeted: their turn comes a reaction time after the line is over, and the greeter's older turn is gone.
 
     Components
     ----------
@@ -121,7 +121,7 @@ def test_a_greeting_gives_the_player_a_turn_before_the_greeter_acts_again(tmp_pa
     asked_before = len(t.asked)
     r = t.settle(said("settler", greeting, "Hello there.", "player"))
     assert (r["step"], r["responder"], r["event"][:6]) == ("choose", "human", "player")
-    assert DRAWN[0] <= t.now() - greeting <= DRAWN[1]
+    assert DRAWN[0] <= t.now() - greeting - speech.speaking_time("Hello there.") <= DRAWN[1]
     assert "settler said something" in r["prompt"]
     assert len(t.asked) == asked_before  # the settler hasn't acted again
     # The turn set earlier (at 9 s) is gone: only the one just asked for waits.
@@ -144,7 +144,7 @@ def test_two_talkers_take_turns_a_reaction_time_apart(tmp_path, monkeypatch):
         r = t.settle(said(who, t.now(), "Yes.", "bob" if who == "ann" else "ann"))
     times = [at for at, _ in t.asked]
     assert [w for _, w in t.asked] == (["ann", "bob"] * 20)[: len(t.asked)]
-    assert all(DRAWN[0] - 1e-9 <= b - a <= DRAWN[1] + 1e-9 for a, b in zip(times, times[1:]))
+    assert all(DRAWN[0] - 1e-9 <= b - a - speech.speaking_time("Yes.") <= DRAWN[1] + 1e-9 for a, b in zip(times, times[1:]))
     assert len(t.asked) == 1 + character.MAX_GOD_WAKES_PER_ADVANCE
     assert r["status"] == "done"
 
@@ -180,7 +180,7 @@ def test_a_newer_turn_replaces_the_players(tmp_path, monkeypatch):
             "ann_check_in_1:\n    - event: {start_time: 0.0, duration: 1.0}\n    - event_state: {value: planned}\n")
     t.go()
     r = t.settle(said("ann", 1.0, "Wait!", "player"))
-    assert r["event"] == "player_check_in_2" and 1.0 < t.now() < 1.3
+    assert r["event"] == "player_check_in_2" and 0 < t.now() - 1.0 - speech.speaking_time("Wait!") < 0.3
     assert "9 s is replaced" in r["prompt"] and "continue: player in" in r["prompt"]
     assert [s["alias"] for s in r["scheduled_check_ins"]] == ["player_check_in_2"]
     r = t.go("I stop.")
@@ -203,7 +203,7 @@ def test_a_stream_of_talk_does_not_put_a_turn_off(tmp_path, monkeypatch):
     t.go()
     r = t.settle("".join(said(w, 1 + i / 10, "Look!", "player") for i, w in enumerate(crowd)))
     assert (r["step"], r["event"][:6]) == ("choose", "player")
-    assert DRAWN[0] <= t.now() - 1.0 <= DRAWN[1]
+    assert DRAWN[0] <= t.now() - 1.0 - speech.speaking_time("Look!") <= DRAWN[1]
 
 
 def test_a_mask_narrows_what_gives_a_turn(tmp_path, monkeypatch):
@@ -392,3 +392,24 @@ def test_an_attempt_is_no_event_until_it_is_judged(tmp_path, monkeypatch):
     assert (r["event"], t.waiting("bob"), "bob" in t.prompts) == ("ann_check_in_2", [], False)
     r = t.settle("bob:\n    - collision: {time: 1.7, other: ann, body_part: arm}\n")  # it takes half a second to land
     assert r["event"] == "bob_check_in_1" and 1.7 < t.now() < 2.0
+
+
+def test_a_line_is_noticed_once_it_is_over_and_heard_in_part_before(tmp_path, monkeypatch):
+    """The hearer's turn comes a reaction time after a line's end; one who acts during it knows only the words so far.
+
+    Components
+    ----------
+    - how: Is a line heard as it is said and not all at once?
+    """
+    t = Table(tmp_path, monkeypatch, player=("player", 0.0), ann=("person", 2.0), bob=("person", 3.0))
+    t.write("player:\n    - speech: {start_time: 0.0, duration: 4.0, text: \"Ann and Bob, would you both come and look at this bread\", heard_by: ann bob}\n"
+            "bob_check_in_1:\n    - event: {start_time: 0.0, duration: 1.0}\n    - object: {type: event}\n"
+            "    - event_state: {value: planned}\n    - involved_entity: bob\n")
+    t.go()
+    assert t.asked[0] == (1.0, "bob")
+    assert 'Still speaking' in t.prompts["bob"] and '- player: "Ann and' in t.prompts["bob"] and "bread" not in t.prompts["bob"]
+    while not any(who == "ann" for _, who in t.asked):
+        t.settle("")
+    at = next(at for at, who in t.asked if who == "ann")
+    assert 4.0 + DRAWN[0] <= at <= 4.0 + DRAWN[1]
+    assert "bread" in t.prompts["ann"]

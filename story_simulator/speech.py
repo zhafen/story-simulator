@@ -1,13 +1,13 @@
 """How long lines take to say, what was heard of them, and when.
 
-Everyone in reach gets a message the moment it is sent. Its speaker is
-then busy with it for as long as saying it out loud would take
-(`speaking_time`) and can't start another until that is over
+Saying a line out loud takes `speaking_time`. Everyone in reach hears it
+word by word (`so_far`) and has heard it once it is over, which is when
+they notice it. Its speaker can't start another until then
 (`time_speech`). The player and the model-driven characters follow the
 same rule.
 
 A `speech` row's duration is filled in as it is written, so rows from
-before this rule (text chat, no duration) stay instant.
+before this rule (no duration) are heard at once.
 
 Components
 ----------
@@ -67,12 +67,25 @@ def speaking_time(text: str) -> float:
     return round(syllables(text) / SYLLABLES_PER_S, 4)
 
 
+def so_far(text: str, part: float) -> str:
+    """The whole words of `text` said once `part` (0 to 1) of its time has passed.
+
+    Components
+    ----------
+    - how: What has been heard of a line that is still being said?
+    """
+    words, whole, count = text.split(), speaking_time(text), 0
+    while count < len(words) and speaking_time(" ".join(words[:count + 1])) <= part * whole + 1e-6:
+        count += 1
+    return " ".join(words[:count])
+
+
 def spoken(row: dict) -> Spoken:
     """How speech `row` came out.
 
     A row with no duration keeps its speaker busy for no time. One with a
     recorded `heard` (a line spoken aloud in an old bout) was cut off there;
-    nothing else cuts a line off, since a message arrives whole at once.
+    nothing else cuts a line off.
 
     Components
     ----------

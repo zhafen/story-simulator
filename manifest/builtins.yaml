@@ -109,9 +109,9 @@ narration:
 speech:
     - description: >
         One line the owning entity (the speaker) said, recorded when it is
-        said, aloud or in the proximity text chat. Hearers get it at
-        once; the speaker is busy for as long as saying it out loud takes
-        and can't start another line until then. An accumulating log like memory and collision, not a current
+        said. Saying it out loud takes its duration: hearers hear it word by
+        word and have heard it, and may react, once it is over, and the
+        speaker can't start another line until then. An accumulating log like memory and collision, not a current
         value -- a speaker carries one row per line and every row stays
         current, so start_time is not flagged time_dimension. A chat line
         reaches everyone within earshot (20 m, strict); a
@@ -138,8 +138,7 @@ speech:
             units: seconds
         heard:
             description: The part actually heard when the line was cut off
-                (e.g. "Th"), in bouts from before messages arrived whole at
-                once. Empty when it was heard in full.
+                (e.g. "Th"), in bouts from before 2026-12. Empty when it was heard in full.
             type: str
             nullable: true
         heard_by:
@@ -153,7 +152,7 @@ speech:
             nullable: true
         type:
             description: What kind of speech this is. "chat" (the default)
-                is the open proximity chat or a line said aloud, heard by
+                is a line said aloud, heard by
                 everyone in earshot; "whisper" is a direct message heard
                 only by those its heard_by names; "shout" is heard by
                 everyone strictly within 100 m.

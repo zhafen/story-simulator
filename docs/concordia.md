@@ -77,7 +77,8 @@ does not push away a reaction that comes sooner either.
 separated by spaces, e.g. `speech.whisper contact`, or `none`. No row means
 everything. Tags: `speech.<chat|whisper|shout>.<speaker>`, `contact.<other>`,
 `sight.entered.<who>`, `sight.left.<who>`, `ended.<event>`, and for enemies
-`moved.<who>`, `began.<event>`. What is masked is still perceived at the next
+`moved.<who>`, `began.<event>`. A line of speech is noticed when its speaker is done with it, not when it
+starts. What is masked is still perceived at the next
 turn, and a turn that was asked for always comes.
 
 The cap on turns woken only by other gods' speech stays. Concordia has

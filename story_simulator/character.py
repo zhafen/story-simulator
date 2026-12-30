@@ -20,7 +20,7 @@ The god's prompt is rebuilt from the registry every time (`build_prompt`):
 its persona card (description, gender, form, memory, name sources,
 energy), what it perceives now (its own check-in's description,
 characters in sight with their positions) and the recent speech it heard
--- lines within earshot sent before this instant, and who is still busy
+-- lines within earshot finished before this instant, and who is still busy
 saying one (see `story_simulator.speech`). Private notes (e.g.
 a god's secret number) come only from `configure`, are held in this
 process's memory, and go into that god's own prompt alone: nothing here
@@ -45,7 +45,7 @@ from typing import Any
 from story_simulator.config import model_driven_characters
 from story_simulator.debug_log import Span, timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
-from story_simulator.speech import WORDS_PER_S, Spoken, spoken
+from story_simulator.speech import WORDS_PER_S, Spoken, so_far, spoken
 
 EARSHOT_M = 20.0
 # A shout (speech type shout) reaches everyone strictly within this range.
@@ -306,9 +306,10 @@ def _heard(
 ) -> list[tuple[bool, str, float]]:
     """Lines of speech `who` heard in the SPEECH_WINDOW_S seconds before `now`, as (whisper?, line, when).
 
-    When is the line's start, as it is heard at once.
+    When is the line's end, as it is heard once it is said, or its start for
+    `who`'s own.
 
-    A line counts when it started strictly before `now` and `_hears` says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
+    A line counts when that is strictly before `now` and `_hears` says `who` heard it. A whisper reads 'X whispered to you: "..."' (or
     'you whispered to Y: "..."' for `who`'s own); a shout 'X shouted: "..."'
     ('you shouted: "..."').
 
@@ -319,14 +320,14 @@ def _heard(
     heard = []
     for row, line in _spoken_rows(registrar) if said is None else said:
         start = row["start_time"]
-        if not (now - SPEECH_WINDOW_S <= float(start) < now):
+        when = float(start) if own else line.end
+        if not (now - SPEECH_WINDOW_S <= when < now):
             continue
         if not _hears(row, who, positions):
             continue
         speaker = row["alias"]
         if (speaker == who) != own:
             continue
-        when = float(start)
         text = line.text
         cut = " (you are still busy saying this)" if own and line.end > now else " (cut off)" if line.cut else ""
         if _speech_type(row) == "shout":
@@ -339,7 +340,7 @@ def _heard(
             heard.append((True, f'- t {float(start):g} s, you whispered to {to}: "{text}"{cut}', when))
         else:
             heard.append((True, f'- t {float(start):g} s, {speaker} whispered to you: "{text}"{cut}', when))
-    return heard
+    return sorted(heard, key=lambda x: x[2])
 
 
 # Words that address everyone present, so a line with one still wakes a god mid-exchange.
@@ -546,12 +547,12 @@ def perception(
         lines.append(f"This moment: {_undrawn(str(moment).strip())}")
     seen = _seen_lines(registrar, who, now, positions)
     lines.append("Characters in sight:\n" + ("\n".join(seen) or "- none"))
-    talking = sorted({
-        row["alias"] for row, s in said
-        if row["alias"] != who and float(row["start_time"]) < now < s.end and _hears(row, who, positions)
-    })
+    talking = [
+        f'- {row["alias"]}: "{so_far(s.text, (now - float(row["start_time"])) / (s.end - float(row["start_time"])))}..."' for row, s in said
+        if row["alias"] != who and float(row["start_time"]) < now <= s.end and _hears(row, who, positions)
+    ]
     if talking:
-        lines.append(f"Still busy saying their last line, so they can't send another yet: {', '.join(talking)}")
+        lines.append("Still speaking, with what you have heard of it so far:\n" + "\n".join(talking))
     lines.insert(0, "The story so far:\n" + ("\n".join(_story_so_far(registrar, now)) or "- nothing yet"))
     felt = _contact_lines(registrar, who, now)
     if felt:
@@ -615,9 +616,9 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         f"You are {who}. Stay in character. Your persona:\n{persona_card(registrar, who)}"
         f"{private}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now, said)}\n\n"
-        "Rules: you communicate only through proximity text chat, which reaches everyone within "
-        f"{EARSHOT_M:g} m (strictly). A message arrives at once, but saying it keeps you busy, about {WORDS_PER_S:g} words a second: "
-        "you stay free to move and act meanwhile, but can't send another until then. " + _room_to_talk(registrar, who, now, said) + "To whisper "
+        "Rules: you communicate only by speaking aloud, heard by everyone within "
+        f"{EARSHOT_M:g} m (strictly). Saying a line takes time, about {WORDS_PER_S:g} words a second, and it is only heard whole once you are done: "
+        "you stay free to move and act meanwhile, but can't start another until then. " + _room_to_talk(registrar, who, now, said) + "To whisper "
         "instead (a private message only the one you name gets, if within "
         f"{EARSHOT_M:g} m; no one else, however close), write a line 'whisper <alias>: \"...\"'. To shout "
         f"(heard by everyone within {SHOUT_RANGE_M:g} m, strictly), write a line 'shout: \"...\"'. Others' choices "

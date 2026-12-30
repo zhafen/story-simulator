@@ -360,30 +360,6 @@ def _last_outcomes(registrar, who: str, now: float) -> list[str]:
     return [f"- {text}" for _, text in said[-OUTCOMES_SHOWN:]]
 
 
-def seen_news(registrar, who: str, within) -> list[str]:
-    """What `who` sees that is new: somebody it fights moved, or started something at it.
-
-    `within` says whether a time is after its last choice and by now.
-    Going on along the same course, however often it is recorded, isn't moving.
-    Other enemies' moves don't count, or a group would keep waking itself.
-
-    Components
-    ----------
-    - how: When does an enemy get to act?
-    """
-    foes = {a for a in character._in_sight(registrar, who, character._positions(registrar)) if not is_enemy(registrar, a)}
-    moved = {a for a in foes if _changed_course(registrar, a, within)}
-    ends = character._event_ends(registrar)
-    states = {r["alias"]: r.get("value") for r in character._rows(registrar, "event_state")}
-    involved = {r["alias"] for r in character._rows(registrar, "involved_entity", current=False) if r.get("value") == who}
-    begun = [
-        e for e in sorted(involved)
-        if "_check_in_" not in e and not e.startswith(f"{who}_") and states.get(e) != "interrupted"
-        and e in ends and within(ends[e][0])
-    ]
-    return [f"{a} moved" for a in sorted(moved)] + [f"{e} began" for e in begun]
-
-
 def _done_in(left: float, foes: dict) -> str:
     """When something under way is done, and where each foe on a steady course is by then.
 

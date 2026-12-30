@@ -211,7 +211,7 @@ class TestDebugTab:
         assert [(w["name"], w["step"], w["status"]) for w in waits] == [("host", "resolve", "ok"), ("host", "plan", "waiting")]
         names = {r["name"] for r in read_log(save)}
         assert {"start_world", "advance_simulation", "pop_event", "process_event", "resolve_event", "plan_events", "_save_pending",
-                "update", "_export_registry", "update_registry", "view_current"} <= names
+                "update", "_export_registry", "update_registry", "sync", "take_in", "save"} <= names
         out = tmp_path / "viewer.html"
         write_viewer(save, out)
         data = json.loads(re.search(r"const D=(.*?);\nconst \$", out.read_text(), re.S).group(1))
@@ -226,7 +226,7 @@ class TestDebugTab:
         assert ["bell", "position"] not in wrote and "SECRET" not in json.dumps(log_rows)
         assert any(row[1] == "pending_resolution" for row in step["kept"])
         assert data["workflow"] == graph() and "/*WORKFLOW_TAB*/" not in out.read_text()
-        assert [p["node"] for p in step["path"]] == ["pop", "valid", "clock", "resolve", "plan"]
+        assert [p["node"] for p in step["path"]] == ["pop", "clock", "act", "resolve", "plan"]
         assert step["path"][3]["wait"][0][0] == "host" and step["path"][3]["wait"][0][1] > 0 and step["path"][4]["wait"] == [["host", None]]
         assert unmapped(read_log(save)) == set()
 
@@ -275,8 +275,8 @@ class TestWorkflowTab:
     def test_every_step_and_answer_the_loop_logs_for_an_event_has_a_node(self):
         """The functions timed as steps in the loop's own modules, and every name in the committed saves' logs."""
         root = Path(__file__).parent.parent
-        source = "".join((root / "story_simulator" / f"{m}.py").read_text() for m in ("core", "character", "quiet"))
-        steps = re.findall(r'@timed\("step"\)\n(?:async )?def (\w+)', source) + re.findall(r'Span\("step", "(\w+)"', source)
+        source = "".join((root / "story_simulator" / f"{m}.py").read_text() for m in ("core", "character", "quiet", "turns"))
+        steps = re.findall(r'@timed\("step"\)\n(?:async )?def (\w+)', source) + re.findall(r'(?:Span\("step", |self\.open\()"(\w+)"', source)
         assert {"process_event", "choose", "pop_event", "settled_by_rule"} <= set(steps)
         assert unmapped([{"event": "e", "kind": "step", "name": name} for name in steps]) == set()
         agents = ("character:owzek", "keyed_subagent", "host", "subagent", "human", "host (time-budget check-in)")
@@ -304,30 +304,26 @@ class TestWorkflowTab:
             record("c2", "step", "choose", 7.1, 30, "pe2", why="replay", **e),
             record("r2", "step", "resolve_event", 7.14, 1, "pe2", **e),
             record("pl", "step", "plan_events", 7.14, 2, "pe2", **e),  # in the same millisecond, and longer
-            record("u", "step", "schedule_untimed_check_ins", 7.2, 50, "pe2", **e),
-            record("n", "step", "schedule_news_check_ins", 7.3, 60, "pe2", **e),
-            record("nc", "step", "schedule_next_check_in", 7.31, 40, "n", **e),
+            record("u", "step", "sync", 7.2, 50, "pe2", **e),
+            record("n", "step", "take_in", 7.3, 60, "pe2", **e),
             record("a2", "call", "advance_simulation", 7, 500))
-        assert [p["node"] for p in path] == ["pop", "valid", "clock", "choose", "character", "resolve", "plan", "asked", "news"]
+        assert [p["node"] for p in path] == ["pop", "clock", "act", "choose", "character", "resolve", "plan", "asked", "news"]
         steps = {p["node"]: p for p in path}
-        assert steps["valid"] == {"node": "valid"} and steps["choose"]["why"] == "player said something"
+        assert steps["act"] == {"node": "act"} and steps["choose"]["why"] == "player said something"
         assert steps["choose"]["ms"] == 130 and steps["character"]["ms"] == 400 and steps["news"]["ms"] == 60
         assert steps["clock"]["ms"] == (900 - 520) + (300 - 30 - 1 - 2 - 50 - 60)
         assert steps["resolve"]["wait"] == [["host", 5000]] and sum("wait" in p for p in path) == 1
 
-    def test_nobody_asked_a_rule_and_an_error_each_show(self):
-        """No answer logged after a check-in opened: they carried on. A step run inside a wait answered it. An error ends the path."""
+    def test_a_rule_and_an_error_each_show(self):
+        """A step run inside a wait answered it. An error ends the path."""
         e = {"event": "owzek_check_in_1"}
         top = record("p", "step", "pop_event", 1, 10, "a1", **e), record("a1", "call", "advance_simulation", 1, 900)
-        quiet = self.path(*top, record("pe", "step", "process_event", 1.1, 500, "a1", **e), record("c", "step", "choose", 1.2, 100, "pe", **e),
-                          record("u", "step", "schedule_untimed_check_ins", 1.4, 50, "pe", **e))
-        assert [p["node"] for p in quiet][3:] == ["choose", "carries_on", "asked"]
         ruled = self.path(*top, record("pe", "step", "process_event", 1.1, 500, "a1", status="paused", **e),
                           record("r", "step", "resolve_event", 1.2, 5, "pe", status="paused", **e), record("w", "agent", "host", 2, 900, **e),
                           record("q", "step", "settled_by_rule", 2.1, 700, **e), record("pe2", "step", "process_event", 3, 100, "a2", **e),
                           record("r2", "step", "resolve_event", 3.01, 5, "pe2", **e), record("pl", "step", "plan_events", 3.02, 5, "pe2", **e),
                           record("a2", "call", "advance_simulation", 2.9, 300))
-        assert [p["node"] for p in ruled][2:] == ["clock", "resolve", "rule", "plan"] and not any("wait" in p for p in ruled)
+        assert [p["node"] for p in ruled][1:] == ["clock", "act", "resolve", "rule", "plan"] and not any("wait" in p for p in ruled)
         broken = self.path(*top, record("pe", "step", "process_event", 1.1, 500, "a1", **e | {"status": "error", "error": "ValueError"}),
                            record("c", "step", "choose", 1.2, 100, "pe", **e | {"status": "error", "error": "ValueError"}))
         assert broken[-1]["error"] == "ValueError" and not any("error" in p for p in broken[:-1])

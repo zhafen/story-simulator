@@ -20,104 +20,42 @@ test:
 test_index:
 - description: Every test link (see test).
 - test:
-  - source: test_architecture_manifest.test_architecture_manifest_loads
-    value: story_sim_architecture_manifest
+  - source: TestBelowThreshold.test_small_committed_diff_produces_no_warning
+    value: story_sim_check_pr_size_hook
+  - source: TestDeterministicWalkthrough.test_scenario_seeds_no_collisions
+    value: story_sim_function
+  - source: TestDeterministicWalkthrough.test_full_walkthrough_collision_checked
+    value: story_sim_function
+  - source: TestDocstringDetection.test_flags_a_staged_docstring_change_on_a_tracked_file
+    value: story_sim_check_docstrings_hook
+  - source: TestDocstringDetection.test_flags_a_brand_new_staged_python_file
+    value: story_sim_check_docstrings_hook
   - source: TestHumanValidatedTestFrameworkDependencies.test_every_dependence_relation_resolves
     value: story_sim_architecture_manifest
   - source: TestHumanValidatedTestFrameworkDependencies.test_every_dependence_target_is_inside_the_dependencies_subtree
     value: story_sim_architecture_manifest
   - source: TestHumanValidatedTestFrameworkDependencies.test_every_dependency_entity_has_a_location_and_work_state
     value: story_sim_architecture_manifest
-  - source: TestDocstringDetection.test_flags_a_staged_docstring_change_on_a_tracked_file
-    value: story_sim_check_docstrings_hook
-  - source: TestDocstringDetection.test_flags_a_brand_new_staged_python_file
-    value: story_sim_check_docstrings_hook
+  - source: TestLiveWalkthrough.test_scenario_resolves_correctly
+    value: story_sim_function
+  - source: TestMcpToolRegistration.test_all_tools_are_registered
+    value: mcp_server__server
+  - source: TestMcpToolRegistration.test_open_registry_is_not_mounted
+    value: mcp_server__server
+  - source: TestNoBase.test_no_origin_ref_silently_does_nothing
+    value: story_sim_check_pr_size_hook
   - source: TestNotFlagged.test_non_docstring_change_is_not_flagged
     value: story_sim_check_docstrings_hook
   - source: TestNotFlagged.test_non_python_file_is_ignored_even_with_triple_quotes
     value: story_sim_check_docstrings_hook
   - source: TestNotFlagged.test_unstaged_docstring_edit_is_not_flagged
     value: story_sim_check_docstrings_hook
-  - source: test_check_ins.test_same_seed_gives_the_same_durations
-    value: core.check_in_duration
-  - source: test_check_ins.test_same_seed_gives_the_same_durations
-    value: core__WORLD_CLOCK_ALIAS
-  - source: test_check_ins.test_draws_stay_in_the_default_range_and_spread_across_it
-    value: core.check_in_duration
-  - source: test_check_ins.test_draws_stay_in_the_default_range_and_spread_across_it
-    value: core__WORLD_CLOCK_ALIAS
-  - source: test_check_ins.test_character_interval_overrides_the_default_range
-    value: core.check_in_duration
-  - source: test_check_ins.test_character_interval_overrides_the_default_range
-    value: core__WORLD_CLOCK_ALIAS
-  - source: test_check_ins.test_missing_seed_defaults_to_zero
-    value: core.check_in_duration
-  - source: test_check_ins.test_missing_seed_defaults_to_zero
-    value: core__WORLD_CLOCK_ALIAS
-  - source: test_check_ins.test_schedule_next_check_in_creates_the_next_index_at_now
-    value: core.schedule_next_check_in
-  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
-    value: core.schedule_untimed_check_ins
-  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
-    value: core.check_in_duration
-  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
-    value: config__MANIFEST_DIR
-  - source: test_check_ins.test_pop_event_tie_breaks_by_earlier_start_then_alias
-    value: core.pop_event
-  - source: TestBelowThreshold.test_small_committed_diff_produces_no_warning
-    value: story_sim_check_pr_size_hook
   - source: TestOverThreshold.test_large_committed_diff_warns_non_blocking
     value: story_sim_check_pr_size_hook
   - source: TestOverThreshold.test_many_small_files_warns_on_file_count
     value: story_sim_check_pr_size_hook
   - source: TestOverThreshold.test_staged_but_uncommitted_diff_also_counts
     value: story_sim_check_pr_size_hook
-  - source: TestNoBase.test_no_origin_ref_silently_does_nothing
-    value: story_sim_check_pr_size_hook
-  - source: test_core.test_pop_event_returns_none_with_no_event_component
-    value: core.pop_event
-  - source: test_core.test_pop_event_finds_a_scheduled_event_with_no_event_state_row_yet
-    value: core.pop_event
-  - source: test_core.test_pop_event_returns_soonest_end_time
-    value: core.pop_event
-  - source: test_core.test_pop_event_excludes_events_missing_start_time_or_duration
-    value: core.pop_event
-  - source: test_core.test_pop_event_treats_complete_as_permanently_done
-    value: core.pop_event
-  - source: test_core.test_pop_event_treats_interrupted_as_permanently_done_too
-    value: core.pop_event
-  - source: test_core.test_update_registry_backfills_time_for_a_scenario_local_time_dimension_field
-    value: story_sim_tool_update_registry
-  - source: test_core.test_pop_event_skips_a_terminal_event_in_favor_of_a_pending_one
-    value: core.pop_event
-  - source: TestResponderFixture.test_defaults_to_default_live_test_responder_with_no_env_var
-    value: test_human_validated.conftest
-  - source: TestResponderFixture.test_reads_the_env_var_when_no_explicit_param
-    value: test_human_validated.conftest
-  - source: TestResponderFixture.test_explicit_param_wins_over_the_env_var
-    value: test_human_validated.conftest
-  - source: TestTurnStepperFixture.test_sends_one_turn_at_a_time_in_order
-    value: test_human_validated.conftest
-  - source: TestTurnStepperFixture.test_runs_check_after_every_turn
-    value: test_human_validated.conftest
-  - source: TestTurnStepperFixture.test_no_check_is_optional
-    value: test_human_validated.conftest
-  - source: TestDeterministicWalkthrough.test_scenario_seeds_no_collisions
-    value: story_sim_function
-  - source: TestDeterministicWalkthrough.test_full_walkthrough_collision_checked
-    value: story_sim_function
-  - source: TestLiveWalkthrough.test_scenario_resolves_correctly
-    value: story_sim_function
-  - source: test_scenario.test_resolves_correctly
-    value: story_sim_function
-  - source: test_scenario.test_persists_via_keyed_subagent
-    value: story_sim_function
-  - source: TestMcpToolRegistration.test_all_tools_are_registered
-    value: mcp_server__server
-  - source: TestMcpToolRegistration.test_open_registry_is_not_mounted
-    value: mcp_server__server
-  - source: TestStartWorld.test_returns_confirmation_string
-    value: mcp_server.start_world
   - source: TestRegistryTools.test_get_registrar_errors_before_start_world
     value: core__registrar_sessions
   - source: TestRegistryTools.test_view_registry_before_start_world_names_start_world_not_open_registry
@@ -152,6 +90,300 @@ test_index:
     value: story_sim_tool_view_entity
   - source: TestRegistryTools.test_view_entity_delegates_to_iacs_registrar_view_entity
     value: story_sim_tool_view_entity
+  - source: TestResponderFixture.test_defaults_to_default_live_test_responder_with_no_env_var
+    value: test_human_validated.conftest
+  - source: TestResponderFixture.test_reads_the_env_var_when_no_explicit_param
+    value: test_human_validated.conftest
+  - source: TestResponderFixture.test_explicit_param_wins_over_the_env_var
+    value: test_human_validated.conftest
+  - source: TestStartWorld.test_returns_confirmation_string
+    value: mcp_server.start_world
+  - source: TestTurnStepperFixture.test_sends_one_turn_at_a_time_in_order
+    value: test_human_validated.conftest
+  - source: TestTurnStepperFixture.test_runs_check_after_every_turn
+    value: test_human_validated.conftest
+  - source: TestTurnStepperFixture.test_no_check_is_optional
+    value: test_human_validated.conftest
+  - source: test_architecture_manifest.test_architecture_manifest_loads
+    value: story_sim_architecture_manifest
+  - source: test_character.test_prompt_has_persona_perception_and_only_speech_heard_before_now
+    value: character.configure
+  - source: test_character.test_prompt_has_persona_perception_and_only_speech_heard_before_now
+    value: character.build_prompt
+  - source: test_character.test_prompt_has_persona_perception_and_only_speech_heard_before_now
+    value: config__MANIFEST_DIR
+  - source: test_character.test_prompt_shows_a_moving_character_where_they_are_now
+    value: character.perception
+  - source: test_character.test_prompt_shows_a_moving_character_where_they_are_now
+    value: config__MANIFEST_DIR
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: character.configure
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: resolve.TurnReplay
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: character.choose
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: character.build_prompt
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: config__MANIFEST_DIR
+  - source: test_character.test_model_driven_god_answers_with_one_tool_less_call_and_replays
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_unconfigured_character_gets_no_separate_step
+    value: character.choose
+  - source: test_character.test_unconfigured_character_gets_no_separate_step
+    value: resolve.TurnReplay
+  - source: test_character.test_unconfigured_character_gets_no_separate_step
+    value: config__MANIFEST_DIR
+  - source: test_character.test_unconfigured_character_gets_no_separate_step
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: character.configure
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: resolve.NeedsExternalInput
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: character.choose
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: resolve.TurnReplay
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: config__MANIFEST_DIR
+  - source: test_character.test_player_check_in_always_pauses_for_the_human
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: character.configure
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: resolve.TurnReplay
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: core._event_aliases
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: character._event_ends
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: Game.play
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: turns.Game
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_turn_hands_the_gods_choice_to_resolve_and_keeps_it_polling
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_model_characters_default_comes_from_config
+    value: character.model_characters
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: character.configure
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: core._play
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: character._attention
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: config__MANIFEST_DIR
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: character._event_ends
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: Game.play
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: turns.Game
+  - source: test_character.test_time_budget_check_in_then_asks_the_god_once
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_an_answer_that_gives_the_god_a_mouth_is_asked_again_once
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_an_answer_that_gives_the_god_a_mouth_is_asked_again_once
+    value: keyed_subagent.call_keyed_subagent
+  - source: test_character.test_prompt_never_names_a_mouth
+    value: character.build_prompt
+  - source: test_character.test_prompt_never_names_a_mouth
+    value: config__MANIFEST_DIR
+  - source: test_character.test_how_a_character_is_drawn_never_reaches_its_prompt
+    value: character._undrawn
+  - source: test_character.test_latest_message_is_singled_out_and_the_story_so_far_leads
+    value: character.build_prompt
+  - source: test_character.test_latest_message_is_singled_out_and_the_story_so_far_leads
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_resumed_choice_is_not_asked_again
+    value: character.configure
+  - source: test_character.test_a_resumed_choice_is_not_asked_again
+    value: resolve.TurnReplay
+  - source: test_character.test_a_resumed_choice_is_not_asked_again
+    value: character.choose
+  - source: test_character.test_a_resumed_choice_is_not_asked_again
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_resumed_choice_is_not_asked_again
+    value: story_simulator.keyed_subagent
+  - source: test_character.test_what_was_cleared_away_is_not_seen
+    value: character._in_sight
+  - source: test_character.test_what_was_cleared_away_is_not_seen
+    value: character._positions
+  - source: test_character.test_what_was_cleared_away_is_not_seen
+    value: character.perception
+  - source: test_character.test_what_was_cleared_away_is_not_seen
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_blow_on_a_shield_and_own_lines_are_told_apart_from_news
+    value: character.perception
+  - source: test_character.test_a_blow_on_a_shield_and_own_lines_are_told_apart_from_news
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_whisper_reaches_only_its_named_recipients_within_earshot
+    value: character._hears
+  - source: test_character.test_god_prompt_shows_a_whisper_only_to_its_recipient
+    value: character.build_prompt
+  - source: test_character.test_god_prompt_shows_a_whisper_only_to_its_recipient
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: character.configure
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: resolve.TurnReplay
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: character._attention
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: character._event_ends
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: Game.play
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: turns.Game
+  - source: test_character.test_a_walk_gives_one_check_in_at_arrival
+    value: character._rows
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: core.continue_requests
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: character.configure
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: resolve.TurnReplay
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: config__MANIFEST_DIR
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: character._event_ends
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: Game.play
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: turns.Game
+  - source: test_character.test_continue_in_n_seconds_wakes_the_god_then
+    value: character._rows
+  - source: test_character.test_a_line_is_heard_at_once_while_its_speaker_stays_busy
+    value: character.configure
+  - source: test_character.test_a_line_is_heard_at_once_while_its_speaker_stays_busy
+    value: character.perception
+  - source: test_character.test_a_line_is_heard_at_once_while_its_speaker_stays_busy
+    value: character.build_prompt
+  - source: test_character.test_a_line_is_heard_at_once_while_its_speaker_stays_busy
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_shout_reaches_everyone_within_100_m
+    value: character._hears
+  - source: test_character.test_a_shout_is_news_and_marked_as_shouted_in_the_prompt
+    value: character.configure
+  - source: test_character.test_a_shout_is_news_and_marked_as_shouted_in_the_prompt
+    value: character.build_prompt
+  - source: test_character.test_a_shout_is_news_and_marked_as_shouted_in_the_prompt
+    value: config__MANIFEST_DIR
+  - source: test_character.test_a_message_is_the_latest_unanswered_one_only_until_its_hearer_speaks
+    value: character.perception
+  - source: test_character.test_a_message_is_the_latest_unanswered_one_only_until_its_hearer_speaks
+    value: config__MANIFEST_DIR
+  - source: test_character.test_turns_for_gods_talk_alone_are_capped_between_player_check_ins
+    value: story_simulator.character
+  - source: test_character.test_turns_for_gods_talk_alone_are_capped_between_player_check_ins
+    value: character.configure
+  - source: test_character.test_turns_for_gods_talk_alone_are_capped_between_player_check_ins
+    value: turns.Game
+  - source: test_character.test_turns_for_gods_talk_alone_are_capped_between_player_check_ins
+    value: config__MANIFEST_DIR
+  - source: test_character.test_persona_card_shows_every_quirk
+    value: character.persona_card
+  - source: test_character.test_a_line_reaches_everyone_who_hears_it_and_a_whisper_only_its_recipient
+    value: config__MANIFEST_DIR
+  - source: test_check_ins.test_same_seed_gives_the_same_durations
+    value: core.check_in_duration
+  - source: test_check_ins.test_same_seed_gives_the_same_durations
+    value: core__WORLD_CLOCK_ALIAS
+  - source: test_check_ins.test_draws_stay_in_the_default_range_and_spread_across_it
+    value: core.check_in_duration
+  - source: test_check_ins.test_draws_stay_in_the_default_range_and_spread_across_it
+    value: core__WORLD_CLOCK_ALIAS
+  - source: test_check_ins.test_character_interval_overrides_the_default_range
+    value: core.check_in_duration
+  - source: test_check_ins.test_character_interval_overrides_the_default_range
+    value: core__WORLD_CLOCK_ALIAS
+  - source: test_check_ins.test_missing_seed_defaults_to_zero
+    value: core.check_in_duration
+  - source: test_check_ins.test_missing_seed_defaults_to_zero
+    value: core__WORLD_CLOCK_ALIAS
+  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
+    value: core.check_in_duration
+  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
+    value: config__MANIFEST_DIR
+  - source: test_check_ins.test_an_asked_for_turn_is_the_next_index_with_a_drawn_duration
+    value: core.check_in_duration
+  - source: test_check_ins.test_an_asked_for_turn_is_the_next_index_with_a_drawn_duration
+    value: config__MANIFEST_DIR
+  - source: test_check_ins.test_an_asked_for_turn_is_the_next_index_with_a_drawn_duration
+    value: turns.Game
+  - source: test_check_ins.test_untimed_check_ins_are_filled_but_explicit_timing_wins
+    value: turns.Game
+  - source: test_check_ins.test_a_tie_goes_to_the_earlier_start_then_the_first_alias
+    value: config__MANIFEST_DIR
+  - source: test_check_ins.test_continue_lines_name_the_characters_to_keep_polling
+    value: core.continue_requests
+  - source: test_check_ins.test_continue_is_also_read_at_the_end_of_a_line_after_a_sentence
+    value: core.continue_requests
+  - source: test_core.test_update_registry_backfills_time_for_a_scenario_local_time_dimension_field
+    value: story_sim_tool_update_registry
+  - source: test_core.test_next_event_returns_none_with_no_event_component
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_finds_a_scheduled_event_with_no_event_state_row_yet
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_returns_soonest_end_time
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_excludes_events_missing_start_time_or_duration
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_treats_complete_as_permanently_done
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_treats_interrupted_as_permanently_done_too
+    value: config__MANIFEST_DIR
+  - source: test_core.test_next_event_skips_a_terminal_event_in_favor_of_a_pending_one
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_an_enemy_prompt_is_only_its_body_and_what_it_sees
+    value: character.build_prompt
+  - source: test_enemy.test_an_enemy_prompt_is_only_its_body_and_what_it_sees
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_what_gives_an_enemy_a_turn
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_who_plays_whom_is_kept_in_the_save
+    value: character.configure
+  - source: test_enemy.test_who_plays_whom_is_kept_in_the_save
+    value: character.model_characters
+  - source: test_enemy.test_who_plays_whom_is_kept_in_the_save
+    value: character.sitting_out
+  - source: test_enemy.test_who_plays_whom_is_kept_in_the_save
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: character.configure
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: character._rows
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: core._next_time_stamp
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: resolve.TurnReplay
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: enemy.energy
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: character._event_ends
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: Game.play
+  - source: test_enemy.test_someone_sitting_out_holds_nothing_up
+    value: turns.Game
+  - source: test_enemy.test_a_ball_too_costly_to_stop_now_says_what_is_missing
+    value: story_simulator.enemy
+  - source: test_enemy.test_a_ball_too_costly_to_stop_now_says_what_is_missing
+    value: story_simulator.character
+  - source: test_enemy.test_a_ball_too_costly_to_stop_now_says_what_is_missing
+    value: enemy._stopping
+  - source: test_enemy.test_a_steady_glide_gives_no_enemy_a_turn
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_an_enemy_is_told_what_its_shots_take
+    value: character.build_prompt
+  - source: test_enemy.test_an_enemy_is_told_what_its_shots_take
+    value: config__MANIFEST_DIR
+  - source: test_enemy.test_a_led_shot_meets_what_it_is_aimed_at
+    value: enemy.led_shot
   - source: test_native_subagent_sidechain.test_subagent_turns_reachable_via_task_notification_output_file
     value: story_sim_ai_judgment
   - source: test_physics.test_overlapping_solids_collide
@@ -178,6 +410,28 @@ test_index:
     value: physics.Body
   - source: test_physics.test_z_offset_places_box_relative_to_position
     value: physics.collides
+  - source: test_quiet.test_only_a_plain_wait_is_quiet
+    value: quiet.read_quiet
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: debug_log.TimedRegistrar
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: core__registrar_sessions
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: character.configure
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: story_simulator.character
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: quiet.play_on
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: core.advance_simulation
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: character._rows
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: character._event_ends
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: Game.play
+  - source: test_quiet.test_quiet_turns_are_settled_in_one_go_until_the_host_is_needed
+    value: turns.Game
   - source: test_resolve.test_host_needs_external_input_carries_the_requests_own_origin
     value: resolve.NeedsExternalInput
   - source: test_resolve.test_resolve_args_discards_checkpoint_answer_instead_of_banking_it
@@ -190,6 +444,22 @@ test_index:
     value: core._load_pending
   - source: test_resolve.test_load_pending_raises_clear_error_for_unknown_alias
     value: core._load_pending
+  - source: test_scenario.test_resolves_correctly
+    value: story_sim_function
+  - source: test_scenario.test_persists_via_keyed_subagent
+    value: story_sim_function
+  - source: test_turns.test_two_talkers_take_turns_a_reaction_time_apart
+    value: character__MAX_GOD_WAKES_PER_ADVANCE
+  - source: test_turns.test_a_newer_turn_replaces_the_players
+    value: character._rows
+  - source: test_turns.test_a_rewind_takes_the_waiting_turns_back
+    value: core__registrar_sessions
+  - source: test_turns.test_nothing_private_reaches_concordias_missed_events
+    value: Game.load
+  - source: test_turns.test_nothing_private_reaches_concordias_missed_events
+    value: turns.Game
+  - source: test_turns.test_state_is_one_row_of_json
+    value: core__WORLD_CLOCK_ALIAS
   - source: test_world_viewer_refresh.test_unset_does_nothing
     value: world_viewer_refresh.refresh_viewer
   - source: test_world_viewer_refresh.test_set_writes_page_and_stamp_then_skips_an_unchanged_export

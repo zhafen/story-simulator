@@ -1,5 +1,7 @@
 # Architecture diagram
 
+> Out of date: drawn before Concordia became the simulation core (see `docs/concordia.md`). The functions of the old event loop shown here are gone. Regenerate it with `iacs generate-architecture-diagram`.
+
 Solid arrows are calls, dashed arrows are imports.
 
 ```mermaid

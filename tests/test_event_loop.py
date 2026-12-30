@@ -183,7 +183,7 @@ def test_one_event_pauses_for_both_resolve_and_plan_before_finishing(tmp_path):
     Components
     ----------
     - tests:
-          value: core.process_event
+          value: turns.Game.settle
     - how_parent: story_sim_loop_continuity_tests
     """
     ctx = _world(tmp_path)
@@ -216,7 +216,7 @@ def test_plan_step_creates_a_new_event_that_gets_picked_up_next(tmp_path):
     Components
     ----------
     - tests:
-          value: core._run_event_loop
+          value: turns.Game.play
     - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
@@ -322,7 +322,7 @@ def test_multi_event_interleaves_by_end_time(tmp_path):
     Components
     ----------
     - tests:
-          value: core.pop_event
+          value: turns.Game.sync
     - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
@@ -349,7 +349,7 @@ def test_multi_event_handoff_to_a_new_event_slots_in_by_end_time(tmp_path):
     Components
     ----------
     - tests:
-          value: core.pop_event
+          value: turns.Game.sync
     - how_parent: story_sim_loop_ordering_tests
     """
     ctx = _world(tmp_path)
@@ -384,7 +384,7 @@ def test_plan_answer_can_leave_check_in_timing_to_code(tmp_path):
     Components
     ----------
     - tests:
-          value: core.schedule_untimed_check_ins
+          value: turns.Game.sync
     - how_parent: story_sim_loop_ordering_tests
     """
     from story_simulator import core
@@ -451,9 +451,9 @@ def test_continue_line_creates_the_next_check_in_and_reports_its_times(tmp_path)
     Components
     ----------
     - tests:
-          value: core.process_event
+          value: turns.Game.settle
     - tests:
-          value: core.continue_characters
+          value: core.continue_requests
     - how_parent: story_sim_loop_ordering_tests
     """
     from story_simulator import core
@@ -494,7 +494,7 @@ def test_plan_step_check_ins_reach_the_exported_save(tmp_path):
     Components
     ----------
     - tests:
-          value: core.schedule_next_check_in
+          value: turns.Game.record
     - tests:
           value: core._update_and_export
     - how_parent: story_sim_loop_ordering_tests

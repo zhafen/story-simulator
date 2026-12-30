@@ -62,7 +62,7 @@ class TestDeterministicWalkthrough:
     }
 
     # (event_alias, car_alias, outcome, region the car ends up in, end_time).
-    # Order matches pop_event's sort (soonest end_time first).
+    # Order matches the schedule's sort (soonest end_time first).
     WALKTHROUGH: ClassVar[list[tuple[str, str, str, str, int]]] = [
         ("car_b_drive", "car_b", "car_b_drive resolved -- car_b arrived.", "restaurant", 1020),
         ("car_b_park", "car_b", "car_b_park resolved -- car_b parked in parking_spot_1.", "parking_spot_1", 1030),
@@ -125,14 +125,14 @@ class TestDeterministicWalkthrough:
             f"event entities (their own start_time/duration/event_state/"
             f"involved_entity) via update_registry. Check-ins are made "
             f"for you, and a character needn't be kept polling: code gives "
-            f"a god a check-in whenever something new reaches them (speech "
+            f"everyone, the player included, a check-in whenever something new reaches them (speech "
             f"they hear, a contact, someone coming into or leaving sight, "
-            f"an event involving them ending). When a character starts an "
+            f"an event involving them ending), in place of the one they had waiting. When a character starts an "
             f"action that takes time (e.g. walking somewhere), put a line "
             f"'continue: <character> in <seconds> s' with how long it takes "
             f"-- code then creates its next check-in, "
             f"<character>_check_in_<n+1>, ending then (at the arrival), "
-            f"and it is not polled meanwhile. A bare 'continue: <character>' "
+            f"unless something new reaches it before. A bare 'continue: <character>' "
             f"(or 'continue: <a>, <b>') gives a check-in after a drawn "
             f"reaction time (default U[0.15, 0.25] s, or the character's "
             f"own check_in_interval). If nothing follows from this, just "

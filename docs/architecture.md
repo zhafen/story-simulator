@@ -83,48 +83,37 @@ but is not attached to, or needed by, an actual played session.
 
 Turns aren't a fixed round-robin over every entity — they're scheduled,
 Sedgewick & Wayne style (*Algorithms*, 4th ed., §6.1 Event-Driven
-Simulation): the schedule is `event` entities' own `start_time`/`duration`
-(`manifest/builtins.yaml`'s `event_components`), not an in-memory priority
-queue and not a rescheduled `next_due` component — an event's timing is
-set once, either pre-planned in a scenario or by a responder's own
-`plan_events` call, and never revised afterward. The loop only ever pops
-whichever `event` is due soonest (`start_time + duration`, computed fresh
-from the registry every call), discarding terminal (`complete`/
-`interrupted`) events rather than replaying them.
+Simulation). The loop is Concordia's: its scheduler decides what happens
+next and who acts, its engine runs each step, and `story_simulator/turns.py`
+fits both to the registry. [`docs/concordia.md`](concordia.md) tells what maps
+to what, what is in our fork of Concordia, and what is still ours.
 
-`story_simulator/core.py` holds this event-loop kernel (`pop_event`,
-`is_event_valid`, `advance_clock`, `resolve_event`, `plan_events`) and,
-since it also absorbed the bulk of what used to be `mcp_server.py`'s own
-implementation (see that module's docstring for why), the loop that drives
-it too: `_run_event_loop` dispatches each popped event straight to
-`process_event`, which runs `advance_clock` (the popped event's own due
-time becomes "now" for this turn), then pauses the connected host twice —
-once for `resolve_event` (what happened, recorded via the host's own
-`update_registry` calls) and once for `plan_events` (whether anything new
-needs scheduling as a result) — via `story_simulator.resolve.TurnReplay`,
+Everyone who can act has one timer, their next turn; the world has one, the
+end of the next `event` entity (`start_time` + `duration`,
+`manifest/builtins.yaml`'s `event_components`). What is written during a turn
+(speech, a contact, somebody coming into or leaving sight, an event ending)
+gives whoever notices it a turn after their reaction time, in place of the one
+they had. That is one rule for the player, gods and enemies; an
+`attention_mask` row narrows it for one character.
+
+`story_simulator/core.py` holds what the game master does with a turn:
+`resolve_event` (what happened, recorded via the host's own `update_registry`
+calls) and `plan_events` (whether anything new needs scheduling as a result).
+Each may pause for the connected host via `story_simulator.resolve.TurnReplay`,
 `responder="host"` by default or `"subagent"` if `STORY_SIM_RESPONDER=subagent`
-is set (see `story_simulator.config.event_responder`). Unlike the
-mechanism this replaced, there's no separate mechanical "apply" step:
-resolve/plan's own `update_registry` calls are the only writes, nothing
-here re-derives or re-applies what the model already recorded.
-Two writes are code's own, not a responder's: `process_event` records
-the popped event's end_time as the new `world_clock` value, and, once plan
-has answered, it schedules check-ins. A check-in is an event named
-`<character>_check_in_<n>`. To keep a character polling, the plan answer
-just includes a line `continue: <character>` (or `continue: <a>, <b>`), on its
-own or ending a line after a sentence (`continue_characters` reads them): code creates
-`<character>_check_in_<n+1>` itself (`schedule_next_check_in`: a generic
-description, event_state planned, the character as involved_entity, n one
-past its highest). A check-in the answer created by hand with no `event`
-row is timed too (`schedule_untimed_check_ins`). Either way code sets
-start_time to now and draws its duration from a uniform distribution, U[0.15, 0.25] s by
-default or the character's own `check_in_interval` [min, max]. The draw is
-a hash of (`random_seed.value` on `simulation_clock`, character, n), so the
-same registry always gives the same times and nothing random lives in
-process memory. Times the plan answer does give (start_time, duration or
-both) win over the default and the draw. When two events end at the same
-time, `pop_event` pops the one that started earlier, then the
-alphabetically first alias (a stable sort).
+is set (see `story_simulator.config.event_responder`). An action is only an
+attempt until this is done: nothing succeeds because it was said.
+Code itself writes the `world_clock`, the pauses, and turns: an event named
+`<character>_check_in_<n>`, with why it was given in `check_in_attention`.
+A plan answer can ask for a turn with a line `continue: <character>` (or
+`continue: <a>, <b> in 2 s`), and a character for its own in its choice. A
+check-in the answer created by hand with no `event` row is timed too.
+A reaction time is drawn uniformly, U[0.15, 0.25] s by default or the
+character's own `check_in_interval` [min, max]. The draw is a hash of
+(`random_seed.value` on `simulation_clock`, character, n), so the same
+registry always gives the same times and nothing random lives in process
+memory. When two turns come at the same time, the one that started earlier
+goes first, then the alphabetically first.
 Every `input_required` result names its `step` (`"resolve"` or `"plan"`)
 and its `event` (the paused alias), so the host needn't parse the prompt,
 and any result also carries `scheduled_check_ins` — `{alias, who,
@@ -169,12 +158,6 @@ or plan step that needs an answer still pauses with the normal
 "reached", "next_event": ...}`, the next event unstarted. With the
 in-process `keyed_subagent` responder nothing pauses, so one call plays
 everything up to the condition.
-A `_process_due_entity` seam used to sit between `_run_event_loop` and
-`process_event`, kept specifically for a character-aware branch to return
-to; once that branch moved to `shelved/` there was nothing left to
-dispatch between, so the seam was removed too — a future character-aware
-branch would need its own dispatch step again, not assume this one still
-exists.
 
 `"subagent"` doesn't ask the connected host to decide inline; its prompt
 instead asks the host to answer via its own isolated subagent mechanism
@@ -190,27 +173,22 @@ forced on, since nothing verifies a `"subagent"`-labeled answer actually
 came from an isolated call rather than the host just answering inline —
 see the TODO in `story_simulator.resolve._frame_for_responder`.
 
-This diagram matches
-[`docs/architecture/advance_simulation.md`](architecture/advance_simulation.md)'s
-automated trace from the real entry point — see that page for the
-generated version and how the two were reconciled.
-
 ```mermaid
 flowchart TD
-    subgraph Turn["process_event"]
+    subgraph Concordia["Concordia's engine"]
         direction TB
-        ADV[Advance clock] --> RES[Resolve event] --> PLAN[Plan events] --> CHK[Create/time check-ins]
+        NEXT[Earliest timer or event] --> KIND{Which?}
+        KIND -- event --> NOTICE[Whoever notices it gets a timer] --> NEXT
+        KIND -- timer --> ACT[Its owner acts]
     end
 
-    subgraph Event["Event-driven simulation (Sedgewick & Wayne)"]
+    subgraph Turn["A turn, settled here"]
         direction TB
-        L1[Pop event] --> V{Valid?}
-        V -- stale --> L1
-        V -- valid --> PROC[Process event]
-        PROC --> L1
+        RES[Resolve] --> PLAN[Plan] --> NEW[What is new becomes events]
     end
 
-    PROC -. zooms into .-> Turn
+    ACT --> RES
+    NEW --> NEXT
 ```
 
 Pausing/resuming (`NeedsExternalInput`, `resume_token`, MRTR — Multi

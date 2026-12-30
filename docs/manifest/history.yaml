@@ -786,3 +786,14 @@ project_history:
               plain terminal Claude Code product's classic "Task" tool
               name -- a real player's own local Claude Code install may
               differ.
+
+    concordia_replaced_the_event_loop:
+        - description: >
+              The simulation's own event loop (pop_event, process_event,
+              the news check-ins and the rules on when a model is called)
+              was replaced by Concordia's interrupt-driven engine
+              (story_simulator/turns.py; docs/concordia.md). Several rules
+              for who got a turn when became one: whoever notices
+              something gets a turn after their reaction time, in place of
+              the one already planned, the player included. Entries above
+              that name those functions describe the earlier loop.

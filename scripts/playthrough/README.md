@@ -62,6 +62,9 @@ with a key, write `session` to `$SP/gods` before `up.sh` (it sets `GODS`) and st
 `god.sh NAME < answer`: it hands in the answer and prints the next choice asked of that god.
 
 Who takes turns is a `played_by` row (`model`, `host`, `nobody`) on each character, kept in the save.
+Whoever notices something, the player too, gets a turn a reaction time later, in place of the one they had. To give the
+player fewer, write an `attention_mask` row on `player`: `value: speech.whisper contact` for only these, `none` for
+nothing but turns asked for with `continue: player`, `value: ""` for everything again (docs/concordia.md lists the tags).
 
 Run `turn.sh` in the background and poll OUT for `^END`; a turn takes about 10 s.
 Restart the server after changing `story_simulator/`, only while the player's choice is the one pending.

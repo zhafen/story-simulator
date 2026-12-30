@@ -1,5 +1,5 @@
 """Tests for code-side check-in scheduling (story_simulator.core's
-check_in_duration / schedule_next_check_in / schedule_untimed_check_ins).
+check_in_duration, continue_requests, and how turns.Game times them).
 
 The draw itself is tested against a stand-in registrar (fast); scheduling
 writes go through a real one and are marked slow.
@@ -11,10 +11,10 @@ Components
 """
 
 import pytest
-
 from emc2p.mcp_server import SOURCE_KEY
 from emc2p.registrar import Registrar
 
+from conftest import loaded, next_event
 from story_simulator import core
 from story_simulator.config import MANIFEST_DIR
 
@@ -147,8 +147,8 @@ def _timing(registrar, alias):
 
 
 @pytest.mark.slow
-def test_schedule_next_check_in_creates_the_next_index_at_now():
-    """With no alias, creates <who>_check_in_<n+1>, starting now, with the drawn duration.
+def test_an_asked_for_turn_is_the_next_index_with_a_drawn_duration():
+    """It is written as <who>_check_in_<n+1>, starting now, with its description, state and character.
 
     Components
     ----------
@@ -156,12 +156,18 @@ def test_schedule_next_check_in_creates_the_next_index_at_now():
     """
     registrar = _registrar_from_yaml(
         "simulation_clock:\n    - random_seed:\n        value: 5\n"
+        "ann:\n    - object: {type: person}\n"
         "ann_check_in_2:\n    - event:\n        start_time: 0.0\n        duration: 0.2\n"
     )
-    alias = core.schedule_next_check_in(registrar, "ann", 3.0)
+    assert next_event(registrar) == "ann_check_in_2"
+    game = loaded(registrar)
+    alias = game.record(game.planned("ann", 3.0)).alias
     assert alias == "ann_check_in_3"
     assert _timing(registrar, alias) == (3.0, core.check_in_duration(registrar, "ann", 3))
-    assert core.pop_event(registrar) == "ann_check_in_2"
+    assert registrar.safe_view("event_state.value", alias).to_scalar() == "planned"
+    assert registrar.safe_view("involved_entity.value", alias).to_scalar() == "ann"
+    assert registrar.safe_view("object.type", alias).to_scalar() == "event"
+    assert "check-in 3" in registrar.safe_view("description.value", alias).to_scalar()
 
 
 @pytest.mark.slow
@@ -174,21 +180,22 @@ def test_untimed_check_ins_are_filled_but_explicit_timing_wins():
     - how_parent: story_sim_check_in_schedule_tests
     """
     registrar = _registrar_from_yaml(
+        "simulation_clock:\n    - world_clock: {value: 2.0}\n"
         "bob_check_in_1:\n    - object:\n        type: event\n    - event_state:\n        value: planned\n"
         "ann_check_in_4:\n    - event:\n        start_time: 9.0\n    - event_state:\n        value: planned\n"
         "cy_check_in_2:\n    - event:\n        start_time: 1.0\n        duration: 5.0\n"
         "reading:\n    - object:\n        type: event\n"
     )
-    assert core.schedule_untimed_check_ins(registrar, 2.0) == ["ann_check_in_4", "bob_check_in_1"]
+    assert sorted(s["alias"] for s in loaded(registrar).scheduled) == ["ann_check_in_4", "bob_check_in_1"]
     assert _timing(registrar, "bob_check_in_1") == (2.0, core.check_in_duration(registrar, "bob", 1))
     assert _timing(registrar, "ann_check_in_4") == (9.0, core.check_in_duration(registrar, "ann", 4))
     assert _timing(registrar, "cy_check_in_2") == (1.0, 5.0)
-    assert core.schedule_untimed_check_ins(registrar, 2.0) == []
+    assert loaded(registrar).scheduled == []
 
 
 @pytest.mark.slow
-def test_pop_event_tie_breaks_by_earlier_start_then_alias():
-    """Equal end_times pop the earlier-started event first, then by alias.
+def test_a_tie_goes_to_the_earlier_start_then_the_first_alias():
+    """Of events with equal end times the earlier-started comes first, then by alias.
 
     Components
     ----------
@@ -199,9 +206,9 @@ def test_pop_event_tie_breaks_by_earlier_start_then_alias():
         "a_check_in_1:\n    - event:\n        start_time: 4.0\n        duration: 1.0\n"
         "z_reading:\n    - event:\n        start_time: 2.0\n        duration: 3.0\n"
     )
-    assert core.pop_event(registrar) == "z_reading"
+    assert next_event(registrar) == "z_reading"
     registrar.update(yaml_strings={SOURCE_KEY: "z_reading:\n    - event_state:\n        value: complete\n"})
-    assert core.pop_event(registrar) == "a_check_in_1"
+    assert next_event(registrar) == "a_check_in_1"
 
 
 def test_continue_lines_name_the_characters_to_keep_polling():
@@ -212,9 +219,9 @@ def test_continue_lines_name_the_characters_to_keep_polling():
     - how_parent: story_sim_check_in_draw_tests
     """
     answer = "Ann keeps watching.\ncontinue: ann\n  Continue: bob, cy \nNothing else continues: here."
-    assert core.continue_characters(answer) == ["ann", "bob", "cy"]
-    assert core.continue_characters("Nothing new needed.") == []
-    assert core.continue_characters("continue: ann\ncontinue: ann") == ["ann"]
+    assert list(core.continue_requests(answer)) == ["ann", "bob", "cy"]
+    assert core.continue_requests("Nothing new needed.") == {}
+    assert list(core.continue_requests("continue: ann\ncontinue: ann")) == ["ann"]
 
 
 @pytest.mark.parametrize("answer, asked", [
@@ -234,21 +241,3 @@ def test_continue_is_also_read_at_the_end_of_a_line_after_a_sentence(answer, ask
     - how: How is a request to keep polling found when it isn't on its own line?
     """
     assert core.continue_requests(answer) == asked
-
-
-@pytest.mark.slow
-def test_schedule_next_check_in_writes_description_state_and_involved_entity():
-    """A code-created check-in is complete on its own: description,
-    planned state and its character as involved entity.
-
-    Components
-    ----------
-    - how_parent: story_sim_check_in_schedule_tests
-    """
-    registrar = _registrar_from_yaml("ann:\n    - object:\n        type: character\n")
-    alias = core.schedule_next_check_in(registrar, "ann", 1.0)
-    assert alias == "ann_check_in_1"
-    assert registrar.view_current("event_state.value", alias).to_scalar() == "planned"
-    involved = registrar.view_current("involved_entity.value", alias).to_scalar()
-    assert involved in ("ann", registrar.get_entity_id("ann"))
-    assert "ann" in registrar.view_current("description.value", alias).to_scalar()

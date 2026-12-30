@@ -103,7 +103,8 @@ def look(alias: str, comps: dict, plan: Plan) -> dict | None:
     """How a body is drawn: its image, its size and how far its feet are below its spot, in map pixels; None without a look.
 
     A `picture` comes before a `sprite`. It is as tall as the body, in the
-    drawing's own proportions, so hair may be wider than the body's footprint.
+    drawing's own proportions, so hair may be wider than the body's footprint;
+    a thing wider than tall is instead drawn as wide as it is.
 
     Components
     ----------
@@ -113,7 +114,9 @@ def look(alias: str, comps: dict, plan: Plan) -> dict | None:
     if drawn := picture_views(comps):
         key, front = f"pic:{alias}:front", drawn["front"]
         plan.pics.setdefault(key, webp_uri(front))
-        h = float((comps.get("dimensions") or {}).get("z") or 1.8) * plan.ppm
+        dims = comps.get("dimensions") or {}
+        wide, tall = float(dims.get("x") or 0), float(dims.get("z") or 1.8)
+        h = (tall if tall >= wide else wide * front.height / front.width) * plan.ppm
         return {"img": key, "iw": round(h * front.width / front.height, 2), "ih": round(h, 2), "feet": plan.feet}
     if "sprite" in comps:
         img = sprite_image(comps["sprite"])
@@ -304,6 +307,9 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     kind = (comps.get("object") or {}).get("type")
     if kind in BODIES and (drawn := look(alias, comps, plan)) and "feet" in drawn:  # a drawn figure stands on its spot, over a soft shadow
         x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(float(comps["position"]["y"])) + plan.feet, drawn.pop("iw")
+        return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
+    if kind not in BODIES and (drawn := look(alias, comps, plan) if "picture" in comps else None):  # a drawn thing fills its ground from its near edge up
+        x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(footprint(comps)[1]), drawn["iw"]
         return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"]}]
     if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]

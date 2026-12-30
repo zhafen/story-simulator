@@ -106,6 +106,15 @@ def test_somebody_with_a_picture_stands_smooth_on_their_spot_as_tall_as_their_bo
     assert [(v[1], v[2]) for v in walker["views"]] == [("pic:walker:front", 0), ("pic:walker:side", 1), ("pic:walker:side", 0), ("pic:walker:back", 0)]
 
 
+def test_a_thing_with_a_picture_is_drawn_by_it_as_tall_or_as_wide_as_the_thing():
+    plan = Plan(-40, 40, 16, 40)
+    thing = {"object": {"type": "shrine"}, "position": {"x": 3, "y": -5, "z": 0}, "picture": {"file": "docs/images/characters/player.png", "front": "15 40 526 950"}}
+    post, = shape_layer(plan, "post", thing | {"dimensions": {"x": .3, "y": .4, "z": 1.3}}, {})
+    ring, = shape_layer(plan, "ring", thing | {"dimensions": {"x": 2.8, "y": 2, "z": .35}}, {})
+    assert post["ih"] == pytest.approx(1.3 * 16, abs=.01) and ring["iw"] == pytest.approx(2.8 * 16, abs=.01)
+    assert post["y"] + post["ih"] == pytest.approx(plan.Y(-5.2), abs=.02) and ring["x"] + ring["iw"] / 2 == pytest.approx(plan.X(3), abs=.02)
+
+
 def test_a_picture_that_is_gone_leaves_the_sprite(tmp_path, monkeypatch):
     monkeypatch.setitem(globals(), "WORLD", WORLD + PICTURE.lstrip().replace("player.png", "nobody.png"))
     _, data = build(tmp_path)

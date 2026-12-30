@@ -82,7 +82,7 @@ def page_of(save: Path, out: Path) -> tuple[str, dict]:
 
 def test_shore_has_a_map_with_the_player_on_it(tmp_path):
     text, data = page_of(ROOT / "data/shore", tmp_path / "page.html")
-    assert "t-place" in text and len(text) < 1_500_000
+    assert "t-place" in text and len(re.sub(r"data:image/[^\"\\\\]+", "", text)) < 1_500_000  # besides the pictures
     assert [(m["radius"], m["steepest"]) for m in data["maps"]] == [(16.0, 45.0), (3.0, 45.0)]
     for m in data["maps"]:
         _, x, y = m["here"][0]

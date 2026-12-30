@@ -279,7 +279,7 @@ sprite:
 
 picture:
     - description: >
-        A drawing of a person or creature on white paper, kept as a file in the
+        A drawing of a person, creature, building or thing on white paper, kept as a file in the
         repository, with where its views are in it. The World Viewer cuts them
         out and draws the figure smooth, as tall as the body
         (scripts/character_pictures.py); the file is never changed for that.
@@ -318,6 +318,69 @@ picture:
             nullable: true
             time_dimension: true
             units: seconds
+
+asset:
+    - description: >
+        An image file made for the game: a character, building, shrine, thing or
+        texture. The catalogue (data/assets/catalog.yaml) has one entity per
+        file; the image itself stays in the repository, and what uses it names
+        the same file (`picture.file`, `texture.file`). It is its own component
+        because `picture` says how one entity of a world looks, while an asset
+        belongs to no world and may be used by many entities or by none.
+    - component_type
+    - field:
+        file:
+            description: The file's path from the repository's root.
+            type: str
+        kind:
+            description: What it shows.
+            type: str
+            range:
+                - character
+                - building
+                - shrine
+                - thing
+                - texture
+
+model_output:
+    - description: >
+        The entity was made by a generative model. Without this row it wasn't,
+        or only by editing something that was (see its description).
+    - component_type
+    - field:
+        model:
+            description: The model's name as its maker's API takes it, e.g.
+                "gemini-3-pro-image". Only the family ("gemini",
+                "gpt-image") when the version wasn't noted.
+            type: str
+        prompt:
+            description: The words the model was given, in full. Empty when they weren't kept.
+            type: str
+            nullable: true
+        references:
+            description: Space-separated paths of the pictures it was shown with the prompt.
+            type: str
+            nullable: true
+        shape:
+            description: The width to height ratio asked for, e.g. "3:2".
+            type: str
+            nullable: true
+
+texture:
+    - description: >
+        A drawn material that covers an entity's surfaces, repeated as often as
+        needed: ground, sea, oak boards. For things whose shape comes from
+        `dimensions`; a thing drawn whole has a `picture` instead. The World
+        Viewer blends the file's edges, so that the repeats show no seams.
+    - component_type
+    - field:
+        file:
+            description: The image's path from the repository's root.
+            type: str
+        width:
+            description: How much of the surface one repeat covers from left to right.
+            type: float
+            units: meters
 
 facing:
     - description: >

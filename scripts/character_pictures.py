@@ -24,6 +24,7 @@ ROOT = Path(__file__).parent.parent
 PAPER = 246  # a pixel whose darkest channel is at least this is paper: pale skin and cream lines are well under it
 EDGE = 4  # px next to the paper that may be a blend of it and the figure
 REACH = 24  # px, how far out along a thin strand the colour of its thicker part is carried
+SEAM = 32  # the share of a texture blended over its edge is one in this many
 TALL = 512  # px, the height a front view is embedded at
 
 
@@ -110,6 +111,25 @@ def picture_views(comps: dict) -> dict[str, Image.Image] | None:
     """
     row = comps.get("picture")
     return views(row["file"], row["front"], row.get("side"), row.get("back"), row.get("faces")) if row else None
+
+
+@lru_cache(maxsize=None)
+def texture_tile(file: str) -> Image.Image | None:
+    """A texture's image, ready to repeat: a narrow strip of each far edge is blended into the near one; None when the file isn't there.
+
+    Components
+    ----------
+    - how: How does a drawn material repeat without a seam?
+    """
+    if not (ROOT / file).is_file():
+        print(f"no texture at {file}: drawing without it", file=sys.stderr)
+        return None
+    a = np.asarray(Image.open(ROOT / file).convert("RGB")).astype(float)
+    for _ in range(2):  # left to right, then, turned over, top to bottom
+        n = a.shape[1] // SEAM
+        share = (np.arange(n) / n)[None, :, None]
+        a = np.concatenate([a[:, -n:] * (1 - share) + a[:, :n] * share, a[:, n:-n]], axis=1).swapaxes(0, 1)
+    return Image.fromarray(a.round().astype("uint8")).resize((TALL, TALL), Image.Resampling.LANCZOS)
 
 
 def webp_uri(img: Image.Image) -> str:

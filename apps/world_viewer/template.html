@@ -554,6 +554,12 @@ function figure(front,v,x,y,w,h,pic,el){if(!v){blit(el||front,x,y,w,h,pic);retur
 // Draws a body as it looks at the slider's time: its picture of then at the height h, on the same feet, or its one look.
 function person(d,h){const L=d.who&&looksAt(d.who);if(!L||!L.length){figure(d.el,d.who?sideAt(d.who):null,d.x,d.y,d.iw,h,d.pic);return}
  const a0=ctx.globalAlpha;for(const [f,v,a] of L){const w=h*f.width/f.height;ctx.globalAlpha=a0*a;figure(f,v,d.x+(d.iw-w)/2,d.y,w,h,d.pic)}ctx.globalAlpha=a0}
+// A shape's fill: its colour, or its texture's image repeated from the map's corner, `tw` by `th` map px each time.
+const TEX={};for(const d of D.scene)if(d.tx&&!TEX[d.tx]){const im=TEX[d.tx]=new Image();im.onload=draw;im.src=src(d.tx)}
+function fillOf(d){const im=TEX[d.tx];if(!im||!im.complete||!im.width)return d.f;
+ const l=im.halves||(im.halves=halves(im));let k=0;while(k+1<l.length&&l[k+1].height>=d.th*s*dpr)k++;
+ const p=ctx.createPattern(l[k],'repeat');p.setTransform(new DOMMatrix([d.tw/l[k].width,0,0,d.th/l[k].height,0,0]));return p}
+const fill=d=>{ctx.closePath();ctx.imageSmoothingEnabled=!!d.tx;ctx.fillStyle=fillOf(d);ctx.fill();ctx.imageSmoothingEnabled=false};
 const imgs=D.scene.filter(d=>d.img).map(d=>{const im=new Image();im.onload=draw;im.src=src(d.img);d.el=im;d.pic=!!PICS[d.img];d.sy=d.sy||1;return d});
 // Draws an image over w by h map px: a pixel sprite with hard pixels, a drawn figure smooth, from the smallest of its halved copies that is large enough.
 const halves=im=>{const l=[im];while(l[l.length-1].height>24){const o=l[l.length-1],c=document.createElement('canvas');c.width=Math.ceil(o.width/2);c.height=Math.ceil(o.height/2);
@@ -593,7 +599,7 @@ function draw(){
   if(d.who){if(d.el.complete){if(d.pic)shade(d.x+d.iw/2,d.y+d.ih,d.iw,1);person(d,d.ih)}}
   else if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
-   if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
+   if(d.f)fill(d);if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
  const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]})).sort((a,b)=>a.g-b.g);  // back to front, among the fighters, or with none among what stands (`g`, its ground)
  // A finished house is seen through while somebody is in it, and what is in it shows only then.
@@ -605,7 +611,7 @@ function draw(){
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
   const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
-  if(d.f){ctx.closePath();ctx.fillStyle=d.f;ctx.fill()}
+  if(d.f)fill(d);
   if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,d.f?Math.min(1,px*1.2):d.w*Math.min(1,Math.max(px,1/Math.max(s,1))));ctx.stroke()}
  }
  if(E){ctx.lineWidth=1.5*px;

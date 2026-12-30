@@ -1,0 +1,1297 @@
+# Every image made for the game that a world can show, one entity per file: what it is, and the model that made it.
+# Images are in docs/images. List and filter: uv run python scripts/assets.py list --model gemini --save data/shore
+player_picture:
+- description: The player's look, drawn from the base body and a portrait not kept here. Only the moon on the skirt
+    was changed by hand, to a leaf in angle brackets.
+- asset:
+    file: docs/images/characters/player.png
+    kind: character
+- model_output:
+    model: gpt-image
+    references: docs/images/characters/base.png
+player_picture_with_moon:
+- description: The player's look exactly as the model drew it, with a moon on the skirt.
+- asset:
+    file: docs/images/characters/player_original_with_moon.png
+    kind: character
+- model_output:
+    model: gpt-image
+    references: docs/images/characters/base.png
+base_body_picture:
+- description: The base body for new characters. Drawn by Gemini, then made a little thinner by ChatGPT.
+- asset:
+    file: docs/images/characters/base.png
+    kind: character
+- model_output:
+    model: gemini
+settler_rags_gemini:
+- description: An early pixel draft of the settler, not chosen.
+- asset:
+    file: docs/images/characters/settler_rags_gemini.png
+    kind: character
+- model_output:
+    model: gemini
+settler_rags_chatgpt:
+- description: An early pixel draft of the settler, not chosen.
+- asset:
+    file: docs/images/characters/settler_rags_chatgpt.png
+    kind: character
+- model_output:
+    model: gpt-image
+montague_formal_chatgpt_1:
+- description: Montague in the formal wear Anhes made.
+- asset:
+    file: docs/images/characters/montague_chatgpt_1.png
+    kind: character
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_silver_chatgpt_1:
+- description: Montague with long silver hair, a black ribbon and black shoes. Montague's look now.
+- asset:
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    kind: character
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep everything exactly as it is, in all three views: face, pale grey-green skin,
+      tall dark eyes, no mouth and no nose, proportions, poses, sizes, places, and all the clothes. Change only
+      two things. First, the hair: long silver hair, a clear cool light grey with one darker grey shade, swept straight
+      back from the forehead and gathered at the nape of the neck with a black ribbon tied in a bow, from which
+      a long smooth tail of hair falls down the middle of the back to about the waist. The front view shows the
+      hair swept back from the face with the tail hidden behind; the side view and the back view show the ribbon
+      and the tail lying over the coat. The eyebrows turn silver grey too. Second, the shoes: gleaming black formal
+      shoes, each with one small simple highlight. Style: exactly that of the attached sheet: flat vector illustration,
+      simple rounded shapes, flat colour with one darker shade, no outlines. Plain pure white background, no ground,
+      no shadow, no text. Nothing on the person may be as light as the white background: the hair, the bow tie and
+      the cuffs are light grey, never white.'
+    references: docs/images/characters/montague.png
+    shape: '3:2'
+montague_formal_chatgpt_2:
+- description: Montague in the formal wear Anhes made.
+- asset:
+    file: docs/images/characters/montague_chatgpt_2.png
+    kind: character
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_silver_chatgpt_2:
+- description: Montague with long silver hair, a black ribbon and black shoes.
+- asset:
+    file: docs/images/characters/montague_silver_chatgpt_2.png
+    kind: character
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep everything exactly as it is, in all three views: face, pale grey-green skin,
+      tall dark eyes, no mouth and no nose, proportions, poses, sizes, places, and all the clothes. Change only
+      two things. First, the hair: long silver hair, a clear cool light grey with one darker grey shade, swept straight
+      back from the forehead and gathered at the nape of the neck with a black ribbon tied in a bow, from which
+      a long smooth tail of hair falls down the middle of the back to about the waist. The front view shows the
+      hair swept back from the face with the tail hidden behind; the side view and the back view show the ribbon
+      and the tail lying over the coat. The eyebrows turn silver grey too. Second, the shoes: gleaming black formal
+      shoes, each with one small simple highlight. Style: exactly that of the attached sheet: flat vector illustration,
+      simple rounded shapes, flat colour with one darker shade, no outlines. Plain pure white background, no ground,
+      no shadow, no text. Nothing on the person may be as light as the white background: the hair, the bow tie and
+      the cuffs are light grey, never white.'
+    references: docs/images/characters/montague.png
+    shape: '3:2'
+montague_formal_gemini_1:
+- description: Montague in the formal wear Anhes made. The trousers came out grey.
+- asset:
+    file: docs/images/characters/montague_gemini_1.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_silver_gemini_1:
+- description: Montague with long silver hair, a black ribbon and black shoes.
+- asset:
+    file: docs/images/characters/montague_silver_gemini_1.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep everything exactly as it is, in all three views: face, pale grey-green skin,
+      tall dark eyes, no mouth and no nose, proportions, poses, sizes, places, and all the clothes. Change only
+      two things. First, the hair: long silver hair, a clear cool light grey with one darker grey shade, swept straight
+      back from the forehead and gathered at the nape of the neck with a black ribbon tied in a bow, from which
+      a long smooth tail of hair falls down the middle of the back to about the waist. The front view shows the
+      hair swept back from the face with the tail hidden behind; the side view and the back view show the ribbon
+      and the tail lying over the coat. The eyebrows turn silver grey too. Second, the shoes: gleaming black formal
+      shoes, each with one small simple highlight. Style: exactly that of the attached sheet: flat vector illustration,
+      simple rounded shapes, flat colour with one darker shade, no outlines. Plain pure white background, no ground,
+      no shadow, no text. Nothing on the person may be as light as the white background: the hair, the bow tie and
+      the cuffs are light grey, never white.'
+    references: docs/images/characters/montague.png
+    shape: '3:2'
+montague_formal_gemini_2:
+- description: Montague in the formal wear Anhes made. Chosen.
+- asset:
+    file: docs/images/characters/montague_gemini_2.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_silver_gemini_2:
+- description: Montague with long silver hair, a black ribbon and black shoes.
+- asset:
+    file: docs/images/characters/montague_silver_gemini_2.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep everything exactly as it is, in all three views: face, pale grey-green skin,
+      tall dark eyes, no mouth and no nose, proportions, poses, sizes, places, and all the clothes. Change only
+      two things. First, the hair: long silver hair, a clear cool light grey with one darker grey shade, swept straight
+      back from the forehead and gathered at the nape of the neck with a black ribbon tied in a bow, from which
+      a long smooth tail of hair falls down the middle of the back to about the waist. The front view shows the
+      hair swept back from the face with the tail hidden behind; the side view and the back view show the ribbon
+      and the tail lying over the coat. The eyebrows turn silver grey too. Second, the shoes: gleaming black formal
+      shoes, each with one small simple highlight. Style: exactly that of the attached sheet: flat vector illustration,
+      simple rounded shapes, flat colour with one darker shade, no outlines. Plain pure white background, no ground,
+      no shadow, no text. Nothing on the person may be as light as the white background: the hair, the bow tie and
+      the cuffs are light grey, never white.'
+    references: docs/images/characters/montague.png
+    shape: '3:2'
+montague_formal:
+- description: 'Montague in formal wear, before the silver hair: montague_gemini_2.png with only the cuffs shaded
+    by hand, so that they aren''t cut away with the paper.'
+- asset:
+    file: docs/images/characters/montague.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_plain_trousers:
+- description: 'Montague before the striped trousers: montague_gemini_1.png, its cuffs shaded by hand the same way.'
+- asset:
+    file: docs/images/characters/montague_plain_trousers.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep the person exactly as they are: same head, short teal-grey hair, pale grey-green
+      skin, brows, tall dark eyes, no mouth and no nose, same proportions, same three poses, sizes and places. Change
+      only the clothes, in all three views, to formal evening wear: a midnight-blue velvet tailcoat, cut short at
+      the front with two long tails behind that reach the knees, worn open; under it a buttoned cream silk waistcoat;
+      a plain pale grey shirt; a neat bow tie, white with a soft grey shade so it stands out; cuffs showing at the
+      wrists, each with a small gold link; midnight-blue trousers matching the coat, with one narrow satin stripe
+      down the outer side of each leg; plain dark shoes as they are. The tails and the back of the coat show in
+      the back and side views. No hat, no other jewellery, nothing in the hands. Style: exactly that of the attached
+      sheet: flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted
+      palette. Plain pure white background, no ground, no shadow, no text. Nothing on the person may be as light
+      as the white background.'
+    references: docs/images/characters/base.png
+    shape: '3:2'
+montague_shirt_sleeves:
+- description: Montague at work, coat, waistcoat, bow tie and cuffs off.
+- asset:
+    file: docs/images/characters/montague_shirt_sleeves.png
+    kind: character
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Edit the attached character sheet: the same person seen from the front, from the side facing right,
+      and from the back, in a row. Keep everything exactly as it is in all three views: face, skin, eyes, no mouth
+      and no nose, long silver hair tied back with a black ribbon, proportions, poses, sizes, places, the striped
+      trousers and the gleaming black shoes. Change only one thing: the tailcoat, the waistcoat, the bow tie and
+      the cuffs are taken off. The person is in shirt sleeves: a plain pale grey-green shirt with a small open collar,
+      its sleeves rolled up to the elbows, bare forearms in the skin colour. The trousers now show all the way up
+      to the waist, midnight blue with a satin stripe down each side. Style: exactly that of the attached sheet:
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines. Plain pure
+      white background, no ground, no shadow, no text. Nothing on the person may be as light as the white background.'
+    references: docs/images/characters/montague_silver_chatgpt_1.png
+    shape: '3:2'
+owzek_shrine_chatgpt:
+- description: Owzek's shrine, from the prompt Owzek wrote for it.
+- asset:
+    file: docs/images/shrines/owzek_chatgpt.png
+    kind: shrine
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A single plain oak post, square-cut and sturdy, chest high, about 1.3 m tall. Warm honey-brown
+      wood with a few long, straight grain lines, slightly bevelled edges at the flat top, and a small collar of
+      packed dark earth where it is set firmly in the ground. Near the top of the front face, one round brass ring
+      is bolted to the wood. From it hangs a short, straight chain of seven chunky oval brass links, warm gold with
+      darker gold shading. The last link hangs free at hand height, a little larger than the others and polished
+      brighter, as if many hands have held it. Honest, solid and unadorned: no carving, no other ornament.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+owzek_shrine_gemini:
+- description: Owzek's shrine, from the prompt Owzek wrote for it.
+- asset:
+    file: docs/images/shrines/owzek_gemini.png
+    kind: shrine
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A single plain oak post, square-cut and sturdy, chest high, about 1.3 m tall. Warm honey-brown
+      wood with a few long, straight grain lines, slightly bevelled edges at the flat top, and a small collar of
+      packed dark earth where it is set firmly in the ground. Near the top of the front face, one round brass ring
+      is bolted to the wood. From it hangs a short, straight chain of seven chunky oval brass links, warm gold with
+      darker gold shading. The last link hangs free at hand height, a little larger than the others and polished
+      brighter, as if many hands have held it. Honest, solid and unadorned: no carving, no other ornament.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+anhes_shrine_chatgpt:
+- description: Anhes's shrine, from the prompt Anhes wrote for it.
+- asset:
+    file: docs/images/shrines/anhes_chatgpt.png
+    kind: shrine
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A ring of low, flat-topped stones set on the ground, seen from slightly above so the whole circle
+      shows. The ring is about two metres across inside, wide enough for two people to sit in, and the stones are
+      shin-high, smooth and rounded, close together but each a little different in size. They are warm pale grey,
+      a few with a faint violet-indigo tint. At the front there is one clear gap, wide enough to walk in by. At
+      the centre of the ring, on bare pale ground, lies one long, fine, bright gold thread in loose, relaxed loops,
+      with both its ends showing. The thread is unknotted. Open, calm and welcoming: no walls, no roof, no post,
+      no altar.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+anhes_shrine_gemini:
+- description: Anhes's shrine, from the prompt Anhes wrote for it.
+- asset:
+    file: docs/images/shrines/anhes_gemini.png
+    kind: shrine
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A ring of low, flat-topped stones set on the ground, seen from slightly above so the whole circle
+      shows. The ring is about two metres across inside, wide enough for two people to sit in, and the stones are
+      shin-high, smooth and rounded, close together but each a little different in size. They are warm pale grey,
+      a few with a faint violet-indigo tint. At the front there is one clear gap, wide enough to walk in by. At
+      the centre of the ring, on bare pale ground, lies one long, fine, bright gold thread in loose, relaxed loops,
+      with both its ends showing. The thread is unknotted. Open, calm and welcoming: no walls, no roof, no post,
+      no altar.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+dolris_shrine_chatgpt:
+- description: Dolris's shrine, from the prompt Dolris wrote for it.
+- asset:
+    file: docs/images/shrines/dolris_chatgpt.png
+    kind: shrine
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: One low, flat-topped rock, knee high and as wide as a small tabletop, resting solidly on its own
+      broad base. Its outline is slightly uneven, a found stone rather than a carved block, with softly rounded
+      edges. The stone is grey-green, a little darker toward the ground, with a few thin veins of verdigris blue,
+      the colour an old copper coin turns. In the middle of the top is a smooth, shallow, round bowl, about two
+      hands wide, worn into the rock itself and paler inside, a soft aqua, as if polished by many hands. The bowl
+      is empty, waiting for something small to be put in it. Seen from slightly above, so the bowl''s whole round
+      rim shows.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+dolris_shrine_gemini:
+- description: Dolris's shrine, from the prompt Dolris wrote for it.
+- asset:
+    file: docs/images/shrines/dolris_gemini.png
+    kind: shrine
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: One low, flat-topped rock, knee high and as wide as a small tabletop, resting solidly on its own
+      broad base. Its outline is slightly uneven, a found stone rather than a carved block, with softly rounded
+      edges. The stone is grey-green, a little darker toward the ground, with a few thin veins of verdigris blue,
+      the colour an old copper coin turns. In the middle of the top is a smooth, shallow, round bowl, about two
+      hands wide, worn into the rock itself and paler inside, a soft aqua, as if polished by many hands. The bowl
+      is empty, waiting for something small to be put in it. Seen from slightly above, so the bowl''s whole round
+      rim shows.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+instes_shrine_chatgpt:
+- description: Instes's shrine, from the prompt Instes wrote for it.
+- asset:
+    file: docs/images/shrines/instes_chatgpt.png
+    kind: shrine
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A small free-standing wooden doorway with no wall and no door in it, open right through. Two upright
+      posts and one crossbeam, about 2 metres tall and 1 metre wide, made of pale, cream-coloured timber, slightly
+      uneven, as if cut by hand. The crossbeam runs a little past the posts on both sides. The joints are simple
+      pegged notches, and one corner has a newer, lighter piece of wood let into it where an old piece was replaced.
+      A thin band of pale lime green is painted around each post near the top. From the right-hand post a short,
+      rust-red knocking stick hangs on a moss-green cord at hand height. Sawdust lies at the foot of the posts.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+instes_shrine_gemini:
+- description: Instes's shrine, from the prompt Instes wrote for it.
+- asset:
+    file: docs/images/shrines/instes_gemini.png
+    kind: shrine
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Style: exactly that of the attached character sheet, which is only a style reference (draw no person):
+      flat vector illustration, simple rounded shapes, flat colour with one darker shade, no outlines, muted earthy
+      palette. Draw one single view of the object alone, whole and centred, from the front and only slightly above,
+      on a plain pure white background: no ground, no cast shadow, no text, no people. Nothing in the object may
+      be as light as the white background.
+
+
+      The object: A small free-standing wooden doorway with no wall and no door in it, open right through. Two upright
+      posts and one crossbeam, about 2 metres tall and 1 metre wide, made of pale, cream-coloured timber, slightly
+      uneven, as if cut by hand. The crossbeam runs a little past the posts on both sides. The joints are simple
+      pegged notches, and one corner has a newer, lighter piece of wood let into it where an old piece was replaced.
+      A thin band of pale lime green is painted around each post near the top. From the right-hand post a short,
+      rust-red knocking stick hangs on a moss-green cord at hand height. Sawdust lies at the foot of the posts.'
+    references: docs/images/characters/player.png
+    shape: '1:1'
+montague_home_picture:
+- description: Montague's home, from its back (south), with the open doorway for a next room; the double doors to
+    the sea are on the far side.
+- asset:
+    file: docs/images/buildings/montague_home.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture only shows the drawing style to use: flat vector illustration, simple shapes,
+      flat colour with one or two darker shades, no outlines. In that style draw a different thing: a small one-room
+      house of oak boards, seen straight from the front and a little from above, so the near slope of its roof shows
+      as a wide band. The house is 5 metres wide. The wall facing us is 3 metres high, of horizontal overlapping
+      brown oak boards, held by square oak posts at the two corners and at both sides of an open doorway in the
+      middle, 1.6 metres wide, with no door in it: through it one sees a dim empty room and, on its far side, a
+      pair of closed board doors. The pitched roof is of long horizontal overlapping oak boards, slightly darker,
+      with the ridge running left to right, 1.4 metres above the wall top, and the eaves sticking out a little on
+      every side. No windows, no chimney, no paint, no plants, no people. Everything in warm oak browns. Plain pure
+      white background, no ground, no shadow, no text, the whole house in view with a margin around it.'
+    references: docs/images/shrines/instes_chatgpt.png
+    shape: '3:2'
+peach_tea_home_picture:
+- description: The larger home Montague built for the player, from its closed back (south).
+- asset:
+    file: docs/images/buildings/peach_tea_home.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture shows a small oak house. In exactly the same drawing style, colours and viewing
+      angle, draw its larger neighbour, by the same builder: 7 metres wide instead of 5, with a slightly higher,
+      broader roof. The wall facing us is 3 metres high and completely closed: horizontal overlapping oak boards
+      from corner to corner, with square oak posts showing at the two corners and two more at one third and two
+      thirds of the width, and no doorway and no window in it. The pitched roof is of long horizontal overlapping
+      oak boards with the ridge running left to right, the eaves sticking out a little on every side. No windows,
+      no chimney, no plants, no people. Plain pure white background, no ground, no shadow, no text, the whole house
+      in view with a margin around it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+anhes_place_picture:
+- description: The round place by the water that Montague built for Anhes, with the seat sawn out of its prop.
+- asset:
+    file: docs/images/buildings/anhes_place.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture shows a small oak house. In exactly the same drawing style, colours and viewing
+      angle, draw a small round open pavilion by the same builder: eight square oak posts in a ring, short beams
+      joining their tops, and an eight-sided pointed roof of overlapping horizontal oak boards coming to a single
+      point, a little wider than the ring of posts. No walls at all: one sees between the posts right through to
+      plain white. In the middle, on the ground, stands one simple low oak seat, a plain block with a flat top.
+      About 4 metres wide and 3.9 metres high. No plants, no people. Plain pure white background, no ground, no
+      shadow, no text, the whole thing in view with a margin around it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+owzek_home_picture:
+- description: Owzek's small room, from its closed back (south).
+- asset:
+    file: docs/images/buildings/owzek_home.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture shows a small oak house. In exactly the same drawing style, colours and viewing
+      angle, draw its much smaller, very plain neighbour by the same builder: only 3 metres wide, the wall facing
+      us 2.4 metres high and completely closed, of horizontal overlapping oak boards, with one square oak post at
+      each of the two corners and none between. A simple pitched roof of long horizontal overlapping oak boards,
+      ridge running left to right, eaves sticking out a little. No windows, no chimney, no plants, no people. Plain
+      pure white background, no ground, no shadow, no text, the whole thing in view with a margin around it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+dolris_home_picture:
+- description: Dolris's small room, from its closed back (south).
+- asset:
+    file: docs/images/buildings/dolris_home.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture shows a small oak house. In exactly the same drawing style, colours and viewing
+      angle, draw its smaller neighbour by the same builder: 4 metres wide, the wall facing us 2.4 metres high and
+      completely closed, of horizontal overlapping oak boards with a square oak post at each of the two corners
+      and one in the middle. A simple pitched roof of long horizontal overlapping oak boards, ridge running left
+      to right, eaves sticking out a little. No windows, no doors, no chimney, no plants, no people. Plain pure
+      white background, no ground, no shadow, no text, the whole thing in view with a margin around it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+instes_home_picture:
+- description: Instes's six-sided home of offcuts, from its open side (south), with the bench by the gap. Drawn
+    after an earlier picture of its back, not kept here.
+- asset:
+    file: docs/images/buildings/instes_home.png
+    kind: building
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'The attached picture shows an odd little six-sided hut. Draw the same hut in exactly the same drawing
+      style, colours, size and viewing angle, but turned round so that its one open side faces us: the wide middle
+      side between the two front posts has no wall at all, only a beam across the top, and one sees into the hut,
+      to the inside of the patchwork back walls. The sides left and right of it keep their patchwork of offcuts
+      in many lengths and widths, some split, some slanting. Beside the opening, in front of the right-hand wall,
+      stands a simple oak bench wide enough for two on four square legs. The roof with its patchwork of short overlapping
+      boards and its cap stays as it is. No windows, no chimney, no plants, no people. Plain pure white background,
+      no ground, no shadow, no text, the whole thing in view with a margin around it.'
+    shape: '3:2'
+auger_picture:
+- description: 'An old hand auger lying on its side: a spiral steel bit 40 cm long with an ash cross handle 40 cm
+    long at its end.'
+- asset:
+    file: docs/images/things/auger.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: an old hand auger lying on its side: a spiral steel bit 40 cm long with an ash cross handle
+      40 cm long at its end.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+hand_saw_picture:
+- description: 'A hand saw lying flat, seen from the side: a long straight toothed steel blade 70 cm long and an
+    ash wood handle at the right end.'
+- asset:
+    file: docs/images/things/hand_saw.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a hand saw lying flat, seen from the side: a long straight toothed steel blade 70 cm long and
+      an ash wood handle at the right end.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+spade_picture:
+- description: 'A spade lying flat, pointing left: a long straight ash wood handle and a steel blade 20 cm wide
+    and 30 cm long.'
+- asset:
+    file: docs/images/things/spade.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a spade lying flat, pointing left: a long straight ash wood handle and a steel blade 20 cm wide
+      and 30 cm long.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+mallet_picture:
+- description: 'A wooden mallet lying on its side: a chunky oak head 18 cm long and 12 cm across on an ash handle
+    35 cm long.'
+- asset:
+    file: docs/images/things/mallet.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a wooden mallet lying on its side: a chunky oak head 18 cm long and 12 cm across on an ash handle
+      35 cm long.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+drawknife_picture:
+- description: 'A drawknife lying flat: a straight steel blade 25 cm long, an ash wood handle at each end, bent
+    back at right angles.'
+- asset:
+    file: docs/images/things/drawknife.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a drawknife lying flat: a straight steel blade 25 cm long, an ash wood handle at each end, bent
+      back at right angles.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+hand_plane_picture:
+- description: 'A carpenter''s hand plane: an oak body 35 cm long, a wedge, a round front knob and a steel blade.'
+- asset:
+    file: docs/images/things/hand_plane.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a carpenter''s hand plane: an oak body 35 cm long, a wedge, a round front knob and a steel blade.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+folding_ladder_picture:
+- description: 'An oak folding ladder 3.6 m tall standing open: a front ladder with ten flat rungs and two hinged
+    back legs, seen from the front.'
+- asset:
+    file: docs/images/things/folding_ladder.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: an oak folding ladder 3.6 m tall standing open: a front ladder with ten flat rungs and two hinged
+      back legs, seen from the front.'
+    references: docs/images/buildings/montague_home.png
+    shape: '9:16'
+pulley_picture:
+- description: 'A pulley: one grooved wheel in a small oak block, with an iron hook on top.'
+- asset:
+    file: docs/images/things/pulley.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a pulley: one grooved wheel in a small oak block, with an iron hook on top.'
+    references: docs/images/buildings/montague_home.png
+    shape: '9:16'
+hemp_rope_picture:
+- description: A neat round coil of thick hemp rope lying on the ground.
+- asset:
+    file: docs/images/things/hemp_rope.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a neat round coil of thick hemp rope lying on the ground.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+clay_jug_picture:
+- description: A brown glazed clay water jug with one handle.
+- asset:
+    file: docs/images/things/clay_jug.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a brown glazed clay water jug with one handle.'
+    references: docs/images/buildings/montague_home.png
+    shape: '9:16'
+clay_cup_picture:
+- description: A small smooth round cup of fired clay without a handle, terracotta red-brown, plainly pottery and
+    not wood, no grain.
+- asset:
+    file: docs/images/things/clay_cup.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a small smooth round cup of fired clay without a handle, terracotta red-brown, plainly pottery
+      and not wood, no grain.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+sawdust_cup_picture:
+- description: A small plain clay cup covered with a flat square offcut of oak board as a lid, a little pale sawdust
+    showing under its edge.
+- asset:
+    file: docs/images/things/sawdust_cup.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a small plain clay cup covered with a flat square offcut of oak board as a lid, a little pale
+      sawdust showing under its edge.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+food_board_picture:
+- description: A wooden plate with four oat cakes, a small pot of honey, two boiled eggs and a bunch of grapes.
+- asset:
+    file: docs/images/things/food_board.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a wooden plate with four oat cakes, a small pot of honey, two boiled eggs and a bunch of grapes.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+food_chest_picture:
+- description: A lidded oak chest, 80 cm wide and 40 cm high, closed, with two iron straps.
+- asset:
+    file: docs/images/things/food_chest.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a lidded oak chest, 80 cm wide and 40 cm high, closed, with two iron straps.'
+    references: docs/images/buildings/montague_home.png
+    shape: '16:9'
+stew_bowl_picture:
+- description: An empty shining clay bowl, a wooden spoon and a small clay cup, together on a flat grey stone.
+- asset:
+    file: docs/images/things/stew_bowl.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: an empty shining clay bowl, a wooden spoon and a small clay cup, together on a flat grey stone.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+supper_tray_picture:
+- description: A large oak tray with an empty plate, a domed silver cover, silver cutlery, a folded linen napkin,
+    a glass and a burnt-down beeswax candle in a brass holder.
+- asset:
+    file: docs/images/things/supper_tray.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a large oak tray with an empty plate, a domed silver cover, silver cutlery, a folded linen napkin,
+      a glass and a burnt-down beeswax candle in a brass holder.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+honey_salve_picture:
+- description: A small low open clay pot, empty but for a trace of yellow beeswax salve at the rim.
+- asset:
+    file: docs/images/things/honey_salve.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a small low open clay pot, empty but for a trace of yellow beeswax salve at the rim.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+water_barrel_picture:
+- description: An oak water barrel with iron hoops, a lid and a wooden tap near the bottom, standing upright on
+    a low oak stand.
+- asset:
+    file: docs/images/things/water_barrel.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: an oak water barrel with iron hoops, a lid and a wooden tap near the bottom, standing upright
+      on a low oak stand.'
+    references: docs/images/buildings/montague_home.png
+    shape: '9:16'
+feather_pillow_picture:
+- description: A plump feather pillow in a linen cover, light warm grey.
+- asset:
+    file: docs/images/things/feather_pillow.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a plump feather pillow in a linen cover, light warm grey.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+wool_blanket_picture:
+- description: A thick wool blanket, midnight blue, folded into a neat flat pile.
+- asset:
+    file: docs/images/things/wool_blanket.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a thick wool blanket, midnight blue, folded into a neat flat pile.'
+    references: docs/images/buildings/montague_home.png
+    shape: '16:9'
+dark_shoes_picture:
+- description: A pair of plain leather shoes, very dark charcoal grey, nearly black (#2b2d36), standing side by
+    side, seen from the front.
+- asset:
+    file: docs/images/things/dark_shoes.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a pair of plain leather shoes, very dark charcoal grey, nearly black (#2b2d36), standing side
+      by side, seen from the front.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+sack_picture:
+- description: A half-full sack of coarse beige cloth, its open top folded down, pale wood shavings showing inside.
+- asset:
+    file: docs/images/things/sack.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a half-full sack of coarse beige cloth, its open top folded down, pale wood shavings showing
+      inside.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+peg_sack_picture:
+- description: A sack of coarse beige cloth, open at the top, full of round oak pegs that stick out a little.
+- asset:
+    file: docs/images/things/peg_sack.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a sack of coarse beige cloth, open at the top, full of round oak pegs that stick out a little.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+peg_sacks_picture:
+- description: Two sacks of coarse beige cloth side by side, open at the top, full of round oak pegs that stick
+    out a little.
+- asset:
+    file: docs/images/things/peg_sacks.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: two sacks of coarse beige cloth side by side, open at the top, full of round oak pegs that stick
+      out a little.'
+    references: docs/images/buildings/montague_home.png
+    shape: '16:9'
+two_pegs_picture:
+- description: Two round oak pegs, 20 cm long and 2.5 cm thick, lying side by side from left to right.
+- asset:
+    file: docs/images/things/two_pegs.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: two round oak pegs, 20 cm long and 2.5 cm thick, lying side by side from left to right.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+curly_shaving_picture:
+- description: One single long thin oak shaving curled up into a perfect loose spiral.
+- asset:
+    file: docs/images/things/curly_shaving.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: one single long thin oak shaving curled up into a perfect loose spiral.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+split_ends_picture:
+- description: 'A small heap of oak offcuts: short end pieces of boards and beams and some split kindling.'
+- asset:
+    file: docs/images/things/split_ends.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a small heap of oak offcuts: short end pieces of boards and beams and some split kindling.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+circle_drawing_picture:
+- description: 'A plan drawn with a fingertip in bare earth: one large thin circle line in dark brown, eight small
+    round dots evenly on it and one dot in its centre, seen from a slant so that the circle looks like a wide oval.
+    Only the lines and dots, no earth around them.'
+- asset:
+    file: docs/images/things/circle_drawing.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a plan drawn with a fingertip in bare earth: one large thin circle line in dark brown, eight
+      small round dots evenly on it and one dot in its centre, seen from a slant so that the circle looks like a
+      wide oval. Only the lines and dots, no earth around them.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+low_table_picture:
+- description: 'A low makeshift table: three oak boards laid side by side on two stacks of oak offcuts, 140 cm wide
+    and 35 cm high.'
+- asset:
+    file: docs/images/things/low_table.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a low makeshift table: three oak boards laid side by side on two stacks of oak offcuts, 140
+      cm wide and 35 cm high.'
+    references: docs/images/buildings/montague_home.png
+    shape: '16:9'
+long_table_picture:
+- description: A long oak dining table, 4 m wide and 75 cm high, its top of planed boards with rounded edges, on
+    three crossed trestles. Nothing on it.
+- asset:
+    file: docs/images/things/long_table.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a long oak dining table, 4 m wide and 75 cm high, its top of planed boards with rounded edges,
+      on three crossed trestles. Nothing on it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+long_bench_picture:
+- description: A very long simple oak bench, 4 m wide and 45 cm high, a flat board top on four stout pegged legs.
+    Nothing on it.
+- asset:
+    file: docs/images/things/long_bench.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a very long simple oak bench, 4 m wide and 45 cm high, a flat board top on four stout pegged
+      legs. Nothing on it.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+oak_bench_picture:
+- description: A short thick oak bench for two, 1.6 m wide and 45 cm high, a plank top on two solid plank ends.
+- asset:
+    file: docs/images/things/oak_bench.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a short thick oak bench for two, 1.6 m wide and 45 cm high, a plank top on two solid plank ends.'
+    references: docs/images/buildings/montague_home.png
+    shape: '16:9'
+oak_chair_picture:
+- description: A simple oak chair with a slightly leaning board back and four square legs, seen from the front.
+- asset:
+    file: docs/images/things/oak_chair.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a simple oak chair with a slightly leaning board back and four square legs, seen from the front.'
+    references: docs/images/buildings/montague_home.png
+    shape: '9:16'
+round_seat_picture:
+- description: 'A low round oak stool, a solid drum 36 cm across and 45 cm high on short legs: its side of upright
+    lengths fitted tightly without gaps, its top one single flat smooth disc right to the rounded edge.'
+- asset:
+    file: docs/images/things/round_seat.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a low round oak stool, a solid drum 36 cm across and 45 cm high on short legs: its side of upright
+      lengths fitted tightly without gaps, its top one single flat smooth disc right to the rounded edge.'
+    references: docs/images/buildings/montague_home.png
+    shape: '1:1'
+wall_shelf_picture:
+- description: One plain oak shelf board, 60 cm wide, with a small wooden bracket under each end.
+- asset:
+    file: docs/images/things/wall_shelf.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: one plain oak shelf board, 60 cm wide, with a small wooden bracket under each end.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+board_stack_picture:
+- description: A long low neat stack of sawn oak boards lying from left to right, all of one length, four boards
+    high and three boards deep, seen from its long side.
+- asset:
+    file: docs/images/things/board_stack.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a long low neat stack of sawn oak boards lying from left to right, all of one length, four boards
+      high and three boards deep, seen from its long side.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+timber_stack_picture:
+- description: A long low neat stack of square sawn oak beams lying from left to right, all of one length, three
+    beams high, seen from their long side.
+- asset:
+    file: docs/images/things/timber_stack.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: a long low neat stack of square sawn oak beams lying from left to right, all of one length,
+      three beams high, seen from their long side.'
+    references: docs/images/buildings/montague_home.png
+    shape: '21:9'
+strap_hinges_picture:
+- description: Four long plain strap hinges of black wrought iron, no wood at all, charcoal grey (#33363d) with
+    a lighter grey edge, laid side by side, and a small cloth bag of iron nails.
+- asset:
+    file: docs/images/things/strap_hinges.png
+    kind: thing
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'The attached picture only shows the drawing style to use, and the colours of oak: flat vector illustration,
+      simple shapes, flat colour with one or two darker shades, no outlines. Draw no house. In that style draw one
+      single view of something else, whole and centred, from the front and a little from above, filling most of
+      the picture, on a plain pure white background: no ground, no shadow, no text, no people. Nothing in it may
+      be as light as the white background: white things are light grey.
+
+
+      What to draw: four long plain strap hinges of black wrought iron, no wood at all, charcoal grey (#33363d)
+      with a lighter grey edge, laid side by side, and a small cloth bag of iron nails.'
+    references: docs/images/buildings/montague_home.png
+    shape: '3:2'
+bare_ground_texture:
+- description: Bare level earth near a beach, grey-brown (#958979), with small soft patches, a few fine sand ripples
+    and tiny pebbles.
+- asset:
+    file: docs/images/textures/bare_ground.png
+    kind: texture
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Draw a seamless square texture that fills the whole picture from edge to edge, seen straight from above,
+      in this drawing style: flat vector illustration, simple shapes, flat colour with one or two slightly darker
+      or lighter shades, no outlines. Quiet and even all over, low contrast, nothing that stands out, so that many
+      copies side by side look like one surface. No border, no objects, no text. The texture: bare level earth near
+      a beach, grey-brown (#958979), with small soft patches, a few fine sand ripples and tiny pebbles.'
+    shape: '1:1'
+sea_texture:
+- description: The surface of a calm sea, medium blue (#4f8fba), with a few short soft horizontal wave lines, slightly
+    lighter and darker.
+- asset:
+    file: docs/images/textures/sea.png
+    kind: texture
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Draw a seamless square texture that fills the whole picture from edge to edge, seen straight from above,
+      in this drawing style: flat vector illustration, simple shapes, flat colour with one or two slightly darker
+      or lighter shades, no outlines. Quiet and even all over, low contrast, nothing that stands out, so that many
+      copies side by side look like one surface. No border, no objects, no text. The texture: the surface of a calm
+      sea, medium blue (#4f8fba), with a few short soft horizontal wave lines, slightly lighter and darker.'
+    shape: '1:1'
+oak_boards_texture:
+- description: 'A wall of horizontal overlapping oak boards, warm brown (#be772b) with a darker line (#884b2b) under
+    each board: exactly five boards from top to bottom, all of one height, with a few fine grain lines and hardly
+    any board ends.'
+- asset:
+    file: docs/images/textures/oak_boards.png
+    kind: texture
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Draw a seamless square texture that fills the whole picture from edge to edge, seen straight from above,
+      in this drawing style: flat vector illustration, simple shapes, flat colour with one or two slightly darker
+      or lighter shades, no outlines. Quiet and even all over, low contrast, nothing that stands out, so that many
+      copies side by side look like one surface. No border, no objects, no text. The texture: a wall of horizontal
+      overlapping oak boards, warm brown (#be772b) with a darker line (#884b2b) under each board: exactly five boards
+      from top to bottom, all of one height, with a few fine grain lines and hardly any board ends.'
+    shape: '1:1'
+oak_grain_texture:
+- description: One planed face of oak, warm brown (#be772b), with fine straight horizontal grain lines a little
+    darker, from the left edge to the right edge, no knots, no joints between boards.
+- asset:
+    file: docs/images/textures/oak_grain.png
+    kind: texture
+- model_output:
+    model: gemini-3-pro-image
+    prompt: 'Draw a seamless square texture that fills the whole picture from edge to edge, seen straight from above,
+      in this drawing style: flat vector illustration, simple shapes, flat colour with one or two slightly darker
+      or lighter shades, no outlines. Quiet and even all over, low contrast, nothing that stands out, so that many
+      copies side by side look like one surface. No border, no objects, no text. The texture: one planed face of
+      oak, warm brown (#be772b), with fine straight horizontal grain lines a little darker, from the left edge to
+      the right edge, no knots, no joints between boards.'
+    shape: '1:1'

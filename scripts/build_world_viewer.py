@@ -62,7 +62,7 @@ from PIL import Image
 from story_simulator.workflow_graph import graph
 
 sys.path.insert(0, str(Path(__file__).parent))
-from character_pictures import picture_views, webp_uri  # noqa: E402
+from character_pictures import picture_views, texture_tile, webp_uri  # noqa: E402
 from relere_towers import layout, tower_data  # noqa: E402
 from render_top_down import current_components, load_yaml, sprite_image  # noqa: E402
 from viewer_map import TAB, maps  # noqa: E402
@@ -119,7 +119,8 @@ def look(alias: str, comps: dict, plan: Plan) -> dict | None:
     - how_parent: scripts.character_pictures
     """
     if drawn := picture_views(comps):
-        key, front = f"pic:{alias}:front", drawn["front"]
+        thing = (comps.get("object") or {}).get("type") not in BODIES
+        key, front = f"pic:{comps['picture']['file'] if thing else alias}:front", drawn["front"]  # alike things share theirs
         plan.pics.setdefault(key, webp_uri(front))
         dims = comps.get("dimensions") or {}
         wide, tall = float(dims.get("x") or 0), float(dims.get("z") or 1.8)
@@ -358,7 +359,7 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
         x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(float(comps["position"]["y"])) + plan.feet, drawn.pop("iw")
         return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"], "who": alias}]
     if kind not in BODIES and (drawn := look(alias, comps, plan) if "picture" in comps else None):  # a drawn thing fills its ground from its near edge up
-        x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(footprint(comps)[1]), drawn["iw"]
+        x, y, w = plan.X(float(comps["position"]["x"])), plan.Y(footprint(comps)[1], float(comps["position"].get("z") or 0)), drawn["iw"]
         return [{"img": drawn["img"], "x": round(x - w / 2, 2), "y": round(y - drawn["ih"], 2), "iw": w, "ih": drawn["ih"], "thing": 1}]
     if kind in BODIES and "sprite" in comps:  # a body stands with its sprite centred over its position
         sp, p = sprite_image(comps["sprite"]), comps["position"]
@@ -429,6 +430,26 @@ def shape_layer(plan: Plan, alias: str, comps: dict, tablets: dict) -> list[dict
     sprite = comps.get("sprite")
     colours = [c.split("=")[1] for c in sorted(sprite["palette"].split())] if sprite else [STONE[1]]
     return plan.box(fp, z0, h, colours[0], colours[1] if len(colours) == 2 and len(sprite["pixels"]) == 1 else STONE[3])  # a plain box: its top, its side
+
+
+def textured(plan: Plan, comps: dict, shapes: list[dict]) -> list[dict]:
+    """An entity's shapes with its `texture`, if it has one, over each filled one: which image, and how large one repeat of it is on the map.
+
+    A face that looks up is foreshortened as the ground is, the south face
+    under it as heights are; the last of `Plan.box`'s shapes is the top.
+
+    Components
+    ----------
+    - how: How do ground, sea and boards get a drawn surface instead of one flat colour?
+    - how_parent: scripts.build_world_viewer.shape_layer
+    """
+    row = comps.get("texture")
+    if not row or not (tile := texture_tile(row["file"])):
+        return shapes
+    key, wide = f"tex:{row['file']}", float(row["width"])
+    plan.pics.setdefault(key, webp_uri(tile))
+    tall = wide * tile.height / tile.width
+    return [d | {"tx": key, "tw": round(wide * plan.ppm, 2), "th": round(tall * (plan.ppm * plan.k if d is shapes[-1] else plan.tilt), 2)} if d.get("f") else d for d in shapes]
 
 
 def placed_after(comps: dict, place: dict) -> bool:
@@ -1177,7 +1198,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         enc = encounter_since(enc, ref)
     moving = {f["id"] for f in enc["fighters"]} if enc else set()  # drawn by the page at the slider's time
     drawn = [a for a in placed if a not in inside and a not in moving]
-    pictured = {a: t for a in drawn if a not in bodies and (t := float((placed[a].get("picture") or {}).get("time") or 0)) > (ref or 0)}  # drawn once it was finished
+    pictured = {a: t for a in drawn if a not in bodies and (t := float((placed[a].get("picture") or {}).get("time") or 0)) > max(ref or 0, first_placed(kept.get(a, [])))}  # drawn once it was finished
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
     under = lambda a: [fps[b][1] for b in drawn if b != a and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
@@ -1188,11 +1209,11 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
         if a in art:
             scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
         else:
-            shapes = shape_layer(plan, a, placed[a], tablets)
+            shapes = textured(plan, placed[a], shape_layer(plan, a, placed[a], tablets))
             if a in pictured:  # its plain shape until its picture
                 sizes = [r["dimensions"] for r in kept.get(a, []) if "dimensions" in r and float(r["dimensions"].get("time") or 0) < pictured[a]]
                 size = max(sizes, key=lambda d: float(d.get("time") or 0), default=placed[a].get("dimensions"))
-                bare = shape_layer(plan, a, {k: v for k, v in placed[a].items() if k != "picture"} | {"dimensions": size}, tablets)
+                bare = textured(plan, placed[a], shape_layer(plan, a, {k: v for k, v in placed[a].items() if k != "picture"} | {"dimensions": size}, tablets))
                 w, low, e, n = fps[a]
                 shapes = [d | {"t0": pictured[a], "house": a, "foot": [round(v, 1) for v in (plan.X(w), plan.Y(n), plan.X(e), plan.Y(low))]} for d in shapes]
                 begun += [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[a]} for d in bare]

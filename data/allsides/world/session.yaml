@@ -378,12 +378,27 @@ allsides_spell_water_sculptor_water_laser:
 - magic_archetype: allsides_archetype_water_sculptor
 anhes:
 - speech:
+    duration: 5.5556
+    heard_by: owzek dolris instes world_soul
+    start_time: 1478.4777
+    text: Nothing to forgive, I didn't think of them either. There you are, same blue
+      as the coat, a stripe down each leg.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: player world_soul owzek dolris instes
     start_time: 1041.7318
     text: A ring of low stones, wide enough for two to sit in, with gold thread like
       this lying at the centre. Sit down, tie a knot in it, and ask me while you tie.
       Clumsy knots are fine.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    heard_by: player owzek anhes dolris instes
+    start_time: 933.7085
+    text: Homes. That's a good thing to go looking for.
     thread: main
     type: chat
 - speech:
@@ -400,6 +415,13 @@ anhes:
     start_time: 1011.915
     text: That suits me. Whatever either of you asks me for, I'd like to hear what
       it's for, too. I'll make it better if I know.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    heard_by: owzek dolris instes world_soul
+    start_time: 1487.1554
+    text: Any time, Montague.
     thread: main
     type: chat
 - speech:
@@ -457,6 +479,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 2.6667
+    heard_by: player world_soul owzek dolris instes
+    start_time: 1089.8914
+    text: Safe travels. Say hello to the settler for me.
+    thread: main
+    type: chat
+- speech:
     duration: 3.7778
     heard_by: player owzek anhes dolris instes
     start_time: 815.5149
@@ -484,20 +513,6 @@ anhes:
     heard_by: player owzek anhes dolris instes
     start_time: 908.7037
     text: I'm glad you told us. What are you hoping to find up there?
-    thread: main
-    type: chat
-- speech:
-    duration: 2.6667
-    heard_by: player world_soul owzek dolris instes
-    start_time: 1089.8914
-    text: Safe travels. Say hello to the settler for me.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    heard_by: player owzek anhes dolris instes
-    start_time: 933.7085
-    text: Homes. That's a good thing to go looking for.
     thread: main
     type: chat
 - speech:
@@ -5871,6 +5886,71 @@ anhes_check_in_210:
 - check_in_attention:
     wake: true
     why: player said something
+anhes_check_in_211:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2004
+    start_time: 1478.2773
+- outcome:
+    progress: complete
+    value: 'World 1478.5 s: Anhes puts the bread down and draws the gold thread out
+      between his hands twice, once down the left, once down the right; down in Shore,
+      the trousers Montague asked for appear in front of them.'
+- event_state:
+    time: 1478.4777
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put the bread down, brush the crumbs off my fingers and draw the
+      gold thread out between my hands again, once down the left, once down the right.
+      At the ring, folded on the ground in front of Montague, a pair of midnight-blue
+      trousers appears, in Montague''s size, with a satin stripe down each side. \"Nothing
+      to forgive, I didn''t think of them either. There you are, same blue as the
+      coat, a stripe down each leg.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:59:32.464042+00:00'
+    time: 1478.4777
+- description:
+    time: 1462.3430999999998
+    value: 'anhes''s check-in 211: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: anhes_ring_below said something
+    woken_by_speech: true
+anhes_check_in_212:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2347
+    start_time: 1486.9207
+- outcome:
+    progress: complete
+    value: 'World 1487.2 s: Anhes laughs quietly and winds the thread back round his
+      wrist.'
+- event_state:
+    time: 1487.1553999999999
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My shoulders shake once with a quiet laugh, and I wind the thread
+      back round my wrist. \"Any time, Montague.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T05:01:06.766281+00:00'
+    time: 1487.1553999999999
+- description:
+    time: 1478.4777
+    value: 'anhes''s check-in 212: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+    why: anhes_ring_below said something
+    woken_by_speech: true
 anhes_check_in_22:
 - object:
     type: event
@@ -10065,7 +10145,7 @@ anhes_ring_below:
 - object:
     type: shrine
 - description:
-    time: 1369.8495
+    time: 1478.4777
     value: What Anhes hears from the settler, down in his ring of stones in Shore.
 - speech:
     duration: 11.1111
@@ -10074,6 +10154,13 @@ anhes_ring_below:
     text: Anhes! An honour. I am Montague, and I come to you in a dreadful plain shirt.
       I dream of a midnight-blue velvet tailcoat, a cream silk waistcoat, a white
       bow tie, and cuffs with gold links. Could you help me?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    heard_by: anhes world_soul
+    start_time: 1484.254
+    text: Anhes, you have saved my dignity! Thank you!
     thread: main
     type: chat
 - speech:
@@ -10092,6 +10179,32 @@ anhes_ring_below:
       touch it!
     thread: main
     type: chat
+- speech:
+    duration: 7.3333
+    heard_by: anhes world_soul
+    start_time: 1470.944
+    text: The trousers! I forgot the trousers! Anhes, forgive me, might I have a pair
+      in the same midnight blue, with a satin stripe down each side?
+    thread: main
+    type: chat
+anhes_robe:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Anhes's knee-length violet-indigo robe, tied at the waist with his gold
+      cord, worn above bare feet. Mass and size estimated.
+- equipment:
+    equipped_to: anhes
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.5
+    y: 0.3
+    z: 1.1
+- mass:
+    time: 1462.35
+    value: 1.2
 anhes_room:
 - object:
     type: place
@@ -10197,6 +10310,23 @@ anhes_turn_1:
     time: 487.2897
     value: Anhes turns round on the spot at (0, 42.42) and now faces north, toward
       the player, 1.1 m from him.
+anhes_waist_cord:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: The gold cord that ties Anhes's robe at the waist. Mass and size estimated.
+- equipment:
+    equipped_to: anhes
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.35
+    y: 0.25
+    z: 0.03
+- mass:
+    time: 1462.35
+    value: 0.1
 anhes_wait_1:
 - object:
     type: event
@@ -10288,6 +10418,25 @@ anhes_wrist_grab_1:
 - involved_entity: anhes
 - involved_entity: player
 - involved_entity: anhes_cord
+anhes_wrist_thread:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: The loop of gold thread wound round Anhes's left wrist, for tying scattered
+      things back together. He feels a knot tied in his ring in Shore through it.
+      Mass and size estimated.
+- equipment:
+    equipped_to: anhes
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.07
+    y: 0.07
+    z: 0.02
+- mass:
+    time: 1462.35
+    value: 0.02
 archetype_choice_1:
 - object:
     type: event
@@ -11405,6 +11554,23 @@ dolris:
     language: French
     meaning: learned, taught
     word: appris
+dolris_boots:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Dolris's slate boots, matching her balance. Mass and size estimated.
+- equipment:
+    equipped_to: dolris
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.25
+    y: 0.28
+    z: 0.25
+- mass:
+    time: 1462.35
+    value: 1.0
 dolris_check_in_1:
 - object:
     type: event
@@ -17029,6 +17195,24 @@ dolris_debt_tag:
     value: Dolris's blank tag, hung on the front of the debt shelf in Owzek's counting-house.
       She will write the debt's worth on it only once she can say why it is worth
       that; for now it is blank.
+dolris_dress:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Dolris's straight, knee-length, long-sleeved dress in verdigris blue, with
+      a pale aqua hem, cuffs and sash. Mass and size estimated.
+- equipment:
+    equipped_to: dolris
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.45
+    y: 0.3
+    z: 1.1
+- mass:
+    time: 1462.35
+    value: 0.8
 dolris_great_balance:
 - object:
     type: object
@@ -20013,14 +20197,6 @@ instes:
     thread: main
     type: chat
 - speech:
-    duration: 6.8889
-    heard_by: player anhes dolris instes owzek
-    start_time: 923.4006
-    text: Yes, count me in. I'll take 'long-lived'. A place lasts when the people
-      in it can mend it themselves, so I'd like to teach them how.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     heard_by: player anhes dolris instes owzek
     start_time: 1092.6404
@@ -20065,6 +20241,14 @@ instes:
     start_time: 971.573
     text: Oh, I'm jealous. That's the best job there is. If they ever want another
       builder to talk to, I'm here.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.8889
+    heard_by: player anhes dolris instes owzek
+    start_time: 923.4006
+    text: Yes, count me in. I'll take 'long-lived'. A place lasts when the people
+      in it can mend it themselves, so I'd like to teach them how.
     thread: main
     type: chat
 - speech:
@@ -21033,6 +21217,23 @@ instes_beam_3_rise:
 - description:
     time: 622.5812
     value: Instes stands with her feet set and the trowel lifted.
+instes_boots:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Instes's dark timber-brown boots. Mass and size estimated.
+- equipment:
+    equipped_to: instes
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.25
+    y: 0.28
+    z: 0.25
+- mass:
+    time: 1462.35
+    value: 1.0
 instes_check_in_1:
 - object:
     type: event
@@ -28568,6 +28769,24 @@ instes_sleeping_hollow:
     x: 12.5
     y: -2.0
     z: 0.0
+instes_smock:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Instes's knee-length moss-green work smock, with sleeves to the wrist and
+      a pale-lime collar and hem band. Mass and size estimated.
+- equipment:
+    equipped_to: instes
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.45
+    y: 0.3
+    z: 1.1
+- mass:
+    time: 1462.35
+    value: 0.9
 instes_table_door:
 - object:
     type: door
@@ -37385,6 +37604,24 @@ owzek_check_in_99:
     time: 497.7705
     value: complete
 - involved_entity: owzek
+owzek_coat:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Owzek's long, sleeveless, ink-blue coat with brass clasps, worn over their
+      tunic and trousers. Mass and size estimated.
+- equipment:
+    equipped_to: owzek
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.45
+    y: 0.3
+    z: 1.3
+- mass:
+    time: 1462.35
+    value: 1.6
 owzek_counting_house:
 - object:
     type: place
@@ -38187,6 +38424,40 @@ owzek_strongbox:
     time: 0.0
     value: Owzek's strongbox just inside the door, east of it, holding what Owzek
       would repay a guaranteed debt with; its contents are Owzek's to decide.
+owzek_trousers:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Owzek's dark plum trousers, worn above bare feet. Mass and size estimated.
+- equipment:
+    equipped_to: owzek
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.35
+    y: 0.25
+    z: 1.0
+- mass:
+    time: 1462.35
+    value: 0.5
+owzek_tunic:
+- object:
+    type: clothing
+- description:
+    time: 1462.35
+    value: Owzek's dark plum tunic, worn under their coat. Mass and size estimated.
+- equipment:
+    equipped_to: owzek
+    time: 1462.35
+- dimensions:
+    time: 1462.35
+    x: 0.45
+    y: 0.25
+    z: 0.8
+- mass:
+    time: 1462.35
+    value: 0.4
 owzek_walk_to_table_1:
 - object:
     type: event
@@ -46486,6 +46757,7 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - world_clock: 1325.1
+- world_clock: 1478.4777
 - world_clock: 785.5148999999999
 - world_clock: 746.5148999999999
 - world_clock: 878.7355
@@ -46554,6 +46826,7 @@ simulation_clock:
 - world_clock: 923.4006
 - world_clock: 1107.0064
 - world_clock: 1106.7784000000001
+- world_clock: 1487.1553999999999
 - world_clock: 1117.9561
 - world_clock: 1092.2465
 - world_clock: 1031.8912
@@ -46627,8 +46900,8 @@ simulation_clock:
 - world_clock: 1011.7148999999998
 - world_clock: 878.6787
 - turn_state:
-    time: 1462.3430999999998
-    value: '{"through": 3604, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 1487.1553999999999
+    value: '{"through": 3619, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

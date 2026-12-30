@@ -94,6 +94,11 @@ owzek_post:
     y: -10.6
     z: 0.0
 player:
+- description:
+    time: 5.042
+    value: 'The creator-player: the human player''s own body in this world, made to
+      work with the settler, to guide them and build beside them. They have introduced
+      themselves as Peach Tea.'
 - object:
     type: player
 - position:
@@ -101,8 +106,16 @@ player:
     x: 1.6
     y: -11.9
     z: 1.0
-- description: 'The creator-player: the human player''s own body in this world, made
-    to work with the settler, to guide them and build beside them. No name yet.'
+- speech:
+    duration: 1.1111
+    heard_by: settler world_soul
+    start_time: 5.042
+    text: Hello, I'm Peach Tea.
+    thread: main
+    type: chat
+- attention_mask:
+    time: 2.5
+    value: speech contact sight
 - sprite:
     back: '....................
 
@@ -447,37 +460,136 @@ player_check_in_4:
 - event:
     duration: 0.1621
     start_time: 1.2099
+- outcome:
+    progress: complete
+    value: 'World 1.37 s: the player waits for the settler to finish talking.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I wait for them to finish talking."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:34:29.246734+00:00'
+    saved_at: '2026-12-30T03:35:54.430063+00:00'
     time: 1.3719999999999999
+- event_state:
+    time: 1.3719999999999999
+    value: complete
 - object:
     type: event
 - description:
     time: 1.2099
     value: 'player''s check-in 4: player takes in the surroundings and may act.'
-- event_state:
-    time: 1.2099
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_5:
+- event:
+    duration: 3.67
+    start_time: 1.3719999999999999
+- outcome:
+    progress: complete
+    value: 'World 5.04 s: the settler done speaking, the player grins at them, holds
+      out the free hand and introduces themselves.'
+- pending_resolution:
+    answers: '["I grin at them, extend a hand and introduce myself, saying, \"Hello,
+      I''m Peach Tea.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:01.917463+00:00'
+    time: 5.042
+- event_state:
+    time: 5.042
+    value: complete
+- object:
+    type: event
+- description:
+    time: 2.5
+    value: 'player''s check-in 5: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_6:
+- event:
+    duration: 0.2409
+    start_time: 5.2548
+- outcome:
+    progress: complete
+    value: The player keeps their hand held out.
+- pending_resolution:
+    answers: '["I keep my hand held out."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:32.955970+00:00'
+    time: 5.4957
+- event_state:
+    time: 5.4957
+    value: complete
+- object:
+    type: event
+- description:
+    time: 5.2547999999999995
+    value: 'player''s check-in 6: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_7:
+- event:
+    duration: 0.95
+    start_time: 5.4957
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:55.065855+00:00'
+    time: 6.4457
+- object:
+    type: event
+- description:
+    time: 5.7099
+    value: 'player''s check-in 7: player takes in the surroundings and may act.'
+- event_state:
+    time: 5.7099
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_offers_a_hand:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler took the player's hand.
+- event:
+    duration: 5.0
+    start_time: 5.042
+- event_state:
+    time: 6.229900000000001
+    value: interrupted
+- description:
+    time: 5.042
+    value: The player grins at the settler and holds out their free hand to them,
+      the bread still in the other.
 player_waves:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 2.5 s: the player lowers the hand they waved with.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:35:58.196479+00:00'
+    time: 2.5
 - event:
     duration: 1.5
     start_time: 1.0
+- event_state:
+    time: 2.5
+    value: complete
 - description:
     time: 1.0
     value: The player, just out of the doorway with the slice of dark bread in one
       hand, smiles at the settler and waves with the other.
-- event_state:
-    time: 1.0
-    value: planned
 - involved_entity: player
 settler:
 - object:
@@ -485,6 +597,19 @@ settler:
 - played_by:
     time: 0.0
     value: model
+- position:
+    time: 6.2299
+    x: 1.296
+    y: -11.16
+    z: 1.0
+- speech:
+    duration: 5.1111
+    heard_by: player world_soul
+    start_time: 5.2548
+    text: Peach Tea! Oh, that is delicious. I haven't got a name yet, and now I'm
+      horribly jealous.
+    thread: main
+    type: chat
 - facing:
     time: 1.2099
     x: 0.38
@@ -496,6 +621,11 @@ settler:
     text: Somebody! Out of a doorway, no less. What an entrance! Hello!
     thread: main
     type: chat
+- velocity:
+    time: 6.2299
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
@@ -743,17 +873,29 @@ settler:
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- position:
-    x: 0.0
-    y: -8.0
-    z: 1.0
-- velocity:
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
+settler_bows:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 3.71 s: the settler straightens up and sets off.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:36:49.499817+00:00'
+    time: 3.7099
+- event:
+    duration: 1.2
+    start_time: 2.5099
+- event_state:
+    time: 3.7099
+    value: complete
+- description:
+    time: 2.5099
+    value: The settler ends the wave in a deep, formal bow, one hand on their chest.
 settler_check_in_1:
 - event_state:
     time: 0.0
@@ -822,19 +964,132 @@ settler_check_in_3:
     instead_of: 1.2122
     wake: true
     why: player_arrives_in_shore ended
+settler_check_in_4:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2304
+    start_time: 2.5099
+- outcome:
+    progress: complete
+    value: The settler will straighten out of the bow and walk over to about 1.5 m
+      from the player, looking at the bread, then up at the doorway.
+- pending_resolution:
+    answers: '["I straighten up out of the bow and walk toward the player at an easy
+      pace, stopping about 1.5 m in front of them. On the way my eyes go to the bread
+      in their hand, then up to the doorway behind them."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:36:38.143535+00:00'
+    time: 2.7403
+- event_state:
+    time: 2.7403
+    value: complete
+- object:
+    type: event
+- description:
+    time: 2.5099
+    value: 'settler''s check-in 4: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_waves_back ended
+settler_check_in_5:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2128
+    start_time: 5.042
+- outcome:
+    progress: complete
+    value: 'World 5.25 s: still walking, the settler answers, on their way to take
+      the player''s held-out hand in both of theirs.'
+- event_state:
+    time: 5.2547999999999995
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep walking until I am within arm''s reach of Peach Tea, then take
+      their held-out hand in both of mine and shake it warmly. \"Peach Tea! Oh, that
+      is delicious. I haven''t got a name yet, and now I''m horribly jealous.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:12.008517+00:00'
+    time: 5.2547999999999995
+- description:
+    time: 5.042
+    value: 'settler''s check-in 5: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_takes_the_hand:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 6.23 s: the settler stands within arm''s reach of the player, shaking
+      their hand in both of theirs.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:50.473468+00:00'
+    time: 6.229900000000001
+- event:
+    duration: 0.52
+    start_time: 5.7099
+- event_state:
+    time: 6.229900000000001
+    value: complete
+- description:
+    time: 5.7099
+    value: The settler walks up within arm's reach of the player and takes their held-out
+      hand in both of theirs, shaking it warmly.
+settler_walks_over:
+- object:
+    type: event
+- outcome:
+    progress: partial
+    value: 'World 5.71 s: about 1.5 m from the player, the settler doesn''t stop as
+      they had meant to but walks on to take the held-out hand.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:37:37.238625+00:00'
+    time: 5.7099
+- event:
+    duration: 2.0
+    start_time: 3.7099
+- event_state:
+    time: 5.7099
+    value: interrupted
+- description:
+    time: 3.7099
+    value: The settler walks toward the player at an easy pace, looking at the bread
+      in their hand, then up at the doorway behind them.
+- involved_entity: settler
 settler_waves_back:
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'World 2.51 s: the wave ends, and the settler goes over into the bow.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:36:19.399946+00:00'
+    time: 2.5099
 - event:
     duration: 1.3
     start_time: 1.2099
+- event_state:
+    time: 2.5099
+    value: complete
 - description:
     time: 1.2099
     value: The settler turns to face the player, throws one arm up high and waves
       back in a great wide sweep.
-- event_state:
-    time: 1.2099
-    value: planned
 - involved_entity: settler
 shore:
 - object:
@@ -1075,16 +1330,26 @@ shore_site:
     value: 9.81
     verification: assumed
 simulation_clock:
+- world_clock: 5.2547999999999995
+- world_clock: 2.5099
+- world_clock: 5.042
 - world_clock: 1.3719999999999999
+- world_clock: 2.7403
+- world_clock: 6.4457
+- world_clock: 5.4957
 - world_clock: 1.1698
+- world_clock: 3.7099
+- world_clock: 5.7099
 - world_clock: 1.0
 - world_clock: 0.0
 - world_clock: 1.2099
-- turn_state:
-    time: 1.3719999999999999
-    value: '{"through": 32, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+- world_clock: 2.5
+- world_clock: 6.229900000000001
 - random_seed: 20261228
+- turn_state:
+    time: 6.4457
+    value: '{"through": 61, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -1096,6 +1361,19 @@ world_soul:
 
       About four metres ahead of you stands the settler.'
     time: 1.0
+- narration:
+    text: 'You wait. The settler ends their wave in a deep, formal bow, one hand on
+      their chest, then straightens and comes toward you at an easy pace. Their eyes
+      go to the bread in your hand, then up to the doorway behind you.
+
+
+      You grin and hold out your free hand. "Hello, I''m Peach Tea."
+
+
+      They walk right up, take your hand in both of theirs and shake it warmly. "Peach
+      Tea! Oh, that is delicious. I haven''t got a name yet, and now I''m horribly
+      jealous."'
+    time: 6.4457
 - narration:
     text: 'You smile and wave with your free hand as you step out of the door.
 

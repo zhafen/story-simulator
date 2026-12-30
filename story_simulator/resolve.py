@@ -142,6 +142,9 @@ class NeedsExternalInput(Exception):
     thread it into the JSON handed back to the client), but stored here
     rather than dropped so that's a small addition later, not a rewrite.
 
+    `turn` is the (alias, `TurnReplay`) it pauses, set on its way out of the
+    event loop (`workflow_graph.process_event`) for the resume to start from.
+
     Components
     ----------
     - how: How does a deep call pause the turn?
@@ -154,6 +157,7 @@ class NeedsExternalInput(Exception):
         self.responder = responder
         self.is_checkpoint = is_checkpoint
         self.origin = origin
+        self.turn: tuple[str, TurnReplay] | None = None
 
 
 def _frame_for_responder(request: JudgmentRequest, responder: str) -> str:

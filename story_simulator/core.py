@@ -56,7 +56,7 @@ from story_simulator.config import (
 )
 from story_simulator.world_viewer_refresh import ViewerRefreshingSessions
 from story_simulator import character, debug_log, physics
-from story_simulator.debug_log import Span, TimedRegistrar, timed
+from story_simulator.debug_log import TimedRegistrar, timed
 from story_simulator.resolve import JudgmentRequest, NeedsExternalInput, TurnReplay
 
 # save_dir's two export subdirectories, each holding one EC yaml file per
@@ -1005,8 +1005,9 @@ async def plan_events(alias: str, replay: TurnReplay, session) -> str:
 async def process_event(
     registrar: Registrar, alias: str, replay: TurnReplay, session, scheduled: list[dict] | None = None
 ) -> tuple[str, str]:
-    """Process event box: Advance clock -> Resolve event -> Plan events ->
-    Create/time check-ins, then back to Pop event.
+    """Process event box: Advance clock -> Choose -> Resolve event -> Plan events ->
+    Create/time check-ins, then back to Pop event. The steps, and what leads
+    from one to the next, are the graph `workflow_graph.TURN`; this runs it.
 
     Advance clock is the one exception to "resolve_event/plan_events
     persist everything themselves": `end_time` itself is written here,
@@ -1047,57 +1048,12 @@ async def process_event(
     - how: How is one event handled end to end?
     - how_parent: story_simulator.core._run_event_loop
     """
-    end_time = advance_clock(registrar, alias)
-    Span.current().note(world_time=end_time)
-    # A resumed turn already set the clock when it began.
-    if _next_time_stamp(registrar) != end_time:
-        _update_and_export(registrar, yaml.safe_dump({WORLD_CLOCK_ALIAS: [{"world_clock": {"value": end_time}}]}), time=end_time)
-    choice = None
-    if m := _CHECK_IN_ALIAS.match(alias):
-        choice = await character.choose(
-            registrar, session, m["who"], alias, end_time, replay,
-            write=lambda text: _update_and_export(registrar, text, time=_next_time_stamp(registrar)),
-        )
-    if choice in (character.CARRIES_ON, character.CAPPED):
-        # Nothing new reached this god (or only god speech past the cap): no resolve,
-        # no plan, no next check-in on its account.
-        why = (
-            f"woken only by other gods' speech after {character.MAX_GOD_WAKES_PER_ADVANCE} such "
-            "wakes since the last player check-in (the cap), so no model call"
-            if choice == character.CAPPED else "nothing new reached them"
-        )
-        _update_and_export(registrar, yaml.safe_dump({alias: [
-            {"event_state": {"value": "complete"}},
-            {"outcome": {"value": f"{m['who']} carries on; {why}."}},
-        ]}, sort_keys=False), time=_next_time_stamp(registrar))
-        resolve_narration, plan_narration = choice, ""
-        requests: dict[str, float | None] = {}
-        own: dict[str, float | None] = {}
-    else:
-        if event_responder() == "keyed_subagent":
-            flush_writes(registrar)  # its tools read the registry
-        resolve_narration = await resolve_event(alias, replay, end_time, session, choice)
-        plan_narration = await plan_events(alias, replay, session)
-        requests = continue_requests(plan_narration)
-        # A chooser may keep only itself polling, and plan's timing for it wins.
-        own = {w: d for w, d in continue_requests(choice or "").items() if m and w == m["who"]}
-        for who, delay in own.items():
-            requests.setdefault(who, delay)
-    flush_writes(registrar)
-    # Asked for (the chooser's own line, or a long action's end): the model is called there.
-    out = character.sitting_out(registrar)
-    created = [
-        schedule_next_check_in(
-            registrar, who, end_time, duration=delay, wake=who in own or delay is not None, arrival=delay is not None,
-        )
-        for who, delay in requests.items()
-        if registrar.get_entity_id(who) is not None and who not in out
-    ]
-    timed = schedule_untimed_check_ins(registrar, end_time)
-    news = schedule_news_check_ins(registrar, session, end_time, current=alias)
+    from story_simulator import workflow_graph  # it builds on this module
+
+    end = await workflow_graph.TURN.ainvoke({"alias": alias, "replay": replay}, context=workflow_graph.Run(registrar, session))
     if scheduled is not None:
-        scheduled.extend(check_in_timing(registrar, a) for a in [*created, *timed, *news])
-    return resolve_narration, plan_narration
+        scheduled.extend(check_in_timing(registrar, a) for a in end["created"])
+    return end["resolve_narration"], end["plan_narration"]
 
 
 # Which pause a NeedsExternalInput is, from its request's origin.
@@ -1113,8 +1069,9 @@ async def _run_event_loop(
     scheduled: list[dict] | None = None,
     stop_before=None,
 ) -> tuple[str | None, TurnReplay | None, str, str | None, bool, str | None]:
-    """The Event-driven simulation subgraph itself: Pop event -> Valid? ->
-    Process event, looping until it pauses or the queue empties.
+    """The event-driven simulation itself: Pop event -> Valid? ->
+    Process event, looping until it pauses or the queue empties. The steps
+    are the graph `workflow_graph.EVENT_LOOP`; this enters it and says how it ended.
 
     Process event itself advances the clock first, then asks two
     separate responder calls -- resolve, then plan. Loops until either a
@@ -1133,18 +1090,10 @@ async def _run_event_loop(
 
     `resume_alias`/`replay` re-enter the loop for a specific turn already
     in progress (what `advance_simulation` is resuming, decoded from its
-    `resume_token`) instead of popping fresh -- `replay`'s answers-so-far
-    mean everything up to the newest still-unanswered judgment call
-    replays from cache, and if that call now completes, execution falls
-    straight through into the ordinary loop below for whatever's next,
-    rather than returning immediately. There's a single `process_event`
-    call site, not one per branch: `alias` starts as `resume_alias`
-    (possibly None) and the loop only pops/validates a fresh one when
-    `alias` is still None, so a resumed turn skips straight to processing
-    while a fresh one falls through the same two checks first --
-    deliberately, so `pop_event`/`is_event_valid` read as happening
-    *before* `process_event` in this function's own source order too, not
-    just at runtime for the common case.
+    `resume_token`) at Process event, instead of popping fresh: `replay`'s
+    answers-so-far mean everything up to the newest still-unanswered
+    judgment call replays from cache, and if that call now completes, the
+    graph goes on to whatever's next rather than returning immediately.
 
     Returns (alias, replay, prompt, responder, is_checkpoint): `alias`/
     `replay`/`responder` are None only when the queue is empty (nothing
@@ -1177,42 +1126,20 @@ async def _run_event_loop(
           Create/time check-ins, in that order.
         caption: Drawn from the diagram in docs/architecture.md by scripts/render_mermaid.sh.
     """
-    if resume_alias is not None:
-        assert replay is not None
+    from story_simulator import workflow_graph  # it builds on this module
 
     # Computed once per call (fresh or resumed), not per event/TurnReplay --
     # applies to the whole advance_simulation invocation, not any one event.
     deadline = time.monotonic() + keyed_subagent_time_budget_seconds()
     if replay is not None:
         replay.deadline = deadline
-
-    alias = resume_alias
-    while True:
-        if alias is None:
-            with Span("step", "pop_event") as span:
-                alias = pop_event(registrar)
-                if alias in _held_rows(registrar, "event"):
-                    flush_writes(registrar)  # its own rows are read next
-                span.note(event=alias)
-            if alias is not None and drop_sat_out_check_ins(registrar, alias):
-                alias = None
-                continue
-            if stop_before is not None and stop_before(alias):
-                reached = f"Condition reached; next event {alias} not started." if alias else "Condition reached."
-                return alias, None, reached, None, False, "reached"
-            if alias is None:
-                return None, None, "Nothing scheduled.", None, False, None
-            if not is_event_valid(registrar, alias):
-                alias = None
-                continue
-            replay = TurnReplay(answers=[], deadline=deadline)
-        try:
-            await process_event(registrar, alias, replay, session, scheduled)
-        except NeedsExternalInput as e:
-            return alias, replay, e.prompt, e.responder, e.is_checkpoint, _STEP_BY_ORIGIN.get(e.origin)
-        # No exception: both resolve and plan answered fully -- reset alias
-        # to force a fresh pop next iteration.
-        alias = None
+    start = {"alias": resume_alias, "replay": replay, "next": "fresh" if resume_alias is None else "resumed"}
+    run = workflow_graph.Run(registrar, session, scheduled, stop_before, deadline)
+    try:
+        end = await workflow_graph.EVENT_LOOP.ainvoke(start, context=run)
+    except NeedsExternalInput as pause:
+        return *pause.turn, pause.prompt, pause.responder, pause.is_checkpoint, _STEP_BY_ORIGIN.get(pause.origin)
+    return end["alias"], None, end["prompt"], None, False, end["step"]
 
 
 @timed("step")

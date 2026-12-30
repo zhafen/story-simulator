@@ -67,7 +67,12 @@ _OWN_PLUMBING = {"debug_log.py", "live_status.py"}
 
 
 def _frames(thread_id: int, loop) -> list:
-    """The frames `thread_id` is in, outermost first, with the coroutines it is waiting on if it is.
+    """The frames `thread_id` is in, outermost first, with the coroutines that wait for the innermost.
+
+    The workflow's graph runs each step as a task of its own, so the
+    stack alone doesn't show the coroutines around it. They go where the
+    event loop took over, oldest task first: a task is always made by
+    the one that waits for it.
 
     Components
     ----------
@@ -78,13 +83,29 @@ def _frames(thread_id: int, loop) -> list:
         out.append(frame)
         frame = frame.f_back
     out.reverse()
-    if out and loop is not None and out[-1].f_code.co_name == "select":  # nothing runs: the event loop waits for something
-        for task in asyncio.all_tasks(loop):
-            step = task.get_coro()
-            while (inner := getattr(step, "cr_frame", None)) is not None:
-                out.append(inner)
-                step = step.cr_await
-    return out
+    at = next((i for i, f in enumerate(out, 1) if f.f_code.co_name == "_run_once"), None)
+    if at is None or loop is None:
+        return out
+    waiting = []
+    for task in sorted(asyncio.all_tasks(loop), key=_made):
+        step = task.get_coro()
+        while (inner := getattr(step, "cr_frame", None)) is not None:
+            if inner not in out:
+                waiting.append(inner)
+            step = step.cr_await
+    return out[:at] + waiting + out[at:]
+
+
+def _made(task: asyncio.Task) -> int:
+    """When `task` was made, as asyncio numbers them in their names.
+
+    Components
+    ----------
+    - how: How is the outer of two waiting tasks told?
+    - how_parent: story_simulator.live_status._frames
+    """
+    number = task.get_name().rpartition("-")[2]
+    return int(number) if number.isdigit() else 0
 
 
 def _named(frame) -> dict | None:

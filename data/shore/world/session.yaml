@@ -17,25 +17,44 @@ anhes_ring:
     x: 4.8
     y: -10.4
     z: 0.0
-dark_bread_slice:
+dark_bread_other_half:
 - object:
     type: food
 - description:
-    time: 0.0
-    value: A slice of dark bread from the gods' table, given by Dolris to the player
-      for the settler.
+    time: 96.733
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The settler is holding it out to the player.
 - mass:
-    time: 0.0
-    value: 0.04
+    time: 96.733
+    value: 0.02
 - dimensions:
-    time: 0.0
-    x: 0.12
+    time: 96.733
+    x: 0.06
+    y: 0.1
+    z: 0.015
+- equipment:
+    distance: 0.6
+    equipped_to: settler
+    time: 96.733
+dark_bread_slice:
+- description:
+    time: 96.733
+    value: Half a slice of dark bread from the gods' table, torn across the middle.
+      The settler's half.
+- object:
+    type: food
+- mass:
+    time: 96.733
+    value: 0.02
+- dimensions:
+    time: 96.733
+    x: 0.06
     y: 0.1
     z: 0.015
 - equipment:
     distance: 0.5
-    equipped_to: player
-    time: 0.0
+    equipped_to: settler
+    time: 94.8
 dolris_stone:
 - object:
     type: shrine
@@ -144,6 +163,14 @@ player:
       why don't you think about like one or two, maybe even three, come up with that
       you think you might be interested in? I'll toss mine into the mix, and then
       you can decide.
+    thread: main
+    type: chat
+- speech:
+    duration: 8.2222
+    heard_by: settler world_soul
+    start_time: 86.0107
+    text: Clearly, you're more interested in the bread than actually me, though, which
+      is perfectly fine. That's exactly what I want. Here you are. Here's your bread.
     thread: main
     type: chat
 - speech:
@@ -406,6 +433,19 @@ player:
 - character_energy:
     binding: 1500.0
     store: 600.0
+player_acts_20:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 86.0107
+- description:
+    time: 86.0107
+    value: The player facepalms with their free hand, then holds out the slice of
+      dark bread to the settler.
+- event_state:
+    time: 86.01070000000001
+    value: complete
 player_arrives_in_shore:
 - event_state:
     time: 1.0
@@ -682,19 +722,22 @@ player_check_in_19:
 - event:
     duration: 0.1789
     start_time: 78.40480000000001
+- outcome:
+    progress: complete
+    value: 'World 78.5837 s: the player lets the settler finish.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["I let them finish."]'
     is_checkpoint: false
-    saved_at: '2026-12-30T03:51:54.978943+00:00'
+    saved_at: '2026-12-30T03:52:24.082630+00:00'
     time: 78.58370000000001
+- event_state:
+    time: 78.58370000000001
+    value: complete
 - object:
     type: event
 - description:
     time: 78.40480000000001
     value: 'player''s check-in 19: player takes in the surroundings and may act.'
-- event_state:
-    time: 78.40480000000001
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -725,6 +768,55 @@ player_check_in_2:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_20:
+- event:
+    duration: 7.427
+    start_time: 78.58370000000001
+- outcome:
+    progress: complete
+    value: 'World 86.0107 s: the player answers. I facepalm with my free hand, then
+      hold out the bread to them, saying,'
+- pending_resolution:
+    answers: '["I facepalm with my free hand, then hold out the bread to them, saying,
+      \"Clearly, you''re more interested in the bread than actually me, though, which
+      is perfectly fine. That''s exactly what I want. Here you are. Here''s your bread.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:52:32.552547+00:00'
+    time: 86.01070000000001
+- event_state:
+    time: 86.01070000000001
+    value: complete
+- object:
+    type: event
+- description:
+    time: 78.58370000000001
+    value: 'player''s check-in 20: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_21:
+- event:
+    duration: 0.2304
+    start_time: 96.733
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:53:14.575762+00:00'
+    time: 96.96340000000001
+- object:
+    type: event
+- description:
+    time: 96.9578
+    value: 'player''s check-in 21: player takes in the surroundings and may act.'
+- event_state:
+    time: 96.9578
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_3:
 - event:
     duration: 0.1698
@@ -999,6 +1091,13 @@ settler:
     text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
       cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
       links!
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    heard_by: player world_soul
+    start_time: 96.733
+    text: Slander! I can adore you both. Half each, so nobody's jealous.
     thread: main
     type: chat
 - speech:
@@ -1537,6 +1636,67 @@ settler_check_in_15:
 - check_in_attention:
     arrival: true
     wake: true
+settler_check_in_16:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2152
+    start_time: 86.01070000000001
+- outcome:
+    progress: complete
+    value: The settler will take the bread once the player has said their piece, tear
+      it in two and offer half back.
+- event_state:
+    time: 86.22590000000001
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take the slice from Peach Tea in both hands, lift it up level with
+      my eyes, then tear it across the middle and hold one half back out to them.
+      \"Slander! I can adore you both. Half each, so nobody''s jealous.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:52:46.237533+00:00'
+    time: 86.22590000000001
+- description:
+    time: 86.01070000000001
+    value: 'settler''s check-in 16: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_17:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2248
+    start_time: 96.733
+- outcome:
+    progress: complete
+    value: 'World 96.9578 s: settler only waits, in their own words: I wait, one arm
+      stretched out with Peach Tea''s half of the bread on my open palm, my own half
+      held close to my chest in the other hand. My eyes stay on Peach Tea.'
+- event_state:
+    time: 96.9578
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I wait, one arm stretched out with Peach Tea''s half of the bread
+      on my open palm, my own half held close to my chest in the other hand. My eyes
+      stay on Peach Tea."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:53:10.789699+00:00'
+    time: 96.9578
+- description:
+    time: 96.733
+    value: 'settler''s check-in 17: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_shares_the_bread ended
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -1845,6 +2005,18 @@ settler_offers_a_hand:
 - event_state:
     time: 69.2715
     value: complete
+settler_offers_half:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 96.733
+- description:
+    time: 96.733
+    value: The settler holds one half of the bread back out to the player.
+- event_state:
+    time: 96.733
+    value: complete
 settler_rises:
 - object:
     type: event
@@ -1911,6 +2083,30 @@ settler_shakes_hand:
     time: 6.2299
     value: The settler shakes the player's hand warmly in both of theirs; the player
       leaves it there until they are done.
+settler_shares_the_bread:
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'World 96.73 s: the slice is torn in two halves, both in the settler''s
+      hands; they hold one back out to the player.'
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T03:52:59.542434+00:00'
+    time: 96.733
+- event:
+    duration: 2.5
+    start_time: 94.233
+- event_state:
+    time: 96.733
+    value: complete
+- description:
+    time: 94.233
+    value: The settler takes the slice from the player in both hands, lifts it up
+      level with their eyes and tears it across the middle.
+- involved_entity: settler
+- involved_entity: dark_bread_slice
 settler_sketches_the_clothes:
 - object:
     type: event
@@ -2291,6 +2487,7 @@ shore_site:
     verification: assumed
 simulation_clock:
 - world_clock: 78.58370000000001
+- world_clock: 96.9578
 - world_clock: 11.2082
 - world_clock: 75.3706
 - world_clock: 5.2547999999999995
@@ -2299,6 +2496,7 @@ simulation_clock:
 - world_clock: 67.27149999999999
 - world_clock: 49.48859999999999
 - world_clock: 10.415700000000001
+- world_clock: 96.733
 - world_clock: 1.3719999999999999
 - world_clock: 73.47670000000001
 - world_clock: 2.7403
@@ -2308,6 +2506,7 @@ simulation_clock:
 - world_clock: 1.1698
 - world_clock: 71.4603
 - world_clock: 3.7099
+- world_clock: 86.22590000000001
 - world_clock: 17.7527
 - world_clock: 73.31660000000001
 - world_clock: 5.7099
@@ -2320,6 +2519,7 @@ simulation_clock:
 - world_clock: 69.4603
 - world_clock: 13.580000000000002
 - world_clock: 71.63770000000001
+- world_clock: 86.01070000000001
 - world_clock: 0.0
 - world_clock: 59.3852
 - world_clock: 1.2099
@@ -2330,13 +2530,14 @@ simulation_clock:
 - world_clock: 10.608200000000002
 - world_clock: 73.13770000000001
 - world_clock: 6.229900000000001
+- world_clock: 96.96340000000001
 - world_clock: 78.40480000000001
 - world_clock: 59.211
-- turn_state:
-    time: 78.58370000000001
-    value: '{"through": 155, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - random_seed: 20261228
+- turn_state:
+    time: 96.96340000000001
+    value: '{"through": 172, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 world_soul:
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
@@ -2388,6 +2589,18 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
+- narration:
+    text: 'You facepalm, then hold out the slice. "Clearly, you''re more interested
+      in the bread than actually me, though, which is perfectly fine. That''s exactly
+      what I want. Here you are. Here''s your bread."
+
+
+      Montague takes it in both hands, lifts it up level with their eyes, then tears
+      it across the middle and holds one half back out to you.
+
+
+      "Slander! I can adore you both. Half each, so nobody''s jealous."'
+    time: 96.9634
 - narration:
     text: '"All right. Well, I have a name in mind, suggested to me by someone precious
       to me. But I also want you to think about some possible names of yourself. So

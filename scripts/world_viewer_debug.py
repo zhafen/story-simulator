@@ -69,10 +69,29 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
     # Who was given a check-in at an event's time, only where this tab already lists its timing.
     listed = {r[0] for s in shown for r in s.get("kept", []) if r[1] == "event"}
     planned = scheduled(history, listed, index)
+    hide_whispers(shown, history)
     for s in shown:
         if s["t"] is not None and s["path"] and (coming := planned.get(round(s["t"], 4))):
             s["next"] = coming
     return {"steps": shown, "total": len(steps), "since": min(r["start"] for r in records), "summary": summary(nodes)}
+
+
+def hide_whispers(steps: list[dict], history: dict[str, list[dict]]) -> None:
+    """Leave out of every ``why`` that somebody spoke, if they ever whispered where the player couldn't hear.
+
+    The log doesn't say which line woke a character, so all of such a speaker's count.
+
+    Components
+    ----------
+    - how: How does the page not give away that a private word was said?
+    - how_parent: scripts.world_viewer_debug.debug_view
+    """
+    speech = ((who, row["speech"]) for who, rows in history.items() for row in rows if isinstance(row.get("speech"), dict))
+    secret = {f"{who} said something" for who, line in speech
+              if line.get("type") == "whisper" and who != "player" and "player" not in str(line.get("heard_by")).split()}
+    for step in (p for s in steps for p in s["path"] or []):
+        if "why" in step:
+            step["why"] = "; ".join(dict.fromkeys("something new" if w in secret else w for w in step["why"].split("; ")))
 
 
 def seconds(node: dict) -> float:

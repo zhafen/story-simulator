@@ -26,7 +26,7 @@ from story_simulator.workflow_graph import graph
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 from build_world_viewer import write_viewer  # noqa: E402
-from world_viewer_debug import debug_view, event_path, events, nest  # noqa: E402
+from world_viewer_debug import debug_view, event_path, events, hide_whispers, nest  # noqa: E402
 
 
 def by_name(save: Path) -> dict[str, dict]:
@@ -347,3 +347,12 @@ class TestWorkflowTab:
         index = {id(made["anhes_check_in_2"][0]): 0}
         assert debug_view(tmp_path, made, index)["steps"][0]["next"] == [["anhes_check_in_2", 4.2]]
         assert "next" not in debug_view(tmp_path, made, {})["steps"][0]
+
+    def test_a_whisper_the_player_missed_is_not_hinted_at(self):
+        """The reason somebody was asked doesn't name a speaker with a private whisper; what the player could hear stays."""
+        steps = [{"path": [{"why": "wake; owzek said something; dolris said something"}]}, {"path": []}]
+        hide_whispers(steps, {
+            "owzek": [{"speech": {"type": "whisper", "heard_by": "anhes", "text": "hush"}}],
+            "dolris": [{"speech": {"type": "whisper", "heard_by": "player", "text": "psst"}}],
+        })
+        assert steps[0]["path"][0]["why"] == "wake; something new; dolris said something"

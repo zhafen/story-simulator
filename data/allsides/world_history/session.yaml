@@ -6664,16 +6664,16 @@ anhes_check_in_184:
     start_time: 913.4012
 - outcome:
     progress: complete
-    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
-      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
-      looking for." Everyone nearby gets it at once.'
-- outcome:
-    progress: complete
     value: 'World 915.9012 s: anhes only waits, in their own words: I rest my hands
       on the table and look round at the others, then answer plainly. Says in the
       main thread (proximity text chat, 20 m): "Home is where the threads hold. Bring
       back whatever you like from up there — I''ll want to see what ties it to the
       place." Everyone nearby gets it at once.'
+- outcome:
+    progress: complete
+    value: 'World 933.7085 s: Anhes meets the player''s eyes and nods. Says in the
+      main thread (proximity text chat, 20 m): "Homes. That''s a good thing to go
+      looking for." Everyone nearby gets it at once.'
 - event_state:
     time: 913.4012
     value: planned
@@ -13140,6 +13140,13 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 3.1111
+    heard_by: player owzek anhes dolris instes
+    start_time: 948.7236
+    text: Fair. I got ahead of you there. Go on, I'm listening.
+    thread: main
+    type: chat
+- speech:
     duration: 8.8889
     heard_by: player owzek anhes dolris instes
     start_time: 785.5149
@@ -16204,9 +16211,18 @@ dolris_check_in_133:
     value: 'World 924.3861 s: dolris only waits, in their own words: I set the small
       balance down flat on the table beside me, the pans settling level, and wait
       for my last words to finish.'
+- outcome:
+    progress: complete
+    value: 'World 948.7236 s: Dolris lifts both hands off the table, palms up, then
+      folds them again and keeps her eyes on the player. Says in the main thread (proximity
+      text chat, 20 m): "Fair. I got ahead of you there. Go on, I''m listening." Everyone
+      nearby gets it at once.'
 - event_state:
     time: 923.3861
     value: planned
+- event_state:
+    time: 924.3861
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -16227,11 +16243,11 @@ dolris_check_in_133:
     time: 948.5148999999999
     value: 'dolris''s check-in 133: dolris takes in the surroundings and may act.'
 - event_state:
-    time: 924.3861
-    value: complete
-- event_state:
     time: 948.5148999999999
     value: planned
+- event_state:
+    time: 948.7236
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -34889,6 +34905,11 @@ instes_check_in_191:
       tail of my own line before adding anything.\n\ncontinue: instes in 6.9 s"]'
     is_checkpoint: false
     time: 922.3296
+- pending_resolution:
+    answers: '["I nod once, fold my hands on the table, and keep my eyes on the player,
+      waiting for them to go on."]'
+    is_checkpoint: false
+    time: 948.7446
 - description:
     time: 918.3296
     value: 'instes''s check-in 191: instes takes in the surroundings and may act.'
@@ -64515,6 +64536,7 @@ simulation_clock:
 - world_clock: 785.7120999999999
 - world_clock: 918.5312
 - world_clock: 923.3874000000001
+- world_clock: 948.7446
 - world_clock: 878.9475
 - world_clock: 722.7843
 - world_clock: 722.7847

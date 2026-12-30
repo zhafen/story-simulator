@@ -232,6 +232,13 @@ player:
 - speech:
     duration: 1.3333
     heard_by: settler world_soul
+    start_time: 338.864
+    text: You look great, Montague.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    heard_by: settler world_soul
     start_time: 196.1965
     text: Okay, here we go then.
     thread: main
@@ -1184,18 +1191,43 @@ player_check_in_30:
 - event:
     duration: 0.1972
     start_time: 338.6667
+- outcome:
+    progress: complete
+    value: 'World 338.864 s: the player answers.'
 - pending_resolution:
-    answers: '[]'
+    answers: '["\"You look great, Montague.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T04:54:30.039869+00:00'
+    saved_at: '2026-12-30T04:55:47.553691+00:00'
     time: 338.8639
+- event_state:
+    time: 338.8639
+    value: complete
 - object:
     type: event
 - description:
     time: 324.6928
     value: 'player''s check-in 30: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_31:
+- event:
+    duration: 0.2377
+    start_time: 345.55510000000004
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:56:20.307878+00:00'
+    time: 345.79280000000006
+- object:
+    type: event
+- description:
+    time: 340.44419999999997
+    value: 'player''s check-in 31: player takes in the surroundings and may act.'
 - event_state:
-    time: 324.6928
+    time: 340.44419999999997
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -1552,6 +1584,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    heard_by: player world_soul
+    start_time: 340.444
+    text: Great! I shall never take it off. And you, Peach Tea, what would you wear,
+      if you could have anything?
+    thread: main
+    type: chat
+- speech:
     duration: 1.3333
     heard_by: player world_soul
     start_time: 78.4274
@@ -1868,12 +1908,22 @@ settler:
       .........kkkkk......
 
       '
+- velocity:
+    time: 343.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - picture:
     back: 1040 60 1480 920
     faces: right
     file: docs/images/characters/base.png
     front: 60 60 500 920
     side: 550 60 985 920
+- position:
+    time: 343.2
+    x: 5.1
+    y: -11.2
+    z: 1.0
 - speech:
     duration: 4.0
     heard_by: player world_soul
@@ -1882,17 +1932,7 @@ settler:
       address Anhes?
     thread: main
     type: chat
-- velocity:
-    time: 331.5
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - mass: 75.0
-- position:
-    time: 331.5
-    x: 4.8
-    y: -12.4
-    z: 1.0
 - speech:
     duration: 2.8889
     heard_by: player world_soul
@@ -2432,6 +2472,38 @@ settler_check_in_22:
 - check_in_attention:
     wake: true
     why: settler_dresses ended
+settler_check_in_23:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2469
+    start_time: 340.1973
+- outcome:
+    progress: complete
+    value: 'World 340.4 s: the settler glows at the compliment, steps up to the player
+      and offers a hand to help them up.'
+- event_state:
+    time: 340.44419999999997
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I press my outstretched hand to my waistcoat, over the heart, and
+      stand a full inch taller. I run both thumbs down the velvet lapels, then hold
+      out my hand to the player to help them up from the ground. \"Great! I shall
+      never take it off. And you, Peach Tea, what would you wear, if you could have
+      anything?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T04:55:58.335724+00:00'
+    time: 340.44419999999997
+- description:
+    time: 338.8639
+    value: 'settler''s check-in 23: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_3:
 - check_in_attention:
     chose: true
@@ -2801,6 +2873,20 @@ settler_offers_a_hand:
     value: The settler offers the player their hand again, wrist arched as if gloved.
 - event_state:
     time: 69.2715
+    value: complete
+settler_offers_a_hand_up:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 340.444
+- description:
+    time: 340.444
+    value: The settler presses their outstretched hand to their waistcoat, over the
+      heart, and stands a full inch taller. They run both thumbs down the velvet lapels,
+      step up to the player and hold out a hand to help them up from the ground.
+- event_state:
+    time: 340.44419999999997
     value: complete
 settler_offers_half:
 - object:
@@ -3420,8 +3506,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 338.8639
-    value: '{"through": 324, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 345.79280000000006
+    value: '{"through": 332, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 69.2715
 - world_clock: 144.5
@@ -3442,6 +3528,7 @@ simulation_clock:
 - world_clock: 225.6284
 - world_clock: 2.5099
 - world_clock: 5.042
+- world_clock: 345.79280000000006
 - world_clock: 208.7506
 - world_clock: 40.980599999999995
 - world_clock: 69.4603
@@ -3487,6 +3574,7 @@ simulation_clock:
 - world_clock: 49.6543
 - world_clock: 6.229900000000001
 - world_clock: 324.5
+- world_clock: 340.44419999999997
 - world_clock: 59.211
 - random_seed: 20261228
 velvet_tailcoat:
@@ -3776,6 +3864,18 @@ world_soul:
       "Thread! Gold thread! Then this ring must be his. Peach Tea, how does one address
       Anhes?"'
     time: 137.385
+- narration:
+    text: '"You look great, Montague."
+
+
+      Montague presses their outstretched hand to the waistcoat, over the heart, and
+      stands a full inch taller. They run both thumbs down the velvet lapels, step
+      up to you and hold out a hand to help you up from the ground.
+
+
+      "Great! I shall never take it off. And you, Peach Tea, what would you wear,
+      if you could have anything?"'
+    time: 345.793
 - narration:
     text: '"Okay, here we go then."
 

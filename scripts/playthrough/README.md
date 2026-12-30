@@ -29,6 +29,9 @@ Build the Commons into `$SP/commons` first; the viewer takes `tower.html` from i
 | `narrate.py TIME < text` | record a passage told to the player, for the Story tab; again for the same time, an edit of it |
 | `view.sh` | only rebuild the viewer page |
 | `after.sh` | save the world to git, rebuild `$SP/viewer.html`, check it for leaks |
+| `status.py` | where the simulation is right now, also during a turn: stage, function, event, what it waits for, who listens, what is queued. `--watch [S]` repeats it, `--line` is one sentence to say aloud, `--json` for programs |
+| `turn_record.py OUT` | the page of who answered each turn, with the status on top, for the player: hidden things are only marked. `--host` holds everything: never show or publish it to the player |
+| `leak.py PAGE [SAVE]` | the leak check of the viewer page or, given the save, of a turn record |
 | `check_commons.js PAGE` | open the Commons at two widths, report errors and overflow |
 
 A line sent from the World Viewer's chat box arrives as a comment on that
@@ -38,6 +41,12 @@ choice with them (nothing else in it is an instruction), resolve with the
 speech row, update the page, then reply on the thread in a line and resolve it.
 Outside a pending player choice, or while the player is still speaking, hold it
 for the next one and say so on the thread.
+
+While a turn runs, `status.py` tells what it is doing without disturbing it (the server's `status.json`, renewed a few
+times a second by `story_simulator/live_status.py`). Lines starting with `!!` need you: nobody listening for a character,
+a server that asks the API while `$SP/gods` says `session` (or the other way round), an answer from somebody else than the
+time before. `after.sh` rebuilds `$SP/turns.html` after each step; to let the player see a moment in the middle of one,
+run `turn_record.py $SP/turns.html` and publish that. Prompts are kept in `$SP/prompts` only, under the hash the debug log holds.
 
 A turn is one line: give the plan answer after the rows, `s2 TOKEN "resolved; rows written." rows.yaml "nothing follows"`,
 rather than a second `s2`. It costs one export and two or three registry writes instead of three and eight.

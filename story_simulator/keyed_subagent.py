@@ -143,7 +143,7 @@ def _note_reply(response: Any) -> None:
     try:
         usage, span = getattr(response, "usage", None), debug_log.Span.current()
         span.note(model=getattr(response, "model", None))
-        span.note(add=True, tokens_in=getattr(usage, "prompt_tokens", None), tokens_out=getattr(usage, "completion_tokens", None))
+        span.note(add=True, replies=1, tokens_in=getattr(usage, "prompt_tokens", None), tokens_out=getattr(usage, "completion_tokens", None))
     except Exception:  # noqa: BLE001 -- diagnostic only
         pass
 
@@ -226,8 +226,11 @@ async def call_keyed_subagent(prompt: str, session: Any, origin: str = "", chara
     - how: How does the keyed subagent answer and persist a decision?
     """
     if character:
-        with debug_log.Span("agent", f"character:{character}"):
-            return await _answer_as_character(prompt, session, origin, character)
+        with debug_log.Span("agent", f"character:{character}") as span:
+            span.note(expected=character_model(), prompt_sha=debug_log.fingerprint(prompt), prompt_chars=len(prompt))
+            answer = await _answer_as_character(prompt, session, origin, character)
+            span.note(answer_sha=debug_log.fingerprint(answer), answer_chars=len(answer))
+            return answer
 
     def _dispatch(name: str, arguments: dict[str, Any]) -> str:
         """Route a tool call to this world's registrar, tracing update_registry calls."""

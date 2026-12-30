@@ -32,6 +32,11 @@ To time something new, for a later question:
 
 The viewer's Debug tab lists any new span with no change there.
 
+Who answered is recorded with each character's answer, for the turn record
+(scripts/playthrough/turn_record.py): ``expected`` (who is set to answer),
+``answerer`` or the reply's own ``model`` (who did), ``replies`` (more than one
+is a retry), and a `fingerprint` and length of the prompt and the answer.
+
 Components
 ----------
 - how: How can one tell where a turn's minutes went?
@@ -41,6 +46,7 @@ Components
 from __future__ import annotations
 
 import functools
+import hashlib
 import inspect
 import json
 import time
@@ -60,10 +66,25 @@ LOG_FILENAME = "debug_log.jsonl"
 MAX_BYTES = 1_000_000
 
 # The only facts a span may record beyond its name and times; none can hold text of the story.
-FIELDS = {"event", "world_time", "model", "tokens_in", "tokens_out", "step", "n"}
+# (`why`: the reasons a character was called, as `character._call_reasons` words them.)
+FIELDS = {"event", "world_time", "model", "tokens_in", "tokens_out", "step", "n", "expected", "answerer", "replies", "why",
+          "prompt_sha", "prompt_chars", "answer_sha", "answer_chars"}
+
+# Told of every span that opens or closes and every pause, when set (story_simulator.live_status.Watcher).
+watcher = None
 
 # The innermost span now running.
 _current: ContextVar[Span | None] = ContextVar("debug_log_span", default=None)
+
+
+def fingerprint(text: str) -> str:
+    """A short hash of `text`, to check a copy kept elsewhere against.
+
+    Components
+    ----------
+    - how: How can a prompt be checked later without the log holding any of the words?
+    """
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 class Span:
@@ -105,6 +126,8 @@ class Span:
             elif callable(self.save_dir):
                 self.save_dir = self.save_dir()
             self.token = _current.set(self)
+            if watcher:
+                watcher.entered(self)
         except Exception:  # noqa: BLE001 -- timing must never break a turn
             self.save_dir = None
         self.start, self.began = datetime.now(timezone.utc), time.perf_counter()
@@ -116,6 +139,8 @@ class Span:
             ms = (time.perf_counter() - self.began) * 1000
             if self.token:
                 _current.reset(self.token)
+            if watcher:
+                watcher.left(self, exc_type)
             if not self.save_dir:
                 return
             status = "ok" if exc_type is None else "paused" if issubclass(exc_type, NeedsExternalInput) else "error"
@@ -259,6 +284,8 @@ def waiting(who: str, event: str, step: str | None) -> None:
                 "id": uuid.uuid4().hex[:10], "kind": "agent", "name": who, "event": event, "step": step,
                 "start": datetime.now(timezone.utc).isoformat(timespec="milliseconds"), "status": "waiting",
             }])
+            if watcher:
+                watcher.pause(who, event, step, time.time())
     except Exception:  # noqa: BLE001 -- timing must never break a turn
         pass
 
@@ -276,6 +303,8 @@ def answered(event: str) -> None:
         if span is None or not span.save_dir:
             return
         last = next((r for r in reversed(read_log(span.save_dir)) if r["status"] == "waiting" and r["event"] == event), None)
+        if watcher:
+            watcher.paused = None
         if last:
             ms = (span.start - datetime.fromisoformat(last["start"])).total_seconds() * 1000
             _append(span.save_dir, [last | {"ms": round(max(ms, 0), 2), "status": "ok"}])

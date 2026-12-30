@@ -543,9 +543,9 @@ const wayAt=id=>{const i=byId[id];let way=null;for(const [t,v] of (i&&i.turns)||
 const ready=v=>v&&v.el.complete&&v.el.naturalWidth?v:null;
 const sideAt=id=>{const way=wayAt(id);return way==='front'?null:ready(sidesOf(id)[way])};
 // A body whose picture changes over time (its `looks`): the pictures to draw at the slider's time, each as [front, side or null, opacity].
-// For FADE seconds after a change the old one stays under the new one coming in, then goes, so nobody changes at a stroke. Null for a body with one look.
-const FADE=2,LOOKS={},looksAt=id=>{const i=byId[id];if(!i||!i.looks)return null;const L=LOOKS[id]||(LOOKS[id]=i.looks.map(([t,v])=>[t,sides(v)]));
- let k=0;while(k+1<L.length&&L[k+1][0]<=T+1e-6)k++;const u=k?Math.min(1,(T-L[k][0])/FADE):1,way=wayAt(id),of=(n,a)=>{const f=ready(L[n][1].front);return f&&[f.el,way==='front'?null:ready(L[n][1][way]),a]};
+// For CHANGE seconds after a change the old one stays under the new one coming in, then goes, so nobody changes at a stroke. Null for a body with one look.
+const CHANGE=2,LOOKS={},looksAt=id=>{const i=byId[id];if(!i||!i.looks)return null;const L=LOOKS[id]||(LOOKS[id]=i.looks.map(([t,v])=>[t,sides(v)]));
+ let k=0;while(k+1<L.length&&L[k+1][0]<=T+1e-6)k++;const u=k?Math.min(1,(T-L[k][0])/CHANGE):1,way=wayAt(id),of=(n,a)=>{const f=ready(L[n][1].front);return f&&[f.el,way==='front'?null:ready(L[n][1][way]),a]};
  return (u<1?[of(k-1,Math.min(1,2-2*u)),of(k,Math.min(1,2*u))]:[of(k,1)]).filter(Boolean)};
 // Draws a body whose front view `front` fills x,y,w,h, or its side v at the same scale, on the same feet. `el` is v's image, or a tinted copy of it.
 function figure(front,v,x,y,w,h,pic,el){if(!v){blit(el||front,x,y,w,h,pic);return}

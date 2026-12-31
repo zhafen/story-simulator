@@ -7381,6 +7381,28 @@ player_check_in_52:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_53:
+- event:
+    duration: 0.2043
+    start_time: 2162311.5842
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:16:54.329518+00:00'
+    time: 2162311.7885
+- object:
+    type: event
+- description:
+    time: 2162304.4730999996
+    value: 'player''s check-in 53: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162304.4730999996
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8494,12 +8516,12 @@ settler:
     thread: main
     type: chat
 - position:
-    time: 2162297.2471
-    x: 36.24
-    y: -11.5
+    time: 2162314.9731
+    x: 36.59
+    y: -11.65
     z: 1.1
 - velocity:
-    time: 2162297.2471
+    time: 2162314.9731
     x: 0.0
     y: 0.0
     z: 0.0
@@ -8513,6 +8535,13 @@ settler:
     text: Every blister of it, and I'd do it again tomorrow! You gave me half your
       bread before I had so much as a name. I wanted you to have somewhere to come
       back to.
+    thread: main
+    type: chat
+- speech:
+    duration: 7.1111
+    start_time: 2162304.4731
+    text: One slow turn with nobody on my arm, before it even had walls! And a leap
+      or two, clear across. Purely to test the floor.
     thread: main
     type: chat
 - gender:
@@ -9440,6 +9469,20 @@ settler_admires_their_hair:
 - event_state:
     time: 395.52049999999997
     value: complete
+settler_answers_as_if_on_oath:
+- object:
+    type: event
+- event:
+    duration: 9.5
+    start_time: 2162304.4731
+- event_state:
+    time: 2162304.4731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162304.4731
+    value: The settler straightens up, chin high, keeping hold of the player's hand,
+      and lays the other hand on their breast as if swearing an oath.
 settler_beds_down:
 - object:
     type: event
@@ -10344,8 +10387,16 @@ settler_check_in_116:
 - event:
     duration: 0.226
     start_time: 2162304.2471
+- event_state:
+    time: 2162304.4731
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler straightens up, answers with a hand on their breast, and steps
+      back, drawing the player gently by the hand toward the first step of a slow
+      turn. Whether the player follows is theirs to say.
 - pending_resolution:
     answers: '["I straighten up, chin high, keeping hold of the player''s hand, and
       lay my other hand on my breast as if swearing an oath.\n\n\"One slow turn with
@@ -10358,9 +10409,6 @@ settler_check_in_116:
 - description:
     time: 2162302.2874
     value: 'settler''s check-in 116: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162302.2874
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14325,6 +14373,20 @@ settler_lays_the_roof:
     time: 181216.699
     value: complete
 - involved_entity: settler
+settler_leads_into_a_turn:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2162313.9731
+- event_state:
+    time: 2162313.9731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162313.9731
+    value: The settler takes one step back, drawing the player gently by the hand
+      into the first step of a slow turn round the middle of the room.
 settler_leads_the_way:
 - event_state:
     time: 2162224.323
@@ -15830,9 +15892,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162304.4730999996
-    value: '{"through": 952, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162311.7885
+    value: '{"through": 955, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
@@ -16474,6 +16537,25 @@ wool_blanket:
     y: -13.4
     z: 0.08
 world_soul:
+- narration:
+    text: 'You chuckle. “What? So you danced on my floor by yourself?”
+
+
+      Montague doesn''t move out of the bow. They look up at you from under their
+      hair and waggle their fingers at you, once. You take their hand.
+
+
+      They straighten up, chin high, keeping hold of yours, and lay their other hand
+      on their breast as if swearing an oath.
+
+
+      “One slow turn with nobody on my arm, before it even had walls! And a leap or
+      two, clear across. Purely to test the floor.”
+
+
+      Then they step back, drawing you gently by the hand toward the first step of
+      a slow turn round the middle of the room.'
+    time: 2162313.9731
 - narration:
     text: '"Let me show you. I''ll introduce you."
 

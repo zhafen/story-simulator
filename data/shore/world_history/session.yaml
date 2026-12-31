@@ -9431,6 +9431,28 @@ player_check_in_52:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_53:
+- event:
+    duration: 0.2043
+    start_time: 2162311.5842
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:16:54.329518+00:00'
+    time: 2162311.7885
+- object:
+    type: event
+- description:
+    time: 2162304.4730999996
+    value: 'player''s check-in 53: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162304.4730999996
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -10914,6 +10936,11 @@ settler:
     x: 0.0
     y: -8.0
     z: 1.0
+- position:
+    time: 5.7099
+    x: 1.03
+    y: -10.51
+    z: 1.0
 - speech:
     duration: 2.6667
     start_time: 2162276.2069
@@ -10941,9 +10968,9 @@ settler:
     wear? They go through self-improvement phases. No name or history yet, the blank
     template''s look and an ordinary body.'
 - position:
-    time: 5.7099
-    x: 1.03
-    y: -10.51
+    time: 6.2299
+    x: 1.296
+    y: -11.16
     z: 1.0
 - velocity:
     x: 0.0
@@ -10964,6 +10991,11 @@ settler:
     x: 0.512
     y: -1.249
     z: 0.0
+- velocity:
+    time: 5.7099
+    x: 0.512
+    y: -1.249
+    z: 0.0
 - description:
     time: 59.211
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
@@ -10972,11 +11004,6 @@ settler:
       They go through self-improvement phases. Their name is Montague, and Monty when
       they feel more humble: Peach Tea offered it and they took it at once. No history
       yet, the blank template''s look and an ordinary body.'
-- position:
-    time: 6.2299
-    x: 1.296
-    y: -11.16
-    z: 1.0
 - position:
     time: 10.6082
     x: 1.296
@@ -10992,18 +11019,14 @@ settler:
     x: 1.106
     y: -10.7
     z: 1.0
-- velocity:
-    time: 5.7099
-    x: 0.512
-    y: -1.249
-    z: 0.0
-- facing:
-    time: 39.972
-    x: 0.0
-    y: 1.0
 - position:
     time: 37.872
     x: 3.206
+    y: -10.7
+    z: 1.0
+- position:
+    time: 39.972
+    x: 1.106
     y: -10.7
     z: 1.0
 - velocity:
@@ -11011,6 +11034,15 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
+- facing:
+    time: 39.972
+    x: 0.0
+    y: 1.0
+- position:
+    time: 130.706
+    x: 1.106
+    y: -10.7
+    z: 1.0
 - velocity:
     time: 10.6082
     x: -0.317
@@ -11026,6 +11058,16 @@ settler:
     x: 1.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 37.872
+    x: -1.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 39.972
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
     time: 40.672
     x: 0.38
@@ -11035,14 +11077,14 @@ settler:
     x: 0.6
     y: -0.8
 - position:
-    time: 39.972
-    x: 1.106
-    y: -10.7
+    time: 132.866
+    x: 3.05
+    y: -10.6
     z: 1.0
 - position:
-    time: 130.706
-    x: 1.106
-    y: -10.7
+    time: 140.8
+    x: 3.05
+    y: -10.6
     z: 1.0
 - speech:
     duration: 9.7778
@@ -11052,10 +11094,17 @@ settler:
       back to.
     thread: main
     type: chat
+- speech:
+    duration: 7.1111
+    start_time: 2162304.4731
+    text: One slow turn with nobody on my arm, before it even had walls! And a leap
+      or two, clear across. Purely to test the floor.
+    thread: main
+    type: chat
 - velocity:
-    time: 37.872
-    x: -1.0
-    y: 0.0
+    time: 130.706
+    x: 0.9
+    y: 0.046
     z: 0.0
 - gender:
     pronouns: they/them
@@ -11076,34 +11125,6 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 39.972
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 130.706
-    x: 0.9
-    y: 0.046
-    z: 0.0
-- object:
-    type: person
-- position:
-    time: 132.866
-    x: 3.05
-    y: -10.6
-    z: 1.0
-- position:
-    time: 140.8
-    x: 3.05
-    y: -10.6
-    z: 1.0
-- picture:
-    back: 1040 60 1480 920
-    faces: right
-    file: docs/images/characters/base.png
-    front: 60 60 500 920
-    side: 550 60 985 920
-- velocity:
     time: 132.866
     x: 0.0
     y: 0.0
@@ -11112,6 +11133,34 @@ settler:
     time: 140.8
     x: -0.5
     y: 0.5
+    z: 0.0
+- object:
+    type: person
+- position:
+    time: 141.8
+    x: 2.55
+    y: -10.1
+    z: 1.0
+- position:
+    time: 144.688
+    x: 2.55
+    y: -10.1
+    z: 1.0
+- picture:
+    back: 1040 60 1480 920
+    faces: right
+    file: docs/images/characters/base.png
+    front: 60 60 500 920
+    side: 550 60 985 920
+- velocity:
+    time: 141.8
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 144.688
+    x: 0.21
+    y: -1.08
     z: 0.0
 - facing:
     time: 149.493
@@ -11172,16 +11221,6 @@ settler:
     side: 566 74 964 915
     time: 391.296
 - played_by: nobody
-- position:
-    time: 141.8
-    x: 2.55
-    y: -10.1
-    z: 1.0
-- position:
-    time: 144.688
-    x: 2.55
-    y: -10.1
-    z: 1.0
 - position:
     time: 146.355
     x: 2.9
@@ -11421,6 +11460,16 @@ settler:
     time: 27983.402
     x: 4.8
     y: -12.2
+    z: 1.0
+- position:
+    time: 27984.663
+    x: 4.6
+    y: -10.7
+    z: 1.0
+- position:
+    time: 28069.2
+    x: 4.6
+    y: -10.7
     z: 1.0
 - speech:
     duration: 4.6667
@@ -11771,16 +11820,6 @@ settler:
     time: 0.0
     value: model
 - position:
-    time: 27984.663
-    x: 4.6
-    y: -10.7
-    z: 1.0
-- position:
-    time: 28069.2
-    x: 4.6
-    y: -10.7
-    z: 1.0
-- position:
     time: 28070.626
     x: 4.8
     y: -12.4
@@ -11810,6 +11849,16 @@ settler:
     x: 21.5
     y: -12.0
     z: 1.0
+- position:
+    time: 46092.69
+    x: 21.5
+    y: -12.0
+    z: 1.0
+- position:
+    time: 46096.091
+    x: 18.4
+    y: -13.4
+    z: 1.0
 - sexual_orientation:
     time: 0.0
     value: asexual
@@ -11835,16 +11884,6 @@ settler:
       in tails, Monty in rags, and please thank your precious someone for me.
     thread: main
     type: chat
-- velocity:
-    time: 141.8
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 144.688
-    x: 0.21
-    y: -1.08
-    z: 0.0
 - velocity:
     time: 146.355
     x: 1.098
@@ -12060,6 +12099,16 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 27973.7
+    x: 0.0
+    y: -1.2
+    z: 0.0
+- velocity:
+    time: 27975.7
+    x: -1.2
+    y: 0.0
+    z: 0.0
 - description:
     time: 389.296
     value: 'The first person of this world. They are enthusiastic, tasteful and melodramatic.
@@ -12081,16 +12130,6 @@ settler:
     front: 78 79 366 741
     side: 482 79 777 741
     time: 389600.0
-- position:
-    time: 46092.69
-    x: 21.5
-    y: -12.0
-    z: 1.0
-- position:
-    time: 46096.091
-    x: 18.4
-    y: -13.4
-    z: 1.0
 - position:
     time: 46100.908
     x: 13.6
@@ -12336,39 +12375,6 @@ settler:
     x: 4.8
     y: -12.4
     z: 1.0
-- speech:
-    duration: 7.5556
-    heard_by: player world_soul
-    start_time: 102.4771
-    text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
-      cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
-      links!
-    thread: main
-    type: chat
-- velocity:
-    time: 27973.7
-    x: 0.0
-    y: -1.2
-    z: 0.0
-- velocity:
-    time: 27975.7
-    x: -1.2
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 27982.2
-    x: -0.9985
-    y: 0.6656
-    z: 0.0
-- velocity:
-    time: 27983.402
-    x: -0.1586
-    y: 1.1895
-    z: 0.0
-- facing:
-    time: 353823.748
-    x: 0.0
-    y: 1.0
 - position:
     time: 181677.575
     x: 13.6
@@ -12379,6 +12385,39 @@ settler:
     x: 16.6
     y: -9.0
     z: 1.0
+- speech:
+    duration: 7.5556
+    heard_by: player world_soul
+    start_time: 102.4771
+    text: Tails! A midnight-blue velvet tailcoat, down to the backs of my knees, a
+      cream silk waistcoat, and a white bow tie. And real cuffs, Peach Tea, with gold
+      links!
+    thread: main
+    type: chat
+- velocity:
+    time: 27982.2
+    x: -0.9985
+    y: 0.6656
+    z: 0.0
+- velocity:
+    time: 27983.402
+    x: -0.1586
+    y: 1.1895
+    z: 0.0
+- velocity:
+    time: 27984.663
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 28069.2
+    x: 0.1402
+    y: -1.1918
+    z: 0.0
+- facing:
+    time: 353823.748
+    x: 0.0
+    y: 1.0
 - position:
     time: 181686.59
     x: 21.5
@@ -12423,6 +12462,16 @@ settler:
     time: 255503.011
     x: 16.6
     y: -9.0
+    z: 1.0
+- position:
+    time: 255508.011
+    x: 13.6
+    y: -13.0
+    z: 1.0
+- position:
+    time: 255515.611
+    x: 6.0
+    y: -13.0
     z: 1.0
 - speech:
     duration: 0.8889
@@ -12662,16 +12711,6 @@ settler:
 
       '
 - velocity:
-    time: 27984.663
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 28069.2
-    x: 0.1402
-    y: -1.1918
-    z: 0.0
-- velocity:
     time: 28070.626
     x: 1.1972
     y: -0.0816
@@ -12866,6 +12905,16 @@ settler:
     x: 1.0964
     y: 0.0895
     z: 0.0
+- velocity:
+    time: 118513.79
+    x: 0.0
+    y: -1.1
+    z: 0.0
+- velocity:
+    time: 118516.699
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
     time: 440227.0
     x: 0.0
@@ -12905,16 +12954,6 @@ settler:
     front: 77 74 473 915
     side: 566 74 964 915
     time: 1107286.3252
-- position:
-    time: 255508.011
-    x: 13.6
-    y: -13.0
-    z: 1.0
-- position:
-    time: 255515.611
-    x: 6.0
-    y: -13.0
-    z: 1.0
 - position:
     time: 255517.053
     x: 4.8
@@ -13100,43 +13139,6 @@ settler:
     x: 31.5
     y: -12.5
     z: 1.0
-- speech:
-    duration: 4.0
-    heard_by: player world_soul
-    start_time: 133.206
-    text: Thread! Gold thread! Then this ring must be his. Peach Tea, how does one
-      address Anhes?
-    thread: main
-    type: chat
-- velocity:
-    time: 118513.79
-    x: 0.0
-    y: -1.1
-    z: 0.0
-- velocity:
-    time: 118516.699
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 181221.891
-    x: -1.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 181225.391
-    x: -0.6139
-    y: 0.7894
-    z: 0.0
-- facing:
-    time: 1025086.1
-    x: 0.0
-    y: -1.0
-- facing:
-    time: 1090486.1
-    x: 0.0
-    y: -1.0
-- mass: 75.0
 - position:
     time: 393127.0
     x: 31.4
@@ -13147,6 +13149,43 @@ settler:
     x: 21.5
     y: -12.2
     z: 1.0
+- speech:
+    duration: 4.0
+    heard_by: player world_soul
+    start_time: 133.206
+    text: Thread! Gold thread! Then this ring must be his. Peach Tea, how does one
+      address Anhes?
+    thread: main
+    type: chat
+- velocity:
+    time: 181221.891
+    x: -1.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 181225.391
+    x: -0.6139
+    y: 0.7894
+    z: 0.0
+- velocity:
+    time: 181227.671
+    x: -0.9978
+    y: 0.0665
+    z: 0.0
+- velocity:
+    time: 181230.678
+    x: -0.9997
+    y: 0.0263
+    z: 0.0
+- facing:
+    time: 1025086.1
+    x: 0.0
+    y: -1.0
+- facing:
+    time: 1090486.1
+    x: 0.0
+    y: -1.0
+- mass: 75.0
 - position:
     time: 440227.0
     x: 33.0
@@ -13182,6 +13221,16 @@ settler:
     x: 35.5
     y: -16.0
     z: 1.0
+- position:
+    time: 603428.0
+    x: 21.5
+    y: -12.2
+    z: 1.0
+- position:
+    time: 637628.0
+    x: 35.5
+    y: -16.0
+    z: 1.0
 - speech:
     duration: 1.1111
     heard_by: world_soul
@@ -13196,16 +13245,6 @@ settler:
     text: Introduce me as Montague. This is a grand day.
     thread: main
     type: chat
-- velocity:
-    time: 181227.671
-    x: -0.9978
-    y: 0.0665
-    z: 0.0
-- velocity:
-    time: 181230.678
-    x: -0.9997
-    y: 0.0263
-    z: 0.0
 - velocity:
     time: 181238.281
     x: -0.8321
@@ -13371,6 +13410,16 @@ settler:
     x: 0.0
     y: -1.0
     z: 0.0
+- velocity:
+    time: 353523.748
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 389528.945
+    x: 0.1305
+    y: 0.9915
+    z: 0.0
 - dimensions:
     x: 0.45
     y: 0.3
@@ -13384,16 +13433,6 @@ settler:
     time: 1291719.4
     x: 0.0
     y: 1.0
-- position:
-    time: 603428.0
-    x: 21.5
-    y: -12.2
-    z: 1.0
-- position:
-    time: 637628.0
-    x: 35.5
-    y: -16.0
-    z: 1.0
 - position:
     time: 658028.0
     x: 35.5
@@ -13574,6 +13613,16 @@ settler:
     x: 21.5
     y: -8.6
     z: 1.0
+- position:
+    time: 1023338.124
+    x: 16.6
+    y: -9.0
+    z: 1.0
+- position:
+    time: 1023341.434
+    x: 13.6
+    y: -7.6
+    z: 1.0
 - speech:
     duration: 4.2222
     heard_by: world_soul
@@ -13589,14 +13638,14 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 353523.748
-    x: 0.0
-    y: 0.0
+    time: 389532.777
+    x: -0.9967
+    y: -0.0814
     z: 0.0
 - velocity:
-    time: 389528.945
-    x: 0.1305
-    y: 0.9915
+    time: 389537.694
+    x: -0.6
+    y: -0.8
     z: 0.0
 - facing:
     time: 1299030.6228
@@ -13619,30 +13668,20 @@ settler:
     x: 0.0
     y: -1.0
 - position:
-    time: 1023338.124
-    x: 16.6
-    y: -9.0
-    z: 1.0
-- position:
-    time: 1023341.434
-    x: 13.6
-    y: -7.6
-    z: 1.0
-- position:
     time: 1023348.645
     x: 6.4
     y: -8.0
     z: 1.0
-- velocity:
-    time: 389532.777
-    x: -0.9967
-    y: -0.0814
-    z: 0.0
-- velocity:
-    time: 389537.694
-    x: -0.6
-    y: -0.8
-    z: 0.0
+- position:
+    time: 1023352.322
+    x: 3.0
+    y: -9.4
+    z: 1.0
+- position:
+    time: 1023355.382
+    x: 3.6
+    y: -12.4
+    z: 1.0
 - velocity:
     time: 389542.694
     x: -1.0
@@ -13798,6 +13837,16 @@ settler:
     x: -0.9967
     y: -0.0814
     z: 0.0
+- velocity:
+    time: 1023338.124
+    x: -0.9062
+    y: 0.4229
+    z: 0.0
+- velocity:
+    time: 1023341.434
+    x: -0.9985
+    y: -0.0555
+    z: 0.0
 - facing:
     time: 1567941.8927
     x: 0.0
@@ -13809,16 +13858,6 @@ settler:
     front: 78 79 366 741
     side: 482 79 777 741
     time: 1108766.499
-- position:
-    time: 1023352.322
-    x: 3.0
-    y: -9.4
-    z: 1.0
-- position:
-    time: 1023355.382
-    x: 3.6
-    y: -12.4
-    z: 1.0
 - position:
     time: 1023356.586
     x: 4.8
@@ -13984,33 +14023,6 @@ settler:
     x: 4.6
     y: -12.4
     z: 1.0
-- speech:
-    duration: 8.6667
-    heard_by: player world_soul
-    start_time: 40.772
-    text: Three, then! Marcelline, for sweeping into rooms. Octavian, for posing beside
-      columns. And Plum, for the days when I'm in rags. Now yours, please, I can hardly
-      stand it.
-    thread: main
-    type: chat
-- velocity:
-    time: 1023338.124
-    x: -0.9062
-    y: 0.4229
-    z: 0.0
-- velocity:
-    time: 1023341.434
-    x: -0.9985
-    y: -0.0555
-    z: 0.0
-- velocity:
-    time: 1023348.645
-    x: -0.9247
-    y: -0.3807
-    z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
 - position:
     time: 1228879.4
     x: 0.3
@@ -14021,6 +14033,33 @@ settler:
     x: 21.5
     y: -12.2
     z: 1.0
+- speech:
+    duration: 8.6667
+    heard_by: player world_soul
+    start_time: 40.772
+    text: Three, then! Marcelline, for sweeping into rooms. Octavian, for posing beside
+      columns. And Plum, for the days when I'm in rags. Now yours, please, I can hardly
+      stand it.
+    thread: main
+    type: chat
+- velocity:
+    time: 1023348.645
+    x: -0.9247
+    y: -0.3807
+    z: 0.0
+- velocity:
+    time: 1023352.322
+    x: 0.1961
+    y: -0.9806
+    z: 0.0
+- velocity:
+    time: 1023355.382
+    x: 0.9965
+    y: 0.083
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
 - position:
     time: 1280719.4
     x: -3.4
@@ -14046,16 +14085,16 @@ settler:
     x: 2.6
     y: -9.0
     z: 1.0
-- velocity:
-    time: 1023352.322
-    x: 0.1961
-    y: -0.9806
-    z: 0.0
-- velocity:
-    time: 1023355.382
-    x: 0.9965
-    y: 0.083
-    z: 0.0
+- position:
+    time: 1291731.781
+    x: 3.0
+    y: -10.6
+    z: 1.0
+- position:
+    time: 1291733.304
+    x: 3.6
+    y: -12.0
+    z: 1.0
 - velocity:
     time: 1023356.586
     x: -0.124
@@ -14196,6 +14235,16 @@ settler:
     x: 0.3939
     y: -0.9191
     z: 0.0
+- velocity:
+    time: 1291733.304
+    x: 0.6097
+    y: 0.7926
+    z: 0.0
+- velocity:
+    time: 1291734.944
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
     time: 1628641.8927
     x: 0.0
@@ -14212,16 +14261,6 @@ settler:
     time: 1817641.8927
     x: 0.0
     y: 1.0
-- position:
-    time: 1291731.781
-    x: 3.0
-    y: -10.6
-    z: 1.0
-- position:
-    time: 1291733.304
-    x: 3.6
-    y: -12.0
-    z: 1.0
 - position:
     time: 1291734.944
     x: 4.6
@@ -14357,6 +14396,16 @@ settler:
     x: 49.0
     y: -11.0
     z: 1.0
+- position:
+    time: 1843649.753
+    x: 46.4
+    y: -10.5
+    z: 1.0
+- position:
+    time: 1843652.885
+    x: 45.5
+    y: -7.5
+    z: 1.0
 - speech:
     duration: 9.7778
     heard_by: world_soul
@@ -14377,29 +14426,19 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 1291733.304
-    x: 0.6097
-    y: 0.7926
+    time: 1559735.829
+    x: 0.9773
+    y: -0.2118
     z: 0.0
 - velocity:
-    time: 1291734.944
-    x: 0.0
+    time: 1559741.968
+    x: 1.0
     y: 0.0
     z: 0.0
 - facing:
     time: 1851122.8052
     x: 0.0
     y: 1.0
-- position:
-    time: 1843649.753
-    x: 46.4
-    y: -10.5
-    z: 1.0
-- position:
-    time: 1843652.885
-    x: 45.5
-    y: -7.5
-    z: 1.0
 - position:
     time: 1843674.385
     x: 24.0
@@ -14420,6 +14459,16 @@ settler:
     x: 6.4
     y: -8.0
     z: 1.0
+- position:
+    time: 1843696.098
+    x: 3.0
+    y: -9.4
+    z: 1.0
+- position:
+    time: 1843699.158
+    x: 3.6
+    y: -12.4
+    z: 1.0
 - speech:
     duration: 4.8889
     heard_by: world_soul
@@ -14428,16 +14477,6 @@ settler:
       of it.
     thread: main
     type: chat
-- velocity:
-    time: 1559735.829
-    x: 0.9773
-    y: -0.2118
-    z: 0.0
-- velocity:
-    time: 1559741.968
-    x: 1.0
-    y: 0.0
-    z: 0.0
 - velocity:
     time: 1559748.268
     x: 0.8866
@@ -14563,6 +14602,16 @@ settler:
     x: 0.1961
     y: -0.9806
     z: 0.0
+- velocity:
+    time: 2116975.841
+    x: 0.507
+    y: 0.8619
+    z: 0.0
+- velocity:
+    time: 2116977.814
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
     time: 1912822.8052
     x: 0.0
@@ -14578,16 +14627,6 @@ settler:
     front: 77 74 473 915
     side: 566 74 964 915
     time: 2122222.9938
-- position:
-    time: 1843696.098
-    x: 3.0
-    y: -9.4
-    z: 1.0
-- position:
-    time: 1843699.158
-    x: 3.6
-    y: -12.4
-    z: 1.0
 - position:
     time: 1843701.13
     x: 4.6
@@ -14683,6 +14722,16 @@ settler:
     x: 6.4
     y: -8.0
     z: 1.0
+- position:
+    time: 2116972.782
+    x: 3.0
+    y: -9.4
+    z: 1.0
+- position:
+    time: 2116975.841
+    x: 3.6
+    y: -12.4
+    z: 1.0
 - speech:
     duration: 1.1111
     heard_by: world_soul
@@ -14748,14 +14797,14 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2116975.841
-    x: 0.507
-    y: 0.8619
+    time: 2122492.27
+    x: -0.5577
+    y: -0.9481
     z: 0.0
 - velocity:
-    time: 2116977.814
-    x: 0.0
-    y: 0.0
+    time: 2122494.063
+    x: -0.2157
+    y: 1.0786
     z: 0.0
 - facing:
     time: 2038822.8052
@@ -14778,16 +14827,6 @@ settler:
     x: 1.0
     y: -0.1
 - position:
-    time: 2116972.782
-    x: 3.0
-    y: -9.4
-    z: 1.0
-- position:
-    time: 2116975.841
-    x: 3.6
-    y: -12.4
-    z: 1.0
-- position:
     time: 2116977.814
     x: 4.6
     y: -10.7
@@ -14807,6 +14846,16 @@ settler:
     x: 4.6
     y: -10.7
     z: 1.0
+- position:
+    time: 2122494.063
+    x: 3.6
+    y: -12.4
+    z: 1.0
+- position:
+    time: 2122496.845
+    x: 3.0
+    y: -9.4
+    z: 1.0
 - speech:
     duration: 4.2222
     heard_by: world_soul
@@ -14814,16 +14863,6 @@ settler:
     text: A step for the beam to sit in! Instes, that is elegance itself. Thank you!
     thread: main
     type: chat
-- velocity:
-    time: 2122492.27
-    x: -0.5577
-    y: -0.9481
-    z: 0.0
-- velocity:
-    time: 2122494.063
-    x: -0.2157
-    y: 1.0786
-    z: 0.0
 - velocity:
     time: 2122496.845
     x: 1.0171
@@ -14879,6 +14918,16 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 2162192.409
+    x: 0.6897
+    y: 0.7241
+    z: 0.0
+- velocity:
+    time: 2162195.309
+    x: 0.9899
+    y: 0.1414
+    z: 0.0
 - facing:
     time: 2162191.2094
     x: 1.0
@@ -14904,16 +14953,6 @@ settler:
     x: -0.5
     y: -0.9
 - position:
-    time: 2122494.063
-    x: 3.6
-    y: -12.4
-    z: 1.0
-- position:
-    time: 2122496.845
-    x: 3.0
-    y: -9.4
-    z: 1.0
-- position:
     time: 2122500.187
     x: 6.4
     y: -8.0
@@ -14937,6 +14976,16 @@ settler:
     time: 2162115.0
     x: 21.5
     y: -9.4
+    z: 1.0
+- position:
+    time: 2162119.514
+    x: 16.6
+    y: -8.6
+    z: 1.0
+- position:
+    time: 2162128.802
+    x: 6.4
+    y: -8.0
     z: 1.0
 - speech:
     duration: 11.7778
@@ -15031,9 +15080,9 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162192.409
-    x: 0.6897
-    y: 0.7241
+    time: 2162202.38
+    x: 1.0
+    y: 0.0
     z: 0.0
 - facing:
     time: 2162254.0
@@ -15043,16 +15092,6 @@ settler:
     time: 2162258.1821
     x: -0.8
     y: -0.6
-- position:
-    time: 2162119.514
-    x: 16.6
-    y: -8.6
-    z: 1.0
-- position:
-    time: 2162128.802
-    x: 6.4
-    y: -8.0
-    z: 1.0
 - position:
     time: 2162131.752
     x: 4.6
@@ -15067,6 +15106,16 @@ settler:
     time: 2162191.376
     x: 4.325
     y: -10.821
+    z: 1.0
+- position:
+    time: 2162192.409
+    x: 4.6
+    y: -10.7
+    z: 1.0
+- position:
+    time: 2162195.309
+    x: 6.6
+    y: -8.6
     z: 1.0
 - speech:
     duration: 3.5556
@@ -15083,16 +15132,6 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162195.309
-    x: 0.9899
-    y: 0.1414
-    z: 0.0
-- velocity:
-    time: 2162202.38
-    x: 1.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 2162216.78
     x: 0.9944
     y: -0.1061
@@ -15107,6 +15146,16 @@ settler:
     x: 1.0588
     y: -0.5647
     z: 0.0
+- velocity:
+    time: 2162225.741
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2162238.8688
+    x: 0.7857
+    y: -0.2857
+    z: 0.0
 - facing:
     time: 2162259.4821
     x: 0.1
@@ -15115,16 +15164,6 @@ settler:
     time: 2162261.2821
     x: 0.9
     y: -0.4
-- position:
-    time: 2162192.409
-    x: 4.6
-    y: -10.7
-    z: 1.0
-- position:
-    time: 2162195.309
-    x: 6.6
-    y: -8.6
-    z: 1.0
 - position:
     time: 2162202.38
     x: 13.6
@@ -15150,23 +15189,6 @@ settler:
     x: 37.0
     y: -9.2
     z: 1.0
-- speech:
-    duration: 4.0
-    heard_by: world_soul
-    start_time: 116995.2
-    text: Then the engagement is off, and I'm going home. Goodnight, Anhes. Thank
-      you.
-    thread: main
-    type: chat
-- velocity:
-    time: 2162225.741
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- facing:
-    time: 2162265.8821
-    x: -0.95
-    y: 0.3
 - position:
     time: 2162238.8688
     x: 35.5
@@ -15177,6 +15199,23 @@ settler:
     x: 36.6
     y: -8.8
     z: 1.0
+- speech:
+    duration: 4.0
+    heard_by: world_soul
+    start_time: 116995.2
+    text: Then the engagement is off, and I'm going home. Goodnight, Anhes. Thank
+      you.
+    thread: main
+    type: chat
+- velocity:
+    time: 2162240.2688
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- facing:
+    time: 2162265.8821
+    x: -0.95
+    y: 0.3
 - position:
     time: 2162250.4183
     x: 36.6
@@ -15187,16 +15226,16 @@ settler:
     x: 36.0
     y: -9.52
     z: 1.0
-- velocity:
-    time: 2162238.8688
-    x: 0.7857
-    y: -0.2857
-    z: 0.0
-- velocity:
-    time: 2162240.2688
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 2162252.8
+    x: 36.0
+    y: -9.52
+    z: 1.0
+- position:
+    time: 2162254.0
+    x: 36.9
+    y: -9.3
+    z: 1.0
 - velocity:
     time: 2162250.4183
     x: -0.5
@@ -15212,16 +15251,16 @@ settler:
     x: 0.75
     y: 0.1833
     z: 0.0
-- position:
-    time: 2162252.8
-    x: 36.0
-    y: -9.52
-    z: 1.0
-- position:
+- velocity:
     time: 2162254.0
-    x: 36.9
-    y: -9.3
-    z: 1.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2162258.1821
+    x: -0.6923
+    y: -0.4615
+    z: 0.0
 - position:
     time: 2162258.1821
     x: 36.9
@@ -15232,6 +15271,16 @@ settler:
     x: 36.0
     y: -9.9
     z: 1.0
+- position:
+    time: 2162261.2821
+    x: 36.2
+    y: -11.3
+    z: 1.08
+- position:
+    time: 2162264.2821
+    x: 38.4
+    y: -12.4
+    z: 1.08
 - speech:
     duration: 8.4444
     heard_by: world_soul
@@ -15272,25 +15321,15 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162254.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- position:
-    time: 2162261.2821
-    x: 36.2
-    y: -11.3
-    z: 1.08
-- velocity:
-    time: 2162258.1821
-    x: -0.6923
-    y: -0.4615
-    z: 0.0
-- velocity:
     time: 2162259.4821
     x: 0.1111
     y: -0.7778
     z: 0.0444
+- position:
+    time: 2162283.1147
+    x: 38.4
+    y: -12.4
+    z: 1.1
 - velocity:
     time: 2162261.2821
     x: 0.7333
@@ -15301,15 +15340,25 @@ settler:
     x: 0.0
     y: 0.0
     z: 0.0
-- position:
-    time: 2162264.2821
-    x: 38.4
-    y: -12.4
-    z: 1.08
-- position:
+- velocity:
     time: 2162283.1147
-    x: 38.4
-    y: -12.4
+    x: 0.4
+    y: 0.65
+    z: 0.0
+- velocity:
+    time: 2162284.1147
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2162284.1147
+    x: 38.8
+    y: -11.75
+    z: 1.1
+- position:
+    time: 2162295.2471
+    x: 38.8
+    y: -11.75
     z: 1.1
 - speech:
     duration: 16.8889
@@ -15334,28 +15383,28 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162283.1147
-    x: 0.4
-    y: 0.65
+    time: 2162295.2471
+    x: -1.28
+    y: 0.125
     z: 0.0
 - facing:
     time: 2162297.2471
     x: -1.0
     y: 0.0
 - velocity:
-    time: 2162284.1147
+    time: 2162297.2471
     x: 0.0
     y: 0.0
     z: 0.0
 - velocity:
-    time: 2162295.2471
-    x: -1.28
-    y: 0.125
+    time: 2162313.9731
+    x: 0.35
+    y: -0.15
     z: 0.0
 - position:
-    time: 2162284.1147
-    x: 38.8
-    y: -11.75
+    time: 2162297.2471
+    x: 36.24
+    y: -11.5
     z: 1.1
 - speech:
     duration: 12.8889
@@ -15368,7 +15417,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162297.2471
+    time: 2162314.9731
     x: 0.0
     y: 0.0
     z: 0.0
@@ -15383,14 +15432,14 @@ settler:
     thread: main
     type: chat
 - position:
-    time: 2162295.2471
-    x: 38.8
-    y: -11.75
-    z: 1.1
-- position:
-    time: 2162297.2471
+    time: 2162313.9731
     x: 36.24
     y: -11.5
+    z: 1.1
+- position:
+    time: 2162314.9731
+    x: 36.59
+    y: -11.65
     z: 1.1
 - picture:
     back: 894 79 1180 741
@@ -15413,6 +15462,20 @@ settler_admires_their_hair:
 - event_state:
     time: 395.52049999999997
     value: complete
+settler_answers_as_if_on_oath:
+- object:
+    type: event
+- event:
+    duration: 9.5
+    start_time: 2162304.4731
+- event_state:
+    time: 2162304.4731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162304.4731
+    value: The settler straightens up, chin high, keeping hold of the player's hand,
+      and lays the other hand on their breast as if swearing an oath.
 settler_beds_down:
 - object:
     type: event
@@ -16594,8 +16657,16 @@ settler_check_in_116:
 - event:
     duration: 0.226
     start_time: 2162304.2471
+- event_state:
+    time: 2162302.2874
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler straightens up, answers with a hand on their breast, and steps
+      back, drawing the player gently by the hand toward the first step of a slow
+      turn. Whether the player follows is theirs to say.
 - pending_resolution:
     answers: '["I straighten up, chin high, keeping hold of the player''s hand, and
       lay my other hand on my breast as if swearing an oath.\n\n\"One slow turn with
@@ -16609,8 +16680,8 @@ settler_check_in_116:
     time: 2162302.2874
     value: 'settler''s check-in 116: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2162302.2874
-    value: planned
+    time: 2162304.4731
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -21256,6 +21327,20 @@ settler_lays_the_roof:
     time: 181216.699
     value: complete
 - involved_entity: settler
+settler_leads_into_a_turn:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2162313.9731
+- event_state:
+    time: 2162313.9731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162313.9731
+    value: The settler takes one step back, drawing the player gently by the hand
+      into the first step of a slow turn round the middle of the room.
 settler_leads_the_way:
 - event_state:
     time: 2162191.2094
@@ -23176,6 +23261,11 @@ simulation_clock:
     time: 17.7527
     value: '{"through": 88, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 40.772
+    value: '{"through": 91, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
@@ -23201,10 +23291,6 @@ simulation_clock:
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2162304.4730999996
-- turn_state:
-    time: 40.772
-    value: '{"through": 91, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 40.980599999999995
     value: '{"through": 93, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -23889,6 +23975,11 @@ simulation_clock:
 - turn_state:
     time: 658028.1692
     value: '{"through": 649, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 658992.1561
+    value: '{"through": 653, "queue": [{"timestamp": "659037.8582", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"settler\"]}"}], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -24125,11 +24216,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 658992.1561
-    value: '{"through": 653, "queue": [{"timestamp": "659037.8582", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"settler\"]}"}], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 659037.878
     value: '{"through": 656, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -24478,6 +24564,10 @@ simulation_clock:
 - turn_state:
     time: 2162304.4730999996
     value: '{"through": 952, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162311.7885
+    value: '{"through": 955, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:
@@ -25270,6 +25360,25 @@ wool_blanket:
     y: -13.4
     z: 0.08
 world_soul:
+- narration:
+    text: 'You chuckle. “What? So you danced on my floor by yourself?”
+
+
+      Montague doesn''t move out of the bow. They look up at you from under their
+      hair and waggle their fingers at you, once. You take their hand.
+
+
+      They straighten up, chin high, keeping hold of yours, and lay their other hand
+      on their breast as if swearing an oath.
+
+
+      “One slow turn with nobody on my arm, before it even had walls! And a leap or
+      two, clear across. Purely to test the floor.”
+
+
+      Then they step back, drawing you gently by the hand toward the first step of
+      a slow turn round the middle of the room.'
+    time: 2162313.9731
 - narration:
     text: '"Let me show you. I''ll introduce you."
 

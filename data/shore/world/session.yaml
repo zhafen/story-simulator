@@ -1947,13 +1947,13 @@ den_roof:
     time: 772059.599
     value: 960.0
 den_shutters:
+- description:
+    time: 2162265.8821
+    value: Two pairs of small oak shutters on iron hinges, for the windows in the
+      two ends of the player's home. The pair in the east end stands open.
 - parent: peach_tea_home
 - object:
     type: shutters
-- description:
-    time: 1023314.0
-    value: Two pairs of small oak shutters on iron hinges, for the windows in the
-      two ends of the player's home.
 - mass:
     time: 1023314.0
     value: 16.0
@@ -8341,25 +8341,25 @@ settler:
 - object:
     type: person
 - position:
-    time: 2162254.0
-    x: 36.9
-    y: -9.3
-    z: 1.0
+    time: 2162264.2821
+    x: 38.4
+    y: -12.4
+    z: 1.08
 - velocity:
-    time: 2162254.0
+    time: 2162264.2821
     x: 0.0
     y: 0.0
     z: 0.0
-- facing:
-    time: 2162254.0
-    x: -1.0
-    y: -0.1
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
+- facing:
+    time: 2162265.8821
+    x: -0.95
+    y: 0.3
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -9921,8 +9921,15 @@ settler_check_in_109:
 - event:
     duration: 0.217
     start_time: 2162257.9651
+- event_state:
+    time: 2162258.1821
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler follows the player in on tiptoe, goes round them to the east
+      window and opens its shutters.
 - pending_resolution:
     answers: '["I straighten up out of the bow and follow the player in on tiptoe.
       I go round them along the wall to the nearer end window and swing its shutters
@@ -9934,9 +9941,6 @@ settler_check_in_109:
 - description:
     time: 2162257.9651
     value: 'settler''s check-in 109: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162257.9651
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -13973,6 +13977,31 @@ settler_leaves_sawdust_for_instes:
 - event_state:
     time: 659038.095
     value: complete
+settler_lets_the_light_in:
+- event_state:
+    time: 2162265.9821
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:29:09.361665+00:00'
+    time: 2162265.9820999997
+- event:
+    duration: 7.8
+    start_time: 2162258.1821
+- outcome:
+    progress: complete
+    value: The east window stands open and lets light into the room. The settler stands
+      beside it, hands clasped under their chin, watching the player in silence.
+- involved_entity: player
+- description:
+    time: 2162258.1821
+    value: The settler straightens up out of the bow, follows the player in on tiptoe,
+      goes round them along the wall to the window in the east end and swings its
+      shutters open, so that light comes in. Then they stand beside it with their
+      hands clasped under their chin, watching the player look, and say nothing.
 settler_listens_to_the_player:
 - object:
     type: event
@@ -15344,8 +15373,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162258.1821000003
-    value: '{"through": 910, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162265.9820999997
+    value: '{"through": 915, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
@@ -15358,6 +15387,7 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
+- world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
 - world_clock: 1107728.6918
 - world_clock: 389523.748
@@ -16063,6 +16093,19 @@ world_soul:
       with them, and you fall into the same easy walk, side by side, the sea on your
       left.
     time: 2162198.052
+- narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

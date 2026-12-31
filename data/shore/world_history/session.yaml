@@ -6915,6 +6915,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    start_time: 2162279.0942
+    text: This looks amazing. Thank you. This must have taken a lot of effort.
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2162228.6568
     text: Have you thought about how you want to arrange all the houses alongside
@@ -9326,6 +9332,9 @@ player_check_in_50:
 - event:
     duration: 0.2206
     start_time: 2162278.8736
+- event_state:
+    time: 2162276.2069
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9333,12 +9342,16 @@ player_check_in_50:
     time: 2162279.0942
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player tells the settler the home looks amazing and thanks them for
+      the effort.
 - description:
     time: 2162276.2069
     value: 'player''s check-in 50: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162276.2069
-    value: planned
+    time: 2162279.0942
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -16237,6 +16250,33 @@ settler_check_in_110:
 - check_in_attention:
     wake: true
     why: player_looks_around_the_room ended
+settler_check_in_111:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2427
+    start_time: 2162282.872
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I sag back against the wall beside the window with one hand flat on
+      my chest, then hold both palms out to the player and wiggle all ten fingers.\n\n\"Every
+      blister of it, and I''d do it again tomorrow! You gave me half your bread before
+      I had so much as a name. I wanted you to have somewhere to come back to.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:41:36.383606+00:00'
+    time: 2162283.1147
+- description:
+    time: 2162279.0942
+    value: 'settler''s check-in 111: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162279.0942
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -22710,11 +22750,16 @@ simulation_clock:
     time: 6.4457
     value: '{"through": 61, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 8.7299
+    value: '{"through": 66, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
 - world_clock: 2162276.2069
+- world_clock: 2162283.1147
 - world_clock: 2162198.2589
 - world_clock: 2162204.37
 - world_clock: 2162249.0919
@@ -22727,10 +22772,6 @@ simulation_clock:
 - world_clock: 2162279.0942
 - world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
-- turn_state:
-    time: 8.7299
-    value: '{"through": 66, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 10.415700000000001
     value: '{"through": 68, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -23423,6 +23464,9 @@ simulation_clock:
 - turn_state:
     time: 392226.281
     value: '{"through": 628, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 392226.501
+    value: '{"through": 631, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -23659,9 +23703,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 392226.501
-    value: '{"through": 631, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 465727.0
     value: '{"through": 634, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -24001,6 +24042,10 @@ simulation_clock:
 - turn_state:
     time: 2162279.0942
     value: '{"through": 924, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162283.1147
+    value: '{"through": 929, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

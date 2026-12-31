@@ -3179,18 +3179,24 @@ hand_saw:
     z: 0.0
 hemp_rope:
 - equipment:
-    equipped_to: settler
-    time: 2162436.0
+    equipped_to: ''
+    time: 2162466.9277
+- position:
+    time: 2162498.9277
+    x: 4.3
+    y: -9.97
+    z: 0.3
+- description:
+    time: 2162498.9277
+    value: A hemp rope, 30 m long and 2 cm thick, Anhes's gift, stretched straight
+      along the fronts of the homes from the peg at the front corner of Owzek's home
+      to the near front corner of Montague's, where the player holds its end.
 - object:
     type: rope
 - picture:
     file: docs/images/things/hemp_rope.png
     front: 0 0 1264 848
     time: 529.9
-- description:
-    time: 1395.645
-    value: A coil of hemp rope, 30 m long and 2 cm thick. Anhes's gift. Lying beside
-      Montague's building site. Mass estimated from its size.
 - dimensions:
     time: 529.9
     x: 0.45
@@ -3199,11 +3205,6 @@ hemp_rope:
 - mass:
     time: 529.9
     value: 8.5
-- position:
-    time: 1851122.8052
-    x: -5.6
-    y: -17.1
-    z: 0.0
 hinges_appear:
 - object:
     type: event
@@ -5743,6 +5744,11 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- position:
+    time: 2162498.9277
+    x: 18.95
+    y: -9.5
+    z: 1.1
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -5751,11 +5757,11 @@ player:
       Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
-- position:
-    time: 2162445.0
-    x: -8.8
-    y: -8.6
-    z: 1.1
+- velocity:
+    time: 2162498.9277
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 3.1111
     heard_by: settler world_soul
@@ -5770,11 +5776,6 @@ player:
     text: Hi, Montague. Nice to meet you again.
     thread: main
     type: chat
-- velocity:
-    time: 2162445.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 3.3333
     heard_by: settler world_soul
@@ -7560,19 +7561,25 @@ player_check_in_58:
 - event:
     duration: 0.2054
     start_time: 2162466.7223
+- event_state:
+    time: 2162466.9277
+    value: complete
 - pending_resolution:
-    answers: '[]'
+    answers: '["I take the end of the rope and walk it east, keeping the same distance
+      from the water, as far as it goes."]'
     is_checkpoint: false
-    saved_at: '2026-12-31T23:01:31.049905+00:00'
+    saved_at: '2026-12-31T23:05:09.993941+00:00'
     time: 2162466.9277
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player takes the end of the rope and walks it east, keeping the same
+      distance from the water. It runs out right at the west front corner of Montague's
+      home, which stands on the line already.
 - description:
     time: 2162445.5001000003
     value: 'player''s check-in 58: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162445.5001000003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -8048,6 +8055,23 @@ player_ties_the_knot:
     value: complete
 - involved_entity: player
 - involved_entity: settler
+player_walks_the_rope_east:
+- object:
+    type: event
+- event:
+    duration: 32.0
+    start_time: 2162466.9277
+- event_state:
+    time: 2162466.9277
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162466.9277
+    value: The player takes the end of the rope from the settler and walks it east,
+      keeping the same distance from the water, past the front of Instes's home and
+      the back of Anhes's round place, and round Anhes's ring with the rope lifted
+      over its stones. The rope runs out at the front corner of Montague's home nearest
+      to them, which stands right on the line.
 player_waves:
 - object:
     type: event
@@ -8719,10 +8743,10 @@ settler:
     x: -0.4
     y: 0.9
 - position:
-    time: 2162446.5
-    x: -10.0
+    time: 2162469.0
+    x: -11.2
     y: -9.5
-    z: 0.7
+    z: 0.2
 - speech:
     duration: 12.0
     start_time: 2162217.176
@@ -8753,7 +8777,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162446.5
+    time: 2162469.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -15801,6 +15825,20 @@ settler_shows_their_shirt:
 - event_state:
     time: 225.6284
     value: complete
+settler_sights_along_the_rope:
+- object:
+    type: event
+- event:
+    duration: 30.0
+    start_time: 2162469.0
+- event_state:
+    time: 2162469.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162469.0
+    value: The settler lies down flat on their stomach behind the peg, one eye shut,
+      and sights along the rope against the straight edge of the sea.
 settler_sits_down_hard:
 - object:
     type: event
@@ -17524,6 +17562,24 @@ world_soul:
       before I had so much as a name. I wanted you to have somewhere to come back
       to.”'
     time: 2162283.1147
+- narration:
+    text: 'You take the end of the rope and walk it east, keeping the same distance
+      from the water.
+
+
+      Behind you, Montague lies down flat on their stomach behind the peg and shuts
+      one eye, sighting along the rope against the straight edge of the sea.
+
+
+      You pass the front of Instes''s house, set well back from the line on your right,
+      and then Anhes''s round place, well forward of it on your left. At Anhes''s
+      ring you go round, lifting the rope over the stones. Then it''s open ground,
+      until the rope pulls tight in your hand.
+
+
+      It has run out right at the near front corner of Montague''s own house. The
+      house stands on the line already.'
+    time: 2162498.9277
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

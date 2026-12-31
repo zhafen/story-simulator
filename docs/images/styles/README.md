@@ -20,3 +20,9 @@ Being worked out with the user; the `montague_*` and `face_*` pictures are the n
 Eyes, for Montague, in every version:
 
 > of ordinary size for the face, but upright, each a narrow oval somewhat taller than it is wide, with ordinary irises and the whites showing; believable human eyes.
+
+## Light in Allsides
+
+The glowing ground is the only light, and it comes from all over the sky. Far-off hanging land lights itself: one flat colour with the glowing
+seams on it, no shadows and no dark side. On the ground nothing casts a shadow to one side; there is only a small soft darkening right under
+things. Say so in prompts, or the model adds a sun's shadows, even across glowing ground.

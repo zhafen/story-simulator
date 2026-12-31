@@ -15412,6 +15412,14 @@ settler_check_in_104:
 - event:
     duration: 0.2069
     start_time: 2162198.0519999997
+- event:
+    duration: 0.2069
+    start_time: 2162198.0519999997
+- object:
+    type: event
+- description:
+    time: 2162198.0519999997
+    value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
 - outcome:
     progress: complete
     value: The settler walks on beside the player to the double doors of the player's
@@ -15419,8 +15427,12 @@ settler_check_in_104:
 - event_state:
     time: 2162198.0519999997
     value: planned
+- involved_entity: settler
 - object:
     type: event
+- check_in_attention:
+    wake: true
+    why: player_catches_up ended
 - pending_resolution:
     answers: '["I go to the double doors, step to one side of them and clasp my hands
       behind my back so I can''t open them myself. I tip my head at the handles.\n\n\"Here
@@ -21827,6 +21839,7 @@ simulation_clock:
     time: 1.0
     value: '{"through": 19, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 2162198.2589
 - turn_state:
     time: 1.0
     value: '{"through": 21, "queue": [{"timestamp": "1.0", "tag": "ended.player_arrives_in_shore",
@@ -22518,6 +22531,9 @@ simulation_clock:
 - turn_state:
     time: 181548.032
     value: '{"through": 555, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 255489.499
+    value: '{"through": 558, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -22754,9 +22770,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 255489.499
-    value: '{"through": 558, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 255489.6948
     value: '{"through": 560, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -23076,6 +23089,10 @@ simulation_clock:
 - turn_state:
     time: 2162228.6568
     value: '{"through": 861, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162198.2589
+    value: '{"through": 866, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:
@@ -23887,6 +23904,11 @@ world_soul:
       folded, their half of the bread in their lap. They look at the thread, then
       at you, and wait.'
     time: 150.6
+- narration:
+    text: You hurry after Montague at a little trot. A few strides and you're level
+      with them, and you fall into the same easy walk, side by side, the sea on your
+      left.
+    time: 2162198.052
 - narration:
     text: 'You hurry after Montague at a little trot. A few strides and you''re level
       with them, and you fall into the same easy walk, side by side, the sea on your

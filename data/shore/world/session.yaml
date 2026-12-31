@@ -5670,12 +5670,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162250.2919
+    time: 2162257.9651
     x: 35.5
-    y: -9.35
-    z: 1.0
+    y: -11.5
+    z: 1.08
 - velocity:
-    time: 2162250.2919
+    time: 2162257.9651
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7238,6 +7238,9 @@ player_check_in_49:
 - event:
     duration: 0.2357
     start_time: 2162255.5294
+- event_state:
+    time: 2162255.7651
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7245,12 +7248,12 @@ player_check_in_49:
     time: 2162255.7651
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player walks in through the open doors.
 - description:
     time: 2162250.4182999996
     value: 'player''s check-in 49: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162250.4182999996
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -7455,6 +7458,29 @@ player_gestures_at_the_shrines:
 - event_state:
     time: 110.2527
     value: complete
+player_goes_into_their_home:
+- event_state:
+    time: 2162257.9651
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:28:34.346736+00:00'
+    time: 2162257.9651
+- event:
+    duration: 2.2
+    start_time: 2162255.7651
+- outcome:
+    progress: complete
+    value: The player stands inside their home, on the bare middle of the floor, the
+      doors open to the sea behind them.
+- involved_entity: settler
+- description:
+    time: 2162255.7651
+    value: The player walks past the settler through the open double doors into their
+      home, and stops a few steps in, on the bare middle of the floor.
 player_grins:
 - object:
     type: event
@@ -9888,6 +9914,33 @@ settler_check_in_108:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_109:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.217
+    start_time: 2162257.9651
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I straighten up out of the bow and follow the player in on tiptoe.
+      I go round them along the wall to the nearer end window and swing its shutters
+      open to let the light in, then stand beside it with my hands clasped under my
+      chin, watching them look, and say nothing."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:28:48.765601+00:00'
+    time: 2162258.1821000003
+- description:
+    time: 2162257.9651
+    value: 'settler''s check-in 109: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162257.9651
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_goes_into_their_home ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -15291,9 +15344,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162255.7651
-    value: '{"through": 904, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162258.1821000003
+    value: '{"through": 910, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
@@ -15304,6 +15358,7 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
+- world_clock: 2162258.1821000003
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

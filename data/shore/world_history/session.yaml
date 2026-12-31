@@ -6916,6 +6916,36 @@ player:
     y: -10.4
     z: 1.0
 - speech:
+    duration: 24.6667
+    start_time: 2162345.1322
+    text: Okay. Well, as much as I'd love to have everything completely in order before
+      the gods arrive, we will need their help to move things, because we're going
+      to be teleporting entire buildings and shrines. So why don't we walk through
+      and decide the full placement of things? Things aren't in a row right now. They
+      can be soon. And same thing for the shrines. Kind of note it all out. And then
+      we'll go talk to Anhes through the thread and see what help we can get.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2162301.8027
+    text: What? So you danced on my floor by yourself?
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    start_time: 2162279.0942
+    text: This looks amazing. Thank you. This must have taken a lot of effort.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    start_time: 2162228.6568
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
@@ -6941,25 +6971,6 @@ player:
     text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
       Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
       your preference?
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2162301.8027
-    text: What? So you danced on my floor by yourself?
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    start_time: 2162279.0942
-    text: This looks amazing. Thank you. This must have taken a lot of effort.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.6667
-    start_time: 2162228.6568
-    text: Have you thought about how you want to arrange all the houses alongside
-      the shrines?
     thread: main
     type: chat
 - attention_mask:
@@ -9589,6 +9600,9 @@ player_check_in_55:
 - event:
     duration: 0.1715
     start_time: 2162344.9607
+- event_state:
+    time: 2162334.9606999997
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9596,12 +9610,17 @@ player_check_in_55:
     time: 2162345.1322000003
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player proposes walking through and deciding where every building and
+      shrine should go, noting it down, and then asking Anhes for help moving them
+      by teleporting.
 - description:
     time: 2162334.9606999997
     value: 'player''s check-in 55: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162334.9606999997
-    value: planned
+    time: 2162345.1322
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -11140,6 +11159,14 @@ settler:
     y: -11.16
     z: 1.0
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162276.2069
     text: Well? Say something, I'm perishing over here!
@@ -11150,14 +11177,6 @@ settler:
     start_time: 2162204.37
     text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
       I left the whole middle of the floor bare, so there''s room to dance.'
-    thread: main
-    type: chat
-- speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
     thread: main
     type: chat
 - description: 'The first person of this world. They are enthusiastic, tasteful and
@@ -17141,6 +17160,36 @@ settler_check_in_120:
 - event_state:
     time: 2162334.9607
     value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_121:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2155
+    start_time: 2162369.7989
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I clutch the nearest post with both arms. Then I let go of it, finger
+      by finger, and pat it.\n\n\"Whole buildings, posts and all? Oh, how thrilling!
+      Then a proper row it shall be, and your door next to mine, I insist on that
+      much. We''ll put a peg in the ground for every corner, so Anhes has only to
+      look. I''ve pegs to spare. Come on, we''ll start at the west end, with Owzek''s!\"\n\nI
+      go out through the open doors, toward my own house, to fetch pegs and the rope,
+      beckoning the player along with one arm."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:57:37.447513+00:00'
+    time: 2162370.0143999998
+- description:
+    time: 2162345.1322000003
+    value: 'settler''s check-in 121: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162345.1322000003
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -23772,6 +23821,10 @@ simulation_clock:
     time: 67.0392
     value: '{"through": 113, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 67.27149999999999
+    value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -23791,6 +23844,7 @@ simulation_clock:
 - world_clock: 2162255.7651
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
+- world_clock: 2162370.0143999998
 - world_clock: 2162302.2874
 - world_clock: 2162326.6667
 - world_clock: 2162212.3149
@@ -23804,10 +23858,6 @@ simulation_clock:
 - world_clock: 2162293.3249
 - world_clock: 2162304.4730999996
 - world_clock: 2162324.509
-- turn_state:
-    time: 67.27149999999999
-    value: '{"through": 117, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 69.2715
     value: '{"through": 120, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -24487,6 +24537,9 @@ simulation_clock:
 - turn_state:
     time: 772213.724
     value: '{"through": 670, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 772213.8910000001
+    value: '{"through": 672, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -24723,9 +24776,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 772213.8910000001
-    value: '{"through": 672, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 1023314.0
     value: '{"through": 675, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -25085,6 +25135,10 @@ simulation_clock:
 - turn_state:
     time: 2162345.1322000003
     value: '{"through": 976, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162370.0143999998
+    value: '{"through": 980, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

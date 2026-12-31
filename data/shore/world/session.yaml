@@ -5652,6 +5652,12 @@ player:
     x: 0.8
     y: -0.6
 - speech:
+    duration: 3.7778
+    start_time: 2162279.0942
+    text: This looks amazing. Thank you. This must have taken a lot of effort.
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
@@ -5671,12 +5677,6 @@ player:
     text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
       Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
       your preference?
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    start_time: 2162279.0942
-    text: This looks amazing. Thank you. This must have taken a lot of effort.
     thread: main
     type: chat
 - position:
@@ -7317,6 +7317,28 @@ player_check_in_50:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_51:
+- event:
+    duration: 0.2247
+    start_time: 2162292.8924999996
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:41:53.312186+00:00'
+    time: 2162293.1171999997
+- object:
+    type: event
+- description:
+    time: 2162283.1147
+    value: 'player''s check-in 51: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162283.1147
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8368,6 +8390,14 @@ second_water_barrel:
     z: 0.08
 settler:
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162276.2069
     text: Well? Say something, I'm perishing over here!
@@ -8380,12 +8410,22 @@ settler:
       I left the whole middle of the floor bare, so there''s room to dance.'
     thread: main
     type: chat
+- position:
+    time: 2162284.1147
+    x: 38.8
+    y: -11.75
+    z: 1.1
+- velocity:
+    time: 2162284.1147
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
+    duration: 9.7778
+    start_time: 2162283.1147
+    text: Every blister of it, and I'd do it again tomorrow! You gave me half your
+      bread before I had so much as a name. I wanted you to have somewhere to come
+      back to.
     thread: main
     type: chat
 - gender:
@@ -8402,16 +8442,6 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2162264.2821
-    x: 38.4
-    y: -12.4
-    z: 1.08
-- velocity:
-    time: 2162264.2821
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -10076,8 +10106,15 @@ settler_check_in_111:
 - event:
     duration: 0.2427
     start_time: 2162282.872
+- event_state:
+    time: 2162283.1147
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler sags back against the wall in relief, shows the player their
+      bandaged palms, and answers.
 - pending_resolution:
     answers: '["I sag back against the wall beside the window with one hand flat on
       my chest, then hold both palms out to the player and wiggle all ten fingers.\n\n\"Every
@@ -10089,9 +10126,6 @@ settler_check_in_111:
 - description:
     time: 2162279.0942
     value: 'settler''s check-in 111: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162279.0942
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14631,6 +14665,20 @@ settler_rocks_back:
 - event_state:
     time: 11.2082
     value: complete
+settler_sags_against_the_wall:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162283.1147
+- event_state:
+    time: 2162283.1147
+    value: complete
+- description:
+    time: 2162283.1147
+    value: The settler sags back against the wall beside the window, one hand flat
+      on their chest, then holds both bandaged palms out to the player and wiggles
+      all ten fingers.
 settler_sets_the_last_posts:
 - object:
     type: event
@@ -15505,8 +15553,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162283.1147
-    value: '{"through": 929, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162293.1171999997
+    value: '{"through": 932, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
@@ -15514,6 +15562,7 @@ simulation_clock:
 - world_clock: 2162250.4182999996
 - world_clock: 2162276.2069
 - world_clock: 2162283.1147
+- world_clock: 2162293.1171999997
 - world_clock: 2162204.37
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
@@ -16288,6 +16337,20 @@ world_soul:
       and their good striped trousers, silver hair tied back with its black ribbon,
       hands clasped under their chin.'
     time: 2162275.9821
+- narration:
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
+
+
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
+
+
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

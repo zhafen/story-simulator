@@ -5648,9 +5648,15 @@ plane_appears:
     value: complete
 player:
 - facing:
-    time: 2162266.5
-    x: 0.8
-    y: -0.6
+    time: 2162297.2471
+    x: 1.0
+    y: 0.0
+- speech:
+    duration: 3.7778
+    start_time: 2162279.0942
+    text: This looks amazing. Thank you. This must have taken a lot of effort.
+    thread: main
+    type: chat
 - speech:
     duration: 4.6667
     start_time: 2162212.3149
@@ -5677,12 +5683,6 @@ player:
     text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
       Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
       your preference?
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    start_time: 2162279.0942
-    text: This looks amazing. Thank you. This must have taken a lot of effort.
     thread: main
     type: chat
 - position:
@@ -7349,6 +7349,28 @@ player_check_in_51:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_52:
+- event:
+    duration: 0.2223
+    start_time: 2162301.5804
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:13:19.075784+00:00'
+    time: 2162301.8027
+- object:
+    type: event
+- description:
+    time: 2162293.7471000003
+    value: 'player''s check-in 52: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162293.7471000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8414,6 +8436,14 @@ second_water_barrel:
     z: 0.08
 settler:
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162276.2069
     text: Well? Say something, I'm perishing over here!
@@ -8426,24 +8456,20 @@ settler:
       I left the whole middle of the floor bare, so there''s room to dance.'
     thread: main
     type: chat
-- speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
-    thread: main
-    type: chat
 - position:
-    time: 2162284.1147
-    x: 38.8
-    y: -11.75
+    time: 2162297.2471
+    x: 36.24
+    y: -11.5
     z: 1.1
 - velocity:
-    time: 2162284.1147
+    time: 2162297.2471
     x: 0.0
     y: 0.0
     z: 0.0
+- facing:
+    time: 2162297.2471
+    x: -1.0
+    y: 0.0
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -8456,6 +8482,12 @@ settler:
     pronouns: they/them
     time: 0.0
     value: nonbinary
+- speech:
+    duration: 3.3333
+    start_time: 2162298.2471
+    text: A dance, then? The floor's never had one with two people in it.
+    thread: main
+    type: chat
 - speech:
     duration: 10.0
     start_time: 2162238.8688
@@ -8472,10 +8504,6 @@ settler:
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
-- facing:
-    time: 2162265.8821
-    x: -0.95
-    y: 0.3
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -10161,8 +10189,15 @@ settler_check_in_112:
 - event:
     duration: 0.2077
     start_time: 2162293.1171999997
+- event_state:
+    time: 2162293.3249
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler lowers their hands, lays one over their heart and stands still,
+      listening.
 - pending_resolution:
     answers: '["I lower my hands, lay one over my heart and stand quite still, my
       eyes on the player, listening until they have finished."]'
@@ -10172,13 +10207,41 @@ settler_check_in_112:
 - description:
     time: 2162293.1171999997
     value: 'settler''s check-in 112: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162293.1171999997
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_thanks_with_eyes_closed ended
+settler_check_in_113:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1855
+    start_time: 2162293.5616
+- event_state:
+    time: 2162293.7471
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler dabs one eye, walks out onto the bare floor to an arm's length
+      from the player, bows and offers a hand for a dance.
+- pending_resolution:
+    answers: '["I dab the corner of one eye with the end of the linen round my palm.
+      Then I walk out onto the bare floor, stop an arm''s length from the player,
+      bow, and hold out one hand to them, palm up.\n\n\"A dance, then? The floor''s
+      never had one with two people in it.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:12:59.516772+00:00'
+    time: 2162293.7471000003
+- description:
+    time: 2162293.3249
+    value: 'settler''s check-in 113: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -14352,6 +14415,21 @@ settler_marvels_at_the_candle:
 - event_state:
     time: 353318.5216
     value: complete
+settler_offers_a_dance:
+- object:
+    type: event
+- event:
+    duration: 5.5
+    start_time: 2162293.7471
+- event_state:
+    time: 2162293.7471
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162293.7471
+    value: The settler dabs the corner of one eye with the end of the linen round
+      their palm, walks out onto the bare floor, stops an arm's length from the player,
+      bows, and holds out one hand to them, palm up.
 settler_offers_a_hand:
 - object:
     type: event
@@ -15028,6 +15106,19 @@ settler_sleeps_under_the_roof:
 - event_state:
     time: 181548.032
     value: complete
+settler_stands_listening:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2162293.3249
+- event_state:
+    time: 2162293.3249
+    value: complete
+- description:
+    time: 2162293.3249
+    value: The settler lowers their hands, lays one over their heart and stands quite
+      still, their eyes on the player.
 settler_stands_waiting:
 - object:
     type: event
@@ -15602,10 +15693,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162293.3249
-    value: '{"through": 936, "queue": [{"timestamp": "2162293.5616", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2162301.8027
+    value: '{"through": 942, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
@@ -15622,6 +15712,8 @@ simulation_clock:
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
+- world_clock: 2162293.7471000003
+- world_clock: 2162301.8027
 - world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249

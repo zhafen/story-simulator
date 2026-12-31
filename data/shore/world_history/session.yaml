@@ -17750,6 +17750,35 @@ settler_check_in_123:
 - check_in_attention:
     arrival: true
     wake: true
+settler_check_in_124:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2419
+    start_time: 2162466.9277
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lie down flat on my belly behind the peg, one eye shut, and squint
+      along the rope to the player at its far end. Then I throw one arm straight up,
+      thumb out.\nshout: \"Straight as a ruler! Hold it tight right there, I''m coming
+      to you with a peg!\"\nI scramble up, take a few pegs from a sack and the mallet,
+      and walk east along the rope to the player, looking down it as I go."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:12:54.254486+00:00'
+    time: 2162467.1695999997
+- description:
+    time: 2162466.9277
+    value: 'settler''s check-in 124: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162466.9277
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2162498.9277
+    wake: true
+    why: player_walks_the_rope_east ended
 settler_check_in_13:
 - check_in_attention:
     chose: true
@@ -24528,6 +24557,10 @@ simulation_clock:
     time: 73.13770000000001
     value: '{"through": 133, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 73.31660000000001
+    value: '{"through": 137, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -24556,6 +24589,7 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
+- world_clock: 2162467.1695999997
 - world_clock: 2162389.1416
 - world_clock: 2162345.1322000003
 - world_clock: 2162293.7471000003
@@ -24566,10 +24600,6 @@ simulation_clock:
 - world_clock: 2162466.9277
 - world_clock: 2162304.4730999996
 - world_clock: 2162324.509
-- turn_state:
-    time: 73.31660000000001
-    value: '{"through": 137, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 73.47670000000001
     value: '{"through": 141, "queue": [{"timestamp": "75.1377", "tag": "speech.chat.settler",
@@ -25243,6 +25273,9 @@ simulation_clock:
 - turn_state:
     time: 1023586.0106
     value: '{"through": 687, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 1104886.1
+    value: '{"through": 690, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -25479,9 +25512,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 1104886.1
-    value: '{"through": 690, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 1104886.3252
     value: '{"through": 692, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -25847,6 +25877,10 @@ simulation_clock:
 - turn_state:
     time: 2162466.9277
     value: '{"through": 996, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162467.1695999997
+    value: '{"through": 1003, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

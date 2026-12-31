@@ -3179,8 +3179,8 @@ hand_saw:
     z: 0.0
 hemp_rope:
 - equipment:
-    equipped_to: ''
-    time: 1395.645
+    equipped_to: settler
+    time: 2162436.0
 - object:
     type: rope
 - picture:
@@ -4679,6 +4679,9 @@ low_table:
     y: -10.9
     z: 0.08
 mallet:
+- equipment:
+    equipped_to: settler
+    time: 2162436.0
 - object:
     type: tool
 - picture:
@@ -5702,11 +5705,6 @@ player:
       your preference?
     thread: main
     type: chat
-- position:
-    time: 2162403.1416
-    x: 22.9
-    y: -9.1
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -5727,11 +5725,6 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
-- velocity:
-    time: 2162403.1416
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -5740,6 +5733,11 @@ player:
       Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
+- position:
+    time: 2162445.0
+    x: -8.8
+    y: -8.6
+    z: 1.1
 - speech:
     duration: 3.1111
     heard_by: settler world_soul
@@ -5754,6 +5752,11 @@ player:
     text: Hi, Montague. Nice to meet you again.
     thread: main
     type: chat
+- velocity:
+    time: 2162445.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 3.3333
     heard_by: settler world_soul
@@ -7509,6 +7512,32 @@ player_check_in_56:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_57:
+- event:
+    duration: 0.1779
+    start_time: 2162418.2222
+- event_state:
+    time: 2162418.4001
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:00:45.502352+00:00'
+    time: 2162418.4001
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens, keeps the settler company and leaves the lead to them
+      for now.
+- description:
+    time: 2162389.3221
+    value: 'player''s check-in 57: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8728,22 +8757,30 @@ settler:
     text: Oh, you're good at this!
     thread: main
     type: chat
-- position:
-    time: 2162402.0
-    x: 21.5
-    y: -9.2
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
+- position:
+    time: 2162444.0
+    x: -10.0
+    y: -9.0
+    z: 1.1
 - velocity:
-    time: 2162402.0
+    time: 2162444.0
     x: 0.0
     y: 0.0
     z: 0.0
+- speech:
+    duration: 12.2222
+    start_time: 2162406.0
+    text: Here's how I see it. Six homes in one straight line, all facing the water.
+      Behind them the path, wide enough for two arm in arm. And across the path the
+      four shrines, in a line of their own, each opposite its god's back wall.
+    thread: main
+    type: chat
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -10785,8 +10822,19 @@ settler_check_in_122:
 - event:
     duration: 0.1805
     start_time: 2162389.1416
+- event_state:
+    time: 2162389.3221
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The settler looks in at their own door, but the things aren''t there:
+      the two sacks of pegs are where they left them beside Anhes''s ring, and the
+      rope and the mallet lie with the other tools behind Instes''s home. So they
+      come out empty-handed, draw the two lines in the air with a hand, and pick everything
+      up on the way west. They end in front of Owzek''s home with the player, the
+      pegs over one shoulder, the rope over the other and the mallet in hand.'
 - pending_resolution:
     answers: '["I duck in at my own door and come out with the peg sack over one shoulder,
       the coil of rope over the other and the mallet in my hand. I set off west along
@@ -10801,13 +10849,41 @@ settler_check_in_122:
 - description:
     time: 2162389.1416
     value: 'settler''s check-in 122: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162389.1416
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_follows_along_the_shore ended
+settler_check_in_123:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 27.1
+    start_time: 2162418.4001
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I drop the sacks with a thump, kneel at the front corner of Owzek''s
+      house and knock in a peg right against it. I tie the rope to it, then hold its
+      other end out to the player.\n\n\"Owzek''s stays put, and everybody lines up
+      on it, in the order they''re in now. Would you walk this east for me, as far
+      as it goes, keeping the same distance from the water? I''ll squint along it
+      and shout if you wander.\"\n\nOnce they have it, I lie down flat on my stomach
+      behind the peg, one eye shut, to sight along the rope against the straight edge
+      of the sea."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:01:07.398530+00:00'
+    time: 2162445.5001000003
+- description:
+    time: 2162418.4001
+    value: 'settler''s check-in 123: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162418.4001
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_13:
 - check_in_attention:
     chose: true
@@ -13937,6 +14013,34 @@ settler_clutches_a_post:
     time: 2162370.0144
     value: The settler clutches the nearest post of the player's home with both arms,
       then lets go of it, finger by finger, and pats it.
+settler_collects_the_pegs:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2162419.5
+- event_state:
+    time: 2162419.5
+    value: complete
+- involved_entity: thousand_pegs
+- description:
+    time: 2162419.5
+    value: The settler swings the two sacks of pegs beside Anhes's ring over one shoulder.
+settler_collects_the_rope_and_mallet:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162432.0
+- event_state:
+    time: 2162432.0
+    value: complete
+- involved_entity: hemp_rope
+- description:
+    time: 2162432.0
+    value: Behind Instes's home the settler hangs the coil of rope over the other
+      shoulder and takes the mallet in hand, then goes on to the front of Owzek's
+      home.
 settler_considers_their_looks:
 - object:
     type: event
@@ -14101,6 +14205,21 @@ settler_draws_the_path:
     value: The settler claps their hands together once and walks the last step up
       to the player's double doors, drawing a winding line in the air ahead with one
       finger. The doors stay shut.
+settler_draws_two_lines_in_the_air:
+- object:
+    type: event
+- event:
+    duration: 13.0
+    start_time: 2162406.0
+- event_state:
+    time: 2162406.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162406.0
+    value: The settler walks on west along the shore with the player beside them and
+      draws two long level lines in the air with one hand, one above the other, while
+      they explain.
 settler_dresses:
 - object:
     type: event
@@ -14918,6 +15037,19 @@ settler_looks_along_the_roofs:
 - event_state:
     time: 2122477.2703
     value: complete
+settler_looks_in_at_their_own_door:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162402.0
+- event_state:
+    time: 2162402.0
+    value: complete
+- description:
+    time: 2162402.0
+    value: The settler ducks in at their own door, finds neither pegs nor rope nor
+      mallet there, and comes out again empty-handed.
 settler_looks_over_the_gifts:
 - object:
     type: event
@@ -16369,8 +16501,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162389.3221
-    value: '{"through": 987, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162445.5001000003
+    value: '{"through": 993, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16378,7 +16510,9 @@ simulation_clock:
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
+- world_clock: 2162418.4001
 - world_clock: 2162276.2069
+- world_clock: 2162445.5001000003
 - world_clock: 2162302.0426
 - world_clock: 2162283.1147
 - world_clock: 2162324.2613
@@ -16869,6 +17003,9 @@ third_timber:
     y: -9.6
     z: 0.0
 thousand_pegs:
+- equipment:
+    equipped_to: settler
+    time: 2162422.5
 - object:
     type: pegs
 - picture:

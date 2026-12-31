@@ -5691,24 +5691,36 @@ player:
     text: This looks amazing. Thank you. This must have taken a lot of effort.
     thread: main
     type: chat
+- position:
+    time: 2162329.2613
+    x: 35.05
+    y: -11.85
+    z: 1.1
+- velocity:
+    time: 2162329.2613
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
     text: All right, let's head in.
     thread: main
     type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2162324.2613
+    text: Not anywhere near as good as you are.
+    thread: main
+    type: chat
 - object:
     type: player
-- position:
-    time: 2162322.9731
-    x: 35.6
-    y: -12.4
-    z: 1.1
-- velocity:
-    time: 2162322.9731
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- speech:
+    duration: 3.7778
+    start_time: 2162331.0
+    text: What time is it, by the way, and when will the pantheon be arriving?
+    thread: main
+    type: chat
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -7411,6 +7423,9 @@ player_check_in_54:
 - event:
     duration: 0.1771
     start_time: 2162324.0842
+- event_state:
+    time: 2162324.2613
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7418,12 +7433,13 @@ player_check_in_54:
     time: 2162324.2613
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player returns the compliment with a slight smile, dances on for a
+      few beats, then asks what time it is and when the pantheon will be arriving.
 - description:
     time: 2162311.9475
     value: 'player''s check-in 54: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162311.9475
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -7543,6 +7559,20 @@ player_chuckles:
 - description:
     time: 2162301.8027
     value: The player chuckles, looking at the settler and their outstretched hand.
+player_dances_on_for_a_few_beats:
+- object:
+    type: event
+- event:
+    duration: 6.7387
+    start_time: 2162324.2613
+- event_state:
+    time: 2162324.2613
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162324.2613
+    value: The player gives a slight smile and dances on with the settler for a few
+      beats more, still at a polite distance, then asks about the time and the gods.
 player_eats_their_bread:
 - object:
     type: event
@@ -8557,6 +8587,16 @@ settler:
       from them to every door. Would you have it otherwise?
     thread: main
     type: chat
+- position:
+    time: 2162329.2613
+    x: 36.15
+    y: -11.85
+    z: 1.1
+- velocity:
+    time: 2162329.2613
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - facing:
     time: 2162297.2471
     x: -1.0
@@ -8596,16 +8636,6 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2162322.9731
-    x: 35.6
-    y: -11.3
-    z: 1.1
-- velocity:
-    time: 2162322.9731
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -10494,6 +10524,31 @@ settler_check_in_117:
 - check_in_attention:
     wake: true
     why: player_follows_the_settlers_lead ended
+settler_check_in_118:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2477
+    start_time: 2162324.2613
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I dance on with small, slow steps, one ear tilted toward the player,
+      and listen."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:48:11.530495+00:00'
+    time: 2162324.509
+- description:
+    time: 2162324.2613
+    value: 'settler''s check-in 118: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162324.2613
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_dances_on_for_a_few_beats ended
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -16002,9 +16057,12 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162324.2613
-    value: '{"through": 963, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 2162324.509
+    value: '{"through": 967, "queue": [{"timestamp": "2162326.4835", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2162334.7778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
@@ -16032,6 +16090,7 @@ simulation_clock:
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2162304.4730999996
+- world_clock: 2162324.509
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

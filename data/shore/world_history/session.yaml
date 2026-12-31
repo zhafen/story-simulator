@@ -6855,6 +6855,13 @@ player:
 - attention_mask:
     time: 2.5
     value: speech contact sight
+- speech:
+    duration: 5.1111
+    start_time: 2162199.052
+    text: So, Montague, this all looks really great so far, and I'm looking forward
+      to seeing the inside.
+    thread: main
+    type: chat
 - attention_mask:
     time: 69.4603
     value: none
@@ -15414,9 +15421,20 @@ settler_check_in_104:
     start_time: 2162198.0519999997
 - event:
     duration: 0.2069
+    start_time: 2162204.1631
+- event:
+    duration: 0.2069
     start_time: 2162198.0519999997
 - object:
     type: event
+- pending_resolution:
+    answers: '["I go to the double doors, step to one side of them and clasp my hands
+      behind my back so I can''t open them myself. I tip my head at the handles.\n\n\"Here
+      it is, Peach Tea. It''s your door, so you go first.\"\n\nMy eyes stay on their
+      face."]'
+    is_checkpoint: false
+    saved_at: '2026-12-30T16:47:19.860617+00:00'
+    time: 2162198.2589
 - description:
     time: 2162198.0519999997
     value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
@@ -15432,15 +15450,19 @@ settler_check_in_104:
     type: event
 - check_in_attention:
     wake: true
+    why: player said something
+- check_in_attention:
+    wake: true
     why: player_catches_up ended
 - pending_resolution:
-    answers: '["I go to the double doors, step to one side of them and clasp my hands
-      behind my back so I can''t open them myself. I tip my head at the handles.\n\n\"Here
-      it is, Peach Tea. It''s your door, so you go first.\"\n\nMy eyes stay on their
-      face."]'
+    answers: '["I press one hand to my heart as I walk, give a single skip, and lengthen
+      my stride toward the player''s home, keeping beside them, the other hand still
+      held out ahead at its roof.\n\n\"Great! Oh, I shall live on that for a week.
+      The inside is the best of it: I left the whole middle of the floor bare, so
+      there''s room to dance.\""]'
     is_checkpoint: false
-    saved_at: '2026-12-30T16:47:19.860617+00:00'
-    time: 2162198.2589
+    saved_at: '2026-12-31T16:45:00.514944+00:00'
+    time: 2162204.37
 - description:
     time: 2162198.0519999997
     value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
@@ -21839,7 +21861,6 @@ simulation_clock:
     time: 1.0
     value: '{"through": 19, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- world_clock: 2162198.2589
 - turn_state:
     time: 1.0
     value: '{"through": 21, "queue": [{"timestamp": "1.0", "tag": "ended.player_arrives_in_shore",
@@ -21850,6 +21871,8 @@ simulation_clock:
     time: 1.1698
     value: '{"through": 26, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 2162198.2589
+- world_clock: 2162204.37
 - turn_state:
     time: 1.2099
     value: '{"through": 30, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -22534,6 +22557,12 @@ simulation_clock:
 - turn_state:
     time: 255489.499
     value: '{"through": 558, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 255489.6948
+    value: '{"through": 560, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 255489.6948
+    value: '{"through": 563, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -22770,12 +22799,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 255489.6948
-    value: '{"through": 560, "queue": [], "sight": {"player": [], "settler": []}}'
-- turn_state:
-    time: 255489.6948
-    value: '{"through": 563, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 255661.6452
     value: '{"through": 568, "queue": [{"timestamp": "255693.4232", "tag": "speech.chat.anhes_ring",
@@ -23093,6 +23116,14 @@ simulation_clock:
 - turn_state:
     time: 2162198.2589
     value: '{"through": 866, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162198.0521
+    value: '{"through": 851, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162204.37
+    value: '{"through": 871, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

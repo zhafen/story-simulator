@@ -5647,6 +5647,13 @@ plane_appears:
     time: 1023314.1559
     value: complete
 player:
+- speech:
+    duration: 5.1111
+    start_time: 2162199.052
+    text: So, Montague, this all looks really great so far, and I'm looking forward
+      to seeing the inside.
+    thread: main
+    type: chat
 - object:
     type: player
 - speech:
@@ -9564,6 +9571,34 @@ settler_check_in_103:
 - check_in_attention:
     wake: true
     why: settler_waves_back ended
+settler_check_in_104:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2069
+    start_time: 2162204.1631
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I press one hand to my heart as I walk, give a single skip, and lengthen
+      my stride toward the player''s home, keeping beside them, the other hand still
+      held out ahead at its roof.\n\n\"Great! Oh, I shall live on that for a week.
+      The inside is the best of it: I left the whole middle of the floor bare, so
+      there''s room to dance.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:45:00.514944+00:00'
+    time: 2162204.37
+- description:
+    time: 2162198.0519999997
+    value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162198.0519999997
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -14900,6 +14935,11 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2162204.37
+    value: '{"through": 871, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- world_clock: 2162204.37
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -15105,10 +15145,6 @@ simulation_clock:
 - world_clock: 46087.689600000005
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162198.0519999997
-    value: '{"through": 849, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 sixth_timber:
 - object:
     type: timber

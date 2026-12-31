@@ -7680,6 +7680,28 @@ player_check_in_60:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_61:
+- event:
+    duration: 0.2299
+    start_time: 2162556.7252
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:18:41.966452+00:00'
+    time: 2162556.9551000004
+- object:
+    type: event
+- description:
+    time: 2162549.1695999997
+    value: 'player''s check-in 61: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162549.1695999997
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_7:
 - event:
     duration: 0.95
@@ -8841,6 +8863,13 @@ settler:
     thread: main
     type: shout
 - speech:
+    duration: 7.5556
+    start_time: 2162549.1696
+    text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
+      goes behind it, so it''s too near the water. Come and be shocked with me.'
+    thread: main
+    type: chat
+- speech:
     duration: 4.8889
     start_time: 2162542.0
     text: Look at that. My house was on the line all along! Pure genius. Or luck,
@@ -8864,8 +8893,8 @@ settler:
     thread: main
     type: chat
 - position:
-    time: 2162531.0
-    x: 18.0
+    time: 2162580.1696
+    x: 3.0
     y: -9.4
     z: 1.1
 - speech:
@@ -8893,7 +8922,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2162531.0
+    time: 2162580.1696
     x: 0.0
     y: 0.0
     z: 0.0
@@ -11122,8 +11151,16 @@ settler_check_in_126:
 - event:
     duration: 18.0
     start_time: 2162531.1695999997
+- event_state:
+    time: 2162549.1696
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler offers the player the crook of their arm and sets off west
+      along the rope toward Anhes's round place at a stroll. Whether the player takes
+      the arm and comes along is theirs to say.
 - pending_resolution:
     answers: '["I tuck the mallet under one arm and hold out the crook of the other
       to the player.\n\"Now we see who''s out of line. Anhes''s little round one first:
@@ -11136,9 +11173,6 @@ settler_check_in_126:
 - description:
     time: 2162547.0569
     value: 'settler''s check-in 126: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162547.0569
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     arrival: true
@@ -15524,6 +15558,20 @@ settler_offers_a_hand_up:
 - event_state:
     time: 340.44419999999997
     value: complete
+settler_offers_an_arm:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2162549.1696
+- event_state:
+    time: 2162549.1696
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162549.1696
+    value: The settler tucks the mallet under one arm and holds out the crook of the
+      other to the player.
 settler_offers_half:
 - object:
     type: event
@@ -16313,6 +16361,20 @@ settler_strokes_the_velvet:
 - event_state:
     time: 243.7596
     value: complete
+settler_strolls_to_the_round_place:
+- object:
+    type: event
+- event:
+    duration: 18.0
+    start_time: 2162562.1696
+- event_state:
+    time: 2162562.1696
+    value: complete
+- involved_entity: anhes_place
+- description:
+    time: 2162562.1696
+    value: The settler sets off west along the rope toward Anhes's round place, at
+      a stroll, so that the player can keep beside them.
 settler_sweeps_an_arm_along_the_roofs:
 - object:
     type: event
@@ -16859,8 +16921,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162549.1695999997
-    value: '{"through": 1015, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162556.9551000004
+    value: '{"through": 1018, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16892,6 +16954,7 @@ simulation_clock:
 - world_clock: 2162389.3221
 - world_clock: 2162547.0569
 - world_clock: 2162467.1695999997
+- world_clock: 2162556.9551000004
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2162345.1322000003
@@ -17655,6 +17718,32 @@ world_soul:
       They keep beside you, at your pace. Their own house is going by on your right,
       and yours is next.'
     time: 2162212.15
+- narration:
+    text: 'Far off at the other end of the rope, an arm shoots straight up from the
+      ground, thumb out. “Straight as a ruler! Hold it tight right there, I''m coming
+      to you with a peg!”
+
+
+      Montague scrambles up and comes along the whole length of the rope, looking
+      down it as they go. They kneel by your feet, knock in a peg with three taps
+      of the mallet, take the end from you and tie it off, tight.
+
+
+      Then they look from the rope to the corner of their own house, standing right
+      on it, and pat the corner post. “Look at that. My house was on the line all
+      along! Pure genius. Or luck, but let''s say genius.”
+
+
+      They tuck the mallet under one arm and hold out the crook of the other to you.
+
+
+      “Now we see who''s out of line. Anhes''s little round one first: the rope goes
+      behind it, so it''s too near the water. Come and be shocked with me.”
+
+
+      They set off west along the rope at a stroll, slow enough for you to keep beside
+      them.'
+    time: 2162572.0
 - narration:
     text: 'You step in after Montague and follow their lead, hand in hand, with a
       polite full step of floor between you.

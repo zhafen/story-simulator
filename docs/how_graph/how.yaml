@@ -442,6 +442,28 @@ story_sim_event_driven_simulation:
     - how: How do events unfold over time?
     - how_parent: story_sim_narrative
 
+story_sim_timescales:
+    - description: >
+          A fight is settled in fractions of a second, while building, sleeping
+          and travel take hours or days, all on one world clock. Open.
+    - how: How are different timescales handled, for combat and for daily activities?
+    - how_parent: story_sim_event_driven_simulation
+    - question:
+          value: How do we handle different timescales for combat and for daily activities?
+          suggestion: A combat mode, the candidate to work out first.
+          status: open
+
+story_sim_combat_mode:
+    - description: >
+          The world has a combat mode apart from its ordinary one. In it, time
+          moves in fine steps and the combat rules apply. Outside it, daily
+          activities run in long stretches at ordinary set speeds. The candidate
+          in focus, not chosen yet. Undecided: what starts and ends it, whom it
+          covers, and what happens to everyone else meanwhile.
+    - solution:
+          value: story_sim_timescales
+          selected: false
+
 story_sim_ai_judgment:
     - description: Each resolve/plan step is answered by the host, its subagent, or an in-process keyed subagent.
     - how: How does AI decide what happens?

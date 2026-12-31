@@ -7483,6 +7483,28 @@ player_check_in_55:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_56:
+- event:
+    duration: 0.2383
+    start_time: 2162388.9033000004
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:58:08.493303+00:00'
+    time: 2162389.1416
+- object:
+    type: event
+- description:
+    time: 2162370.0143999998
+    value: 'player''s check-in 56: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162370.0143999998
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8637,22 +8659,21 @@ settler:
       at the thread. Oh, and I'm in shirt sleeves!
     thread: main
     type: chat
-- position:
-    time: 2162329.2613
-    x: 36.15
-    y: -11.85
-    z: 1.1
-- velocity:
-    time: 2162329.2613
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
     text: Every blister of it, and I'd do it again tomorrow! You gave me half your
       bread before I had so much as a name. I wanted you to have somewhere to come
       back to.
+    thread: main
+    type: chat
+- speech:
+    duration: 14.8889
+    start_time: 2162374.0144
+    text: Whole buildings, posts and all? Oh, how thrilling! Then a proper row it
+      shall be, and your door next to mine, I insist on that much. We'll put a peg
+      in the ground for every corner, so Anhes has only to look. I've pegs to spare.
+      Come on, we'll start at the west end, with Owzek's!
     thread: main
     type: chat
 - speech:
@@ -8688,12 +8709,22 @@ settler:
     text: Oh, you're good at this!
     thread: main
     type: chat
+- position:
+    time: 2162402.0
+    x: 21.5
+    y: -9.2
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
+- velocity:
+    time: 2162402.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -10700,8 +10731,16 @@ settler_check_in_121:
 - event:
     duration: 0.2155
     start_time: 2162369.7989
+- event_state:
+    time: 2162370.0144
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler clutches a post of the player's home, lets go of it, agrees
+      with delight to a proper row pegged out on the ground, and sets off for their
+      own house to fetch pegs and the rope, beckoning the player along.
 - pending_resolution:
     answers: '["I clutch the nearest post with both arms. Then I let go of it, finger
       by finger, and pat it.\n\n\"Whole buildings, posts and all? Oh, how thrilling!
@@ -10716,9 +10755,6 @@ settler_check_in_121:
 - description:
     time: 2162345.1322000003
     value: 'settler''s check-in 121: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162345.1322000003
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -13838,6 +13874,20 @@ settler_check_in_99:
 - check_in_attention:
     wake: true
     why: anhes_has_answered_2122477 ended
+settler_clutches_a_post:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162370.0144
+- event_state:
+    time: 2162370.0144
+    value: complete
+- involved_entity: peach_tea_home
+- description:
+    time: 2162370.0144
+    value: The settler clutches the nearest post of the player's home with both arms,
+      then lets go of it, finger by finger, and pats it.
 settler_considers_their_looks:
 - object:
     type: event
@@ -15354,6 +15404,21 @@ settler_sags_against_the_wall:
     value: The settler sags back against the wall beside the window, one hand flat
       on their chest, then holds both bandaged palms out to the player and wiggles
       all ten fingers.
+settler_sets_off_for_pegs:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2162388.0
+- event_state:
+    time: 2162388.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162388.0
+    value: The settler goes out through the open doors and west along the shore toward
+      their own house to fetch pegs and the rope, beckoning the player along with
+      one arm.
 settler_sets_the_last_posts:
 - object:
     type: event
@@ -16255,8 +16320,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162370.0143999998
-    value: '{"through": 980, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162389.1416
+    value: '{"through": 983, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16282,6 +16347,7 @@ simulation_clock:
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
+- world_clock: 2162389.1416
 - world_clock: 2162345.1322000003
 - world_clock: 2162293.7471000003
 - world_clock: 2162301.8027
@@ -17054,6 +17120,29 @@ world_soul:
 
       “Oh, you''re good at this!”'
     time: 2162322.9731
+- narration:
+    text: '“Okay. Well, as much as I''d love to have everything completely in order
+      before the gods arrive, we will need their help to move things, because we''re
+      going to be teleporting entire buildings and shrines. So why don''t we walk
+      through and decide the full placement of things? Things aren''t in a row right
+      now. They can be soon. And same thing for the shrines. Kind of note it all out.
+      And then we''ll go talk to Anhes through the thread and see what help we can
+      get.”
+
+
+      Montague clutches the nearest post with both arms. Then they let go of it, finger
+      by finger, and pat it.
+
+
+      “Whole buildings, posts and all? Oh, how thrilling! Then a proper row it shall
+      be, and your door next to mine, I insist on that much. We''ll put a peg in the
+      ground for every corner, so Anhes has only to look. I''ve pegs to spare. Come
+      on, we''ll start at the west end, with Owzek''s!”
+
+
+      They go out through the open doors and off along the shore toward their own
+      house, beckoning you along with one arm.'
+    time: 2162388.0
 - narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 

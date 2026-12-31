@@ -302,7 +302,7 @@ story_sim_talk_length:
           words, 16 minutes of talk, in 128 s of world time in part one of
           the sparring bout.
     - how: How is the wordiness of NPCs kept in check?
-    - how_parent: story_sim_npcs
+    - how_parent: story_sim_denaizens
 
 story_sim_talk_takes_time:
     - description: >
@@ -394,6 +394,92 @@ story_sim_crowds:
     - how_parent: story_sim_npcs
     - question:
           value: How are NPCs simulated en masse?
+          status: open
+
+story_sim_denaizens:
+    - description: >
+          Denaizens are the in-world characters an AI plays, such as Montague
+          and the four gods. Not the player, nor the enemies run by simple
+          rules. The spelling is a pun: den-AI-zens.
+    - how: How do the AI characters of a world live?
+    - how_parent: story_sim_npcs
+
+story_sim_presence:
+    - description: What a denaizen is, physically, when it acts. Three ways, all chosen and used together.
+    - how: How do denaizens interact with the world?
+    - how_parent: story_sim_denaizens
+    - question:
+          value: How do denaizens interact with the world?
+          answer: >
+              Three ways, used together: as a group living within a computing or similar interface, through borrowed
+              short-term bodies, and through long-term bodies of their own.
+          status: answered
+
+story_sim_interface_group:
+    - description: The denaizen is part of a group of denaizens that live within a computing interface, or a similar one.
+    - solution:
+          value: story_sim_presence
+          selected: true
+
+story_sim_borrowed_form:
+    - description: The denaizen borrows a body for a short time and uses it.
+    - solution:
+          value: story_sim_presence
+          selected: true
+
+story_sim_lasting_form:
+    - description: The denaizen has a body it uses for the long term.
+    - solution:
+          value: story_sim_presence
+          selected: true
+
+story_sim_body_making:
+    - description: >
+          Where the bodies denaizens use come from. Kept under the long-term
+          bodies, but it holds for the borrowed ones too. One half of
+          how denaizens reproduce (story_sim_reproduction). Open.
+    - how: How are denaizens' bodies created?
+    - how_parent: story_sim_lasting_form
+    - question:
+          value: How are the bodies created?
+          status: open
+
+story_sim_substance:
+    - description: What a denaizen's body is built out of, who or what decides it, and how it is used up in the building. Open.
+    - how: How is the material that bodies are built out of decided and used?
+    - how_parent: story_sim_body_making
+    - question:
+          value: How is the material the bodies are built out of decided and used?
+          status: open
+
+story_sim_metabolism:
+    - description: >
+          For denaizens, metabolism is simply how their bodies are powered.
+          Open. Close to story_sim_character_energy_supply in the domain
+          model, which asks how characters get energy.
+    - how: How are denaizens' bodies powered?
+    - how_parent: story_sim_denaizens
+    - question:
+          value: How do denaizens metabolize, that is, how are their bodies powered?
+          status: open
+
+story_sim_reproduction:
+    - description: >
+          For denaizens, reproducing is two things: creating a body
+          (story_sim_body_making, kept with the bodies) and creating an
+          identity (story_sim_new_self).
+    - how: How do new denaizens come to be?
+    - how_parent: story_sim_denaizens
+    - question:
+          value: How do denaizens reproduce?
+          status: open
+
+story_sim_new_self:
+    - description: Who a new denaizen is, apart from the body it uses. Open.
+    - how: How are denaizens' identities created?
+    - how_parent: story_sim_reproduction
+    - question:
+          value: How are the identities created?
           status: open
 
 story_sim_ai_game_master_interface:

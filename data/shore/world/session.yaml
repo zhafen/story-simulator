@@ -5703,15 +5703,10 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162329.2613
-    x: 35.05
-    y: -11.85
+    time: 2162403.1416
+    x: 22.9
+    y: -9.1
     z: 1.1
-- velocity:
-    time: 2162329.2613
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -5732,6 +5727,11 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- velocity:
+    time: 2162403.1416
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -7487,6 +7487,9 @@ player_check_in_56:
 - event:
     duration: 0.2383
     start_time: 2162388.9033000004
+- event_state:
+    time: 2162389.1416
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7494,12 +7497,13 @@ player_check_in_56:
     time: 2162389.1416
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player follows the settler out and along the shore, and for now leaves
+      the lead and the ordering of things to them.
 - description:
     time: 2162370.0143999998
     value: 'player''s check-in 56: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162370.0143999998
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -7692,6 +7696,21 @@ player_fades_out:
     time: 441.241
     value: complete
 - involved_entity: settler
+player_follows_along_the_shore:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2162389.1416
+- event_state:
+    time: 2162389.1416
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162389.1416
+    value: The player follows the settler out through the open doors and west along
+      the shore, saying nothing, content to let the settler take the lead and set
+      things in order as they see fit for a while.
 player_follows_the_settlers_lead:
 - object:
     type: event
@@ -10759,6 +10778,36 @@ settler_check_in_121:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_122:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1805
+    start_time: 2162389.1416
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I duck in at my own door and come out with the peg sack over one shoulder,
+      the coil of rope over the other and the mallet in my hand. I set off west along
+      the shore for Owzek''s house, the player beside me. As I walk I draw two long
+      level lines in the air with the mallet, one above the other.\n\n\"Here''s how
+      I see it. Six homes in one straight line, all facing the water. Behind them
+      the path, wide enough for two arm in arm. And across the path the four shrines,
+      in a line of their own, each opposite its god''s back wall.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:00:11.092219+00:00'
+    time: 2162389.3221
+- description:
+    time: 2162389.1416
+    value: 'settler''s check-in 122: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162389.1416
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_follows_along_the_shore ended
 settler_check_in_13:
 - check_in_attention:
     chose: true
@@ -16320,8 +16369,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162389.1416
-    value: '{"through": 983, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162389.3221
+    value: '{"through": 987, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16347,6 +16396,7 @@ simulation_clock:
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
+- world_clock: 2162389.3221
 - world_clock: 2162389.1416
 - world_clock: 2162345.1322000003
 - world_clock: 2162293.7471000003

@@ -5691,16 +5691,6 @@ player:
     text: This looks amazing. Thank you. This must have taken a lot of effort.
     thread: main
     type: chat
-- position:
-    time: 2162313.7885
-    x: 35.85
-    y: -11.65
-    z: 1.1
-- velocity:
-    time: 2162313.7885
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -5709,6 +5699,16 @@ player:
     type: chat
 - object:
     type: player
+- position:
+    time: 2162322.9731
+    x: 35.6
+    y: -12.4
+    z: 1.1
+- velocity:
+    time: 2162322.9731
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -7407,6 +7407,28 @@ player_check_in_53:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_54:
+- event:
+    duration: 0.1771
+    start_time: 2162324.0842
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:44:38.049079+00:00'
+    time: 2162324.2613
+- object:
+    type: event
+- description:
+    time: 2162311.9475
+    value: 'player''s check-in 54: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162311.9475
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8535,16 +8557,6 @@ settler:
       from them to every door. Would you have it otherwise?
     thread: main
     type: chat
-- position:
-    time: 2162314.9731
-    x: 36.59
-    y: -11.65
-    z: 1.1
-- velocity:
-    time: 2162314.9731
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - facing:
     time: 2162297.2471
     x: -1.0
@@ -8584,6 +8596,22 @@ settler:
     type: chat
 - object:
     type: person
+- position:
+    time: 2162322.9731
+    x: 35.6
+    y: -11.3
+    z: 1.1
+- velocity:
+    time: 2162322.9731
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- speech:
+    duration: 1.1111
+    start_time: 2162322.9731
+    text: Oh, you're good at this!
+    thread: main
+    type: chat
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -10440,8 +10468,16 @@ settler_check_in_117:
 - event:
     duration: 0.159
     start_time: 2162311.7885
+- event_state:
+    time: 2162311.9475
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler matches the player's distance and leads them once more round
+      the floor, then lifts their joined hands by the open doors, leaving room to
+      turn underneath.
 - pending_resolution:
     answers: '["I match the player''s distance to the inch, arm long, back very straight,
       and tuck my free hand behind me. I count under my breath with little nods and
@@ -10454,9 +10490,6 @@ settler_check_in_117:
 - description:
     time: 2162311.7885
     value: 'settler''s check-in 117: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162311.7885
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14435,6 +14468,21 @@ settler_leads_into_a_turn:
     time: 2162313.9731
     value: The settler takes one step back, drawing the player gently by the hand
       into the first step of a slow turn round the middle of the room.
+settler_leads_round_the_floor:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 2162314.9731
+- event_state:
+    time: 2162314.9731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162314.9731
+    value: The settler matches the player's distance to the inch, arm long, back very
+      straight, free hand tucked behind them, and leads the player once more round
+      the middle of the floor, counting under their breath with little nods.
 settler_leads_the_way:
 - event_state:
     time: 2162224.323
@@ -14500,6 +14548,20 @@ settler_lets_the_light_in:
       goes round them along the wall to the window in the east end and swings its
       shutters open, so that light comes in. Then they stand beside it with their
       hands clasped under their chin, watching the player look, and say nothing.
+settler_lifts_their_joined_hands:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2162322.9731
+- event_state:
+    time: 2162322.9731
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162322.9731
+    value: As the two pass the open doors, the settler lifts their joined hands high,
+      leaving room for the player to turn underneath if they like.
 settler_listens_to_the_player:
 - object:
     type: event
@@ -15940,8 +16002,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162311.9475
-    value: '{"through": 960, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162324.2613
+    value: '{"through": 963, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -15951,6 +16013,7 @@ simulation_clock:
 - world_clock: 2162276.2069
 - world_clock: 2162302.0426
 - world_clock: 2162283.1147
+- world_clock: 2162324.2613
 - world_clock: 2162293.1171999997
 - world_clock: 2162204.37
 - world_clock: 2162311.9475
@@ -16694,6 +16757,22 @@ world_soul:
       They keep beside you, at your pace. Their own house is going by on your right,
       and yours is next.'
     time: 2162212.15
+- narration:
+    text: 'You step in after Montague and follow their lead, hand in hand, with a
+      polite full step of floor between you.
+
+
+      They match your distance to the inch. Arm long, back very straight, free hand
+      tucked behind them, they lead you once more round the middle of the room, counting
+      under their breath with little nods.
+
+
+      As you pass the open doors, they lift your joined hands high, leaving room for
+      you to turn underneath if you like.
+
+
+      “Oh, you''re good at this!”'
+    time: 2162322.9731
 - narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 

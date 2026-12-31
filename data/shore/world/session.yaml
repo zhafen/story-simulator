@@ -1391,6 +1391,16 @@ den_beam_west:
     z: 3.08
 den_door_east:
 - parent: peach_tea_home
+- position:
+    time: 2162252.8
+    x: 36.55
+    y: -10.52
+    z: 0.12
+- dimensions:
+    time: 2162252.8
+    x: 0.05
+    y: 1.07
+    z: 2.85
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -1405,21 +1415,21 @@ den_door_east:
     value: 'The east leaf of the double doors of the player''s home: upright oak boards
       on two cross boards and a slanting one, its low end on the hinge side, hung
       on two iron strap hinges.'
-- dimensions:
-    time: 1023314.0
-    x: 1.07
-    y: 0.05
-    z: 2.85
 - mass:
     time: 1023314.0
     value: 50.0
-- position:
-    time: 1023314.0
-    x: 36.05
-    y: -9.98
-    z: 0.12
 den_door_west:
 - parent: peach_tea_home
+- position:
+    time: 2162252.8
+    x: 34.45
+    y: -10.52
+    z: 0.12
+- dimensions:
+    time: 2162252.8
+    x: 0.05
+    y: 1.07
+    z: 2.85
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -1434,19 +1444,9 @@ den_door_west:
     value: 'The west leaf of the double doors of the player''s home: upright oak boards
       on two cross boards and a slanting one, its low end on the hinge side, hung
       on two iron strap hinges.'
-- dimensions:
-    time: 1023314.0
-    x: 1.07
-    y: 0.05
-    z: 2.85
 - mass:
     time: 1023314.0
     value: 50.0
-- position:
-    time: 1023314.0
-    x: 34.95
-    y: -9.98
-    z: 0.12
 den_post_back_east:
 - parent: peach_tea_home
 - texture:
@@ -7234,6 +7234,28 @@ player_check_in_48:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_49:
+- event:
+    duration: 0.2357
+    start_time: 2162255.5294
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:26:53.099663+00:00'
+    time: 2162255.7651
+- object:
+    type: event
+- description:
+    time: 2162250.4182999996
+    value: 'player''s check-in 49: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162250.4182999996
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_5:
 - event:
     duration: 3.67
@@ -8263,17 +8285,6 @@ second_water_barrel:
     y: -13.6
     z: 0.08
 settler:
-- facing:
-    time: 2162238.8688
-    x: 1.0
-    y: -0.4
-- speech:
-    duration: 7.7778
-    start_time: 2162204.37
-    text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
-      I left the whole middle of the floor bare, so there''s room to dance.'
-    thread: main
-    type: chat
 - speech:
     duration: 12.0
     start_time: 2162217.176
@@ -8282,16 +8293,13 @@ settler:
       from them to every door. Would you have it otherwise?
     thread: main
     type: chat
-- position:
-    time: 2162240.2688
-    x: 36.6
-    y: -8.8
-    z: 1.0
-- velocity:
-    time: 2162240.2688
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- speech:
+    duration: 7.7778
+    start_time: 2162204.37
+    text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
+      I left the whole middle of the floor bare, so there''s room to dance.'
+    thread: main
+    type: chat
 - gender:
     pronouns: they/them
     time: 0.0
@@ -8306,6 +8314,26 @@ settler:
     type: chat
 - object:
     type: person
+- position:
+    time: 2162254.0
+    x: 36.9
+    y: -9.3
+    z: 1.0
+- velocity:
+    time: 2162254.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- facing:
+    time: 2162254.0
+    x: -1.0
+    y: -0.1
+- speech:
+    duration: 1.1111
+    start_time: 2162254.4183
+    text: Welcome home, Peach Tea.
+    thread: main
+    type: chat
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -9836,8 +9864,15 @@ settler_check_in_108:
 - event:
     duration: 0.2153
     start_time: 2162250.2029999997
+- event_state:
+    time: 2162250.4183
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler opens both doors of the player's home wide, inward, steps aside
+      and bows the player in.
 - pending_resolution:
     answers: '["I take hold of both doors, look back at the player over my shoulder,
       and open the two leaves wide at once. Then I step aside, clear of the doorway,
@@ -9849,9 +9884,6 @@ settler_check_in_108:
 - description:
     time: 2162249.0919
     value: 'settler''s check-in 108: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162249.0919
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14102,6 +14134,21 @@ settler_opens_the_doors:
 - event_state:
     time: 351671.462
     value: complete
+settler_opens_the_players_doors:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162250.4183
+- event_state:
+    time: 2162250.4183
+    value: complete
+- description:
+    time: 2162250.4183
+    value: The settler steps up beside the player, takes hold of both doors, looks
+      back at the player over their shoulder and swings the two leaves inward, wide
+      open, at once. Then they step aside, clear of the doorway, and bow with one
+      arm held out toward the room.
 settler_puts_on_the_trousers:
 - object:
     type: event
@@ -15244,8 +15291,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162250.4182999996
-    value: '{"through": 901, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162255.7651
+    value: '{"through": 904, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
@@ -15253,6 +15300,7 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
+- world_clock: 2162255.7651
 - world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -15923,6 +15971,24 @@ world_soul:
       its wide double doors, which are shut. Montague''s eyes stay on you, waiting
       for your answer.'
     time: 2162229.176
+- narration:
+    text: '“All right, let''s head in,” you say, and walk up to the doors.
+
+
+      Montague steps in beside you and takes hold of both of them. They look back
+      at you over their shoulder, and swing the two tall leaves wide open at once.
+      Then they step aside, clear of the doorway, and bow, one arm held out toward
+      the room. “Welcome home, Peach Tea.”
+
+
+      From the doorway you see one big room under a high pitched roof of overlapping
+      oak boards. The floor is packed earth, and the whole middle of it is bare. Along
+      the back wall runs a long, smooth oak table with rounded edges, and a bench
+      on either side of it.
+
+
+      Montague stays in their bow outside, leaving you to go in first.'
+    time: 2162255.5294
 - narration:
     text: 'You walk on for a second without speaking. “So, Montague, this all looks
       really great so far, and I''m looking forward to seeing the inside.”

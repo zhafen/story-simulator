@@ -17,8 +17,8 @@ for what they do or say:
   inside resolve, as before.
 
 The god's prompt is rebuilt from the registry every time (`build_prompt`):
-its persona card (description, gender, form, memory, name sources,
-energy), what it perceives now (its own check-in's description,
+its persona card (description, gender, sexual orientation, form, memory,
+name sources, energy), what it perceives now (its own check-in's description,
 characters in sight with their positions) and the recent speech it heard
 -- lines within earshot finished before this instant, and who is still busy
 saying one (see `story_simulator.speech`). Private notes (e.g.
@@ -52,7 +52,7 @@ EARSHOT_M = 20.0
 SHOUT_RANGE_M = 100.0
 SIGHT_RANGE_M = 100.0
 SPEECH_WINDOW_S = 120.0
-_PERSONA_COMPONENTS = ("description", "gender", "form", "memory", "name_source", "character_energy", "quirk")
+_PERSONA_COMPONENTS = ("description", "gender", "sexual_orientation", "form", "memory", "name_source", "character_energy", "quirk")
 # Accumulating logs: every row stays current, so read them uncollapsed.
 _LOG_COMPONENTS = ("memory", "name_source", "quirk")
 _CHARACTER_TYPES = ("god", "player", "character", "person", "npc", "enemy")

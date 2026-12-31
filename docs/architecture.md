@@ -150,7 +150,7 @@ or write the registry, the world soul records what it chose. Its calls
 count against the keyed_subagent time budget, so this step can pause for
 that check-in too (responder `"host"`).
 Its prompt is rebuilt from the registry each time — persona rows
-(description, gender, form, memory, name_source, character_energy), its
+(description, gender, sexual_orientation, form, memory, name_source, character_energy), its
 check-in's description, characters in sight, and speech heard within
 20 m that ended strictly before now. `private_notes` (e.g. a secret number) go only
 into that character's prompt, held in process memory, never the registry.

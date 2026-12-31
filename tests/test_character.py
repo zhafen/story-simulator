@@ -753,6 +753,28 @@ def test_persona_card_shows_every_quirk(registrar):
         assert field in quirk
 
 
+def test_persona_card_shows_sexual_orientation(registrar):
+    """A character's current sexual orientation is on its card, so whoever plays it knows.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    registrar.update(
+        input_dirs=[str(MANIFEST_DIR)],
+        yaml_strings={
+            SOURCE_KEY: WORLD.replace(
+                "player:\n",
+                "player:\n"
+                "    - sexual_orientation: {value: straight, time: 0.0}\n"
+                "    - sexual_orientation: {value: bisexual, time: 1.0}\n",
+                1,
+            )
+        },
+    )
+    assert "- sexual_orientation: value: bisexual" in character.persona_card(registrar, "player").splitlines()
+
+
 def test_a_line_reaches_everyone_who_hears_it_and_a_whisper_only_its_recipient(registrar):
     """Whoever a line names, each hearer may react; nobody out of earshot or outside a whisper does.
 

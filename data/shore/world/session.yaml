@@ -7285,6 +7285,28 @@ player_check_in_5:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_50:
+- event:
+    duration: 0.2206
+    start_time: 2162278.8736
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:36:44.051445+00:00'
+    time: 2162279.0942
+- object:
+    type: event
+- description:
+    time: 2162276.2069
+    value: 'player''s check-in 50: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162276.2069
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8336,11 +8358,9 @@ second_water_barrel:
     z: 0.08
 settler:
 - speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
+    duration: 2.6667
+    start_time: 2162276.2069
+    text: Well? Say something, I'm perishing over here!
     thread: main
     type: chat
 - speech:
@@ -8348,6 +8368,14 @@ settler:
     start_time: 2162204.37
     text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
       I left the whole middle of the floor bare, so there''s room to dance.'
+    thread: main
+    type: chat
+- speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
     thread: main
     type: chat
 - gender:
@@ -10008,8 +10036,15 @@ settler_check_in_110:
 - event:
     duration: 0.2248
     start_time: 2162275.9821
+- event_state:
+    time: 2162276.2069
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler rises up on their toes and down again, eyes following the player's,
+      and bursts out asking the player to say something.
 - pending_resolution:
     answers: '["I rise up on my toes and come down again, hands still clasped under
       my chin, my eyes going wherever the player''s go. Then it bursts out of me:\n\n\"Well?
@@ -10020,9 +10055,6 @@ settler_check_in_110:
 - description:
     time: 2162275.9821
     value: 'settler''s check-in 110: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162275.9821
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14526,6 +14558,19 @@ settler_rises:
 - event_state:
     time: 69.2715
     value: complete
+settler_rises_on_their_toes:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2162276.2069
+- event_state:
+    time: 2162276.2069
+    value: complete
+- description:
+    time: 2162276.2069
+    value: The settler rises up on their toes and comes down again, hands still clasped
+      under their chin, their eyes going wherever the player's go.
 settler_rocks_back:
 - object:
     type: event
@@ -15423,8 +15468,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162276.2069
-    value: '{"through": 921, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162279.0942
+    value: '{"through": 924, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
@@ -15439,6 +15484,7 @@ simulation_clock:
 - world_clock: 2162275.9821
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
+- world_clock: 2162279.0942
 - world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
 - world_clock: 1107728.6918
@@ -16127,6 +16173,13 @@ world_soul:
       Montague stays in their bow outside, leaving you to go in first.'
     time: 2162255.5294
 - narration:
+    text: 'Montague goes up on their toes and comes down again, hands still clasped,
+      their eyes going wherever yours go. Then it bursts out of them.
+
+
+      “Well? Say something, I''m perishing over here!”'
+    time: 2162277.7
+- narration:
     text: 'You walk on for a second without speaking. “So, Montague, this all looks
       really great so far, and I''m looking forward to seeing the inside.”
 
@@ -16158,6 +16211,45 @@ world_soul:
       Then they stand beside it with their hands clasped under their chin and watch
       you look. They don''t say a word.'
     time: 2162265.9821
+- narration:
+    text: 'You stay where you are and turn slowly, looking.
+
+
+      Up first, because the roof pulls your eyes there. There is no ceiling. The room
+      goes all the way up to the ridge, nearly five metres over the floor, and you
+      can see how the whole thing stands: twelve square oak posts around the walls,
+      heavy beams laid across them, and on the two inner beams a big triangle each,
+      two slanting timbers leaning up to a short post that carries the ridge. Pairs
+      of rafters run down from it, with long boards lying over them, each lapping
+      the one below. It is all held with oak pegs.
+
+
+      The walls are oak too, overlapping boards, closed from corner to corner behind
+      the table. The wood is new, warm brown on the walls and paler on the posts.
+
+
+      The table runs along that back wall: four long boards side by side, four metres
+      from end to end, planed smooth, its edges rounded, on three crossed trestles.
+      A bench stands on either side, just as long, on stout plain legs. Six could
+      sit there with room to spare. There is nothing on it.
+
+
+      There is nothing on anything. No bed, no lamp, no hearth, no shelf. Between
+      the table and the doors lies the whole bare floor, packed earth, flat and clean,
+      and you are standing in the middle of it.
+
+
+      In the west end is a small square window, its shutters still closed. The one
+      in the east end is open, with no glass in it, and through it you see black sky,
+      and pale land hanging far off with bright seams running through it. Behind you
+      the two tall doors stand wide open, taller than either of you, on black iron
+      hinges, and past them are a strip of bare shore and the green sea.
+
+
+      And beside the open window is Montague, in shirt sleeves rolled to the elbow
+      and their good striped trousers, silver hair tied back with its black ribbon,
+      hands clasped under their chin.'
+    time: 2162275.9821
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

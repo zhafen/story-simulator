@@ -7170,6 +7170,28 @@ player_check_in_46:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_47:
+- event:
+    duration: 0.1767
+    start_time: 2162229.176
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:50:04.074479+00:00'
+    time: 2162229.3527
+- object:
+    type: event
+- description:
+    time: 2162224.5442
+    value: 'player''s check-in 47: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162224.5442
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_5:
 - event:
     duration: 3.67
@@ -8186,6 +8208,10 @@ second_water_barrel:
     y: -13.6
     z: 0.08
 settler:
+- facing:
+    time: 2162224.5442
+    x: -1.0
+    y: -0.1
 - speech:
     duration: 7.7778
     start_time: 2162204.37
@@ -8996,10 +9022,6 @@ settler:
     text: Midnight blue, to match! Goodnight, Anhes.
     thread: main
     type: chat
-- facing:
-    time: 2162191.2094
-    x: 1.0
-    y: 0.4
 - speech:
     duration: 4.0
     heard_by: world_soul
@@ -9683,6 +9705,35 @@ settler_check_in_105:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_106:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2212
+    start_time: 2162224.323
+- event_state:
+    time: 2162224.5442
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler stops with the player in front of the doors, their eyes on
+      the player, and waits for the answer to their question.
+- pending_resolution:
+    answers: '["I walk on at the player''s side toward their doors, my eyes on them,
+      and wait for their answer."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:49:49.382200+00:00'
+    time: 2162224.5442
+- description:
+    time: 2162224.323
+    value: 'settler''s check-in 106: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_leads_the_way ended
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -13662,6 +13713,9 @@ settler_lays_the_roof:
     value: complete
 - involved_entity: settler
 settler_leads_the_way:
+- event_state:
+    time: 2162224.323
+    value: complete
 - object:
     type: event
 - pending_resolution:
@@ -13669,12 +13723,13 @@ settler_leads_the_way:
     is_checkpoint: false
     saved_at: '2026-12-31T16:49:30.906058+00:00'
     time: 2162224.323
+- outcome:
+    progress: complete
+    value: The settler and the player reach the player's home side by side, the settler
+      still talking, and stop in front of its closed double doors.
 - event:
     duration: 31.914
     start_time: 2162192.409
-- event_state:
-    time: 2162191.2094
-    value: planned
 - description:
     time: 2162192.409
     value: The settler steps out of the ring, careful of the stones, and sets off
@@ -15052,15 +15107,16 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2162229.3527
+    value: '{"through": 889, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162224.323
+- world_clock: 2162229.3527
 - world_clock: 2162204.37
+- world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
-- turn_state:
-    time: 2162224.323
-    value: '{"through": 884, "queue": [{"timestamp": "2162229.176", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -15698,6 +15754,27 @@ world_soul:
       at you, and wait.'
     time: 150.6
 - narration:
+    text: '“Have you thought about how you want to arrange all the houses alongside
+      the shrines?”
+
+
+      Still walking, Montague sweeps an arm slowly along the shore, from the westernmost
+      roof to the easternmost, then turns the hand over toward the shrines behind
+      you. “Only as far as one long row, every door to the sea, like guests lined
+      up for a dance! The shrines I built around and never moved. But I''d love a
+      path from them to every door. Would you have it otherwise?”
+
+
+      By then you''ve reached your own house, and the two of you stop in front of
+      its wide double doors, which are shut. Montague''s eyes stay on you, waiting
+      for your answer.'
+    time: 2162229.176
+- narration:
+    text: You hurry after Montague at a little trot. A few strides and you're level
+      with them, and you fall into the same easy walk, side by side, the sea on your
+      left.
+    time: 2162198.052
+- narration:
     text: 'You walk on for a second without speaking. “So, Montague, this all looks
       really great so far, and I''m looking forward to seeing the inside.”
 
@@ -15711,11 +15788,6 @@ world_soul:
       They keep beside you, at your pace. Their own house is going by on your right,
       and yours is next.'
     time: 2162212.15
-- narration:
-    text: You hurry after Montague at a little trot. A few strides and you're level
-      with them, and you fall into the same easy walk, side by side, the sea on your
-      left.
-    time: 2162198.052
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

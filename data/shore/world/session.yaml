@@ -7137,6 +7137,28 @@ player_check_in_45:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_46:
+- event:
+    duration: 0.1671
+    start_time: 2162212.1478
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:45:21.757223+00:00'
+    time: 2162212.3149
+- object:
+    type: event
+- description:
+    time: 2162204.37
+    value: 'player''s check-in 46: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162204.37
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_5:
 - event:
     duration: 3.67
@@ -8153,6 +8175,13 @@ second_water_barrel:
     y: -13.6
     z: 0.08
 settler:
+- speech:
+    duration: 7.7778
+    start_time: 2162204.37
+    text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
+      I left the whole middle of the floor bare, so there''s room to dance.'
+    thread: main
+    type: chat
 - gender:
     pronouns: they/them
     time: 0.0
@@ -9578,8 +9607,15 @@ settler_check_in_104:
 - event:
     duration: 0.2069
     start_time: 2162204.1631
+- event_state:
+    time: 2162204.37
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler gives a single skip, one hand on their heart, keeps walking
+      beside the player at their pace, and answers them aloud.
 - pending_resolution:
     answers: '["I press one hand to my heart as I walk, give a single skip, and lengthen
       my stride toward the player''s home, keeping beside them, the other hand still
@@ -9592,9 +9628,6 @@ settler_check_in_104:
 - description:
     time: 2162198.0519999997
     value: 'settler''s check-in 104: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162198.0519999997
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -14281,6 +14314,20 @@ settler_sketches_with_an_oat_cake:
 - event_state:
     time: 390184.80120000005
     value: complete
+settler_skips_along:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2162204.37
+- event_state:
+    time: 2162204.37
+    value: complete
+- description:
+    time: 2162204.37
+    value: The settler presses one hand to their heart as they walk and gives a single
+      skip, keeping beside the player, the other hand still held out ahead at the
+      roof of the player's home.
 settler_sleeps:
 - object:
     type: event
@@ -14936,10 +14983,11 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162204.37
-    value: '{"through": 871, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162212.3149
+    value: '{"through": 874, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162204.37
+- world_clock: 2162212.3149
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -15576,6 +15624,20 @@ world_soul:
       folded, their half of the bread in their lap. They look at the thread, then
       at you, and wait.'
     time: 150.6
+- narration:
+    text: 'You walk on for a second without speaking. “So, Montague, this all looks
+      really great so far, and I''m looking forward to seeing the inside.”
+
+
+      Montague presses one hand to their heart and gives a single skip, the other
+      hand still held out ahead at the roof of your home. “Great! Oh, I shall live
+      on that for a week. The inside is the best of it: I left the whole middle of
+      the floor bare, so there''s room to dance.”
+
+
+      They keep beside you, at your pace. Their own house is going by on your right,
+      and yours is next.'
+    time: 2162212.15
 - narration:
     text: You hurry after Montague at a little trot. A few strides and you're level
       with them, and you fall into the same easy walk, side by side, the sea on your

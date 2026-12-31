@@ -4706,6 +4706,24 @@ mallet:
     x: -7.4
     y: -17.1
     z: 0.0
+montague_corner_peg:
+- object:
+    type: peg
+- description:
+    time: 2162541.0
+    value: An oak peg knocked into the ground at the front corner of Montague's home,
+      on its west side. The hemp rope is tied between it and the peg at Owzek's home,
+      marking the line the fronts of the six homes are to stand on.
+- position:
+    time: 2162541.0
+    x: 18.9
+    y: -9.97
+    z: 0.0
+- dimensions:
+    time: 2162541.0
+    x: 0.025
+    y: 0.025
+    z: 0.08
 montague_home:
 - object:
     type: home
@@ -7585,6 +7603,32 @@ player_check_in_58:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_59:
+- event:
+    duration: 0.1823
+    start_time: 2162504.0
+- event_state:
+    time: 2162504.1823
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:13:13.799604+00:00'
+    time: 2162504.1823
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player holds the end of the rope tight at the corner and waits for
+      the settler, still leaving the lead to them.
+- description:
+    time: 2162467.1695999997
+    value: 'player''s check-in 59: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -7605,6 +7649,28 @@ player_check_in_6:
 - event_state:
     time: 5.4957
     value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_60:
+- event:
+    duration: 0.168
+    start_time: 2162546.8889
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:13:50.696937+00:00'
+    time: 2162547.0569
+- object:
+    type: event
+- description:
+    time: 2162531.1695999997
+    value: 'player''s check-in 60: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162531.1695999997
+    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -8742,11 +8808,6 @@ settler:
     time: 2162334.9607
     x: -0.4
     y: 0.9
-- position:
-    time: 2162469.0
-    x: -11.2
-    y: -9.5
-    z: 0.2
 - speech:
     duration: 12.0
     start_time: 2162217.176
@@ -8769,6 +8830,20 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
+    duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
+    thread: main
+    type: chat
+- speech:
     duration: 10.0
     start_time: 2162334.9607
     text: Still morning! I'd only just got to the ring when you turned up. As for
@@ -8776,11 +8851,6 @@ settler:
       at the thread. Oh, and I'm in shirt sleeves!
     thread: main
     type: chat
-- velocity:
-    time: 2162469.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 12.2222
     start_time: 2162454.5001
@@ -8789,6 +8859,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2162531.0
+    x: 18.0
+    y: -9.4
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -8813,6 +8888,11 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
+- velocity:
+    time: 2162531.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -10968,8 +11048,17 @@ settler_check_in_124:
 - event:
     duration: 0.2419
     start_time: 2162466.9277
+- event_state:
+    time: 2162467.1696
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler sights along the taut rope, finds it straight, shouts so to
+      the player, and walks east along it with a few pegs and the mallet to where
+      the player holds its end, at the near front corner of the settler's own home.
+      That corner stands right on the line.
 - pending_resolution:
     answers: '["I lie down flat on my belly behind the peg, one eye shut, and squint
       along the rope to the player at its far end. Then I throw one arm straight up,
@@ -10982,14 +11071,62 @@ settler_check_in_124:
 - description:
     time: 2162466.9277
     value: 'settler''s check-in 124: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162466.9277
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     instead_of: 2162498.9277
     wake: true
     why: player_walks_the_rope_east ended
+settler_check_in_125:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 64.0
+    start_time: 2162467.1695999997
+- event_state:
+    time: 2162531.1696
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler pegs down the player's end of the rope at the near front corner
+      of their own home, so the rope now lies tied and taut along the line from there
+      to the corner of Owzek's home. The rest of the line, past the settler's home
+      to the player's and Dolris's, isn't marked yet.
+- pending_resolution:
+    answers: '["I kneel by the player''s feet, set a peg right under the end of the
+      rope and knock it in with three taps of the mallet. Then I take the rope end
+      from them and tie it off, tight. I look from the rope to the corner of my own
+      house, standing right on it, and pat the corner post.\n\"Look at that. My house
+      was on the line all along! Pure genius. Or luck, but let''s say genius.\"\ncontinue:
+      settler"]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:13:32.683026+00:00'
+    time: 2162531.1695999997
+- description:
+    time: 2162504.1823
+    value: 'settler''s check-in 125: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_126:
+- event:
+    duration: 18.0
+    start_time: 2162531.1695999997
+- object:
+    type: event
+- description:
+    time: 2162547.0569
+    value: 'settler''s check-in 126: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162547.0569
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_13:
 - check_in_attention:
     chose: true
@@ -14588,6 +14725,20 @@ settler_finishes_the_walls_and_doors:
     time: 351671.302
     value: complete
 - involved_entity: settler
+settler_gives_a_thumbs_up:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2162499.5
+- event_state:
+    time: 2162499.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162499.5
+    value: The settler, flat on their belly behind the peg with one eye shut, throws
+      one arm straight up, thumb out.
 settler_goes_back_to_the_ring:
 - object:
     type: event
@@ -15412,6 +15563,35 @@ settler_opens_the_players_doors:
       back at the player over their shoulder and swings the two leaves inward, wide
       open, at once. Then they step aside, clear of the doorway, and bow with one
       arm held out toward the room.
+settler_pats_their_corner_post:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2162541.0
+- event_state:
+    time: 2162541.0
+    value: complete
+- involved_entity: montague_home
+- description:
+    time: 2162541.0
+    value: The settler looks from the rope to the corner of their own home, standing
+      right on it, and pats the corner post.
+settler_pegs_down_the_rope:
+- object:
+    type: event
+- event:
+    duration: 10.0
+    start_time: 2162531.1696
+- event_state:
+    time: 2162531.1696
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162531.1696
+    value: The settler kneels by the player's feet, knocks a peg in right under the
+      end of the rope with three taps of the mallet, takes the end from the player
+      and ties it off, tight.
 settler_plucks_at_a_sleeve:
 - object:
     type: event
@@ -16260,6 +16440,20 @@ settler_waits_in_the_ring:
 - event_state:
     time: 150.493
     value: complete
+settler_walks_along_the_rope:
+- object:
+    type: event
+- event:
+    duration: 24.0
+    start_time: 2162507.0
+- event_state:
+    time: 2162507.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162507.0
+    value: The settler scrambles up, takes a few pegs from a sack and the mallet,
+      and walks east along the rope to the player, looking down it as they go.
 settler_walks_over:
 - object:
     type: event
@@ -16649,8 +16843,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162467.1695999997
-    value: '{"through": 1003, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162547.0569
+    value: '{"through": 1011, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16660,6 +16854,7 @@ simulation_clock:
 - world_clock: 2162250.4182999996
 - world_clock: 2162418.4001
 - world_clock: 2162276.2069
+- world_clock: 2162531.1695999997
 - world_clock: 2162445.5001000003
 - world_clock: 2162302.0426
 - world_clock: 2162283.1147
@@ -16679,8 +16874,10 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
+- world_clock: 2162547.0569
 - world_clock: 2162467.1695999997
 - world_clock: 2162389.1416
+- world_clock: 2162504.1823
 - world_clock: 2162345.1322000003
 - world_clock: 2162293.7471000003
 - world_clock: 2162301.8027

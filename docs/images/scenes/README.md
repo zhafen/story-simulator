@@ -15,3 +15,6 @@
 - **shore_first_sight_shoreline.png, shore_first_sight_shoreline_bare.png:** the plain render with that shoreline built in, with and without
   pebbles: a gently winding water's edge, a low damp bank and clear shallows. The world's own land is too coarse to hold these, so they are
   made up for the picture and are not in Shore's data.
+- **peach_tea_home_inside.png:** what Peach Tea sees from the middle of their new home (world 2162275.98 s), on the Story tab of Shore's
+  viewer. ChatGPT's correction of peach_tea_home_inside_1.png, which it drew from peach_tea_home_inside_layout.png, a block model of the
+  room from `data/shore`'s own positions, looking south-east from 1.76 m above (35.5, -11.25). The view through the window is made up.

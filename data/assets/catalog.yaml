@@ -2250,3 +2250,51 @@ shore_first_sight_3b:
       stones. Add nothing: no text, no motion lines, no other people.'
     references: docs/images/scenes/shore_first_sight_3b_calm.png docs/images/styles/own_3b_faces.png
     shape: '16:9'
+peach_tea_home_inside_1:
+- description: 'A step on the way to peach_tea_home_inside: two loose blocks in the roof, crossed bench legs and
+    boards across the table. No world uses it.'
+- asset:
+    file: docs/images/scenes/peach_tea_home_inside_1.png
+    kind: scene
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: |
+      Draw one wide illustration: the inside of a newly built oak house, seen through the eyes of somebody standing in it. Five pictures are attached.
+
+      1: a rough block model of the exact view. Keep its camera, perspective and layout: every post, beam, wall, the window, the table, the benches and where the person stands and how tall they are in the picture. It is only a layout: draw real carpentry and a real person in its place.
+      2: the art style to use, and how the person is drawn in it (the one on the right, but in the clothes of picture 3).
+      3: the person's clothes now, on a simple game sprite: a pale grey collared shirt with sleeves rolled to the elbow, midnight-blue trousers with a satin stripe down the side, gleaming black shoes, long silver hair swept back and tied behind with a black ribbon. No coat, no waistcoat, no bow tie. Use natural proportions as in picture 2, not the sprite's.
+      4: the world outside, for the sky seen through the window: black, with pale far-off hanging land with glowing white seams.
+      5: the table: smooth planed boards, rounded edges, on three crossed trestles.
+
+      Style, as in picture 2: anime-influenced, confident dark outlines of even weight, angular yet simple faces, natural proportions, two-tone cel shading, muted earthy colours, very few details: large plain shapes of flat colour, a few lines for the boards, almost no wood grain, clothes with next to no folds, a face of only a few marks: eyes, brows, a simple mouth, barely a hint of a nose. Eyes of ordinary size, each a narrow upright oval, whites showing.
+
+      The room: one big, clean, empty room, 7 by 5 metres. Walls of overlapping horizontal oak boards between square oak posts. A high pitched roof of overlapping oak boards on rafters, open to the ridge, with square beams across and slanting beams leaning up to the ridge. The floor is bare packed earth, with its whole middle empty. Along the closed back wall on the right, the long table with a plain long bench on either side of it. In the end wall on the left, one small square window at chest height with no glass, its two little oak shutters swung open into the room, showing only the black sky, the pale hanging land and a strip of bare flat ground.
+
+      The person stands beside the window, turned toward us and looking at us, hands clasped together under the chin, silent, mouth closed, hopeful and holding their breath to see whether we like it. Sincere, not exaggerated.
+
+      Light: soft and even, from the open window and from an open doorway behind us. There is no sun: no sunbeams, no hard shadows, only a small soft darkening right under things.
+
+      Nothing else is in the room: no lamps, no dishes, no rugs, no decoration, no other people, no hands or body of the viewer, no text.
+    references: docs/images/scenes/peach_tea_home_inside_layout.png docs/images/styles/own_3b_full.png docs/images/characters/montague_shirt_sleeves.png
+      docs/images/scenes/shore_first_sight_3b.png docs/images/things/long_table.png
+    shape: '3:2'
+peach_tea_home_inside:
+- description: What Peach Tea sees from the middle of their new home, with Montague by the open window waiting to
+    hear what they think. Version 3b of our own style. What shows through the window is made up in the manner of
+    the first sight of Shore, not computed. Shown on the Story tab of Shore's viewer.
+- asset:
+    file: docs/images/scenes/peach_tea_home_inside.png
+    kind: scene
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: |
+      Edit the attached illustration. Change only these three things:
+
+      1. The roof timbers at the top, right of the middle. Two loose wooden blocks hang there with cut-off ends. Replace them with one clean upright square post, standing on the middle of the horizontal cross beam and reaching up to the ridge beam under the peak of the roof, with the slanting beam pegged against it. Nothing hangs loose.
+      2. The two benches: give each four stout, plain, straight legs, slightly splayed, instead of crossed ones. The seats stay as they are.
+      3. The table top: its boards run lengthwise, four long boards side by side along the whole length of the table, instead of many short ones across it. The rounded edges and the three crossed trestles stay.
+
+      Keep everything else exactly as it is, in the same place, colours and style: the person, their face and clothes, the window with its shutters and what is seen through it, the walls, the posts, the rafters, the floor and the light. Add nothing.
+    references: docs/images/scenes/peach_tea_home_inside_1.png
+    shape: '3:2'

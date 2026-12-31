@@ -4,3 +4,5 @@
   an image model. Looks north from 1.68 m above (1.6, -11.9), 107 by 75 degrees. Sky, far land, glow and sea are the Allsides explorer's
   at the shore site; the level ground, the settler (a plain stand-in) and Anhes's ring (stand-in stones) are placed by `data/shore`. The
   other shrines and the doorway are out of view.
+- **shore_first_sight_3b_1.png, shore_first_sight_3b_2.png:** two takes of the same view, redrawn from it by ChatGPT in version 3b of our own
+  style (`../styles/README.md`), with Montague as they first were.

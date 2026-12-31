@@ -9907,6 +9907,20 @@ player_takes_half:
     value: complete
 - involved_entity: player
 - involved_entity: settler
+player_takes_settlers_hand:
+- object:
+    type: event
+- event:
+    duration: 0.8
+    start_time: 2162302.5426
+- event_state:
+    time: 2162302.5426
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162302.5426
+    value: The player, still asking their question, takes the settler's outstretched
+      hand and holds it.
 player_thanks_with_eyes_closed:
 - object:
     type: event
@@ -16516,8 +16530,15 @@ settler_check_in_114:
 - event:
     duration: 0.2399
     start_time: 2162301.8027
+- event_state:
+    time: 2162301.8027
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler stays in the bow and waggles the fingers of the offered hand
+      once, and the player takes that hand.
 - pending_resolution:
     answers: '["I stay where I am in the bow, hand still out, look up at the player
       from under my hair, and waggle my fingers at them once."]'
@@ -16528,12 +16549,72 @@ settler_check_in_114:
     time: 2162301.8027
     value: 'settler''s check-in 114: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2162301.8027
-    value: planned
+    time: 2162302.0426
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_chuckles ended
+settler_check_in_115:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2448
+    start_time: 2162302.0426
+- event_state:
+    time: 2162302.0426
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler holds the bow, their hand out, and waits for the player to
+      finish.
+- pending_resolution:
+    answers: '["I hold the bow and the hand exactly where they are and wait for the
+      player to finish."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:16:15.209582+00:00'
+    time: 2162302.2874
+- description:
+    time: 2162302.0426
+    value: 'settler''s check-in 115: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162302.2874
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_takes_settlers_hand ended
+settler_check_in_116:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.226
+    start_time: 2162304.2471
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I straighten up, chin high, keeping hold of the player''s hand, and
+      lay my other hand on my breast as if swearing an oath.\n\n\"One slow turn with
+      nobody on my arm, before it even had walls! And a leap or two, clear across.
+      Purely to test the floor.\"\n\nI step back, drawing them gently by the hand
+      into the first step of a slow turn round the middle of the room."]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:16:33.354994+00:00'
+    time: 2162304.4730999996
+- description:
+    time: 2162302.2874
+    value: 'settler''s check-in 116: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162302.2874
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -22435,6 +22516,20 @@ settler_thinks_of_names:
 - event_state:
     time: 40.772
     value: complete
+settler_waggles_fingers:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 2162302.0426
+- event_state:
+    time: 2162302.0426
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162302.0426
+    value: The settler stays in the bow with one hand held out, looks up at the player
+      from under their hair, and waggles their fingers at them once.
 settler_waits_for_an_answer:
 - object:
     type: event
@@ -23073,6 +23168,14 @@ simulation_clock:
     time: 13.580000000000002
     value: '{"through": 80, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 17.55
+    value: '{"through": 84, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 17.7527
+    value: '{"through": 88, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
@@ -23088,6 +23191,7 @@ simulation_clock:
 - world_clock: 2162255.7651
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
+- world_clock: 2162302.2874
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
@@ -23096,14 +23200,7 @@ simulation_clock:
 - world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
-- turn_state:
-    time: 17.55
-    value: '{"through": 84, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 17.7527
-    value: '{"through": 88, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+- world_clock: 2162304.4730999996
 - turn_state:
     time: 40.772
     value: '{"through": 91, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -23786,6 +23883,12 @@ simulation_clock:
 - turn_state:
     time: 658028.0
     value: '{"through": 644, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 658028.1692
+    value: '{"through": 646, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 658028.1692
+    value: '{"through": 649, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -24022,12 +24125,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 658028.1692
-    value: '{"through": 646, "queue": [], "sight": {"player": [], "settler": []}}'
-- turn_state:
-    time: 658028.1692
-    value: '{"through": 649, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 658992.1561
     value: '{"through": 653, "queue": [{"timestamp": "659037.8582", "tag": "speech.chat.anhes_ring",
@@ -24373,6 +24470,15 @@ simulation_clock:
     value: '{"through": 946, "queue": [{"timestamp": "2162304.2471", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162302.2874
+    value: '{"through": 949, "queue": [{"timestamp": "2162304.2471", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162304.4730999996
+    value: '{"through": 952, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

@@ -2159,12 +2159,13 @@ shore_first_sight_3b_2:
       Clean and finished. No text, no other people or objects.'
     references: docs/images/scenes/shore_first_sight.png docs/images/styles/own_3b_full.png docs/images/shrines/anhes_gemini.png
     shape: '16:9'
-shore_first_sight_3b:
-- description: What Peach Tea saw on first stepping out into Shore, in version 3b of our own style, with a shoreline
-    finer than the world's land holds. No world uses it. The second reference was cropped to Montague's face; a
-    close view of the last one's shoreline was sent too.
+shore_first_sight_3b_pebbles:
+- description: A step on the way to shore_first_sight_3b, with pebbles along the water. What Peach Tea saw on first
+    stepping out into Shore, in version 3b of our own style, with a shoreline finer than the world's land holds.
+    No world uses it. The second reference was cropped to Montague's face; a close view of the last one's shoreline
+    was sent too.
 - asset:
-    file: docs/images/scenes/shore_first_sight_3b.png
+    file: docs/images/scenes/shore_first_sight_3b_pebbles.png
     kind: scene
 - model_output:
     model: gpt-image-2.6-sunburst
@@ -2200,4 +2201,24 @@ shore_first_sight_3b:
       a shadow to one side and the hanging land has no shading. Clean and finished. No text, no other people or
       objects.'
     references: docs/images/scenes/shore_first_sight_3b_1.png docs/images/scenes/shore_first_sight_3b_2.png docs/images/scenes/shore_first_sight_shoreline.png
+    shape: '16:9'
+shore_first_sight_3b:
+- description: What Peach Tea saw on first stepping out into Shore, in version 3b of our own style, with a shoreline
+    finer than the world's land holds. No world uses it. Only the strip along the shoreline comes from this edit;
+    the rest is the reference unchanged.
+- asset:
+    file: docs/images/scenes/shore_first_sight_3b.png
+    kind: scene
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Edit the attached illustration. Remove every pebble and small stone along the shoreline, on the ground
+      and in the water, with their outlines and shadows. Where they were, carry on what is around them: the gently
+      winding water''s edge with its thin dark outline, the narrow band of darker damp ground, the clear shallow
+      water and its few thin pale ripple lines. The shore is bare, smooth earth meeting still water, with nothing
+      lying on it.
+
+      Keep everything else exactly as it is, in the same place, colours and style: the water''s edge and its curves,
+      the sea, the sky, the hanging land, the person, and the ring of large rounded stones at the lower right, which
+      stays. Add nothing.'
+    references: docs/images/scenes/shore_first_sight_3b_pebbles.png
     shape: '16:9'

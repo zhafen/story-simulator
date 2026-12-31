@@ -6,6 +6,9 @@
   other shrines and the doorway are out of view.
 - **shore_first_sight_3b_1.png, shore_first_sight_3b_2.png:** two takes of the same view, redrawn from it by ChatGPT in version 3b of our own
   style (`../styles/README.md`), with Montague as they first were.
-- **shore_first_sight_3b.png:** the one to use. Take 1 above, edited by ChatGPT with take 2's expression and a real shoreline.
-- **shore_first_sight_shoreline.png:** the plain render with that shoreline built in: a gently winding water's edge, a low damp bank, clear
-  shallows and pebbles. The world's own land is too coarse to hold these, so they are made up for the picture and are not in Shore's data.
+- **shore_first_sight_3b.png:** the one to use: shore_first_sight_3b_pebbles.png without its pebbles. Only the strip along the shoreline was
+  taken from ChatGPT's edit; the rest is unchanged.
+- **shore_first_sight_3b_pebbles.png:** a step on the way. Take 1 above, edited by ChatGPT with take 2's expression and a real shoreline.
+- **shore_first_sight_shoreline.png, shore_first_sight_shoreline_bare.png:** the plain render with that shoreline built in, with and without
+  pebbles: a gently winding water's edge, a low damp bank and clear shallows. The world's own land is too coarse to hold these, so they are
+  made up for the picture and are not in Shore's data.

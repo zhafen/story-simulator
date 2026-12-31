@@ -2202,12 +2202,12 @@ shore_first_sight_3b_pebbles:
       objects.'
     references: docs/images/scenes/shore_first_sight_3b_1.png docs/images/scenes/shore_first_sight_3b_2.png docs/images/scenes/shore_first_sight_shoreline.png
     shape: '16:9'
-shore_first_sight_3b:
-- description: What Peach Tea saw on first stepping out into Shore, in version 3b of our own style, with a shoreline
-    finer than the world's land holds. No world uses it. Only the strip along the shoreline comes from this edit;
-    the rest is the reference unchanged.
+shore_first_sight_3b_calm:
+- description: A step on the way to shore_first_sight_3b, with Montague's face calm. What Peach Tea saw on first
+    stepping out into Shore, in version 3b of our own style, with a shoreline finer than the world's land holds.
+    No world uses it. Only the strip along the shoreline comes from this edit; the rest is the reference unchanged.
 - asset:
-    file: docs/images/scenes/shore_first_sight_3b.png
+    file: docs/images/scenes/shore_first_sight_3b_calm.png
     kind: scene
 - model_output:
     model: gpt-image-2.6-sunburst
@@ -2221,4 +2221,32 @@ shore_first_sight_3b:
       the sea, the sky, the hanging land, the person, and the ring of large rounded stones at the lower right, which
       stays. Add nothing.'
     references: docs/images/scenes/shore_first_sight_3b_pebbles.png
+    shape: '16:9'
+shore_first_sight_3b:
+- description: 'What Peach Tea saw on first stepping out into Shore: Montague, seeing them for the first time, turns,
+    waves and calls hello. In version 3b of our own style, with a shoreline finer than the world''s land holds.
+    Shown on the Story tab of Shore''s viewer. Only Montague comes from this edit; the rest is the first reference
+    unchanged. The reflections in the eyes were added by hand.'
+- comment: We'll need to think about how to handle render distance.
+- asset:
+    file: docs/images/scenes/shore_first_sight_3b.png
+    kind: scene
+- model_output:
+    model: gpt-image-2.6-sunburst
+    prompt: 'Two pictures are attached. 1: the illustration to edit. 2: the same person drawn larger in the same
+      style, on the left, to show how their face looks when it is open and lively.
+
+      Change only the person in picture 1. It is the moment they first see us: they have just turned to face us,
+      have thrown one arm up high, open hand above the head, in a great wide wave, and are calling out "Hello!".
+      Their expression is glad surprise: brows lifted, eyes open and looking straight at us, mouth open in a warm,
+      delighted smile, as someone would look who had thought they were alone and is happy not to be. Natural and
+      sincere, not exaggerated: no huge mouth, no huge eyes, no cartoon grimace. The other arm hangs relaxed.
+
+      Keep the person''s place, size, head-to-body proportions, hair, skin and clothes, with both feet where they
+      are, and only a small soft shadow right under them. Keep the style: confident dark outlines of even weight,
+      flat colours, very few details, a face of only a few marks, eyes of ordinary size, each a narrow upright oval.
+
+      Keep everything else exactly as it is: the sea, the shoreline, the ground, the sky, the hanging land and the
+      stones. Add nothing: no text, no motion lines, no other people.'
+    references: docs/images/scenes/shore_first_sight_3b_calm.png docs/images/styles/own_3b_faces.png
     shape: '16:9'

@@ -75,8 +75,14 @@ section[hidden],.tlrow[hidden],#speed[hidden],#now[hidden],.chips[hidden],#say[h
 /* Story: the narration as the pages of a book; a small ornament between passages, the passage reached by the slider marked at its edge. */
 #p-story{background:var(--ink);color:var(--deep);border-radius:6px;margin:0 auto;max-width:40rem;padding:28px clamp(20px,7vw,56px) 40px}
 #story{list-style:none;margin:0;padding:0;font:18px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif}
-#story li+li::before{content:"\2042";display:block;text-align:center;margin:18px 0;opacity:.55}
-#story li.later{opacity:.35}
+#story li{--side:clamp(20px,7vw,56px);margin:0 calc(-1*var(--side));padding:0 var(--side) 18px}
+#story li+li::before{content:"\2042";display:block;text-align:center;padding:0 0 18px;opacity:.55}
+#story li.unseen,#storykey .unseen::before{background:#b9cbe2}
+#story li.unseen{padding-top:18px}#story li.unseen+li.unseen{padding-top:0}#story li.unseen+li:not(.unseen){padding-top:18px}
+#story li.later>*{opacity:.35}
+#story figure{margin:16px calc(-1*var(--side)) 0}#story figure img{display:block;width:100%;height:auto}
+#storykey{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px;font-size:14px}#storykey[hidden]{display:none}
+#storykey span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid var(--deep);border-radius:3px}
 #story p{margin:0;hyphens:auto;overflow-wrap:anywhere}
 #story p+p{text-indent:1.5em}
 #story li.now p{box-shadow:-14px 0 0 var(--ink),-16px 0 0 var(--brass)}
@@ -259,7 +265,7 @@ details#mapbox:not([open])>summary::after{content:"Show ▼"}
  </nav>
 </header>
 <section id="p-story" role="tabpanel" aria-labelledby="t-story" hidden>
- <ol id="story"></ol><p class="muted" id="storynote"></p>
+ <p id="storykey" hidden></p><ol id="story"></ol><p class="muted" id="storynote"></p>
 </section>
 <section id="p-chat" role="tabpanel" aria-labelledby="t-chat" hidden>
  <nav class="chips" id="threads" aria-label="Threads"></nav>
@@ -376,8 +382,9 @@ let storyKey=null;
 const curly=s=>s.replace(/(^|[\s(\u2014])"/g,'$1\u201c').replace(/"/g,'\u201d').replace(/(^|[\s(\u201c])'/g,'$1\u2018').replace(/'/g,'\u2019');
 function renderStory(){const S=D.story||[];let at=-1;S.forEach((n,k)=>{if(n.t<=T+1e-4)at=k});
  if(at!==storyKey){storyKey=at;
-  $('story').replaceChildren(...S.map((n,k)=>{const li=document.createElement('li');li.className=k===at?'now':k>at?'later':'';
-   li.title=bout(n.t)+', world '+fmt(n.t)+' s';li.innerHTML=curly(n.text).split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('');return li}));
+  $('story').replaceChildren(...S.map((n,k)=>{const li=document.createElement('li');li.className=(k===at?'now':k>at?'later':'')+(n.unseen?' unseen':'');
+   li.title=bout(n.t)+', world '+fmt(n.t)+' s'+(n.unseen?', while you were away':'');li.innerHTML=curly(n.text).split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('')+(n.pics||[]).map(p=>'<figure><img src="'+p.src+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(p.alt)+'"></figure>').join('');return li}));
+  $('storykey').hidden=!S.some(n=>n.unseen);$('storykey').innerHTML='<span>You were there</span><span class="unseen">While you were away</span>';
   $('storynote').textContent=S.length?'':'Nothing has been narrated yet.'}
  const to=jump&&($('story').querySelector('.now')||$('story').firstElementChild);
  if(to){to.style.scrollMarginTop=($('top').offsetHeight+8)+'px';to.scrollIntoView({block:'start'})}}

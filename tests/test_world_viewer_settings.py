@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_world_viewer import PAGE, Plan, settings, shape_layer, turns, walk, write_viewer  # noqa: E402
+from build_world_viewer import PAGE, Plan, mark_unseen, settings, shape_layer, story_pictures, turns, walk, write_viewer  # noqa: E402
 from character_pictures import cut_out, picture_views  # noqa: E402
 
 WORLD = """
@@ -259,3 +259,28 @@ def test_a_recorded_facing_keeps_its_history_and_moves_nothing(tmp_path):
     ways = lambda part: [(r["facing"]["x"], r["facing"]["y"]) for r in rows(part) if "facing" in r]
     assert ways("world") == [(1, 0)] and sorted(ways("world_history")) == [(0, 1), (1, 0)]
     assert len([r for r in rows("world_history") if "position" in r]) == 1
+
+
+def test_the_story_marks_what_the_player_was_away_for():
+    size = lambda t, x: {"dimensions": {"time": t, "x": x}}
+    player = [size(None, .45), size(20.5, None), size(90.0, .45)]
+    story = [{"t": t, "text": ""} for t in (1.0, 21.0, 50.0, 80.0, 95.0, 99.0)]
+    mark_unseen(story, player)
+    assert [s["t"] for s in story if s.get("unseen")] == [50.0, 80.0]  # it left during 21 and was back during 95
+    late = [{"t": 80.0, "text": ""}]
+    mark_unseen(late, player, 60.0)  # a page that begins while it is away
+    assert late[0]["unseen"]
+    alone = [{"t": 1.0, "text": ""}]
+    mark_unseen(alone, [])
+    assert "unseen" not in alone[0]
+
+
+def test_a_picture_goes_under_the_passage_that_tells_its_moment(tmp_path):
+    (tmp_path / "viewer.yaml").write_text("sight:\n- story_picture: {time: 2.5, asset: player_picture, alt: Somebody}\n")
+    story = [{"t": t, "text": ""} for t in (1.0, 3.0, 4.0)]
+    story_pictures(tmp_path, story)
+    assert [len(s.get("pics", [])) for s in story] == [0, 1, 0]
+    assert story[1]["pics"][0]["alt"] == "Somebody" and story[1]["pics"][0]["src"].startswith("data:image/webp")
+    fresh = [{"t": 3.0, "text": ""}]
+    story_pictures(tmp_path, fresh, 2.8)
+    assert "pics" not in fresh[0]

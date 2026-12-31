@@ -321,8 +321,8 @@ picture:
 
 asset:
     - description: >
-        An image file made for the game: a character, building, shrine, thing or
-        texture. The catalogue (data/assets/catalog.yaml) has one entity per
+        An image file made for the game: a character, building, shrine, thing,
+        texture, scene or style draft. The catalogue (data/assets/catalog.yaml) has one entity per
         file; the image itself stays in the repository, and what uses it names
         the same file (`picture.file`, `texture.file`). It is its own component
         because `picture` says how one entity of a world looks, while an asset
@@ -341,6 +341,38 @@ asset:
                 - shrine
                 - thing
                 - texture
+                - scene
+                - style draft
+
+comment:
+    - description: >
+        A remark somebody made about the entity, to keep in mind when working
+        on it. Unlike `description` it doesn't say what the entity is, and an
+        entity may have several.
+    - component_type
+    - field:
+        value:
+            description: The remark, in the words it was made.
+            type: str
+
+story_picture:
+    - description: >
+        A picture on the World Viewer's Story tab, shown under the passage that
+        tells its moment. Kept in a save's viewer.yaml, one entity per picture;
+        it is a setting of the page, not a fact of the world, and no character
+        sees it.
+    - component_type
+    - field:
+        time:
+            description: World time of the moment pictured. The first passage told up to then or later carries it.
+            type: float
+            units: seconds
+        asset:
+            description: The picture's entity in the catalogue (data/assets/catalog.yaml).
+            type: str
+        alt:
+            description: What the picture shows, for whoever can't see it.
+            type: str
 
 model_output:
     - description: >

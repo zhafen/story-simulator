@@ -5,7 +5,7 @@ recorded at (save_dir/world_history/), squeezing long quiet gaps so busy
 stretches get the room, with the current event under it and a tick for
 each event's start and end; play runs world time at 1x, 4x or 16x real
 time, and the step buttons jump between event starts and ends. Its tabs:
-the Scene; the Story, the narration as told to the player; the whole conversation as chat bubbles (spoken lines read from
+the Scene; the Story, the narration as told to the player, with its pictures, coloured by whether the player's character was there; the whole conversation as chat bubbles (spoken lines read from
 check-in outcomes by world_viewer_timeline.py, cut-off lines as cut), and
 every event, each opening to the history rows it wrote
 (world_viewer_timeline.owning_event), filterable by entity, component and
@@ -69,7 +69,8 @@ from viewer_map import TAB, maps  # noqa: E402
 from world_viewer_debug import debug_view  # noqa: E402
 from world_viewer_timeline import chat_lines, current_value_types, kept_from_player, player_view, registry_log, without_offense  # noqa: E402
 
-TEMPLATE = Path(__file__).parent.parent / "apps" / "world_viewer" / "template.html"
+ROOT = Path(__file__).parent.parent
+TEMPLATE = ROOT / "apps" / "world_viewer" / "template.html"
 
 # The Workflow tab's code, put into the template.
 WORKFLOW_TAB = TEMPLATE.with_name("workflow_tab.js")
@@ -810,6 +811,47 @@ def settings(save_dir: Path) -> dict[str, str]:
     return {r["config"]["key"]: r["config"]["value"] for r in rows if r.get("config")}
 
 
+def story_pictures(save_dir: Path, story: list[dict], ref: float | None = None) -> None:
+    """Add to each passage of `story` the pictures of its moments: the `story_picture` rows in save_dir/viewer.yaml.
+
+    A passage tells what happened up to its time, so a picture goes to the
+    first passage at its moment or later. One from before `ref` shows nowhere.
+
+    Components
+    ----------
+    - how: How do pictures get into the told story where they belong?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    f = Path(save_dir) / "viewer.yaml"
+    rows = [r["story_picture"] for rs in (load_yaml(f) or {}).values() for r in rs if r.get("story_picture")] if f.is_file() else []
+    made = load_yaml(ROOT / "data" / "assets" / "catalog.yaml") if rows else {}
+    for p in sorted(rows, key=lambda p: float(p["time"])):
+        t = float(p["time"])
+        if (passage := next((s for s in story if s["t"] >= t - 1e-4), None)) and (ref is None or t >= ref):
+            img = Image.open(ROOT / next(r["asset"]["file"] for r in made[p["asset"]] if "asset" in r)).convert("RGB")
+            img.thumbnail((1920, 1920), Image.LANCZOS)
+            passage.setdefault("pics", []).append({"src": webp_uri(img), "alt": p["alt"], "w": img.width, "h": img.height})
+
+
+def mark_unseen(story: list[dict], player: list[dict], begin: float = float("-inf")) -> None:
+    """Mark the passages of `story` that the player's character wasn't there for: its body was out of the world all through them.
+
+    A body that leaves has its size cleared, and gets it back on return. A
+    passage tells what happened since the one before it (the first, since `begin`).
+
+    Components
+    ----------
+    - how: How does the story tell apart what the player's character witnessed?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    sizes = sorted((float(r["dimensions"].get("time") or 0), r["dimensions"].get("x") is not None) for r in player if isinstance(r.get("dimensions"), dict))
+    for passage in story:
+        here = next((there for t, there in reversed(sizes) if t <= begin), True)
+        if not here and not any(there for t, there in sizes if begin < t <= passage["t"]):
+            passage["unseen"] = True
+        begin = passage["t"]
+
+
 def reference_time(save_dir: Path) -> float | None:
     """Return the world time the page starts from: the `reference_time` setting, or None for all of it.
 
@@ -1313,6 +1355,8 @@ def timeline(save_dir: Path, world: dict, items: list[dict], enc: dict | None, r
     told = sorted((r["narration"] for rs in history.values() for r in rs if isinstance(r.get("narration"), dict)),
                   key=lambda n: (float(n["time"]), int(n.get("revision") or 0)))
     story = [{"t": t, "text": text} for t, text in {float(n["time"]): str(n["text"]) for n in told}.items()]  # a passage's last edit
+    mark_unseen(story, history.get("player", []), *([ref] if ref is not None else []))
+    story_pictures(save_dir, story, ref)
     events = []
     timed = lambda rs: any(isinstance(r.get("event"), dict) and r["event"].get("start_time") is not None for r in rs)
     dropped = {a: rs for a, rs in gone.items() if timed(rs) and not timed(history.get(a, []))}

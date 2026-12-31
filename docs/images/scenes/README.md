@@ -6,7 +6,10 @@
   other shrines and the doorway are out of view.
 - **shore_first_sight_3b_1.png, shore_first_sight_3b_2.png:** two takes of the same view, redrawn from it by ChatGPT in version 3b of our own
   style (`../styles/README.md`), with Montague as they first were.
-- **shore_first_sight_3b.png:** the one to use: shore_first_sight_3b_pebbles.png without its pebbles. Only the strip along the shoreline was
+- **shore_first_sight_3b.png:** the one to use, on the Story tab of Shore's viewer: Montague as they first see Peach Tea, waving and calling
+  hello. Only Montague was taken from ChatGPT's edit of the next one, with reflections in the eyes added by hand;
+  the rest is unchanged.
+- **shore_first_sight_3b_calm.png:** a step on the way, a moment earlier, with a calm face: shore_first_sight_3b_pebbles.png without its pebbles. Only the strip along the shoreline was
   taken from ChatGPT's edit; the rest is unchanged.
 - **shore_first_sight_3b_pebbles.png:** a step on the way. Take 1 above, edited by ChatGPT with take 2's expression and a real shoreline.
 - **shore_first_sight_shoreline.png, shore_first_sight_shoreline_bare.png:** the plain render with that shoreline built in, with and without

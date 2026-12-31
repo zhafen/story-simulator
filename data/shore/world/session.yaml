@@ -5692,12 +5692,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162257.9651
-    x: 35.5
-    y: -11.5
-    z: 1.08
+    time: 2162313.7885
+    x: 35.85
+    y: -11.65
+    z: 1.1
 - velocity:
-    time: 2162257.9651
+    time: 2162313.7885
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7385,6 +7385,9 @@ player_check_in_53:
 - event:
     duration: 0.2043
     start_time: 2162311.5842
+- event_state:
+    time: 2162311.7885
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7392,12 +7395,13 @@ player_check_in_53:
     time: 2162311.7885
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player follows the settler's lead into the dance, keeping a professional
+      distance.
 - description:
     time: 2162304.4730999996
     value: 'player''s check-in 53: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162304.4730999996
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -7576,6 +7580,22 @@ player_fades_out:
     time: 441.241
     value: complete
 - involved_entity: settler
+player_follows_the_settlers_lead:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 2162311.7885
+- event_state:
+    time: 2162311.7885
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162311.7885
+    value: 'The player steps in after the settler and follows their lead through a
+      slow turn round the middle of the room, hand in hand. They take care to keep
+      a polite, professional distance: arms out, a full step of floor between the
+      two of them.'
 player_gestures_at_the_shrines:
 - object:
     type: event
@@ -10413,6 +10433,34 @@ settler_check_in_116:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_117:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.159
+    start_time: 2162311.7885
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I match the player''s distance to the inch, arm long, back very straight,
+      and tuck my free hand behind me. I count under my breath with little nods and
+      lead us once more round the middle of the floor. As we pass the open doors I
+      lift our joined hands high, leaving room for them to turn underneath if they
+      like.\n\n\"Oh, you''re good at this!\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T22:44:14.476082+00:00'
+    time: 2162311.9475
+- description:
+    time: 2162311.7885
+    value: 'settler''s check-in 117: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162311.7885
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_follows_the_settlers_lead ended
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -15892,8 +15940,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162311.7885
-    value: '{"through": 955, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162311.9475
+    value: '{"through": 960, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -15905,6 +15953,7 @@ simulation_clock:
 - world_clock: 2162283.1147
 - world_clock: 2162293.1171999997
 - world_clock: 2162204.37
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162255.7651

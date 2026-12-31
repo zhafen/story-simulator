@@ -5654,6 +5654,13 @@ player:
       to seeing the inside.
     thread: main
     type: chat
+- speech:
+    duration: 4.6667
+    start_time: 2162228.6568
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
+    thread: main
+    type: chat
 - object:
     type: player
 - speech:
@@ -7141,6 +7148,9 @@ player_check_in_46:
 - event:
     duration: 0.1671
     start_time: 2162212.1478
+- event_state:
+    time: 2162228.6568
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7148,12 +7158,13 @@ player_check_in_46:
     time: 2162212.3149
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player keeps walking beside the settler and asks them about the arrangement
+      of the houses.
 - description:
     time: 2162204.37
     value: 'player''s check-in 46: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162204.37
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -13613,6 +13624,11 @@ settler_lays_the_roof:
 settler_leads_the_way:
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:48:47.041447+00:00'
+    time: 2162224.323
 - event:
     duration: 31.914
     start_time: 2162192.409
@@ -14982,12 +14998,14 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2162212.3149
-    value: '{"through": 874, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+- world_clock: 2162224.323
 - world_clock: 2162204.37
 - world_clock: 2162212.3149
+- turn_state:
+    time: 2162224.323
+    value: '{"through": 878, "queue": [{"timestamp": "2162233.3235", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

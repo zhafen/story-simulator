@@ -5647,6 +5647,10 @@ plane_appears:
     time: 1023314.1559
     value: complete
 player:
+- facing:
+    time: 2162266.5
+    x: 0.8
+    y: -0.6
 - speech:
     duration: 4.6667
     start_time: 2162212.3149
@@ -6084,10 +6088,6 @@ player:
     y: 0.3
     z: 1.8
     z_offset: -1.0
-- facing:
-    time: 2162174.231
-    x: -1.0
-    y: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
@@ -7531,6 +7531,30 @@ player_kisses_the_hand:
 - event_state:
     time: 69.4603
     value: complete
+player_looks_around_the_room:
+- event_state:
+    time: 2162275.9821
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:36:15.393470+00:00'
+    time: 2162275.9821
+- event:
+    duration: 10.0
+    start_time: 2162265.9821
+- outcome:
+    progress: complete
+    value: The player has looked all around the room, and hasn't said anything yet.
+- involved_entity: settler
+- description:
+    time: 2162265.9821
+    value: 'The player stays on the bare middle of the floor and looks all around
+      their home without a word: up into the roof, along the walls, at the table and
+      benches, at the open window and the settler beside it, and back out through
+      the open doors to the sea.'
 player_offers_a_hand:
 - object:
     type: event
@@ -9977,6 +10001,32 @@ settler_check_in_11:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_110:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2248
+    start_time: 2162275.9821
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I rise up on my toes and come down again, hands still clasped under
+      my chin, my eyes going wherever the player''s go. Then it bursts out of me:\n\n\"Well?
+      Say something, I''m perishing over here!\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:36:29.471150+00:00'
+    time: 2162276.2069
+- description:
+    time: 2162275.9821
+    value: 'settler''s check-in 110: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162275.9821
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_looks_around_the_room ended
 settler_check_in_12:
 - check_in_attention:
     chose: true
@@ -15373,18 +15423,20 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162265.9820999997
-    value: '{"through": 915, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162276.2069
+    value: '{"through": 921, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162257.9651
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
+- world_clock: 2162276.2069
 - world_clock: 2162204.37
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162255.7651
 - world_clock: 2162224.5442
+- world_clock: 2162275.9821
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162265.9820999997

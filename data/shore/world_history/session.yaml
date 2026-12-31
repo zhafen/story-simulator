@@ -6856,6 +6856,13 @@ player:
     time: 2.5
     value: speech contact sight
 - speech:
+    duration: 4.6667
+    start_time: 2162212.3149
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     start_time: 2162199.052
     text: So, Montague, this all looks really great so far, and I'm looking forward
@@ -9072,6 +9079,9 @@ player_check_in_46:
 - event_state:
     time: 2162228.4899999998
     value: planned
+- event_state:
+    time: 2162204.37
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9097,10 +9107,10 @@ player_check_in_46:
     time: 2162204.37
     value: 'player''s check-in 46: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162204.37
-    value: planned
-- event_state:
     time: 2162228.6568
+    value: complete
+- event_state:
+    time: 2162212.3149
     value: complete
 - involved_entity: player
 - check_in_attention:
@@ -10500,6 +10510,14 @@ settler:
     start_time: 2162204.37
     text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
       I left the whole middle of the floor bare, so there''s room to dance.'
+    thread: main
+    type: chat
+- speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
     thread: main
     type: chat
 - description: 'The first person of this world. They are enthusiastic, tasteful and
@@ -15528,15 +15546,19 @@ settler_check_in_105:
     speech_only: false
 - event:
     duration: 0.1944
-    start_time: 2162224.323
-- outcome:
-    progress: complete
-    value: The settler waits beside the doors, up on their toes and down again.
+    start_time: 2162216.9816
 - event_state:
     time: 2162224.323
     value: planned
+- event:
+    duration: 0.1944
+    start_time: 2162224.323
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler sweeps an arm along the row of roofs and turns a hand toward
+      the shrines behind, still walking beside the player, and answers them aloud.
 - pending_resolution:
     answers: '["I stay where I am beside the doors, hands clasped tight behind my
       back, up on my toes and down again, and leave the opening to Peach Tea."]'
@@ -15546,8 +15568,35 @@ settler_check_in_105:
 - description:
     time: 2162224.323
     value: 'settler''s check-in 105: settler takes in the surroundings and may act.'
+- outcome:
+    progress: complete
+    value: The settler waits beside the doors, up on their toes and down again.
 - event_state:
     time: 2162224.5174
+    value: complete
+- event_state:
+    time: 2162212.3149
+    value: planned
+- involved_entity: settler
+- object:
+    type: event
+- check_in_attention:
+    wake: true
+    why: player said something
+- pending_resolution:
+    answers: '["I sweep my arm slowly along the shore from the westernmost roof to
+      the easternmost, still walking, then turn my hand over toward the shrines behind
+      us.\n\n\"Only as far as one long row, every door to the sea, like guests lined
+      up for a dance! The shrines I built around and never moved. But I''d love a
+      path from them to every door. Would you have it otherwise?\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:49:16.466359+00:00'
+    time: 2162217.176
+- description:
+    time: 2162212.3149
+    value: 'settler''s check-in 105: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162217.176
     value: complete
 - involved_entity: settler
 - check_in_attention:
@@ -20249,13 +20298,18 @@ settler_leads_the_way:
     is_checkpoint: false
     saved_at: '2026-12-30T16:47:34.667782+00:00'
     time: 2162224.323
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T16:48:47.041447+00:00'
+    time: 2162224.323
 - outcome:
     progress: complete
     value: They are at the doors of the player's home.
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
-    saved_at: '2026-12-31T16:48:47.041447+00:00'
+    saved_at: '2026-12-31T16:49:30.906058+00:00'
     time: 2162224.323
 - event:
     duration: 31.914
@@ -21288,6 +21342,20 @@ settler_strokes_the_velvet:
 - event_state:
     time: 243.7596
     value: complete
+settler_sweeps_an_arm_along_the_roofs:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2162217.176
+- event_state:
+    time: 2162217.176
+    value: complete
+- description:
+    time: 2162217.176
+    value: The settler, still walking beside the player, sweeps an arm slowly along
+      the shore from the westernmost roof to the easternmost, then turns the hand
+      over toward the shrines behind them.
 settler_swings_their_palms:
 - object:
     type: event
@@ -21943,14 +22011,15 @@ simulation_clock:
     time: 1.2099
     value: '{"through": 30, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
-- world_clock: 2162224.323
-- world_clock: 2162198.2589
-- world_clock: 2162204.37
-- world_clock: 2162212.3149
 - turn_state:
     time: 1.3719999999999999
     value: '{"through": 32, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- world_clock: 2162224.323
+- world_clock: 2162198.2589
+- world_clock: 2162204.37
+- world_clock: 2162212.3149
+- world_clock: 2162217.176
 - turn_state:
     time: 2.5
     value: '{"through": 37, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -22641,6 +22710,12 @@ simulation_clock:
 - turn_state:
     time: 255693.443
     value: '{"through": 571, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 255693.62759999998
+    value: '{"through": 573, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 351671.302
+    value: '{"through": 576, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -22877,12 +22952,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 255693.62759999998
-    value: '{"through": 573, "queue": [], "sight": {"player": [], "settler": []}}'
-- turn_state:
-    time: 351671.302
-    value: '{"through": 576, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 351671.462
     value: '{"through": 578, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -23204,6 +23273,15 @@ simulation_clock:
     value: '{"through": 878, "queue": [{"timestamp": "2162233.3235", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162217.176
+    value: '{"through": 881, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162224.323
+    value: '{"through": 884, "queue": [{"timestamp": "2162229.176", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

@@ -5661,6 +5661,14 @@ player:
       to seeing the inside.
     thread: main
     type: chat
+- speech:
+    duration: 9.3333
+    start_time: 2162229.3527
+    text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
+      Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
+      your preference?
+    thread: main
+    type: chat
 - object:
     type: player
 - speech:
@@ -7174,6 +7182,9 @@ player_check_in_47:
 - event:
     duration: 0.1767
     start_time: 2162229.176
+- event_state:
+    time: 2162229.3527
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7181,12 +7192,12 @@ player_check_in_47:
     time: 2162229.3527
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player stays in front of the doors with the settler and answers them.
 - description:
     time: 2162224.5442
     value: 'player''s check-in 47: player takes in the surroundings and may act.'
-- event_state:
-    time: 2162224.5442
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9734,6 +9745,34 @@ settler_check_in_106:
 - check_in_attention:
     wake: true
     why: settler_leads_the_way ended
+settler_check_in_107:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1828
+    start_time: 2162238.686
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I clap my hands together once and walk on toward the player''s doors,
+      drawing a winding line in the air ahead of us with one finger.\n\n\"Beforehand,
+      no question! Nobody should come to dinner across bare dirt. I want them to step
+      out of their shrines and find the way already laid to our table. But first,
+      your house!\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T20:56:27.800522+00:00'
+    time: 2162238.8688000003
+- description:
+    time: 2162229.3527
+    value: 'settler''s check-in 107: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162229.3527
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_11:
 - check_in_attention:
     chose: true
@@ -15108,12 +15147,13 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162229.3527
-    value: '{"through": 889, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162238.8688000003
+    value: '{"through": 894, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162204.37
+- world_clock: 2162238.8688000003
 - world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176

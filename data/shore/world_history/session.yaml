@@ -6855,13 +6855,10 @@ player:
 - attention_mask:
     time: 2.5
     value: speech contact sight
-- speech:
-    duration: 4.6667
-    start_time: 2162228.6568
-    text: Have you thought about how you want to arrange all the houses alongside
-      the shrines?
-    thread: main
-    type: chat
+- position:
+    x: 1.5
+    y: -8.0
+    z: 1.0
 - speech:
     duration: 4.6667
     start_time: 2162212.3149
@@ -6884,33 +6881,61 @@ player:
       your preference?
     thread: main
     type: chat
+- speech:
+    duration: 4.6667
+    start_time: 2162228.6568
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
+    thread: main
+    type: chat
 - attention_mask:
     time: 69.4603
     value: none
+- velocity:
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description: 'The creator-player: the human player''s own body in this world, made
     to work with the settler, to guide them and build beside them. No name yet.'
-- dimensions:
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
-- dimensions:
-    time: 441.241
-- object:
-    type: player
-- position:
-    x: 1.5
-    y: -8.0
-    z: 1.0
 - position:
     time: 0.0
     x: 1.6
     y: -11.9
     z: 1.0
+- dimensions:
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
+- velocity:
+    time: 139.5
+    x: 1.4
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 441.241
+- speech:
+    duration: 1.1111
+    start_time: 2162249.0919
+    text: All right, let's head in.
+    thread: main
+    type: chat
+- object:
+    type: player
 - position:
     time: 139.5
     x: 1.6
     y: -11.9
+    z: 1.0
+- position:
+    time: 141.786
+    x: 4.8
+    y: -11.9
+    z: 1.0
+- position:
+    time: 142.916
+    x: 5.3
+    y: -10.4
     z: 1.0
 - speech:
     duration: 8.2222
@@ -7082,9 +7107,9 @@ player:
       work with the settler, to guide them and build beside them. They have introduced
       themselves as Peach Tea.'
 - position:
-    time: 141.786
-    x: 4.8
-    y: -11.9
+    time: 2162174.231
+    x: 5.3
+    y: -10.4
     z: 1.0
 - speech:
     duration: 4.8889
@@ -7095,23 +7120,24 @@ player:
     thread: main
     type: chat
 - velocity:
+    time: 141.786
+    x: 0.443
+    y: 1.328
+    z: 0.0
+- velocity:
+    time: 142.916
     x: 0.0
     y: 0.0
     z: 0.0
-- velocity:
-    time: 139.5
-    x: 1.4
-    y: 0.0
-    z: 0.0
 - position:
-    time: 142.916
+    time: 2162196.354
     x: 5.3
     y: -10.4
     z: 1.0
 - position:
-    time: 2162174.231
-    x: 5.3
-    y: -10.4
+    time: 2162198.053
+    x: 9.35
+    y: -9.12
     z: 1.0
 - sprite:
     back: '....................
@@ -7344,9 +7370,9 @@ player:
 
       '
 - velocity:
-    time: 141.786
-    x: 0.443
-    y: 1.328
+    time: 2162174.231
+    x: 0.0
+    y: 0.0
     z: 0.0
 - facing:
     time: 142.916
@@ -7359,36 +7385,6 @@ player:
     front: 15 40 526 950
     side: 527 40 1003 950
 - velocity:
-    time: 142.916
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2162174.231
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- attention_mask:
-    time: 2162174.231
-    value: speech contact sight
-- mass: 75.0
-- position:
-    time: 2162196.354
-    x: 5.3
-    y: -10.4
-    z: 1.0
-- position:
-    time: 2162198.053
-    x: 9.35
-    y: -9.12
-    z: 1.0
-- dimensions:
-    time: 2162174.231
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
-- velocity:
     time: 2162196.354
     x: 2.3838
     y: 0.7534
@@ -7398,10 +7394,10 @@ player:
     x: 0.9895
     y: 0.1444
     z: 0.0
-- facing:
+- attention_mask:
     time: 2162174.231
-    x: -1.0
-    y: 0.0
+    value: speech contact sight
+- mass: 75.0
 - position:
     time: 2162202.348
     x: 13.6
@@ -7412,6 +7408,12 @@ player:
     x: 28.0
     y: -8.5
     z: 1.0
+- dimensions:
+    time: 2162174.231
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
 - velocity:
     time: 2162202.348
     x: 1.0
@@ -7422,16 +7424,40 @@ player:
     x: 1.0
     y: 0.0
     z: 0.0
-- character_energy:
-    binding: 1500.0
-    store: 600.0
+- facing:
+    time: 2162174.231
+    x: -1.0
+    y: 0.0
 - position:
     time: 2162223.148
     x: 34.4
     y: -8.5
     z: 1.0
+- position:
+    time: 2162249.0919
+    x: 34.4
+    y: -8.5
+    z: 1.0
 - velocity:
     time: 2162223.148
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2162249.0919
+    x: 0.9167
+    y: -0.7083
+    z: 0.0
+- character_energy:
+    binding: 1500.0
+    store: 600.0
+- position:
+    time: 2162250.2919
+    x: 35.5
+    y: -9.35
+    z: 1.0
+- velocity:
+    time: 2162250.2919
     x: 0.0
     y: 0.0
     z: 0.0
@@ -9162,6 +9188,9 @@ player_check_in_48:
 - event:
     duration: 0.2231
     start_time: 2162248.8688
+- event_state:
+    time: 2162238.8688000003
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9169,12 +9198,15 @@ player_check_in_48:
     time: 2162249.0919
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player says it's time to head in, and walks up to the shut double doors.
 - description:
     time: 2162238.8688000003
     value: 'player''s check-in 48: player takes in the surroundings and may act.'
 - event_state:
-    time: 2162238.8688000003
-    value: planned
+    time: 2162249.0919
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9581,6 +9613,19 @@ player_sits_in_the_ring:
     value: complete
 - involved_entity: player
 - involved_entity: settler
+player_steps_up_to_the_doors:
+- object:
+    type: event
+- event:
+    duration: 1.2
+    start_time: 2162249.0919
+- event_state:
+    time: 2162249.0919
+    value: complete
+- description:
+    time: 2162249.0919
+    value: The player walks up to the double doors of their home and stops just in
+      front of them. The doors are still shut.
 player_takes_half:
 - object:
     type: event
@@ -10572,18 +10617,18 @@ settler:
     x: 0.38
     y: -0.925
 - speech:
+    duration: 7.7778
+    start_time: 2162204.37
+    text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
+      I left the whole middle of the floor bare, so there''s room to dance.'
+    thread: main
+    type: chat
+- speech:
     duration: 12.0
     start_time: 2162217.176
     text: Only as far as one long row, every door to the sea, like guests lined up
       for a dance! The shrines I built around and never moved. But I'd love a path
       from them to every door. Would you have it otherwise?
-    thread: main
-    type: chat
-- speech:
-    duration: 7.7778
-    start_time: 2162204.37
-    text: 'Great! Oh, I shall live on that for a week. The inside is the best of it:
-      I left the whole middle of the floor bare, so there''s room to dance.'
     thread: main
     type: chat
 - description: 'The first person of this world. They are enthusiastic, tasteful and
@@ -15759,6 +15804,33 @@ settler_check_in_107:
 - event_state:
     time: 2162238.8688
     value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_108:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2153
+    start_time: 2162250.2029999997
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take hold of both doors, look back at the player over my shoulder,
+      and open the two leaves wide at once. Then I step aside, clear of the doorway,
+      and bow with one arm held out toward the room, so that they go in first.\n\n\"Welcome
+      home, Peach Tea.\""]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T21:26:25.509568+00:00'
+    time: 2162250.4182999996
+- description:
+    time: 2162249.0919
+    value: 'settler''s check-in 108: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162249.0919
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -22213,8 +22285,13 @@ simulation_clock:
     time: 2.7403
     value: '{"through": 43, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 3.7099
+    value: '{"through": 45, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
+- world_clock: 2162250.4182999996
 - world_clock: 2162198.2589
 - world_clock: 2162204.37
 - world_clock: 2162249.0919
@@ -22222,10 +22299,6 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
-- turn_state:
-    time: 3.7099
-    value: '{"through": 45, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 5.042
     value: '{"through": 47, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -22916,6 +22989,9 @@ simulation_clock:
 - turn_state:
     time: 353361.118
     value: '{"through": 588, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 353361.2582
+    value: '{"through": 590, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -23152,9 +23228,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 353361.2582
-    value: '{"through": 590, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 389523.748
     value: '{"through": 593, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -23484,6 +23557,10 @@ simulation_clock:
 - turn_state:
     time: 2162249.0919
     value: '{"through": 897, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162250.4182999996
+    value: '{"through": 901, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

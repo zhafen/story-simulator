@@ -5027,6 +5027,24 @@ owzek_bench:
     x: -11.9
     y: -8.9
     z: 0.0
+owzek_corner_peg:
+- object:
+    type: peg
+- description:
+    time: 2162454.5001
+    value: 'An oak peg knocked into the ground right against the front corner of Owzek''s
+      home, on its east side: the start of the line the six homes are to stand on.
+      One end of the hemp rope is tied to it.'
+- position:
+    time: 2162454.5001
+    x: -10.45
+    y: -9.97
+    z: 0.0
+- dimensions:
+    time: 2162454.5001
+    x: 0.025
+    y: 0.025
+    z: 0.08
 owzek_door:
 - parent: owzek_home
 - texture:
@@ -7538,6 +7556,28 @@ player_check_in_57:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_58:
+- event:
+    duration: 0.2054
+    start_time: 2162466.7223
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2026-12-31T23:01:31.049905+00:00'
+    time: 2162466.9277
+- object:
+    type: event
+- description:
+    time: 2162445.5001000003
+    value: 'player''s check-in 58: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162445.5001000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_6:
 - event:
     duration: 0.2409
@@ -8678,6 +8718,11 @@ settler:
     time: 2162334.9607
     x: -0.4
     y: 0.9
+- position:
+    time: 2162446.5
+    x: -10.0
+    y: -9.5
+    z: 0.7
 - speech:
     duration: 12.0
     start_time: 2162217.176
@@ -8705,6 +8750,19 @@ settler:
     text: Still morning! I'd only just got to the ring when you turned up. As for
       the gods, I couldn't tell you the hour. Anhes would know, we've only to ask
       at the thread. Oh, and I'm in shirt sleeves!
+    thread: main
+    type: chat
+- velocity:
+    time: 2162446.5
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- speech:
+    duration: 12.2222
+    start_time: 2162454.5001
+    text: Owzek's stays put, and everybody lines up on it, in the order they're in
+      now. Would you walk this east for me, as far as it goes, keeping the same distance
+      from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
 - speech:
@@ -8763,16 +8821,6 @@ settler:
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
-- position:
-    time: 2162444.0
-    x: -10.0
-    y: -9.0
-    z: 1.1
-- velocity:
-    time: 2162444.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 12.2222
     start_time: 2162406.0
@@ -10860,8 +10908,16 @@ settler_check_in_123:
 - event:
     duration: 27.1
     start_time: 2162418.4001
+- event_state:
+    time: 2162445.5001
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler pegs the front corner of Owzek's home, ties the rope to the
+      peg and holds its other end out to the player, who hasn't taken it yet. The
+      settler hasn't lain down to sight along it yet either.
 - pending_resolution:
     answers: '["I drop the sacks with a thump, kneel at the front corner of Owzek''s
       house and knock in a peg right against it. I tie the rope to it, then hold its
@@ -10877,9 +10933,6 @@ settler_check_in_123:
 - description:
     time: 2162418.4001
     value: 'settler''s check-in 123: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162418.4001
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     arrival: true
@@ -14828,6 +14881,20 @@ settler_hides_the_trousers:
 - event_state:
     time: 349.0392
     value: complete
+settler_holds_out_the_rope:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2162454.5001
+- event_state:
+    time: 2162454.5001
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162454.5001
+    value: The settler, still kneeling by the peg, holds the free end of the rope
+      out to the player.
 settler_is_dressed:
 - object:
     type: event
@@ -14869,6 +14936,20 @@ settler_kneels_at_the_thread:
     time: 444.433
     value: complete
 - involved_entity: settler
+settler_knocks_in_the_first_peg:
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 2162445.5001
+- event_state:
+    time: 2162445.5001
+    value: complete
+- involved_entity: owzek_home
+- description:
+    time: 2162445.5001
+    value: The settler drops the sacks of pegs with a thump, kneels at the front corner
+      of Owzek's home, knocks in a peg right against it and ties the rope to it.
 settler_lays_the_roof:
 - object:
     type: event
@@ -16501,8 +16582,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162445.5001000003
-    value: '{"through": 993, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2162466.9277
+    value: '{"through": 996, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -16538,6 +16619,7 @@ simulation_clock:
 - world_clock: 2162265.9820999997
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
+- world_clock: 2162466.9277
 - world_clock: 2162304.4730999996
 - world_clock: 2162324.509
 - world_clock: 1107728.6918
@@ -17004,8 +17086,13 @@ third_timber:
     z: 0.0
 thousand_pegs:
 - equipment:
-    equipped_to: settler
-    time: 2162422.5
+    equipped_to: ''
+    time: 2162446.0
+- position:
+    time: 2162446.0
+    x: -9.7
+    y: -9.3
+    z: 0.0
 - object:
     type: pegs
 - picture:
@@ -17028,11 +17115,6 @@ thousand_pegs:
 - mass:
     time: 2116822.8052000003
     value: 16.0
-- position:
-    time: 1228809.141
-    x: 4.8
-    y: -13.0
-    z: 0.0
 trousers_appear:
 - object:
     type: event
@@ -17363,6 +17445,32 @@ world_soul:
       Then they stand beside it with their hands clasped under their chin and watch
       you look. They don''t say a word.'
     time: 2162265.9821
+- narration:
+    text: 'You follow Montague out and along the shore. They duck in at their own
+      door, and come out again empty-handed: the pegs are still by Anhes''s ring,
+      and the rope is behind Instes''s house. So they walk on with you beside them,
+      drawing two long level lines in the air with one hand, one above the other.
+
+
+      “Here''s how I see it. Six homes in one straight line, all facing the water.
+      Behind them the path, wide enough for two arm in arm. And across the path the
+      four shrines, in a line of their own, each opposite its god''s back wall.”
+
+
+      At the ring they swing two sacks of pegs over one shoulder. Behind Instes''s
+      house they hang the coil of rope over the other, and take the mallet in their
+      hand.
+
+
+      In front of Owzek''s house the sacks come down with a thump. Montague kneels
+      at the front corner, knocks in a peg right against it, ties the rope to it,
+      and holds the other end out to you.
+
+
+      “Owzek''s stays put, and everybody lines up on it, in the order they''re in
+      now. Would you walk this east for me, as far as it goes, keeping the same distance
+      from the water? I''ll squint along it and shout if you wander.”'
+    time: 2162454.5001
 - narration:
     text: 'You stay where you are and turn slowly, looking.
 

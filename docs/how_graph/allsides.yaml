@@ -187,19 +187,19 @@ story_sim_light_from_spots:
           selected: true
     - how_parent: story_sim_light
 
-story_sim_day_night:
+story_sim_sky_clock:
     - description: There is no sun, only the glowing bands on the ground, near and far.
     - how: How do day and night follow each other?
     - how_parent: story_sim_light
 
-story_sim_day_night_pulse:
+story_sim_pulsing_bands:
     - description: >
           The coloured bands of glowing ground pulse, all together and slowly: one swell and one fade every 24 hours. They are brightest
           at noon, half as bright at 6 and 18 o'clock, and faintest at midnight, when they still show their colours but light next to
           nothing. So anyone can tell the hour roughly from how bright the bands are and whether they are swelling or fading. In Shore,
           world time 0 is 08:00 on the first day.
     - solution:
-          value: story_sim_day_night
+          value: story_sim_sky_clock
           selected: true
           date: '2027-01-01'
           note: The pulsing coloured bands are the user's. The 24 hours, the hours of most and least light and Shore's starting hour are a first guess.
@@ -209,7 +209,7 @@ story_sim_day_night_pulse:
           value: Do all colours pulse together, or does each have an hour of its own?
           suggestion: Together for now. Taking turns would make a finer clock, but the day's light would keep changing colour.
           status: open
-    - how_parent: story_sim_day_night
+    - how_parent: story_sim_sky_clock
 
 story_sim_light_spot_place:
     - description: >

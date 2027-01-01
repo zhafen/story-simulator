@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_world_viewer import PAGE, Plan, mark_unseen, settings, shape_layer, story_pictures, turns, walk, write_viewer  # noqa: E402
+from build_world_viewer import PAGE, Plan, drawing_layer, mark_unseen, settings, shape_layer, story_pictures, turns, walk, write_viewer  # noqa: E402
 from character_pictures import cut_out, picture_views  # noqa: E402
 
 WORLD = """
@@ -232,14 +232,33 @@ def test_somebody_walking_is_drawn_from_their_side_at_that_time_on_the_same_feet
         assert page.count(data["pics"]["pic:walker:side"]) == 1
 
 
-def test_somebody_walking_behind_something_that_stands_is_drawn_before_it(tmp_path, monkeypatch):
-    """The page draws a moving body once it reaches anything standing further south (`g`)."""
-    monkeypatch.setitem(globals(), "WORLD", WORLD + "- position: {x: 4, y: 0, z: 1.0, time: 3.0}\n" +
-                        "wall:\n- object: {type: wall}\n- position: {x: 2, y: -2, z: 0, time: 0.0}\n- dimensions: {x: 2, y: 1, z: 2, time: 0.0}\n")
+WALL = "wall:\n- object: {type: wall}\n- position: {x: 2, y: -2, z: 0, time: 0.0}\n- dimensions: {x: 2, y: 1, z: 2, time: 0.0}\n"
+
+
+@pytest.mark.parametrize("walks", [True, False])
+@pytest.mark.parametrize("row, in_front", [("", True), ("- drawing_layer: {value: 0, time: 0.0}\n", False), ("- drawing_layer: 0\n", False)])
+def test_somebody_behind_something_that_stands_is_drawn_over_it_unless_a_row_says_otherwise(tmp_path, monkeypatch, walks, row, in_front):
+    """The page draws a moving body before what is in a higher layer (`l`) or, in its own layer, stands further south (`g`)."""
+    step = "- position: {x: 4, y: 0, z: 1.0, time: 3.0}\n" if walks else ""
+    monkeypatch.setitem(globals(), "WORLD", WORLD + step + row + WALL)
     page, data = build(tmp_path)
-    grounds = [d["g"] for d in data["scene"] if "g" in d and "m" not in d]
-    assert len(grounds) == 1 and grounds[0] > data["movers"]["walker"][0][3]
-    assert "d.g>moving[0].g" in page
+    body, = (d for d in data["scene"] if d.get("who") == "walker")
+    wall = next(d for d in data["scene"] if "g" in d and "who" not in d)
+    assert wall["g"] > body["g"] and ("m" in body) == walks
+    assert (body["l"], wall["l"]) == (int(in_front), 0)
+    assert (data["scene"].index(body) > data["scene"].index(wall)) == in_front
+    assert "actors[0].l<d.l||(!E&&actors[0].l===d.l&&d.g>actors[0].g)" in page
+
+
+def test_a_row_puts_a_thing_over_people_and_what_is_worn_goes_with_its_wearer(tmp_path, monkeypatch):
+    hat = "hat:\n- object: {type: object}\n- parent: walker\n- position: {x: 0, y: 0, z: 1.8, time: 0.0}\n- dimensions: {x: .3, y: .3, z: .2, time: 0.0}\n"
+    friend = "friend:\n- object: {type: person}\n- position: {x: 0, y: 3, z: 1.0, time: 0.0}\n- sprite: {palette: 'b=#222222', pixels: 'bb bb'}\n"
+    monkeypatch.setitem(globals(), "WORLD", WORLD + hat + friend + WALL + "- drawing_layer: {value: 2, time: 0.0}\n")
+    _, data = build(tmp_path)
+    layers = [d["l"] for d in data["scene"]]
+    assert layers == sorted(layers) and set(layers) == {0, 1, 2}
+    assert [d["who"] for d in data["scene"] if "who" in d] == ["friend", "walker"]  # the farther one first
+    assert drawing_layer("hat", {"hat": {"parent": "ann"}, "ann": {"object": {"type": "person"}, "drawing_layer": {"value": 3}}}) == 3
 
 
 @pytest.mark.slow

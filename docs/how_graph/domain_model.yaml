@@ -84,6 +84,17 @@ story_sim_rule_facing_follows_travel:
     - how: How is it known which way somebody faces?
     - how_parent: story_sim_people_rules
 
+story_sim_rule_characters_drawn_in_front:
+    - description: >
+          Bodies are drawn in front of houses, trees and furniture, even when
+          they stand behind them, and by depth among themselves. A
+          `drawing_layer` row (a whole number, higher in front; bodies are in
+          1, other things in 0 or their parent's) is written only for an
+          exception. It is for drawing: no physics reads it and no character
+          is told it.
+    - how: How is it decided what is drawn in front of what?
+    - how_parent: story_sim_people_rules
+
 story_sim_rule_speech_recorded_as_data:
     - description: >
           Every line a person says is recorded when it is said as a `speech` row on its

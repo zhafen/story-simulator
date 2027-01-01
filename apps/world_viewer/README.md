@@ -223,6 +223,12 @@ east. Setting off turns it the way it goes, and it stays so once it stops. A
 recorded `facing` (`manifest/builtins.yaml`) turns it where that can't be told:
 seated, turned on the spot, backing away. It holds until the body next sets
 off. Before any of these, or for a view it lacks, it is seen from the front.
+
+Things are drawn from back to front, in layers: bodies are in layer 1, over
+houses, trees and furniture (0) even when they stand behind them. A
+`drawing_layer` row (`manifest/builtins.yaml`) puts an entity, and what has it
+as `parent`, in another layer.
+
 Anything without art is drawn from its position and dimensions: the great
 tablet as a framed slab, each Tower's floors as ledges with parapets, its
 stairs as switchback flights. The Towers themselves are carved spire by spire

@@ -107,6 +107,26 @@ def footprint(comps: dict) -> tuple[float, float, float, float] | None:
     return x - w / 2, y - h / 2, x + w / 2, y + h / 2
 
 
+def drawing_layer(alias: str, world: dict) -> int:
+    """Return the layer an entity is drawn in, higher in front: its `drawing_layer`, or 1 for a body, or its parent's, or 0.
+
+    Components
+    ----------
+    - how: How do characters end up in front of houses and furniture on the map?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    seen: set[str] = set()
+    while alias in world and alias not in seen:
+        seen.add(alias)
+        c = world[alias]
+        if (value := (c.get("drawing_layer") or {}).get("value")) is not None:
+            return int(value)
+        if (c.get("object") or {}).get("type") in BODIES:
+            return 1
+        alias = c.get("parent")
+    return 0
+
+
 def look(alias: str, comps: dict, plan: Plan) -> dict | None:
     """How a body is drawn: its image, its size and how far its feet are below its spot, in map pixels; None without a look.
 
@@ -1192,10 +1212,10 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     for f in sorted((save_dir / "world").glob("*.yaml")):  # descriptions and parents are often plain values, not dicts
         for alias, rows in (load_yaml(f) or {}).items():
             for row in rows if isinstance(rows, list) else []:
-                for part in ("description", "parent") if isinstance(row, dict) and alias in world else ():
+                for part in ("description", "parent", "drawing_layer") if isinstance(row, dict) and alias in world else ():
                     if part in row:
                         d = row[part]
-                        world[alias][part] = d.get("value") if isinstance(d, dict) else d
+                        world[alias][part] = (d if isinstance(d, dict) else {"value": d}) if part == "drawing_layer" else d.get("value") if isinstance(d, dict) else d
     kept = without_offense(split_retracted(raw_rows(save_dir / "world_history", offense=True), save_dir)[0])
     now = world_now(kept)
     for a, c in world.items():  # a move under way shows as far as it has got
@@ -1226,6 +1246,7 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     north = max(fps[a][3] + tops[a] * plan.tilt / (ppm * plan.k) for a in fps) + 6  # tall things rise up the picture past their north edge
     south = min(f[1] for f in fps.values()) - 6
     plan.north = north
+    layers = {a: drawing_layer(a, world) for a in placed}
     inside = {}  # each entity that a hand-drawn place already pictures, and that place
     for p in art:
         w, s, e, n = fps[p]
@@ -1233,6 +1254,8 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
             if a != p and a not in art and w <= (f[0] + f[2]) / 2 <= e and s <= (f[1] + f[3]) / 2 <= n:
                 if a in walked or (a not in bodies and placed_after(placed[a], placed[p])):
                     continue  # it comes and goes, or was put there after the place was drawn, so isn't in its art: drawn by itself
+                if a in bodies and layers[a] != layers[p] and ("sprite" in world[a] or "picture" in world[a]):
+                    continue  # it stands in another layer than the art
                 inside[a] = p
     items0 = [{"id": a, **describe(a, c, gods)} for a, c in world.items()]
     enc = encounter(save_dir, world, bodies, items0, plan)
@@ -1243,13 +1266,15 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     pictured = {a: t for a in drawn if a not in bodies and (t := float((placed[a].get("picture") or {}).get("time") or 0)) > max(ref or 0, first_placed(kept.get(a, [])))}  # drawn once it was finished
     flat = lambda a: tops[a] <= .1 and placed[a].get("dimensions") and not small_round(placed[a])
     z0s = {a: float(placed[a]["position"].get("z") or 0) for a in drawn}
-    under = lambda a: [fps[b][1] for b in drawn if b != a and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
+    for f in enc["fighters"] if enc else []:
+        f["l"] = layers.get(f["id"], 1)
+    under = lambda a: [fps[b][1] for b in drawn if b != a and layers[b] == layers[a] and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
                        and fps[b][0] <= (fps[a][0] + fps[a][2]) / 2 <= fps[b][2] and fps[b][1] <= (fps[a][1] + fps[a][3]) / 2 <= fps[b][3]]
-    order = sorted(drawn, key=lambda a: (not flat(a), -min([fps[a][1], *under(a)]), z0s[a]))  # flat grounds first, then north to south, hung things last
+    order = sorted(drawn, key=lambda a: (layers[a], not flat(a), -min([fps[a][1], *under(a)]), z0s[a]))  # flat grounds first, then north to south, hung things last, each layer over the one below
     scene, movers, begun = [], {}, []
     for a in order:
         if a in art:
-            scene += place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)
+            scene += [d | {"l": layers[a]} for d in place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)]
         else:
             shapes = textured(plan, placed[a], shape_layer(plan, a, placed[a], tablets))
             if a in pictured:  # its plain shape until its picture
@@ -1274,9 +1299,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 shapes = [d | {"t1": gone[a][0]} for d in shapes]  # and until then
             if shapes and not enc and not flat(a):  # the ground it stands on, for the page to draw somebody walking behind it first
                 shapes[0] = shapes[0] | {"g": round(plan.Y(float(placed[a]["position"]["y"]) if a in bodies else min([fps[a][1], *under(a)])), 1)}
-            scene += shapes
-    level = next((i for i, d in enumerate(scene) if "g" in d), len(scene))
-    scene[level:level] = begun  # what was begun lies on the ground, under all that stands
+            scene += [d | {"l": layers[a]} for d in shapes]
+    level = next((i for i, d in enumerate(scene) if d["l"] > 0 or d["l"] == 0 and "g" in d), len(scene))
+    scene[level:level] = [d | {"l": 0} for d in begun]  # what was begun lies on the ground, under all that stands
     items = []
     for a, c in placed.items():
         z0 = float(c["position"].get("z") or 0)

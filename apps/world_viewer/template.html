@@ -608,12 +608,20 @@ function draw(){
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f)fill(d);if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
- const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,g:MOV[d.m].at[2]})).sort((a,b)=>a.g-b.g);  // back to front, among the fighters, or with none among what stands (`g`, its ground)
+ const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,l:d.l,g:MOV[d.m].at[2]})),
+  actors=[...(E?E.fighters.map(f=>({f,l:f.l,g:f.at.gy-f.feet})):[]),...moving].sort((a,b)=>a.l-b.l||a.g-b.g);  // by layer (`l`), then back to front; with no fight also among what stands in their layer (`g`, its ground)
+ // A fighter stands over a shadow, with a glow while casting, grey once out, white when struck.
+ const actorDraw=({d,f})=>{if(d){moverDraw(d);return}
+  if(!f.el.complete||away(f))return;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
+  shade(f.at.gx,f.at.gy,f.iw,f.pic);
+  const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
+  const v=sideAt(f.id),im=v?v.el:f.el;figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,out&&tinted(im,'grey'));
+  if(f.fl>0){ctx.globalAlpha=Math.min(1,f.fl);figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,tinted(im,'white'));ctx.globalAlpha=1}};
  // A finished house is seen through while somebody is in it, and what is in it shows only then.
  const up={},full={};for(const h of D.scene)if(h.house&&T>=h.t0-1e-3){up[h.house]=1;const [x0,y0,x1,y1]=h.foot;if(moving.some(({d,g})=>d.who&&MOV[d.m].at[0]>x0&&MOV[d.m].at[0]<x1&&g>y0&&g<y1))full[h.house]=1}
  for(const d of D.scene){
   if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined||(up[d.room]&&!full[d.room]))continue;  // not in the world yet or any more, or drawn with the moving
-  while(!E&&moving.length&&d.g>moving[0].g)moverDraw(moving.shift().d);
+  while(actors.length&&(actors[0].l<d.l||(!E&&actors[0].l===d.l&&d.g>actors[0].g)))actorDraw(actors.shift());
   if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);ctx.globalAlpha=full[d.house]?.45:1;person(d,h);ctx.globalAlpha=1;continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
   if((b[2]-b[0])*s<.4&&(b[3]-b[1])*s<.4)continue;
@@ -631,14 +639,9 @@ function draw(){
      const off=Math.max(...E.fighters.map(f=>f.iw/2))+6*px;lx=nx*off;ly=ny*off;
      ctx.strokeStyle='#253a5e';ctx.lineWidth=px;ctx.beginPath();ctx.moveTo(G.x,G.y);ctx.lineTo(G.x+lx,G.y+ly);ctx.moveTo(L.x,L.y);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}
     ctx.strokeStyle='#253a5e';ctx.lineWidth=1.5*px;ctx.setLineDash([2*px,3*px]);ctx.beginPath();ctx.moveTo(G.x+lx,G.y+ly);ctx.lineTo(L.x+lx,L.y+ly);ctx.stroke()}ctx.setLineDash([])}
-  for(const f of [...E.fighters.map(f=>({f,g:f.at.gy-f.feet})),...moving].sort((a,b)=>a.g-b.g).map(o=>o.f||o.d)){if(f.m!==undefined){moverDraw(f);continue}
-   if(!f.el.complete||away(f))continue;const x0=f.at.x-f.iw/2,y0=f.at.y-f.ih/2;
-   shade(f.at.gx,f.at.gy,f.iw,f.pic);
-   const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
-   const v=sideAt(f.id),im=v?v.el:f.el;figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,out&&tinted(im,'grey'));
-   if(f.fl>0){ctx.globalAlpha=Math.min(1,f.fl);figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,tinted(im,'white'));ctx.globalAlpha=1}}
+  for(const o of actors)actorDraw(o);
   for(const b of E.live||[])burst(b,px)}
- else for(const o of moving)moverDraw(o.d);
+ else for(const o of actors)actorDraw(o);
  if(sel&&sel.rect){const [x0,y0,x1,y1]=sel.rect,pad=4*px;ctx.lineWidth=3*px;ctx.strokeStyle='#10141f';ctx.strokeRect(x0-pad-px,y0-pad-px,x1-x0+2*pad+2*px,y1-y0+2*pad+2*px);
   ctx.strokeStyle='#de9e41';ctx.strokeRect(x0-pad,y0-pad,x1-x0+2*pad,y1-y0+2*pad)}
  const m=s*D.ppm;$('scale').textContent=m>=1?`1 m = ${m.toFixed(m<10?1:0)} px across`:`100 m = ${(m*100).toFixed(0)} px across`;

@@ -442,6 +442,32 @@ facing:
             time_dimension: true
             units: seconds
 
+drawing_layer:
+    - description: >
+        Which layer the World Viewer draws an entity in. A higher layer is
+        drawn over every lower one, wherever things stand; within a layer,
+        what stands nearer is drawn over what stands farther. Without a row a
+        body (a person, player, god or enemy) is in layer 1, what has a
+        `parent` is in its parent's, and everything else is in 0. So a row is
+        only needed for an exception: 0 for somebody a wall should hide, 2
+        for a thing that goes over people. It is for drawing only: nothing in
+        the simulation reads it.
+    - component_type
+    - field:
+        value:
+            description: The layer, a whole number that may be negative.
+                Higher is in front.
+            type: int
+        time:
+            description: World time the layer was set at, backfilled on
+                merge. Flagged time_dimension so a new layer replaces the old
+                one. The World Viewer uses the current one at every time on
+                its slider.
+            type: float
+            nullable: true
+            time_dimension: true
+            units: seconds
+
 local_frame:
     - description: >
         Where this place's own coordinates sit in the larger place it is part

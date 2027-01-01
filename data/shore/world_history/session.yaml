@@ -12477,6 +12477,11 @@ player_check_in_78:
 - event:
     duration: 0.2025
     start_time: 2163402.5777999996
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:32:51.671202+00:00'
+    time: 2163402.7802999998
 - object:
     type: event
 - description:
@@ -14618,6 +14623,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 4.8889
     start_time: 2162832.5
     text: Dolris! You're right, of course it does. Hold on, we start again at her
@@ -14644,16 +14655,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -14663,6 +14674,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -14670,13 +14688,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 18.2222
     start_time: 2163280.732
@@ -22942,14 +22953,29 @@ settler_check_in_155:
 - event:
     duration: 0.1542
     start_time: 2163402.5777999996
+- event_state:
+    time: 2163378.7447999995
+    value: planned
+- pending_resolution:
+    answers: '["I stand rooted to the spot, the mallet clutched to my chest with both
+      arms, and watch the houses slide. I grab the player''s sleeve without looking.\n\"They''re
+      walking! Peach Tea, the houses are walking!\"\nI stay where I am, as Anhes asked,
+      up on my toes, looking from one house to the next."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:32:28.588693+00:00'
+    time: 2163402.732
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler hugs the mallet, grabs the player's sleeve and calls out that
+      the houses are walking, staying inside the ring.
 - description:
     time: 2163378.7447999995
     value: 'settler''s check-in 155: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2163378.7447999995
-    value: planned
+    time: 2163402.732
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -27341,6 +27367,22 @@ settler_goes_to_the_ring_in_the_morning:
     time: 2162174.131
     value: complete
 - involved_entity: settler
+settler_grabs_the_sleeve:
+- object:
+    type: event
+- event:
+    duration: 4.5
+    start_time: 2163402.8
+- event_state:
+    time: 2163402.8
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163402.8
+    value: On their feet inside the ring, the mallet clutched to their chest, the
+      settler watches the houses slide, grabs the player's sleeve without looking
+      and goes up on their toes, looking from one house to the next. They sit down
+      again while the shrines are carried over.
 settler_half_swoons:
 - event:
     duration: 1.6789
@@ -30199,6 +30241,10 @@ simulation_clock:
       "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
       \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
       {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 218.4577
+    value: '{"through": 277, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -30229,8 +30275,8 @@ simulation_clock:
 - world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -30275,6 +30321,7 @@ simulation_clock:
 - world_clock: 2163355.252
 - world_clock: 2162265.9820999997
 - world_clock: 2162708.0208
+- world_clock: 2163402.7802999998
 - world_clock: 2163280.7320000003
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
@@ -30288,10 +30335,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 218.4577
-    value: '{"through": 277, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 218.4672
     value: '{"through": 280, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -30972,6 +31015,14 @@ simulation_clock:
     time: 2162228.6568
     value: '{"through": 861, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162198.2589
+    value: '{"through": 866, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162198.0521
+    value: '{"through": 851, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -31208,14 +31259,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162198.2589
-    value: '{"through": 866, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 2162198.0521
-    value: '{"through": 851, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162204.37
     value: '{"through": 871, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -31659,6 +31702,24 @@ simulation_clock:
 - turn_state:
     time: 2163402.732
     value: '{"through": 1171, "queue": [{"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163402.732
+    value: '{"through": 1174, "queue": [{"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163402.7802999998
+    value: '{"through": 1176, "queue": [{"timestamp": "2163405.3444", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}, {"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
       "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":

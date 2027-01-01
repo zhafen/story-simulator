@@ -8797,6 +8797,28 @@ player_check_in_78:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+player_check_in_79:
+- event:
+    duration: 0.2062
+    start_time: 2163405.3444
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:36:34.152654+00:00'
+    time: 2163405.5505999997
+- object:
+    type: event
+- description:
+    time: 2163402.9381
+    value: 'player''s check-in 79: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163402.9381
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -10341,21 +10363,21 @@ settler:
 - object:
     type: person
 - position:
-    time: 2163450.0
-    x: 6.3
-    y: -8.4
+    time: 2163475.2
+    x: 1.5
+    y: -18.9
     z: 1.1
+- velocity:
+    time: 2163475.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
-- velocity:
-    time: 2163450.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -13697,8 +13719,15 @@ settler_check_in_156:
 - event:
     duration: 0.1578
     start_time: 2163402.7802999998
+- event_state:
+    time: 2163402.9381
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler waits until all is still, then hurries after the player and
+      stops just outside the ring.
 - pending_resolution:
     answers: '["I look round for the player and spot them on the far side of the path.
       I wait until everything on the shore stands still, well outside the stones of
@@ -13710,9 +13739,6 @@ settler_check_in_156:
 - description:
     time: 2163402.7802999998
     value: 'settler''s check-in 156: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163402.7802999998
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -17644,6 +17670,22 @@ settler_holds_out_the_rope:
     time: 2162454.5001
     value: The settler, still kneeling by the peg, holds the free end of the rope
       out to the player.
+settler_hurries_after:
+- object:
+    type: event
+- event:
+    duration: 6.2
+    start_time: 2163469.0
+- event_state:
+    time: 2163469.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163469.0
+    value: The settler waits until nothing on the shore moves any more, then hurries
+      after the player with the mallet under one arm, across the path between the
+      rows of pegs, turning their head at every house they pass, and stops just outside
+      the stones of the ring.
 settler_is_dressed:
 - object:
     type: event
@@ -19678,10 +19720,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163402.9381
-    value: '{"through": 1179, "queue": [{"timestamp": "2163405.3444", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}, {"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
+    time: 2163405.5505999997
+    value: '{"through": 1182, "queue": [{"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
       "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
@@ -19715,8 +19755,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -19732,6 +19772,7 @@ simulation_clock:
 - world_clock: 2162326.6667
 - world_clock: 2162562.0169
 - world_clock: 2163343.3326
+- world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
@@ -20809,6 +20850,19 @@ world_soul:
       left.
     time: 2162198.052
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -20859,19 +20913,6 @@ world_soul:
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
 - narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
-- narration:
     text: '“Thank you, Montague.”
 
 
@@ -20902,6 +20943,21 @@ world_soul:
       back! Montague has a whole shore to show you, and we''ve missed you at this
       table.”'
     time: 2163302.3
+- narration:
+    text: 'You keep well back and walk after it, never under it, past Anhes''s round
+      house to the edge of the path. There you wait until the stones have come down
+      behind the house and lie still.
+
+
+      Then you cross to the opening and step in. The gold thread hangs in the middle,
+      just as you left it, the slip knot still tied.
+
+
+      Behind you come hurrying steps. Montague has waited until nothing on the shore
+      moved any more, and now runs across the path between the pegs with the mallet
+      under one arm, turning their head at every house they pass. They stop just outside
+      the stones.'
+    time: 2163456.0
 - narration:
     revision: 3.0
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.

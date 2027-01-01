@@ -6821,6 +6821,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 7.5556
+    start_time: 2163846.0
+    text: Me too! Montague, remind me the timing for that? We need to pick up and
+      put away the remaining items on the ground before then.
+    thread: main
+    type: chat
+- speech:
     duration: 1.5556
     start_time: 2163477.0
     text: Thank you for your work, Anhes!
@@ -9759,6 +9766,9 @@ player_check_in_96:
 - event:
     duration: 0.1543
     start_time: 2163843.5556
+- event_state:
+    time: 2163843.7099
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9766,12 +9776,13 @@ player_check_in_96:
     time: 2163843.7099
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player asks the settler when the gods are due, and says the things
+      left on the ground need putting away before then.
 - description:
     time: 2163834.6003
     value: 'player''s check-in 96: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163834.6003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -11339,6 +11350,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -11347,12 +11365,12 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
+    duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
     thread: main
-    type: shout
+    type: chat
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -11373,13 +11391,6 @@ settler:
     start_time: 2162549.1696
     text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
       goes behind it, so it''s too near the water. Come and be shocked with me.'
-    thread: main
-    type: chat
-- speech:
-    duration: 4.8889
-    start_time: 2162542.0
-    text: Look at that. My house was on the line all along! Pure genius. Or luck,
-      but let's say genius.
     thread: main
     type: chat
 - speech:
@@ -15449,11 +15460,21 @@ settler_check_in_173:
     wake: true
     why: player said something
 settler_check_in_174:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2464
     start_time: 2163843.5556
 - object:
     type: event
+- pending_resolution:
+    answers: '["I clasp both hands to my chest and sway where I sit.\n\"There''s a
+      bench with room for all of you, Anhes. I planed it myself, not one splinter.
+      I''ll wear the tailcoat!\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:16:07.964508+00:00'
+    time: 2163843.802
 - description:
     time: 2163843.7099
     value: 'settler''s check-in 174: settler takes in the surroundings and may act.'
@@ -19355,6 +19376,20 @@ settler_hears_the_players_thanks:
     time: 2163770.0
     value: 'The settler has heard the player out: thanks for the walk, and back to
       talk to Anhes.'
+settler_hears_the_question:
+- object:
+    type: event
+- event:
+    duration: 0.3
+    start_time: 2163852.8
+- event_state:
+    time: 2163846.0
+    value: planned
+- involved_entity: settler
+- description:
+    time: 2163846.0
+    value: 'The settler has heard the player out: when are the gods coming, and the
+      things on the ground need putting away first.'
 settler_hides_the_trousers:
 - object:
     type: event
@@ -21589,10 +21624,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2163843.7099
-    value: '{"through": 1305, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -21630,8 +21661,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -21669,16 +21700,16 @@ simulation_clock:
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -21689,6 +21720,7 @@ simulation_clock:
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
 - world_clock: 2162761.4129000003
+- world_clock: 2163843.802
 - world_clock: 2163301.3600999997
 - world_clock: 2163843.7099
 - world_clock: 2162557.1723
@@ -21717,6 +21749,11 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
+- turn_state:
+    time: 2163843.802
+    value: '{"through": 1308, "queue": [{"timestamp": "2163853.5556", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

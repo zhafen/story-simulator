@@ -5775,6 +5775,22 @@ oak_posts:
     x: 9.6
     y: -9.2
     z: 0.0
+off_to_pick_things_up:
+- object:
+    type: event
+- event:
+    duration: 11.5
+    start_time: 2163915.5
+- event_state:
+    time: 2163915.5
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163915.5
+    value: The settler pushes up their shirt sleeves and sets off between Anhes's
+      and Instes's houses toward the sea side, the mallet on their shoulder, beckoning
+      the player along. The player goes with them, to where the jug, the shoes and
+      the sacks still lie on the bare ground at the old place of Anhes's ring.
 owzek_beam_back:
 - parent: owzek_home
 - texture:
@@ -6873,9 +6889,9 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2163915.0
-    x: 11.7
-    y: -17.0
+    time: 2163926.0
+    x: 6.1
+    y: -12.2
     z: 1.1
 - speech:
     duration: 1.1111
@@ -6904,7 +6920,7 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163915.0
+    time: 2163926.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7433,6 +7449,28 @@ player_check_in_100:
 - description:
     time: 2163883.1918
     value: 'player''s check-in 100: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_101:
+- event:
+    duration: 0.2499
+    start_time: 2163909.5
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:27:24.556808+00:00'
+    time: 2163909.7499
+- object:
+    type: event
+- description:
+    time: 2163904.9915
+    value: 'player''s check-in 101: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163904.9915
+    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -11579,6 +11617,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2163924.0
+    x: 5.0
+    y: -12.2
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -11621,24 +11664,19 @@ settler:
       table. But first, your house!
     thread: main
     type: chat
+- velocity:
+    time: 2163924.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: person
-- position:
-    time: 2163914.5
-    x: 12.7
-    y: -17.2
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
-- velocity:
-    time: 2163914.5
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -15877,8 +15915,15 @@ settler_check_in_181:
 - event:
     duration: 0.1582
     start_time: 2163904.8333
+- event_state:
+    time: 2163904.9915
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler leads the way between the houses to the things left lying where
+      Anhes's ring used to be; the player comes along.
 - pending_resolution:
     answers: '["I push up my shirt sleeves and set off between the houses toward the
       sea side with the mallet on my shoulder, beckoning the player along, to where
@@ -15890,9 +15935,6 @@ settler_check_in_181:
 - description:
     time: 2163904.4727999996
     value: 'settler''s check-in 181: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163904.4727999996
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -22105,10 +22147,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163904.9915
-    value: '{"through": 1346, "queue": [{"timestamp": "2163909.5", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2163909.7499
+    value: '{"through": 1349, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -22131,6 +22172,7 @@ simulation_clock:
 - world_clock: 2162613.0169
 - world_clock: 2162445.5001000003
 - world_clock: 2162710.0304
+- world_clock: 2163909.7499
 - world_clock: 2163634.9400000004
 - world_clock: 2162708.2624
 - world_clock: 2162302.0426
@@ -22148,8 +22190,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -22192,8 +22234,8 @@ simulation_clock:
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -22202,8 +22244,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

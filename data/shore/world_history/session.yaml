@@ -11165,11 +11165,19 @@ player_check_in_73:
 - event:
     duration: 0.2328
     start_time: 2163298.9542
+- event:
+    duration: 0.2328
+    start_time: 2163297.6209
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
     saved_at: '2027-01-01T01:40:45.239095+00:00'
     time: 2163299.187
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T02:58:52.622632+00:00'
+    time: 2163297.8537
 - object:
     type: event
 - description:
@@ -12779,6 +12787,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 16.8889
+    start_time: 2163280.732
+    text: 'A little past noon. No sun, no clock, only those! The cream ones light
+      us: round once a day, brightest at noon, almost nothing at midnight, and then
+      I sleep. They''re just past their best now. The far ones please themselves.
+      Ice flares several times a day, white twice, and apricot takes most of a week,
+      the diva.'
+    thread: main
+    type: chat
+- speech:
     duration: 12.2222
     start_time: 2162749.0
     text: Three metres wide, so two can stroll arm in arm and a third can carry the
@@ -12825,13 +12843,6 @@ settler:
     type: chat
 - speech:
     duration: 4.8889
-    start_time: 2162542.0
-    text: Look at that. My house was on the line all along! Pure genius. Or luck,
-      but let's say genius.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.8889
     start_time: 2162832.5
     text: Dolris! You're right, of course it does. Hold on, we start again at her
       east corner. Bring the pegs!
@@ -12870,13 +12881,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -12884,6 +12888,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 18.2222
     start_time: 2163280.732
@@ -12899,6 +12910,13 @@ settler:
     start_time: 2162549.1696
     text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
       goes behind it, so it''s too near the water. Come and be shocked with me.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
     thread: main
     type: chat
 - description: 'The first person of this world. They are enthusiastic, tasteful and
@@ -20644,6 +20662,10 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
+    value: 'The settler points up at the bands and explains how they tell the time
+      by them: a little past noon.'
+- outcome:
+    progress: complete
     value: The settler points up at the bands and explains how the whole sky swells
       and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
@@ -25851,6 +25873,9 @@ settler_points_at_the_bands:
 - event:
     duration: 18.0
     start_time: 2163280.732
+- event:
+    duration: 16.0
+    start_time: 2163280.732
 - event_state:
     time: 2163280.732
     value: complete
@@ -25860,6 +25885,11 @@ settler_points_at_the_bands:
     value: The settler, sitting in the ring, tips their head right back, points straight
       up and draws a finger along the glowing bands, then lowers the arm slowly and
       looks at the player.
+- description:
+    time: 2163280.732
+    value: The settler, sitting in the ring, tips their head right back and points
+      up at the near, cream bands, then sweeps an arm out toward the far colours,
+      lowers it and looks at the player.
 settler_puts_on_the_trousers:
 - object:
     type: event
@@ -27735,6 +27765,10 @@ simulation_clock:
     time: 144.92630000000003
     value: '{"through": 230, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 144.92630000000003
+    value: '{"through": 233, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -27761,12 +27795,13 @@ simulation_clock:
 - world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
 - world_clock: 2162255.7651
+- world_clock: 2163297.8537
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
 - world_clock: 2162370.0143999998
@@ -27808,10 +27843,6 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
-- turn_state:
-    time: 144.92630000000003
-    value: '{"through": 233, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 144.92630000000003
     value: '{"through": 234, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -28487,6 +28518,11 @@ simulation_clock:
     value: '{"through": 812, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162176.4080000003
+    value: '{"through": 814, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -28723,11 +28759,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162176.4080000003
-    value: '{"through": 814, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2162176.758
     value: '{"through": 817, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
@@ -29133,6 +29164,10 @@ simulation_clock:
 - turn_state:
     time: 2163280.7320000003
     value: '{"through": 1106, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163297.8537
+    value: '{"through": 1109, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:
@@ -30199,6 +30234,88 @@ world_soul:
       They set off west along the rope at a stroll, slow enough for you to keep beside
       them.'
     time: 2162572.0
+- narration:
+    revision: 2.0
+    text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
+      I''ll carry the pegs, and you tell me where you want them.”
+
+
+      At Anhes''s round place they pace from the side nearest the water back to the
+      rope, heel to toe, counting on their fingers. You hold the peg, they knock it
+      in. At Instes''s, the same again. “Five metres back for Anhes. And Instes is
+      hiding behind the line, two and a half! She comes forward.”
+
+
+      Then they loop the rope over one shoulder like a tow-horse and lean into it,
+      past their own house and yours, all the way to Dolris''s. Her front wall is
+      a metre too near the water. Yours stands right on the line.
+
+
+      “That''s all the homes, then. So now the path and the shrines, round the back.
+      How wide, and how far behind?”
+
+
+      Montague holds both arms out and takes one big step to the side. “Three metres
+      wide, so two can stroll arm in arm and a third can carry the cake.”
+
+
+      They''ve pegged the east end of it behind your house and started west when you
+      call after them. “Wait, what about Dolris? If her shrine goes behind her house,
+      the path has to reach over there too.”
+
+
+      They stop dead and slap their forehead with a linen palm. “Dolris! You''re right,
+      of course it does. Hold on, we start again at her east corner. Bring the pegs!”
+
+
+      So you start again. Three lengths of rope later, two long straight rows of pegs
+      run behind all six houses, from Dolris''s to Owzek''s. Montague sits down on
+      their heels, looks back along them and blows them a kiss. “A whole street! Now
+      the shrines. Each one behind its own god''s house, one step off the path.”
+
+
+      Four more pegs, and the last one gets an extra tap for luck. Montague beams
+      and holds a hand out to you, low and flat, palm up, for a low five. You give
+      it a good slap.
+
+
+      “Every last one marked! Anhes''s back five, Instes''s forward two and a half,
+      Dolris''s back one, and four shrines across the path. Come, let''s tell Anhes.”
+
+
+      They walk you back down the middle of the new path, chin high as in a procession,
+      step into Anhes''s ring and sit down by the gold thread. You stop at the open
+      side of it. Nobody has tied a knot yet.'
+    time: 2163270.0
+- narration:
+    revision: 1.0
+    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
+      have any idea? How do you even tell time here? You''ve been here for a number
+      of days. What can you see?”
+
+
+      Montague tips their head right back and points up at the nearest bands.
+
+
+      You look too. There is no sun. The sky is black, with land hanging in it on
+      all sides, and across that land run bands of glowing ground. The near ones are
+      cream, and so bright that the whole shore is lit by them. Far off are the other
+      colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf
+      green is middling, yellow is low, and white is hardly there at all.
+
+
+      “A little past noon. No sun, no clock, only those! The cream ones light us:
+      round once a day, brightest at noon, almost nothing at midnight, and then I
+      sleep. They''re just past their best now.”
+
+
+      Their arm sweeps out toward the far colours. “The far ones please themselves.
+      Ice flares several times a day, white twice, and apricot takes most of a week,
+      the diva.”
+
+
+      They lower their arm and look at you.'
+    time: 2163280.7
 - narration:
     text: 'You head on in, past Montague and over the threshold, and stop a few steps
       inside, on the bare middle of the floor.

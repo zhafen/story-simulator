@@ -164,7 +164,7 @@ def test_the_page_uses_the_same_midday():
 def test_the_page_opens_with_the_settings_the_user_chose():
     page = (Path(b.__file__).parent / "world.html").read_text()
     usual = page[page.index("const USUAL=") : page.index("let S=fresh()")]
-    for part in ("level:-1.5712", "share:.0069", "angle:6", "scale:5", "reach:.7", 'source:"along"', "bright:.617", "midday:true", "exposure:1", 'color:MIXED', "own:[]",
+    for part in ("level:-1.5712", "share:.0069", "angle:6", "scale:5", "reach:.7", 'source:"along"', "bright:.617", "midday:true", "exposure:1", "rock:LIMESTONE", 'color:MIXED', "own:[]",
                  "city:null", "windows:true", "fill:.32", "at:[-.6366,-4.1901,7.0647]", "dir:unit([-.2801,-.9127,.2976])", "dist:23.2771", "cut:0", "up:unit([-.7894,-.1912,.5833])"):
         assert part in usual
     assert w.LOWERED == -1.5712

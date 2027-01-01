@@ -105,6 +105,8 @@ textarea{width:100%;height:120px;background:#05070c;border:1px solid var(--line)
   <div class="marks"><span id="angle-mark"></span></div></div>
   <button id="midday" aria-pressed="true">Average as bright as midday on Earth</button>
   <p class="told" id="midday-told"></p>
+  <div><label for="rock">Rock sends on <output id="rock-told"></output></label>
+  <input type="range" id="rock" min="0.05" max="0.9" step="0.01"></div>
   <div><label for="bright"><span id="bright-name">Brightness</span> <output id="bright-told"></output></label>
   <input type="range" id="bright" min="-1.5" max="1.5" step="0.01" value="0"></div>
   <div class="name">Color <output id="color-told"></output></div>
@@ -150,7 +152,7 @@ uniform sampler3D uFine,uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usam
 uniform sampler3D uHues;uniform float uMany;uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt,uSlant;uniform mat3 uCityWay;
 uniform vec3 uFromFoot,uInLand,uInPatch;uniform ivec3 uAtLand,uAtPatch;uniform mat3 uBodyWay;uniform float uVoxel,uClear;uniform int uPerson;uniform sampler2D uViews;
 uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
-uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle,uMid,uExpose;uniform vec4 uRise;
+uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle,uMid,uExpose,uBack;uniform vec4 uRise;
 out vec4 o;
 const float FADE=4.,BOX=25.,HALF=12.5,CELL=BOX/128.;
 const vec3 STOPPED=vec3(1.9,1.05,.9),THROWN=vec3(.25,.74,.80),PANE=vec3(1.9,.87,.23);
@@ -173,11 +175,12 @@ float sliding(float s){float a=sqrt(max(1.-s*s,0.));return a*clamp((uAngle-degre
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
+#define ROCK (uBack/.6) // the stone's colours are for one that sends on 60% of the light
 vec3 stone(vec3 p,float pixel){ // limestone: pale beds, bent, with fine veins; what is smaller than a pixel is left out
  float bend=noise(p*1.7)+.5*noise(p*4.1+7.),beds=bend*9.+noise(p*vec3(3,9,5))*2.;
  float a=.5+.5*sin(beds*3.),b=.5+.5*sin(beds*11.+noise(p*13.)*3.);
  float near=1.-smoothstep(.02,.09,pixel),grain=noise(p*60.)*(1.-smoothstep(.004,.02,pixel));
- return mix(vec3(.60,.51,.39),vec3(.80,.73,.61),.35+.35*a+.22*(b-.5)*near+.2*grain-.1*near)*(1.-.10*noise(p*5.3));}
+ return mix(vec3(.60,.51,.39),vec3(.80,.73,.61),.35+.35*a+.22*(b-.5)*near+.2*grain-.1*near)*(1.-.10*noise(p*5.3))*ROCK;}
 vec3 spots(vec3 p){uvec2 n=texture(uNear,at(p)).rg;float g=0.;
  for(int k=0;k<2;k++){uint i=k==0?n.r:n.g;if(i==0u)continue;ivec2 c=ivec2(int(i-1u)%128,int(i-1u)/128*2);
   vec4 s=texelFetch(uSpots,c,0);float d=length(p-s.xyz)/s.w;if(d<1.)g+=texelFetch(uSpots,c+ivec2(0,1),0).r*pow(1.-d*d,2.);}
@@ -241,7 +244,7 @@ void main(){
    vec3 h=ro+rd*b,n=-normalize(seaslope(h)+1e-6);if(!wet){
     float pixel=b*uTan*2./uSize.y;vec3 r=h*26.;n=normalize(n+(vec3(noise(r),noise(r+9.),noise(r+21.))-.5)*.05*(1.-smoothstep(.005,.05,pixel)));
     float c=max(dot(n,-rd),0.),f=.03+.97*pow(1.-c,5.);vec3 back=reflect(rd,n),seen=vec3(0);
-    for(int k=0;k<5;k++){float d=.25*pow(1.9,float(k));vec3 z=h+back*d;if(land(z)>0.){seen=vec3(.66,.58,.46)*(tint(z)*uLit*glow(z)*1.1+uFill*.7);break;}seen=max(seen,tint(z)*uLit*glow(z)*.22);}
+    for(int k=0;k<5;k++){float d=.25*pow(1.9,float(k));vec3 z=h+back*d;if(land(z)>0.){seen=vec3(.66,.58,.46)*ROCK*(tint(z)*uLit*glow(z)*1.1+uFill*.7);break;}seen=max(seen,tint(z)*uLit*glow(z)*.22);}
     col+=pass*(f*seen+(1.-f)*uHide*THROWN*(tint(h)*uLit*glow(h+n*.1)*.42+uFill*.42*(.6+.4*c)));pass*=(1.-f)*(1.-uHide);}
    else pass*=.9;
    wet=!wet;last=b;t=b+.012;continue;}
@@ -302,7 +305,8 @@ const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=
 const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"},MIXED="Mixed"; // cream around Shore, and a color for each region further off (regions.py)
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
 const USUAL={level:-1.5712,share:.0069,angle:6}; // the sea stands this much lower, in gravity's potential, than in the water that was let fall
-const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:MIXED,own:[],city:null,windows:true,fill:.32,gravity:false,shows:"city",
+const LIMESTONE=.44; // how much of the light the rock sends on: measured on fresh crushed limestone; cut and clean it is .5 to .7
+const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,rock:LIMESTONE,color:MIXED,own:[],city:null,windows:true,fill:.32,gravity:false,shows:"city",
  camera:{at:[-.6366,-4.1901,7.0647],dir:unit([-.2801,-.9127,.2976]),dist:23.2771,cut:0,up:unit([-.7894,-.1912,.5833])}}); // chosen by the user in this page
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
@@ -385,7 +389,7 @@ const spread=(flux,spots,own,at)=>{ // the light of the spots, given to the grou
   for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)for(let z=-r;z<=r;z++){const i=(mod(b[0]+x,N)*N+mod(b[1]+y,N))*N+mod(b[2]+z,N),d=x*x+y*y+z*z;flux[i]=0;if(G.skin[i]&&d<least){least=d;best=i;}}
   if(best>=0)flux[best]+=Math.PI/3*s[3]**2*s[4];}};
 // Where light lands, with the midday switch on: from every cell with ground, paths into the open are followed once to the ground they reach, and through how much water. What glows then lights each cell by what its paths see.
-const PATHS=24,BACK=.6; // for each cell; how much of the light limestone sends on
+const PATHS=24; // for each cell
 const follow=()=>{
  const l=G.land,at=[],skin=G.skin,K=skin.reduce((a,v)=>a+(v>0),0),which=new Int32Array(N**3).fill(-1),cells=new Int32Array(K);let n=0;for(let i=0;i<skin.length;i++)if(skin[i]){which[i]=n;cells[n++]=i;}
  const seen=new Int32Array(K*PATHS).fill(-1),deep=new Uint8Array(K*PATHS),ways=[];for(let k=0;k<8*PATHS;k++){const u=(k+.5)/(8*PATHS),a=2*Math.PI*((k*.6180339887)%1),r=Math.sqrt(u);ways.push([r*Math.cos(a),r*Math.sin(a),Math.sqrt(1-u)]);}
@@ -399,15 +403,16 @@ const follow=()=>{
    deep[c*PATHS+k]=Math.min(255,wet*4);}}
  G.paths={cells,seen,deep,which};};
 const blurred=(f,n)=>{const out=new Float32Array(f.length),row=new Float32Array(n);out.set(f);for(const s of [1,n,n*n])for(let b=0;b<f.length;b++){if(Math.floor(b/s)%n)continue;for(let k=0;k<n;k++)row[k]=out[b+k*s];for(let k=0;k<n;k++)out[b+k*s]=.5*row[k]+.25*(row[k?k-1:n-1]+row[k<n-1?k+1:0]);}return out;};
-const landed=flux=>{ // the light that lands, bounces included, against midday's; in the open it is that of the ground around
+const landed=(flux,asked)=>{ // the light that lands, bounces included: midday's on average over all ground, unless times `asked`; in the open it is that of the ground around. Returns what it took
  const {cells,seen,deep}=G.paths||(follow(),G.paths),K=cells.length,gives=new Float32Array(K),fade=Float32Array.from({length:256},(_,k)=>Math.exp(-k/4*CELL*S.scale/S.reach*.6)),one=G.even??=blurred(G.skin.map(v=>v>0?1:0),N);
  for(let c=0;c<K;c++)gives[c]=flux[cells[c]]/G.skin[cells[c]];let gets=new Float32Array(K),f=null;
- for(let again=0;again<5;again++){f=new Float32Array(N**3);for(let c=0,o=0;c<K;c++){let v=0,found=0;for(let k=0;k<PATHS;k++,o++){const j=seen[o];if(j>=0){v+=(gives[j]+BACK*gets[j])*fade[deep[o]];found++;}}f[cells[c]]=found?v/found:0;}
+ for(let again=0;again<5;again++){f=new Float32Array(N**3);for(let c=0,o=0;c<K;c++){let v=0,found=0;for(let k=0;k<PATHS;k++,o++){const j=seen[o];if(j>=0){v+=(gives[j]+S.rock*gets[j])*fade[deep[o]];found++;}}f[cells[c]]=found?v/found:0;}
   f=blurred(f,N);for(let c=0;c<K;c++)gets[c]=f[cells[c]]/one[cells[c]];}
- let v=new Float32Array(N**3),w=G.skin.map(x=>x>0?1:0);for(let c=0;c<K;c++)v[cells[c]]=gets[c];const all=[[v,w,N]];
+ let sum=0,area=0;for(let c=0;c<K;c++){const a=G.skin[cells[c]];sum+=a*gets[c];area+=a;}const even=asked??(sum?area/sum:1);
+ let v=new Float32Array(N**3),w=G.skin.map(x=>x>0?1:0);for(let c=0;c<K;c++)v[cells[c]]=even*gets[c];const all=[[v,w,N]];
  while(all[all.length-1][2]>4){const [a,b,n]=all[all.length-1],h=n/2,c=new Float32Array(h**3),d=new Float32Array(h**3);for(let x=0,i=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++,i++){const o=((x>>1)*h+(y>>1))*h+(z>>1);c[o]+=a[i];d[o]+=b[i];}for(let i=0;i<c.length;i++)if(d[i]>1){c[i]/=d[i];d[i]=1;}all.push([c,d,h]);}
  let up=null;for(const [a,b,n] of all.reverse()){if(up){const h=n/2,g=new Float32Array(n**3);for(let x=0,i=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<n;z++,i++)g[i]=up[((x>>1)*h+(y>>1))*h+(z>>1)];const s=blurred(g,n);for(let i=0;i<a.length;i++)a[i]=a[i]+(1-Math.min(1,b[i]))*s[i];}up=a;}
- G.light.set(up);};
+ G.light.set(up);return even;};
 const lightUp=quick=>{ // `quick` leaves out what lands on the land, while a slider moves
  const flux=new Float32Array(N**3),named=["along","through","rising","vertical","heat","speed","strong","weak"].includes(S.source),power=D.spots.reduce((s,p)=>s+Math.PI/3*p[3]**2*p[4],0);
  G.show=0;const g=G.glow;
@@ -426,15 +431,16 @@ const lightUp=quick=>{ // `quick` leaves out what lands on the land, while a sli
    const i=(mod(x,N)*N+mod(y,N))*N+mod(z,N);if(!near[2*i])near[2*i]=n+1;else if(!near[2*i+1])near[2*i+1]=n+1;else if(n>=spots.length-S.own.length)near[2*i]=n+1;}
   if(S.midday)return;const out=add(s,upAt(s),CELL),c2=out.map(v=>mod(Math.floor((v/BOX+.5)*N),N));flux[(c2[0]*N+c2[1])*N+c2[2]]+=Math.PI/3*s[3]**2*s[4];});
  if(S.midday&&own>0){const at=spotted(spots,own);seen=giving(at);for(let n=0;n<own;n++)table[(Math.floor(n/128)*2*128+n%128+128)*4]=seen.mean?spots[n][4]/seen.mean/2.4:0;if(!quick){spread(flux,spots,own,at);evened(flux);}}
- if(S.midday&&S.own.length&&!quick){const mine=new Float32Array(N**3);spread(mine,spots.slice(own),S.own.length,spotted(spots,spots.length,own));for(let i=0;i<mine.length;i++)flux[i]+=2.4*mine[i];}
+ if(S.midday&&S.own.length&&!quick){const mine=new Float32Array(N**3);G.dimmed=landed(flux);spread(mine,spots.slice(own),S.own.length,spotted(spots,spots.length,own));for(let i=0;i<mine.length;i++)flux[i]+=2.4*mine[i]/G.dimmed;}
  G.seen=seen;if(seen)G.glows=S.source==="along"?G.glows:seen.share;
- if(quick);else if(S.midday)landed(flux);else{
+ if(quick);else if(S.midday){const even=landed(flux,S.own.length?G.dimmed:undefined);G.dimmed=even;}else{
  // each piece of glowing ground lights what is around it, less by the square of the distance: blurs of ever more width, each half as strong
  const soft=(f,n)=>{let a=f,b=new Float32Array(f.length);for(const s of [1,n,n*n]){for(let i=0;i<a.length;i++){const k=Math.floor(i/s)%n;b[i]=.5*a[i]+.25*(a[k?i-s:i+(n-1)*s]+a[k<n-1?i+s:i-(n-1)*s]);}[a,b]=[b,a===f?new Float32Array(f.length):a];}return a;};
  const levels=[];let f=flux,n=N;while(n>=8){levels.push([f,n]);const h=n/2,c=new Float32Array(h**3);for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0,i=(x*n+y)*n,o=((x>>1)*h+(y>>1))*h;z<n;z++)c[o+(z>>1)]+=f[i+z];f=c;n=h;}
  let sum=null;for(const [v,m] of levels.reverse()){const cell=BOX/m,b=soft(v,m);for(let i=0;i<b.length;i++)b[i]*=.9/cell**2;
   if(sum){const h=m/2;const up=new Float32Array(m**3);for(let x=0;x<m;x++)for(let y=0;y<m;y++)for(let z=0;z<m;z++)up[(x*m+y)*m+z]=sum[((x>>1)*h+(y>>1))*h+(z>>1)];const s=soft(up,m);for(let i=0;i<b.length;i++)b[i]+=s[i];}sum=b;}
  for(let i=0;i<sum.length;i++)G.light[i]=48*sum[i];}
+ if(S.midday){const k=G.dimmed??=1;G.show*=k;for(let n=0;n<own;n++)table[(Math.floor(n/128)*2*128+n%128+128)*4]*=k;}
  if(gl){if(FINE[S.source])load3("uFine",256,measureOf(S.source));load3("uGlow",N,g);load3("uNear",N,near);if(!quick)load3("uLight",N,G.light);const u=T.uSpots;gl.activeTexture(gl.TEXTURE0+u.unit);gl.bindTexture(gl.TEXTURE_2D,u.tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,128,rows*2,0,gl.RGBA,gl.FLOAT,table);}};
 
 // ---- the city
@@ -583,7 +589,7 @@ const tell=(U,b,jitter)=>{ // the shader all it needs to know
   split(p.at.map(v=>v/BOX+.5),256,"Land");split(p.at.map((v,i)=>(v-D.patch.at[i])/D.patch.across+.5),D.patch.grid,"Patch");}
  gl.uniform4f(U.uRise,...(S.source==="rising"?[...D.rising.steps,D.against.rising*1e12,G.threshold*1e12]:[0,0,0,0]));gl.uniform3f(U.uSlant,...(slanted()?[...D.slant.steps,S.source==="along"?G.threshold:-G.threshold]:[0,0,0]));gl.uniform1f(U.uAngle,S.angle); // in units a phone's numbers hold
  gl.uniform1f(U.uTan,TAN);gl.uniform1f(U.uNearCut,near??nearCut());gl.uniform1f(U.uScale,S.scale);gl.uniform1f(U.uReach,S.reach);gl.uniform1f(U.uHide,hides(S.reach));
- gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows&&!person()?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uSeed,jitter[0]*91);};
+ gl.uniform1f(U.uShow,(G.show||0)*(S.midday?1:Math.sqrt(S.bright)));gl.uniform1f(U.uLit,S.midday?1:S.bright);gl.uniform1f(U.uFill,S.fill*S.fill*(S.midday?.14:1.4));gl.uniform1f(U.uWindows,S.windows&&!person()?S.midday?PANES:1:0);gl.uniform1f(U.uMid,S.midday?1:0);gl.uniform1f(U.uExpose,S.exposure);gl.uniform1f(U.uBack,S.rock);gl.uniform1f(U.uSeed,jitter[0]*91);};
 const paint=(b,jitter,from=0,to=b.h,blend=false)=>{
  gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.viewport(0,0,b.w,b.h);gl.enable(gl.SCISSOR_TEST);gl.scissor(0,from,b.w,to-from);gl.useProgram(program);tell(U,b,jitter);
  if(blend){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);}gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);gl.disable(gl.SCISSOR_TEST);};
@@ -620,7 +626,7 @@ const told=()=>{const d=G.depth,rise=(S.level-USUAL.level)*G.rise*S.scale;
  say("fact-sea",d.most?`Sea ${km(d.mean*S.scale)} deep on average, ${km(d.most*S.scale)} at most`:"No sea");
  const name=Object.entries(WATER).find(([,v])=>Math.abs(Math.log(S.reach/v[0]))<.03);say("murk-told",`${km(S.reach)}${name?` (${name[0].toLowerCase()})`:""}`);
  for(const b of $("murk-row").children)b.setAttribute("aria-pressed",!!name&&b.textContent===name[0]);for(const b of $("colors").children)b.setAttribute("aria-pressed",b.dataset.color===S.color);
- $("share-box").hidden=["along","none"].includes(S.source)||S.source==="spots"&&!S.midday;$("angle-box").hidden=S.source!=="along";say("angle-told",`${S.angle}°, ${pct(G.glows||0)} of the ground`);const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,through:()=>`over ${Math.round(v)} km/s`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
+ $("share-box").hidden=["along","none"].includes(S.source)||S.source==="spots"&&!S.midday;$("angle-box").hidden=S.source!=="along";say("rock-told",`${Math.round(100*S.rock)}% of the light${S.rock===LIMESTONE?", as limestone does":""}`);say("angle-told",`${S.angle}°, ${pct(G.glows||0)} of the ground`);const v=G.threshold,unitOf={heat:()=>`over ${(Math.round(Math.exp(v)/1000)*1000).toLocaleString("en")} K`,through:()=>`over ${Math.round(v)} km/s`,speed:()=>`over ${Math.round(Math.exp(v))} km/s`,strong:()=>`pull over ${Math.exp(v).toExponential(1)} m/s²`,weak:()=>`pull under ${Math.exp(v).toExponential(1)} m/s²`}[S.source];
  say("share-told",unitOf?`${pct(S.share)}, ${unitOf()}`:against()?pct(G.capped?G.glows:S.share):S.source==="spots"?pct(G.glows||0):"");middayTold();
  say("source-told",{along:`Lit where matter slides along the ground, less steeply in or out than the angle below: 0° is flat along it, 90° straight through. Twice as fast is twice as bright: |v × n|, with v the velocity of matter and n the way straight out of the ground.`,through:"Brightest where matter moves fastest straight through the ground's surface, in or out: |v · n|, with v the velocity of matter and n the way straight out of the ground.",rising:`Brightest where v · g is most negative: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves against gravity. Now it glows under −${v?.toExponential(1)}.${G.capped?` Only ${pct(G.glows)} of the ground has rising matter, so no more than that can glow.`:""}`,vertical:`Brightest where |v · g| is largest: v is the velocity of matter in km/s, g is gravity in m/s². There matter moves fast along gravity, down or up. Now it glows over ${v?.toExponential(1)}.`,heat:"Brightest where the gas is hottest.",speed:"Brightest where matter moves fastest through the box.",strong:"Brightest where gravity is strongest.",weak:"Brightest where gravity is weakest.",spots:"Glowing spots at random places on the ground.",none:"Dark, but for the lights you add."}[S.source]);{const v=S.midday?S.exposure:S.bright;say("bright-told",`${v.toFixed(v<1?2:1)} ×`);};say("color-told",S.color);say("own-told",S.own.length?String(S.own.length):"none yet");say("reach-told",km(2*10**+$("reach").value));
  const c=G.stands,p=absolute(G.city.at).map(x=>x.toFixed(2)).join(", "),lo=Math.round(c.low),hi=Math.round(c.high);
@@ -630,15 +636,15 @@ const told=()=>{const d=G.depth,rise=(S.level-USUAL.level)*G.rise*S.scale;
  for(const [k,q] of [["cut",cam.cut],["fill",S.fill]])say(k+"-told",q?pct(q):k==="cut"?"a little":"off");$("city-lit").setAttribute("aria-pressed",S.windows);$("gravity").setAttribute("aria-pressed",S.gravity);$("gravity-told").hidden=!S.gravity;scaleTold();};
 const lux=v=>(+(v*MIDDAY).toPrecision(2)).toLocaleString("en")+" lux";
 const middayTold=()=>{const s=G.seen;$("midday").setAttribute("aria-pressed",S.midday);say("bright-name",S.midday?"Exposure":"Brightness");
- say("midday-told",!S.midday?"":!s||!s.mean?"No ground glows, so there is nothing to make as bright as midday.":`All ground gives off ${MIDDAY.toLocaleString("en")} lux on average, what the midday sun brings to level ground on Earth. The ${pct(s.share)} that glows gives off ${lux(1/s.share)}, its brightest hundredth over ${lux(s.top)}.${S.own.length?" Your own lights come on top.":""} Exposure is how open the eye is, and changes no light.`);};
-const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("angle").value=S.angle;$("bright").value=Math.log10(S.midday?S.exposure:S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
+ say("midday-told",!S.midday?"":!s||!s.mean?"No ground glows, so there is nothing to make as bright as midday.":`All ground gets ${MIDDAY.toLocaleString("en")} lux on average, what the midday sun brings to level ground on Earth, the light sent on by rock included. The ${pct(s.share)} that glows gives off ${lux(G.dimmed/s.share)}, its brightest hundredth over ${lux(G.dimmed*s.top)}.${S.own.length?" Your own lights come on top.":""} Exposure is how open the eye is, and changes no light.`);};
+const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("angle").value=S.angle;$("rock").value=S.rock;$("bright").value=Math.log10(S.midday?S.exposure:S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
- light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color]||null,own:S.own},
+ light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.dimmed/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.dimmed*G.seen.top):null,exposure:r(S.exposure,3)},rock_sends_on:S.rock,color:S.color,hex:COLORS[S.color]||null,own:S.own},
  city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows,shows:S.shows},fill:S.fill,gravity_lines:S.gravity,
  camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x,person()?8:4)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist,person()?8:4),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
- S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color]||l.color===MIXED)S.color=l.color;
+ S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.rock=num(l.rock_sends_on,.05,.9,f.rock);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color]||l.color===MIXED)S.color=l.color;
  S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.shows=s.city&&s.city.shows==="person"?"person":"city";S.fill=num(s.fill,0,1,f.fill);S.gravity=s.gravity_lines===true;
  const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,S.shows==="person"?1e-5:.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
@@ -655,7 +661,7 @@ const held=new Set();
 const listen=()=>{
  const on=(id,what,f)=>$(id).addEventListener(what,f),slider=(id,f)=>on(id,"input",e=>{f(+e.target.value);told();wake();});
  slider("level",v=>{S.level=Math.abs(v-toSlider(USUAL.level))<.03?USUAL.level:bySlider(v);fillSeas();later("depth",...S.midday?["light"]:[]);});slider("murk",v=>{for(const w of Object.values(WATER))if(Math.abs(v-Math.log10(w[0]))<.03)v=Math.log10(w[0]);S.reach=+(10**v).toFixed(3);if(S.midday)later("light");});
- slider("share",v=>{S.share=.005*100**v;if(Math.abs(S.share/USUAL.share-1)<.06)S.share=USUAL.share;quickly();later("light");});slider("angle",v=>{S.angle=v;quickly();later("light");});slider("bright",v=>{S[S.midday?"exposure":"bright"]=10**(Math.abs(v)<.04?0:v);});on("midday","click",()=>{S.midday=!S.midday;lightUp();controls();told();wake();});slider("scale",v=>{S.scale=Math.abs(v-Math.log10(5))<.015?5:+(10**v).toFixed(2);stand();if(S.own.length||S.midday)later("light");});
+ slider("share",v=>{S.share=.005*100**v;if(Math.abs(S.share/USUAL.share-1)<.06)S.share=USUAL.share;quickly();later("light");});slider("angle",v=>{S.angle=v;quickly();later("light");});slider("rock",v=>{S.rock=Math.abs(v-LIMESTONE)<.015?LIMESTONE:v;if(S.midday)later("light");});slider("bright",v=>{S[S.midday?"exposure":"bright"]=10**(Math.abs(v)<.04?0:v);});on("midday","click",()=>{S.midday=!S.midday;lightUp();controls();told();wake();});slider("scale",v=>{S.scale=Math.abs(v-Math.log10(5))<.015?5:+(10**v).toFixed(2);stand();if(S.own.length||S.midday)later("light");});
  slider("cut",v=>{trip=null;cam.cut=v;});slider("fill",v=>{S.fill=v;});slider("reach",()=>{});
  on("source","change",e=>{S.source=e.target.value;lightUp();told();wake();});
  for(const n in WATER){const b=document.createElement("button");b.id="murk-"+n.toLowerCase();b.textContent=n;b.onclick=()=>{S.reach=WATER[n][0];if(S.midday)later("light");controls();told();wake();};$("murk-row").append(b);const m=document.createElement("span");m.textContent="|";m.style.left=`${(Math.log10(WATER[n][0])+1.2)/2.5*100}%`;$("murk-marks").append(m);}

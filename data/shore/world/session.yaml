@@ -4417,6 +4417,11 @@ gods_are_asked_in:
     start_time: 2266970.0
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:19:34.428504+00:00'
+    time: 2266959.5
 - event:
     duration: 0.5
     start_time: 2266959.0
@@ -9186,6 +9191,9 @@ player_check_in_110:
 - event:
     duration: 0.2217
     start_time: 2266938.7222
+- event_state:
+    time: 2266938.9439
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9193,16 +9201,41 @@ player_check_in_110:
     time: 2266938.9439000003
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2266938.9108
     value: 'player''s check-in 110: player takes in the surroundings and may act.'
-- event_state:
-    time: 2266938.9108
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: anhes said something
+    woken_by_speech: true
+player_check_in_111:
+- event:
+    duration: 0.1598
+    start_time: 2266953.1667
+- event_state:
+    time: 2266953.3265
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:19:01.422227+00:00'
+    time: 2266953.3265
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2266938.9439000003
+    value: 'player''s check-in 111: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_12:
 - event:
@@ -13565,9 +13598,9 @@ settler:
     thread: main
     type: chat
 - position:
-    time: 2266970.0
-    x: 34.2
-    y: -9.6
+    time: 2267000.0
+    x: 33.5
+    y: -11.5
     z: 1.1
 - speech:
     duration: 9.7778
@@ -13593,11 +13626,6 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
-- velocity:
-    time: 2266970.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -13616,6 +13644,11 @@ settler:
       table. But first, your house!
     thread: main
     type: chat
+- velocity:
+    time: 2267000.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: person
 - speech:
@@ -18247,6 +18280,38 @@ settler_check_in_190:
     wake: true
     why: anhes said something
     woken_by_speech: true
+settler_check_in_191:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.201
+    start_time: 2266956.9444
+- event_state:
+    time: 2266957.1454
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler shows the gods in and goes in last, standing near the end of
+      the table until they have chosen their places.
+- pending_resolution:
+    answers: '["I stand well aside from the doorway, back against the open door leaf,
+      and hold my arm out toward the room as they pass, dipping my head to each one.
+      My eyes follow every one of them in. When the last is through I go in behind
+      them and stay standing near the end of the table until they''ve chosen their
+      places."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:19:18.715765+00:00'
+    time: 2266957.1454
+- description:
+    time: 2266953.3265
+    value: 'settler''s check-in 191: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -23517,6 +23582,22 @@ settler_shows_their_shirt:
 - event_state:
     time: 225.6284
     value: complete
+settler_shows_them_in:
+- object:
+    type: event
+- event:
+    duration: 30.0
+    start_time: 2266970.5
+- event_state:
+    time: 2266970.5
+    value: complete
+- involved_entity: player anhes owzek dolris instes
+- description:
+    time: 2266970.5
+    value: The settler stands with their back against the open door leaf, one arm
+      held out toward the room, and dips their head to each god who passes. When the
+      last is through they go in behind them and stay standing near the end of the
+      table until everybody has chosen a place.
 settler_sights_along_the_rope:
 - object:
     type: event
@@ -24595,8 +24676,9 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- world_clock: 2266915.9929
+- world_clock: 2266953.3265
 - world_clock: 2163571.2462
+- world_clock: 2266915.9929
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -24604,6 +24686,7 @@ simulation_clock:
 - world_clock: 2163419.6906
 - world_clock: 2162224.323
 - world_clock: 2163858.2923
+- world_clock: 2266957.1454
 - world_clock: 2162229.3527
 - world_clock: 2163635.1008000006
 - world_clock: 2162250.4182999996
@@ -24615,11 +24698,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2162445.5001000003
@@ -24644,8 +24727,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -24687,6 +24770,7 @@ simulation_clock:
 - world_clock: 2162547.0569
 - world_clock: 2163402.9381
 - world_clock: 2163419.6866
+- world_clock: 2266959.5
 - world_clock: 2163895.5233
 - world_clock: 2162621.3674
 - world_clock: 2162467.1695999997
@@ -24696,8 +24780,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -24706,8 +24790,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -24757,13 +24841,8 @@ simulation_clock:
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
 - turn_state:
-    time: 2266938.9439000003
-    value: '{"through": 1440, "queue": [{"timestamp": "2266953.1667", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2266956.9444", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2266967.8333", "tag": "speech.chat.settler",
+    time: 2266959.5
+    value: '{"through": 1448, "queue": [{"timestamp": "2266967.8333", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",

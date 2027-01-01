@@ -5561,6 +5561,42 @@ owzek_wall_west:
     x: -13.52
     y: -11.5
     z: 0.08
+path_far_peg_player:
+- object:
+    type: peg
+- description:
+    time: 2162820.0
+    value: 'An oak peg knocked into the ground 4 m behind the east corner of the back
+      wall of Peach Tea''s home: the far edge of the path, 9 m behind the line of
+      the front walls.'
+- position:
+    time: 2162820.0
+    x: 39.0
+    y: -19.0
+    z: 0.0
+- dimensions:
+    time: 2162820.0
+    x: 0.025
+    y: 0.025
+    z: 0.08
+path_near_peg_player:
+- object:
+    type: peg
+- description:
+    time: 2162812.0
+    value: 'An oak peg knocked into the ground 1 m behind the east corner of the back
+      wall of Peach Tea''s home: the near edge of the path, 6 m behind the line of
+      the front walls.'
+- position:
+    time: 2162812.0
+    x: 39.0
+    y: -16.0
+    z: 0.0
+- dimensions:
+    time: 2162812.0
+    x: 0.025
+    y: 0.025
+    z: 0.08
 peach_tea_belt:
 - object:
     type: clothing
@@ -5777,6 +5813,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    start_time: 2162826.5
+    text: Wait, what about Dolris? If her shrine goes behind her house, the path has
+      to reach over there too.
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
@@ -5804,11 +5847,6 @@ player:
       your preference?
     thread: main
     type: chat
-- position:
-    time: 2162742.5
-    x: 40.3
-    y: -9.2
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -5835,8 +5873,13 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- position:
+    time: 2162822.0
+    x: 39.5
+    y: -16.4
+    z: 1.1
 - velocity:
-    time: 2162742.5
+    time: 2162822.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7899,6 +7942,53 @@ player_check_in_66:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_67:
+- event:
+    duration: 0.1907
+    start_time: 2162761.2222
+- event_state:
+    time: 2162761.4129
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:00:54.695766+00:00'
+    time: 2162761.4129000003
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
+- description:
+    time: 2162748.577
+    value: 'player''s check-in 67: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_68:
+- event:
+    duration: 0.2456
+    start_time: 2162812.6667
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:01:27.089794+00:00'
+    time: 2162812.9123
+- object:
+    type: event
+- description:
+    time: 2162800.977
+    value: 'player''s check-in 68: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162800.977
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_7:
 - event:
     duration: 0.95
@@ -9110,6 +9200,15 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.2222
+    start_time: 2162749.0
+    text: Three metres wide, so two can stroll arm in arm and a third can carry the
+      cake. It starts a metre behind your back wall, yours is the deepest. Then the
+      shrines along the far side, each facing the path. Oh, and Dolris goes back one
+      metre!
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     start_time: 2162614.5
     text: Five metres back for Anhes. And Instes is hiding behind the line, two and
@@ -9134,6 +9233,12 @@ settler:
     duration: 2.6667
     start_time: 2162276.2069
     text: Well? Say something, I'm perishing over here!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    start_time: 2162810.0
+    text: One peg here, one there. That's the east end of the path!
     thread: main
     type: chat
 - speech:
@@ -9238,28 +9343,28 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2162742.0
-    x: 39.3
-    y: -9.6
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
-- velocity:
-    time: 2162742.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 2162826.0
+    x: 36.5
+    y: -16.1
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
+- velocity:
+    time: 2162826.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 12.2222
     start_time: 2162406.0
@@ -11891,8 +11996,20 @@ settler_check_in_138:
 - event:
     duration: 0.2437
     start_time: 2162748.3333
+- event_state:
+    time: 2162748.577
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Settled: the path is 3 m wide and starts 1 m behind the back wall of the
+      player''s home, so it runs from 6 m to 9 m behind the line of the front walls.
+      The shrines go along its far side, each facing the path, opposite its god''s
+      home. Each home keeps its place along the shore, so each shrine''s place is
+      straight behind the middle of its god''s home as it stands. The settler is at
+      the back wall of the player''s home with the coiled rope and the mallet; the
+      player has about a dozen pegs in hand.'
 - pending_resolution:
     answers: '["I stand up and hold my arms out wide, then take one big step to the
       side with them still out.\n\"Three metres wide, so two can stroll arm in arm
@@ -11907,14 +12024,47 @@ settler_check_in_138:
 - description:
     time: 2162710.0304
     value: 'settler''s check-in 138: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162710.0304
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     instead_of: 2162748.7624
     wake: true
     why: player said something
+settler_check_in_139:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 52.4
+    start_time: 2162748.577
+- event_state:
+    time: 2162800.977
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Both pegs are in behind the east corner of the player''s back wall, 1
+      m and 4 m from it, and the rope is tied to the nearer one. The settler has only
+      gone a couple of steps west with the rope when the player speaks up: Dolris''s
+      home stands 8 m further east than these pegs, and so will her shrine.'
+- pending_resolution:
+    answers: '["I measure one metre straight back from the east corner of the player''s
+      back wall, heel to toe, then three more, and tap the ground with the mallet
+      at each spot.\n\"One peg here, one there. That''s the east end of the path!\"\nI
+      knock in both as the player holds them and tie the rope to the nearer one. Then
+      I walk west with the other end, paying out the rope, always the same distance
+      from the water, behind my own house and on behind Anhes''s ring, as far as it
+      goes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:01:06.393776+00:00'
+    time: 2162800.977
+- description:
+    time: 2162761.4129000003
+    value: 'settler''s check-in 139: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_14:
 - check_in_attention:
     chose: true
@@ -11946,6 +12096,22 @@ settler_check_in_14:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_140:
+- event:
+    duration: 32.0
+    start_time: 2162800.977
+- object:
+    type: event
+- description:
+    time: 2162812.9123
+    value: 'settler''s check-in 140: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162812.9123
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_15:
 - check_in_attention:
     chose: true
@@ -15394,6 +15560,21 @@ settler_eyes_the_bread:
 - event_state:
     time: 69.4603
     value: complete
+settler_fetches_the_rope_round_the_back:
+- object:
+    type: event
+- event:
+    duration: 36.0
+    start_time: 2162764.0
+- event_state:
+    time: 2162764.0
+    value: complete
+- involved_entity: hemp_rope
+- description:
+    time: 2162764.0
+    value: The settler unties the rope from the peg at Dolris's wall, leaving the
+      peg standing, coils it up over one shoulder from both ends, and walks round
+      the east end of the player's home to its back wall, beckoning with the mallet.
 settler_finishes_the_players_home:
 - object:
     type: event
@@ -16392,6 +16573,21 @@ settler_pegs_down_the_rope:
     value: The settler kneels by the player's feet, knocks a peg in right under the
       end of the rope with three taps of the mallet, takes the end from the player
       and ties it off, tight.
+settler_pegs_the_path_at_the_player_s_home:
+- object:
+    type: event
+- event:
+    duration: 24.0
+    start_time: 2162801.5
+- event_state:
+    time: 2162801.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162801.5
+    value: The settler measures 1 m straight back from the east corner of the player's
+      back wall, heel to toe, then 3 m more, and knocks a peg in at each spot while
+      the player holds them. Then they tie the rope to the nearer one.
 settler_plucks_at_a_sleeve:
 - object:
     type: event
@@ -16805,6 +17001,20 @@ settler_shares_the_bread:
 - event_state:
     time: 69.4603
     value: complete
+settler_shows_how_wide_the_path_is:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2162748.6
+- event_state:
+    time: 2162748.6
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162748.6
+    value: The settler stands up, holds their arms out wide, then takes one big step
+      to the side with them still out.
 settler_shows_their_clothes:
 - object:
     type: event
@@ -17704,9 +17914,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162748.577
-    value: '{"through": 1063, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 2162812.9123
+    value: '{"through": 1071, "queue": [{"timestamp": "2162831.6111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -17728,8 +17939,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
@@ -17737,7 +17948,9 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
 - world_clock: 2162370.0143999998
+- world_clock: 2162812.9123
 - world_clock: 2162302.2874
+- world_clock: 2162800.977
 - world_clock: 2162326.6667
 - world_clock: 2162562.0169
 - world_clock: 2162212.3149
@@ -17757,6 +17970,7 @@ simulation_clock:
 - world_clock: 2162301.8027
 - world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
+- world_clock: 2162761.4129000003
 - world_clock: 2162557.1723
 - world_clock: 2162265.9820999997
 - world_clock: 2162708.0208

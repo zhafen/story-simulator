@@ -494,6 +494,16 @@ anhes:
     time: 1527.6594
     value: ''
 - speech:
+    duration: 15.7778
+    heard_by: owzek dolris instes world_soul
+    start_time: 2164508.6844
+    text: 'Here they come, slowly: the houses first, then the shrines. Stay where
+      you are until they''ve settled. My ring goes last, so once all is still, step
+      outside the stones, and I''ll carry it to its peg, thread, knot and all. A straight
+      line of homes with a clear way behind them. I like it very much, Montague.'
+    thread: main
+    type: chat
+- speech:
     duration: 8.6667
     heard_by: owzek dolris instes world_soul
     start_time: 2164438.2222
@@ -11286,8 +11296,17 @@ anhes_check_in_266:
 - event:
     duration: 0.1644
     start_time: 2164508.52
+- event_state:
+    time: 2164508.52
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes draws a length of gold thread taut between his hands and slides three
+      loops along it. Down in Shore the houses begin to move, whole and upright. Instes's
+      and Dolris's reach their places. His own stops 1.2 m short, because two shrines
+      stand in its way.
 - pending_resolution:
     answers: '["I draw a length of gold thread taut between my two hands, and with
       my right I slide three small loops along it, one after another, until they sit
@@ -11310,10 +11329,46 @@ anhes_check_in_266:
     time: 2164508.52
     value: 'anhes''s check-in 266: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2164508.52
+    time: 2164508.6844
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_267:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 20.0
+    start_time: 2164508.6844
+- object:
+    type: event
+- pending_resolution:
+    answers: '["My fingers stop on the last loop, and I ease the thread slack so nothing
+      pulls. I leave that loop where it is and take up three others. Down in Shore
+      my house waits, still, 3.8 metres back. Dolris''s stone lifts first, straight
+      up and clear of every wall and roof, then Instes''s doorway, and each comes
+      down at its own peg across the path, straight behind its god''s house and facing
+      it. Owzek''s shrine follows to its peg the same way. Only when the ground behind
+      my house is empty do I slide my own loop on, and the house goes back its last
+      1.2 metres, until its front is on the line with the rest. The path between the
+      pegs stays clear, and my ring stays where it is.\n\n\"I had that the wrong way
+      round. My house has stopped just short of Dolris''s stone, and nothing''s hurt.
+      I''m lifting the shrines over to their pegs first, then the house goes the rest
+      of the way. Keep sitting, you two. I''ll say when it''s time to step out.\"\n\ncontinue:
+      anhes in 20 s"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:03:05.241534+00:00'
+    time: 2164528.6844
+- description:
+    time: 2164508.6844
+    value: 'anhes''s check-in 267: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2164508.6844
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_27:
 - object:
@@ -17316,6 +17371,25 @@ anhes_turn_21645080:
       nothing. Both of them still sit in the ring, by the gold thread, with the slip
       knot tied in it, and wait. Nothing in Shore has moved yet. They hear only what
       Anhes says aloud down the thread.'
+anhes_turn_21645283:
+- object:
+    type: event
+- event:
+    duration: 0.52
+    start_time: 2164528.3
+- event_state:
+    time: 2164528.3
+    value: planned
+- involved_entity: anhes
+- description:
+    time: 2164528.3
+    value: 'Twenty seconds on. Through the thread Anhes feels Instes''s house and
+      Dolris''s house stand still, each with its front wall on the line. The loop
+      for his own house has caught: it has gone 3.8 of its 5 metres and stops there,
+      a few centimetres short of Dolris''s stone, with Instes''s doorway just behind
+      that on the other side. Both shrines stand on the very ground his house is to
+      have. Nothing is damaged. No shrine has moved yet. Peach Tea and Montague still
+      sit in his ring.'
 anhes_waist_cord:
 - object:
     type: clothing
@@ -75312,18 +75386,19 @@ simulation_clock:
     value: '{"through": 3570, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
-- world_clock: 2164466.02
-- world_clock: 2164508.6844
-- world_clock: 2164437.5
-- world_clock: 2164438.2222
-- world_clock: 2164508.52
-- world_clock: 2164466.2679
-- world_clock: 2164438.02
 - turn_state:
     time: 1325.3175999999999
     value: '{"through": 3573, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- world_clock: 2164466.02
+- world_clock: 2164508.6844
+- world_clock: 2164437.5
+- world_clock: 2164438.2222
+- world_clock: 2164508.52
+- world_clock: 2164528.6844
+- world_clock: 2164466.2679
+- world_clock: 2164438.02
 - turn_state:
     time: 1335.0964
     value: '{"through": 3575, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -76250,6 +76325,13 @@ simulation_clock:
     value: '{"through": 3958, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1108793.248
+    value: '{"through": 3960, "queue": [{"timestamp": "1108793.248", "tag": "ended.dolris_hears_1108793",
+      "source": "(the world)", "description": "{\"why\": \"dolris_hears_1108793 ended\",
+      \"reaches\": [\"dolris\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek"],
+      "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris", "owzek"],
+      "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2123545.4332
 - world_clock: 1325.1
 - world_clock: 1024666.3442
@@ -76561,13 +76643,6 @@ simulation_clock:
 - world_clock: 29141.144800000002
 - world_clock: 878.6787
 - world_clock: 1292894.4036
-- turn_state:
-    time: 1108793.248
-    value: '{"through": 3960, "queue": [{"timestamp": "1108793.248", "tag": "ended.dolris_hears_1108793",
-      "source": "(the world)", "description": "{\"why\": \"dolris_hears_1108793 ended\",
-      \"reaches\": [\"dolris\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek"],
-      "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris", "owzek"],
-      "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1108793.248
     value: '{"through": 3962, "queue": [{"timestamp": "1108793.248", "tag": "ended.dolris_hears_1108793",
@@ -77046,6 +77121,11 @@ simulation_clock:
 - turn_state:
     time: 2164508.6844
     value: '{"through": 4150, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 2164528.6844
+    value: '{"through": 4153, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

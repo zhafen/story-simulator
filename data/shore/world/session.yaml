@@ -603,6 +603,11 @@ anhes_ring:
       timber.
     thread: main
     type: chat
+- position:
+    time: 2163465.0
+    x: 0.0
+    y: -21.1
+    z: 0.0
 - speech:
     duration: 7.1111
     heard_by: settler world_soul
@@ -620,6 +625,11 @@ anhes_ring:
       sea.'
     thread: main
     type: chat
+- velocity:
+    time: 2163465.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 4.4444
     heard_by: settler world_soul
@@ -1045,10 +1055,6 @@ anhes_ring:
     x: 2.8
     y: 2.8
     z: 0.35
-- position:
-    x: 4.8
-    y: -10.4
-    z: 0.0
 anhes_shrine_peg:
 - object:
     type: peg
@@ -8765,6 +8771,23 @@ player_check_in_77:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_78:
+- event:
+    duration: 0.2025
+    start_time: 2163402.5777999996
+- object:
+    type: event
+- description:
+    time: 2163402.732
+    value: 'player''s check-in 78: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163402.732
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -9432,6 +9455,24 @@ pulley:
     x: 31.0
     y: -12.5
     z: 3.4
+ring_flies_to_its_peg:
+- object:
+    type: event
+- event:
+    duration: 13.0
+    start_time: 2163452.0
+- event_state:
+    time: 2163452.0
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163452.0
+    value: With nobody left in it, Anhes's ring of knee-low stones rises all at once,
+      every stone in its place, the gold thread hanging still in the middle with the
+      slip knot tied. What lay on the ground inside it stays lying on the bare ground.
+      The ring passes over Anhes's round house and the path and comes down at its
+      own peg, straight behind the house, its opening toward it. All four shrines
+      now stand in a row across the path, each facing its god's house.
 round_beams:
 - parent: anhes_place
 - object:
@@ -10268,9 +10309,9 @@ settler:
 - object:
     type: person
 - position:
-    time: 2163270.0
-    x: 4.4
-    y: -11.0
+    time: 2163450.0
+    x: 6.3
+    y: -8.4
     z: 1.1
 - speech:
     duration: 1.1111
@@ -10279,7 +10320,7 @@ settler:
     thread: main
     type: chat
 - velocity:
-    time: 2163270.0
+    time: 2163450.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13559,8 +13600,16 @@ settler_check_in_154:
 - event:
     duration: 0.2012
     start_time: 2163378.5435999995
+- event_state:
+    time: 2163378.7448
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler scrambles up, takes the mallet and goes out by the ring's open
+      south side and round to the player. The ring is empty, and Anhes carries it
+      to its peg.
 - pending_resolution:
     answers: '["I see the player has got up, look down at the stones of the ring all
       round me, and scramble to my feet, snatching up the mallet. I step out by the
@@ -13573,13 +13622,30 @@ settler_check_in_154:
 - description:
     time: 2163378.5435999995
     value: 'settler''s check-in 154: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163378.5435999995
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_steps_out_of_the_ring ended
+settler_check_in_155:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1542
+    start_time: 2163402.5777999996
+- object:
+    type: event
+- description:
+    time: 2163378.7447999995
+    value: 'settler''s check-in 155: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163378.7447999995
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_16:
 - check_in_attention:
     chose: true
@@ -17101,6 +17167,22 @@ settler_finishes_the_walls_and_doors:
     time: 351671.302
     value: complete
 - involved_entity: settler
+settler_follows_out_of_the_ring:
+- object:
+    type: event
+- event:
+    duration: 7.6
+    start_time: 2163442.4
+- event_state:
+    time: 2163442.4
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163442.4
+    value: The settler sees the player get up, scrambles to their feet, snatches up
+      the mallet, steps out by the ring's open south side, goes round it to the player's
+      side and turns to watch, hugging the mallet to their chest. They say nothing
+      and wait for Anhes.
 settler_gives_a_thumbs_up:
 - object:
     type: event
@@ -19509,15 +19591,13 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163378.7447999995
-    value: '{"through": 1168, "queue": [{"timestamp": "2163402.5777999996", "tag":
+    time: 2163402.732
+    value: '{"through": 1171, "queue": [{"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
       "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
-      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp":
-      "2163419.4444", "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description":
-      "{\"why\": \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"},
-      {"timestamp": "2163437.8889", "tag": "speech.chat.anhes_ring", "source": "anhes_ring",
-      "description": "{\"why\": \"anhes_ring said something\", \"reaches\": [\"player\",
-      \"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -19539,14 +19619,15 @@ simulation_clock:
 - world_clock: 2162283.1147
 - world_clock: 2162324.2613
 - world_clock: 2162748.577
+- world_clock: 2163402.732
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -20610,6 +20691,28 @@ world_soul:
       “A dance, then? The floor''s never had one with two people in it.”'
     time: 2162298.2471
 - narration:
+    text: 'You get up, brush the sand off, and step over the knee-low stones onto
+      open ground, toward the sea.
+
+
+      Montague sees you rise, looks down at the stones all round them, and scrambles
+      to their feet, snatching up the mallet. They go out by the open south side,
+      hurry round the ring, and stop beside you with the mallet hugged to their chest.
+      Neither of you says anything.
+
+
+      Then the whole ring comes up off the ground at once, every stone in its place,
+      with the gold thread hanging still in the middle and the knot still tied. What
+      was lying inside stays behind: a heap of sawdust, a pair of dark shoes, striped
+      trousers, a jug. The stones pass over Anhes''s round house, over the path, and
+      come down without a sound behind it, their opening toward his door.
+
+
+      And that is everything. Six homes on one line along the water, four shrines
+      on another behind them, each facing its own god''s house, and a clear path running
+      between. Without the ring, the thread is quiet.'
+    time: 2163441.0
+- narration:
     text: You hurry after Montague at a little trot. A few strides and you're level
       with them, and you fall into the same easy walk, side by side, the sea on your
       left.
@@ -20711,6 +20814,24 @@ world_soul:
       step into Anhes''s ring and sit down by the gold thread. You stop at the open
       side of it. Nobody has tied a knot yet.'
     time: 2163270.0
+- narration:
+    text: 'You take the end of the rope and walk it east, keeping the same distance
+      from the water.
+
+
+      Behind you, Montague lies down flat on their stomach behind the peg and shuts
+      one eye, sighting along the rope against the straight edge of the sea.
+
+
+      You pass the front of Instes''s house, set well back from the line on your right,
+      and then Anhes''s round place, well forward of it on your left. At Anhes''s
+      ring you go round, lifting the rope over the stones. Then it''s open ground,
+      until the rope pulls tight in your hand.
+
+
+      It has run out right at the near front corner of Montague''s own house. The
+      house stands on the line already.'
+    time: 2162498.9277
 - narration:
     text: 'You follow Montague out and along the shore. They duck in at their own
       door, and come out again empty-handed: the pegs are still by Anhes''s ring,
@@ -20820,24 +20941,6 @@ world_soul:
       They press the back of one hand to their forehead, then lower it and look at
       you.'
     time: 2163280.7
-- narration:
-    text: 'You take the end of the rope and walk it east, keeping the same distance
-      from the water.
-
-
-      Behind you, Montague lies down flat on their stomach behind the peg and shuts
-      one eye, sighting along the rope against the straight edge of the sea.
-
-
-      You pass the front of Instes''s house, set well back from the line on your right,
-      and then Anhes''s round place, well forward of it on your left. At Anhes''s
-      ring you go round, lifting the rope over the stones. Then it''s open ground,
-      until the rope pulls tight in your hand.
-
-
-      It has run out right at the near front corner of Montague''s own house. The
-      house stands on the line already.'
-    time: 2162498.9277
 - narration:
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 

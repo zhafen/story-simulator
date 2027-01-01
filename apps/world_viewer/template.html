@@ -596,7 +596,12 @@ const away=f=>f.from>T+1e-3||T>=f.gone;  // a fighter not in the world yet, or c
 const MOV={};for(const [id,tr] of Object.entries(D.movers||{})){const it=byId[id],end=tr[tr.length-1];
  MOV[id]={tr,end,at:end.slice(1,4),rect:it&&it.rect&&[...it.rect],from:tr[0][0],gone:it&&it.gone}}
 listeners.push(t=>{for(const [id,m] of Object.entries(MOV)){m.at=moverAt(m.tr,t);const it=byId[id],dx=m.at[0]-m.end[1],dy=m.at[1]-m.end[2];
- if(it&&m.rect)it.rect=t<m.from-1e-3||t>=m.gone?null:m.rect.map((v,k)=>v+(k%2?dy:dx))}});
+ if(it&&m.rect)it.rect=t<m.from-1e-3||t>=m.gone?null:m.rect.map((v,k)=>v+(k%2?dy:dx))}
+ if(sel&&MOV[sel.id])$('imeta').textContent=metaAt(sel)});
+// An entity's one-line facts, with its place at the slider's time. And a shape's ground rectangle (`foot`) then.
+const metaAt=i=>{const m=MOV[i.id];if(!m)return i.meta;const [x,y,g]=m.at,n=v=>+v.toFixed(2)||0,z=n((g-y)/P.tilt);
+ return i.meta.replace(/\bat -?[\d.e+-]+, -?[\d.e+-]+ m(, -?[\d.e+-]+ m up)?/,`at ${n(x/D.ppm+P.west)}, ${n(P.north-g/D.ppm/P.k)} m`+(z?`, ${z} m up`:''))};
+const footAt=d=>{const m=MOV[d.m],dx=m?m.at[0]-m.end[1]:0,dy=m?m.at[2]-m.end[3]:0;return d.foot.map((v,k)=>v+(k%2?dy:dx))};
 function draw(){
  if(!W||tab!=='map')return;clampView();
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=D.background;ctx.fillRect(0,0,W,H);
@@ -604,11 +609,18 @@ function draw(){
  const vx0=ox,vy0=oy,vx1=ox+W/s,vy1=oy+H/s,px=1/s;
  const moverDraw=d=>{const m=MOV[d.m];ctx.save();ctx.translate(m.at[0]-m.end[1],m.at[1]-m.end[2]);
   if(d.who){if(d.el.complete){if(d.pic)shade(d.x+d.iw/2,d.y+d.ih,d.iw,1);person(d,d.ih)}}
-  else if(d.img){if(d.el.complete)blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}
+  else if(d.img){if(d.el.complete){ctx.globalAlpha=full[d.house]?.45:1;blit(d.el,d.x,d.y,d.iw,d.ih*d.sy,d.pic)}}
   else{const p=d.p;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)ctx.lineTo(p[i],p[i+1]);
    if(d.f)fill(d);if(d.s){ctx.strokeStyle=d.s;ctx.lineWidth=Math.max(px,Math.min(1,px*1.2));ctx.stroke()}}
   ctx.restore()};
- const moving=D.scene.filter(d=>d.m!==undefined&&!(d.t0>T+1e-3)&&!(T>=d.t1)).map(d=>({d,l:d.l,g:MOV[d.m].at[2]})),
+ const there=d=>!(d.t0>T+1e-3)&&!(T>=d.t1);  // in the world by now, and still
+ // A finished house is seen through while somebody is in it, and what is in it shows only then.
+ const up={},full={},people=D.scene.filter(d=>d.who&&d.m!==undefined&&there(d)).map(d=>MOV[d.m].at);
+ for(const h of D.scene)if(h.house&&there(h)){const [x0,y0,x1,y1]=up[h.house]=footAt(h);if(people.some(([x,,g])=>x>x0&&x<x1&&g>y0&&g<y1))full[h.house]=1}
+ const hidden=d=>{if(!d.foot||d.house)return false;const f=footAt(d),e=.2,i=Object.keys(up).filter(h=>{const u=up[h];return f[0]>u[0]-e&&f[1]>u[1]-e&&f[2]<u[2]+e&&f[3]<u[3]+e});return i.length>0&&!i.some(h=>full[h])};
+ // What moves stands at its own ground (`g`) shifted as far as it is from its last place; what lies flat has none, and goes first.
+ const groundAt=d=>{const m=MOV[d.m];return d.g!==undefined?Math.round((d.g+m.at[2]-m.end[3])*10)/10:E?m.at[2]:-1e9};
+ const moving=D.scene.filter(d=>d.m!==undefined&&there(d)&&!hidden(d)).map(d=>({d,l:d.l,g:groundAt(d)})),
   actors=[...(E?E.fighters.map(f=>({f,l:f.l,g:f.at.gy-f.feet})):[]),...moving].sort((a,b)=>a.l-b.l||a.g-b.g);  // by layer (`l`), then back to front; with no fight also among what stands in their layer (`g`, its ground)
  // A fighter stands over a shadow, with a glow while casting, grey once out, white when struck.
  const actorDraw=({d,f})=>{if(d){moverDraw(d);return}
@@ -617,10 +629,8 @@ function draw(){
   const out=T>=f.down-1e-6;if(!out&&(f.casts||[]).some(([a,b])=>T>=a-1e-6&&T<=b+1e-6))glow(f,x0,y0,px);
   const v=sideAt(f.id),im=v?v.el:f.el;figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,out&&tinted(im,'grey'));
   if(f.fl>0){ctx.globalAlpha=Math.min(1,f.fl);figure(f.el,v,x0,y0,f.iw,f.ih,f.pic,tinted(im,'white'));ctx.globalAlpha=1}};
- // A finished house is seen through while somebody is in it, and what is in it shows only then.
- const up={},full={};for(const h of D.scene)if(h.house&&T>=h.t0-1e-3){up[h.house]=1;const [x0,y0,x1,y1]=h.foot;if(moving.some(({d,g})=>d.who&&MOV[d.m].at[0]>x0&&MOV[d.m].at[0]<x1&&g>y0&&g<y1))full[h.house]=1}
  for(const d of D.scene){
-  if(d.t0>T+1e-3||T>=d.t1||d.m!==undefined||(up[d.room]&&!full[d.room]))continue;  // not in the world yet or any more, or drawn with the moving
+  if(!there(d)||d.m!==undefined||hidden(d))continue;  // not in the world yet or any more, or drawn with the moving
   while(actors.length&&(actors[0].l<d.l||(!E&&actors[0].l===d.l&&d.g>actors[0].g)))actorDraw(actors.shift());
   if(d.img){const h=d.ih*d.sy;if(d.x>vx1||d.y>vy1||d.x+d.iw<vx0||d.y+h<vy0||!d.el.complete)continue;if(d.pic&&!d.thing)shade(d.x+d.iw/2,d.y+h,d.iw,1);ctx.globalAlpha=full[d.house]?.45:1;person(d,h);ctx.globalAlpha=1;continue}
   const b=d.b;if(b[0]>vx1||b[1]>vy1||b[2]<vx0||b[3]<vy0)continue;
@@ -819,7 +829,7 @@ function flyTo(ts,tx,ty){cancelAnimationFrame(anim);ts=Math.max(minS(),Math.min(
   s=Math.exp(Math.log(s0)+(Math.log(ts)-Math.log(s0))*e);const cx=cx0+(tx-cx0)*e,cy=cy0+(ty-cy0)*e;ox=cx-W/2/s;oy=cy-H/2/s;draw();
   if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
 function overview(){flyTo(minS()/.9,D.w/2,D.h/2)}
-function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of '+D.title;$('imeta').textContent=i?i.meta:D.about;
+function show(i){sel=i||null;guide();energyPanels();$('iname').textContent=i?i.name:'All of '+D.title;$('imeta').textContent=i?metaAt(i):D.about;
  $('itext').textContent=i?i.text:'Every placed thing in the save. Tap anything on the map to read it.';$('iid').textContent=i?'#'+i.id:'';
  $('iviews').innerHTML=i&&i.views?i.views.map(([k,u,m])=>'<img alt="'+k+' view" title="'+k+'"'+(PICS[u]?' class="pic'+(m?' flip':'')+'"':'')+' src="'+src(u)+'">').join(''):'';
  if(i&&location.hash.slice(1)!==i.id)history.replaceState(null,'','#'+i.id);

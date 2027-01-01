@@ -9,6 +9,7 @@ Components
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -142,6 +143,36 @@ def test_a_house_is_there_from_when_it_was_begun_and_pictured_once_it_was_finish
     when = [(d.get("t0"), d.get("t1")) for d in data["scene"]]
     assert {(2.0, 9.0), (9.0, None), (4.0, 9.0), (3.0, 8.0)} <= set(when)  # its floor, its picture, a post of it, and the used-up stack
     assert "#884b2b" in {d.get("f") for d in data["scene"]}  # wooden sides
+
+
+def moved(x0: float, x1: float, y: float = 0, set_off: float = 20.0, speed: str = "1") -> str:
+    """Rows of a thing that glides east from x0 to x1."""
+    return (f"- position: {{x: {x0}, y: {y}, z: 0, time: {set_off}}}\n- velocity: {{x: {speed}, y: 0, z: 0, time: {set_off}}}\n"
+            f"- position: {{x: {x1}, y: {y}, z: 0, time: 24.0}}\n- velocity: {{x: 0, y: 0, z: 0, time: 24.0}}\n")
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node to run the page's own functions")
+def test_a_home_what_is_in_it_and_a_shrine_are_where_they_were_at_each_moment(tmp_path, monkeypatch):
+    """Before, during and after a move: the floor it was built on, its parts, its picture, its ground and a stool in it, by the page's own sums."""
+    house, post, stack = HOUSE.strip().replace("\npost:", "\n|post:").replace("\nstack:", "\n|stack:").split("|")
+    stool = "stool:\n- object: {type: seat}\n- position: {x: 7, y: 0, z: 0, time: 10.0}\n- dimensions: {x: .4, y: .4, z: .5, time: 10.0}\n"
+    shrine = "shrine:\n- object: {type: shrine}\n- position: {x: 0, y: -5, z: 0}\n- dimensions: {x: 1, y: 1, z: .5}\n"
+    saw = "saw:\n- object: {type: tool}\n- position: {x: 1, y: 3, z: 0, time: 1.0}\n- position: {x: 9, y: 3, z: 0, time: 21.0}\n- dimensions: {x: .5, y: .2, z: .3, time: 1.0}\n"
+    monkeypatch.setitem(globals(), "WORLD", WORLD + house + moved(6, 10) + post + moved(4, 8) + stack + "\n" + stool + moved(7, 11) + shrine + moved(0, 4, -5) + saw)
+    page, data = build(tmp_path)
+    assert set(data["movers"]) == {"house", "post", "stool", "shrine", "saw"}  # not the ground, nor the stack that stayed
+    assert {(d["t0"], d.get("t1")) for d in data["scene"] if d.get("m") in ("house", "post")} == {(2.0, 9.0), (9.0, None), (4.0, 9.0)}
+    part = lambda a, b: page[page.index(a):page.index(b, page.index(a))]
+    script = (f"const D={json.dumps({k: data[k] for k in ('movers', 'scene')})};const MOV={{}},out=[];" + part("const moverAt=", "const away=") + part("const footAt=", "function draw()")
+              + "for(const t of [3,15,22,30]){for(const [id,tr] of Object.entries(D.movers))MOV[id]={end:tr[tr.length-1],at:moverAt(tr,t)};"
+              "out.push([Object.fromEntries(Object.entries(MOV).map(([k,m])=>[k,m.at[0]])),...['house','stool'].map(a=>footAt(D.scene.find(d=>d.m===a&&d.foot)))])}"
+              "console.log(JSON.stringify(out))")
+    seen = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout)
+    metres = lambda px: px / data["ppm"] + data["plan"]["west"]
+    for (at, home, seat), shift, sawn in zip(seen, (0, 0, 2, 4), (1, 1, 9, 9)):
+        assert {k: round(metres(x), 2) for k, x in at.items()} == {"house": 6 + shift, "post": 4 + shift, "stool": 7 + shift, "shrine": shift, "saw": sawn}  # the saw was carried there
+        assert [round(metres(x), 1) for x in home[::2]] == [3.5 + shift, 8.5 + shift]
+        assert home[0] < seat[0] and seat[2] < home[2] and home[1] < seat[1] and seat[3] < home[3]
 
 
 def test_the_view_follows_whoever_is_left_once_the_player_has_gone(tmp_path, monkeypatch):

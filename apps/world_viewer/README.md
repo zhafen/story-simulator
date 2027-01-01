@@ -224,6 +224,10 @@ recorded `facing` (`manifest/builtins.yaml`) turns it where that can't be told:
 seated, turned on the spot, backing away. It holds until the body next sets
 off. Before any of these, or for a view it lacks, it is seen from the front.
 
+Everything is where it was at the slider's time. A thing with a velocity
+recorded as it set off (a home, a shrine, what stands in a home) glides to its
+next place; one without was carried there, and jumps.
+
 Things are drawn from back to front, in layers: bodies are in layer 1, over
 houses, trees and furniture (0) even when they stand behind them. A
 `drawing_layer` row (`manifest/builtins.yaml`) puts an entity, and what has it

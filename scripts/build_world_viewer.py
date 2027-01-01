@@ -1161,6 +1161,33 @@ def walk(who: str, history: dict[str, list[dict]], now: float | None) -> list[li
     return moves([r for r in history.get(who, []) if "velocity" not in r], now, teleports(who, history))
 
 
+def thing_track(comps: dict, rows: list[dict], now: float | None) -> list[list]:
+    """Return a thing's track (`moves`): it glides where a velocity was recorded as it set off, and else jumps to each new place.
+
+    Without one, somebody carried it there at a time nobody wrote down. A
+    loose stone or ball is thrown, so it flies either way.
+
+    Components
+    ----------
+    - how: How are homes, shrines and furniture shown where they were at each moment?
+    - how_parent: scripts.build_world_viewer.moves
+    """
+    track = moves(rows)
+    carried = [q[0] for p, q in zip(track, track[1:]) if p[4] is None and p[1:4] != q[1:4]]
+    return moves(rows, now, [] if small_round(comps) else carried)
+
+
+def within(inner: tuple, outer: tuple) -> bool:
+    """Whether one ground rectangle (`footprint`) lies inside another.
+
+    Components
+    ----------
+    - how: How is it told that a thing stands in a house?
+    - how_parent: scripts.build_world_viewer.build
+    """
+    return outer[0] <= inner[0] and outer[1] <= inner[1] and inner[2] <= outer[2] and inner[3] <= outer[3]
+
+
 def facing_view(x: float, y: float) -> str:
     """Return which view shows somebody facing x metres east and y metres north: front (south), back (north), left (west) or right (east).
 
@@ -1220,9 +1247,9 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     now = world_now(kept)
     for a, c in world.items():  # a move under way shows as far as it has got
         ahead = now is not None and c.get("position") and float(c["position"].get("time") or 0) > now + 1e-3
-        flying = c.get("position") and any(float((c.get("velocity") or {}).get(k) or 0) for k in "xyz") and (c.get("object") or {}).get("type") == "object"
+        flying = c.get("position") and any(float((c.get("velocity") or {}).get(k) or 0) for k in "xyz")
         if ahead or flying:
-            if track := walk(a, kept, now) if (c.get("object") or {}).get("type") in BODIES else moves(kept.get(a, []), now):
+            if track := walk(a, kept, now) if (c.get("object") or {}).get("type") in BODIES else thing_track(c, kept.get(a, []), now):
                 c["position"] = dict(zip(("time", "x", "y", "z"), track[-1][:4]))
             else:
                 del c["position"]
@@ -1271,7 +1298,17 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
     under = lambda a: [fps[b][1] for b in drawn if b != a and layers[b] == layers[a] and .1 < tops[b] and abs(tops[b] - z0s[a]) < .01  # what it stands on, a teapot's table
                        and fps[b][0] <= (fps[a][0] + fps[a][2]) / 2 <= fps[b][2] and fps[b][1] <= (fps[a][1] + fps[a][3]) / 2 <= fps[b][3]]
     order = sorted(drawn, key=lambda a: (layers[a], not flat(a), -min([fps[a][1], *under(a)]), z0s[a]))  # flat grounds first, then north to south, hung things last, each layer over the one below
-    scene, movers, begun = [], {}, []
+    # What the page moves with the slider: whoever walks, and every thing that has been elsewhere since the page's start. Drawn at its last place, and shifted from there.
+    tracks = {a: walks[a] if a in walked else thing_track(placed[a], kept.get(a, []), now) for a in drawn if a in walked or a not in bodies}
+    since = enc["start"] if enc else ref or 0
+    movers = {a: [on_map(plan, p) for p in track] for a, track in tracks.items() if a not in art and track and (
+        a in walked or (enc and small_round(placed[a])) or any(p[1:4] != q[1:4] and q[0] > since for p, q in zip(track, track[1:])))}
+    ground = lambda a, t: footprint(placed[a] | {"position": dict(zip("xyz", place_at(tracks[a], t)))})
+    moments = {a: [p[0] for p in tracks[a]] if a in movers else [] for a in tracks}
+    # Whether a thing ever stands in a house; the page tells when (`hidden`).
+    indoors = lambda a: any(within(fps[a], fps[h]) or any(within(ground(a, t), ground(h, t)) for t in {*moments[a], *moments[h]}) for h in pictured)
+    foot = lambda a: {"foot": [round(v, 1) for v in (plan.X(fps[a][0]), plan.Y(fps[a][3]), plan.X(fps[a][2]), plan.Y(fps[a][1]))]}
+    scene, begun = [], []
     for a in order:
         if a in art:
             scene += [d | {"l": layers[a]} for d in place_layer(plan, a, fps[a], art[a], [m for m, p in inside.items() if p == a and m not in moving], bodies, world)]
@@ -1281,24 +1318,21 @@ def build(save_dir: Path, art: dict[str, tuple[Path, int, int]], tower_page: Pat
                 sizes = [r["dimensions"] for r in kept.get(a, []) if "dimensions" in r and float(r["dimensions"].get("time") or 0) < pictured[a]]
                 size = max(sizes, key=lambda d: float(d.get("time") or 0), default=placed[a].get("dimensions"))
                 bare = textured(plan, placed[a], shape_layer(plan, a, {k: v for k, v in placed[a].items() if k != "picture"} | {"dimensions": size}, tablets))
-                w, low, e, n = fps[a]
-                shapes = [d | {"t0": pictured[a], "house": a, "foot": [round(v, 1) for v in (plan.X(w), plan.Y(n), plan.X(e), plan.Y(low))]} for d in shapes]
-                begun += [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[a]} for d in bare]
+                shapes = [d | {"t0": pictured[a], "house": a, **foot(a)} for d in shapes]
+                begun += [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[a], **({"m": a} if a in movers else {})} for d in bare]
             elif (whole := placed[a].get("parent")) in pictured:  # its whole's picture shows it from then on
                 shapes = [d | {"t0": first_placed(kept.get(a, [])), "t1": pictured[whole]} for d in shapes]
             elif (born := first_placed(kept.get(a, []))) > (0 if a in walked else ref or 0):
                 shapes = [d | {"t0": born} for d in shapes]  # the page draws it from then on
-            track = walks[a] if a in walked else moves(kept.get(a, []), now) if (placed[a].get("object") or {}).get("type") in ("object", "weapon") else []
-            if track and (a in walked or small_round(placed[a]) or any(p[1:4] != q[1:4] and enc and q[0] > enc["start"] for p, q in zip(track, track[1:]))):
-                shapes = [d | {"m": a} for d in shapes]  # the page moves it with the slider
-                movers[a] = [on_map(plan, p) for p in track]
-            if a not in bodies and a not in pictured and placed[a].get("parent") not in pictured and not flat(a) and (
-                    room := next((h for h in pictured if fps[h][0] <= fps[a][0] and fps[a][2] <= fps[h][2] and fps[h][1] <= fps[a][1] and fps[a][3] <= fps[h][3]), None)):
-                shapes = [d | {"room": room} for d in shapes]  # indoors: once the house is up, seen only while somebody is in
+            if a in movers:
+                shapes = [d | {"m": a} for d in shapes]
+            if a not in bodies and a not in pictured and placed[a].get("parent") not in pictured and not flat(a) and indoors(a):
+                shapes = [d | foot(a) for d in shapes]  # in a house that is up, it is seen only while somebody is in there
             if a in gone:
                 shapes = [d | {"t1": gone[a][0]} for d in shapes]  # and until then
             if shapes and not enc and not flat(a):  # the ground it stands on, for the page to draw somebody walking behind it first
-                shapes[0] = shapes[0] | {"g": round(plan.Y(float(placed[a]["position"]["y"]) if a in bodies else min([fps[a][1], *under(a)])), 1)}
+                g = round(plan.Y(float(placed[a]["position"]["y"]) if a in bodies else min([fps[a][1], *under(a)])), 1)
+                shapes = [d | {"g": g} if k == 0 or a in movers else d for k, d in enumerate(shapes)]
             scene += [d | {"l": layers[a]} for d in shapes]
     level = next((i for i, d in enumerate(scene) if d["l"] > 0 or d["l"] == 0 and "g" in d), len(scene))
     scene[level:level] = [d | {"l": 0} for d in begun]  # what was begun lies on the ground, under all that stands

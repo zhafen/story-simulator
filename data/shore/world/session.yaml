@@ -6369,11 +6369,6 @@ player:
     text: Hi, Anhes?
     thread: main
     type: chat
-- position:
-    time: 2163445.4
-    x: 5.6
-    y: -8.3
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -6400,11 +6395,6 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
-- velocity:
-    time: 2163445.4
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -6413,6 +6403,11 @@ player:
       Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
+- position:
+    time: 2163472.8
+    x: 0.0
+    y: -20.4
+    z: 1.1
 - speech:
     duration: 3.1111
     heard_by: settler world_soul
@@ -6427,6 +6422,11 @@ player:
     text: Hi, Montague. Nice to meet you again.
     thread: main
     type: chat
+- velocity:
+    time: 2163472.8
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 3.3333
     heard_by: settler world_soul
@@ -8775,6 +8775,9 @@ player_check_in_78:
 - event:
     duration: 0.2025
     start_time: 2163402.5777999996
+- event_state:
+    time: 2163402.7803
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8782,12 +8785,13 @@ player_check_in_78:
     time: 2163402.7802999998
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player follows the flying ring at a safe distance and, once it has
+      landed, goes in to the thread.
 - description:
     time: 2163402.732
     value: 'player''s check-in 78: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163402.732
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -8944,6 +8948,23 @@ player_follows_along_the_shore:
     value: The player follows the settler out through the open doors and west along
       the shore, saying nothing, content to let the settler take the lead and set
       things in order as they see fit for a while.
+player_follows_the_ring:
+- object:
+    type: event
+- event:
+    duration: 16.8
+    start_time: 2163456.0
+- event_state:
+    time: 2163456.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163456.0
+    value: The player walks after the flying ring, well behind it and never under
+      it, past the east side of Anhes's round house, and waits at the edge of the
+      path until the ring has come down and lies still. Then they cross to its opening,
+      step in and stand before the gold thread, its slip knot still tied. They haven't
+      touched it yet.
 player_follows_the_settlers_lead:
 - object:
     type: event
@@ -13669,6 +13690,33 @@ settler_check_in_155:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_156:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1578
+    start_time: 2163402.7802999998
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look round for the player and spot them on the far side of the path.
+      I wait until everything on the shore stands still, well outside the stones of
+      the ring, then hurry after them with the mallet under one arm, across the path
+      between the rows of pegs, turning my head at every house I pass."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:36:15.720527+00:00'
+    time: 2163402.9381
+- description:
+    time: 2163402.7802999998
+    value: 'settler''s check-in 156: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163402.7802999998
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_follows_the_ring ended
 settler_check_in_16:
 - check_in_attention:
     chose: true
@@ -19629,6 +19677,16 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2163402.9381
+    value: '{"through": 1179, "queue": [{"timestamp": "2163405.3444", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}, {"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -19657,8 +19715,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -19679,6 +19737,7 @@ simulation_clock:
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
 - world_clock: 2162547.0569
+- world_clock: 2163402.9381
 - world_clock: 2162621.3674
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
@@ -19716,16 +19775,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 2163402.7802999998
-    value: '{"through": 1176, "queue": [{"timestamp": "2163405.3444", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}, {"timestamp": "2163419.4444", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163437.8889", "tag":
-      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
-      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
-      {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

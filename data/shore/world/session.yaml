@@ -6008,6 +6008,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 9.5556
+    start_time: 2163271.0
+    text: So, before I reach out, what time is it, anyways? Do we even have any idea?
+      How do you even tell time here? You've been here for a number of days. What
+      can you see?
+    thread: main
+    type: chat
+- speech:
     duration: 0.4444
     start_time: 2162293.1172
     text: Thank you.
@@ -8271,6 +8279,9 @@ player_check_in_72:
 - event:
     duration: 0.2343
     start_time: 2163215.0
+- event_state:
+    time: 2163215.2343
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8278,12 +8289,13 @@ player_check_in_72:
     time: 2163215.2343
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Before reaching out to Anhes, the player asks the settler what time it
+      is and how one tells the time here.
 - description:
     time: 2163205.9925
     value: 'player''s check-in 72: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163205.9925
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9558,13 +9570,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -9572,6 +9577,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -12595,6 +12607,36 @@ settler_check_in_144:
 - check_in_attention:
     arrival: true
     wake: true
+settler_check_in_145:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1764
+    start_time: 2163280.5556
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tip my head right back and point straight up, then draw my finger
+      along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
+      sun! See those bands of glowing ground up there? The whole sky swells and fades
+      together, once a day. Brightest at noon, and at midnight only a faint coloured
+      glow, and that''s bedtime. It''s brighter now than at breakfast and still swelling,
+      so noon''s yet to come. Twenty-five days I''ve lived by it.\"\nI lower my arm
+      slowly and look at the player."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:40:19.893730+00:00'
+    time: 2163280.7320000003
+- description:
+    time: 2163215.2343
+    value: 'settler''s check-in 145: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163215.2343
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_15:
 - check_in_attention:
     chose: true
@@ -18404,6 +18446,18 @@ shore_site:
     units: m/s^2
     value: 9.81
     verification: assumed
+shore_sky:
+- object:
+    type: sky
+- description:
+    time: 0.0
+    value: 'The sky over Shore: black, with no sun, and land hanging in it on all
+      sides, crossed by glowing bands. The near bands are cream; far off, each region''s
+      have a colour of their own, such as pink, sky blue or leaf green. All of them
+      pulse together, slowly, one swell and one fade a day, and that is the only daylight:
+      brightest at noon, half as bright at 6 and 18 o''clock, faintest at midnight,
+      when the colours still show but light next to nothing. World time 0 is 08:00
+      on the first day.'
 silk_waistcoat:
 - equipment:
     equipped_to: settler
@@ -18429,8 +18483,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163215.2343
-    value: '{"through": 1092, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2163280.7320000003
+    value: '{"through": 1096, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -18456,8 +18510,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
@@ -18494,6 +18548,7 @@ simulation_clock:
 - world_clock: 2162557.1723
 - world_clock: 2162265.9820999997
 - world_clock: 2162708.0208
+- world_clock: 2163280.7320000003
 - world_clock: 2163114.441
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
@@ -18951,6 +19006,25 @@ the_shrine_places_are_pegged:
       holds the peg and the settler knocks it in. They walk east along the far edge
       of the path and do the same behind Instes's home, behind the spot pegged for
       Anhes's, and behind Dolris's.
+the_sky_this_morning:
+- object:
+    type: event
+- event:
+    duration: 10.0
+    start_time: 2163271.0
+- event_state:
+    time: 2163271.0
+    value: complete
+- involved_entity: settler player
+- description:
+    time: 2163271.0
+    value: 'Overhead there is no sun, and there has never been one. The bands of glowing
+      ground that cross the hanging land, cream nearby and other colours far off,
+      are well on their way up: brighter than at breakfast, not yet at their brightest,
+      and still swelling. The settler has lived under them for twenty-five days and
+      knows how they go: the whole sky swells and fades together once a day, brightest
+      at noon, down to a faint coloured glow at midnight, when one sleeps. They have
+      no clock, only that. By it, this is about the middle of the morning, near nine.'
 third_boards:
 - object:
     type: timber

@@ -3386,6 +3386,23 @@ fine_supper_appears:
 - event_state:
     time: 351671.462
     value: complete
+first_walk_down_the_street:
+- object:
+    type: event
+- event:
+    duration: 57.0
+    start_time: 2163711.0
+- event_state:
+    time: 2163711.0
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163711.0
+    value: 'Arm in arm with the player, at a grand, slow stroll, the settler leads
+      the way east along the middle of the path. At each shrine they pass they dip
+      their head, and at each house on the other side they give a small wave, like
+      somebody greeting neighbours: Instes''s, Anhes''s, their own, Peach Tea''s.
+      They come to the east end, between Dolris''s home and her stone.'
 fish_pie_appears:
 - object:
     type: event
@@ -6796,12 +6813,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2163704.0
-    x: -3.05
-    y: -22.85
+    time: 2163768.0
+    x: 47.45
+    y: -17.5
     z: 1.1
 - velocity:
-    time: 2163704.0
+    time: 2163768.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7231,6 +7248,22 @@ player:
 - character_energy:
     binding: 1500.0
     store: 600.0
+player_and_settler_set_off_arm_in_arm:
+- object:
+    type: event
+- event:
+    duration: 6.5
+    start_time: 2163704.5
+- event_state:
+    time: 2163704.5
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163704.5
+    value: Arm in arm, in step, the player and the settler walk between two shrines
+      and out onto the path, the street between the row of houses and the row of shrines.
+      It runs from Owzek's home in the west to Dolris's in the east, 61 m. The player
+      goes along wherever the settler leads.
 player_arrives_in_shore:
 - object:
     type: event
@@ -9630,6 +9663,9 @@ player_check_in_93:
 - event:
     duration: 0.2019
     start_time: 2163702.0556
+- event_state:
+    time: 2163702.2575
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9637,11 +9673,33 @@ player_check_in_93:
     time: 2163702.2575000003
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Arm in arm, the player and the settler set off and come out onto the path.
 - description:
     time: 2163693.0855
     value: 'player''s check-in 93: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_94:
+- event:
+    duration: 0.2327
+    start_time: 2163704.3333
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:18:34.910721+00:00'
+    time: 2163704.566
+- object:
+    type: event
+- description:
+    time: 2163702.4188
+    value: 'player''s check-in 94: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163693.0855
+    time: 2163702.4188
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -11202,6 +11260,11 @@ settler:
     text: And now it's a street. Shall we be the first to walk it properly?
     thread: main
     type: chat
+- position:
+    time: 2163768.0
+    x: 48.0
+    y: -17.55
+    z: 1.1
 - speech:
     duration: 12.2222
     start_time: 2162454.5001
@@ -11210,6 +11273,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- velocity:
+    time: 2163768.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -11238,11 +11306,6 @@ settler:
     pronouns: they/them
     time: 0.0
     value: nonbinary
-- position:
-    time: 2163629.0
-    x: -2.5
-    y: -22.9
-    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -11259,11 +11322,6 @@ settler:
     type: chat
 - object:
     type: person
-- velocity:
-    time: 2163629.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -15070,6 +15128,36 @@ settler_check_in_168:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_169:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1613
+    start_time: 2163702.2575000003
+- event_state:
+    time: 2163702.4188
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler leads the player east along the middle of the path, arm in
+      arm, greeting every shrine and house.
+- pending_resolution:
+    answers: '["I set off east along the middle of the path at a grand, slow stroll,
+      elbow still out on the player''s side in case they want it, keeping step with
+      them. At each shrine we pass I dip my head, and at each house on the other side
+      I give a small wave, like somebody greeting neighbours."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:18:14.197066+00:00'
+    time: 2163702.4188
+- description:
+    time: 2163702.2575000003
+    value: 'settler''s check-in 169: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -21132,10 +21220,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163702.2575000003
-    value: '{"through": 1271, "queue": [{"timestamp": "2163704.3333", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2163704.566
+    value: '{"through": 1277, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -21225,6 +21312,7 @@ simulation_clock:
 - world_clock: 2162874.9925
 - world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
+- world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
 - world_clock: 2162761.4129000003
@@ -21240,6 +21328,7 @@ simulation_clock:
 - world_clock: 2163693.0855
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
+- world_clock: 2163704.566
 - world_clock: 2163492.305
 - world_clock: 2162466.9277
 - world_clock: 2163378.5435999995

@@ -478,6 +478,16 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 14.0
+    heard_by: owzek dolris instes world_soul
+    start_time: 2164678.9
+    text: Seven metres for every gap, then. The houses are moving now, from the east
+      end first. Peach Tea, step out of the ring, please, and both of you stand well
+      to the west of it, off the path. My ring follows my house as soon as you're
+      clear, and Instes's doorway comes last.
+    thread: main
+    type: chat
+- speech:
     duration: 15.7778
     heard_by: owzek dolris instes world_soul
     start_time: 2164508.6844
@@ -8990,8 +9000,19 @@ anhes_check_in_271:
 - event:
     duration: 0.2317
     start_time: 2164662.02
+- event_state:
+    time: 2164662.3
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'While Anhes draws the thread taut, Montague''s voice comes up it, asking
+      for the same thing: "Anhes, one more dance, please? Keep them on the line, but
+      ma..." He answers both, and glides the four houses east, one at a time: every
+      gap is 7 m now. He lifts his own house knee-high so that it passes over the
+      small things lying in its way. His ring waits, as Peach Tea is still standing
+      in it, and Instes''s doorway waits for the ring.'
 - pending_resolution:
     answers: '["I unwind the thread from my wrist again, draw it taut, and space the
       loops along it with a fingertip, starting from the east so that none runs into
@@ -9013,11 +9034,35 @@ anhes_check_in_271:
 - description:
     time: 2164662.02
     value: 'anhes''s check-in 271: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
+anhes_check_in_272:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 30.0
+    start_time: 2164662.2517
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep the thread taut and guide the last houses along to their places,
+      seven metres apart. Then I hold still, my palm open under the loop that is my
+      ring, until I feel both of them clear of it. Only then does it lift and follow
+      my house east, and Instes''s doorway after it.\n\ncontinue: anhes in 1 s"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:56:20.312758+00:00'
+    time: 2164692.2517
+- description:
+    time: 2164662.2517
+    value: 'anhes''s check-in 272: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2164662.02
+    time: 2164662.2517
     value: planned
 - involved_entity: anhes
 - check_in_attention:
+    arrival: true
     wake: true
 anhes_check_in_28:
 - object:
@@ -13098,13 +13143,6 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
-    duration: 2.5
-    heard_by: anhes world_soul
-    start_time: 2164658.9
-    text: I agree, let's make every gap the same.
-    thread: main
-    type: chat
-- speech:
     duration: 15.0
     heard_by: anhes world_soul
     start_time: 2164642.9
@@ -13112,6 +13150,23 @@ anhes_ring_below:
       great hole where the ring used to be, like a missing tooth. I'd make every gap
       the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
       evenly between, and each shrine goes along with its house.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.5
+    heard_by: anhes world_soul
+    start_time: 2164658.9
+    text: I agree, let's make every gap the same.
+    thread: main
+    type: chat
+- speech:
+    duration: 15.5
+    heard_by: anhes world_soul
+    start_time: 2164662.4
+    text: Anhes, one more dance, please? Keep them on the line, but make all five
+      gaps between the houses the same. Owzek's and Dolris's stay, the other four
+      slide along until it's even, and every shrine ends up straight behind its own
+      house again. Can you feel that out from up there, or shall we peg it first?
     thread: main
     type: chat
 - speech:
@@ -53391,8 +53446,10 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - turn_state:
-    time: 2164662.2517
-    value: '{"through": 4176, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 2164692.2517
+    value: '{"through": 4179, "queue": [{"timestamp": "2164692.9", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\"]}"}], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
@@ -53401,6 +53458,7 @@ simulation_clock:
 - world_clock: 2164604.12
 - world_clock: 2164563.6844
 - world_clock: 2164548.6844
+- world_clock: 2164692.2517
 - world_clock: 2164437.5
 - world_clock: 2164438.2222
 - world_clock: 2164604.3313

@@ -11751,6 +11751,33 @@ anhes_check_in_274:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_275:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1655
+    start_time: 2164989.82
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look round the table, at Owzek, then Dolris, then Instes, and bend
+      to the thread again. \"Tomorrow evening, then, as the sun goes down. That gives
+      you an afternoon to tidy and a night''s sleep after it. I''ll be there, and
+      I''m saying it out loud at our table, so the other three have heard the hour
+      too. And Montague, I''m holding you to the tailcoat.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:18:24.436033+00:00'
+    time: 2164989.9855
+- description:
+    time: 2164989.82
+    value: 'anhes''s check-in 275: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2164989.82
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_28:
 - description:
     time: 261.0
@@ -16856,6 +16883,14 @@ anhes_ring_below:
 - object:
     type: shrine
 - speech:
+    duration: 5.8
+    heard_by: anhes world_soul
+    start_time: 2164966.3
+    text: There's a bench with room for all of you, Anhes. I planed it myself, not
+      one splinter. I'll wear the tailcoat!
+    thread: main
+    type: chat
+- speech:
     duration: 4.0
     heard_by: anhes world_soul
     start_time: 2164603.7
@@ -16900,16 +16935,6 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
-    duration: 15.0
-    heard_by: anhes world_soul
-    start_time: 2164642.9
-    text: Oh, you're right! Three of them huddle in the west, and then there's that
-      great hole where the ring used to be, like a missing tooth. I'd make every gap
-      the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
-      evenly between, and each shrine goes along with its house.
-    thread: main
-    type: chat
-- speech:
     duration: 2.5
     heard_by: anhes world_soul
     start_time: 2164658.9
@@ -16924,6 +16949,16 @@ anhes_ring_below:
       gaps between the houses the same. Owzek's and Dolris's stay, the other four
       slide along until it's even, and every shrine ends up straight behind its own
       house again. Can you feel that out from up there, or shall we peg it first?
+    thread: main
+    type: chat
+- speech:
+    duration: 15.0
+    heard_by: anhes world_soul
+    start_time: 2164642.9
+    text: Oh, you're right! Three of them huddle in the west, and then there's that
+      great hole where the ring used to be, like a missing tooth. I'd make every gap
+      the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
+      evenly between, and each shrine goes along with its house.
     thread: main
     type: chat
 - speech:
@@ -16950,10 +16985,26 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
+    duration: 7.5
+    heard_by: anhes world_soul
+    start_time: 2164972.9
+    text: Me too! Montague, remind me the timing for that? We need to pick up and
+      put away the remaining items on the ground before then.
+    thread: main
+    type: chat
+- speech:
     duration: 3.5556
     heard_by: anhes world_soul
     start_time: 1024708.004
     text: Ten, Dolris, and I mean to finish with ten! Thank you, all of you.
+    thread: main
+    type: chat
+- speech:
+    duration: 8.2
+    heard_by: anhes world_soul
+    start_time: 2164980.9
+    text: I've no day for it in my head, so that's one for Anhes. But yes, tidying
+      first! Tools, pegs, rope, sacks, jug. An afternoon at most, with two of us.
     thread: main
     type: chat
 - speech:
@@ -17899,6 +17950,36 @@ anhes_turn_21649569:
       outside the stones by the opening. Peach Tea''s voice comes up the thread: "Thank
       you so much, Anhes. This is much better." The others at the table hear it only
       through Anhes, and those below hear only what Anhes says aloud down the thread.'
+anhes_turn_21649893:
+- event_state:
+    time: 2164980.9
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:18:03.673212+00:00'
+    time: 2164989.82
+- event:
+    duration: 0.52
+    start_time: 2164989.3
+- outcome:
+    progress: complete
+    value: Heard.
+- event_state:
+    time: 2164989.82
+    value: complete
+- involved_entity: anhes
+- description:
+    time: 2164980.9
+    value: 'Up the thread of his ring Anhes hears Montague speak of the bench they
+      made, with room for all the gods, and the tailcoat they''ll wear. Then Peach
+      Tea, glad that he is looking forward to the table, asks Montague for the timing
+      of the gods'' visit, as the things left lying on the ground are to be put away
+      before it. Montague has no day for it in their head and leaves that to Anhes:
+      tidying first, an afternoon at most for the two of them. So both are waiting
+      for him to say when the gods are coming to dinner.'
 anhes_waist_cord:
 - object:
     type: clothing
@@ -75955,6 +76036,11 @@ simulation_clock:
     value: '{"through": 3601, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1462.3430999999998
+    value: '{"through": 3604, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
 - world_clock: 2164508.6844
 - world_clock: 2164662.02
@@ -75965,19 +76051,16 @@ simulation_clock:
 - world_clock: 2164692.2517
 - world_clock: 2164437.5
 - world_clock: 2164438.2222
+- world_clock: 2164989.82
 - world_clock: 2164604.3313
 - world_clock: 2164508.52
 - world_clock: 2164662.2517
 - world_clock: 2164528.6844
 - world_clock: 2164957.6305
 - world_clock: 2164693.2517
+- world_clock: 2164989.9855
 - world_clock: 2164466.2679
 - world_clock: 2164438.02
-- turn_state:
-    time: 1462.3430999999998
-    value: '{"through": 3604, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1462.3430999999998
     value: '{"through": 3606, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -76952,6 +77035,16 @@ simulation_clock:
     value: '{"through": 3991, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1108867.12
+    value: '{"through": 3993, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1108867.3243000002
+    value: '{"through": 3995, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2123545.4332
 - world_clock: 1325.1
 - world_clock: 1024666.3442
@@ -77263,16 +77356,6 @@ simulation_clock:
 - world_clock: 29141.144800000002
 - world_clock: 878.6787
 - world_clock: 1292894.4036
-- turn_state:
-    time: 1108867.12
-    value: '{"through": 3993, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
-- turn_state:
-    time: 1108867.3243000002
-    value: '{"through": 3995, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1108880.678
     value: '{"through": 3998, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -77717,6 +77800,16 @@ simulation_clock:
 - turn_state:
     time: 2164957.6305
     value: '{"through": 4192, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 2164989.82
+    value: '{"through": 4194, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 2164989.9855
+    value: '{"through": 4196, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

@@ -534,6 +534,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.1111
+    heard_by: owzek dolris instes world_soul
+    start_time: 2164694.4
+    text: No need for pegs this time, Montague. I can feel it out.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: owzek dolris instes world_soul
     start_time: 773326.2746
@@ -9079,8 +9086,14 @@ anhes_check_in_273:
 - event:
     duration: 1.0
     start_time: 2164692.2517
+- event_state:
+    time: 2164693.3
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes tells Montague that no pegs are needed.
 - pending_resolution:
     answers: '["I keep one hand flat under the thread, waiting for the ring to be
       empty before I lift it. \"No need for pegs this time, Montague. I can feel it
@@ -9091,9 +9104,6 @@ anhes_check_in_273:
 - description:
     time: 2164692.2517
     value: 'anhes''s check-in 273: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 2164692.2517
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -13177,16 +13187,6 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
-    duration: 15.0
-    heard_by: anhes world_soul
-    start_time: 2164642.9
-    text: Oh, you're right! Three of them huddle in the west, and then there's that
-      great hole where the ring used to be, like a missing tooth. I'd make every gap
-      the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
-      evenly between, and each shrine goes along with its house.
-    thread: main
-    type: chat
-- speech:
     duration: 2.5
     heard_by: anhes world_soul
     start_time: 2164658.9
@@ -13201,6 +13201,16 @@ anhes_ring_below:
       gaps between the houses the same. Owzek's and Dolris's stay, the other four
       slide along until it's even, and every shrine ends up straight behind its own
       house again. Can you feel that out from up there, or shall we peg it first?
+    thread: main
+    type: chat
+- speech:
+    duration: 15.0
+    heard_by: anhes world_soul
+    start_time: 2164642.9
+    text: Oh, you're right! Three of them huddle in the west, and then there's that
+      great hole where the ring used to be, like a missing tooth. I'd make every gap
+      the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
+      evenly between, and each shrine goes along with its house.
     thread: main
     type: chat
 - speech:
@@ -53481,7 +53491,7 @@ simulation_clock:
 - random_seed: 20261224
 - turn_state:
     time: 2164693.2517
-    value: '{"through": 4182, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    value: '{"through": 4185, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02

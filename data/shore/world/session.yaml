@@ -6745,6 +6745,13 @@ player:
     type: chat
 - speech:
     duration: 5.1111
+    start_time: 2163770.0
+    text: Thank you for the walk. It's great to see it coming together. Let's go back
+      and talk to Anhes.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.1111
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
       to reach over there too.
@@ -6812,16 +6819,6 @@ player:
     text: Hi, Anhes?
     thread: main
     type: chat
-- position:
-    time: 2163768.0
-    x: 47.45
-    y: -17.5
-    z: 1.1
-- velocity:
-    time: 2163768.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -6842,12 +6839,22 @@ player:
     type: chat
 - object:
     type: player
+- position:
+    time: 2163809.0
+    x: 10.34
+    y: -19.2
+    z: 1.1
 - speech:
     duration: 3.7778
     start_time: 2162331.0
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- velocity:
+    time: 2163809.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -9688,6 +9695,9 @@ player_check_in_94:
 - event:
     duration: 0.2327
     start_time: 2163704.3333
+- event_state:
+    time: 2163704.566
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9695,12 +9705,13 @@ player_check_in_94:
     time: 2163704.566
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player thanks the settler, draws their arm out of the settler's and
+      walks back toward Anhes's ring.
 - description:
     time: 2163702.4188
     value: 'player''s check-in 94: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163702.4188
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9733,6 +9744,20 @@ player_dances_on_for_a_few_beats:
     time: 2162324.2613
     value: The player gives a slight smile and dances on with the settler for a few
       beats more, still at a polite distance, then asks about the time and the gods.
+player_draws_their_arm_back:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2163775.5
+- event_state:
+    time: 2163775.5
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163775.5
+    value: The player draws their arm out of the settler's, not roughly, but with
+      a small pull, and turns back west along the path.
 player_eats_their_bread:
 - object:
     type: event
@@ -10267,6 +10292,20 @@ player_walks_along_with_the_pegs:
     value: The player takes the spare pegs out of the settler's hand instead of the
       offered arm, with a friendly nod, and walks west along the rope beside them
       to Anhes's round place, ready to help.
+player_walks_back_to_the_ring:
+- object:
+    type: event
+- event:
+    duration: 32.0
+    start_time: 2163777.0
+- event_state:
+    time: 2163777.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163777.0
+    value: The player walks back west along the path to Anhes's ring, straight behind
+      his round house, and stops at its opening.
 player_walks_behind_the_rope:
 - object:
     type: event
@@ -11178,16 +11217,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -11203,6 +11242,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -11210,13 +11256,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -15190,6 +15229,33 @@ settler_check_in_17:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_170:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1931
+    start_time: 2163704.566
+- object:
+    type: event
+- pending_resolution:
+    answers: '["At the east end of the street, by Dolris''s, I turn round with a swish
+      and look back down the whole length of it. I see the player standing far back
+      at Anhes''s ring, so I give them a big wave with my whole arm and stroll back
+      west along the path to join them."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:25:11.891767+00:00'
+    time: 2163704.7591
+- description:
+    time: 2163704.566
+    value: 'settler''s check-in 170: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163704.566
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_walks_back_to_the_ring ended
 settler_check_in_18:
 - check_in_attention:
     chose: true
@@ -21220,8 +21286,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163704.566
-    value: '{"through": 1277, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2163704.7591
+    value: '{"through": 1282, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
@@ -21239,6 +21305,7 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163355.2889
 - world_clock: 2162531.1695999997
+- world_clock: 2163704.7591
 - world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2162445.5001000003
@@ -21259,8 +21326,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -21297,15 +21364,15 @@ simulation_clock:
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

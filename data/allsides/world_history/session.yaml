@@ -504,6 +504,15 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 10.8889
+    heard_by: owzek dolris instes world_soul
+    start_time: 2164548.9
+    text: There, all six fronts are on one line, and the other three shrines are at
+      their pegs. Only my ring's left. Step out over the stones now, both of you,
+      and leave the knot tied. Once you're clear, I'll carry it across.
+    thread: main
+    type: chat
+- speech:
     duration: 8.6667
     heard_by: owzek dolris instes world_soul
     start_time: 2164438.2222
@@ -11396,8 +11405,15 @@ anhes_check_in_268:
 - event:
     duration: 20.0
     start_time: 2164528.6844
+- event_state:
+    time: 2164528.6844
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes lays the thread flat across his open palm, keeps it still and asks
+      both of them to step out of his ring.
 - pending_resolution:
     answers: '["I lay the thread flat across my open palm and keep it still, waiting
       to feel both of them step out of the ring before I move a single stone. \"There,
@@ -11412,7 +11428,36 @@ anhes_check_in_268:
     time: 2164528.6844
     value: 'anhes''s check-in 268: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2164528.6844
+    time: 2164548.9
+    value: complete
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_269:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 15.0
+    start_time: 2164548.6844
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep my palm open and still under the thread, eyes on it, and wait
+      until I feel the ring empty. While either of them is still inside, not a stone
+      moves. Once both are clear, I close my hand and lift slowly: down in Shore the
+      whole ring rises together, every stone in its place, with the gold thread at
+      its centre and the slip knot still tied. It crosses the path without touching
+      it and comes down at its own peg, straight behind my house and facing it."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:04:43.308390+00:00'
+    time: 2164563.6844
+- description:
+    time: 2164548.6844
+    value: 'anhes''s check-in 269: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2164548.6844
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -75468,8 +75513,14 @@ simulation_clock:
     value: '{"through": 3575, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1335.0964
+    value: '{"through": 3578, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
 - world_clock: 2164508.6844
+- world_clock: 2164563.6844
 - world_clock: 2164548.6844
 - world_clock: 2164437.5
 - world_clock: 2164438.2222
@@ -75477,11 +75528,6 @@ simulation_clock:
 - world_clock: 2164528.6844
 - world_clock: 2164466.2679
 - world_clock: 2164438.02
-- turn_state:
-    time: 1335.0964
-    value: '{"through": 3578, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1347.5409
     value: '{"through": 3581, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -76414,6 +76460,11 @@ simulation_clock:
       \"reaches\": [\"instes\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek"],
       "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris", "owzek"],
       "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1108793.4131999998
+    value: '{"through": 3964, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2123545.4332
 - world_clock: 1325.1
 - world_clock: 1024666.3442
@@ -76725,11 +76776,6 @@ simulation_clock:
 - world_clock: 29141.144800000002
 - world_clock: 878.6787
 - world_clock: 1292894.4036
-- turn_state:
-    time: 1108793.4131999998
-    value: '{"through": 3964, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1108793.4357999999
     value: '{"through": 3967, "queue": [{"timestamp": "1108807.6354", "tag": "speech.chat.instes",
@@ -77204,6 +77250,11 @@ simulation_clock:
 - turn_state:
     time: 2164548.6844
     value: '{"through": 4157, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 2164563.6844
+    value: '{"through": 4160, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

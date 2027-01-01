@@ -6364,9 +6364,9 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2163305.8
-    x: 5.3
-    y: -10.6
+    time: 2163445.4
+    x: 5.6
+    y: -8.3
     z: 1.1
 - speech:
     duration: 1.1111
@@ -6395,7 +6395,7 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163305.8
+    time: 2163445.4
     x: 0.0
     y: 0.0
     z: 0.0
@@ -8743,6 +8743,9 @@ player_check_in_77:
 - event:
     duration: 0.1805
     start_time: 2163378.3630999997
+- event_state:
+    time: 2163378.5436
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8750,12 +8753,13 @@ player_check_in_77:
     time: 2163378.5435999995
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player gets up and steps over the stones, out of Anhes's ring, and
+      stands on the sea side of it.
 - description:
     time: 2163355.4703
     value: 'player''s check-in 77: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163355.4703
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9187,6 +9191,22 @@ player_sits_in_the_ring:
     value: complete
 - involved_entity: player
 - involved_entity: settler
+player_steps_out_of_the_ring:
+- object:
+    type: event
+- event:
+    duration: 4.4
+    start_time: 2163441.0
+- event_state:
+    time: 2163441.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163441.0
+    value: Once Anhes has finished asking both to step out, the player gets up off
+      the ground and steps over the knee-low stones, out of the ring, toward the sea,
+      and stands there a step clear of it. The slip knot stays tied. The settler is
+      now alone in the ring; Anhes won't lift it until they are out too.
 player_steps_up_to_the_doors:
 - object:
     type: event
@@ -13532,6 +13552,34 @@ settler_check_in_153:
 - check_in_attention:
     wake: true
     why: player_nods_back ended
+settler_check_in_154:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2012
+    start_time: 2163378.5435999995
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I see the player has got up, look down at the stones of the ring all
+      round me, and scramble to my feet, snatching up the mallet. I step out by the
+      open south side, go round the ring to stand next to the player, and turn to
+      watch the shore, hugging the mallet to my chest. I say nothing and wait for
+      Anhes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:27:31.746172+00:00'
+    time: 2163378.7447999995
+- description:
+    time: 2163378.5435999995
+    value: 'settler''s check-in 154: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163378.5435999995
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_steps_out_of_the_ring ended
 settler_check_in_16:
 - check_in_attention:
     chose: true
@@ -19461,8 +19509,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163378.5435999995
-    value: '{"through": 1159, "queue": [{"timestamp": "2163402.5777999996", "tag":
+    time: 2163378.7447999995
+    value: '{"through": 1168, "queue": [{"timestamp": "2163402.5777999996", "tag":
       "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
       \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp":
       "2163419.4444", "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description":
@@ -19470,6 +19518,7 @@ simulation_clock:
       {"timestamp": "2163437.8889", "tag": "speech.chat.anhes_ring", "source": "anhes_ring",
       "description": "{\"why\": \"anhes_ring said something\", \"reaches\": [\"player\",
       \"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -19496,8 +19545,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003

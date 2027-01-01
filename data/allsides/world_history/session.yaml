@@ -540,10 +540,10 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 3.5556
+    duration: 2.8889
     heard_by: owzek dolris instes world_soul
     start_time: 2268001.2
-    text: The cream's fading. Take hold, all three of you. We'll go down together.
+    text: The cream's fading. Take hold, and we'll go down together.
     thread: main
     type: chat
 - speech:
@@ -598,6 +598,13 @@ anhes:
       yours back a little, a metre or so each, level with mine. And dinner's tomorrow,
       when the cream light fades. There's no sun down there to set, Montague tells
       me.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    heard_by: owzek dolris instes world_soul
+    start_time: 2268001.2
+    text: The cream's fading. Take hold, all three of you. We'll go down together.
     thread: main
     type: chat
 - attention_mask:
@@ -17051,13 +17058,6 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
-    duration: 2.8
-    heard_by: anhes world_soul
-    start_time: 2164953.9
-    text: Thank you so much, Anhes. This is much better.
-    thread: main
-    type: chat
-- speech:
     duration: 2.2
     heard_by: anhes world_soul
     start_time: 2164598.9
@@ -17119,6 +17119,13 @@ anhes_ring_below:
       great hole where the ring used to be, like a missing tooth. I'd make every gap
       the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
       evenly between, and each shrine goes along with its house.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8
+    heard_by: anhes world_soul
+    start_time: 2164953.9
+    text: Thank you so much, Anhes. This is much better.
     thread: main
     type: chat
 - speech:
@@ -36453,6 +36460,23 @@ gods_choose_their_portions:
 
       '
 gods_go_down_to_shore:
+- object:
+    type: event
+- event:
+    duration: 5.4
+    start_time: 2268006.5
+- event_state:
+    time: 2268006.5
+    value: complete
+- involved_entity: anhes owzek dolris instes
+- description:
+    time: 2268006.5
+    value: 'Anhes stands at the table in his violet-indigo robe, two warm loaves in
+      a linen cloth under his left arm, and holds the gold thread out across it. Owzek,
+      Dolris and Instes each take hold. He draws the thread in, and all four go down
+      along it and are gone from Relere: they are in Shore, in Anhes''s ring, for
+      as long as the dinner lasts.'
+gods_go_down_to_the_dinner:
 - object:
     type: event
 - event:
@@ -76491,6 +76515,11 @@ simulation_clock:
       "sight": {"anhes": ["dolris", "instes", "owzek"], "dolris": ["anhes", "instes",
       "owzek"], "instes": ["anhes", "dolris", "owzek"], "owzek": ["anhes", "dolris",
       "instes"], "player": []}}'
+- turn_state:
+    time: 1499.0538000000001
+    value: '{"through": 3632, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2265592.6926
 - world_clock: 2164466.02
 - world_clock: 2164508.6844
@@ -76518,11 +76547,6 @@ simulation_clock:
 - world_clock: 2164989.9855
 - world_clock: 2164466.2679
 - world_clock: 2164438.02
-- turn_state:
-    time: 1499.0538000000001
-    value: '{"through": 3632, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1511.0
     value: '{"through": 3634, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -77524,6 +77548,11 @@ simulation_clock:
     value: '{"through": 4028, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 1292930.708
+    value: '{"through": 4031, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2123545.4332
 - world_clock: 1325.1
 - world_clock: 1024666.3442
@@ -77835,11 +77864,6 @@ simulation_clock:
 - world_clock: 29141.144800000002
 - world_clock: 878.6787
 - world_clock: 1292894.4036
-- turn_state:
-    time: 1292930.708
-    value: '{"through": 4031, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
-      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - turn_state:
     time: 1292930.9574000002
     value: '{"through": 4033, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -78284,6 +78308,11 @@ simulation_clock:
 - turn_state:
     time: 2268000.7089
     value: '{"through": 4229, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
+      "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- turn_state:
+    time: 2268000.7089
+    value: '{"through": 4232, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 712.7672

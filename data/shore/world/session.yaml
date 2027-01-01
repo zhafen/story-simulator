@@ -5779,12 +5779,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162674.0
-    x: 17.4
-    y: -9.0
+    time: 2162707.0
+    x: 46.2
+    y: -9.6
     z: 1.1
 - velocity:
-    time: 2162674.0
+    time: 2162707.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7802,6 +7802,9 @@ player_check_in_64:
 - event:
     duration: 0.2143
     start_time: 2162643.1667
+- event_state:
+    time: 2162643.381
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7809,12 +7812,37 @@ player_check_in_64:
     time: 2162643.381
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
 - description:
     time: 2162634.0208
     value: 'player''s check-in 64: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_65:
+- event:
+    duration: 0.2229
+    start_time: 2162678.2222
 - event_state:
-    time: 2162634.0208
-    value: planned
+    time: 2162678.4451
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:59:32.554087+00:00'
+    time: 2162678.4451
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
+- description:
+    time: 2162675.1822
+    value: 'player''s check-in 65: player takes in the surroundings and may act.'
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -8308,6 +8336,19 @@ player_walks_along_with_the_pegs:
     value: The player takes the spare pegs out of the settler's hand instead of the
       offered arm, with a friendly nod, and walks west along the rope beside them
       to Anhes's round place, ready to help.
+player_walks_behind_the_rope:
+- object:
+    type: event
+- event:
+    duration: 26.0
+    start_time: 2162680.0
+- event_state:
+    time: 2162680.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162680.0
+    value: The player walks behind the settler and keeps the rope from snagging.
 player_walks_the_rope_east:
 - object:
     type: event
@@ -9031,11 +9072,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 8.6667
-    start_time: 2162634.5
-    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
-      rope at Owzek's and carry it past you, and we pull it on from the peg at my
-      corner.
+    duration: 2.2222
+    start_time: 2162676.0
+    text: Walk behind me and see that it doesn't snag!
     thread: main
     type: chat
 - speech:
@@ -9045,6 +9084,14 @@ settler:
       peg!
     thread: main
     type: shout
+- speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
+    thread: main
+    type: chat
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -9075,6 +9122,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2162706.0
+    x: 48.7
+    y: -9.9
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -9099,6 +9151,11 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
+- velocity:
+    time: 2162706.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -9119,22 +9176,12 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2162674.0
-    x: 18.4
-    y: -9.4
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
-- velocity:
-    time: 2162674.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -11611,16 +11658,96 @@ settler_check_in_132:
     arrival: true
     wake: true
 settler_check_in_133:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 41.0
     start_time: 2162634.0208
+- event_state:
+    time: 2162675.0208
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The rope is pulled taut from the peg at the settler''s corner past the
+      player''s home to the middle of Dolris''s. Looking back along it: the front
+      walls of the settler''s home and the player''s home both stand right on the
+      line. The front wall of Dolris''s home stands 1 m on the sea side of it, so
+      her home has to go 1 m straight back.'
+- pending_resolution:
+    answers: '["I check that the rope is still tight on the peg at my corner, loop
+      the free end over my shoulder like a tow-horse and lean into it, walking on
+      east along the front of my own house, past the player''s double doors, toward
+      Dolris''s window, always the same distance from the water. Where the rope runs
+      out I stop, pull it taut and look back along it at every front wall.\n\"Walk
+      behind me and see that it doesn''t snag!\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:59:07.002962+00:00'
+    time: 2162675.0208
 - description:
     time: 2162643.381
     value: 'settler''s check-in 133: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_134:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1614
+    start_time: 2162675.0208
+- outcome:
+    progress: complete
+    value: 'World 2162675.1822 s: settler only waits, in their own words: I dig my
+      heels in, hold the rope taut and low to the ground with both hands, shut one
+      eye and look back along it at the front of the player''s home, then at Dolris''s.'
 - event_state:
-    time: 2162643.381
+    time: 2162675.1822
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I dig my heels in, hold the rope taut and low to the ground with both
+      hands, shut one eye and look back along it at the front of the player''s home,
+      then at Dolris''s.\ncontinue: settler in 32.84 s"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:59:26.319135+00:00'
+    time: 2162675.1822
+- description:
+    time: 2162675.0208
+    value: 'settler''s check-in 134: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2162708.0208
+    wake: true
+    why: player_walks_behind_the_rope ended
+settler_check_in_135:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 32.8386
+    start_time: 2162675.1822
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I pull the rope down to the ground and hold it there under one shoe,
+      mallet up.\n\"Peg, please, right at my toe!\"\nWhen the player holds it I knock
+      it in and tie the rope off tight. Then I go to the nearest corner of Dolris''s
+      front wall and measure from it to the rope, heel to toe, counting aloud, and
+      after that do the same at the front corner of the player''s home."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:59:44.177788+00:00'
+    time: 2162708.0208
+- description:
+    time: 2162678.4451
+    value: 'settler''s check-in 135: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162678.4451
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -16901,6 +17028,22 @@ settler_thinks_of_names:
 - event_state:
     time: 40.772
     value: complete
+settler_tows_the_rope_east:
+- object:
+    type: event
+- event:
+    duration: 27.0
+    start_time: 2162679.0
+- event_state:
+    time: 2162679.0
+    value: complete
+- involved_entity: hemp_rope
+- description:
+    time: 2162679.0
+    value: The settler loops the free end of the rope over their shoulder like a tow-horse
+      and leans into it, walking east along the front of their own home and past the
+      player's double doors to Dolris's home, where it runs out. They pull it taut
+      and look back along it at every front wall.
 settler_unties_the_rope:
 - object:
     type: event
@@ -17383,10 +17526,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2162643.381
-    value: '{"through": 1044, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -17405,6 +17544,7 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
+- world_clock: 2162675.1822
 - world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
@@ -17431,14 +17571,21 @@ simulation_clock:
 - world_clock: 2162603.4443
 - world_clock: 2162293.7471000003
 - world_clock: 2162301.8027
+- world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
 - world_clock: 2162557.1723
 - world_clock: 2162265.9820999997
+- world_clock: 2162708.0208
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2162466.9277
 - world_clock: 2162304.4730999996
+- world_clock: 2162675.0208
 - world_clock: 2162324.509
+- turn_state:
+    time: 2162708.0208
+    value: '{"through": 1055, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

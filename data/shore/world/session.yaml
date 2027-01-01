@@ -6791,6 +6791,16 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- position:
+    time: 2163628.0
+    x: -3.4
+    y: -22.6
+    z: 1.1
+- velocity:
+    time: 2163628.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -6799,11 +6809,6 @@ player:
       Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
-- position:
-    time: 2163472.8
-    x: 0.0
-    y: -20.4
-    z: 1.1
 - speech:
     duration: 3.1111
     heard_by: settler world_soul
@@ -6818,11 +6823,6 @@ player:
     text: Hi, Montague. Nice to meet you again.
     thread: main
     type: chat
-- velocity:
-    time: 2163472.8
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 3.3333
     heard_by: settler world_soul
@@ -9448,6 +9448,9 @@ player_check_in_88:
 - event:
     duration: 0.227
     start_time: 2163556.0556
+- event_state:
+    time: 2163556.2826
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9455,12 +9458,13 @@ player_check_in_88:
     time: 2163556.2826
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player steps out of the ring and goes round to the west of it, off
+      the path.
 - description:
     time: 2163539.6784
     value: 'player''s check-in 88: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163539.6784
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9711,6 +9715,22 @@ player_kisses_the_hand:
 - event_state:
     time: 69.4603
     value: complete
+player_leaves_the_ring_again:
+- object:
+    type: event
+- event:
+    duration: 7.0
+    start_time: 2163622.0
+- event_state:
+    time: 2163622.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163622.0
+    value: As Anhes asked, the player steps out of the ring by its opening and goes
+      round to the west of it, off the path, well clear of the stones and of the line
+      along which Instes's doorway will come. Anhes waits for the settler, who still
+      stands close by the ring's opening on the path, to be clear of it too.
 player_looks_around_the_room:
 - event_state:
     time: 2162275.9821
@@ -14737,6 +14757,32 @@ settler_check_in_164:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_165:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2062
+    start_time: 2163556.2826
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I glance up as the player walks off westward, follow them a moment
+      with my eyes, and stay by the stones with my ear toward the thread, waiting
+      for Anhes''s answer. I pick the mallet up again in case it''s pegs."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:10:13.077202+00:00'
+    time: 2163556.4888
+- description:
+    time: 2163556.2826
+    value: 'settler''s check-in 165: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163556.2826
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_leaves_the_ring_again ended
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -20752,8 +20798,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163556.2826
-    value: '{"through": 1239, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
+    time: 2163556.4888
+    value: '{"through": 1243, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
@@ -20784,13 +20830,14 @@ simulation_clock:
 - world_clock: 2163536.3394
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
+- world_clock: 2163556.4888
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -20823,15 +20870,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

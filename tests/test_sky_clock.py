@@ -9,10 +9,10 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "apps/cosmic_web"))
 import sky_clock as sc  # noqa: E402
 
 
-def test_ends_and_middle_of_visible_light():
+def test_shortest_light_takes_a_minute_and_cream_a_day():
     assert sc.period(sc.SHORTEST) == pytest.approx(60)
-    assert sc.period(sc.wavelength("#ffffff")) == pytest.approx(86400)
-    assert sc.period(sc.LONGEST) == pytest.approx(86400 * 1440)
+    assert sc.period(sc.wavelength(sc.COLORS["cream"])) == pytest.approx(86400)
+    assert sc.wavelength("#ffffff") == pytest.approx((sc.SHORTEST + sc.LONGEST) / 2)
 
 
 @pytest.mark.parametrize("color", sc.COLORS.values())
@@ -28,5 +28,5 @@ def test_spectrum_shows_its_color(color):
 def test_all_peak_together_then_part():
     assert all(now["brightness"] == pytest.approx(1) for now in sc.sky(sc.PEAK).values())
     half_a_day_on = sc.sky(sc.PEAK + 43200)
-    assert half_a_day_on["white"]["brightness"] == pytest.approx(sc.FAINTEST)
-    assert half_a_day_on["cream"]["brightness"] > .5
+    assert half_a_day_on["cream"]["brightness"] == pytest.approx(sc.FAINTEST)
+    assert half_a_day_on["white"]["brightness"] > .9

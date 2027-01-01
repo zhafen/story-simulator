@@ -1,7 +1,7 @@
 """How bright each of Allsides's coloured bands is at a world time.
 
-Every colour pulses at its own pace, set by its mean wavelength: a minute for the shortest light the eye sees, a day for white, in the
-middle, and as many times longer again for the longest. All of them peaked together when the player first came through the door.
+Every colour pulses at its own pace, set by its mean wavelength: a minute for the shortest light the eye sees, a day for cream, the
+colour around Shore, and longer still, on the same log scale, past it. All of them peaked together when the player first came through the door.
 
     python apps/cosmic_web/sky_clock.py 2163290
 """
@@ -12,8 +12,8 @@ import sys
 import numpy as np
 
 SHORTEST, LONGEST = 380.0, 750.0  # nm, the range of visible light
-WHITE = (SHORTEST + LONGEST) / 2  # white is every wavelength alike, so its mean is the middle
-SHORTEST_PERIOD, WHITE_PERIOD = 60.0, 86400.0  # seconds
+SHORTEST_PERIOD, DAY = 60.0, 86400.0  # seconds
+DAY_COLOR = "cream"  # the colour that takes a day
 PEAK = 0.0  # world time (s) when all colours peaked together
 FAINTEST = 0.01  # of full brightness, so that the colours still show
 COLORS = {"ice": "#a4dddb", "leaf": "#d0da91", "cream": "#e7d5b3", "yellow": "#e8c170", "apricot": "#da863e", "pink": "#df84a5",
@@ -53,6 +53,7 @@ def spectrum(color: str):
     return nm, light
 
 
+@functools.lru_cache
 def wavelength(color: str) -> float:
     """Mean wavelength (nm) of a colour's light."""
     nm, light = spectrum(color)
@@ -61,7 +62,7 @@ def wavelength(color: str) -> float:
 
 def period(nm: float) -> float:
     """Seconds from one peak to the next for light of this wavelength: even steps of wavelength multiply it alike."""
-    return WHITE_PERIOD * (WHITE_PERIOD / SHORTEST_PERIOD) ** ((nm - WHITE) / (WHITE - SHORTEST))
+    return SHORTEST_PERIOD * (DAY / SHORTEST_PERIOD) ** ((nm - SHORTEST) / (wavelength(COLORS[DAY_COLOR]) - SHORTEST))
 
 
 def sky(time: float) -> dict:

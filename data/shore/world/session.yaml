@@ -37,6 +37,14 @@ agenda_paper:
 anhes:
 - object:
     type: god
+- speech:
+    duration: 8.2222
+    start_time: 2266930.5
+    text: Peach Tea. Montague. All four of us, as promised, and the bread's still
+      warm. I've only ever known this place by a thread. It's lovelier to stand in
+      it.
+    thread: main
+    type: chat
 - description:
     time: 2266890.0
     value: Anhes, a god (an AI persona) residing at Relere, searching for the meaning
@@ -804,6 +812,21 @@ anhes_has_answered_79128:
     time: 79128.815
     value: complete
 - involved_entity: settler
+anhes_offers_the_bread:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2266929.5
+- event_state:
+    time: 2266929.5
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2266929.5
+    value: Coming round the corner Anhes stops for one breath and looks down the whole
+      row of fronts. At the doors he bows his head to the player and the settler and
+      holds out the loaves in both hands. Owzek, Dolris and Instes stand behind him.
 anhes_place:
 - object:
     type: building site
@@ -1750,6 +1773,26 @@ dark_bread_slice:
     distance: 0.5
     equipped_to: settler
     time: 90.1
+dark_loaves:
+- object:
+    type: food
+- description:
+    time: 2266929.0
+    value: 'Two round dark loaves, still warm, wrapped in a plain linen cloth: the
+      bread Anhes promised to bring to the dinner. Mass estimated.'
+- position:
+    time: 2266929.5
+    x: 36.0
+    y: -8.25
+    z: 1.1
+- dimensions:
+    time: 2266929.0
+    x: 0.45
+    y: 0.25
+    z: 0.12
+- mass:
+    time: 2266693.8795
+    value: 1.6
 dark_shoes:
 - position:
     time: 2178000.0
@@ -8142,6 +8185,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 0.8889
+    start_time: 2266881.0
+    text: Yes, you look great.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     start_time: 2163537.0
     text: I agree, let's make every gap the same.
@@ -8277,6 +8326,11 @@ player:
     text: Hi, Anhes?
     thread: main
     type: chat
+- position:
+    time: 2266886.0
+    x: 36.5
+    y: -9.6
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -8295,6 +8349,11 @@ player:
     text: Lead on. I'll carry the pegs, and you tell me where you want them.
     thread: main
     type: chat
+- velocity:
+    time: 2266886.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: player
 - speech:
@@ -8377,11 +8436,6 @@ player:
       you want.
     thread: main
     type: chat
-- position:
-    time: 2266692.0
-    x: 36.4
-    y: -8.3
-    z: 1.1
 - speech:
     duration: 1.1111
     heard_by: settler world_soul
@@ -8397,11 +8451,6 @@ player:
       gods. And that's what those shrines are for.
     thread: main
     type: chat
-- velocity:
-    time: 2266692.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 18.2222
     heard_by: settler world_soul
@@ -9001,6 +9050,9 @@ player_check_in_107:
 - event:
     duration: 0.178
     start_time: 2266693.7015
+- event_state:
+    time: 2266693.8795
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9008,12 +9060,13 @@ player_check_in_107:
     time: 2266693.8795
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player smiles and tells the settler they look great; then the gods
+      reach the doors, and Anhes greets them both with the bread.
 - description:
     time: 2266693.7015
     value: 'player''s check-in 107: player takes in the surroundings and may act.'
-- event_state:
-    time: 2266693.7015
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -12049,6 +12102,19 @@ player_sits_in_the_ring:
     value: complete
 - involved_entity: player
 - involved_entity: settler
+player_smiles_at_the_settler:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2266880.5
+- event_state:
+    time: 2266880.5
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2266880.5
+    value: The player smiles at the settler.
 player_steps_out_of_the_ring:
 - object:
     type: event
@@ -12146,6 +12212,19 @@ player_takes_the_pencil_and_paper:
     time: 2264502.5
     value: The player lets go of the link and picks up the pencil and the ten sheets
       of paper from the foot of the post. The brass weight stays there.
+player_takes_the_right_side:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2266884.0
+- event_state:
+    time: 2266884.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2266884.0
+    value: The player takes their place on the right side of the threshold.
 player_thanks_with_eyes_closed:
 - object:
     type: event
@@ -13199,12 +13278,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.6667
-    start_time: 2163481.8
-    text: Bravo, Anhes! Bravissimo! Twenty days of hauling, and you do it in the air!
-    thread: main
-    type: chat
-- speech:
     duration: 2.4444
     start_time: 2163402.9
     text: They're walking! Peach Tea, the houses are walking!
@@ -13243,16 +13316,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -13262,12 +13335,11 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
+    duration: 4.6667
+    start_time: 2163481.8
+    text: Bravo, Anhes! Bravissimo! Twenty days of hauling, and you do it in the air!
     thread: main
-    type: shout
+    type: chat
 - speech:
     duration: 8.6667
     start_time: 2162634.5
@@ -13276,6 +13348,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -17871,11 +17950,40 @@ settler_check_in_187:
 - event:
     duration: 0.1903
     start_time: 2266693.7015
+- event_state:
+    time: 2266693.8918
+    value: interrupted
 - object:
     type: event
 - description:
     time: 2266693.8795
     value: 'settler''s check-in 187: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes came into sight; dolris came into sight; instes came into sight; owzek
+      came into sight
+settler_check_in_188:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1903
+    start_time: 2266693.7015
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I hold my breath, and both hands come up in front of my chest, fingers
+      spread, before I remember them and tuck them behind my back. I sink into one
+      long bow, as low as the tailcoat allows, and come up looking from face to face
+      to face to face.\n\"You have faces! Oh, you''re all so welcome. I''m Montague.
+      You know that. Forgive me, I''ve only ever talked to a thread.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:08:02.619011+00:00'
+    time: 2266693.8918
+- description:
+    time: 2266693.8795
+    value: 'settler''s check-in 188: settler takes in the surroundings and may act.'
 - event_state:
     time: 2266693.8795
     value: planned
@@ -17883,7 +17991,8 @@ settler_check_in_187:
 - check_in_attention:
     wake: true
     why: anhes came into sight; dolris came into sight; instes came into sight; owzek
-      came into sight
+      came into sight; player_smiles_at_the_settler ended; player_takes_the_right_side
+      ended
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -24232,10 +24341,15 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2266693.8795
-    value: '{"through": 1417, "queue": [{"timestamp": "2266875.6667", "tag": "speech.chat.settler",
+    time: 2266693.8918
+    value: '{"through": 1421, "queue": [{"timestamp": "2266875.6667", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2266881.8889", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2266938.7222", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
       "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
@@ -24259,11 +24373,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2162445.5001000003
@@ -24288,8 +24402,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -24339,8 +24453,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -24349,8 +24463,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -24375,6 +24489,7 @@ simulation_clock:
 - world_clock: 2163280.7320000003
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
+- world_clock: 2266693.8918
 - world_clock: 2163853.7706
 - world_clock: 2163693.0855
 - world_clock: 2162258.1821000003

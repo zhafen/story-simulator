@@ -6889,9 +6889,9 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2163926.0
-    x: 6.1
-    y: -12.2
+    time: 2163951.0
+    x: 18.3
+    y: -15.6
     z: 1.1
 - speech:
     duration: 1.1111
@@ -6920,7 +6920,7 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163926.0
+    time: 2163951.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -10300,8 +10300,16 @@ player_offers_a_hand:
     time: 6.229900000000001
     value: interrupted
 player_offers_a_hand_for_the_day:
+- event:
+    duration: 4.0
+    start_time: 2163934.0
 - object:
     type: event
+- description:
+    time: 2163934.0
+    value: 'The player picks up the sack of shavings and lets the settler know that
+      they are theirs to send about: they will help clear up, rest, and lend a hand
+      with whatever the settler wants done for the dinner, until the gods come.'
 - event:
     duration: 5.0
     start_time: 2163927.0
@@ -10309,11 +10317,6 @@ player_offers_a_hand_for_the_day:
     time: 2163927.0
     value: complete
 - involved_entity: settler
-- description:
-    time: 2163927.0
-    value: 'The player picks up the water jug and lets the settler know that they
-      are theirs to send about: they will help clear up, rest, and lend a hand with
-      whatever the settler wants done for the dinner, until the gods come.'
 player_points_out_the_trousers:
 - object:
     type: event
@@ -11393,6 +11396,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 6.2222
+    start_time: 2163926.8
+    text: You never saw these. Shall we put it all in my house? It's the nearest,
+      and it's got nothing in it but a blanket.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     start_time: 2162614.5
     text: Five metres back for Anhes. And Instes is hiding behind the line, two and
@@ -11532,16 +11542,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -11557,13 +11567,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -11571,6 +11574,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -11637,11 +11647,6 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
-- position:
-    time: 2163924.0
-    x: 5.0
-    y: -12.2
-    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -11670,6 +11675,11 @@ settler:
     pronouns: they/them
     time: 0.0
     value: nonbinary
+- position:
+    time: 2163949.0
+    x: 19.0
+    y: -15.2
+    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -11684,13 +11694,13 @@ settler:
       table. But first, your house!
     thread: main
     type: chat
+- object:
+    type: person
 - velocity:
-    time: 2163924.0
+    time: 2163949.0
     x: 0.0
     y: 0.0
     z: 0.0
-- object:
-    type: person
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -15966,8 +15976,15 @@ settler_check_in_182:
 - event:
     duration: 0.1917
     start_time: 2163909.7499
+- event_state:
+    time: 2163909.9416
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler hides their old shoes, proposes their own house as the place
+      for everything, takes the jug and heads there.
 - pending_resolution:
     answers: '["I plant my hands on my hips and survey the litter on the ground: the
       jug, my old plain shoes, the sacks. I snatch up the shoes and hide them behind
@@ -15980,13 +15997,67 @@ settler_check_in_182:
 - description:
     time: 2163909.7499
     value: 'settler''s check-in 182: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163909.7499
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_offers_a_hand_for_the_day ended
+settler_check_in_183:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1516
+    start_time: 2163932.8
+- object:
+    type: event
+- pending_resolution:
+    answers: '["\"Then here''s the plan! Tidy today, sleep, sweep and lay your table
+      tomorrow, and be beautiful by six. You take whatever''s light, I''ll take whatever
+      bites.\"\n\nThis afternoon I clear the shore.\n- Into my own house, along the
+      back wall by the open doorway: both ladders flat on the ground, the spade, saw,
+      auger and plane side by side on them, the mallet last, the peg sacks, the sack
+      of sawdust and the sack of shavings. I ask the player to carry the plain things:
+      the pegs, the sacks, the shoes. The ladders we carry between us, one at each
+      end.\n- The plain dark shoes go under my folded blanket, out of sight. The striped
+      trousers I shake out, brush with my palms and hang on the peg with the tailcoat.\n-
+      The oak ends we stack neatly against the back of my house.\n- I coil the long
+      rope over my elbow and hang it on a post inside. Then the player and I walk
+      the lines and pull up every marker peg, and I tread each hole flat with my heel.\n-
+      The jug, cup, bowl, board and supper tray we rinse at the sea''s edge, dry on
+      a clean shirt tail and carry to the player''s home.\n\nWhen the cream is low
+      we eat a little from the board, and I give the player my blanket and pillow
+      for their own house and sleep on the sack of shavings in mine, until we''re
+      both rested.\n\nIn the morning we let ourselves be slow. Then I sweep the player''s
+      floor with a bundle of split ends, wipe the long table and pull it out into
+      the middle of the room, facing the open doors and the sea, with a bench on each
+      side: six places. I ask the player to do the laying, since it''s their table.
+      Supper is cold and simple, from what is left in my food chest and on the board,
+      cut small and set out handsomely on the supper tray in the middle, with the
+      jug filled fresh, and the best of it kept for the guests. The curliest shavings
+      go down the middle of the table for flowers. If there isn''t enough for six,
+      I say so to Anhes at his ring by noon and don''t pretend.\n\nIn the afternoon
+      I wash, hair and all, tie it back with the black ribbon, take the linen off
+      my palms, and put on everything: the white shirt, the striped trousers, the
+      cream waistcoat, the bow tie, the gold-linked cuffs, the gleaming shoes, and
+      last the midnight-blue tailcoat. I offer the player a brushed collar and my
+      arm.\n\nWhen the cream light begins to fade I throw open the player''s double
+      doors and both shutters, and stand on the threshold, to the left of the doorway,
+      heels together, one hand behind my back, leaving the right side for the player,
+      whose house it is. I look along the street and wait."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:36:59.338954+00:00'
+    time: 2163932.9516
+- description:
+    time: 2163932.8
+    value: 'settler''s check-in 183: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163932.8
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2163933.8
+    wake: true
+    why: settler_hears_the_offer ended
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -19860,14 +19931,25 @@ settler_hears_about_the_centres:
       things up.'
 - involved_entity: settler
 settler_hears_the_offer:
+- event:
+    duration: 0.3
+    start_time: 2163949.5
+- event_state:
+    time: 2163949.8
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:36:30.480265+00:00'
+    time: 2163932.8
 - event:
     duration: 0.3
     start_time: 2163932.5
-- event_state:
-    time: 2163927.0
-    value: planned
+- outcome:
+    progress: complete
+    value: Heard.
 - involved_entity: settler
 - description:
     time: 2163927.0
@@ -21470,6 +21552,23 @@ settler_starts_and_scrambles_up:
 - event_state:
     time: 2162174.3021
     value: complete
+settler_starts_the_clearing_up:
+- object:
+    type: event
+- event:
+    duration: 20.0
+    start_time: 2163926.3
+- event_state:
+    time: 2163926.3
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163926.3
+    value: The settler plants their hands on their hips and surveys the litter on
+      the ground. They snatch up their old plain shoes and hide them behind their
+      back. Having spoken, they hook the jug's handle over two fingers, tuck the shoes
+      under their arm and head east for their own door. The player comes along with
+      a sack.
 settler_steps_aside:
 - object:
     type: event
@@ -22220,9 +22319,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163909.9416
-    value: '{"through": 1354, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 2163932.9516
+    value: '{"through": 1360, "queue": [{"timestamp": "2163933.0222", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -22273,7 +22373,9 @@ simulation_clock:
 - world_clock: 2162255.7651
 - world_clock: 2163571.1911
 - world_clock: 2163850.6233
+- world_clock: 2163932.9516
 - world_clock: 2162224.5442
+- world_clock: 2163932.8
 - world_clock: 2162275.9821
 - world_clock: 2162370.0143999998
 - world_clock: 2162812.9123

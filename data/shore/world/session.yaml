@@ -8301,6 +8301,28 @@ player_check_in_72:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_73:
+- event:
+    duration: 0.2328
+    start_time: 2163298.9542
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:40:45.239095+00:00'
+    time: 2163299.187
+- object:
+    type: event
+- description:
+    time: 2163280.7320000003
+    value: 'player''s check-in 73: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163280.7320000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -9532,6 +9554,13 @@ settler:
     type: chat
 - speech:
     duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
     start_time: 2162832.5
     text: Dolris! You're right, of course it does. Hold on, we start again at her
       east corner. Bring the pegs!
@@ -9570,6 +9599,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -9578,24 +9614,20 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
+    duration: 18.2222
+    start_time: 2163280.732
+    text: Middle of the morning, about nine. No clock, no sun! See those bands of
+      glowing ground up there? The whole sky swells and fades together, once a day.
+      Brightest at noon, and at midnight only a faint coloured glow, and that's bedtime.
+      It's brighter now than at breakfast and still swelling, so noon's yet to come.
+      Twenty-five days I've lived by it.
     thread: main
-    type: shout
+    type: chat
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
     text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
       goes behind it, so it''s too near the water. Come and be shocked with me.'
-    thread: main
-    type: chat
-- speech:
-    duration: 4.8889
-    start_time: 2162542.0
-    text: Look at that. My house was on the line all along! Pure genius. Or luck,
-      but let's say genius.
     thread: main
     type: chat
 - speech:
@@ -12614,8 +12646,15 @@ settler_check_in_145:
 - event:
     duration: 0.1764
     start_time: 2163280.5556
+- event_state:
+    time: 2163280.732
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -12630,9 +12669,6 @@ settler_check_in_145:
 - description:
     time: 2163215.2343
     value: 'settler''s check-in 145: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163215.2343
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -17141,6 +17177,21 @@ settler_plucks_at_a_sleeve:
 - description:
     time: 2162347.0
     value: The settler plucks at one shirt sleeve and brushes at the sawdust on it.
+settler_points_at_the_bands:
+- object:
+    type: event
+- event:
+    duration: 18.0
+    start_time: 2163280.732
+- event_state:
+    time: 2163280.732
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163280.732
+    value: The settler, sitting in the ring, tips their head right back, points straight
+      up and draws a finger along the glowing bands, then lowers the arm slowly and
+      looks at the player.
 settler_puts_on_the_trousers:
 - object:
     type: event
@@ -18483,8 +18534,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163280.7320000003
-    value: '{"through": 1096, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2163299.187
+    value: '{"through": 1099, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -18508,10 +18559,11 @@ simulation_clock:
 - world_clock: 2162293.1171999997
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
+- world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
@@ -19287,29 +19339,6 @@ world_soul:
       at you, and wait.'
     time: 150.6
 - narration:
-    text: 'You give a slight smile. “Not anywhere near as good as you are.”
-
-
-      Montague misses a step altogether, catches it with a little hop, and dances
-      on with their chin a good inch higher, saying nothing.
-
-
-      You go on for a few beats more. “What time is it, by the way, and when will
-      the pantheon be arriving?”
-
-
-      They slow you both to a stop facing the open doors, glance out at the light
-      on the sea, and give your hand a small bow before they let it go.
-
-
-      “Still morning! I''d only just got to the ring when you turned up. As for the
-      gods, I couldn''t tell you the hour. Anhes would know, we''ve only to ask at
-      the thread. Oh, and I''m in shirt sleeves!”
-
-
-      They pluck at one sleeve and brush at the sawdust on it.'
-    time: 2162334.9607
-- narration:
     text: '“I like your suggestion, Montague. Let''s go ahead and make sure we do
       that. Maybe when the gods come over for dinner. Maybe beforehand. I don''t know.
       What''s your preference?”
@@ -19324,22 +19353,6 @@ world_soul:
 
       They stand at the double doors, which are still shut.'
     time: 2162248.8688
-- narration:
-    text: '“Have you thought about how you want to arrange all the houses alongside
-      the shrines?”
-
-
-      Still walking, Montague sweeps an arm slowly along the shore, from the westernmost
-      roof to the easternmost, then turns the hand over toward the shrines behind
-      you. “Only as far as one long row, every door to the sea, like guests lined
-      up for a dance! The shrines I built around and never moved. But I''d love a
-      path from them to every door. Would you have it otherwise?”
-
-
-      By then you''ve reached your own house, and the two of you stop in front of
-      its wide double doors, which are shut. Montague''s eyes stay on you, waiting
-      for your answer.'
-    time: 2162229.176
 - narration:
     text: '“All right, let''s head in,” you say, and walk up to the doors.
 
@@ -19457,6 +19470,100 @@ world_soul:
       them.'
     time: 2162572.0
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
+    text: 'You take the end of the rope and walk it east, keeping the same distance
+      from the water.
+
+
+      Behind you, Montague lies down flat on their stomach behind the peg and shuts
+      one eye, sighting along the rope against the straight edge of the sea.
+
+
+      You pass the front of Instes''s house, set well back from the line on your right,
+      and then Anhes''s round place, well forward of it on your left. At Anhes''s
+      ring you go round, lifting the rope over the stones. Then it''s open ground,
+      until the rope pulls tight in your hand.
+
+
+      It has run out right at the near front corner of Montague''s own house. The
+      house stands on the line already.'
+    time: 2162498.9277
+- narration:
+    text: 'You give a slight smile. “Not anywhere near as good as you are.”
+
+
+      Montague misses a step altogether, catches it with a little hop, and dances
+      on with their chin a good inch higher, saying nothing.
+
+
+      You go on for a few beats more. “What time is it, by the way, and when will
+      the pantheon be arriving?”
+
+
+      They slow you both to a stop facing the open doors, glance out at the light
+      on the sea, and give your hand a small bow before they let it go.
+
+
+      “Still morning! I''d only just got to the ring when you turned up. As for the
+      gods, I couldn''t tell you the hour. Anhes would know, we''ve only to ask at
+      the thread. Oh, and I''m in shirt sleeves!”
+
+
+      They pluck at one sleeve and brush at the sawdust on it.'
+    time: 2162334.9607
+- narration:
+    text: '“Have you thought about how you want to arrange all the houses alongside
+      the shrines?”
+
+
+      Still walking, Montague sweeps an arm slowly along the shore, from the westernmost
+      roof to the easternmost, then turns the hand over toward the shrines behind
+      you. “Only as far as one long row, every door to the sea, like guests lined
+      up for a dance! The shrines I built around and never moved. But I''d love a
+      path from them to every door. Would you have it otherwise?”
+
+
+      By then you''ve reached your own house, and the two of you stop in front of
+      its wide double doors, which are shut. Montague''s eyes stay on you, waiting
+      for your answer.'
+    time: 2162229.176
+- narration:
+    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
+      have any idea? How do you even tell time here? You''ve been here for a number
+      of days. What can you see?”
+
+
+      Montague tips their head right back and points straight up.
+
+
+      You look too. There is no sun. The sky is black, with land hanging in it on
+      all sides, and across that land run bands of glowing ground. The near ones are
+      cream. Far off they are other colours, pink and sky blue and leaf green. They
+      are all growing brighter together, so slowly that you have to take it on trust.
+
+
+      Montague draws a finger along them. “Middle of the morning, about nine. No clock,
+      no sun! See those bands of glowing ground up there? The whole sky swells and
+      fades together, once a day. Brightest at noon, and at midnight only a faint
+      coloured glow, and that''s bedtime. It''s brighter now than at breakfast and
+      still swelling, so noon''s yet to come. Twenty-five days I''ve lived by it.”
+
+
+      They lower their arm slowly and look at you.'
+    time: 2163280.7
+- narration:
     text: 'You step in after Montague and follow their lead, hand in hand, with a
       polite full step of floor between you.
 
@@ -19496,11 +19603,6 @@ world_soul:
       house, beckoning you along with one arm.'
     time: 2162388.0
 - narration:
-    text: You hurry after Montague at a little trot. A few strides and you're level
-      with them, and you fall into the same easy walk, side by side, the sea on your
-      left.
-    time: 2162198.052
-- narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 
 
@@ -19516,18 +19618,63 @@ world_soul:
       “A dance, then? The floor''s never had one with two people in it.”'
     time: 2162298.2471
 - narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
+    text: You hurry after Montague at a little trot. A few strides and you're level
+      with them, and you fall into the same easy walk, side by side, the sea on your
+      left.
+    time: 2162198.052
+- narration:
+    revision: 1.0
+    text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
+      I''ll carry the pegs, and you tell me where you want them.”
 
 
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
+      At Anhes''s round place they pace from the side nearest the water back to the
+      rope, heel to toe, counting on their fingers. You hold the peg, they knock it
+      in. At Instes''s, the same again. “Five metres back for Anhes. And Instes is
+      hiding behind the line, two and a half! She comes forward.”
 
 
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
+      Then they loop the rope over one shoulder like a tow-horse and lean into it,
+      past their own house and yours, all the way to Dolris''s. Her front wall is
+      a metre too near the water. Yours stands right on the line.
+
+
+      “That''s all the homes, then. So now the path and the shrines, round the back.
+      How wide, and how far behind?”
+
+
+      Montague holds both arms out and takes one big step to the side. “Three metres
+      wide, so two can stroll arm in arm and a third can carry the cake.”
+
+
+      They''ve pegged the east end of it behind your house and started west when you
+      call after them. “Wait, what about Dolris? If her shrine goes behind her house,
+      the path has to reach over there too.”
+
+
+      They stop dead and slap their forehead with a linen palm. “Dolris! You''re right,
+      of course it does. Hold on, we start again at her east corner. Bring the pegs!”
+
+
+      So you start again. Three lengths of rope later, two long straight rows of pegs
+      run behind all six houses, from Dolris''s to Owzek''s. Montague sits down on
+      their heels, looks back along them and blows them a kiss. “A whole street! Now
+      the shrines. Each one behind its own god''s house, one step off the path.”
+
+
+      Four more pegs, and the last one gets an extra tap for luck. Montague beams
+      and holds a hand out to you, low and flat, palm up, for a low five. You give
+      it a good slap.
+
+
+      “Every last one marked! Anhes''s back five, Instes''s forward two and a half,
+      Dolris''s back one, and four shrines across the path. Come, let''s tell Anhes.”
+
+
+      They walk you back down the middle of the new path, chin high as in a procession,
+      step into Anhes''s ring and sit down by the gold thread. You stop at the open
+      side of it. Nobody has tied a knot yet.'
+    time: 2163270.0
 - narration:
     text: 'You follow Montague out and along the shore. They duck in at their own
       door, and come out again empty-handed: the pegs are still by Anhes''s ring,
@@ -19607,24 +19754,6 @@ world_soul:
       before I had so much as a name. I wanted you to have somewhere to come back
       to.”'
     time: 2162283.1147
-- narration:
-    text: 'You take the end of the rope and walk it east, keeping the same distance
-      from the water.
-
-
-      Behind you, Montague lies down flat on their stomach behind the peg and shuts
-      one eye, sighting along the rope against the straight edge of the sea.
-
-
-      You pass the front of Instes''s house, set well back from the line on your right,
-      and then Anhes''s round place, well forward of it on your left. At Anhes''s
-      ring you go round, lifting the rope over the stones. Then it''s open ground,
-      until the rope pulls tight in your hand.
-
-
-      It has run out right at the near front corner of Montague''s own house. The
-      house stands on the line already.'
-    time: 2162498.9277
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

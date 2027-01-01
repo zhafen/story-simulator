@@ -6336,18 +6336,18 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 9.3333
-    start_time: 2163493.0
-    text: Montague, what do you think? I think everything seems to be in line now,
-      but I'd say that the spacing between the houses is maybe not quite what we want.
-      What do you think?
-    thread: main
-    type: chat
-- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
       the shrines?
+    thread: main
+    type: chat
+- speech:
+    duration: 9.3333
+    start_time: 2163508.0
+    text: Montague, what do you think? I think everything seems to be in line now,
+      but I'd say that the spacing between the houses is maybe not quite what we want.
+      What do you think?
     thread: main
     type: chat
 - speech:
@@ -8974,6 +8974,9 @@ player_check_in_84:
 - event:
     duration: 0.1792
     start_time: 2163486.4666999998
+- event_state:
+    time: 2163486.6459
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8981,11 +8984,58 @@ player_check_in_84:
     time: 2163486.6459
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits for the settler's answer.
 - description:
     time: 2163481.5228
     value: 'player''s check-in 84: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_85:
+- event:
+    duration: 0.219
+    start_time: 2163492.0556
 - event_state:
-    time: 2163481.5228
+    time: 2163492.2746
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:49:21.483947+00:00'
+    time: 2163492.2746
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player waits for the settler's answer.
+- description:
+    time: 2163486.6459
+    value: 'player''s check-in 85: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_86:
+- event:
+    duration: 0.2435
+    start_time: 2163504.5
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:50:27.641439+00:00'
+    time: 2163504.7435
+- object:
+    type: event
+- description:
+    time: 2163502.5794
+    value: 'player''s check-in 86: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163502.5794
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -10356,6 +10406,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.0
+    start_time: 2163492.5
+    text: Six roofs in a row, Anhes, and the sea shining through every gap. Yours
+      is the round one, like a button on a good coat. And behind us four shrines,
+      each looking its own house in the eye. It looks like a place people live.
+    thread: main
+    type: chat
+- speech:
     duration: 23.1111
     start_time: 2163355.252
     text: 'It''s all pegged! Every front wall on one line, level with Owzek''s, and
@@ -10424,16 +10482,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -10449,13 +10507,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -10463,6 +10514,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -14084,6 +14142,70 @@ settler_check_in_160:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_161:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2494
+    start_time: 2163492.0556
+- event_state:
+    time: 2163492.305
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler tells Anhes what the row looks like.
+- pending_resolution:
+    answers: '["I press a hand to my heart, then turn to the houses and look for him,
+      drawing a slow line through the air with one finger from the westernmost roof
+      to the easternmost.\n\"Six roofs in a row, Anhes, and the sea shining through
+      every gap. Yours is the round one, like a button on a good coat. And behind
+      us four shrines, each looking its own house in the eye. It looks like a place
+      people live.\"\nI dab at one eye with the end of the linen."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:49:39.670859+00:00'
+    time: 2163492.305
+- description:
+    time: 2163492.2746
+    value: 'settler''s check-in 161: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+settler_check_in_162:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2461
+    start_time: 2163502.3333
+- outcome:
+    progress: complete
+    value: 'World 2163502.5794 s: settler only waits, in their own words: I finish
+      speaking, then stand quietly outside the stones with my hands clasped behind
+      my back, rocking on my heels, looking from the houses to the player and back.'
+- event_state:
+    time: 2163502.5794
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I finish speaking, then stand quietly outside the stones with my hands
+      clasped behind my back, rocking on my heels, looking from the houses to the
+      player and back."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:50:19.974828+00:00'
+    time: 2163502.5794
+- description:
+    time: 2163492.305
+    value: 'settler''s check-in 162: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -17299,6 +17421,22 @@ settler_draws_the_path:
     value: The settler claps their hands together once and walks the last step up
       to the player's double doors, drawing a winding line in the air ahead with one
       finger. The doors stay shut.
+settler_draws_the_row_for_anhes:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2163492.5
+- event_state:
+    time: 2163492.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163492.5
+    value: A hand on their heart, the settler turns to the houses and draws a slow
+      line through the air with one finger, from the westernmost roof to the easternmost,
+      telling Anhes what he can't see. Then they dab at one eye with the end of the
+      linen.
 settler_draws_two_lines_in_the_air:
 - object:
     type: event
@@ -20062,13 +20200,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163486.6459
-    value: '{"through": 1212, "queue": [{"timestamp": "2163492.0556", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163502.3333", "tag":
-      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
-      said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
+    time: 2163504.7435
+    value: '{"through": 1224, "queue": [{"timestamp": "2163517.3333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -20080,6 +20215,7 @@ simulation_clock:
 - world_clock: 2162831.7925
 - world_clock: 2162418.4001
 - world_clock: 2162276.2069
+- world_clock: 2163492.2746
 - world_clock: 2163355.2889
 - world_clock: 2162531.1695999997
 - world_clock: 2162885.6569
@@ -20105,6 +20241,7 @@ simulation_clock:
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
+- world_clock: 2163504.7435
 - world_clock: 2162255.7651
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
@@ -20158,12 +20295,14 @@ simulation_clock:
 - world_clock: 2163114.441
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
+- world_clock: 2163492.305
 - world_clock: 2162466.9277
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
+- world_clock: 2163502.5794
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545

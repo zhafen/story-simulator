@@ -8498,6 +8498,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 9.3333
+    start_time: 2163493.0
+    text: Montague, what do you think? I think everything seems to be in line now,
+      but I'd say that the spacing between the houses is maybe not quite what we want.
+      What do you think?
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
@@ -12646,6 +12654,9 @@ player_check_in_80:
 - event:
     duration: 0.2422
     start_time: 2163419.4444
+- event_state:
+    time: 2163405.7718999996
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12658,12 +12669,16 @@ player_check_in_80:
     time: 2163419.6866
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The player asks the settler what they think: all in line, but the spacing
+      between the houses is maybe not right.'
 - description:
     time: 2163405.7718999996
     value: 'player''s check-in 80: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163405.7718999996
-    value: planned
+    time: 2163419.6866
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -14838,16 +14853,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -14857,6 +14872,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -14864,13 +14886,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -22753,16 +22768,16 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
-- outcome:
-    progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon.'
 - outcome:
     progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon, and every night lit differently by the far colours.'
+- outcome:
+    progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -23274,11 +23289,22 @@ settler_check_in_157:
     wake: true
     why: player_pulls_the_knot ended
 settler_check_in_158:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2462
     start_time: 2163419.4444
 - object:
     type: event
+- pending_resolution:
+    answers: '["I stay just where I am, my head tipped back and my hands clasped under
+      my chin, and follow the shrines down with my eyes until each one stands at its
+      peg. Then I clap without a sound, fingertips only, and wait for Anhes''s word,
+      saying nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:47:17.592476+00:00'
+    time: 2163419.6906
 - description:
     time: 2163419.6866
     value: 'settler''s check-in 158: settler takes in the surroundings and may act.'
@@ -30614,6 +30640,7 @@ simulation_clock:
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
+- world_clock: 2163419.6906
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
@@ -30640,8 +30667,8 @@ simulation_clock:
 - world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -30675,8 +30702,8 @@ simulation_clock:
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2162874.9925
@@ -31389,6 +31416,11 @@ simulation_clock:
     value: '{"through": 884, "queue": [{"timestamp": "2162229.176", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162224.5442
+    value: '{"through": 886, "queue": [{"timestamp": "2162229.176", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -31625,11 +31657,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162224.5442
-    value: '{"through": 886, "queue": [{"timestamp": "2162229.176", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2162229.3527
     value: '{"through": 889, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -32118,6 +32145,20 @@ simulation_clock:
       \"settler said something\", \"reaches\": [\"player\"]}"}, {"timestamp": "2163492.0556",
       "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
       \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163419.6906
+    value: '{"through": 1196, "queue": [{"timestamp": "2163437.8889", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163478.5556", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"settler\"]}"}, {"timestamp": "2163481.3333",
+      "tag": "speech.chat.settler", "source": "settler", "description": "{\"why\":
+      \"settler said something\", \"reaches\": [\"player\"]}"}, {"timestamp": "2163492.0556",
+      "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp":
+      "2163502.3333", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"settler\"]}"}], "sight":
       {"player": ["settler"], "settler": ["player"]}}'
 sixth_timber:
 - dimensions:

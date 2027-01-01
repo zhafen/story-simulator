@@ -20657,6 +20657,16 @@ settler_check_in_145:
     is_checkpoint: false
     saved_at: '2027-01-01T01:40:19.893730+00:00'
     time: 2163280.7320000003
+- pending_resolution:
+    answers: '["I tip my head right back and point up at the near, cream bands, then
+      sweep my arm out toward the far colours.\n\"A little past noon. No sun, no clock,
+      only those! The cream ones light us: round once a day, brightest at noon, almost
+      nothing at midnight, and then I sleep. They''re just past their best now. The
+      far ones please themselves. Ice flares several times a day, white twice, and
+      apricot takes most of a week, the diva.\"\nI lower my arm and look at the player."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T02:58:27.242553+00:00'
+    time: 2163280.7320000003
 - description:
     time: 2163215.2343
     value: 'settler''s check-in 145: settler takes in the surroundings and may act.'
@@ -27351,6 +27361,17 @@ shore_sky:
       brightest at noon, half as bright at 6 and 18 o''clock, faintest at midnight,
       when the colours still show but light next to nothing. World time 0 is 08:00
       on the first day.'
+- description:
+    time: 0.0
+    value: 'The sky over Shore: black, with no sun, and land hanging in it on all
+      sides, crossed by glowing bands, and that glow is the only daylight. Each colour
+      swells and fades at its own pace, set by its wavelength. Cream, the colour of
+      all the bands near Shore, takes 24 hours from peak to peak and makes the day
+      here: noon is when cream is brightest, midnight when it is faintest and lights
+      next to nothing. Of the far bands, ice takes about 5 and a half hours, white
+      12, leaf 26, pink 35, yellow 62 and apricot 6 days. All of them peaked together
+      at world time 0, when the player first came through the door. apps/cosmic_web/sky_clock.py
+      gives every colour''s brightness at any world time.'
 silk_waistcoat:
 - description:
     time: 236.9387
@@ -27710,6 +27731,10 @@ simulation_clock:
     time: 144.92630000000003
     value: '{"through": 225, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 144.92630000000003
+    value: '{"through": 230, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -27783,10 +27808,6 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
-- turn_state:
-    time: 144.92630000000003
-    value: '{"through": 230, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 144.92630000000003
     value: '{"through": 233, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -28461,6 +28482,11 @@ simulation_clock:
     value: '{"through": 805, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162176.231
+    value: '{"through": 812, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -28697,11 +28723,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162176.231
-    value: '{"through": 812, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2162176.4080000003
     value: '{"through": 814, "queue": [{"timestamp": "2162187.9687", "tag": "speech.chat.settler",
@@ -29109,6 +29130,10 @@ simulation_clock:
     time: 2163299.187
     value: '{"through": 1099, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2163280.7320000003
+    value: '{"through": 1106, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -29479,6 +29504,29 @@ the_shrine_places_are_pegged:
       holds the peg and the settler knocks it in. They walk east along the far edge
       of the path and do the same behind Instes's home, behind the spot pegged for
       Anhes's, and behind Dolris's.
+the_sky_just_past_noon:
+- object:
+    type: event
+- event:
+    duration: 10.0
+    start_time: 2163271.0
+- event_state:
+    time: 2163271.0
+    value: complete
+- involved_entity: settler player
+- description:
+    time: 2163271.0
+    value: 'Overhead there is no sun, and there has never been one. The bands of glowing
+      ground that cross the hanging land are the only light, and each colour swells
+      and fades at its own pace. The near ones, cream, are as good as at their brightest,
+      only just past it. Far off, pink is nearly at its peak, apricot bright, ice
+      bright and still swelling, leaf middling, yellow low and white dim. The settler
+      has lived under them for twenty-five days. They know that cream goes round once
+      a day and lights the shore: brightest at noon, next to nothing at midnight,
+      when one sleeps. They have seen that the far colours keep other paces: ice flares
+      up several times a day, white twice, and apricot takes the better part of a
+      week. They have no clock, only that. By the cream it is a little past noon,
+      not yet one.'
 the_sky_this_morning:
 - object:
     type: event

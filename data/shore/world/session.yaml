@@ -8301,28 +8301,6 @@ player_check_in_72:
     wake: true
     why: settler said something
     woken_by_speech: true
-player_check_in_73:
-- event:
-    duration: 0.2328
-    start_time: 2163298.9542
-- pending_resolution:
-    answers: '[]'
-    is_checkpoint: false
-    saved_at: '2027-01-01T01:40:45.239095+00:00'
-    time: 2163299.187
-- object:
-    type: event
-- description:
-    time: 2163280.7320000003
-    value: 'player''s check-in 73: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163280.7320000003
-    value: planned
-- involved_entity: player
-- check_in_attention:
-    wake: true
-    why: settler said something
-    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -9611,16 +9589,6 @@ settler:
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
       rope at Owzek's and carry it past you, and we pull it on from the peg at my
       corner.
-    thread: main
-    type: chat
-- speech:
-    duration: 18.2222
-    start_time: 2163280.732
-    text: Middle of the morning, about nine. No clock, no sun! See those bands of
-      glowing ground up there? The whole sky swells and fades together, once a day.
-      Brightest at noon, and at midnight only a faint coloured glow, and that's bedtime.
-      It's brighter now than at breakfast and still swelling, so noon's yet to come.
-      Twenty-five days I've lived by it.
     thread: main
     type: chat
 - speech:
@@ -12646,29 +12614,24 @@ settler_check_in_145:
 - event:
     duration: 0.1764
     start_time: 2163280.5556
-- event_state:
-    time: 2163280.732
-    value: complete
 - object:
     type: event
-- outcome:
-    progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
-    answers: '["I tip my head right back and point straight up, then draw my finger
-      along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
-      sun! See those bands of glowing ground up there? The whole sky swells and fades
-      together, once a day. Brightest at noon, and at midnight only a faint coloured
-      glow, and that''s bedtime. It''s brighter now than at breakfast and still swelling,
-      so noon''s yet to come. Twenty-five days I''ve lived by it.\"\nI lower my arm
-      slowly and look at the player."]'
+    answers: '["I tip my head right back and point up at the near, cream bands, then
+      sweep my arm out toward the far colours.\n\"A little past noon. No sun, no clock,
+      only those! The cream ones light us: round once a day, brightest at noon, almost
+      nothing at midnight, and then I sleep. They''re just past their best now. The
+      far ones please themselves. Ice flares several times a day, white twice, and
+      apricot takes most of a week, the diva.\"\nI lower my arm and look at the player."]'
     is_checkpoint: false
-    saved_at: '2027-01-01T01:40:19.893730+00:00'
+    saved_at: '2027-01-01T02:58:27.242553+00:00'
     time: 2163280.7320000003
 - description:
     time: 2163215.2343
     value: 'settler''s check-in 145: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163215.2343
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -17177,21 +17140,6 @@ settler_plucks_at_a_sleeve:
 - description:
     time: 2162347.0
     value: The settler plucks at one shirt sleeve and brushes at the sawdust on it.
-settler_points_at_the_bands:
-- object:
-    type: event
-- event:
-    duration: 18.0
-    start_time: 2163280.732
-- event_state:
-    time: 2163280.732
-    value: complete
-- involved_entity: player
-- description:
-    time: 2163280.732
-    value: The settler, sitting in the ring, tips their head right back, points straight
-      up and draws a finger along the glowing bands, then lowers the arm slowly and
-      looks at the player.
 settler_puts_on_the_trousers:
 - object:
     type: event
@@ -18503,12 +18451,14 @@ shore_sky:
 - description:
     time: 0.0
     value: 'The sky over Shore: black, with no sun, and land hanging in it on all
-      sides, crossed by glowing bands. The near bands are cream; far off, each region''s
-      have a colour of their own, such as pink, sky blue or leaf green. All of them
-      pulse together, slowly, one swell and one fade a day, and that is the only daylight:
-      brightest at noon, half as bright at 6 and 18 o''clock, faintest at midnight,
-      when the colours still show but light next to nothing. World time 0 is 08:00
-      on the first day.'
+      sides, crossed by glowing bands, and that glow is the only daylight. Each colour
+      swells and fades at its own pace, set by its wavelength. Cream, the colour of
+      all the bands near Shore, takes 24 hours from peak to peak and makes the day
+      here: noon is when cream is brightest, midnight when it is faintest and lights
+      next to nothing. Of the far bands, ice takes about 5 and a half hours, white
+      12, leaf 26, pink 35, yellow 62 and apricot 6 days. All of them peaked together
+      at world time 0, when the player first came through the door. apps/cosmic_web/sky_clock.py
+      gives every colour''s brightness at any world time.'
 silk_waistcoat:
 - equipment:
     equipped_to: settler
@@ -18534,8 +18484,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163299.187
-    value: '{"through": 1099, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2163280.7320000003
+    value: '{"through": 1106, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -18559,7 +18509,6 @@ simulation_clock:
 - world_clock: 2162293.1171999997
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
-- world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2162675.1822
@@ -19058,7 +19007,7 @@ the_shrine_places_are_pegged:
       holds the peg and the settler knocks it in. They walk east along the far edge
       of the path and do the same behind Instes's home, behind the spot pegged for
       Anhes's, and behind Dolris's.
-the_sky_this_morning:
+the_sky_just_past_noon:
 - object:
     type: event
 - event:
@@ -19071,12 +19020,16 @@ the_sky_this_morning:
 - description:
     time: 2163271.0
     value: 'Overhead there is no sun, and there has never been one. The bands of glowing
-      ground that cross the hanging land, cream nearby and other colours far off,
-      are well on their way up: brighter than at breakfast, not yet at their brightest,
-      and still swelling. The settler has lived under them for twenty-five days and
-      knows how they go: the whole sky swells and fades together once a day, brightest
-      at noon, down to a faint coloured glow at midnight, when one sleeps. They have
-      no clock, only that. By it, this is about the middle of the morning, near nine.'
+      ground that cross the hanging land are the only light, and each colour swells
+      and fades at its own pace. The near ones, cream, are as good as at their brightest,
+      only just past it. Far off, pink is nearly at its peak, apricot bright, ice
+      bright and still swelling, leaf middling, yellow low and white dim. The settler
+      has lived under them for twenty-five days. They know that cream goes round once
+      a day and lights the shore: brightest at noon, next to nothing at midnight,
+      when one sleeps. They have seen that the far colours keep other paces: ice flares
+      up several times a day, white twice, and apricot takes the better part of a
+      week. They have no clock, only that. By the cream it is a little past noon,
+      not yet one.'
 third_boards:
 - object:
     type: timber
@@ -19540,30 +19493,6 @@ world_soul:
       for your answer.'
     time: 2162229.176
 - narration:
-    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
-      have any idea? How do you even tell time here? You''ve been here for a number
-      of days. What can you see?”
-
-
-      Montague tips their head right back and points straight up.
-
-
-      You look too. There is no sun. The sky is black, with land hanging in it on
-      all sides, and across that land run bands of glowing ground. The near ones are
-      cream. Far off they are other colours, pink and sky blue and leaf green. They
-      are all growing brighter together, so slowly that you have to take it on trust.
-
-
-      Montague draws a finger along them. “Middle of the morning, about nine. No clock,
-      no sun! See those bands of glowing ground up there? The whole sky swells and
-      fades together, once a day. Brightest at noon, and at midnight only a faint
-      coloured glow, and that''s bedtime. It''s brighter now than at breakfast and
-      still swelling, so noon''s yet to come. Twenty-five days I''ve lived by it.”
-
-
-      They lower their arm slowly and look at you.'
-    time: 2163280.7
-- narration:
     text: 'You step in after Montague and follow their lead, hand in hand, with a
       polite full step of floor between you.
 
@@ -19622,59 +19551,6 @@ world_soul:
       with them, and you fall into the same easy walk, side by side, the sea on your
       left.
     time: 2162198.052
-- narration:
-    revision: 1.0
-    text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
-      I''ll carry the pegs, and you tell me where you want them.”
-
-
-      At Anhes''s round place they pace from the side nearest the water back to the
-      rope, heel to toe, counting on their fingers. You hold the peg, they knock it
-      in. At Instes''s, the same again. “Five metres back for Anhes. And Instes is
-      hiding behind the line, two and a half! She comes forward.”
-
-
-      Then they loop the rope over one shoulder like a tow-horse and lean into it,
-      past their own house and yours, all the way to Dolris''s. Her front wall is
-      a metre too near the water. Yours stands right on the line.
-
-
-      “That''s all the homes, then. So now the path and the shrines, round the back.
-      How wide, and how far behind?”
-
-
-      Montague holds both arms out and takes one big step to the side. “Three metres
-      wide, so two can stroll arm in arm and a third can carry the cake.”
-
-
-      They''ve pegged the east end of it behind your house and started west when you
-      call after them. “Wait, what about Dolris? If her shrine goes behind her house,
-      the path has to reach over there too.”
-
-
-      They stop dead and slap their forehead with a linen palm. “Dolris! You''re right,
-      of course it does. Hold on, we start again at her east corner. Bring the pegs!”
-
-
-      So you start again. Three lengths of rope later, two long straight rows of pegs
-      run behind all six houses, from Dolris''s to Owzek''s. Montague sits down on
-      their heels, looks back along them and blows them a kiss. “A whole street! Now
-      the shrines. Each one behind its own god''s house, one step off the path.”
-
-
-      Four more pegs, and the last one gets an extra tap for luck. Montague beams
-      and holds a hand out to you, low and flat, palm up, for a low five. You give
-      it a good slap.
-
-
-      “Every last one marked! Anhes''s back five, Instes''s forward two and a half,
-      Dolris''s back one, and four shrines across the path. Come, let''s tell Anhes.”
-
-
-      They walk you back down the middle of the new path, chin high as in a procession,
-      step into Anhes''s ring and sit down by the gold thread. You stop at the open
-      side of it. Nobody has tied a knot yet.'
-    time: 2163270.0
 - narration:
     text: 'You follow Montague out and along the shore. They duck in at their own
       door, and come out again empty-handed: the pegs are still by Anhes''s ring,

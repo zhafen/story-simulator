@@ -515,13 +515,6 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    heard_by: owzek dolris instes world_soul
-    start_time: 2268001.2
-    text: The cream's fading. Take hold, and we'll go down together.
-    thread: main
-    type: chat
-- speech:
     duration: 12.4444
     heard_by: owzek dolris instes world_soul
     start_time: 2164528.9
@@ -573,6 +566,13 @@ anhes:
       yours back a little, a metre or so each, level with mine. And dinner's tomorrow,
       when the cream light fades. There's no sun down there to set, Montague tells
       me.
+    thread: main
+    type: chat
+- speech:
+    duration: 0.8889
+    heard_by: owzek dolris instes world_soul
+    start_time: 2268001.2
+    text: The cream's fading.
     thread: main
     type: chat
 - speech:
@@ -9253,12 +9253,11 @@ anhes_check_in_277:
 - event_state:
     time: 2268000.72
     value: complete
-- object:
-    type: event
 - outcome:
     progress: complete
-    value: All four gods take hold of the gold thread and go down along it together
-      to Shore, for the dinner.
+    value: All four gods go through Instes's door to Shore together, for the dinner.
+- object:
+    type: event
 - pending_resolution:
     answers: '["I stand up from the table in my violet-indigo robe, the gold cord
       freshly knotted, feet bare. Under my left arm is the bread I promised: two round
@@ -13350,6 +13349,13 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
+    duration: 2.8
+    heard_by: anhes world_soul
+    start_time: 2164953.9
+    text: Thank you so much, Anhes. This is much better.
+    thread: main
+    type: chat
+- speech:
     duration: 1.1
     heard_by: anhes world_soul
     start_time: 2164436.4
@@ -13394,13 +13400,6 @@ anhes_ring_below:
       great hole where the ring used to be, like a missing tooth. I'd make every gap
       the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
       evenly between, and each shrine goes along with its house.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8
-    heard_by: anhes world_soul
-    start_time: 2164953.9
-    text: Thank you so much, Anhes. This is much better.
     thread: main
     type: chat
 - speech:
@@ -25312,6 +25311,12 @@ gods_choose_their_portions:
 
       '
 gods_go_down_to_the_dinner:
+- description:
+    time: 2268006.5
+    value: Anhes stands up from the table in his violet-indigo robe, two warm loaves
+      in a linen cloth under his left arm. Instes's door stands beside the table.
+      The four gods open it and go through one after another, and come out of the
+      doorway shrine in Shore, where they are for as long as the dinner lasts.
 - object:
     type: event
 - event:
@@ -25321,13 +25326,6 @@ gods_go_down_to_the_dinner:
     time: 2268006.5
     value: complete
 - involved_entity: anhes owzek dolris instes
-- description:
-    time: 2268006.5
-    value: 'Anhes stands at the table in his violet-indigo robe, two warm loaves in
-      a linen cloth under his left arm, and holds the gold thread out across it. Owzek,
-      Dolris and Instes each take hold. He draws the thread in, and all four go down
-      along it and are gone from Relere: they are in Shore, in Anhes''s ring, for
-      as long as the dinner lasts.'
 gods_hold_the_sparring_council:
 - object:
     type: event

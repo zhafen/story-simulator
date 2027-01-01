@@ -9044,8 +9044,19 @@ anhes_check_in_272:
 - event:
     duration: 30.0
     start_time: 2164662.2517
+- event_state:
+    time: 2164808.0
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes guides the last houses to their places and holds still until Peach
+      Tea and Montague are both well clear, to the west. Then his ring lifts and follows
+      his house 10.3 m east, thread and knot and all, and Instes's doorway goes 5.2
+      m after it. Every gap is 7 m and every shrine stands behind its own house. Nobody
+      is in the ring, so he hears nothing more from Shore until somebody steps in
+      and calls.
 - pending_resolution:
     answers: '["I keep the thread taut and guide the last houses along to their places,
       seven metres apart. Then I hold still, my palm open under the loop that is my
@@ -9057,8 +9068,31 @@ anhes_check_in_272:
 - description:
     time: 2164662.2517
     value: 'anhes''s check-in 272: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_273:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 1.0
+    start_time: 2164692.2517
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep one hand flat under the thread, waiting for the ring to be
+      empty before I lift it. \"No need for pegs this time, Montague. I can feel it
+      out.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:11:12.602430+00:00'
+    time: 2164693.2517
+- description:
+    time: 2164692.2517
+    value: 'anhes''s check-in 273: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2164662.2517
+    time: 2164692.2517
     value: planned
 - involved_entity: anhes
 - check_in_attention:
@@ -53446,10 +53480,8 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - turn_state:
-    time: 2164692.2517
-    value: '{"through": 4179, "queue": [{"timestamp": "2164692.9", "tag": "speech.chat.anhes",
-      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
-      [\"dolris\", \"instes\", \"owzek\"]}"}], "sight": {"anhes": ["dolris", "instes",
+    time: 2164693.2517
+    value: '{"through": 4182, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
@@ -53465,6 +53497,7 @@ simulation_clock:
 - world_clock: 2164508.52
 - world_clock: 2164662.2517
 - world_clock: 2164528.6844
+- world_clock: 2164693.2517
 - world_clock: 2164466.2679
 - world_clock: 2164438.02
 - world_clock: 2123545.4332

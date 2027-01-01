@@ -559,6 +559,16 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 12.4444
+    heard_by: owzek dolris instes world_soul
+    start_time: 2165045.5
+    text: They've asked for the shrines to line up by their centres, so I've drawn
+      yours back a little, a metre or so each, level with mine. And dinner's tomorrow,
+      when the cream light fades. There's no sun down there to set, Montague tells
+      me.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: owzek dolris instes world_soul
     start_time: 773326.2746
@@ -9187,6 +9197,45 @@ anhes_check_in_275:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_276:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1556
+    start_time: 2165037.72
+- event_state:
+    time: 2165038.0
+    value: complete
+- pending_resolution:
+    answers: '["I unwind the thread a last time, lay it straight across the table''s
+      edge, and with one fingertip draw three loops back until their middles lie level
+      with the fourth. Down in Shore my ring stays where it is, so that the path keeps
+      its full three metres, and the other three shrines slide straight back, away
+      from the path, each still behind its god''s house and facing it: Instes''s doorway
+      1.34 metres, Owzek''s post 1.27, Dolris''s stone 1.05. All four centres stand
+      on one line with the centre of my ring.\n\nI look up at the three beside me.
+      \"They''ve asked for the shrines to line up by their centres, so I''ve drawn
+      yours back a little, a metre or so each, level with mine. And dinner''s tomorrow,
+      when the cream light fades. There''s no sun down there to set, Montague tells
+      me.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:28:19.837690+00:00'
+    time: 2165037.8756000004
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Anhes leaves his own ring where it is, so that the path keeps its full
+      three metres, and draws the other three shrines straight back until all four
+      centres are on one line. He tells the three at the table why, and that dinner
+      in Shore is tomorrow when the cream light fades.
+- description:
+    time: 2165037.72
+    value: 'anhes''s check-in 276: anhes takes in the surroundings and may act.'
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_28:
 - object:
     type: event
@@ -13308,6 +13357,15 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
+    duration: 8.7
+    heard_by: anhes world_soul
+    start_time: 2165005.9
+    text: Tomorrow! Tailcoat, waistcoat, cuffs, the lot, I swear it. Only we've no
+      sun to go down, Anhes. Come when the cream's fading, and you'll find the doors
+      wide open.
+    thread: main
+    type: chat
+- speech:
     duration: 1.7
     heard_by: anhes world_soul
     start_time: 2164601.9
@@ -13321,6 +13379,15 @@ anhes_ring_below:
     text: Six roofs in a row, Anhes, and the sea shining through every gap. Yours
       is the round one, like a button on a good coat. And behind us four shrines,
       each looking its own house in the eye. It looks like a place people live.
+    thread: main
+    type: chat
+- speech:
+    duration: 11.3
+    heard_by: anhes world_soul
+    start_time: 2165015.4
+    text: Great. Thanks, Anhes. One more thing. Could you please have the shrines
+      lined up via the center of the shrines instead? Unless Montague disagrees. Montague
+      and I are off then to go ahead and pick things up.
     thread: main
     type: chat
 - speech:
@@ -13360,6 +13427,14 @@ anhes_ring_below:
     heard_by: anhes world_soul
     start_time: 1229941.304
     text: A thousand! Then I am truly rich. Not a peep of a look until I say!
+    thread: main
+    type: chat
+- speech:
+    duration: 4.4
+    heard_by: anhes world_soul
+    start_time: 2165027.4
+    text: By their centres, yes, far prettier! We'll get our toes out of your way,
+      Anhes.
     thread: main
     type: chat
 - speech:
@@ -14153,6 +14228,39 @@ anhes_turn_21649893:
       before it. Montague has no day for it in their head and leaves that to Anhes:
       tidying first, an afternoon at most for the two of them. So both are waiting
       for him to say when the gods are coming to dinner.'
+anhes_turn_21650372:
+- event_state:
+    time: 2165037.72
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:25:19.711989+00:00'
+    time: 2165037.72
+- event:
+    duration: 0.52
+    start_time: 2165037.2
+- outcome:
+    progress: complete
+    value: Heard.
+- involved_entity: anhes
+- description:
+    time: 2165027.4
+    value: 'Up the thread Montague swears to the tailcoat, and says that Shore has
+      no sun to go down: the gods should come when the cream light is fading, and
+      will find the doors wide open. Then Peach Tea thanks Anhes and asks for one
+      more thing: to line the shrines up by their centres instead, unless Montague
+      disagrees. Montague is all for it. Both have stepped out of the ring now and
+      stand clear of it, on the path between it and his house. By feel Anhes knows
+      how the shrines stand: all four front edges are on one line along the path''s
+      edge, but his ring is 2.8 m deep and the others 0.7 m or less, so the ring''s
+      centre is 1.34 m further back than that of Instes''s doorway, 1.27 m than that
+      of Owzek''s post and 1.05 m than that of Dolris''s stone. The path in front
+      of them is 3 m wide, from 0.7 m before the front edges to 3.7 m before them.
+      With nobody in the ring, those below can''t hear him any more unless they come
+      back to the thread.'
 anhes_waist_cord:
 - object:
     type: clothing
@@ -53653,8 +53761,8 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - turn_state:
-    time: 2164989.9855
-    value: '{"through": 4199, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 2165037.8756000004
+    value: '{"through": 4207, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
@@ -53672,8 +53780,10 @@ simulation_clock:
 - world_clock: 2164508.52
 - world_clock: 2164662.2517
 - world_clock: 2164528.6844
+- world_clock: 2165037.8756000004
 - world_clock: 2164957.6305
 - world_clock: 2164693.2517
+- world_clock: 2165037.72
 - world_clock: 2164989.9855
 - world_clock: 2164466.2679
 - world_clock: 2164438.02

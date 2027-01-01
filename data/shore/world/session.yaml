@@ -6770,6 +6770,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.0
+    start_time: 2163687.0
+    text: I did indeed. Solid enough, huh?
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     start_time: 2162229.3527
     text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
@@ -9548,6 +9554,9 @@ player_check_in_90:
 - event:
     duration: 0.1844
     start_time: 2163634.7556000003
+- event_state:
+    time: 2163634.94
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9555,16 +9564,34 @@ player_check_in_90:
     time: 2163634.9400000004
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player says they saw the settler's house move, and that it's solid
+      enough.
 - description:
     time: 2163571.2462
     value: 'player''s check-in 90: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163571.2462
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_91:
+- event:
+    duration: 0.2209
+    start_time: 2163634.9400000004
+- object:
+    type: event
+- description:
+    time: 2163635.1008000006
+    value: 'player''s check-in 91: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163635.1008000006
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
     woken_by_speech: true
 player_chuckles:
 - object:
@@ -11018,16 +11045,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -11043,13 +11070,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -11057,6 +11077,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -14891,6 +14918,35 @@ settler_check_in_166:
 - description:
     time: 2163571.1911
     value: 'settler''s check-in 166: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
+settler_check_in_167:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1608
+    start_time: 2163634.9400000004
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I hold my thumbs up at arm''s length again, one eye shut, and measure
+      along the row: gap, gap, gap, gap, gap. My thumbs never move. I lower them slowly
+      and let out a long breath.\n\"Perfect. Not a tooth missing. Peach Tea, we have
+      a street!\"\nI tuck the mallet under my arm and hold out my elbow to the player,
+      looking at the path.\n\"Shall we be the first to walk it properly?\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:14:58.959073+00:00'
+    time: 2163635.1008000006
+- description:
+    time: 2163634.9400000004
+    value: 'settler''s check-in 167: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163634.9400000004
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -20940,9 +20996,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163634.9400000004
-    value: '{"through": 1251, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 2163635.1008000006
+    value: '{"through": 1258, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -20951,6 +21008,7 @@ simulation_clock:
 - world_clock: 2163419.6906
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
+- world_clock: 2163635.1008000006
 - world_clock: 2162250.4182999996
 - world_clock: 2162831.7925
 - world_clock: 2162418.4001
@@ -20978,8 +21036,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -21013,15 +21071,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

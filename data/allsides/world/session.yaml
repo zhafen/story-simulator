@@ -8708,6 +8708,42 @@ anhes_check_in_265:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_266:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1644
+    start_time: 2164508.52
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I draw a length of gold thread taut between my two hands, and with
+      my right I slide three small loops along it, one after another, until they sit
+      in line. Down in Shore the houses move whole, upright and slowly, with all that
+      is in them: mine straight back five metres, Instes''s forward two and a half,
+      Dolris''s back one, until every front wall is level with Owzek''s. Owzek''s,
+      Peach Tea''s and Montague''s stay where they are. Then the other gods'' shrines
+      go, each to its own peg across the path, straight behind its god''s house and
+      facing it. Nothing is set down on the three metres between the two rows of pegs.
+      My own ring, with the two of them in it, I leave for last, and hold the thread
+      still.\n\n\"Here they come, slowly: the houses first, then the shrines. Stay
+      where you are until they''ve settled. My ring goes last, so once all is still,
+      step outside the stones, and I''ll carry it to its peg, thread, knot and all.
+      A straight line of homes with a clear way behind them. I like it very much,
+      Montague.\"\n\ncontinue: anhes in 20 s"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:02:00.552710+00:00'
+    time: 2164508.6844
+- description:
+    time: 2164508.52
+    value: 'anhes''s check-in 266: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2164508.52
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_27:
 - object:
     type: event
@@ -12814,6 +12850,19 @@ anhes_ring_below:
     thread: main
     type: chat
 - speech:
+    duration: 23.1111
+    heard_by: anhes world_soul
+    start_time: 2164477.2
+    text: 'It''s all pegged! Every front wall on one line, level with Owzek''s, and
+      nobody changes places. Your house goes straight back five metres, Instes''s
+      comes forward two and a half, Dolris''s goes back one. Owzek''s, Peach Tea''s
+      and mine stay. Behind them all there''s a path three metres wide, between two
+      rows of pegs: please keep it clear. And across the path, each shrine at its
+      own peg, straight behind its god''s house and facing it. Yours too, so mind
+      the thread!'
+    thread: main
+    type: chat
+- speech:
     duration: 3.5556
     heard_by: anhes world_soul
     start_time: 1024708.004
@@ -13438,6 +13487,36 @@ anhes_turn_21644660:
       it yourself, or would you like for us to get the help of a different god?" They
       wait for an answer, and hear only what Anhes says aloud down the thread. The
       others at the table hear it only through Anhes.'
+anhes_turn_21645080:
+- event_state:
+    time: 2164508.52
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:01:39.791421+00:00'
+    time: 2164508.52
+- event:
+    duration: 0.52
+    start_time: 2164508.0
+- outcome:
+    progress: complete
+    value: Heard.
+- involved_entity: anhes
+- description:
+    time: 2164508.0
+    value: 'It is Montague who answers Anhes, down in the ring in Shore: "It''s all
+      pegged! Every front wall on one line, level with Owzek''s, and nobody changes
+      places. Your house goes straight back five metres, Instes''s comes forward two
+      and a half, Dolris''s goes back one. Owzek''s, Peach Tea''s and mine stay. Behind
+      them all there''s a path three metres wide, between two rows of pegs: please
+      keep it clear. And across the path, each shrine at its own peg, straight behind
+      its god''s house and facing it. Yours too, so mind the thread!" Peach Tea adds
+      nothing. Both of them still sit in the ring, by the gold thread, with the slip
+      knot tied in it, and wait. Nothing in Shore has moved yet. They hear only what
+      Anhes says aloud down the thread.'
 anhes_waist_cord:
 - object:
     type: clothing
@@ -52938,13 +53017,15 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - turn_state:
-    time: 2164466.2679
-    value: '{"through": 4146, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 2164508.6844
+    value: '{"through": 4150, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02
+- world_clock: 2164508.6844
 - world_clock: 2164437.5
 - world_clock: 2164438.2222
+- world_clock: 2164508.52
 - world_clock: 2164466.2679
 - world_clock: 2164438.02
 - world_clock: 2123545.4332

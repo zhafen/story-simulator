@@ -1776,15 +1776,15 @@ dark_bread_slice:
 dark_loaves:
 - object:
     type: food
+- position:
+    time: 2266970.0
+    x: 34.2
+    y: -9.4
+    z: 1.1
 - description:
     time: 2266929.0
     value: 'Two round dark loaves, still warm, wrapped in a plain linen cloth: the
       bread Anhes promised to bring to the dinner. Mass estimated.'
-- position:
-    time: 2266929.5
-    x: 36.0
-    y: -8.25
-    z: 1.1
 - dimensions:
     time: 2266929.0
     x: 0.45
@@ -4412,6 +4412,9 @@ gleaming_black_shoes:
     time: 389.296
     value: 0.8
 gods_are_asked_in:
+- event:
+    duration: 0.5
+    start_time: 2266970.0
 - object:
     type: event
 - event:
@@ -8250,13 +8253,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 5.1111
-    start_time: 2162826.5
-    text: Wait, what about Dolris? If her shrine goes behind her house, the path has
-      to reach over there too.
-    thread: main
-    type: chat
-- speech:
     duration: 17.1111
     start_time: 2163326.0
     text: It's good to be back. Montague has already showed me the shore. It's really
@@ -8270,6 +8266,13 @@ player:
     start_time: 2163770.0
     text: Thank you for the walk. It's great to see it coming together. Let's go back
       and talk to Anhes.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.1111
+    start_time: 2162826.5
+    text: Wait, what about Dolris? If her shrine goes behind her house, the path has
+      to reach over there too.
     thread: main
     type: chat
 - speech:
@@ -9125,6 +9128,31 @@ player_check_in_108:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_109:
+- event:
+    duration: 0.1596
+    start_time: 2266915.8333
+- event_state:
+    time: 2266915.9929
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:18:08.768168+00:00'
+    time: 2266915.9929
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2266882.0651000002
+    value: 'player''s check-in 109: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_11:
 - event:
     duration: 3.97
@@ -9154,6 +9182,28 @@ player_check_in_11:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_110:
+- event:
+    duration: 0.2217
+    start_time: 2266938.7222
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:18:47.975104+00:00'
+    time: 2266938.9439000003
+- object:
+    type: event
+- description:
+    time: 2266938.9108
+    value: 'player''s check-in 110: player takes in the surroundings and may act.'
+- event_state:
+    time: 2266938.9108
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes said something
+    woken_by_speech: true
 player_check_in_12:
 - event:
     duration: 0.2086
@@ -13250,6 +13300,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 7.3333
+    start_time: 2266960.5
+    text: Anhes! So that's the voice's face. Come in, come in, all of you. Everything
+      you gave me is standing up, and it's been waiting for you.
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2266873.0
     text: Well? Do I dare open the door to gods in this?
@@ -13325,6 +13382,12 @@ settler:
       great hole where the ring used to be, like a missing tooth. I'd make every gap
       the same. Owzek's and Dolris's stay put as the two ends, the rest spread out
       evenly between, and each shrine goes along with its house.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    start_time: 2266914.5
+    text: Peach Tea. Peach Tea! They're here.
     thread: main
     type: chat
 - speech:
@@ -13501,6 +13564,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2266970.0
+    x: 34.2
+    y: -9.6
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -13525,6 +13593,11 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
+- velocity:
+    time: 2266970.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -13545,22 +13618,12 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2266895.0
-    x: 35.2
-    y: -9.6
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
-- velocity:
-    time: 2266895.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - picture:
     back: 1063 74 1454 915
     faces: right
@@ -18093,8 +18156,15 @@ settler_check_in_189:
 - event:
     duration: 0.1762
     start_time: 2266881.8889
+- event_state:
+    time: 2266882.0651
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler swells with the compliment, then sees the gods coming round
+      the corner.
 - pending_resolution:
     answers: '["I press my fingertips to my waistcoat and grow a full inch. Then my
       eyes go past the player''s shoulder to the four out there on the shore, and
@@ -18107,9 +18177,6 @@ settler_check_in_189:
 - description:
     time: 2266875.8734
     value: 'settler''s check-in 189: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2266875.8734
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -18145,6 +18212,40 @@ settler_check_in_19:
 - check_in_attention:
     wake: true
     why: anhes_ring said something
+    woken_by_speech: true
+settler_check_in_190:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1886
+    start_time: 2266938.7222
+- event_state:
+    time: 2266938.9108
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler takes the warm loaves from Anhes, bids all four welcome and
+      leaves the way in clear.
+- pending_resolution:
+    answers: '["I bow, once to each of the four, slower each time, and come up dabbing
+      one eye with a gold-linked cuff. I hold out both hands for the loaves, palms
+      up, the healed blisters showing, and breathe in the warm of them.\n\"Anhes!
+      So that''s the voice''s face. Come in, come in, all of you. Everything you gave
+      me is standing up, and it''s been waiting for you.\"\nI step aside from the
+      doorway, loaves hugged to my waistcoat, and leave the way in clear."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:18:27.964629+00:00'
+    time: 2266938.9108
+- description:
+    time: 2266915.9929
+    value: 'settler''s check-in 190: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes said something
     woken_by_speech: true
 settler_check_in_2:
 - event:
@@ -23226,6 +23327,22 @@ settler_sags_against_the_wall:
     value: The settler sags back against the wall beside the window, one hand flat
       on their chest, then holds both bandaged palms out to the player and wiggles
       all ten fingers.
+settler_sees_the_gods_coming:
+- object:
+    type: event
+- event:
+    duration: 42.0
+    start_time: 2266884.0
+- event_state:
+    time: 2266884.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2266884.0
+    value: The settler presses their fingertips to their waistcoat and grows a full
+      inch. When the four gods come round the corner, they grip the doorpost with
+      one hand. Then they let go of it, straighten their bow tie and hold one arm
+      out toward the open doors.
 settler_sees_the_light_going:
 - event_state:
     time: 2260801.3
@@ -23809,6 +23926,23 @@ settler_takes_the_hand:
 - event_state:
     time: 6.229900000000001
     value: complete
+settler_takes_the_loaves:
+- object:
+    type: event
+- event:
+    duration: 11.0
+    start_time: 2266959.2
+- event_state:
+    time: 2266959.2
+    value: complete
+- involved_entity: player anhes owzek dolris instes
+- description:
+    time: 2266959.2
+    value: The settler bows once more to each of the four and comes up dabbing one
+      eye with a gold-linked cuff. They hold out both hands for the loaves, palms
+      up, the healed blisters showing, and breathe in the warm of them. Having spoken,
+      they step aside from the doorway with the loaves hugged to their waistcoat and
+      leave the way in clear.
 settler_tells_anhes_what_goes_where:
 - object:
     type: event
@@ -24461,21 +24595,7 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2266882.0651000002
-    value: '{"through": 1431, "queue": [{"timestamp": "2266938.7222", "tag": "speech.chat.anhes",
-      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
-      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2266953.1667", "tag": "speech.chat.settler", "source": "settler", "description":
-      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
-      \"instes\", \"owzek\", \"player\"]}"}, {"timestamp": "2266956.9444", "tag":
-      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
-      said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
-      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
-      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
-      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
-      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
-      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- world_clock: 2266915.9929
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -24495,11 +24615,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2162445.5001000003
@@ -24524,8 +24644,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -24576,8 +24696,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -24586,8 +24706,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -24614,6 +24734,7 @@ simulation_clock:
 - world_clock: 2163114.441
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
+- world_clock: 2266938.9108
 - world_clock: 2163693.0855
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
@@ -24631,9 +24752,25 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
+- turn_state:
+    time: 2266938.9439000003
+    value: '{"through": 1440, "queue": [{"timestamp": "2266953.1667", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2266956.9444", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2266967.8333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

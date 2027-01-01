@@ -11322,6 +11322,9 @@ player_check_in_75:
 - event:
     duration: 0.1818
     start_time: 2163328.0923
+- event_state:
+    time: 2163325.2033999995
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -11329,12 +11332,15 @@ player_check_in_75:
     time: 2163328.2741
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Once Anhes has finished, the player nods to the settler.
 - description:
     time: 2163325.2033999995
     value: 'player''s check-in 75: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163325.2033999995
-    value: planned
+    time: 2163328.2741
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -11678,6 +11684,20 @@ player_looks_around_the_room:
       their home without a word: up into the roof, along the walls, at the table and
       benches, at the open window and the settler beside it, and back out through
       the open doors to the sea.'
+player_nods_to_the_settler:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2163354.2
+- event_state:
+    time: 2163354.2
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163354.2
+    value: Anhes has just asked to be told what goes where. The player turns to the
+      settler and nods to them, without a word.
 player_offers_a_hand:
 - object:
     type: event
@@ -20884,16 +20904,16 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
-- outcome:
-    progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon.'
 - outcome:
     progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon, and every night lit differently by the far colours.'
+- outcome:
+    progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -21130,6 +21150,31 @@ settler_check_in_15:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_150:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1697
+    start_time: 2163328.2741
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I keep both hands over my mouth, sit up very straight at the sound
+      of my name, and listen to the player, saying nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:55:32.346538+00:00'
+    time: 2163328.4438
+- description:
+    time: 2163328.2741
+    value: 'settler''s check-in 150: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163328.2741
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_nods_to_the_settler ended
 settler_check_in_16:
 - check_in_attention:
     chose: true
@@ -28222,6 +28267,10 @@ simulation_clock:
     time: 196.1974
     value: '{"through": 251, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 197.7394
+    value: '{"through": 256, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -28249,8 +28298,8 @@ simulation_clock:
 - world_clock: 2163299.187
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -28281,6 +28330,7 @@ simulation_clock:
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
 - world_clock: 2162293.7471000003
+- world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2162874.9925
 - world_clock: 2162678.4451
@@ -28303,10 +28353,6 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 197.7394
-    value: '{"through": 256, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 203.1965
     value: '{"through": 259, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -28990,6 +29036,11 @@ simulation_clock:
     time: 2162191.2094
     value: '{"through": 838, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162191.4587
+    value: '{"through": 841, "queue": [{"timestamp": "2162196.1868", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -29226,11 +29277,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162191.4587
-    value: '{"through": 841, "queue": [{"timestamp": "2162196.1868", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2162196.3545
     value: '{"through": 844, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -29648,6 +29694,14 @@ simulation_clock:
 - turn_state:
     time: 2163328.2741
     value: '{"through": 1140, "queue": [{"timestamp": "2163343.1111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 2163328.4438
+    value: '{"through": 1144, "queue": [{"timestamp": "2163343.1111", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}, {"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",

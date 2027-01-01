@@ -14895,18 +14895,51 @@ player_check_in_91:
 - event:
     duration: 0.2209
     start_time: 2163634.9400000004
+- event_state:
+    time: 2163635.1008000006
+    value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:15:16.074082+00:00'
+    time: 2163635.1609000005
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits for the settler's answer.
 - description:
     time: 2163635.1008000006
     value: 'player''s check-in 91: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163635.1008000006
-    value: planned
+    time: 2163635.1609
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_92:
+- event:
+    duration: 0.1966
+    start_time: 2163692.8889
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:15:59.640098+00:00'
+    time: 2163693.0855
+- object:
+    type: event
+- description:
+    time: 2163689.2378
+    value: 'player''s check-in 92: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163689.2378
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_chuckles:
 - object:
@@ -17370,6 +17403,19 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 5.3333
+    start_time: 2163699.0
+    text: Perfect. Not a tooth missing. Peach Tea, we have a street! Shall we be the
+      first to walk it properly?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163690.0
+    text: Solid enough to waltz! Two pegs in every joint.
+    thread: main
+    type: chat
+- speech:
     duration: 8.0
     start_time: 2163207.0
     text: Every last one marked! Anhes's back five, Instes's forward two and a half,
@@ -17634,6 +17680,12 @@ settler:
     text: Still morning! I'd only just got to the ring when you turned up. As for
       the gods, I couldn't tell you the hour. Anhes would know, we've only to ask
       at the thread. Oh, and I'm in shirt sleeves!
+    thread: main
+    type: chat
+- speech:
+    duration: 3.5556
+    start_time: 2163698.5
+    text: And now it's a street. Shall we be the first to walk it properly?
     thread: main
     type: chat
 - velocity:
@@ -26359,8 +26411,15 @@ settler_check_in_167:
 - event:
     duration: 0.1608
     start_time: 2163634.9400000004
+- event_state:
+    time: 2163634.9400000004
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler measures the row once more, finds every gap the same and offers
+      the player an elbow for a first walk down the path.
 - pending_resolution:
     answers: '["I hold my thumbs up at arm''s length again, one eye shut, and measure
       along the row: gap, gap, gap, gap, gap. My thumbs never move. I lower them slowly
@@ -26374,13 +26433,49 @@ settler_check_in_167:
     time: 2163634.9400000004
     value: 'settler''s check-in 167: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2163634.9400000004
-    value: planned
+    time: 2163635.1008
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_168:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2378
+    start_time: 2163689.0
+- event_state:
+    time: 2163635.1609000005
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler answers, measures the row, finds every gap the same and offers
+      the player an elbow for a first walk down the path.
+- pending_resolution:
+    answers: '["I puff out my chest and rap my knuckles on the head of the mallet.\n\"Solid
+      enough to waltz! Two pegs in every joint.\"\nThen I hold my thumbs up at arm''s
+      length, one eye shut, and measure along the row, gap by gap. My thumbs never
+      move. I lower them, tuck the mallet under my arm and hold out my elbow to the
+      player, nodding at the path.\n\"And now it''s a street. Shall we be the first
+      to walk it properly?\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:15:31.727043+00:00'
+    time: 2163689.2378
+- description:
+    time: 2163635.1609000005
+    value: 'settler''s check-in 168: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163689.2378
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -31319,6 +31414,23 @@ settler_marvels_at_the_candle:
 - event_state:
     time: 353318.5216
     value: complete
+settler_measures_and_offers_an_elbow:
+- object:
+    type: event
+- event:
+    duration: 13.0
+    start_time: 2163689.5
+- event_state:
+    time: 2163689.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163689.5
+    value: The settler puffs out their chest and raps their knuckles on the head of
+      the mallet. Then they hold their thumbs up at arm's length, one eye shut, and
+      measure along the row, gap by gap, and their thumbs never move. They tuck the
+      mallet under one arm and hold out the other elbow to the player, nodding at
+      the path.
 settler_measures_at_dolris_and_the_player:
 - object:
     type: event
@@ -31449,6 +31561,22 @@ settler_offers_an_arm:
     time: 2162549.1696
     value: The settler tucks the mallet under one arm and holds out the crook of the
       other to the player.
+settler_offers_an_elbow:
+- object:
+    type: event
+- event:
+    duration: 11.0
+    start_time: 2163695.0
+- event_state:
+    time: 2163695.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163695.0
+    value: The settler holds their thumbs up at arm's length again, one eye shut,
+      and measures along the row, five gaps, and their thumbs never move. They lower
+      them slowly and let out a long breath, tuck the mallet under one arm and hold
+      out the other elbow to the player, looking at the path.
 settler_offers_half:
 - object:
     type: event
@@ -33817,6 +33945,17 @@ simulation_clock:
     time: 362.3322
     value: '{"through": 347, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 362.3709
+    value: '{"through": 350, "queue": [{"timestamp": "364.9987", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 365.2054
+    value: '{"through": 353, "queue": [{"timestamp": "366.5893", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -33855,8 +33994,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -33873,8 +34012,10 @@ simulation_clock:
 - world_clock: 2163539.6784
 - world_clock: 2163438.1244
 - world_clock: 2162302.2874
+- world_clock: 2163689.2378
 - world_clock: 2163556.2826
 - world_clock: 2162800.977
+- world_clock: 2163635.1609000005
 - world_clock: 2162326.6667
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
@@ -33891,15 +34032,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -33918,6 +34059,7 @@ simulation_clock:
 - world_clock: 2163280.7320000003
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
+- world_clock: 2163693.0855
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2163492.305
@@ -33931,17 +34073,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 362.3709
-    value: '{"through": 350, "queue": [{"timestamp": "364.9987", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
-- turn_state:
-    time: 365.2054
-    value: '{"through": 353, "queue": [{"timestamp": "366.5893", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - turn_state:
     time: 366.7996
     value: '{"through": 358, "queue": [{"timestamp": "368.5383", "tag": "speech.chat.player",
@@ -34621,6 +34752,19 @@ simulation_clock:
     value: '{"through": 946, "queue": [{"timestamp": "2162304.2471", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162302.2874
+    value: '{"through": 949, "queue": [{"timestamp": "2162304.2471", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162304.4730999996
+    value: '{"through": 952, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2162311.7885
+    value: '{"through": 955, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -34857,19 +35001,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162302.2874
-    value: '{"through": 949, "queue": [{"timestamp": "2162304.2471", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
-- turn_state:
-    time: 2162304.4730999996
-    value: '{"through": 952, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 2162311.7885
-    value: '{"through": 955, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162311.9475
     value: '{"through": 960, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -35409,6 +35540,25 @@ simulation_clock:
     value: '{"through": 1258, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163635.1609000005
+    value: '{"through": 1261, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2163704.3333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163689.2378
+    value: '{"through": 1263, "queue": [{"timestamp": "2163704.3333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163693.0855
+    value: '{"through": 1267, "queue": [{"timestamp": "2163702.0556", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}, {"timestamp": "2163704.3333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

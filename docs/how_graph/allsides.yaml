@@ -194,20 +194,22 @@ story_sim_sky_clock:
 
 story_sim_pulsing_bands:
     - description: >
-          The coloured bands of glowing ground pulse, all together and slowly: one swell and one fade every 24 hours. They are brightest
-          at noon, half as bright at 6 and 18 o'clock, and faintest at midnight, when they still show their colours but light next to
-          nothing. So anyone can tell the hour roughly from how bright the bands are and whether they are swelling or fading. In Shore,
-          world time 0 is 08:00 on the first day.
+          The coloured bands of glowing ground pulse, each colour at its own pace, set by the mean wavelength of its light: 1 minute for
+          the shortest visible wavelength (380 nm), 24 hours for white, the even mix in the middle (565 nm), and 1440 days for the
+          longest (750 nm), with even steps of wavelength multiplying it alike. From one peak to the next takes about 10 hours for ice, 24 for white, 52
+          for cream, 58 for leaf, 80 for pink, 149 for yellow and 385 for apricot. All colours peaked together when the player first
+          came through the door. apps/cosmic_web/sky_clock.py gives each one's brightness at any world time.
     - solution:
           value: story_sim_sky_clock
           selected: true
           date: '2027-01-01'
-          note: The pulsing coloured bands are the user's. The 24 hours, the hours of most and least light and Shore's starting hour are a first guess.
-    - pro: Needs no sun, and the whole sky is the clock.
-    - con: Some mornings and evenings told in Shore between its second and its sixteenth day don't fall at those hours.
+          note: The pulse, the pace by wavelength, its two ends and the shared first peak are the user's. That the scale is logarithmic is read from the user's words. The faintest light, 1%, is a first guess.
+    - pro: Needs no sun, and the whole sky is a clock and a calendar.
+    - con: A colour's wavelength depends on how its light is mixed; the smoothest mix is taken, and another would change the pace a lot.
+    - con: Around Shore, where the bands are cream, a day lasts about 52 hours, and the mornings and evenings already told don't fit that.
     - question:
-          value: Do all colours pulse together, or does each have an hour of its own?
-          suggestion: Together for now. Taking turns would make a finer clock, but the day's light would keep changing colour.
+          value: Which door sets the moment when all colours peaked together?
+          suggestion: The one the player stepped out of as the world began (world time 0), rather than that of their new home (2162256).
           status: open
     - how_parent: story_sim_sky_clock
 

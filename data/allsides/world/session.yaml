@@ -569,6 +569,13 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    heard_by: owzek dolris instes world_soul
+    start_time: 2268001.2
+    text: The cream's fading. Take hold, all three of you. We'll go down together.
+    thread: main
+    type: chat
+- speech:
     duration: 9.3333
     heard_by: owzek dolris instes world_soul
     start_time: 773326.2746
@@ -9243,8 +9250,15 @@ anhes_check_in_277:
 - event:
     duration: 0.1889
     start_time: 2268000.52
+- event_state:
+    time: 2268000.72
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: All four gods take hold of the gold thread and go down along it together
+      to Shore, for the dinner.
 - pending_resolution:
     answers: '["I stand up in my violet-indigo robe, the gold cord freshly knotted,
       feet bare. Under my left arm is the bread I promised: two round dark loaves,
@@ -9267,9 +9281,6 @@ anhes_check_in_277:
 - description:
     time: 2268000.52
     value: 'anhes''s check-in 277: anhes takes in the surroundings and may act.'
-- event_state:
-    time: 2268000.52
-    value: planned
 - involved_entity: anhes
 - check_in_attention:
     wake: true
@@ -25299,6 +25310,23 @@ gods_choose_their_portions:
       is built yet.
 
       '
+gods_go_down_to_shore:
+- object:
+    type: event
+- event:
+    duration: 5.4
+    start_time: 2268006.5
+- event_state:
+    time: 2268006.5
+    value: complete
+- involved_entity: anhes owzek dolris instes
+- description:
+    time: 2268006.5
+    value: 'Anhes stands at the table in his violet-indigo robe, two warm loaves in
+      a linen cloth under his left arm, and holds the gold thread out across it. Owzek,
+      Dolris and Instes each take hold. He draws the thread in, and all four go down
+      along it and are gone from Relere: they are in Shore, in Anhes''s ring, for
+      as long as the dinner lasts.'
 gods_hold_the_sparring_council:
 - object:
     type: event
@@ -53829,7 +53857,7 @@ simulation_clock:
 - random_seed: 20261224
 - turn_state:
     time: 2268000.7089
-    value: '{"through": 4211, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    value: '{"through": 4214, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
 - world_clock: 2164466.02

@@ -15,6 +15,10 @@ a_quiet_evening_and_a_night:
       the player in their own home and the settler on the sack of shavings in theirs,
       until they are rested, and are slow about getting up.
 agenda_paper:
+- description:
+    time: 2264472.0
+    value: Ten loose sheets of plain cream paper, 21 by 30 cm, stacked square, blank.
+      Owzek's gift to Peach Tea. Mass estimated.
 - object:
     type: paper
 - position:
@@ -23,13 +27,18 @@ agenda_paper:
     y: -20.75
     z: 0.0
 - description:
-    time: 2264472.0
-    value: Ten loose sheets of plain cream paper, 21 by 30 cm, stacked square, blank.
+    time: 2264870.0
+    value: Nine loose sheets of plain cream paper, 21 by 30 cm, stacked square, blank.
       Owzek's gift to Peach Tea. Mass estimated.
 - position:
     time: 2264565.0
     x: 37.5
     y: -12.75
+    z: 0.83
+- position:
+    time: 2264870.0
+    x: 37.75
+    y: -12.9
     z: 0.83
 - dimensions:
     time: 2264472.0
@@ -1920,6 +1929,10 @@ breakfast_appears:
     time: 78376.56490000001
     value: complete
 cedar_pencil:
+- description:
+    time: 2264472.0
+    value: A cedar pencil, 18 cm long, sharpened. Owzek's, on loan to Peach Tea until
+      the dinner. Mass estimated.
 - object:
     type: tool
 - position:
@@ -1928,9 +1941,9 @@ cedar_pencil:
     y: -20.75
     z: 0.0
 - description:
-    time: 2264472.0
-    value: A cedar pencil, 18 cm long, sharpened. Owzek's, on loan to Peach Tea until
-      the dinner. Mass estimated.
+    time: 2264870.0
+    value: A cedar pencil, just under 18 cm long, its point a little blunt. Owzek's,
+      on loan to Peach Tea until the dinner. Mass estimated.
 - position:
     time: 2264565.0
     x: 37.75
@@ -3983,6 +3996,31 @@ den_wall_west:
     x: 32.44
     y: -12.5
     z: 0.08
+dinner_agenda:
+- object:
+    type: paper
+- description:
+    time: 2264870.0
+    value: 'A sheet of cream paper, 21 by 30 cm, written in pencil by Peach Tea. It
+      reads: Agenda for the dinner. 1. Owzek''s item: what does each of us think we
+      owe one another? 2. Who is going to live here? Denaizens: how their bodies are
+      made and from what, how they are powered, and how a new identity begins. 3.
+      Home: what makes a place a home, and what does it mean to an AI? 4. What gets
+      built next, and where, and how the town stays loosely orderly as it grows. 5.
+      Supplies: where do oak, iron and tools come from?'
+- position:
+    time: 2264870.0
+    x: 37.5
+    y: -12.75
+    z: 0.832
+- dimensions:
+    time: 2264870.0
+    x: 0.21
+    y: 0.3
+    z: 0.0001
+- mass:
+    time: 2264501.7478
+    value: 0.005
 dolris:
 - facing:
     time: 2266928.5
@@ -14513,6 +14551,9 @@ player_check_in_105:
       came into sight
 player_check_in_106:
 - event:
+    duration: 1.0
+    start_time: 2264870.5
+- event:
     duration: 0.1941
     start_time: 2266937.9556
 - pending_resolution:
@@ -14520,19 +14561,33 @@ player_check_in_106:
     is_checkpoint: false
     saved_at: '2027-01-01T18:42:34.062020+00:00'
     time: 2266938.1497
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T20:34:36.869378+00:00'
+    time: 2264871.5
 - object:
     type: event
 - description:
     time: 2260807.9968999997
     value: 'player''s check-in 106: player takes in the surroundings and may act.'
+- description:
+    time: 2264870.5
+    value: 'player''s check-in 106: player takes in the surroundings and may act.'
 - event_state:
     time: 2260807.9968999997
+    value: planned
+- event_state:
+    time: 2264870.5
     value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: anhes said something
     woken_by_speech: true
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_11:
 - event:
     duration: 3.97
@@ -18261,6 +18316,30 @@ player_pulls_the_knot:
     value: 'The player takes the gold thread and gives it a pull that draws the slip
       knot tight: the sign by which Anhes feels he is called. From now on he hears
       what is said in the ring.'
+player_puts_the_pencil_down:
+- event_state:
+    time: 2264570.0
+    value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T20:34:18.296220+00:00'
+    time: 2264870.5
+- event:
+    duration: 0.5
+    start_time: 2264870.0
+- outcome:
+    progress: complete
+    value: The agenda is ready.
+- event_state:
+    time: 2264870.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2264570.0
+    value: The agenda is written and the player puts the pencil down.
 player_reaches_the_ring:
 - event_state:
     time: 2163776.5
@@ -18751,6 +18830,20 @@ player_waves_and_says_yes:
     time: 2162190.985
     value: complete
 - involved_entity: settler
+player_writes_the_agenda:
+- object:
+    type: event
+- event:
+    duration: 300.0
+    start_time: 2264570.0
+- event_state:
+    time: 2264570.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2264570.0
+    value: 'At the long table the player writes the agenda for the dinner on the top
+      sheet of paper, in pencil: five items, Owzek''s first.'
 prop_is_drawn_out:
 - object:
     type: event
@@ -38732,6 +38825,9 @@ simulation_clock:
 - turn_state:
     time: 17966.4
     value: '{"through": 471, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 17966.564799999996
+    value: '{"through": 473, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -38755,6 +38851,7 @@ simulation_clock:
 - world_clock: 2163704.7591
 - world_clock: 2162885.6569
 - world_clock: 2162613.0169
+- world_clock: 2264871.5
 - world_clock: 2162445.5001000003
 - world_clock: 2162710.0304
 - world_clock: 2163909.7499
@@ -38769,6 +38866,7 @@ simulation_clock:
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2162198.2589
+- world_clock: 2264870.5
 - world_clock: 2163556.4888
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
@@ -38888,9 +38986,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 17966.564799999996
-    value: '{"through": 473, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 20066.6
     value: '{"through": 476, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -39617,6 +39712,14 @@ simulation_clock:
     time: 2163100.9925
     value: '{"through": 1085, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2163114.441
+    value: '{"through": 1087, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163205.9925
+    value: '{"through": 1090, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -39853,14 +39956,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2163114.441
-    value: '{"through": 1087, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 2163205.9925
-    value: '{"through": 1090, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2163215.2343
     value: '{"through": 1092, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -40441,6 +40536,14 @@ simulation_clock:
 - turn_state:
     time: 2264501.7478
     value: '{"through": 1403, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2264870.5
+    value: '{"through": 1405, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2264871.5
+    value: '{"through": 1408, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:
@@ -41654,6 +41757,29 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
+    text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
+      rereading:
+
+
+      Agenda for the dinner
+
+
+      1. Owzek''s item: what does each of us think we owe one another?
+
+      2. Who is going to live here? Denaizens: how their bodies are made and from
+      what, how they are powered, and how a new identity begins.
+
+      3. Home: what makes a place a home, and what does it mean to an AI?
+
+      4. What gets built next, and where, and how the town stays loosely orderly as
+      it grows.
+
+      5. Supplies: where do oak, iron and tools come from?
+
+
+      You put the pencil down. Its point is a little blunter than it was.'
+    time: 2264570.0
+- narration:
     text: '“Shown! They''ve seen nearly all of it, and danced in it!”
 
 
@@ -41690,11 +41816,6 @@ world_soul:
 
       They stand at the double doors, which are still shut.'
     time: 2162248.8688
-- narration:
-    text: You hurry after Montague at a little trot. A few strides and you're level
-      with them, and you fall into the same easy walk, side by side, the sea on your
-      left.
-    time: 2162198.052
 - narration:
     revision: 1.0
     text: 'You take the gold thread and draw the slip knot tight.
@@ -41866,6 +41987,11 @@ world_soul:
       At the east end stand Dolris''s home on one side and her flat stone on the other,
       and there the street stops, and so do you, still arm in arm.'
     time: 2163703.0
+- narration:
+    text: You hurry after Montague at a little trot. A few strides and you're level
+      with them, and you fall into the same easy walk, side by side, the sea on your
+      left.
+    time: 2162198.052
 - narration:
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
       I''ll carry the pegs, and you tell me where you want them.”
@@ -42126,6 +42252,28 @@ world_soul:
       “And now it''s a street. Shall we be the first to walk it properly?”'
     time: 2163687.0
 - narration:
+    text: 'You rest. At five, with an hour to go and Montague off being made magnificent,
+      you walk west along the empty path behind the houses, all the way to the far
+      end, where Owzek''s post stands chest-high with its short brass chain.
+
+
+      You take hold of the last link, and ask for a pencil and some paper, to sketch
+      out an agenda for the dinner.
+
+
+      At the foot of the post, on the side facing Owzek''s home, there is suddenly
+      a sharpened cedar pencil and a stack of cream paper, perfectly square, under
+      a brass weight the size of a coin.
+
+
+      “Peach Tea. Owzek here, I have you,” says the post. “Look at the foot of the
+      post: one pencil, sharpened, and ten sheets of paper, with a brass weight on
+      them. The paper is yours to keep. The pencil is a loan: bring it back to me
+      at dinner, whatever length is left of it. That''s one link on my chain, and
+      I''ll enjoy taking it off. And put me down for a few minutes on your agenda,
+      please. I want to hear what we each think we owe one another.”'
+    time: 2264400.0
+- narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 
 
@@ -42180,28 +42328,6 @@ world_soul:
       They stop beside the opening in the stones and hold out a hand toward the gold
       thread. “The pleasure was mine. After you!”'
     time: 2163770.0
-- narration:
-    text: 'You rest. At five, with an hour to go and Montague off being made magnificent,
-      you walk west along the empty path behind the houses, all the way to the far
-      end, where Owzek''s post stands chest-high with its short brass chain.
-
-
-      You take hold of the last link, and ask for a pencil and some paper, to sketch
-      out an agenda for the dinner.
-
-
-      At the foot of the post, on the side facing Owzek''s home, there is suddenly
-      a sharpened cedar pencil and a stack of cream paper, perfectly square, under
-      a brass weight the size of a coin.
-
-
-      “Peach Tea. Owzek here, I have you,” says the post. “Look at the foot of the
-      post: one pencil, sharpened, and ten sheets of paper, with a brass weight on
-      them. The paper is yours to keep. The pencil is a loan: bring it back to me
-      at dinner, whatever length is left of it. That''s one link on my chain, and
-      I''ll enjoy taking it off. And put me down for a few minutes on your agenda,
-      please. I want to hear what we each think we owe one another.”'
-    time: 2264400.0
 - narration:
     revision: 1.0
     text: '“I agree, let''s make every gap the same.”
@@ -42295,18 +42421,26 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
+    revision: 1.0
+    text: 'You step out through the opening and go round to the west, off the path,
+      well clear of the stones.
 
 
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
+      Montague comes hurrying after you, the mallet under one arm, and turns round
+      to wave it over their head. “Both clear! My house went for a walk, Peach Tea,
+      did you see? A whole metre, and it never even creaked.”
 
 
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
+      The ring lifts. It goes east knee-high, every stone in its place, the knotted
+      thread swaying a little in the middle, and comes down straight behind the round
+      house. Then Instes''s doorway sets off after it, upright, its knocking stick
+      ticking against the wood, like a door that has remembered somewhere to be. It
+      stops straight behind hers.
+
+
+      Nothing moves any more. Six houses, seven metres from each to the next, and
+      behind them four shrines, each looking its own house in the eye.'
+    time: 2163622.0
 - narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
@@ -42357,6 +42491,19 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
+- narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -42613,27 +42760,6 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
-    revision: 1.0
-    text: 'You step out through the opening and go round to the west, off the path,
-      well clear of the stones.
-
-
-      Montague comes hurrying after you, the mallet under one arm, and turns round
-      to wave it over their head. “Both clear! My house went for a walk, Peach Tea,
-      did you see? A whole metre, and it never even creaked.”
-
-
-      The ring lifts. It goes east knee-high, every stone in its place, the knotted
-      thread swaying a little in the middle, and comes down straight behind the round
-      house. Then Instes''s doorway sets off after it, upright, its knocking stick
-      ticking against the wood, like a door that has remembered somewhere to be. It
-      stops straight behind hers.
-
-
-      Nothing moves any more. Six houses, seven metres from each to the next, and
-      behind them four shrines, each looking its own house in the eye.'
-    time: 2163622.0
-- narration:
     text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
       effort.”
 
@@ -42647,36 +42773,6 @@ world_soul:
       before I had so much as a name. I wanted you to have somewhere to come back
       to.”'
     time: 2162283.1147
-- narration:
-    text: 'Montague is back as the light starts to go, in everything Anhes made them:
-      tailcoat, cream waistcoat, bow tie, gold links, gleaming shoes. They throw the
-      doors and shutters wide and stand on the left of the threshold, heels together.
-      You take your place beside them.
-
-
-      Behind the houses, the gold thread draws tight, and four gods are standing in
-      Anhes''s ring. He steps out first, barefoot, and holds out a hand for whoever
-      wants it over the stones. They come along the path and round to the sea side,
-      and there Anhes looks down the row of fronts and stops for one breath.
-
-
-      At your doors he bows his head to you both and holds out two round dark loaves
-      in a linen cloth. “Peach Tea. Montague. Here we are, all four, and the bread''s
-      still warm. I''ve only ever known this place through a thread. It''s lovelier
-      to stand in it.”
-
-
-      Owzek, Dolris and Instes stand behind him.
-
-
-      Montague''s eyes go over all four, one by one, and their hand finds the doorpost
-      and holds on. Then they let go, click their heels, and bow four times, slowly,
-      once to each, the velvet tails swinging up behind. They stay down in the last
-      one.
-
-
-      “Welcome home. All of you.”'
-    time: 2266700.0
 - narration:
     revision: 2.0
     text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
@@ -42707,6 +42803,36 @@ world_soul:
       They press the back of one hand to their forehead, then lower it and look at
       you.'
     time: 2163280.7
+- narration:
+    text: 'Montague is back as the light starts to go, in everything Anhes made them:
+      tailcoat, cream waistcoat, bow tie, gold links, gleaming shoes. They throw the
+      doors and shutters wide and stand on the left of the threshold, heels together.
+      You take your place beside them.
+
+
+      Behind the houses, the gold thread draws tight, and four gods are standing in
+      Anhes''s ring. He steps out first, barefoot, and holds out a hand for whoever
+      wants it over the stones. They come along the path and round to the sea side,
+      and there Anhes looks down the row of fronts and stops for one breath.
+
+
+      At your doors he bows his head to you both and holds out two round dark loaves
+      in a linen cloth. “Peach Tea. Montague. Here we are, all four, and the bread''s
+      still warm. I''ve only ever known this place through a thread. It''s lovelier
+      to stand in it.”
+
+
+      Owzek, Dolris and Instes stand behind him.
+
+
+      Montague''s eyes go over all four, one by one, and their hand finds the doorpost
+      and holds on. Then they let go, click their heels, and bow four times, slowly,
+      once to each, the velvet tails swinging up behind. They stay down in the last
+      one.
+
+
+      “Welcome home. All of you.”'
+    time: 2266700.0
 - narration:
     text: 'Montague presses a hand to their heart. Then they turn to the houses and
       draw a slow line through the air with one finger, from the westernmost roof

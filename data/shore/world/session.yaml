@@ -7708,6 +7708,9 @@ player_check_in_106:
 - event:
     duration: 1.0
     start_time: 2264870.5
+- event_state:
+    time: 2264871.5
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7715,12 +7718,13 @@ player_check_in_106:
     time: 2264871.5
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player leaves the agenda on the table and walks along the sea until
+      the cream light starts to fade, then comes home.
 - description:
     time: 2264870.5
     value: 'player''s check-in 106: player takes in the surroundings and may act.'
-- event_state:
-    time: 2264870.5
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
@@ -10446,6 +10450,27 @@ player_is_flustered:
 - event_state:
     time: 69.4603
     value: complete
+player_is_home_for_dinner:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:02:33.095920+00:00'
+    time: 2266693.5
+- event:
+    duration: 0.5
+    start_time: 2266693.0
+- event_state:
+    time: 2264875.0
+    value: planned
+- involved_entity: player settler
+- description:
+    time: 2264875.0
+    value: 'The player is back from a walk by the sea, and the settler is at the player''s
+      doors in full dress. The cream light is starting to fade: the gods will be here
+      soon, for the dinner. The doors of the player''s home stand open and the table
+      is laid.'
 player_kisses_the_hand:
 - object:
     type: event
@@ -10936,6 +10961,21 @@ player_walks_behind_the_rope:
 - description:
     time: 2162680.0
     value: The player walks behind the settler and keeps the rope from snagging.
+player_walks_by_the_sea:
+- object:
+    type: event
+- event:
+    duration: 1830.0
+    start_time: 2264875.0
+- event_state:
+    time: 2264875.0
+    value: complete
+- description:
+    time: 2264875.0
+    value: The player leaves the agenda and the pencil on the table and takes a walk
+      along the sea's edge, east past Dolris's home and back, then west as far as
+      Owzek's bench, in no hurry, until the cream light starts to fade. Then they
+      come home to their own open doors.
 player_walks_the_rope_east:
 - object:
     type: event
@@ -22812,10 +22852,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2264871.5
-    value: '{"through": 1408, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -22834,9 +22870,10 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
+- world_clock: 2266693.5
 - world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
@@ -22861,8 +22898,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -22912,8 +22949,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -22922,8 +22959,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -22968,6 +23005,10 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
+- turn_state:
+    time: 2266693.5
+    value: '{"through": 1411, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

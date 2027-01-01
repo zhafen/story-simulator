@@ -4120,6 +4120,24 @@ instes_doorway:
     x: 1.6
     y: -12.1
     z: 0.0
+instes_front_peg:
+- object:
+    type: peg
+- description:
+    time: 2162633.0
+    value: 'An oak peg knocked into the ground on the rope''s line, 2.5 m straight
+      in front of the front wall of Instes''s home: where the middle of that wall
+      is to stand.'
+- position:
+    time: 2162633.0
+    x: -6.3
+    y: -9.97
+    z: 0.0
+- dimensions:
+    time: 2162633.0
+    x: 0.025
+    y: 0.025
+    z: 0.08
 instes_home:
 - object:
     type: building site
@@ -5761,12 +5779,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162596.0
-    x: 0.6
+    time: 2162622.0
+    x: -5.7
     y: -9.3
     z: 1.1
 - velocity:
-    time: 2162596.0
+    time: 2162622.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7730,6 +7748,31 @@ player_check_in_61:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_62:
+- event:
+    duration: 0.2221
+    start_time: 2162603.2222
+- event_state:
+    time: 2162603.4443
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:57:33.781016+00:00'
+    time: 2162603.4443
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player stays beside the settler, holding pegs and helping as asked.
+- description:
+    time: 2162562.0169
+    value: 'player''s check-in 62: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_7:
 - event:
     duration: 0.95
@@ -8072,6 +8115,20 @@ player_points_out_the_trousers:
     time: 348.793
     value: complete
 - involved_entity: settler
+player_sets_instes_peg:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 2162627.0
+- event_state:
+    time: 2162627.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162627.0
+    value: The player kneels and holds a peg upright on the line in front of the middle
+      of Instes's home, and the settler knocks it in with the mallet.
 player_sets_the_round_place_peg:
 - object:
     type: event
@@ -8899,6 +8956,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 6.6667
+    start_time: 2162614.5
+    text: Five metres back for Anhes. And Instes is hiding behind the line, two and
+      a half! She comes forward. Next peg here, please.
+    thread: main
+    type: chat
+- speech:
     duration: 12.0
     start_time: 2162217.176
     text: Only as far as one long row, every door to the sea, like guests lined up
@@ -8956,6 +9020,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2162621.0
+    x: -6.3
+    y: -9.6
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -8980,15 +9049,15 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
+- velocity:
+    time: 2162621.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
     value: nonbinary
-- position:
-    time: 2162596.0
-    x: 0.0
-    y: -9.6
-    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -9005,11 +9074,6 @@ settler:
     type: chat
 - object:
     type: person
-- velocity:
-    time: 2162596.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -11317,8 +11381,15 @@ settler_check_in_129:
 - event:
     duration: 0.1836
     start_time: 2162561.8333
+- event_state:
+    time: 2162562.0169
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Done as said: by 2162612 s the front peg for Anhes''s round place is in
+      the ground, knocked in by the settler while the player held it.'
 - pending_resolution:
     answers: '["I kneel by the rope behind the middle of Anhes''s round place and
       tap the ground right under it with the mallet.\n\"Right here! This is where
@@ -11331,9 +11402,6 @@ settler_check_in_129:
 - description:
     time: 2162557.3636000003
     value: 'settler''s check-in 129: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162557.3636000003
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -11370,6 +11438,68 @@ settler_check_in_13:
 - check_in_attention:
     wake: true
     why: player_sits_in_the_ring ended
+settler_check_in_130:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 51.0
+    start_time: 2162562.0169
+- event_state:
+    time: 2162613.0169
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Instes''s new place is marked: her front wall comes 2.5 m forward to the
+      line. West of it, Owzek''s home stays put. Still to mark on the line: the rest
+      of it east of the settler''s home, with the player''s home and Dolris''s. After
+      that the path and the four shrines behind it.'
+- pending_resolution:
+    answers: '["I hold up five fingers at Anhes''s round place, get up and brush off
+      my knees, and walk west along the rope to Instes''s home, waving the player
+      along. In front of the middle of her front wall I point at the ground under
+      the rope.\n\"Five metres back for Anhes. And Instes is hiding behind the line,
+      two and a half! She comes forward. Next peg here, please.\"\nI kneel there with
+      the mallet and knock the peg in once the player holds it."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:57:48.848249+00:00'
+    time: 2162613.0169
+- description:
+    time: 2162603.4443
+    value: 'settler''s check-in 130: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_131:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1639
+    start_time: 2162613.0169
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I kneel at the rope in front of the middle of Instes''s wall, hold
+      the mallet ready beside the spot and wait for the player''s peg. When they hold
+      it upright, I knock it in.\ncontinue: settler in 20.84 s"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:58:09.686919+00:00'
+    time: 2162613.1808
+- description:
+    time: 2162613.0169
+    value: 'settler''s check-in 131: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162613.0169
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2162634.0169
+    wake: true
+    why: player_sets_instes_peg ended
 settler_check_in_14:
 - check_in_attention:
     chose: true
@@ -16708,6 +16838,22 @@ settler_walks_along_the_rope:
     time: 2162507.0
     value: The settler scrambles up, takes a few pegs from a sack and the mallet,
       and walks east along the rope to the player, looking down it as they go.
+settler_walks_on_to_instes:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 2162614.0
+- event_state:
+    time: 2162614.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162614.0
+    value: The settler holds up five fingers at Anhes's round place, gets up, brushes
+      off their knees and walks west along the rope to Instes's home, waving the player
+      along, then points at the ground under the rope in front of the middle of her
+      front wall.
 settler_walks_over:
 - object:
     type: event
@@ -17097,8 +17243,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162562.0169
-    value: '{"through": 1028, "queue": [{"timestamp": "2162603.2222", "tag": "speech.chat.settler",
+    time: 2162613.1808
+    value: '{"through": 1036, "queue": [{"timestamp": "2162621.1667", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
@@ -17110,11 +17256,13 @@ simulation_clock:
 - world_clock: 2162418.4001
 - world_clock: 2162276.2069
 - world_clock: 2162531.1695999997
+- world_clock: 2162613.0169
 - world_clock: 2162445.5001000003
 - world_clock: 2162302.0426
 - world_clock: 2162283.1147
 - world_clock: 2162324.2613
 - world_clock: 2162293.1171999997
+- world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162311.9475
 - world_clock: 2162249.0919
@@ -17137,6 +17285,7 @@ simulation_clock:
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2162345.1322000003
+- world_clock: 2162603.4443
 - world_clock: 2162293.7471000003
 - world_clock: 2162301.8027
 - world_clock: 2162549.1695999997

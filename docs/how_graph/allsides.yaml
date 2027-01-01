@@ -327,14 +327,15 @@ story_sim_light_amount:
 
 story_sim_light_amount_midday:
     - description: >
-          All ground of the whole box, dark ground too, gives off 100,000 lux on average. So the less of it glows, the brighter the
-          glowing places are: 140,000 lux on average where 74% glows, 2,000,000 where 5% does. In the Allsides explorer it is a switch
-          that goes with every source of light, and the eye stays set for daylight.
+          All ground of the whole box, dark ground too, gets 100,000 lux on average, the light sent on by rock included. So the less of it
+          glows, the brighter the glowing places are: with 11% glowing and rock that sends on 44%, they give off 800,000 lux on average.
+          In the Allsides explorer it is a switch that goes with every source of light, and the eye stays set for daylight. The older
+          pictures in the Render explorer hold what the ground gives off at 100,000 lux instead, before the rock sends any on.
     - solution:
           value: story_sim_light_amount
           selected: true
           date: '2026-12-29'
-          note: Asked for by the user, as a switch.
+          note: Asked for by the user, as a switch. The average rather than the median, so that a few places may be much brighter; with today's light the two differ by 3%.
     - pro: Dry ground, lit or not, gets about as much light as Earth does at midday when light comes from matter sliding at less than 45 degrees.
     - con: Lit windows, about 300 cd/m^2, no longer show in the usual daylight.
     - how_parent: story_sim_light_amount
@@ -761,7 +762,13 @@ story_sim_rock_limestone:
           date: '2026-12-28'
           note: Picked by the user, for the moment, from the renders.
     - pro: Water carves it into the arches, hollows and pillars this ground already has.
-    - pro: Pale, so it passes on much of the light that reaches it.
+    - pro: Pale, so it passes on much of the light that reaches it. The Allsides explorer has 44%, a slider, as measured on fresh crushed limestone; as building stone it is 50 to 70%.
+    - citation:
+          title: Experimental study on the solar reflectance of crushed rock layer with different sizes (fresh crushed limestone, 0.435)
+          url: https://www.researchgate.net/publication/301708502_Experimental_study_on_the_solar_reflectance_of_crushed_rock_layer_with_different_sizes
+    - citation:
+          title: IES Virtual Environment, Table 14 Solar Absorptivity (limestone, 0.3 to 0.5 taken in)
+          url: https://help.iesve.com/ve2022/table_14_solar_absorptivity.htm
     - pro: Fine-grained and soft to cut, a common building stone.
     - con: On Earth it is mostly made of shells, so it suggests a sea full of life came first.
     - how_parent: story_sim_world_constitution

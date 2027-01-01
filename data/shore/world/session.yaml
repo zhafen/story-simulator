@@ -1,3 +1,17 @@
+anhes_answers_peach_tea:
+- object:
+    type: event
+- event:
+    duration: 17.0
+    start_time: 2163316.3
+- event_state:
+    time: 2163316.3
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163316.3
+    value: The voice of Anhes, the god whose shrine this is, comes from the gold thread.
+      He felt the knot drawn tight. From here on he hears what is said in the ring.
 anhes_answers_the_knot:
 - object:
     type: event
@@ -486,6 +500,13 @@ anhes_place:
 anhes_ring:
 - object:
     type: shrine
+- speech:
+    duration: 8.6667
+    start_time: 2163316.3
+    text: Hi, Peach Tea. I'm here. I felt the thread pull and hoped it was you. Welcome
+      back! Montague has a whole shore to show you, and we've missed you at this table.
+    thread: main
+    type: chat
 - speech:
     duration: 3.5556
     heard_by: settler world_soul
@@ -5987,6 +6008,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 1.1111
+    start_time: 2163302.3
+    text: Thank you, Montague.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
@@ -6030,6 +6057,17 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 0.6667
+    start_time: 2163314.5
+    text: Hi, Anhes?
+    thread: main
+    type: chat
+- position:
+    time: 2163305.8
+    x: 5.3
+    y: -10.6
+    z: 1.1
+- speech:
     duration: 1.1111
     start_time: 2162249.0919
     text: All right, let's head in.
@@ -6055,13 +6093,8 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
-- position:
-    time: 2163270.0
-    x: 5.2
-    y: -12.1
-    z: 1.1
 - velocity:
-    time: 2163270.0
+    time: 2163305.8
     x: 0.0
     y: 0.0
     z: 0.0
@@ -8305,6 +8338,9 @@ player_check_in_73:
 - event:
     duration: 0.2328
     start_time: 2163300.9542
+- event_state:
+    time: 2163301.187
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8312,12 +8348,13 @@ player_check_in_73:
     time: 2163301.187
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player thanks Montague, sits down in the ring, ties a slip knot in
+      the gold thread and calls Anhes, who answers.
 - description:
     time: 2163280.7320000003
     value: 'player''s check-in 73: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163280.7320000003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -8682,6 +8719,20 @@ player_sets_the_round_place_peg:
     time: 2162606.0
     value: The player kneels and holds a peg upright on the line where the settler
       points, and the settler knocks it in with the mallet.
+player_sits_by_the_thread:
+- object:
+    type: event
+- event:
+    duration: 3.2
+    start_time: 2163303.8
+- event_state:
+    time: 2163303.8
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163303.8
+    value: The player steps in through the open south side of the ring and sits down
+      on the ground by the gold thread, beside the settler.
 player_sits_in_the_ring:
 - object:
     type: event
@@ -8761,6 +8812,20 @@ player_thanks_with_eyes_closed:
     time: 2162293.1172
     value: The player tilts their head slightly toward the settler and closes their
       eyes while saying thank you, then opens them again.
+player_ties_a_slip_knot:
+- object:
+    type: event
+- event:
+    duration: 6.5
+    start_time: 2163307.0
+- event_state:
+    time: 2163307.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163307.0
+    value: The player gathers up the gold thread and ties a slip knot in it, as they
+      did the first time they called Anhes, then waits a second.
 player_ties_the_knot:
 - object:
     type: event
@@ -9576,6 +9641,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162810.0
     text: One peg here, one there. That's the east end of the path!
@@ -9608,14 +9681,6 @@ settler:
       peg!
     thread: main
     type: shout
-- speech:
-    duration: 8.6667
-    start_time: 2162634.5
-    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
-      rope at Owzek's and carry it past you, and we pull it on from the peg at my
-      corner.
-    thread: main
-    type: chat
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -9675,17 +9740,17 @@ settler:
     time: 0.0
     value: nonbinary
 - speech:
+    duration: 3.3333
+    start_time: 2162298.2471
+    text: A dance, then? The floor's never had one with two people in it.
+    thread: main
+    type: chat
+- speech:
     duration: 10.0
     start_time: 2162238.8688
     text: Beforehand, no question! Nobody should come to dinner across bare dirt.
       I want them to step out of their shrines and find the way already laid to our
       table. But first, your house!
-    thread: main
-    type: chat
-- speech:
-    duration: 3.3333
-    start_time: 2162298.2471
-    text: A dance, then? The floor's never had one with two people in it.
     thread: main
     type: chat
 - object:
@@ -12674,6 +12739,32 @@ settler_check_in_145:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_146:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1731
+    start_time: 2163301.187
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I shuffle aside on the ground to leave the player room beside the
+      gold thread, lay the mallet down behind me, and sit up straight with my hands
+      folded in my lap, looking from the player to the thread. I wait, saying nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:37:57.831078+00:00'
+    time: 2163301.3600999997
+- description:
+    time: 2163301.187
+    value: 'settler''s check-in 146: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163301.187
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_sits_by_the_thread ended; player_ties_a_slip_knot ended
 settler_check_in_15:
 - check_in_attention:
     chose: true
@@ -18542,9 +18633,15 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163301.187
-    value: '{"through": 1119, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
+    time: 2163301.3600999997
+    value: '{"through": 1125, "queue": [{"timestamp": "2163303.4110999997", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"settler\"]}"}, {"timestamp": "2163315.1667",
+      "tag": "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"settler\"]}"}, {"timestamp": "2163324.9666999998",
+      "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+      \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}], "sight":
+      {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -18569,8 +18666,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
@@ -18605,6 +18702,7 @@ simulation_clock:
 - world_clock: 2162549.1695999997
 - world_clock: 2162837.5563000003
 - world_clock: 2162761.4129000003
+- world_clock: 2163301.3600999997
 - world_clock: 2162557.1723
 - world_clock: 2162265.9820999997
 - world_clock: 2162708.0208

@@ -7342,6 +7342,29 @@ gleaming_black_shoes:
 - mass:
     time: 389.296
     value: 0.8
+gods_are_asked_in:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 2266959.0
+- event_state:
+    time: 2266956.5
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2266956.5
+    value: 'Peach Tea has welcomed the four gods and waved them in through the open
+      double doors. Inside, Montague''s long oak table stands in the middle of the
+      one room, facing the doors and the sea, with a bench on each long side and six
+      places laid: one plate, one bowl, one glass, one cup, and flat oak ends for
+      the rest, with curly oak shavings down the middle for flowers. On a tray in
+      the middle are rye bread, cheese, ham, apples, walnuts, butter and honey, with
+      a jug of fresh water. At one end lie Owzek''s pencil and a sheet headed Agenda
+      for the dinner. Peach Tea and Montague stand on the threshold, Montague on the
+      left, leaving the way in free. Anhes stands in front with the bread, the other
+      three just behind him. Each of them now goes in, or not, as they like, and may
+      say something, short enough that the others get a word in.'
 gods_come_down_to_shore:
 - event:
     duration: 5.0
@@ -14153,6 +14176,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2266954.5
+    text: Good to see you all. Again, welcome. Come in.
+    thread: main
+    type: chat
+- speech:
     duration: 0.8889
     start_time: 2266881.0
     text: Yes, you look great.
@@ -14197,6 +14226,21 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    start_time: 2162826.5
+    text: Wait, what about Dolris? If her shrine goes behind her house, the path has
+      to reach over there too.
+    thread: main
+    type: chat
+- speech:
+    duration: 9.3333
+    start_time: 2163493.0
+    text: Montague, what do you think? I think everything seems to be in line now,
+      but I'd say that the spacing between the houses is maybe not quite what we want.
+      What do you think?
+    thread: main
+    type: chat
+- speech:
     duration: 17.1111
     start_time: 2163326.0
     text: It's good to be back. Montague has already showed me the shore. It's really
@@ -14210,21 +14254,6 @@ player:
     start_time: 2163770.0
     text: Thank you for the walk. It's great to see it coming together. Let's go back
       and talk to Anhes.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.1111
-    start_time: 2162826.5
-    text: Wait, what about Dolris? If her shrine goes behind her house, the path has
-      to reach over there too.
-    thread: main
-    type: chat
-- speech:
-    duration: 9.3333
-    start_time: 2163493.0
-    text: Montague, what do you think? I think everything seems to be in line now,
-      but I'd say that the spacing between the houses is maybe not quite what we want.
-      What do you think?
     thread: main
     type: chat
 - speech:
@@ -16581,6 +16610,9 @@ player_check_in_108:
 - event:
     duration: 0.2067
     start_time: 2266875.6667
+- event_state:
+    time: 2266693.8918
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -16588,12 +16620,15 @@ player_check_in_108:
     time: 2266875.8734
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player welcomes the four gods and waves them in through the open doors.
 - description:
     time: 2266693.8918
     value: 'player''s check-in 108: player takes in the surroundings and may act.'
 - event_state:
-    time: 2266693.8918
-    value: planned
+    time: 2266875.8734
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -20918,6 +20953,19 @@ player_waves_and_says_yes:
     time: 2162190.985
     value: complete
 - involved_entity: settler
+player_waves_them_in:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 2266956.5
+- event_state:
+    time: 2266956.5
+    value: complete
+- involved_entity: settler anhes owzek dolris instes
+- description:
+    time: 2266956.5
+    value: The player gestures at the open doors, inviting them all in.
 player_writes_the_agenda:
 - object:
     type: event
@@ -22897,16 +22945,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -22922,13 +22970,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -22936,6 +22977,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -33184,6 +33232,34 @@ settler_check_in_188:
     why: anhes came into sight; dolris came into sight; instes came into sight; owzek
       came into sight; player_smiles_at_the_settler ended; player_takes_the_right_side
       ended
+settler_check_in_189:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1762
+    start_time: 2266881.8889
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I press my fingertips to my waistcoat and grow a full inch. Then my
+      eyes go past the player''s shoulder to the four out there on the shore, and
+      I grip the doorpost with one hand.\n\"Peach Tea. Peach Tea! They''re here.\"\nI
+      let go of the post, straighten my bow tie and bow very low to the four of them,
+      one arm held out toward the open doors."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T21:17:45.713892+00:00'
+    time: 2266882.0651000002
+- description:
+    time: 2266875.8734
+    value: 'settler''s check-in 189: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2266875.8734
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -41120,6 +41196,9 @@ simulation_clock:
 - turn_state:
     time: 27965.700800000002
     value: '{"through": 483, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 27965.700800000002
+    value: '{"through": 486, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -41139,11 +41218,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2162445.5001000003
@@ -41170,8 +41249,9 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
+- world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -41223,8 +41303,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -41234,8 +41314,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -41283,9 +41363,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 27965.700800000002
-    value: '{"through": 486, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 28059.042
     value: '{"through": 490, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -42025,6 +42102,10 @@ simulation_clock:
     time: 2163297.8537
     value: '{"through": 1109, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2163280.7320000003
+    value: '{"through": 1116, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -42261,10 +42342,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2163280.7320000003
-    value: '{"through": 1116, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2163301.187
     value: '{"through": 1119, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -42878,6 +42955,21 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2266882.0651000002
+    value: '{"through": 1431, "queue": [{"timestamp": "2266938.7222", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2266953.1667", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}, {"timestamp": "2266956.9444", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
+      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
+      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
+      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
+      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
+      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

@@ -454,12 +454,15 @@ story_sim_light_color_palette_single:
 story_sim_light_color_palette_regions:
     - description: >
           The seven brightest colours spread out on a large scale: all spots of one region share a colour, and the next region has
-          another. Around Shore city they are cream (#e7d5b3), out to 32 km at least. The regions' size (72 km) is a first guess.
+          another. All ground within 50 km of Shore is cream (#e7d5b3), and 58% of the light that reaches Shore comes from it. Beyond,
+          regions of about 25 km each get one of the seven colours at random, from a fixed seed (apps/cosmic_web/regions.py). With that
+          draw, cream gives 64% of Shore's light and each other colour 3 to 7%. The Allsides explorer shows it. Older pictures in the
+          Render explorer have cream to 32 km at least, and regions of 72 km.
     - solution:
           value: story_sim_light_color_palette_use
           selected: true
           date: '2026-12-28'
-          note: Picked by the user, with cream around Shore city.
+          note: Picked by the user, with cream where most of Shore's light comes from and other colours in the distance. The 50 km, the 25 km and the seed are a first guess.
     - pro: Each place has one calm mood, and the colour still tells far places apart.
     - citation:
           title: Shore city in the Render explorer

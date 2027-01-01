@@ -18,6 +18,7 @@ PEAK = 0.0  # world time (s) when all colours peaked together
 FAINTEST = 0.01  # of full brightness, so that the colours still show
 COLORS = {"ice": "#a4dddb", "leaf": "#d0da91", "cream": "#e7d5b3", "yellow": "#e8c170", "apricot": "#da863e", "pink": "#df84a5",
           "white": "#ffffff"}
+SHORE = {"cream": .64, "white": .07, "pink": .07, "leaf": .06, "yellow": .06, "ice": .05, "apricot": .03}  # share of Shore's light from each colour, with regions.py's draw
 _TO_XYZ = np.array([[.4124564, .3575761, .1804375], [.2126729, .7151522, .0721750], [.0193339, .1191920, .9503041]])
 
 
@@ -76,7 +77,14 @@ def sky(time: float) -> dict:
     return out
 
 
+def light_at_shore(time: float) -> float:
+    """How light it is in Shore, against the moment when all colours peak."""
+    now = sky(time)
+    return sum(share * now[name]["brightness"] for name, share in SHORE.items()) / sum(SHORE.values())
+
+
 if __name__ == "__main__":
     for name, now in sorted(sky(float(sys.argv[1])).items(), key=lambda row: row[1]["period"]):
         print(f"{name:8s} {wavelength(COLORS[name]):5.1f} nm  every {now['period'] / 3600:6.1f} h  {now['brightness']:4.0%} "
               f"{'swelling' if now['swelling'] else 'fading':8s}  next peak in {now['next_peak'] / 3600:5.1f} h")
+    print(f"Shore is at {light_at_shore(float(sys.argv[1])):.0%} of its fullest light")

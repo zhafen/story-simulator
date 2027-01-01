@@ -3,7 +3,7 @@
     python apps/cosmic_web/build_world.py SNAPSHOT_DIR OCEAN_DIR OUT_DIR
 
 OCEAN_DIR is what ocean.py wrote its ocean and town to. Heat and speed are measured there the first time, which takes a few minutes.
-Writes index.html and land.json, which is served beside it. Lengths are in Mpc/h, one of which is build.SCALE km.
+Writes index.html, and land.json and regions.json (regions.py), which are served beside it. Lengths are in Mpc/h, one of which is build.SCALE km.
 Everything is moved so that the deepest place of the sea is in the middle: the box repeats, so any place can be.
 
 Components
@@ -335,6 +335,7 @@ def main(directory: str, ocean_dir: str, out: str) -> None:
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "land.json").write_text(json.dumps(data))
     shutil.copy(HERE / "world.html", Path(out) / "index.html")
+    shutil.copy(HERE / "regions.json", out)
     print({k: round(len(json.dumps(v)) / 1e6, 2) for k, v in data.items() if len(json.dumps(v)) > 1e4}, "MB")
 
 

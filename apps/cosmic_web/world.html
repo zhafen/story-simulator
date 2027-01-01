@@ -147,7 +147,7 @@ void main(){gl_Position=vec4(vec2(gl_VertexID%2,gl_VertexID/2)*4.-1.,0.,1.);}
 <script id="fragment" type="x-shader/x-fragment">#version 300 es
 precision highp float;precision highp int;precision highp sampler3D;precision highp usampler3D;precision highp sampler2D;
 uniform sampler3D uFine,uLand,uPatch,uSea,uFar,uSeaFar,uLight,uGlow;uniform usampler3D uNear;uniform sampler2D uSpots;
-uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt,uSlant;uniform mat3 uCityWay;
+uniform sampler3D uHues;uniform float uMany;uniform vec2 uSize,uJitter;uniform vec3 uEye,uRight,uUp,uFwd,uTint,uPatchAt,uCityAt,uSlant;uniform mat3 uCityWay;
 uniform vec3 uFromFoot,uInLand,uInPatch;uniform ivec3 uAtLand,uAtPatch;uniform mat3 uBodyWay;uniform float uVoxel,uClear;uniform int uPerson;uniform sampler2D uViews;
 uniform vec4 uTowers[64];uniform float uFeet[64];uniform int uCount;
 uniform float uTan,uNearCut,uScale,uReach,uHide,uShow,uFill,uLit,uWindows,uSeed,uPatchAcross,uAngle,uMid,uExpose;uniform vec4 uRise;
@@ -165,6 +165,7 @@ float solid(vec3 rd,float t){ // land along a ray from the eye; near a person, c
  if(w<1.)v=exact(uLand,uAtLand,uInLand+d*float(textureSize(uLand,0).x)/BOX);if(w>0.)v=mix(v,exact(uPatch,uAtPatch,uInPatch+d*float(textureSize(uPatch,0).x)/uPatchAcross),w);return v*2.-1.00392;}
 float sea(vec3 p){return texture(uSea,at(p)).r;}
 float glow(vec3 p){return texture(uLight,at(p)).r;}
+vec3 tint(vec3 p){if(uMany==0.)return uTint;vec3 c=texture(uHues,at(p)).rgb;return c/(uMid>0.?dot(c,vec3(.2126,.7152,.0722)):max(c.r,max(c.g,c.b)));} // the color of light where it comes from, or close to where it lands
 vec3 slope(vec3 p,float e){vec2 h=vec2(e,0);return vec3(land(p+h.xyy)-land(p-h.xyy),land(p+h.yxy)-land(p-h.yxy),land(p+h.yyx)-land(p-h.yyx));}
 vec3 seaslope(vec3 p){vec2 h=vec2(CELL,0);return vec3(sea(p+h.xyy)-sea(p-h.xyy),sea(p+h.yxy)-sea(p-h.yxy),sea(p+h.yyx)-sea(p-h.yyx));}
 vec3 lightslope(vec3 p){vec2 h=vec2(CELL,0);return vec3(glow(p+h.xyy)-glow(p-h.xyy),glow(p+h.yxy)-glow(p-h.yxy),glow(p+h.yyx)-glow(p-h.yyx));}
@@ -180,18 +181,18 @@ vec3 stone(vec3 p,float pixel){ // limestone: pale beds, bent, with fine veins; 
 vec3 spots(vec3 p){uvec2 n=texture(uNear,at(p)).rg;float g=0.;
  for(int k=0;k<2;k++){uint i=k==0?n.r:n.g;if(i==0u)continue;ivec2 c=ivec2(int(i-1u)%128,int(i-1u)/128*2);
   vec4 s=texelFetch(uSpots,c,0);float d=length(p-s.xyz)/s.w;if(d<1.)g+=texelFetch(uSpots,c+ivec2(0,1),0).r*pow(1.-d*d,2.);}
- return uTint*min(g*uLit*2.4,uMid>0.?1e4:3.);}
+ return tint(p)*min(g*uLit*2.4,uMid>0.?1e4:3.);}
 vec3 windows(vec3 p){vec3 q=(p-uCityAt)*uCityWay*uScale;float r=length(q);return PANE*uWindows*(.34*exp(-r*r/.16)+.02/(.3+r*r*r));}
 vec3 lit(vec3 p,vec3 n,float open){ // light from the glowing ground, most from where there is more of it
- if(uMid>0.){vec3 q=p+n*CELL*.8;float l=glow(q);return uTint*l*clamp(1.+.6*dot(n,lightslope(q))/max(l,1e-6),.55,1.35)*mix(.8,1.,open)+uFill*vec3(1.,.94,.85)*open;}
+ if(uMid>0.){vec3 q=p+n*CELL*.8;float l=glow(q);return tint(q)*l*clamp(1.+.6*dot(n,lightslope(q))/max(l,1e-6),.55,1.35)*mix(.8,1.,open)+uFill*vec3(1.,.94,.85)*open;}
  vec3 q=p+n*CELL*.8,s=lightslope(q);float l=glow(q),way=dot(n,s/max(length(s),1e-6));
- return uTint*uLit*l*(.42+.58*max(way*.75+.25,0.))*mix(.45,1.,open)+uFill*(.6+.4*dot(n,normalize(uUp*.7+uRight*.3-uFwd*.6)))*vec3(1.,.94,.85)*open;}
+ return tint(q)*uLit*l*(.42+.58*max(way*.75+.25,0.))*mix(.45,1.,open)+uFill*(.6+.4*dot(n,normalize(uUp*.7+uRight*.3-uFwd*.6)))*vec3(1.,.94,.85)*open;}
 vec3 ground(vec3 p,vec3 rd,float t,bool cut){
  float pixel=t*uTan*2./uSize.y,e=mix(.055,.022,edge(p));vec3 n=cut?-uFwd:-normalize(slope(p,max(e,pixel))+1e-6);
  float open=clamp(texture(uFar,at(p+n*CELL*4.)).r*32./4.,0.,1.);vec3 s=stone(p,pixel);
- if(cut)return s*vec3(.34,.30,.27)*(uFill*(uMid>0.?16.:1.6)+uTint*uLit*glow(p)*.12);
+ if(cut)return s*vec3(.34,.30,.27)*(uFill*(uMid>0.?16.:1.6)+tint(p)*uLit*glow(p)*.12);
  float g;if(uSlant.z!=0.){float s=uSlant.x+uSlant.y*255.*texture(uFine,at(p)).r,v=exp(texture(uGlow,at(p)).r)/abs(uSlant.z);g=uSlant.z>0.?v*sliding(s):log(max(v*abs(s),1e-9));}else if(uRise.w!=0.)g=log(max(uRise.z*sinh(uRise.x+uRise.y*255.*texture(uFine,at(p)).r),1e-9)/uRise.w);else g=texture(uGlow,at(p)).r;g=min(g,4.); // in or out alike; with a slant, uGlow holds the speed
- return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+uTint*uShow*max(g,0.)*(.7+.6*s.g)*(uMid>0.?1./1.06:1.);}
+ return s*(lit(p,n,open)+windows(p+n*.02))+spots(p)+tint(p)*uShow*max(g,0.)*(.7+.6*s.g)*(uMid>0.?1./1.06:1.);}
 vec3 sky(vec3 d){vec3 c=floor(d*190.);float h=hash(c+3.);return vec3(.004,.006,.010)+(h>.9975&&uMid==0.?vec3(.5,.55,.6)*(h-.9975)*160.*(1.-smoothstep(.1,.5,length(fract(d*190.)-.5))):vec3(0));}
 vec2 slab(vec3 a,vec3 d,vec3 lo,vec3 hi){vec3 x=(lo-a)/d,y=(hi-a)/d,m=min(x,y),M=max(x,y);return vec2(max(m.x,max(m.y,m.z)),min(M.x,min(M.y,M.z)));}
 float city(vec3 a,vec3 d,out vec3 q,out vec3 n,out int which){ // in km from the middle of the city, along east, north and up
@@ -234,14 +235,14 @@ void main(){
   if(l>0.){float a=last,b=t;for(int k=0;k<halves;k++){float m=(a+b)*.5;if(solid(rd,m)>0.)b=m;else a=m;}
    t=b;p=ro+rd*b;done=true;if(!wet||t-last<1e-4)break;}
   if(wet){vec3 now=pass*exp(-absorb*(t-last));vec3 mid=ro+rd*(t+last)*.5;float under=texture(uSeaFar,at(mid)).r*32.*CELL;
-   col+=(pass-now)*THROWN*(uTint*uLit*glow(mid)*exp(-under*mean*.25)*.55+uFill*.5*exp(-under*mean*.2));pass=now;if(max(pass.r,max(pass.g,pass.b))<.012){done=false;tc=1e9;pass=vec3(0);lost=false;break;}}
+   col+=(pass-now)*THROWN*(tint(mid)*uLit*glow(mid)*exp(-under*mean*.25)*.55+uFill*.5*exp(-under*mean*.2));pass=now;if(max(pass.r,max(pass.g,pass.b))<.012){done=false;tc=1e9;pass=vec3(0);lost=false;break;}}
   if(done||last_one){lost=false;break;}
   if((w>0.)!=wet){float a=last,b=t;for(int k=0;k<halves;k++){float m=(a+b)*.5;if((sea(ro+rd*m)>0.)!=wet)b=m;else a=m;}
    vec3 h=ro+rd*b,n=-normalize(seaslope(h)+1e-6);if(!wet){
     float pixel=b*uTan*2./uSize.y;vec3 r=h*26.;n=normalize(n+(vec3(noise(r),noise(r+9.),noise(r+21.))-.5)*.05*(1.-smoothstep(.005,.05,pixel)));
     float c=max(dot(n,-rd),0.),f=.03+.97*pow(1.-c,5.);vec3 back=reflect(rd,n),seen=vec3(0);
-    for(int k=0;k<5;k++){float d=.25*pow(1.9,float(k));vec3 z=h+back*d;if(land(z)>0.){seen=vec3(.66,.58,.46)*(uTint*uLit*glow(z)*1.1+uFill*.7);break;}seen=max(seen,uTint*uLit*glow(z)*.22);}
-    col+=pass*(f*seen+(1.-f)*uHide*THROWN*(uTint*uLit*glow(h+n*.1)*.42+uFill*.42*(.6+.4*c)));pass*=(1.-f)*(1.-uHide);}
+    for(int k=0;k<5;k++){float d=.25*pow(1.9,float(k));vec3 z=h+back*d;if(land(z)>0.){seen=vec3(.66,.58,.46)*(tint(z)*uLit*glow(z)*1.1+uFill*.7);break;}seen=max(seen,tint(z)*uLit*glow(z)*.22);}
+    col+=pass*(f*seen+(1.-f)*uHide*THROWN*(tint(h)*uLit*glow(h+n*.1)*.42+uFill*.42*(.6+.4*c)));pass*=(1.-f)*(1.-uHide);}
    else pass*=.9;
    wet=!wet;last=b;t=b+.012;continue;}
   float rock=texture(uFar,at(p)).r*32.-1.9,shore=(texture(uSeaFar,at(p)).r*32.-3.6)*CELL,rate=i>0?abs(w-before)/max(t-last,1e-4):9.;
@@ -256,8 +257,8 @@ void main(){
   else if(uPerson>0&&t>=tc)col+=pass*pow(cloth.rgb,vec3(2.2))*lit(ro+rd*tc,uBodyWay*cn,.9)*mix(.55,1.,clamp(dot(uFromFoot+rd*tc,uBodyWay[2])/uVoxel/26.,0.,1.));
   else if(t>=tc-1e-3)col+=pass*tower(ro+rd*tc,q,cn,which,tc);
   else if(lost||t>=end-1e-3)col+=pass*(wet?THROWN*uFill*.1:sky(rd));}
- float air=0.,far=min(t,end)-begin;for(int k=0;k<6;k++){float m=begin+far*(float(k)+.5)/6.;air+=glow(ro+rd*m);}
- col+=uTint*uLit*air/6.*min(far,8.)*(uMid>0.?.0005:.006);
+ vec3 air=vec3(0);float far=min(t,end)-begin;for(int k=0;k<6;k++){vec3 m=ro+rd*(begin+far*(float(k)+.5)/6.);air+=tint(m)*glow(m);}
+ col+=uLit*air/6.*min(far,8.)*(uMid>0.?.0005:.006);
  o=vec4(tone(col),1);}
 </script>
 <script id="stalk" type="x-shader/x-vertex">// follows the fragment shader's own functions, so that lines are hidden by the same land, water and towers
@@ -298,10 +299,10 @@ const $=id=>document.getElementById(id),BOX=25,HALF=12.5,N=128,M=64,CELL=BOX/N;
 const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),unit=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l,a[2]/l];};
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mod=(x,n)=>((x%n)+n)%n;
 const turn=(v,axis,a)=>{const c=Math.cos(a),s=Math.sin(a),k=dot(axis,v)*(1-c),w=cross(axis,v);return v.map((x,i)=>x*c+w[i]*s+axis[i]*k);};
-const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"};
+const COLORS={Cream:"#e7d5b3",White:"#ebede9",Ice:"#a4dddb",Leaf:"#d0da91",Yellow:"#e8c170",Apricot:"#da863e",Pink:"#df84a5"},MIXED="Mixed"; // cream around Shore, and a color for each region further off (regions.py)
 const WATER={Clear:[15,.12],Murky:[2.5,.2],Deep:[.7,.4],Solid:[.1,.75]};
 const USUAL={level:-1.5712,share:.0069,angle:6}; // the sea stands this much lower, in gravity's potential, than in the water that was let fall
-const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:"Cream",own:[],city:null,windows:true,fill:.32,gravity:false,shows:"city",
+const fresh=()=>({scale:5,level:USUAL.level,reach:.7,source:"along",share:USUAL.share,angle:USUAL.angle,bright:.617,midday:true,exposure:1,color:MIXED,own:[],city:null,windows:true,fill:.32,gravity:false,shows:"city",
  camera:{at:[-.6366,-4.1901,7.0647],dir:unit([-.2801,-.9127,.2976]),dist:23.2771,cut:0,up:unit([-.7894,-.1912,.5833])}}); // chosen by the user in this page
 let S=fresh(),D,G={},gl,fail=t=>{$("wait").hidden=false;$("wait-bar").hidden=true;$("wait-told").textContent=t;};
 
@@ -557,21 +558,26 @@ const start=()=>{
  [program,U]=build("fragment");[copier,V]=build("copier");gl.bindVertexArray(plainWay=gl.createVertexArray());
  floats=!!(gl.getExtension("EXT_color_buffer_float")||gl.getExtension("EXT_color_buffer_half_float"));
  const byte=[gl.R8,gl.RED,gl.UNSIGNED_BYTE],half=[gl.R16F,gl.RED,gl.FLOAT],pair=[gl.RG16UI,gl.RG_INTEGER,gl.UNSIGNED_SHORT];
- Object.entries({uFine:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null,uViews:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
+ Object.entries({uFine:byte,uLand:byte,uPatch:byte,uSea:half,uFar:byte,uSeaFar:byte,uLight:half,uGlow:half,uNear:pair,uSpots:null,uViews:null,uHues:null}).forEach(([k,kind],unit)=>{T[k]={kind,unit,tex:gl.createTexture(),whole:kind===pair};});
  gl.activeTexture(gl.TEXTURE0+T.uSpots.unit);gl.bindTexture(gl.TEXTURE_2D,T.uSpots.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
  {const px=new Uint8Array(60*28*4);VIEWS.forEach((v,n)=>v.split("/").forEach((row,y)=>[...row].forEach((c,x)=>{if(DYES[c])px.set([1,3,5].map(i=>parseInt(DYES[c].slice(i,i+2),16)).concat(255),((y*60)+n*20+x)*4);})));
   gl.activeTexture(gl.TEXTURE0+T.uViews.unit);gl.bindTexture(gl.TEXTURE_2D,T.uViews.tex);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,60,28,0,gl.RGBA,gl.UNSIGNED_BYTE,px);}
- load3("uLand",256,G.land);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);
+ load3("uLand",256,G.land);load3("uPatch",D.patch.grid,G.patch);load3("uFar",N,G.far);hued();
  low={tex:gl.createTexture(),fbo:gl.createFramebuffer()};full={tex:gl.createTexture(),fbo:gl.createFramebuffer()};return true;};
+const HUES=64,hued=()=>{ // the color of every place: cream around home, elsewhere that of the nearest region's middle
+ const {home,regions}=D.regions,put=(l)=>[l.at.map(x=>x),[1,3,5].map(i=>Math.round(255*(parseInt(COLORS[l.color[0].toUpperCase()+l.color.slice(1)].slice(i,i+2),16)/255)**2.2))],all=regions.map(put),[at,own]=put(home),px=new Uint8Array(HUES**3*4);
+ const off=(p,q)=>{let d=0;for(let k=0;k<3;k++){const x=Math.abs(p[k]-q[k]),y=Math.min(x,BOX-x);d+=y*y;}return d;};
+ for(let x=0,i=0;x<HUES;x++)for(let y=0;y<HUES;y++)for(let z=0;z<HUES;z++,i+=4){const p=[x,y,z].map((v,k)=>mod((v+.5)/HUES*BOX-HALF+D.middle[k],BOX));let c=own;if(off(p,at)>=home.reach**2){let least=1e9;for(const [q,hue] of all){const d=off(p,q);if(d<least){least=d;c=hue;}}}px.set(c,i);px[i+3]=255;}
+ gl.activeTexture(gl.TEXTURE0+T.uHues.unit);gl.bindTexture(gl.TEXTURE_3D,T.uHues.tex);gl.texStorage3D(gl.TEXTURE_3D,1,gl.RGBA8,HUES,HUES,HUES);gl.texSubImage3D(gl.TEXTURE_3D,0,0,0,0,HUES,HUES,HUES,gl.RGBA,gl.UNSIGNED_BYTE,px);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,k,gl.LINEAR);};
 const sized=(b,w,h,deep)=>{if(b.w===w&&b.h===h)return;b.w=w;b.h=h;gl.activeTexture(gl.TEXTURE15);gl.bindTexture(gl.TEXTURE_2D,b.tex);gl.texImage2D(gl.TEXTURE_2D,0,deep?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,deep?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.bindFramebuffer(gl.FRAMEBUFFER,b.fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,b.tex,0);};
 const hides=reach=>{const a=Object.values(WATER);if(reach>=a[0][0])return a[0][1];for(let i=1;i<a.length;i++)if(reach>=a[i][0]){const k=Math.log(reach/a[i][0])/Math.log(a[i-1][0]/a[i][0]);return a[i][1]+(a[i-1][1]-a[i][1])*k;}return .85;};
-const tint=()=>{const c=COLORS[S.color];const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);const most=S.midday?.2126*v[0]+.7152*v[1]+.0722*v[2]:m;return v.map(x=>x/most);}; // the same lux in every color
+const tint=()=>{const c=COLORS[S.color]||COLORS.Cream;const v=[1,3,5].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),m=Math.max(...v);const most=S.midday?.2126*v[0]+.7152*v[1]+.0722*v[2]:m;return v.map(x=>x/most);}; // the same lux in every color
 const tell=(U,b,jitter)=>{ // the shader all it needs to know
  const {eye,f,r,u}=frame();for(const k in T)gl.uniform1i(U[k],T[k].unit);
  const c=G.city;gl.uniform2f(U.uSize,b.w,b.h);gl.uniform2f(U.uJitter,...jitter);gl.uniform3fv(U.uEye,eye);gl.uniform3fv(U.uRight,r);gl.uniform3fv(U.uUp,u);gl.uniform3fv(U.uFwd,f);
- gl.uniform3fv(U.uTint,tint());gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
+ gl.uniform3fv(U.uTint,tint());gl.uniform1f(U.uMany,S.color===MIXED?1:0);gl.uniform3fv(U.uPatchAt,D.patch.at);gl.uniform1f(U.uPatchAcross,D.patch.across);gl.uniform3fv(U.uCityAt,c.at);gl.uniformMatrix3fv(U.uCityWay,false,c.way.flat());
  gl.uniform4fv(U.uTowers,D.towers.flat());gl.uniform1fv(U.uFeet,G.feet);gl.uniform1i(U.uCount,person()?0:D.towers.length);
  {const p=G.person,split=(v,n,a)=>{const q=v.map(x=>x*n-.5),i=q.map(Math.floor);gl.uniform3iv(U["uAt"+a],i);gl.uniform3fv(U["uIn"+a],q.map((x,k)=>x-i[k]));};gl.uniform1i(U.uPerson,person()?1:0);gl.uniform1f(U.uVoxel,VOXEL/S.scale);gl.uniform1f(U.uClear,person()&&cam.dist<1?Math.max(1e-5,-.3*footing(eye,cam.up)):.03);gl.uniform3fv(U.uFromFoot,add(eye,p.at,-1));gl.uniformMatrix3fv(U.uBodyWay,false,[...p.left,...p.ahead,...p.up]);
   split(p.at.map(v=>v/BOX+.5),256,"Land");split(p.at.map((v,i)=>(v-D.patch.at[i])/D.patch.across+.5),D.patch.grid,"Patch");}
@@ -628,11 +634,11 @@ const middayTold=()=>{const s=G.seen;$("midday").setAttribute("aria-pressed",S.m
 const controls=()=>{$("scale").value=Math.log10(S.scale);$("level").value=toSlider(S.level);$("murk").value=Math.log10(S.reach);$("source").value=S.source;$("share").value=Math.log(S.share/.005)/Math.log(100);$("angle").value=S.angle;$("bright").value=Math.log10(S.midday?S.exposure:S.bright);$("cut").value=cam.cut;$("fill").value=S.fill;};
 const settings=()=>{const r=(v,n=4)=>+v.toFixed(n),c=G.city;return {what:"Allsides explorer settings",units:"places in Mpc/h of the 25 Mpc/h box, lengths in km, directions as east, north, up",km_per_unit:r(S.scale,2),
  sea:{potential_shift:r(S.level),main_sea_potential:r(G.levels[0]),light_reaches_km:r(S.reach,3),surface_hides:r(hides(S.reach),2),mean_depth_km:r(G.depth.mean*S.scale,2)},
- light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color],own:S.own},
+ light:{source:S.source,glows_by:S.source==="along"?"angle":S.source==="spots"||S.source==="none"?null:"share",largest_angle:S.angle,share_of_ground:r(S.share),share_that_glows:S.source==="spots"||S.source==="none"?null:r(G.glows),brightness:r(S.bright,3),midday_average:{on:S.midday,average_lux:S.midday&&G.seen&&G.seen.mean?MIDDAY:null,lit_ground_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY/G.seen.share):null,brightest_hundredth_lux:S.midday&&G.seen&&G.seen.mean?Math.round(MIDDAY*G.seen.top):null,exposure:r(S.exposure,3)},color:S.color,hex:COLORS[S.color]||null,own:S.own},
  city:{at:absolute(c.at),way:c.way.map(w=>w.map(x=>r(x))),own_place:!!S.city,lit_windows:S.windows,shows:S.shows},fill:S.fill,gravity_lines:S.gravity,
  camera:{looks_at:absolute(cam.at),looks_at_from_middle:cam.at.map(x=>r(x,person()?8:4)),eye_direction:cam.dir.map(x=>r(x)),up:cam.up.map(x=>r(x)),distance:r(cam.dist,person()?8:4),cut:cam.cut,fov_degrees:50}};};
 const restore=s=>{try{if(!s||!s.sea)return;const num=(v,a,b,d)=>typeof v==="number"&&isFinite(v)?clamp(v,a,b):d,place=p=>Array.isArray(p)&&p.length===3&&p.every(x=>typeof x==="number"&&isFinite(x)),f=fresh();
- S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color])S.color=l.color;
+ S.scale=num(s.km_per_unit,1,100,f.scale);S.level=num(s.sea.potential_shift,-14,9,f.level);S.reach=num(s.sea.light_reaches_km,.05,20,f.reach);const l=s.light||{};if(["along","through","rising","vertical","spots","heat","speed","strong","weak","none"].includes(l.source))S.source=l.source;S.share=num(l.share_of_ground,.005,.5,f.share);S.angle=Math.round(num(l.largest_angle,0,90,f.angle));const m=l.midday_average||{};S.midday=m.on!==false;S.exposure=num(m.exposure,.03,32,1);S.bright=num(l.brightness,.03,32,f.bright);if(COLORS[l.color]||l.color===MIXED)S.color=l.color;
  S.own=(Array.isArray(l.own)?l.own:[]).filter(o=>o&&place(o.at)&&o.reach_km>0).slice(0,200);if(s.city&&s.city.own_place&&place(s.city.at)&&s.city.way.every(place))S.city={at:s.city.at,way:s.city.way};S.windows=!s.city||s.city.lit_windows!==false;S.shows=s.city&&s.city.shows==="person"?"person":"city";S.fill=num(s.fill,0,1,f.fill);S.gravity=s.gravity_lines===true;
  const c=s.camera;if(c&&place(c.looks_at_from_middle)&&place(c.eye_direction)&&place(c.up))S.camera={at:c.looks_at_from_middle,dir:unit(c.eye_direction),dist:num(c.distance,S.shows==="person"?1e-5:.05,60,20),cut:num(c.cut,0,1,0),up:unit(c.up)};}catch{S=fresh();}};
 const save=()=>{const t=JSON.stringify(settings());$("settings").value=JSON.stringify(settings(),null,1);try{localStorage.setItem("allsides-explorer",t);}catch{}};
@@ -653,7 +659,7 @@ const listen=()=>{
  slider("cut",v=>{trip=null;cam.cut=v;});slider("fill",v=>{S.fill=v;});slider("reach",()=>{});
  on("source","change",e=>{S.source=e.target.value;lightUp();told();wake();});
  for(const n in WATER){const b=document.createElement("button");b.id="murk-"+n.toLowerCase();b.textContent=n;b.onclick=()=>{S.reach=WATER[n][0];if(S.midday)later("light");controls();told();wake();};$("murk-row").append(b);const m=document.createElement("span");m.textContent="|";m.style.left=`${(Math.log10(WATER[n][0])+1.2)/2.5*100}%`;$("murk-marks").append(m);}
- for(const n in COLORS){const b=document.createElement("button");b.className="color";b.id="color-"+n.toLowerCase();b.dataset.color=n;b.style.setProperty("--c",COLORS[n]);b.setAttribute("aria-label",n);b.onclick=()=>{S.color=n;told();wake();};$("colors").append(b);}
+ for(const n of [MIXED,...Object.keys(COLORS)]){const b=document.createElement("button");b.className="color";b.id="color-"+n.toLowerCase();b.dataset.color=n;b.style.setProperty("--c",COLORS[n]||`conic-gradient(${Object.values(COLORS).join()},${COLORS.Cream})`);b.setAttribute("aria-label",n);b.onclick=()=>{S.color=n;told();wake();};$("colors").append(b);}
  for(const [id,at,text] of [["level",(1+toSlider(USUAL.level))/2,"today"],["share",Math.log(USUAL.share/.005)/Math.log(100),pct(USUAL.share)],["angle",USUAL.angle/90,`${USUAL.angle}°`]]){$(id+"-mark").style.left=`${at*100}%`;$(id+"-mark").textContent=text;}$("scale-mark").style.left=`${Math.log10(5)/2*100}%`;
  on("own-add","click",()=>pickTool("add","Tap the ground to add lights. Press Add again when done."));on("own-move","click",()=>S.own.length&&pickTool("move","Tap where your last light should go."));on("own-drop","click",()=>{S.own.pop();later("light");});
  on("city-put","click",()=>pickTool("city",`Tap the ground to put the ${person()?"person":"city"} there.`));on("city-home","click",()=>{S.city=null;stand();told();travel(goes.city);controls();wake();});on("city-lit","click",()=>{S.windows=!S.windows;told();wake();});
@@ -683,7 +689,7 @@ const run=async kept=>{
  try{
   const back=await fetch("land.json");if(!back.ok)throw Error("The land didn't load. Reload the page to try again.");
   const whole=+back.headers.get("content-length")||7e6,reader=back.body.getReader(),parts=[];let got=0;for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;$("wait-bar").value=Math.min(1,got/whole);say("wait-told",`Loading the land, ${(got/1e6).toFixed(1)} MB`);}
-  D=JSON.parse(await new Blob(parts).text());say("wait-told","Raising the land");await new Promise(r=>setTimeout(r,30));
+  D=JSON.parse(await new Blob(parts).text());const hues=await fetch("regions.json");if(!hues.ok)throw Error("The colors didn't load. Reload the page to try again.");D.regions=await hues.json();say("wait-told","Raising the land");await new Promise(r=>setTimeout(r,30));
   const cube=n=>[n,n,n],real=(q,s)=>{const f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=s[0]+s[1]*q[i];return f;};
   const [l,p,h,he,sp,ri,th,ve,w,b,places,level]=await Promise.all([unpack(D.land,Uint8Array,cube(256)),unpack(D.patch.land,Uint8Array,cube(D.patch.grid)),unpack(D.high.data,Uint16Array,cube(N),[0,0,1]),unpack(D.heat.data,Uint8Array,cube(N),[2]),unpack(D.speed.data,Uint8Array,cube(N),[2]),unpack(D.rising.data,Uint8Array,cube(256)),unpack(D.slant.data,Uint8Array,cube(256)),unpack(D.vertical.data,Uint8Array,cube(N),[2]),unpack(D.whose,Uint8Array,cube(N)),unpack(D.behind.data,Uint8Array,cube(N)),unpack(D.ground.at,Uint8Array,[1,1,1]),unpack(D.ground.level,Uint8Array,[1,1,1])]);
   G={land:l,patch:p,phi:real(h,D.high.steps),heat:real(he,D.heat.steps),speed:real(sp,D.speed.steps),rising:ri,slant:th,vertical:real(ve,D.vertical.steps).map(x=>D.against.vertical*Math.sinh(x)),whose:w,behind:real(b,D.behind.steps),level,sea:new Float32Array(N**3),seaFar:new Uint8Array(M**3),mark:new Uint8Array(M**3),glow:new Float32Array(N**3),light:new Float32Array(N**3),near:new Uint16Array(2*N**3)};
@@ -699,6 +705,7 @@ const run=async kept=>{
   {let s=D.deepest;for(let k=0;k<12&&land(s)>0;k++)s=add(s,upAt(s),CELL/8);G.places.push(s);} // the deepest place, which counts for no area
   const forced=kept&&kept.sea;if(forced)restore(kept);else{let s=null;try{s=JSON.parse(localStorage.getItem("allsides-explorer"));}catch{}restore(s);}
   try{if(!localStorage.getItem("allsides-usual")){S={...fresh(),own:S.own};localStorage.setItem("allsides-usual","shown");}}catch{} // newly chosen settings, shown once also to those with kept ones, whose own lights stay
+  try{if(!localStorage.getItem("allsides-mixed")){if(!forced)S.color=MIXED;localStorage.setItem("allsides-mixed","shown");}}catch{} // the colors by region, newly chosen, shown once to those with kept settings
   const wished=S.level;S.level=USUAL.level;fillSeas();measureSeas();G.today=G.volume;G.deepest=G.depth.where;
   let n=0,sum=0;for(let i=0;i<G.sea.length;i+=5)if(G.whose[i]===0&&Math.abs(G.sea[i])<.3&&G.open[i]===1){sum+=8.446e-14/Math.exp(G.pull[i]);n++;}G.rise=sum/n;
   if(wished!==USUAL.level){S.level=wished;fillSeas();measureSeas();}

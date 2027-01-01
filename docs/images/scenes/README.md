@@ -4,6 +4,8 @@
   an image model. Looks north from 1.68 m above (1.6, -11.9), 107 by 75 degrees. Sky, far land, glow and sea are the Allsides explorer's
   at the shore site; the level ground, the settler (a plain stand-in) and Anhes's ring (stand-in stones) are placed by `data/shore`. The
   other shrines and the doorway are out of view.
+  The land's colours were put in later, pixel by pixel, from the explorer's view through the same eye: cream within 50 km, and the drawn
+  colours of `apps/cosmic_web/regions.py` beyond. The same was done to shore_first_sight_3b.png; the steps on the way are still all cream.
 - **shore_first_sight_3b_1.png, shore_first_sight_3b_2.png:** two takes of the same view, redrawn from it by ChatGPT in version 3b of our own
   style (`../styles/README.md`), with Montague as they first were.
 - **shore_first_sight_3b.png:** the one to use, on the Story tab of Shore's viewer: Montague as they first see Peach Tea, waving and calling

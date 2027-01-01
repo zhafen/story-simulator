@@ -8416,6 +8416,28 @@ player_check_in_74:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+player_check_in_75:
+- event:
+    duration: 0.1818
+    start_time: 2163328.0923
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:51:39.906538+00:00'
+    time: 2163328.2741
+- object:
+    type: event
+- description:
+    time: 2163325.2033999995
+    value: 'player''s check-in 75: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163325.2033999995
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -9710,6 +9732,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
@@ -9723,12 +9751,12 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
+    duration: 7.5556
+    start_time: 2162549.1696
+    text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
+      goes behind it, so it''s too near the water. Come and be shocked with me.'
     thread: main
-    type: shout
+    type: chat
 - speech:
     duration: 8.6667
     start_time: 2162634.5
@@ -9738,12 +9766,12 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 7.5556
-    start_time: 2162549.1696
-    text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
-      goes behind it, so it''s too near the water. Come and be shocked with me.'
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
     thread: main
-    type: chat
+    type: shout
 - speech:
     duration: 4.8889
     start_time: 2162542.0
@@ -10856,6 +10884,21 @@ settler_boards_the_players_roof:
     time: 772059.5989999999
     value: complete
 - involved_entity: settler
+settler_bounces_on_the_spot:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2163325.2034
+- event_state:
+    time: 2163325.2034
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163325.2034
+    value: The settler, sitting, bows low to the gold thread and bounces once on the
+      spot. Having spoken they clap both hands over their mouth and nod at the player
+      to go on.
 settler_bows:
 - object:
     type: event
@@ -12905,8 +12948,15 @@ settler_check_in_149:
 - event:
     duration: 0.2367
     start_time: 2163324.9666999998
+- event_state:
+    time: 2163325.2034
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler bows to the thread, blurts out that the player has seen nearly
+      all of the shore, and waves them on.
 - pending_resolution:
     answers: '["I bow low to the gold thread, sitting, then bounce once on the spot.\n\"Shown!
       They''ve seen nearly all of it, and danced in it!\"\nI clap both hands over
@@ -12917,9 +12967,6 @@ settler_check_in_149:
 - description:
     time: 2163325.1169999996
     value: 'settler''s check-in 149: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163325.1169999996
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -18821,6 +18868,14 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2163328.2741
+    value: '{"through": 1140, "queue": [{"timestamp": "2163343.1111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -18840,13 +18895,14 @@ simulation_clock:
 - world_clock: 2162283.1147
 - world_clock: 2162324.2613
 - world_clock: 2162748.577
+- world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2163215.2343
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -18898,14 +18954,6 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 2163325.2033999995
-    value: '{"through": 1138, "queue": [{"timestamp": "2163343.1111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}, {"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -19666,6 +19714,28 @@ world_soul:
 
       They pluck at one sleeve and brush at the sawdust on it.'
     time: 2162334.9607
+- narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
 - narration:
     text: '“I like your suggestion, Montague. Let''s go ahead and make sure we do
       that. Maybe when the gods come over for dinner. Maybe beforehand. I don''t know.

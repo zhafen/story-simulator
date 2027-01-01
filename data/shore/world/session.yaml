@@ -501,6 +501,14 @@ anhes_ring:
 - object:
     type: shrine
 - speech:
+    duration: 10.6667
+    start_time: 2163344.4
+    text: I'll do it myself, gladly. Putting things where they belong together is
+      what I'm for, and if some of it needs another hand, the others are right here
+      beside me. Tell me what goes where, and I'll start.
+    thread: main
+    type: chat
+- speech:
     duration: 8.6667
     start_time: 2163316.3
     text: Hi, Peach Tea. I'm here. I felt the thread pull and hoped it was you. Welcome
@@ -1014,6 +1022,19 @@ anhes_shrine_peg:
     x: 0.025
     y: 0.025
     z: 0.08
+anhes_will_do_it_himself:
+- object:
+    type: event
+- event:
+    duration: 9.5
+    start_time: 2163344.4
+- event_state:
+    time: 2163344.4
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163344.4
+    value: The voice of Anhes comes from the gold thread again.
 auger:
 - object:
     type: tool
@@ -6014,6 +6035,15 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 17.1111
+    start_time: 2163326.0
+    text: It's good to be back. Montague has already showed me the shore. It's really
+      great. That said, we actually want to reorganize things a little bit. So we
+      need you and/or the other gods' help to reorder the shore. Do you want to do
+      it yourself, or would you like for us to get the help of a different god?
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
@@ -8364,6 +8394,9 @@ player_check_in_74:
 - event:
     duration: 0.1503
     start_time: 2163324.9666999998
+- event_state:
+    time: 2163325.117
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8371,12 +8404,13 @@ player_check_in_74:
     time: 2163325.1169999996
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player tells Anhes they want to reorder the shore and asks for his
+      or the other gods' help; Anhes will do it himself.
 - description:
     time: 2163315.3545
     value: 'player''s check-in 74: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163315.3545
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9663,14 +9697,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 8.6667
-    start_time: 2162634.5
-    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
-      rope at Owzek's and carry it past you, and we pull it on from the peg at my
-      corner.
-    thread: main
-    type: chat
-- speech:
     duration: 2.6667
     start_time: 2162810.0
     text: One peg here, one there. That's the east end of the path!
@@ -9703,6 +9729,14 @@ settler:
       peg!
     thread: main
     type: shout
+- speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
+    thread: main
+    type: chat
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -12865,11 +12899,21 @@ settler_check_in_148:
     wake: true
     why: player said something
 settler_check_in_149:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2367
     start_time: 2163324.9666999998
 - object:
     type: event
+- pending_resolution:
+    answers: '["I bow low to the gold thread, sitting, then bounce once on the spot.\n\"Shown!
+      They''ve seen nearly all of it, and danced in it!\"\nI clap both hands over
+      my mouth and nod at the player to go on."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:51:10.573929+00:00'
+    time: 2163325.2033999995
 - description:
     time: 2163325.1169999996
     value: 'settler''s check-in 149: settler takes in the surroundings and may act.'
@@ -18777,10 +18821,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2163325.1169999996
-    value: '{"through": 1134, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -18805,8 +18845,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -18841,6 +18881,7 @@ simulation_clock:
 - world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
 - world_clock: 2162837.5563000003
+- world_clock: 2163325.2033999995
 - world_clock: 2162761.4129000003
 - world_clock: 2163301.3600999997
 - world_clock: 2162557.1723
@@ -18857,6 +18898,14 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
+- turn_state:
+    time: 2163325.2033999995
+    value: '{"through": 1138, "queue": [{"timestamp": "2163343.1111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

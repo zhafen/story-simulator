@@ -5779,12 +5779,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162622.0
-    x: -5.7
-    y: -9.3
+    time: 2162674.0
+    x: 17.4
+    y: -9.0
     z: 1.1
 - velocity:
-    time: 2162622.0
+    time: 2162674.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -7773,6 +7773,53 @@ player_check_in_62:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_63:
+- event:
+    duration: 0.2007
+    start_time: 2162621.1667
+- event_state:
+    time: 2162621.3674
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:58:25.602967+00:00'
+    time: 2162621.3674
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
+- description:
+    time: 2162613.1808
+    value: 'player''s check-in 63: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_64:
+- event:
+    duration: 0.2143
+    start_time: 2162643.1667
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:58:55.297074+00:00'
+    time: 2162643.381
+- object:
+    type: event
+- description:
+    time: 2162634.0208
+    value: 'player''s check-in 64: player takes in the surroundings and may act.'
+- event_state:
+    time: 2162634.0208
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_7:
 - event:
     duration: 0.95
@@ -8984,6 +9031,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
+    thread: main
+    type: chat
+- speech:
     duration: 4.0
     start_time: 2162500.0
     text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
@@ -9020,11 +9075,6 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
-- position:
-    time: 2162621.0
-    x: -6.3
-    y: -9.6
-    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -9049,11 +9099,6 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
-- velocity:
-    time: 2162621.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -9074,12 +9119,22 @@ settler:
     type: chat
 - object:
     type: person
+- position:
+    time: 2162674.0
+    x: 18.4
+    y: -9.4
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
+- velocity:
+    time: 2162674.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -10305,6 +10360,21 @@ settler_builds_the_round_place:
     time: 1228766.499
     value: complete
 - involved_entity: settler
+settler_carries_the_rope_east:
+- object:
+    type: event
+- event:
+    duration: 25.0
+    start_time: 2162649.0
+- event_state:
+    time: 2162649.0
+    value: complete
+- involved_entity: hemp_rope
+- description:
+    time: 2162649.0
+    value: The settler carries the free end of the rope east along the line to the
+      peg at the corner of their own home, lifting it over the stones of Anhes's ring,
+      with the player beside them.
 settler_changes_shoes:
 - object:
     type: event
@@ -11480,8 +11550,15 @@ settler_check_in_131:
 - event:
     duration: 0.1639
     start_time: 2162613.0169
+- event_state:
+    time: 2162613.1808
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Done as said: the settler knocks in Instes''s front peg while the player
+      holds it, by 2162633 s.'
 - pending_resolution:
     answers: '["I kneel at the rope in front of the middle of Instes''s wall, hold
       the mallet ready beside the spot and wait for the player''s peg. When they hold
@@ -11492,14 +11569,63 @@ settler_check_in_131:
 - description:
     time: 2162613.0169
     value: 'settler''s check-in 131: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162613.0169
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     instead_of: 2162634.0169
     wake: true
     why: player_sets_instes_peg ended
+settler_check_in_132:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 20.84
+    start_time: 2162613.1808
+- event_state:
+    time: 2162634.0208
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler unties the rope at Owzek's corner and carries its free end
+      to the peg at their own corner, where the other end is still tied. The 30 m
+      of rope will reach from there past the whole front of the player's home to the
+      middle of Dolris's.
+- pending_resolution:
+    answers: '["I pat the peg on its head, get up and look east along the shore, past
+      my own house, one hand shading my eyes.\n\"The pegs will remember this end.
+      Now yours and Dolris''s! I''ll untie the rope at Owzek''s and carry it past
+      you, and we pull it on from the peg at my corner.\"\nI walk to Owzek''s corner,
+      leave the peg standing, untie the rope from it, and carry the free end east
+      along the line to the peg at my house, lifting it over the stones of Anhes''s
+      ring."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:58:38.431012+00:00'
+    time: 2162634.0208
+- description:
+    time: 2162621.3674
+    value: 'settler''s check-in 132: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_133:
+- event:
+    duration: 41.0
+    start_time: 2162634.0208
+- object:
+    type: event
+- description:
+    time: 2162643.381
+    value: 'settler''s check-in 133: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162643.381
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_14:
 - check_in_attention:
     chose: true
@@ -16775,6 +16901,21 @@ settler_thinks_of_names:
 - event_state:
     time: 40.772
     value: complete
+settler_unties_the_rope:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2162644.0
+- event_state:
+    time: 2162644.0
+    value: complete
+- involved_entity: hemp_rope
+- description:
+    time: 2162644.0
+    value: The settler pats the peg on its head, looks east along the shore with one
+      hand shading their eyes, then walks to the corner of Owzek's home and unties
+      the rope, leaving the peg standing.
 settler_waggles_fingers:
 - object:
     type: event
@@ -17243,10 +17384,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162613.1808
-    value: '{"through": 1036, "queue": [{"timestamp": "2162621.1667", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2162643.381
+    value: '{"through": 1044, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -17264,9 +17404,11 @@ simulation_clock:
 - world_clock: 2162293.1171999997
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
+- world_clock: 2162643.381
 - world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
+- world_clock: 2162634.0208
 - world_clock: 2162255.7651
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
@@ -17279,6 +17421,7 @@ simulation_clock:
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
 - world_clock: 2162547.0569
+- world_clock: 2162621.3674
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004

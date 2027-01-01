@@ -6047,6 +6047,16 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
+- position:
+    time: 2163270.0
+    x: 5.2
+    y: -12.1
+    z: 1.1
+- velocity:
+    time: 2163270.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -6086,11 +6096,6 @@ player:
       world. I'm happy to introduce you to each other.
     thread: main
     type: chat
-- position:
-    time: 2163195.5
-    x: 49.5
-    y: -19.3
-    z: 1.1
 - speech:
     duration: 29.5556
     heard_by: settler world_soul
@@ -6111,11 +6116,6 @@ player:
     text: You look great, Montague.
     thread: main
     type: chat
-- velocity:
-    time: 2163195.5
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.3333
     heard_by: settler world_soul
@@ -8246,6 +8246,9 @@ player_check_in_71:
 - event:
     duration: 0.2188
     start_time: 2163114.2222
+- event_state:
+    time: 2163114.441
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -8253,11 +8256,33 @@ player_check_in_71:
     time: 2163114.441
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
 - description:
     time: 2163100.9925
     value: 'player''s check-in 71: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_72:
+- event:
+    duration: 0.2343
+    start_time: 2163215.0
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:03:55.356528+00:00'
+    time: 2163215.2343
+- object:
+    type: event
+- description:
+    time: 2163205.9925
+    value: 'player''s check-in 72: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163100.9925
+    time: 2163205.9925
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -9471,6 +9496,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.0
+    start_time: 2163207.0
+    text: Every last one marked! Anhes's back five, Instes's forward two and a half,
+      Dolris's back one, and four shrines across the path. Come, let's tell Anhes.
+    thread: main
+    type: chat
+- speech:
     duration: 8.2222
     start_time: 2163106.0
     text: A whole street! Now the shrines. Each one behind its own god's house, one
@@ -9526,6 +9558,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -9533,13 +9572,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -9614,12 +9646,22 @@ settler:
     type: chat
 - object:
     type: person
+- position:
+    time: 2163270.0
+    x: 4.4
+    y: -11.0
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
     text: Oh, you're good at this!
     thread: main
     type: chat
+- velocity:
+    time: 2163270.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
@@ -9634,16 +9676,6 @@ settler:
       four shrines, in a line of their own, each opposite its god's back wall.
     thread: main
     type: chat
-- position:
-    time: 2163195.0
-    x: 48.7
-    y: -19.3
-    z: 1.1
-- velocity:
-    time: 2163195.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -10543,6 +10575,20 @@ settler_admires_their_hair:
 - event_state:
     time: 395.52049999999997
     value: complete
+settler_and_player_slap_hands:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2163206.5
+- event_state:
+    time: 2163206.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163206.5
+    value: The settler gives the last peg one extra tap for luck, tucks the mallet
+      under one arm and holds out an open hand, low. The player slaps it.
 settler_answers_as_if_on_oath:
 - object:
     type: event
@@ -12514,17 +12560,37 @@ settler_check_in_143:
     arrival: true
     wake: true
 settler_check_in_144:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 105.0
     start_time: 2163100.9925
+- event_state:
+    time: 2163205.9925
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player slaps the settler's hand, and they walk the length of the new
+      path together to Anhes's ring. The settler sits down in the ring by the gold
+      thread; the player stands at its open side. Nobody has tied a knot or spoken
+      to Anhes yet.
+- pending_resolution:
+    answers: '["I give the last peg one extra tap for luck, tuck the mallet under
+      my arm and hold out my open hand to the player, low, to be slapped.\n\"Every
+      last one marked! Anhes''s back five, Instes''s forward two and a half, Dolris''s
+      back one, and four shrines across the path. Come, let''s tell Anhes.\"\nThen
+      I set off west along the middle of the new path, between the two rows of pegs,
+      chin high as in a procession, toward Anhes''s ring, and sit down there by the
+      gold thread."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:03:29.449110+00:00'
+    time: 2163205.9925
 - description:
     time: 2163114.441
     value: 'settler''s check-in 144: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163114.441
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     arrival: true
@@ -17942,6 +18008,22 @@ settler_walks_along_the_rope:
     time: 2162507.0
     value: The settler scrambles up, takes a few pegs from a sack and the mallet,
       and walks east along the rope to the player, looking down it as they go.
+settler_walks_down_the_new_path:
+- object:
+    type: event
+- event:
+    duration: 52.0
+    start_time: 2163221.0
+- event_state:
+    time: 2163221.0
+    value: complete
+- involved_entity: player anhes_ring
+- description:
+    time: 2163221.0
+    value: The settler sets off west along the middle of the new path, between the
+      two rows of pegs, chin high as in a procession, with the player beside them.
+      At Anhes's ring the settler steps in and sits down by the gold thread, and the
+      player stops at the open side of the ring.
 settler_walks_on_to_instes:
 - object:
     type: event
@@ -18347,8 +18429,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163114.441
-    value: '{"through": 1087, "queue": [], "sight": {"player": ["settler"], "settler":
+    time: 2163215.2343
+    value: '{"through": 1092, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -18370,6 +18452,7 @@ simulation_clock:
 - world_clock: 2162324.2613
 - world_clock: 2162748.577
 - world_clock: 2162293.1171999997
+- world_clock: 2163215.2343
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
@@ -18416,6 +18499,7 @@ simulation_clock:
 - world_clock: 2162293.3249
 - world_clock: 2162466.9277
 - world_clock: 2162304.4730999996
+- world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
 - world_clock: 1107728.6918

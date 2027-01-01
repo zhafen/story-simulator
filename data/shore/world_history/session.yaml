@@ -711,6 +711,15 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 14.4444
+    start_time: 2163868.5
+    text: Tomorrow evening, then, as the sun goes down. That gives you an afternoon
+      to tidy and a night's sleep after it. I'll be there, and I'm saying it out loud
+      at our table, so the other three have heard the hour too. And Montague, I'm
+      holding you to the tailcoat.
+    thread: main
+    type: chat
+- speech:
     duration: 14.0
     start_time: 2163557.0
     text: Seven metres for every gap, then. The houses are moving now, from the east
@@ -15271,6 +15280,28 @@ player_check_in_97:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_98:
+- event:
+    duration: 0.2073
+    start_time: 2163866.5556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:18:51.069928+00:00'
+    time: 2163866.7629
+- object:
+    type: event
+- description:
+    time: 2163858.7253
+    value: 'player''s check-in 98: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163858.7253
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_chuckles:
 - object:
     type: event
@@ -17899,12 +17930,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.6667
-    start_time: 2162276.2069
-    text: Well? Say something, I'm perishing over here!
-    thread: main
-    type: chat
-- speech:
     duration: 15.1111
     start_time: 2163521.0
     text: Oh, you're right! Three of them huddle in the west, and then there's that
@@ -17943,6 +17968,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.6667
+    start_time: 2162276.2069
+    text: Well? Say something, I'm perishing over here!
+    thread: main
+    type: chat
+- speech:
     duration: 1.7778
     start_time: 2163825.2
     text: The pleasure was mine. After you!
@@ -17962,16 +17993,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -17987,13 +18018,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -18001,6 +18025,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -26026,16 +26057,16 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
+- outcome:
+    progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon.'
 - outcome:
     progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon, and every night lit differently by the far colours.'
-- outcome:
-    progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -27348,8 +27379,14 @@ settler_check_in_177:
 - event:
     duration: 0.1697
     start_time: 2163858.5556
+- event_state:
+    time: 2163858.2923
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The settler listens for Anhes, who names the time: tomorrow evening.'
 - pending_resolution:
     answers: '["I keep my palms up a moment longer, then lower them to my knees and
       tilt my head toward the gold thread, listening for Anhes."]'
@@ -27360,8 +27397,8 @@ settler_check_in_177:
     time: 2163858.2923
     value: 'settler''s check-in 177: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2163858.2923
-    value: planned
+    time: 2163858.7253
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -32113,6 +32150,20 @@ settler_listens_at_the_knot:
     time: 2163315.3545
     value: The settler sits quite still, leaning in a little toward the slip knot
       with one ear turned to it and a finger pressed to their own lips.
+settler_listens_for_the_hour:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2163867.5
+- event_state:
+    time: 2163867.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163867.5
+    value: The settler lowers their palms to their knees and tilts their head toward
+      the gold thread, listening for Anhes.
 settler_listens_to_the_player:
 - object:
     type: event
@@ -35032,6 +35083,12 @@ simulation_clock:
     time: 409.6845
     value: '{"through": 412, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 409.7661
+    value: '{"through": 417, "queue": [{"timestamp": "439.24080000000004", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -35072,8 +35129,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -35113,8 +35170,8 @@ simulation_clock:
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -35122,8 +35179,9 @@ simulation_clock:
 - world_clock: 2162345.1322000003
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
+- world_clock: 2163866.7629
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -35165,12 +35223,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 409.7661
-    value: '{"through": 417, "queue": [{"timestamp": "439.24080000000004", "tag":
-      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
-      said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - turn_state:
     time: 439.43330000000003
     value: '{"through": 419, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -35854,6 +35906,11 @@ simulation_clock:
     time: 2162556.9551000004
     value: '{"through": 1018, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162557.1723
+    value: '{"through": 1022, "queue": [{"timestamp": "2162561.8333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -36090,11 +36147,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162557.1723
-    value: '{"through": 1022, "queue": [{"timestamp": "2162561.8333", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2162557.3636000003
     value: '{"through": 1025, "queue": [{"timestamp": "2162561.8333", "tag": "speech.chat.player",
@@ -36657,6 +36709,12 @@ simulation_clock:
     value: '{"through": 1322, "queue": [{"timestamp": "2163866.5556", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163866.7629
+    value: '{"through": 1325, "queue": [{"timestamp": "2163882.9444", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -37893,20 +37951,26 @@ world_soul:
       Montague stays in their bow outside, leaving you to go in first.'
     time: 2162255.5294
 - narration:
-    text: '“I did indeed,” you say. “Solid enough, huh?”
+    text: 'Montague clasps both hands to their chest and sways where they sit. “There''s
+      a bench with room for all of you, Anhes. I planed it myself, not one splinter.
+      I''ll wear the tailcoat!”
 
 
-      Montague puffs out their chest and raps their knuckles on the head of the mallet.
-      “Solid enough to waltz! Two pegs in every joint.”
+      “Me too!” you tell Anhes. “Montague, remind me the timing for that? We need
+      to pick up and put away the remaining items on the ground before then.”
 
 
-      Up go both thumbs again, at arm''s length, one eye shut, along the row from
-      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
-      mallet under one arm, and holds out the other elbow to you, nodding at the path.
+      Montague opens their mouth, counts on their fingers, runs out of anything to
+      count, and turns both palms up. “I''ve no day for it in my head, so that''s
+      one for Anhes. But yes, tidying first! Tools, pegs, rope, sacks, jug. An afternoon
+      at most, with two of us.” They look from you to the gold thread, eyebrows up.
 
 
-      “And now it''s a street. Shall we be the first to walk it properly?”'
-    time: 2163687.0
+      “Tomorrow evening, then,” says Anhes, “as the sun goes down. That gives you
+      an afternoon to tidy and a night''s sleep after it. I''ll be there, and I''m
+      saying it out loud at our table, so the other three have heard the hour too.
+      And Montague, I''m holding you to the tailcoat.”'
+    time: 2163844.4
 - narration:
     text: 'Montague goes up on their toes and comes down again, hands still clasped,
       their eyes going wherever yours go. Then it bursts out of them.
@@ -37998,6 +38062,21 @@ world_soul:
       step into Anhes''s ring and sit down by the gold thread. You stop at the open
       side of it. Nobody has tied a knot yet.'
     time: 2163270.0
+- narration:
+    text: '“I did indeed,” you say. “Solid enough, huh?”
+
+
+      Montague puffs out their chest and raps their knuckles on the head of the mallet.
+      “Solid enough to waltz! Two pegs in every joint.”
+
+
+      Up go both thumbs again, at arm''s length, one eye shut, along the row from
+      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
+      mallet under one arm, and holds out the other elbow to you, nodding at the path.
+
+
+      “And now it''s a street. Shall we be the first to walk it properly?”'
+    time: 2163687.0
 - narration:
     text: 'Far off at the other end of the rope, an arm shoots straight up from the
       ground, thumb out. “Straight as a ruler! Hold it tight right there, I''m coming
@@ -38283,6 +38362,19 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -38332,19 +38424,6 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
-- narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -38449,20 +38528,6 @@ world_soul:
       step into Anhes''s ring and sit down by the gold thread. You stop at the open
       side of it. Nobody has tied a knot yet.'
     time: 2163270.0
-- narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
-
-
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
-
-
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
 - narration:
     revision: 3.0
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
@@ -38635,6 +38700,20 @@ world_soul:
       Nothing moves any more. Six houses, seven metres from each to the next, and
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
+- narration:
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
+
+
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
+
+
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
 - narration:
     revision: 2.0
     text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even

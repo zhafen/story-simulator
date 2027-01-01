@@ -531,6 +531,11 @@ anhes_place:
     x: 0.0
     y: -7.0
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 0.0
+    y: -7.0
+    z: 0.0
 - object:
     type: home
 - velocity:
@@ -538,10 +543,20 @@ anhes_place:
     x: 0.0
     y: -0.25
     z: 0.0
-- position:
-    time: 2163390.0
+- velocity:
+    time: 2163405.2
     x: 0.0
-    y: -7.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163405.2
+    x: 0.0
+    y: -10.8
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 0.0
+    y: -10.8
     z: 0.0
 - texture:
     file: docs/images/textures/packed_earth.png
@@ -552,7 +567,12 @@ anhes_place:
       metres back from the water: a circle 4 m across scratched in the earth, with
       eight even marks on it.'
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -561,9 +581,14 @@ anhes_place:
     front: 303 60 1231 933
     time: 1291719.4
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 0.0
-    y: -10.8
+    y: -12.0
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 0.0
+    y: -12.0
     z: 0.0
 - description:
     time: 1228766.499
@@ -572,9 +597,14 @@ anhes_place:
       rising to an eight-sided block that stands on a prop in the middle. The three
       lowest rows of roof boards are on. No walls; there won''t be any.'
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - dimensions:
     time: 1144466.499
@@ -582,10 +612,15 @@ anhes_place:
     y: 4.0
     z: 0.01
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 0.0
-    y: -10.8
-    z: 0.0
+    y: -12.0
+    z: 0.7
+- position:
+    time: 2163601.0
+    x: 10.34
+    y: -12.0
+    z: 0.7
 - description:
     time: 1291719.4
     value: 'Anhes''s place by the sea, built by Montague a few steps west of his ring,
@@ -595,7 +630,12 @@ anhes_place:
       One seat in the middle, sawn from the prop that held the roof up while it was
       built.'
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -609,8 +649,8 @@ anhes_place:
     pixels: a
     time: 1107815.0083
 - position:
-    time: 2163426.0
-    x: 0.0
+    time: 2163603.0
+    x: 10.34
     y: -12.0
     z: 0.0
 anhes_place_goes_the_rest:
@@ -657,6 +697,15 @@ anhes_ring:
     text: I'll do it myself, gladly. Putting things where they belong together is
       what I'm for, and if some of it needs another hand, the others are right here
       beside me. Tell me what goes where, and I'll start.
+    thread: main
+    type: chat
+- speech:
+    duration: 14.0
+    start_time: 2163557.0
+    text: Seven metres for every gap, then. The houses are moving now, from the east
+      end first. Peach Tea, step out of the ring, please, and both of you stand well
+      to the west of it, off the path. My ring follows my house as soon as you're
+      clear, and Instes's doorway comes last.
     thread: main
     type: chat
 - speech:
@@ -1498,22 +1547,17 @@ crown_block:
     x: 7.6
     y: -9.6
     z: 0.0
+- position:
+    time: 1214766.499
+    x: 0.0
+    y: -7.0
+    z: 3.55
 - parent: anhes_place
 - velocity:
     time: 2163390.0
     x: 0.0
     y: -0.25
     z: 0.0
-- position:
-    time: 1214766.499
-    x: 0.0
-    y: -7.0
-    z: 3.55
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
 - velocity:
     time: 2163405.2
     x: 0.0
@@ -1524,6 +1568,36 @@ crown_block:
     x: 0.0
     y: -7.0
     z: 3.55
+- position:
+    time: 2163405.2
+    x: 0.0
+    y: -10.8
+    z: 3.55
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- object:
+    type: timber
+- velocity:
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 0.0
+    y: -10.8
+    z: 3.55
+- position:
+    time: 2163426.0
+    x: 0.0
+    y: -12.0
+    z: 3.55
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -1533,15 +1607,25 @@ crown_block:
     value: A solid eight-sided block of oak, 30 cm across from face to face and 40
       cm tall, for eight rafters to meet at. Instes's gift. Mass estimated.
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - position:
-    time: 2163405.2
+    time: 2163565.0
     x: 0.0
-    y: -10.8
+    y: -12.0
     z: 3.55
+- position:
+    time: 2163567.0
+    x: 0.0
+    y: -12.0
+    z: 4.25
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -1551,7 +1635,12 @@ crown_block:
     value: The solid eight-sided block of oak at the top of Anhes's place, where its
       eight rafters meet.
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -1572,13 +1661,13 @@ crown_block:
     time: 1214766.499
     value: 22.0
 - position:
-    time: 2163422.0
-    x: 0.0
-    y: -10.8
-    z: 3.55
+    time: 2163601.0
+    x: 10.34
+    y: -12.0
+    z: 4.25
 - position:
-    time: 2163426.0
-    x: 0.0
+    time: 2163603.0
+    x: 10.34
     y: -12.0
     z: 3.55
 curly_shaving:
@@ -1800,15 +1889,35 @@ dark_trousers:
     value: 0.5
 den_beam_back:
 - parent: peach_tea_home
+- position:
+    time: 513427.4
+    x: 35.5
+    y: -15.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -15.0
+    z: 2.96
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 513427.4
     value: 'The back beam of the player''s home: 7.4 m of oak, 12 by 12 cm, lying
@@ -1822,77 +1931,137 @@ den_beam_back:
     time: 513427.4
     value: 80.0
 - position:
-    time: 513427.4
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -15.0
     z: 2.96
 den_beam_east:
 - parent: peach_tea_home
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 465727.1897
-- description:
-    time: 532027.4
-    value: 'A cross beam of the player''s home: 5.4 m of oak, 12 by 12 cm, from side
-      to side over a facing pair of posts, pegged to the long beams.'
-- dimensions:
-    time: 532027.4
-    x: 0.12
-    y: 5.4
-    z: 0.12
-- mass:
-    time: 532027.4
-    value: 58.0
 - position:
     time: 532027.4
     x: 38.94
     y: -12.5
     z: 3.08
-den_beam_inner_east:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -12.5
+    z: 3.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 527377.4
+    time: 532027.4
     value: 'A cross beam of the player''s home: 5.4 m of oak, 12 by 12 cm, from side
       to side over a facing pair of posts, pegged to the long beams.'
 - dimensions:
-    time: 527377.4
+    time: 532027.4
     x: 0.12
     y: 5.4
     z: 0.12
 - mass:
-    time: 527377.4
+    time: 532027.4
     value: 58.0
+- position:
+    time: 2163559.0
+    x: 39.42
+    y: -12.5
+    z: 3.08
+den_beam_inner_east:
+- parent: peach_tea_home
 - position:
     time: 527377.4
     x: 36.65
     y: -12.5
     z: 3.08
-den_beam_inner_west:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 36.65
+    y: -12.5
+    z: 3.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 527377.4
+    value: 'A cross beam of the player''s home: 5.4 m of oak, 12 by 12 cm, from side
+      to side over a facing pair of posts, pegged to the long beams.'
+- dimensions:
+    time: 527377.4
+    x: 0.12
+    y: 5.4
+    z: 0.12
+- mass:
+    time: 527377.4
+    value: 58.0
+- position:
+    time: 2163559.0
+    x: 37.13
+    y: -12.5
+    z: 3.08
+den_beam_inner_west:
+- parent: peach_tea_home
+- position:
+    time: 522727.4
+    x: 34.35
+    y: -12.5
+    z: 3.08
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: timber
+- position:
+    time: 2163557.0
+    x: 34.35
+    y: -12.5
+    z: 3.08
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 522727.4
     value: 'A cross beam of the player''s home: 5.4 m of oak, 12 by 12 cm, from side
@@ -1906,21 +2075,41 @@ den_beam_inner_west:
     time: 522727.4
     value: 58.0
 - position:
-    time: 522727.4
-    x: 34.35
+    time: 2163559.0
+    x: 34.83
     y: -12.5
     z: 3.08
 den_beam_sea:
 - parent: peach_tea_home
+- position:
+    time: 508927.4
+    x: 35.5
+    y: -10.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -10.0
+    z: 2.96
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 508927.4
     value: 'The sea beam of the player''s home: 7.4 m of oak, 12 by 12 cm, lying in
@@ -1934,21 +2123,41 @@ den_beam_sea:
     time: 508927.4
     value: 80.0
 - position:
-    time: 508927.4
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -10.0
     z: 2.96
 den_beam_west:
 - parent: peach_tea_home
+- position:
+    time: 518077.4
+    x: 32.06
+    y: -12.5
+    z: 3.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -12.5
+    z: 3.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 465727.1897
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 518077.4
     value: 'A cross beam of the player''s home: 5.4 m of oak, 12 by 12 cm, from side
@@ -1962,8 +2171,8 @@ den_beam_west:
     time: 518077.4
     value: 58.0
 - position:
-    time: 518077.4
-    x: 32.06
+    time: 2163559.0
+    x: 32.54
     y: -12.5
     z: 3.08
 den_door_east:
@@ -1973,6 +2182,11 @@ den_door_east:
     x: 36.05
     y: -9.98
     z: 0.12
+- position:
+    time: 2162252.8
+    x: 36.55
+    y: -10.52
+    z: 0.12
 - dimensions:
     time: 1023314.0
     x: 1.07
@@ -1981,12 +2195,27 @@ den_door_east:
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: door
+- position:
+    time: 2163557.0
+    x: 36.55
+    y: -10.52
+    z: 0.12
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 1023314.0
     value: 'The east leaf of the double doors of the player''s home: upright oak boards
@@ -2001,8 +2230,8 @@ den_door_east:
     time: 1023314.0
     value: 50.0
 - position:
-    time: 2162252.8
-    x: 36.55
+    time: 2163559.0
+    x: 37.03
     y: -10.52
     z: 0.12
 den_door_west:
@@ -2012,6 +2241,11 @@ den_door_west:
     x: 34.95
     y: -9.98
     z: 0.12
+- position:
+    time: 2162252.8
+    x: 34.45
+    y: -10.52
+    z: 0.12
 - dimensions:
     time: 1023314.0
     x: 1.07
@@ -2020,12 +2254,27 @@ den_door_west:
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: door
+- position:
+    time: 2163557.0
+    x: 34.45
+    y: -10.52
+    z: 0.12
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 1023314.0
     value: 'The west leaf of the double doors of the player''s home: upright oak boards
@@ -2040,77 +2289,137 @@ den_door_west:
     time: 1023314.0
     value: 50.0
 - position:
-    time: 2162252.8
-    x: 34.45
+    time: 2163559.0
+    x: 34.93
     y: -10.52
     z: 0.12
 den_post_back_east:
 - parent: peach_tea_home
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 392226.501
-- description:
-    time: 457027.0
-    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
-      3 m of it standing above the floor, with a step for a beam sawn into its top.'
-- dimensions:
-    time: 457027.0
-    x: 0.12
-    y: 0.12
-    z: 3.0
-- mass:
-    time: 457027.0
-    value: 39.0
 - position:
     time: 457027.0
     x: 36.65
     y: -14.94
     z: 0.08
-den_post_back_west:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 36.65
+    y: -14.94
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 454927.0
+    time: 457027.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 454927.0
+    time: 457027.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 454927.0
+    time: 457027.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 37.13
+    y: -14.94
+    z: 0.08
+den_post_back_west:
+- parent: peach_tea_home
 - position:
     time: 454927.0
     x: 34.35
     y: -14.94
     z: 0.08
-den_post_east_front:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 34.35
+    y: -14.94
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 454927.0
+    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
+      3 m of it standing above the floor, with a step for a beam sawn into its top.'
+- dimensions:
+    time: 454927.0
+    x: 0.12
+    y: 0.12
+    z: 3.0
+- mass:
+    time: 454927.0
+    value: 39.0
+- position:
+    time: 2163559.0
+    x: 34.83
+    y: -14.94
+    z: 0.08
+den_post_east_front:
+- parent: peach_tea_home
+- position:
+    time: 463327.0
+    x: 38.94
+    y: -11.7
+    z: 0.08
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -11.7
+    z: 0.08
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 463327.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
@@ -2124,77 +2433,137 @@ den_post_east_front:
     time: 463327.0
     value: 39.0
 - position:
-    time: 463327.0
-    x: 38.94
+    time: 2163559.0
+    x: 39.42
     y: -11.7
     z: 0.08
 den_post_east_rear:
 - parent: peach_tea_home
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 392226.501
-- description:
-    time: 465427.0
-    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
-      3 m of it standing above the floor, with a step for a beam sawn into its top.'
-- dimensions:
-    time: 465427.0
-    x: 0.12
-    y: 0.12
-    z: 3.0
-- mass:
-    time: 465427.0
-    value: 39.0
 - position:
     time: 465427.0
     x: 38.94
     y: -13.3
     z: 0.08
-den_post_northeast:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -13.3
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 444427.0
+    time: 465427.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 444427.0
+    time: 465427.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 444427.0
+    time: 465427.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 39.42
+    y: -13.3
+    z: 0.08
+den_post_northeast:
+- parent: peach_tea_home
 - position:
     time: 444427.0
     x: 38.94
     y: -10.06
     z: 0.08
-den_post_northwest:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -10.06
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 444427.0
+    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
+      3 m of it standing above the floor, with a step for a beam sawn into its top.'
+- dimensions:
+    time: 444427.0
+    x: 0.12
+    y: 0.12
+    z: 3.0
+- mass:
+    time: 444427.0
+    value: 39.0
+- position:
+    time: 2163559.0
+    x: 39.42
+    y: -10.06
+    z: 0.08
+den_post_northwest:
+- parent: peach_tea_home
+- position:
+    time: 442327.0
+    x: 32.06
+    y: -10.06
+    z: 0.08
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -10.06
+    z: 0.08
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 442327.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
@@ -2208,161 +2577,281 @@ den_post_northwest:
     time: 442327.0
     value: 39.0
 - position:
-    time: 442327.0
-    x: 32.06
+    time: 2163559.0
+    x: 32.54
     y: -10.06
     z: 0.08
 den_post_sea_east:
 - parent: peach_tea_home
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 392226.501
-- description:
-    time: 452827.0
-    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
-      3 m of it standing above the floor, with a step for a beam sawn into its top.'
-- dimensions:
-    time: 452827.0
-    x: 0.12
-    y: 0.12
-    z: 3.0
-- mass:
-    time: 452827.0
-    value: 39.0
 - position:
     time: 452827.0
     x: 36.65
     y: -10.06
     z: 0.08
-den_post_sea_west:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 36.65
+    y: -10.06
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 450727.0
+    time: 452827.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 450727.0
+    time: 452827.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 450727.0
+    time: 452827.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 37.13
+    y: -10.06
+    z: 0.08
+den_post_sea_west:
+- parent: peach_tea_home
 - position:
     time: 450727.0
     x: 34.35
     y: -10.06
     z: 0.08
-den_post_southeast:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 34.35
+    y: -10.06
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 448627.0
+    time: 450727.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 448627.0
+    time: 450727.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 448627.0
+    time: 450727.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 34.83
+    y: -10.06
+    z: 0.08
+den_post_southeast:
+- parent: peach_tea_home
 - position:
     time: 448627.0
     x: 38.94
     y: -14.94
     z: 0.08
-den_post_southwest:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -14.94
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 446527.0
+    time: 448627.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 446527.0
+    time: 448627.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 446527.0
+    time: 448627.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 39.42
+    y: -14.94
+    z: 0.08
+den_post_southwest:
+- parent: peach_tea_home
 - position:
     time: 446527.0
     x: 32.06
     y: -14.94
     z: 0.08
-den_post_west_front:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -14.94
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
-    time: 459127.0
+    time: 446527.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       3 m of it standing above the floor, with a step for a beam sawn into its top.'
 - dimensions:
-    time: 459127.0
+    time: 446527.0
     x: 0.12
     y: 0.12
     z: 3.0
 - mass:
-    time: 459127.0
+    time: 446527.0
     value: 39.0
+- position:
+    time: 2163559.0
+    x: 32.54
+    y: -14.94
+    z: 0.08
+den_post_west_front:
+- parent: peach_tea_home
 - position:
     time: 459127.0
     x: 32.06
     y: -11.7
     z: 0.08
-den_post_west_rear:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -11.7
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 459127.0
+    value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
+      3 m of it standing above the floor, with a step for a beam sawn into its top.'
+- dimensions:
+    time: 459127.0
+    x: 0.12
+    y: 0.12
+    z: 3.0
+- mass:
+    time: 459127.0
+    value: 39.0
+- position:
+    time: 2163559.0
+    x: 32.54
+    y: -11.7
+    z: 0.08
+den_post_west_rear:
+- parent: peach_tea_home
+- position:
+    time: 461227.0
+    x: 32.06
+    y: -13.3
+    z: 0.08
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -13.3
+    z: 0.08
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 392226.501
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 461227.0
     value: 'A post of the player''s home: oak, 12 by 12 cm, sunk 60 cm in packed earth,
@@ -2376,8 +2865,8 @@ den_post_west_rear:
     time: 461227.0
     value: 39.0
 - position:
-    time: 461227.0
-    x: 32.06
+    time: 2163559.0
+    x: 32.54
     y: -13.3
     z: 0.08
 den_rafters:
@@ -2393,15 +2882,35 @@ den_rafters:
     value: 204.0
 den_ridge:
 - parent: peach_tea_home
+- position:
+    time: 601928.0
+    x: 35.5
+    y: -12.5
+    z: 4.7
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -12.5
+    z: 4.7
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 532027.5692
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 601928.0
     value: 'The ridge of the player''s home: 7.4 m of oak, 12 by 12 cm, pegged along
@@ -2415,49 +2924,41 @@ den_ridge:
     time: 601928.0
     value: 80.0
 - position:
-    time: 601928.0
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -12.5
     z: 4.7
 den_ridge_post_east:
 - parent: peach_tea_home
-- texture:
-    file: docs/images/textures/oak_grain.png
-    width: 1.0
-- object:
-    type: timber
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 532027.5692
-- description:
-    time: 581728.0
-    value: 'A ridge post of the player''s home: 1.5 m of oak, 12 by 12 cm, standing
-      on the middle of a cross beam.'
-- dimensions:
-    time: 581728.0
-    x: 0.12
-    y: 0.12
-    z: 1.5
-- mass:
-    time: 581728.0
-    value: 16.0
 - position:
     time: 581728.0
     x: 38.94
     y: -12.5
     z: 3.2
-den_ridge_post_inner_east:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 38.94
+    y: -12.5
+    z: 3.2
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 532027.5692
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 581728.0
     value: 'A ridge post of the player''s home: 1.5 m of oak, 12 by 12 cm, standing
@@ -2470,22 +2971,42 @@ den_ridge_post_inner_east:
 - mass:
     time: 581728.0
     value: 16.0
+- position:
+    time: 2163559.0
+    x: 39.42
+    y: -12.5
+    z: 3.2
+den_ridge_post_inner_east:
+- parent: peach_tea_home
 - position:
     time: 581728.0
     x: 36.65
     y: -12.5
     z: 3.2
-den_ridge_post_inner_west:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 36.65
+    y: -12.5
+    z: 3.2
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 532027.5692
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 581728.0
     value: 'A ridge post of the player''s home: 1.5 m of oak, 12 by 12 cm, standing
@@ -2498,22 +3019,42 @@ den_ridge_post_inner_west:
 - mass:
     time: 581728.0
     value: 16.0
+- position:
+    time: 2163559.0
+    x: 37.13
+    y: -12.5
+    z: 3.2
+den_ridge_post_inner_west:
+- parent: peach_tea_home
 - position:
     time: 581728.0
     x: 34.35
     y: -12.5
     z: 3.2
-den_ridge_post_west:
-- parent: peach_tea_home
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
+- position:
+    time: 2163557.0
+    x: 34.35
+    y: -12.5
+    z: 3.2
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 532027.5692
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 581728.0
     value: 'A ridge post of the player''s home: 1.5 m of oak, 12 by 12 cm, standing
@@ -2527,8 +3068,56 @@ den_ridge_post_west:
     time: 581728.0
     value: 16.0
 - position:
+    time: 2163559.0
+    x: 34.83
+    y: -12.5
+    z: 3.2
+den_ridge_post_west:
+- parent: peach_tea_home
+- position:
     time: 581728.0
     x: 32.06
+    y: -12.5
+    z: 3.2
+- texture:
+    file: docs/images/textures/oak_grain.png
+    width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: timber
+- position:
+    time: 2163557.0
+    x: 32.06
+    y: -12.5
+    z: 3.2
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 532027.5692
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- description:
+    time: 581728.0
+    value: 'A ridge post of the player''s home: 1.5 m of oak, 12 by 12 cm, standing
+      on the middle of a cross beam.'
+- dimensions:
+    time: 581728.0
+    x: 0.12
+    y: 0.12
+    z: 1.5
+- mass:
+    time: 581728.0
+    value: 16.0
+- position:
+    time: 2163559.0
+    x: 32.54
     y: -12.5
     z: 3.2
 den_roof:
@@ -2572,15 +3161,35 @@ den_slants:
     value: 112.0
 den_wall_back:
 - parent: peach_tea_home
+- position:
+    time: 907514.0
+    x: 35.5
+    y: -15.04
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -15.04
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 907514.0
     value: 'The back wall of the player''s home: overlapping oak boards, closed from
@@ -2594,21 +3203,41 @@ den_wall_back:
     time: 907514.0
     value: 350.0
 - position:
-    time: 907514.0
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -15.04
     z: 0.08
 den_wall_east:
 - parent: peach_tea_home
+- position:
+    time: 851114.0
+    x: 39.04
+    y: -12.5
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
+- position:
+    time: 2163557.0
+    x: 39.04
+    y: -12.5
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 851114.0
     value: 'The east end wall of the player''s home: overlapping oak boards up to
@@ -2622,21 +3251,41 @@ den_wall_east:
     time: 851114.0
     value: 310.0
 - position:
-    time: 851114.0
-    x: 39.04
+    time: 2163559.0
+    x: 39.52
     y: -12.5
     z: 0.08
 den_wall_sea_east:
 - parent: peach_tea_home
+- position:
+    time: 963914.0
+    x: 37.8
+    y: -9.96
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
+- position:
+    time: 2163557.0
+    x: 37.8
+    y: -9.96
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 963914.0
     value: 'The east part of the sea-side wall of the player''s home: overlapping
@@ -2650,21 +3299,41 @@ den_wall_sea_east:
     time: 963914.0
     value: 120.0
 - position:
-    time: 963914.0
-    x: 37.8
+    time: 2163559.0
+    x: 38.28
     y: -9.96
     z: 0.08
 den_wall_sea_west:
 - parent: peach_tea_home
+- position:
+    time: 954914.0
+    x: 33.2
+    y: -9.96
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
+- position:
+    time: 2163557.0
+    x: 33.2
+    y: -9.96
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 954914.0
     value: 'The west part of the sea-side wall of the player''s home: overlapping
@@ -2678,21 +3347,41 @@ den_wall_sea_west:
     time: 954914.0
     value: 120.0
 - position:
-    time: 954914.0
-    x: 33.2
+    time: 2163559.0
+    x: 33.68
     y: -9.96
     z: 0.08
 den_wall_west:
 - parent: peach_tea_home
+- position:
+    time: 794714.0
+    x: 31.96
+    y: -12.5
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
+- position:
+    time: 2163557.0
+    x: 31.96
+    y: -12.5
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 772213.8910000001
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 794714.0
     value: 'The west end wall of the player''s home: overlapping oak boards up to
@@ -2706,8 +3395,8 @@ den_wall_west:
     time: 794714.0
     value: 310.0
 - position:
-    time: 794714.0
-    x: 31.96
+    time: 2163559.0
+    x: 32.44
     y: -12.5
     z: 0.08
 dolris_beam_back:
@@ -3984,20 +4673,40 @@ drawknife:
 feather_pillow:
 - object:
     type: pillow
-- picture:
-    file: docs/images/things/feather_pillow.png
-    front: 0 0 1264 848
-    time: 47021.9325
 - position:
     time: 47021.9325
     x: 4.1
     y: -10.9
+    z: 0.0
+- picture:
+    file: docs/images/things/feather_pillow.png
+    front: 0 0 1264 848
+    time: 47021.9325
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
     z: 0.0
 - position:
     time: 47776.325
     x: 21.5
     y: -13.3
     z: 0.08
+- position:
+    time: 78976.6
+    x: 22.6
+    y: -13.4
+    z: 0.2
+- position:
+    time: 2163560.0
+    x: 22.6
+    y: -13.4
+    z: 0.2
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - sprite:
     palette: a=#ebede9
     pixels: a
@@ -4015,8 +4724,8 @@ feather_pillow:
     time: 47021.9325
     value: 0.9
 - position:
-    time: 78976.6
-    x: 22.6
+    time: 2163564.0
+    x: 23.56
     y: -13.4
     z: 0.2
 fifth_boards:
@@ -4373,21 +5082,41 @@ food_chest:
     value: A lidded oak chest, 80 by 40 by 40 cm, with four loaves of rye bread, a
       wheel of hard cheese, a smoked ham, twenty apples, walnuts, a pot of honey and
       a kitchen knife. Anhes's gift. Mass estimated.
+- position:
+    time: 390313.386
+    x: 23.3
+    y: -13.7
+    z: 0.08
 - description:
     time: 465727.0
     value: A lidded oak chest, 80 by 40 by 40 cm, with three loaves of rye bread,
       most of a wheel of hard cheese and of a smoked ham, sixteen apples, walnuts,
       honey and a kitchen knife. Anhes's gift. Mass estimated.
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - description:
     time: 658028.0
     value: A lidded oak chest, 80 by 40 by 40 cm, with half a loaf of rye bread, the
       end of a cheese, four apples, a few walnuts, some honey and a kitchen knife.
       Anhes's gift. Mass estimated.
+- position:
+    time: 2163560.0
+    x: 23.3
+    y: -13.7
+    z: 0.08
 - description:
     time: 658985.1
     value: 'A lidded oak chest, 80 by 40 by 40 cm, and beside it what doesn''t fit:
       seven loaves of rye bread, a wheel of hard cheese, a smoked ham, potatoes, carrots,
       thirty apples, walnuts, honey and a kitchen knife. Anhes''s gift. Mass estimated.'
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 772059.599
     value: 'A lidded oak chest, 80 by 40 by 40 cm, and beside it what doesn''t fit:
@@ -4468,8 +5197,8 @@ food_chest:
     time: 2116822.8052000003
     value: 29.0
 - position:
-    time: 390313.386
-    x: 23.3
+    time: 2163564.0
+    x: 24.26
     y: -13.7
     z: 0.08
 fourth_boards:
@@ -4569,14 +5298,34 @@ gleaming_black_shoes:
 - equipment:
     equipped_to: settler
     time: 407.52
+- position:
+    time: 389.296
+    x: 4.55
+    y: -10.75
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 47776.325
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: settler
     time: 78976.6
+- position:
+    time: 47776.325
+    x: 22.9
+    y: -11.8
+    z: 0.08
 - object:
     type: clothing
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 389.296
     value: A pair of gleaming black shoes in the settler's size, made by Anhes. Mass
@@ -4594,13 +5343,13 @@ gleaming_black_shoes:
     value: A pair of gleaming black shoes in the settler's size, made by Anhes. Worn
       by the settler. Mass and size estimated.
 - position:
-    time: 389.296
-    x: 4.55
-    y: -10.75
-    z: 0.0
-- position:
-    time: 47776.325
+    time: 2163560.0
     x: 22.9
+    y: -11.8
+    z: 0.08
+- position:
+    time: 2163564.0
+    x: 23.86
     y: -11.8
     z: 0.08
 - dimensions:
@@ -4808,7 +5557,22 @@ hinges_appear:
 home_beam_back:
 - object:
     type: timber
+- position:
+    time: 37987.508
+    x: 21.5
+    y: -14.0
+    z: 2.96
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -14.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -4816,6 +5580,11 @@ home_beam_back:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 28059.213900000002
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 37987.508
     value: 'The back beam of Montague''s home: oak, 12 by 12 cm, lying in steps sawn
@@ -4829,14 +5598,29 @@ home_beam_back:
     time: 37987.508
     value: 58.0
 - position:
-    time: 37987.508
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -14.0
     z: 2.96
 home_beam_east:
 - object:
     type: timber
+- position:
+    time: 43387.508
+    x: 24.0
+    y: -12.0
+    z: 2.96
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 24.0
+    y: -12.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -4844,6 +5628,11 @@ home_beam_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 28059.213900000002
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 43387.508
     value: 'The east end beam of Montague''s home: oak, 12 by 12 cm, lying in steps
@@ -4857,14 +5646,29 @@ home_beam_east:
     time: 43387.508
     value: 45.0
 - position:
-    time: 43387.508
-    x: 24.0
+    time: 2163564.0
+    x: 24.96
     y: -12.0
     z: 2.96
 home_beam_middle:
 - object:
     type: timber
+- position:
+    time: 88441.367
+    x: 21.5
+    y: -12.0
+    z: 3.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -12.0
+    z: 3.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -4872,6 +5676,11 @@ home_beam_middle:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 79129.00929999999
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 88441.367
     value: 'The middle beam of Montague''s home: oak, 12 by 12 cm, across the room
@@ -4885,14 +5694,29 @@ home_beam_middle:
     time: 88441.367
     value: 45.0
 - position:
-    time: 88441.367
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -12.0
     z: 3.08
 home_beam_sea:
 - object:
     type: timber
+- position:
+    time: 40687.508
+    x: 21.5
+    y: -10.0
+    z: 2.96
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -10.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -4900,6 +5724,11 @@ home_beam_sea:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 28059.213900000002
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 40687.508
     value: 'The sea-side beam of Montague''s home: oak, 12 by 12 cm, lying in steps
@@ -4913,14 +5742,29 @@ home_beam_sea:
     time: 40687.508
     value: 58.0
 - position:
-    time: 40687.508
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -10.0
     z: 2.96
 home_beam_west:
 - object:
     type: timber
+- position:
+    time: 46087.508
+    x: 19.0
+    y: -12.0
+    z: 2.96
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.0
+    y: -12.0
+    z: 2.96
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -4928,6 +5772,11 @@ home_beam_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 28059.213900000002
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 46087.508
     value: 'The west end beam of Montague''s home: oak, 12 by 12 cm, lying in steps
@@ -4941,14 +5790,29 @@ home_beam_west:
     time: 46087.508
     value: 45.0
 - position:
-    time: 46087.508
-    x: 19.0
+    time: 2163564.0
+    x: 19.96
     y: -12.0
     z: 2.96
 home_door_east:
 - object:
     type: door
+- position:
+    time: 351671.302
+    x: 22.0
+    y: -9.98
+    z: 0.12
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 22.0
+    y: -9.98
+    z: 0.12
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -4956,6 +5820,11 @@ home_door_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 351671.302
     value: 'The east leaf of the double doors of Montague''s home: upright oak boards
@@ -4970,14 +5839,29 @@ home_door_east:
     time: 351671.302
     value: 45.0
 - position:
-    time: 351671.302
-    x: 22.0
+    time: 2163564.0
+    x: 22.96
     y: -9.98
     z: 0.12
 home_door_west:
 - object:
     type: door
+- position:
+    time: 351671.302
+    x: 21.0
+    y: -9.98
+    z: 0.12
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.0
+    y: -9.98
+    z: 0.12
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -4985,6 +5869,11 @@ home_door_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 351671.302
     value: 'The west leaf of the double doors of Montague''s home: upright oak boards
@@ -4999,14 +5888,29 @@ home_door_west:
     time: 351671.302
     value: 45.0
 - position:
-    time: 351671.302
-    x: 21.0
+    time: 2163564.0
+    x: 21.96
     y: -9.98
     z: 0.12
 home_post_back_east:
 - object:
     type: timber
+- position:
+    time: 223989.499
+    x: 22.3
+    y: -13.94
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 22.3
+    y: -13.94
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5014,6 +5918,11 @@ home_post_back_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 181548.032
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 223989.499
     value: 'The east post of the back doorway of Montague''s home: oak, 12 by 12 cm,
@@ -5027,14 +5936,29 @@ home_post_back_east:
     time: 223989.499
     value: 39.0
 - position:
-    time: 223989.499
-    x: 22.3
+    time: 2163564.0
+    x: 23.26
     y: -13.94
     z: 0.08
 home_post_back_west:
 - object:
     type: timber
+- position:
+    time: 223989.499
+    x: 20.7
+    y: -13.94
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 20.7
+    y: -13.94
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5042,6 +5966,11 @@ home_post_back_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 181548.032
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 223989.499
     value: 'The west post of the back doorway of Montague''s home: oak, 12 by 12 cm,
@@ -5055,14 +5984,29 @@ home_post_back_west:
     time: 223989.499
     value: 39.0
 - position:
-    time: 223989.499
-    x: 20.7
+    time: 2163564.0
+    x: 21.66
     y: -13.94
     z: 0.08
 home_post_door_east:
 - object:
     type: timber
+- position:
+    time: 23996.764
+    x: 22.5
+    y: -10.06
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 22.5
+    y: -10.06
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5070,6 +6014,11 @@ home_post_door_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 20066.7993
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 23996.764
     value: 'The east door post of Montague''s home: oak, 12 by 12 cm, sunk 60 cm in
@@ -5083,14 +6032,29 @@ home_post_door_east:
     time: 23996.764
     value: 39.0
 - position:
-    time: 23996.764
-    x: 22.5
+    time: 2163564.0
+    x: 23.46
     y: -10.06
     z: 0.08
 home_post_door_west:
 - object:
     type: timber
+- position:
+    time: 22046.764
+    x: 20.5
+    y: -10.06
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 20.5
+    y: -10.06
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5098,6 +6062,11 @@ home_post_door_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 20066.7993
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 22046.764
     value: 'The west door post of Montague''s home: oak, 12 by 12 cm, sunk 60 cm in
@@ -5111,14 +6080,29 @@ home_post_door_west:
     time: 22046.764
     value: 39.0
 - position:
-    time: 22046.764
-    x: 20.5
+    time: 2163564.0
+    x: 21.46
     y: -10.06
     z: 0.08
 home_post_east:
 - object:
     type: timber
+- position:
+    time: 25946.764
+    x: 23.94
+    y: -12.0
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 23.94
+    y: -12.0
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5126,6 +6110,11 @@ home_post_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 20066.7993
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 25946.764
     value: 'The middle post of the east side of Montague''s home: oak, 12 by 12 cm,
@@ -5139,14 +6128,29 @@ home_post_east:
     time: 25946.764
     value: 39.0
 - position:
-    time: 25946.764
-    x: 23.94
+    time: 2163564.0
+    x: 24.9
     y: -12.0
     z: 0.08
 home_post_northeast:
 - object:
     type: timber
+- position:
+    time: 17923.357
+    x: 23.94
+    y: -10.06
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 23.94
+    y: -10.06
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5154,6 +6158,11 @@ home_post_northeast:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 9795.8076
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 17923.357
     value: 'The northeast corner post of Montague''s home: oak, 12 by 12 cm, sunk
@@ -5167,14 +6176,29 @@ home_post_northeast:
     time: 17923.357
     value: 39.0
 - position:
-    time: 17923.357
-    x: 23.94
+    time: 2163564.0
+    x: 24.9
     y: -10.06
     z: 0.08
 home_post_northwest:
 - object:
     type: timber
+- position:
+    time: 15973.357
+    x: 19.06
+    y: -10.06
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.06
+    y: -10.06
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5182,6 +6206,11 @@ home_post_northwest:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 9795.8076
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 15973.357
     value: 'The northwest corner post of Montague''s home: oak, 12 by 12 cm, sunk
@@ -5195,14 +6224,29 @@ home_post_northwest:
     time: 15973.357
     value: 39.0
 - position:
-    time: 15973.357
-    x: 19.06
+    time: 2163564.0
+    x: 20.02
     y: -10.06
     z: 0.08
 home_post_southeast:
 - object:
     type: timber
+- position:
+    time: 14023.357
+    x: 23.94
+    y: -13.94
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 23.94
+    y: -13.94
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5210,6 +6254,11 @@ home_post_southeast:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 9795.8076
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 14023.357
     value: 'The southeast corner post of Montague''s home: oak, 12 by 12 cm, sunk
@@ -5223,14 +6272,29 @@ home_post_southeast:
     time: 14023.357
     value: 39.0
 - position:
-    time: 14023.357
-    x: 23.94
+    time: 2163564.0
+    x: 24.9
     y: -13.94
     z: 0.08
 home_post_southwest:
 - object:
     type: timber
+- position:
+    time: 12073.357
+    x: 19.06
+    y: -13.94
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.06
+    y: -13.94
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5238,6 +6302,11 @@ home_post_southwest:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 9795.8076
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 12073.357
     value: 'The southwest corner post of Montague''s home: oak, 12 by 12 cm, sunk
@@ -5251,14 +6320,29 @@ home_post_southwest:
     time: 12073.357
     value: 39.0
 - position:
-    time: 12073.357
-    x: 19.06
+    time: 2163564.0
+    x: 20.02
     y: -13.94
     z: 0.08
 home_post_west:
 - object:
     type: timber
+- position:
+    time: 27896.764
+    x: 19.06
+    y: -12.0
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.06
+    y: -12.0
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5266,6 +6350,11 @@ home_post_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 20066.7993
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 27896.764
     value: 'The middle post of the west side of Montague''s home: oak, 12 by 12 cm,
@@ -5279,14 +6368,29 @@ home_post_west:
     time: 27896.764
     value: 39.0
 - position:
-    time: 27896.764
-    x: 19.06
+    time: 2163564.0
+    x: 20.02
     y: -12.0
     z: 0.08
 home_ridge:
 - object:
     type: timber
+- position:
+    time: 101041.367
+    x: 21.5
+    y: -12.0
+    z: 4.3
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -12.0
+    z: 4.3
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5294,6 +6398,11 @@ home_ridge:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 79129.00929999999
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 101041.367
     value: 'The ridge of Montague''s home: the longest beam, 5.4 m of oak, 12 by 12
@@ -5307,14 +6416,29 @@ home_ridge:
     time: 101041.367
     value: 58.0
 - position:
-    time: 101041.367
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -12.0
     z: 4.3
 home_ridge_post_east:
 - object:
     type: timber
+- position:
+    time: 95641.367
+    x: 24.0
+    y: -12.0
+    z: 3.14
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 24.0
+    y: -12.0
+    z: 3.14
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5322,6 +6446,11 @@ home_ridge_post_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 79129.00929999999
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 95641.367
     value: 'The east ridge post of Montague''s home: 1.2 m of oak, 12 by 12 cm, pegged
@@ -5335,14 +6464,29 @@ home_ridge_post_east:
     time: 95641.367
     value: 13.0
 - position:
-    time: 95641.367
-    x: 24.0
+    time: 2163564.0
+    x: 24.96
     y: -12.0
     z: 3.14
 home_ridge_post_middle:
 - object:
     type: timber
+- position:
+    time: 95641.367
+    x: 21.5
+    y: -12.0
+    z: 3.14
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -12.0
+    z: 3.14
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5350,6 +6494,11 @@ home_ridge_post_middle:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 79129.00929999999
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 95641.367
     value: 'The middle ridge post of Montague''s home: 1.2 m of oak, 12 by 12 cm,
@@ -5363,14 +6512,29 @@ home_ridge_post_middle:
     time: 95641.367
     value: 13.0
 - position:
-    time: 95641.367
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -12.0
     z: 3.14
 home_ridge_post_west:
 - object:
     type: timber
+- position:
+    time: 95641.367
+    x: 19.0
+    y: -12.0
+    z: 3.14
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.0
+    y: -12.0
+    z: 3.14
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5378,6 +6542,11 @@ home_ridge_post_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 79129.00929999999
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 95641.367
     value: 'The west ridge post of Montague''s home: 1.2 m of oak, 12 by 12 cm, pegged
@@ -5391,8 +6560,8 @@ home_ridge_post_west:
     time: 95641.367
     value: 13.0
 - position:
-    time: 95641.367
-    x: 19.0
+    time: 2163564.0
+    x: 19.96
     y: -12.0
     z: 3.14
 home_roof:
@@ -5410,7 +6579,22 @@ home_roof:
 home_wall_back_east:
 - object:
     type: wall
+- position:
+    time: 293171.302
+    x: 23.2
+    y: -14.04
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 23.2
+    y: -14.04
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5418,6 +6602,11 @@ home_wall_back_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 293171.302
     value: 'The east part of the back wall of Montague''s home: overlapping oak boards,
@@ -5431,14 +6620,29 @@ home_wall_back_east:
     time: 293171.302
     value: 95.0
 - position:
-    time: 293171.302
-    x: 23.2
+    time: 2163564.0
+    x: 24.16
     y: -14.04
     z: 0.08
 home_wall_back_west:
 - object:
     type: wall
+- position:
+    time: 284171.302
+    x: 19.8
+    y: -14.04
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.8
+    y: -14.04
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5446,6 +6650,11 @@ home_wall_back_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 284171.302
     value: 'The west part of the back wall of Montague''s home: overlapping oak boards,
@@ -5459,14 +6668,29 @@ home_wall_back_west:
     time: 284171.302
     value: 95.0
 - position:
-    time: 284171.302
-    x: 19.8
+    time: 2163564.0
+    x: 20.76
     y: -14.04
     z: 0.08
 home_wall_east:
 - object:
     type: wall
+- position:
+    time: 255489.499
+    x: 24.04
+    y: -12.0
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 24.04
+    y: -12.0
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5474,6 +6698,11 @@ home_wall_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 181548.032
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 255489.499
     value: 'The east end wall of Montague''s home: oak boards from the floor up to
@@ -5487,14 +6716,29 @@ home_wall_east:
     time: 255489.499
     value: 250.0
 - position:
-    time: 255489.499
-    x: 24.04
+    time: 2163564.0
+    x: 25.0
     y: -12.0
     z: 0.08
 home_wall_sea_east:
 - object:
     type: wall
+- position:
+    time: 275171.302
+    x: 23.3
+    y: -9.96
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 23.3
+    y: -9.96
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5502,6 +6746,11 @@ home_wall_sea_east:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 275171.302
     value: 'The east part of the sea-side wall of Montague''s home: overlapping oak
@@ -5515,14 +6764,29 @@ home_wall_sea_east:
     time: 275171.302
     value: 95.0
 - position:
-    time: 275171.302
-    x: 23.3
+    time: 2163564.0
+    x: 24.26
     y: -9.96
     z: 0.08
 home_wall_sea_west:
 - object:
     type: wall
+- position:
+    time: 266671.302
+    x: 19.7
+    y: -9.96
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 19.7
+    y: -9.96
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5530,6 +6794,11 @@ home_wall_sea_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 255693.62759999998
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 266671.302
     value: 'The west part of the sea-side wall of Montague''s home: overlapping oak
@@ -5543,14 +6812,29 @@ home_wall_sea_west:
     time: 266671.302
     value: 95.0
 - position:
-    time: 266671.302
-    x: 19.7
+    time: 2163564.0
+    x: 20.66
     y: -9.96
     z: 0.08
 home_wall_west:
 - object:
     type: wall
+- position:
+    time: 239739.499
+    x: 18.96
+    y: -12.0
+    z: 0.08
 - parent: montague_home
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 18.96
+    y: -12.0
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -5558,6 +6842,11 @@ home_wall_west:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 181548.032
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description:
     time: 239739.499
     value: 'The west end wall of Montague''s home: oak boards from the floor up to
@@ -5571,8 +6860,8 @@ home_wall_west:
     time: 239739.499
     value: 250.0
 - position:
-    time: 239739.499
-    x: 18.96
+    time: 2163564.0
+    x: 19.92
     y: -12.0
     z: 0.08
 honey_salve:
@@ -5580,21 +6869,41 @@ honey_salve:
     time: 47021.9325
     value: A small clay pot, 100 ml, of beeswax and honey salve. Anhes's gift. Mass
       estimated.
-- description:
-    time: 47434.8
-    value: A small clay pot of beeswax and honey salve, about half used. Anhes's gift.
-      Mass estimated.
-- object:
-    type: salve
-- picture:
-    file: docs/images/things/honey_salve.png
-    front: 0 0 1024 1024
-    time: 47021.9325
 - position:
     time: 47021.9325
     x: 4.1
     y: -11.3
     z: 0.0
+- description:
+    time: 47434.8
+    value: A small clay pot of beeswax and honey salve, about half used. Anhes's gift.
+      Mass estimated.
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: salve
+- position:
+    time: 118816.699
+    x: 22.9
+    y: -13.0
+    z: 0.08
+- picture:
+    file: docs/images/things/honey_salve.png
+    front: 0 0 1024 1024
+    time: 47021.9325
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 22.9
+    y: -13.0
+    z: 0.08
 - sprite:
     palette: a=#ebede9
     pixels: a
@@ -5611,8 +6920,8 @@ honey_salve:
     time: 47021.9325
     value: 0.2
 - position:
-    time: 118816.699
-    x: 22.9
+    time: 2163564.0
+    x: 23.86
     y: -13.0
     z: 0.08
 houses_move:
@@ -5633,6 +6942,25 @@ houses_move:
       after ten seconds. Dolris''s goes back 1 m and stands still after four. Anhes''s
       round place goes back 3.8 m and stops there, a few centimetres short of Dolris''s
       stone: her stone and Instes''s doorway stand on the ground it is to have.'
+houses_spread_out:
+- object:
+    type: event
+- event:
+    duration: 64.0
+    start_time: 2163557.0
+- event_state:
+    time: 2163557.0
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163557.0
+    value: 'One at a time, upright and slow, fronts still level, four houses glide
+      east along the line with everything in them. Peach Tea''s goes half a metre,
+      Montague''s one metre. Anhes''s round house lifts knee-high off the ground,
+      passes over the jug, the shoes and the sacks lying in its way without touching
+      them, and sets down 10.3 m further on. Last, Instes''s goes 5.2 m. Owzek''s
+      and Dolris''s stay put. Every gap is 7 m now. The shrines haven''t moved yet:
+      Anhes''s ring and Instes''s doorway are no longer behind their houses.'
 instes_beams:
 - parent: instes_home
 - object:
@@ -5651,6 +6979,11 @@ instes_bench:
     x: -4.949999999999999
     y: -15.75
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -4.95
+    y: -15.75
+    z: 0.0
 - picture:
     file: docs/images/things/oak_bench.png
     front: 0 0 1376 768
@@ -5660,19 +6993,34 @@ instes_bench:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: bench
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -4.95
-    y: -15.75
+    y: -13.25
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -4.95
+    y: -13.25
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -5689,14 +7037,19 @@ instes_bench:
     time: 2116822.8052000003
     value: 24.0
 - position:
-    time: 2163400.0
-    x: -4.95
+    time: 2163621.0
+    x: 0.22
     y: -13.25
     z: 0.0
 instes_block:
 - parent: instes_home
 - position:
     time: 1918822.8052
+    x: -6.3
+    y: -14.0
+    z: 3.35
+- position:
+    time: 2163390.0
     x: -6.3
     y: -14.0
     z: 3.35
@@ -5708,19 +7061,34 @@ instes_block:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -6.3
-    y: -14.0
+    y: -11.5
+    z: 3.35
+- position:
+    time: 2163604.0
+    x: -6.3
+    y: -11.5
     z: 3.35
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -5737,8 +7105,8 @@ instes_block:
     time: 1918822.8052
     value: 16.0
 - position:
-    time: 2163400.0
-    x: -6.3
+    time: 2163621.0
+    x: -1.13
     y: -11.5
     z: 3.35
 instes_doorway:
@@ -5826,6 +7194,11 @@ instes_home:
     x: -6.3
     y: -14.0
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -6.3
+    y: -14.0
+    z: 0.0
 - texture:
     file: docs/images/textures/packed_earth.png
     width: 3.0
@@ -5834,19 +7207,34 @@ instes_home:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: home
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -6.3
-    y: -14.0
+    y: -11.5
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -6.3
+    y: -11.5
     z: 0.0
 - description:
     time: 1851122.8052
     value: 'The place Montague marked out for Instes''s home, between Owzek''s room
       and Anhes''s round place: six even sides, 3 m across, scratched in the earth.'
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -5860,8 +7248,8 @@ instes_home:
     pixels: a
     time: 1843922.8052
 - position:
-    time: 2163400.0
-    x: -6.3
+    time: 2163621.0
+    x: -1.13
     y: -11.5
     z: 0.0
 - description:
@@ -5887,6 +7275,11 @@ instes_post_1:
     x: -4.568
     y: -14.0
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -4.568
+    y: -14.0
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5895,19 +7288,34 @@ instes_post_1:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -4.568
-    y: -14.0
+    y: -11.5
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -4.568
+    y: -11.5
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -5924,8 +7332,8 @@ instes_post_1:
     time: 1860223.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -4.568
+    time: 2163621.0
+    x: 0.602
     y: -11.5
     z: 0.0
 instes_post_2:
@@ -5935,6 +7343,11 @@ instes_post_2:
     x: -5.434
     y: -12.5
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -5.434
+    y: -12.5
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5943,19 +7356,34 @@ instes_post_2:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -5.434
-    y: -12.5
+    y: -10.0
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -5.434
+    y: -10.0
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -5972,8 +7400,8 @@ instes_post_2:
     time: 1862323.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -5.434
+    time: 2163621.0
+    x: -0.264
     y: -10.0
     z: 0.0
 instes_post_3:
@@ -5983,6 +7411,11 @@ instes_post_3:
     x: -7.166
     y: -12.5
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -7.166
+    y: -12.5
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -5991,19 +7424,34 @@ instes_post_3:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -7.166
-    y: -12.5
+    y: -10.0
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -7.166
+    y: -10.0
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6020,8 +7468,8 @@ instes_post_3:
     time: 1864423.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -7.166
+    time: 2163621.0
+    x: -1.996
     y: -10.0
     z: 0.0
 instes_post_4:
@@ -6031,6 +7479,11 @@ instes_post_4:
     x: -8.032
     y: -14.0
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -8.032
+    y: -14.0
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -6039,19 +7492,34 @@ instes_post_4:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -8.032
-    y: -14.0
+    y: -11.5
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -8.032
+    y: -11.5
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6068,8 +7536,8 @@ instes_post_4:
     time: 1866523.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -8.032
+    time: 2163621.0
+    x: -2.862
     y: -11.5
     z: 0.0
 instes_post_5:
@@ -6079,6 +7547,11 @@ instes_post_5:
     x: -7.166
     y: -15.5
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -7.166
+    y: -15.5
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -6087,19 +7560,34 @@ instes_post_5:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -7.166
-    y: -15.5
+    y: -13.0
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -7.166
+    y: -13.0
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6116,8 +7604,8 @@ instes_post_5:
     time: 1868623.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -7.166
+    time: 2163621.0
+    x: -1.996
     y: -13.0
     z: 0.0
 instes_post_6:
@@ -6127,6 +7615,11 @@ instes_post_6:
     x: -5.434
     y: -15.5
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -5.434
+    y: -15.5
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -6135,19 +7628,34 @@ instes_post_6:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -5.434
-    y: -15.5
+    y: -13.0
+    z: 0.0
+- position:
+    time: 2163604.0
+    x: -5.434
+    y: -13.0
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6164,8 +7672,8 @@ instes_post_6:
     time: 1870723.0
     value: 39.0
 - position:
-    time: 2163400.0
-    x: -5.434
+    time: 2163621.0
+    x: -0.264
     y: -13.0
     z: 0.0
 instes_rafters:
@@ -6215,6 +7723,11 @@ instes_wall_northeast:
     x: -5.0
     y: -13.25
     z: 0.08
+- position:
+    time: 2163390.0
+    x: -5.0
+    y: -13.25
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -6223,19 +7736,34 @@ instes_wall_northeast:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -5.0
-    y: -13.25
+    y: -10.75
+    z: 0.08
+- position:
+    time: 2163604.0
+    x: -5.0
+    y: -10.75
     z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6253,8 +7781,8 @@ instes_wall_northeast:
     time: 2002822.8052
     value: 95.0
 - position:
-    time: 2163400.0
-    x: -5.0
+    time: 2163621.0
+    x: 0.17
     y: -10.75
     z: 0.08
 instes_wall_northwest:
@@ -6264,6 +7792,11 @@ instes_wall_northwest:
     x: -7.6
     y: -13.25
     z: 0.08
+- position:
+    time: 2163390.0
+    x: -7.6
+    y: -13.25
+    z: 0.08
 - texture:
     file: docs/images/textures/oak_boards.png
     width: 1.0
@@ -6272,19 +7805,34 @@ instes_wall_northwest:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -7.6
-    y: -13.25
+    y: -10.75
+    z: 0.08
+- position:
+    time: 2163604.0
+    x: -7.6
+    y: -10.75
     z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6302,14 +7850,19 @@ instes_wall_northwest:
     time: 2064822.8052
     value: 95.0
 - position:
-    time: 2163400.0
-    x: -7.6
+    time: 2163621.0
+    x: -2.43
     y: -10.75
     z: 0.08
 instes_wall_sea:
 - parent: instes_home
 - position:
     time: 2002822.8052
+    x: -6.3
+    y: -12.5
+    z: 0.08
+- position:
+    time: 2163390.0
     x: -6.3
     y: -12.5
     z: 0.08
@@ -6321,19 +7874,34 @@ instes_wall_sea:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -6.3
-    y: -12.5
+    y: -10.0
+    z: 0.08
+- position:
+    time: 2163604.0
+    x: -6.3
+    y: -10.0
     z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6351,14 +7919,19 @@ instes_wall_sea:
     time: 2002822.8052
     value: 95.0
 - position:
-    time: 2163400.0
-    x: -6.3
+    time: 2163621.0
+    x: -1.13
     y: -10.0
     z: 0.08
 instes_wall_southeast:
 - parent: instes_home
 - position:
     time: 2064822.8052
+    x: -5.0
+    y: -14.75
+    z: 0.08
+- position:
+    time: 2163390.0
     x: -5.0
     y: -14.75
     z: 0.08
@@ -6370,19 +7943,34 @@ instes_wall_southeast:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -5.0
-    y: -14.75
+    y: -12.25
+    z: 0.08
+- position:
+    time: 2163604.0
+    x: -5.0
+    y: -12.25
     z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6400,14 +7988,19 @@ instes_wall_southeast:
     time: 2064822.8052
     value: 95.0
 - position:
-    time: 2163400.0
-    x: -5.0
+    time: 2163621.0
+    x: 0.17
     y: -12.25
     z: 0.08
 instes_wall_southwest:
 - parent: instes_home
 - position:
     time: 2064822.8052
+    x: -7.6
+    y: -14.75
+    z: 0.08
+- position:
+    time: 2163390.0
     x: -7.6
     y: -14.75
     z: 0.08
@@ -6419,19 +8012,34 @@ instes_wall_southwest:
     x: 0.0
     y: 0.25
     z: 0.0
+- velocity:
+    time: 2163400.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: wall
 - position:
-    time: 2163390.0
+    time: 2163400.0
     x: -7.6
-    y: -14.75
+    y: -12.25
+    z: 0.08
+- position:
+    time: 2163604.0
+    x: -7.6
+    y: -12.25
     z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1843922.8052
 - velocity:
-    time: 2163400.0
+    time: 2163604.0
+    x: 0.3041
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163621.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -6449,8 +8057,8 @@ instes_wall_southwest:
     time: 2064822.8052
     value: 95.0
 - position:
-    time: 2163400.0
-    x: -7.6
+    time: 2163621.0
+    x: -2.43
     y: -12.25
     z: 0.08
 iron_hinges:
@@ -6545,15 +8153,35 @@ linked_cuffs:
     time: 236.9387
     value: A pair of cuffs with gold links, made by Anhes for the settler. Mass and
       size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.5
+    z: 0.11
 - equipment:
     equipped_to: settler
     time: 324.5
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 10107.124
+- position:
+    time: 10107.124
+    x: 9.8
+    y: -12.0
+    z: 0.63
 - equipment:
     equipped_to: settler
     time: 353171.0
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 389600.0
@@ -6601,16 +8229,6 @@ linked_cuffs:
     value: White cuffs with gold links, made by Anhes. Worn by the settler. Mass and
       size estimated.
 - position:
-    time: 236.9387
-    x: 4.6
-    y: -10.5
-    z: 0.11
-- position:
-    time: 10107.124
-    x: 9.8
-    y: -12.0
-    z: 0.63
-- position:
     time: 47776.325
     x: 22.6
     y: -12.6
@@ -6625,6 +8243,16 @@ linked_cuffs:
     x: 23.6
     y: -12.6
     z: 0.2
+- position:
+    time: 2163560.0
+    x: 23.6
+    y: -12.6
+    z: 0.2
+- position:
+    time: 2163564.0
+    x: 24.56
+    y: -12.6
+    z: 0.2
 - dimensions:
     time: 236.9387
     x: 0.08
@@ -6636,38 +8264,25 @@ linked_cuffs:
 long_bench_back:
 - object:
     type: bench
-- picture:
-    file: docs/images/things/long_bench.png
-    front: 0 0 1584 672
-    time: 1104886.1
-- sprite:
-    palette: a=#be772b b=#884b2b
-    pixels: a
-    time: 1023586.0106
-- description:
-    time: 1104886.1
-    value: 'A bench in the player''s home: two oak boards side by side, 4 m long,
-      planed smooth, on four stout pegged legs. It doesn''t rock.'
-- dimensions:
-    time: 1104886.1
-    x: 4.0
-    y: 0.35
-    z: 0.45
-- mass:
-    time: 1104886.1
-    value: 28.0
 - position:
     time: 1104886.1
     x: 35.5
     y: -14.68
     z: 0.08
-long_bench_front:
-- object:
-    type: bench
 - picture:
     file: docs/images/things/long_bench.png
     front: 0 0 1584 672
     time: 1104886.1
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -14.68
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -6676,6 +8291,11 @@ long_bench_front:
     time: 1104886.1
     value: 'A bench in the player''s home: two oak boards side by side, 4 m long,
       planed smooth, on four stout pegged legs. It doesn''t rock.'
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     time: 1104886.1
     x: 4.0
@@ -6685,17 +8305,80 @@ long_bench_front:
     time: 1104886.1
     value: 28.0
 - position:
+    time: 2163559.0
+    x: 35.98
+    y: -14.68
+    z: 0.08
+long_bench_front:
+- object:
+    type: bench
+- position:
     time: 1104886.1
     x: 35.5
+    y: -13.2
+    z: 0.08
+- picture:
+    file: docs/images/things/long_bench.png
+    front: 0 0 1584 672
+    time: 1104886.1
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -13.2
+    z: 0.08
+- sprite:
+    palette: a=#be772b b=#884b2b
+    pixels: a
+    time: 1023586.0106
+- description:
+    time: 1104886.1
+    value: 'A bench in the player''s home: two oak boards side by side, 4 m long,
+      planed smooth, on four stout pegged legs. It doesn''t rock.'
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- dimensions:
+    time: 1104886.1
+    x: 4.0
+    y: 0.35
+    z: 0.45
+- mass:
+    time: 1104886.1
+    value: 28.0
+- position:
+    time: 2163559.0
+    x: 35.98
     y: -13.2
     z: 0.08
 long_table:
 - object:
     type: table
+- position:
+    time: 1039486.1
+    x: 35.5
+    y: -14.0
+    z: 0.08
 - picture:
     file: docs/images/things/long_table.png
     front: 0 0 1584 672
     time: 1039486.1
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -14.0
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -6705,6 +8388,11 @@ long_table:
     value: 'A long oak table in the player''s home, along the back wall: four boards
       side by side, 4 m by 80 cm, planed until a sleeve slides over it without a catch,
       edges rounded, on three crossed trestles. It seats six with room to spare.'
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     time: 1039486.1
     x: 4.0
@@ -6714,17 +8402,32 @@ long_table:
     time: 1039486.1
     value: 62.0
 - position:
-    time: 1039486.1
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -14.0
     z: 0.08
 low_table:
 - object:
     type: table
+- position:
+    time: 354123.748
+    x: 21.5
+    y: -10.9
+    z: 0.08
 - picture:
     file: docs/images/things/low_table.png
     front: 0 0 1376 768
     time: 354123.748
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -10.9
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -6733,6 +8436,11 @@ low_table:
     time: 354123.748
     value: 'A low table in Montague''s home: three oak boards laid across stacks of
       offcuts.'
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     time: 354123.748
     x: 1.4
@@ -6742,8 +8450,8 @@ low_table:
     time: 354123.748
     value: 30.0
 - position:
-    time: 354123.748
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -10.9
     z: 0.08
 mallet:
@@ -6832,6 +8540,11 @@ montague_home:
     value: 'The place Montague chose for their home: a room 5 m wide and 4 m deep,
       a long side facing the sea, marked out with a peg at each corner and a line
       scratched in the earth.'
+- position:
+    time: 1395.645
+    x: 21.5
+    y: -12.0
+    z: 0.0
 - description:
     time: 27896.764
     value: 'Montague''s home, being built: a floor of packed earth 5 m wide and 4
@@ -6839,6 +8552,11 @@ montague_home:
       m high: one at each corner, two on the sea side with a 2 m doorway between them,
       and one halfway along each end. The back is clear from corner to corner, for
       another room one day.'
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - description:
     time: 46087.508
     value: 'Montague''s home, being built: a floor of packed earth 5 m wide and 4
@@ -6846,6 +8564,11 @@ montague_home:
       stands by itself: eight posts 3 m high, with a 2 m doorway on the sea side,
       joined at the top by four beams, each resting in steps sawn into the posts and
       held by pegs. No roof or walls yet.'
+- position:
+    time: 2163560.0
+    x: 21.5
+    y: -12.0
+    z: 0.0
 - description:
     time: 116341.367
     value: 'Montague''s home, being built: a floor of packed earth 5 m wide and 4
@@ -6854,6 +8577,11 @@ montague_home:
       along the top, and the timbers of a pitched roof: a ridge on three short braced
       posts, 4.4 m above the floor, and six pairs of rafters reaching 40 cm past the
       walls. No boards on it yet.'
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: home
 - object:
@@ -6905,8 +8633,8 @@ montague_home:
     pixels: a
     time: 655.1345
 - position:
-    time: 1395.645
-    x: 21.5
+    time: 2163564.0
+    x: 22.46
     y: -12.0
     z: 0.0
 more_hinges_appear:
@@ -8177,18 +9905,33 @@ peach_tea_home:
     value: 'The place Montague chose for the player''s home: a room 7 m wide and 5
       m deep, a long side facing the sea, marked out with a peg at each corner and
       a line scratched in the earth.'
+- position:
+    time: 392226.281
+    x: 35.5
+    y: -12.5
+    z: 0.0
 - description:
     time: 465727.0
     value: 'The player''s home, being built by Montague: a floor of packed earth 7
       m wide and 5 m deep, raised 8 cm inside a shallow ditch, with twelve oak posts
       standing 3 m high, four along each long side and two in each end, and nothing
       standing in the middle.'
+- velocity:
+    time: 2163557.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - description:
     time: 532027.4
     value: 'The player''s home, being built by Montague: a floor of packed earth 7
       m wide and 5 m deep, raised 8 cm inside a shallow ditch, twelve oak posts 3
       m high with nothing standing between them, a long beam along the top of each
       long side and four cross beams from side to side.'
+- position:
+    time: 2163557.0
+    x: 35.5
+    y: -12.5
+    z: 0.0
 - description:
     time: 658028.0
     value: 'The player''s home, being built by Montague: a floor of packed earth 7
@@ -8196,6 +9939,11 @@ peach_tea_home:
       posts 3 m high with beams along the top, and the timbers of a pitched roof,
       4.8 m high at the ridge, held up by two triangles so that nothing stands on
       the floor. No boards on it yet.'
+- velocity:
+    time: 2163559.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: building site
 - object:
@@ -8242,8 +9990,8 @@ peach_tea_home:
     pixels: a
     time: 390303.40329999995
 - position:
-    time: 392226.281
-    x: 35.5
+    time: 2163559.0
+    x: 35.98
     y: -12.5
     z: 0.0
 peach_tea_shoes:
@@ -12894,6 +14642,28 @@ player_check_in_87:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_88:
+- event:
+    duration: 0.227
+    start_time: 2163556.0556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:55:39.633904+00:00'
+    time: 2163556.2826
+- object:
+    type: event
+- description:
+    time: 2163539.6784
+    value: 'player''s check-in 88: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163539.6784
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_9:
 - event:
     duration: 0.2318
@@ -13757,6 +15527,11 @@ round_post_1:
     x: 1.848
     y: -6.235
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 1.848
+    y: -6.235
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -13765,19 +15540,34 @@ round_post_1:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: 1.848
-    y: -6.235
+    y: -10.035
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 1.848
+    y: -10.035
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13786,9 +15576,14 @@ round_post_1:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 1.848
-    y: -10.035
+    y: -11.235
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 1.848
+    y: -11.235
     z: 0.0
 - dimensions:
     time: 1145666.5
@@ -13796,25 +15591,40 @@ round_post_1:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1145666.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 1.848
-    y: -10.035
-    z: 0.0
+    y: -11.235
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: 1.848
+    time: 2163601.0
+    x: 12.188
+    y: -11.235
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 12.188
     y: -11.235
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13825,6 +15635,11 @@ round_post_2:
     x: 0.765
     y: -5.152
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 0.765
+    y: -5.152
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -13833,19 +15648,34 @@ round_post_2:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: 0.765
-    y: -5.152
+    y: -8.952
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 0.765
+    y: -8.952
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13854,9 +15684,14 @@ round_post_2:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 0.765
-    y: -8.952
+    y: -10.152
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 0.765
+    y: -10.152
     z: 0.0
 - dimensions:
     time: 1147766.5
@@ -13864,25 +15699,40 @@ round_post_2:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1147766.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 0.765
-    y: -8.952
-    z: 0.0
+    y: -10.152
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: 0.765
+    time: 2163601.0
+    x: 11.105
+    y: -10.152
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 11.105
     y: -10.152
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13893,6 +15743,11 @@ round_post_3:
     x: -0.765
     y: -5.152
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -0.765
+    y: -5.152
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -13901,19 +15756,34 @@ round_post_3:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: -0.765
-    y: -5.152
+    y: -8.952
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: -0.765
+    y: -8.952
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13922,9 +15792,14 @@ round_post_3:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: -0.765
-    y: -8.952
+    y: -10.152
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: -0.765
+    y: -10.152
     z: 0.0
 - dimensions:
     time: 1149866.5
@@ -13932,25 +15807,40 @@ round_post_3:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1149866.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: -0.765
-    y: -8.952
-    z: 0.0
+    y: -10.152
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: -0.765
+    time: 2163601.0
+    x: 9.575
+    y: -10.152
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 9.575
     y: -10.152
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13961,6 +15851,11 @@ round_post_4:
     x: -1.848
     y: -6.235
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -1.848
+    y: -6.235
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -13969,19 +15864,34 @@ round_post_4:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: -1.848
-    y: -6.235
+    y: -10.035
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: -1.848
+    y: -10.035
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -13990,9 +15900,14 @@ round_post_4:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: -1.848
-    y: -10.035
+    y: -11.235
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: -1.848
+    y: -11.235
     z: 0.0
 - dimensions:
     time: 1151966.5
@@ -14000,25 +15915,40 @@ round_post_4:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1151966.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: -1.848
-    y: -10.035
-    z: 0.0
+    y: -11.235
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: -1.848
+    time: 2163601.0
+    x: 8.492
+    y: -11.235
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 8.492
     y: -11.235
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14029,6 +15959,11 @@ round_post_5:
     x: -1.848
     y: -7.765
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -1.848
+    y: -7.765
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -14037,19 +15972,34 @@ round_post_5:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: -1.848
-    y: -7.765
+    y: -11.565
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: -1.848
+    y: -11.565
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14058,9 +16008,14 @@ round_post_5:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: -1.848
-    y: -11.565
+    y: -12.765
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: -1.848
+    y: -12.765
     z: 0.0
 - dimensions:
     time: 1154066.5
@@ -14068,25 +16023,40 @@ round_post_5:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1154066.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: -1.848
-    y: -11.565
-    z: 0.0
+    y: -12.765
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: -1.848
+    time: 2163601.0
+    x: 8.492
+    y: -12.765
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 8.492
     y: -12.765
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14097,6 +16067,11 @@ round_post_6:
     x: -0.765
     y: -8.848
     z: 0.0
+- position:
+    time: 2163390.0
+    x: -0.765
+    y: -8.848
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -14105,19 +16080,34 @@ round_post_6:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: -0.765
-    y: -8.848
+    y: -12.648
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: -0.765
+    y: -12.648
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14126,9 +16116,14 @@ round_post_6:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: -0.765
-    y: -12.648
+    y: -13.848
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: -0.765
+    y: -13.848
     z: 0.0
 - dimensions:
     time: 1156166.5
@@ -14136,25 +16131,40 @@ round_post_6:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1156166.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: -0.765
-    y: -12.648
-    z: 0.0
+    y: -13.848
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: -0.765
+    time: 2163601.0
+    x: 9.575
+    y: -13.848
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 9.575
     y: -13.848
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14165,6 +16175,11 @@ round_post_7:
     x: 0.765
     y: -8.848
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 0.765
+    y: -8.848
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -14173,19 +16188,34 @@ round_post_7:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: 0.765
-    y: -8.848
+    y: -12.648
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 0.765
+    y: -12.648
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14194,9 +16224,14 @@ round_post_7:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 0.765
-    y: -12.648
+    y: -13.848
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 0.765
+    y: -13.848
     z: 0.0
 - dimensions:
     time: 1158266.5
@@ -14204,25 +16239,40 @@ round_post_7:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1158266.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 0.765
-    y: -12.648
-    z: 0.0
+    y: -13.848
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: 0.765
+    time: 2163601.0
+    x: 11.105
+    y: -13.848
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 11.105
     y: -13.848
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14233,6 +16283,11 @@ round_post_8:
     x: 1.848
     y: -7.765
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 1.848
+    y: -7.765
+    z: 0.0
 - texture:
     file: docs/images/textures/oak_grain.png
     width: 1.0
@@ -14241,19 +16296,34 @@ round_post_8:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: timber
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: 1.848
-    y: -7.765
+    y: -11.565
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 1.848
+    y: -11.565
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1107815.0083
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14262,9 +16332,14 @@ round_post_8:
     value: 'A post of Anhes''s place: oak, 12 by 12 cm, sunk 60 cm in packed earth,
       2.4 m of it standing.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 1.848
-    y: -11.565
+    y: -12.765
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 1.848
+    y: -12.765
     z: 0.0
 - dimensions:
     time: 1160366.5
@@ -14272,25 +16347,40 @@ round_post_8:
     y: 0.12
     z: 2.4
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1160366.5
     value: 39.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 1.848
-    y: -11.565
-    z: 0.0
+    y: -12.765
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: 1.848
+    time: 2163601.0
+    x: 12.188
+    y: -12.765
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 12.188
     y: -12.765
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14368,6 +16458,11 @@ round_seat:
     x: 0.0
     y: -7.0
     z: 0.0
+- position:
+    time: 2163390.0
+    x: 0.0
+    y: -7.0
+    z: 0.0
 - picture:
     file: docs/images/things/round_seat.png
     front: 0 0 1024 1024
@@ -14377,19 +16472,34 @@ round_seat:
     x: 0.0
     y: -0.25
     z: 0.0
+- velocity:
+    time: 2163405.2
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: seat
 - position:
-    time: 2163390.0
+    time: 2163405.2
     x: 0.0
-    y: -7.0
+    y: -10.8
+    z: 0.0
+- position:
+    time: 2163422.0
+    x: 0.0
+    y: -10.8
     z: 0.0
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
     time: 1228819.5398
 - velocity:
-    time: 2163405.2
+    time: 2163422.0
+    x: 0.0
+    y: -0.3
+    z: 0.0
+- velocity:
+    time: 2163426.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14400,9 +16510,14 @@ round_seat:
       cm across and 45 cm high on short legs, the top planed like silk, the edges
       rounded.'
 - position:
-    time: 2163405.2
+    time: 2163426.0
     x: 0.0
-    y: -10.8
+    y: -12.0
+    z: 0.0
+- position:
+    time: 2163565.0
+    x: 0.0
+    y: -12.0
     z: 0.0
 - dimensions:
     time: 1291719.4
@@ -14410,25 +16525,40 @@ round_seat:
     y: 0.36
     z: 0.45
 - velocity:
-    time: 2163422.0
+    time: 2163565.0
     x: 0.0
-    y: -0.3
+    y: 0.0
+    z: 0.35
+- velocity:
+    time: 2163567.0
+    x: 0.3041
+    y: 0.0
     z: 0.0
 - mass:
     time: 1291719.4
     value: 30.0
 - position:
-    time: 2163422.0
+    time: 2163567.0
     x: 0.0
-    y: -10.8
-    z: 0.0
+    y: -12.0
+    z: 0.7
 - position:
-    time: 2163426.0
-    x: 0.0
+    time: 2163601.0
+    x: 10.34
+    y: -12.0
+    z: 0.7
+- position:
+    time: 2163603.0
+    x: 10.34
     y: -12.0
     z: 0.0
 - velocity:
-    time: 2163426.0
+    time: 2163601.0
+    x: 0.0
+    y: 0.0
+    z: -0.35
+- velocity:
+    time: 2163603.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14841,10 +16971,25 @@ second_rafters:
 second_water_barrel:
 - object:
     type: barrel
+- position:
+    time: 658985.1
+    x: 20.2
+    y: -13.6
+    z: 0.08
 - picture:
     file: docs/images/things/water_barrel.png
     front: 0 0 768 1376
     time: 658985.1
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2163560.0
+    x: 20.2
+    y: -13.6
+    z: 0.08
 - sprite:
     palette: a=#be772b b=#884b2b
     pixels: a
@@ -14853,6 +16998,11 @@ second_water_barrel:
     time: 658985.1
     value: An oak water barrel with a lid and a wooden tap, on a low stand, holding
       50 litres of fresh water. Anhes's gift. Mass estimated.
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     time: 658985.1
     x: 0.5
@@ -14862,8 +17012,8 @@ second_water_barrel:
     time: 658985.1
     value: 63.0
 - position:
-    time: 658985.1
-    x: 20.2
+    time: 2163564.0
+    x: 21.16
     y: -13.6
     z: 0.08
 settler:
@@ -15086,16 +17236,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -15111,6 +17261,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -15118,13 +17275,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -15139,6 +17289,15 @@ settler:
       Brightest at noon, and at midnight only a faint coloured glow, and that's bedtime.
       It's brighter now than at breakfast and still swelling, so noon's yet to come.
       Twenty-five days I've lived by it.
+    thread: main
+    type: chat
+- speech:
+    duration: 15.5556
+    start_time: 2163540.5
+    text: Anhes, one more dance, please? Keep them on the line, but make all five
+      gaps between the houses the same. Owzek's and Dolris's stay, the other four
+      slide along until it's even, and every shrine ends up straight behind its own
+      house again. Can you feel that out from up there, or shall we peg it first?
     thread: main
     type: chat
 - speech:
@@ -20532,6 +22691,21 @@ settler_answers_as_if_on_oath:
     time: 2162304.4731
     value: The settler straightens up, chin high, keeping hold of the player's hand,
       and lays the other hand on their breast as if swearing an oath.
+settler_asks_for_one_more_dance:
+- object:
+    type: event
+- event:
+    duration: 16.0
+    start_time: 2163540.0
+- event_state:
+    time: 2163540.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163540.0
+    value: The settler claps their hands once, turns to the gold thread, clasps them
+      in front of them and bends over the stones toward it to speak. Then they wait,
+      still bent over, one ear toward the thread.
 settler_beds_down:
 - object:
     type: event
@@ -23818,8 +25992,15 @@ settler_check_in_164:
 - event:
     duration: 0.234
     start_time: 2163539.4444
+- event_state:
+    time: 2163536.3394
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler asks Anhes through the thread to make the gaps the same. Anhes
+      begins with the houses and asks the player out of the ring.
 - pending_resolution:
     answers: '["I clap my hands once, turn to the gold thread and clasp them in front
       of me, bending over the stones toward it.\n\"Anhes, one more dance, please?
@@ -23834,8 +26015,8 @@ settler_check_in_164:
     time: 2163536.3394
     value: 'settler''s check-in 164: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2163536.3394
-    value: planned
+    time: 2163539.6784
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -30692,15 +32873,35 @@ silk_waistcoat:
     time: 236.9387
     value: A cream silk waistcoat in the settler's size, made by Anhes. Folded. Mass
       and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.4
+    z: 0.08
 - equipment:
     equipped_to: settler
     time: 324.5
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 10107.124
+- position:
+    time: 10107.124
+    x: 9.8
+    y: -12.0
+    z: 0.6
 - equipment:
     equipped_to: settler
     time: 353171.0
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 389600.0
@@ -30749,16 +32950,6 @@ silk_waistcoat:
     value: A cream silk waistcoat in the settler's size, made by Anhes. Worn by the
       settler. Mass and size estimated.
 - position:
-    time: 236.9387
-    x: 4.6
-    y: -10.4
-    z: 0.08
-- position:
-    time: 10107.124
-    x: 9.8
-    y: -12.0
-    z: 0.6
-- position:
     time: 47776.325
     x: 22.6
     y: -12.6
@@ -30771,6 +32962,16 @@ silk_waistcoat:
 - position:
     time: 1108766.499
     x: 23.6
+    y: -12.6
+    z: 0.08
+- position:
+    time: 2163560.0
+    x: 23.6
+    y: -12.6
+    z: 0.08
+- position:
+    time: 2163564.0
+    x: 24.56
     y: -12.6
     z: 0.08
 - dimensions:
@@ -31205,6 +33406,10 @@ simulation_clock:
     time: 340.44419999999997
     value: '{"through": 329, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 345.79280000000006
+    value: '{"through": 332, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -31239,8 +33444,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -31256,6 +33461,7 @@ simulation_clock:
 - world_clock: 2163539.6784
 - world_clock: 2163438.1244
 - world_clock: 2162302.2874
+- world_clock: 2163556.2826
 - world_clock: 2162800.977
 - world_clock: 2162326.6667
 - world_clock: 2162562.0169
@@ -31273,15 +33479,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -31313,10 +33519,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 345.79280000000006
-    value: '{"through": 332, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 348.793
     value: '{"through": 337, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -31999,6 +34201,10 @@ simulation_clock:
     time: 2162279.0942
     value: '{"through": 924, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162283.1147
+    value: '{"through": 929, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -32235,10 +34441,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162283.1147
-    value: '{"through": 929, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162293.1171999997
     value: '{"through": 932, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -32784,6 +34986,12 @@ simulation_clock:
     time: 2163539.6784
     value: '{"through": 1236, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2163556.2826
+    value: '{"through": 1239, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -33409,15 +35617,35 @@ velvet_tailcoat:
     time: 236.9387
     value: A midnight-blue velvet tailcoat in the settler's size, made by Anhes. Folded.
       Mass and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.4
+    z: 0.0
 - equipment:
     equipped_to: settler
     time: 324.5
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 627.95
+- position:
+    time: 627.95
+    x: 9.8
+    y: -12.0
+    z: 0.52
 - equipment:
     equipped_to: settler
     time: 353171.0
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 358923.748
@@ -33466,16 +35694,6 @@ velvet_tailcoat:
     value: A midnight-blue velvet tailcoat in the settler's size, made by Anhes. Worn
       by the settler. Mass and size estimated.
 - position:
-    time: 236.9387
-    x: 4.6
-    y: -10.4
-    z: 0.0
-- position:
-    time: 627.95
-    x: 9.8
-    y: -12.0
-    z: 0.52
-- position:
     time: 47776.325
     x: 22.6
     y: -12.6
@@ -33488,6 +35706,16 @@ velvet_tailcoat:
 - position:
     time: 1108766.499
     x: 23.8
+    y: -12.0
+    z: 1.5
+- position:
+    time: 2163560.0
+    x: 23.8
+    y: -12.0
+    z: 1.5
+- position:
+    time: 2163564.0
+    x: 24.76
     y: -12.0
     z: 1.5
 - dimensions:
@@ -33503,15 +35731,35 @@ water_barrel:
     time: 390313.386
     value: An oak water barrel with a lid and a wooden tap, on a low stand, holding
       40 litres of fresh water. Anhes's gift. Mass estimated.
+- position:
+    time: 390313.386
+    x: 19.6
+    y: -13.6
+    z: 0.08
 - description:
     time: 658028.0
     value: An oak water barrel with a lid and a wooden tap, on a low stand, holding
       about 18 litres of fresh water of 40. Anhes's gift. Mass estimated.
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - mass:
     time: 390313.386
     value: 52.0
+- position:
+    time: 2163560.0
+    x: 19.6
+    y: -13.6
+    z: 0.08
 - object:
     type: barrel
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - picture:
     file: docs/images/things/water_barrel.png
     front: 0 0 768 1376
@@ -33539,8 +35787,8 @@ water_barrel:
     time: 1291839.7488
     value: 52.0
 - position:
-    time: 390313.386
-    x: 19.6
+    time: 2163564.0
+    x: 20.56
     y: -13.6
     z: 0.08
 what_the_rope_shows_at_the_round_place:
@@ -33564,15 +35812,35 @@ white_bow_tie:
 - description:
     time: 236.9387
     value: A white bow tie, made by Anhes for the settler. Mass and size estimated.
+- position:
+    time: 236.9387
+    x: 4.6
+    y: -10.35
+    z: 0.11
 - equipment:
     equipped_to: settler
     time: 324.5
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 10107.124
+- position:
+    time: 10107.124
+    x: 9.8
+    y: -12.0
+    z: 0.63
 - equipment:
     equipped_to: settler
     time: 353171.0
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - equipment:
     equipped_to: ''
     time: 389600.0
@@ -33617,16 +35885,6 @@ white_bow_tie:
     time: 2122222.9938
     value: A white bow tie, made by Anhes. Worn by the settler. Mass and size estimated.
 - position:
-    time: 236.9387
-    x: 4.6
-    y: -10.35
-    z: 0.11
-- position:
-    time: 10107.124
-    x: 9.8
-    y: -12.0
-    z: 0.63
-- position:
     time: 47776.325
     x: 22.6
     y: -12.6
@@ -33639,6 +35897,16 @@ white_bow_tie:
 - position:
     time: 1108766.499
     x: 23.6
+    y: -12.6
+    z: 0.14
+- position:
+    time: 2163560.0
+    x: 23.6
+    y: -12.6
+    z: 0.14
+- position:
+    time: 2163564.0
+    x: 24.56
     y: -12.6
     z: 0.14
 - dimensions:
@@ -33655,26 +35923,46 @@ wool_blanket:
     x: 0.5
     y: 0.4
     z: 0.12
-- dimensions:
-    time: 47776.325
-    x: 1.8
-    y: 2.2
-    z: 0.05
-- object:
-    type: blanket
-- picture:
-    file: docs/images/things/wool_blanket.png
-    front: 0 0 1376 768
-    time: 47021.9325
 - position:
     time: 47021.9325
     x: 3.9
     y: -10.3
     z: 0.0
+- dimensions:
+    time: 47776.325
+    x: 1.8
+    y: 2.2
+    z: 0.05
+- velocity:
+    time: 2163560.0
+    x: 0.24
+    y: 0.0
+    z: 0.0
+- object:
+    type: blanket
 - position:
     time: 47776.325
     x: 21.5
     y: -12.2
+    z: 0.08
+- picture:
+    file: docs/images/things/wool_blanket.png
+    front: 0 0 1376 768
+    time: 47021.9325
+- velocity:
+    time: 2163564.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 78976.6
+    x: 22.6
+    y: -13.4
+    z: 0.08
+- position:
+    time: 2163560.0
+    x: 22.6
+    y: -13.4
     z: 0.08
 - sprite:
     palette: a=#3c5e8b
@@ -33692,8 +35980,8 @@ wool_blanket:
     time: 47021.9325
     value: 2.6
 - position:
-    time: 78976.6
-    x: 22.6
+    time: 2163564.0
+    x: 23.56
     y: -13.4
     z: 0.08
 world_soul:

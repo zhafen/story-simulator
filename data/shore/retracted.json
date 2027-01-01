@@ -56,6 +56,16 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_73",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "settler said something",
+   "woken_by_speech": true
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_check_in_104",
   "component": "check_in_attention",
   "fields": {
@@ -644,6 +654,42 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_73",
+  "component": "description",
+  "fields": {
+   "time": 2163280.7320000003,
+   "value": "player's check-in 73: player takes in the surroundings and may act."
+  },
+  "n": 0
+ },
+ {
+  "alias": "shore_sky",
+  "component": "description",
+  "fields": {
+   "time": 0.0,
+   "value": "The sky over Shore: black, with no sun, and land hanging in it on all sides, crossed by glowing bands, and that glow is the only daylight. Each colour swells and fades at its own pace, set by its wavelength. Cream, the colour of all the bands near Shore, takes 24 hours from peak to peak and makes the day here: noon is when cream is brightest, midnight when it is faintest and lights next to nothing. Of the far bands, ice takes about 5 and a half hours, white 12, leaf 26, pink 35, yellow 62 and apricot 6 days. All of them peaked together at world time 0, when the player first came through the door. apps/cosmic_web/sky_clock.py gives every colour's brightness at any world time."
+  },
+  "n": 0
+ },
+ {
+  "alias": "the_sky_just_past_noon",
+  "component": "description",
+  "fields": {
+   "time": 2163271.0,
+   "value": "Overhead there is no sun, and there has never been one. The bands of glowing ground that cross the hanging land are the only light, and each colour swells and fades at its own pace. The near ones, cream, are as good as at their brightest, only just past it. Far off, pink is nearly at its peak, apricot bright, ice bright and still swelling, leaf middling, yellow low and white dim. The settler has lived under them for twenty-five days. They know that cream goes round once a day and lights the shore: brightest at noon, next to nothing at midnight, when one sleeps. They have seen that the far colours keep other paces: ice flares up several times a day, white twice, and apricot takes the better part of a week. They have no clock, only that. By the cream it is a little past noon, not yet one."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_points_at_the_bands",
+  "component": "description",
+  "fields": {
+   "time": 2163280.732,
+   "value": "The settler, sitting in the ring, tips their head right back and points up at the near, cream bands, then sweeps an arm out toward the far colours, lowers it and looks at the player."
+  },
+  "n": 0
+ },
+ {
   "alias": "dark_bread_other_half",
   "component": "dimensions",
   "fields": {
@@ -693,6 +739,18 @@
   "alias": null,
   "component": "entity_id",
   "fields": {
+   "display_alias": "settler_points_at_the_bands",
+   "display_key": "settler_points_at_the_bands",
+   "filepath": "session",
+   "path": "session:settler_points_at_the_bands",
+   "value": "5f27a945b6a0"
+  },
+  "n": 0
+ },
+ {
+  "alias": null,
+  "component": "entity_id",
+  "fields": {
    "display_alias": "settler_stands_by_the_doors",
    "display_key": "settler_stands_by_the_doors",
    "filepath": "session",
@@ -710,6 +768,18 @@
    "filepath": "session",
    "path": "session:player_acts_20",
    "value": "cbbed3b69555"
+  },
+  "n": 0
+ },
+ {
+  "alias": null,
+  "component": "entity_id",
+  "fields": {
+   "display_alias": "player_check_in_73",
+   "display_key": "player_check_in_73",
+   "filepath": "session",
+   "path": "session:player_check_in_73",
+   "value": "40fa4dea2b4f"
   },
   "n": 0
  },
@@ -829,6 +899,15 @@
   "fields": {
    "duration": 0.2328,
    "start_time": 2163298.9542
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_73",
+  "component": "event",
+  "fields": {
+   "duration": 0.2328,
+   "start_time": 2163297.6209
   },
   "n": 0
  },
@@ -1045,6 +1124,15 @@
   "fields": {
    "duration": 2.5,
    "start_time": 218.458
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_points_at_the_bands",
+  "component": "event",
+  "fields": {
+   "duration": 16.0,
+   "start_time": 2163280.732
   },
   "n": 0
  },
@@ -1814,6 +1902,33 @@
   "n": 0
  },
  {
+  "alias": "settler_points_at_the_bands",
+  "component": "event_state",
+  "fields": {
+   "time": 2163280.732,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_145",
+  "component": "event_state",
+  "fields": {
+   "time": 2163280.732,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_73",
+  "component": "event_state",
+  "fields": {
+   "time": 2163280.7320000003,
+   "value": "planned"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "facing",
   "fields": {
@@ -1848,6 +1963,22 @@
   "component": "involved_entity",
   "fields": {
    "value": "settler player"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_points_at_the_bands",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_73",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player"
   },
   "n": 0
  },
@@ -1985,6 +2116,26 @@
   "alias": "world_soul",
   "component": "narration",
   "fields": {
+   "revision": 2,
+   "text": "You take the pegs off Montague's hands instead of their arm. \u201cLead on. I'll carry the pegs, and you tell me where you want them.\u201d\n\nAt Anhes's round place they pace from the side nearest the water back to the rope, heel to toe, counting on their fingers. You hold the peg, they knock it in. At Instes's, the same again. \u201cFive metres back for Anhes. And Instes is hiding behind the line, two and a half! She comes forward.\u201d\n\nThen they loop the rope over one shoulder like a tow-horse and lean into it, past their own house and yours, all the way to Dolris's. Her front wall is a metre too near the water. Yours stands right on the line.\n\n\u201cThat's all the homes, then. So now the path and the shrines, round the back. How wide, and how far behind?\u201d\n\nMontague holds both arms out and takes one big step to the side. \u201cThree metres wide, so two can stroll arm in arm and a third can carry the cake.\u201d\n\nThey've pegged the east end of it behind your house and started west when you call after them. \u201cWait, what about Dolris? If her shrine goes behind her house, the path has to reach over there too.\u201d\n\nThey stop dead and slap their forehead with a linen palm. \u201cDolris! You're right, of course it does. Hold on, we start again at her east corner. Bring the pegs!\u201d\n\nSo you start again. Three lengths of rope later, two long straight rows of pegs run behind all six houses, from Dolris's to Owzek's. Montague sits down on their heels, looks back along them and blows them a kiss. \u201cA whole street! Now the shrines. Each one behind its own god's house, one step off the path.\u201d\n\nFour more pegs, and the last one gets an extra tap for luck. Montague beams and holds a hand out to you, low and flat, palm up, for a low five. You give it a good slap.\n\n\u201cEvery last one marked! Anhes's back five, Instes's forward two and a half, Dolris's back one, and four shrines across the path. Come, let's tell Anhes.\u201d\n\nThey walk you back down the middle of the new path, chin high as in a procession, step into Anhes's ring and sit down by the gold thread. You stop at the open side of it. Nobody has tied a knot yet.",
+   "time": 2163270.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul",
+  "component": "narration",
+  "fields": {
+   "revision": 1,
+   "text": "\u201cSo, before I reach out, what time is it, anyways?\u201d you ask. \u201cDo we even have any idea? How do you even tell time here? You've been here for a number of days. What can you see?\u201d\n\nMontague tips their head right back and points up at the nearest bands.\n\nYou look too. There is no sun. The sky is black, with land hanging in it on all sides, and across that land run bands of glowing ground. The near ones are cream, and so bright that the whole shore is lit by them. Far off are the other colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf green is middling, yellow is low, and white is hardly there at all.\n\n\u201cA little past noon. No sun, no clock, only those! The cream ones light us: round once a day, brightest at noon, almost nothing at midnight, and then I sleep. They're just past their best now.\u201d\n\nTheir arm sweeps out toward the far colours. \u201cThe far ones please themselves. Ice flares several times a day, white twice, and apricot takes most of a week, the diva.\u201d\n\nThey lower their arm and look at you.",
+   "time": 2163280.7
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul",
+  "component": "narration",
+  "fields": {
    "text": "\u201cSo, before I reach out, what time is it, anyways?\u201d you ask. \u201cDo we even have any idea? How do you even tell time here? You've been here for a number of days. What can you see?\u201d\n\nMontague tips their head right back and points straight up.\n\nYou look too. There is no sun. The sky is black, with land hanging in it on all sides, and across that land run bands of glowing ground. The near ones are cream. Far off they are other colours, pink and sky blue and leaf green. They are all growing brighter together, so slowly that you have to take it on trust.\n\nMontague draws a finger along them. \u201cMiddle of the morning, about nine. No clock, no sun! See those bands of glowing ground up there? The whole sky swells and fades together, once a day. Brightest at noon, and at midnight only a faint coloured glow, and that's bedtime. It's brighter now than at breakfast and still swelling, so noon's yet to come. Twenty-five days I've lived by it.\u201d\n\nThey lower their arm slowly and look at you.",
    "time": 2163280.7
   },
@@ -2089,6 +2240,22 @@
   "n": 0
  },
  {
+  "alias": "shore_sky",
+  "component": "object",
+  "fields": {
+   "type": "sky"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_points_at_the_bands",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_stands_by_the_doors",
   "component": "object",
   "fields": {
@@ -2121,6 +2288,14 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_73",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
   "alias": "player_check_in_46",
   "component": "object",
   "fields": {
@@ -2143,6 +2318,15 @@
    "type": "event"
   },
   "n": 1
+ },
+ {
+  "alias": "settler_check_in_145",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "The settler points up at the bands and explains how they tell the time by them: a little past noon."
+  },
+  "n": 0
  },
  {
   "alias": "settler_stands_by_the_doors",
@@ -2953,6 +3137,28 @@
   "n": 0
  },
  {
+  "alias": "settler_check_in_145",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[\"I tip my head right back and point up at the near, cream bands, then sweep my arm out toward the far colours.\\n\\\"A little past noon. No sun, no clock, only those! The cream ones light us: round once a day, brightest at noon, almost nothing at midnight, and then I sleep. They're just past their best now. The far ones please themselves. Ice flares several times a day, white twice, and apricot takes most of a week, the diva.\\\"\\nI lower my arm and look at the player.\"]",
+   "is_checkpoint": false,
+   "saved_at": "2027-01-01T02:58:27.242553+00:00",
+   "time": 2163280.7320000003
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_73",
+  "component": "pending_resolution",
+  "fields": {
+   "answers": "[]",
+   "is_checkpoint": false,
+   "saved_at": "2027-01-01T02:58:52.622632+00:00",
+   "time": 2163297.8537
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "picture",
   "fields": {
@@ -3028,6 +3234,18 @@
    "x": 37.0,
    "y": -9.2,
    "z": 1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler",
+  "component": "speech",
+  "fields": {
+   "duration": 16.8889,
+   "start_time": 2163280.732,
+   "text": "A little past noon. No sun, no clock, only those! The cream ones light us: round once a day, brightest at noon, almost nothing at midnight, and then I sleep. They're just past their best now. The far ones please themselves. Ice flares several times a day, white twice, and apricot takes most of a week, the diva.",
+   "thread": "main",
+   "type": "chat"
   },
   "n": 0
  },
@@ -3523,6 +3741,24 @@
   "n": 0
  },
  {
+  "alias": "simulation_clock",
+  "component": "turn_state",
+  "fields": {
+   "time": 2163280.7320000003,
+   "value": "{\"through\": 1106, \"queue\": [], \"sight\": {\"player\": [\"settler\"], \"settler\": [\"player\"]}}"
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "turn_state",
+  "fields": {
+   "time": 2163297.8537,
+   "value": "{\"through\": 1109, \"queue\": [], \"sight\": {\"player\": [\"settler\"], \"settler\": [\"player\"]}}"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "velocity",
   "fields": {
@@ -3601,6 +3837,14 @@
   "component": "world_clock",
   "fields": {
    "value": 2163299.187
+  },
+  "n": 0
+ },
+ {
+  "alias": "simulation_clock",
+  "component": "world_clock",
+  "fields": {
+   "value": 2163297.8537
   },
   "n": 0
  },

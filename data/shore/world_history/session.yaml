@@ -12273,6 +12273,9 @@ player_check_in_101:
 - event:
     duration: 0.2499
     start_time: 2163909.5
+- event_state:
+    time: 2163904.9915
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12280,12 +12283,17 @@ player_check_in_101:
     time: 2163909.7499
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player sets about tidying up with the settler, and lets them know they
+      will help with whatever the settler wants for the dinner, and rest in between,
+      until the gods come.
 - description:
     time: 2163904.9915
     value: 'player''s check-in 101: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163904.9915
-    value: planned
+    time: 2163909.7499
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -15937,6 +15945,21 @@ player_offers_a_hand:
 - event_state:
     time: 6.229900000000001
     value: interrupted
+player_offers_a_hand_for_the_day:
+- object:
+    type: event
+- event:
+    duration: 5.0
+    start_time: 2163927.0
+- event_state:
+    time: 2163927.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2163927.0
+    value: 'The player picks up the water jug and lets the settler know that they
+      are theirs to send about: they will help clear up, rest, and lend a hand with
+      whatever the settler wants done for the dinner, until the gods come.'
 player_points_out_the_trousers:
 - object:
     type: event
@@ -27932,6 +27955,34 @@ settler_check_in_181:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_182:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1917
+    start_time: 2163909.7499
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I plant my hands on my hips and survey the litter on the ground: the
+      jug, my old plain shoes, the sacks. I snatch up the shoes and hide them behind
+      my back.\n\"You never saw these. Shall we put it all in my house? It''s the
+      nearest, and it''s got nothing in it but a blanket.\"\nI hook the jug''s handle
+      over two fingers, tuck the shoes under my arm, and head east for my own door."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:36:01.257353+00:00'
+    time: 2163909.9416
+- description:
+    time: 2163909.7499
+    value: 'settler''s check-in 182: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163909.7499
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player_offers_a_hand_for_the_day ended
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -32281,6 +32332,31 @@ settler_hears_about_the_centres:
     value: 'The settler has heard the player out: line the shrines up by their centres
       instead of their fronts, unless the settler disagrees, and then off to pick
       things up.'
+settler_hears_the_offer:
+- object:
+    type: event
+- event:
+    duration: 0.3
+    start_time: 2163932.5
+- event_state:
+    time: 2163927.0
+    value: planned
+- involved_entity: settler
+- description:
+    time: 2163927.0
+    value: 'It is about one in the afternoon. The gods come tomorrow at about six
+      in the evening, when the cream light fades. The player has offered to help with
+      whatever the settler wants until then, and wants to rest as well. This time
+      passes in one long stretch, so now is the moment for the settler to choose how
+      the whole of it is spent, up to just before the gods arrive: where each thing
+      left lying goes (on the ground at the old place of the ring: the water jug,
+      a cup and a sack of sawdust, a sack of shavings, the dark shoes and the striped
+      trousers, the board of food, the stew bowl, the supper tray; by the path: two
+      folding ladders, spade, hand saw, auger, drawknife, hand plane, mallet, a heap
+      of oak ends; along the house fronts: the long hemp rope, three sacks or so of
+      pegs; and the marker pegs in the ground), what is cooked or laid out for the
+      dinner from what there is, what the player is asked to do, when both sleep,
+      and what the settler wears and where they stand when the cream light fades.'
 settler_hears_the_players_thanks:
 - event_state:
     time: 2163770.0
@@ -35640,6 +35716,9 @@ simulation_clock:
 - turn_state:
     time: 461.88329999999996
     value: '{"through": 434, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 515.2059
+    value: '{"through": 439, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -35682,8 +35761,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -35709,6 +35788,7 @@ simulation_clock:
 - world_clock: 2163904.3
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
+- world_clock: 2163909.9416
 - world_clock: 2163343.3326
 - world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
@@ -35727,8 +35807,8 @@ simulation_clock:
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -35737,8 +35817,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -35782,9 +35862,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 515.2059
-    value: '{"through": 439, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 515.2059
     value: '{"through": 443, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -36483,6 +36560,10 @@ simulation_clock:
     time: 2162643.381
     value: '{"through": 1044, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162675.0208
+    value: '{"through": 1047, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -36719,10 +36800,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162675.0208
-    value: '{"through": 1047, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162675.1822
     value: '{"through": 1049, "queue": [{"timestamp": "2162678.2222", "tag": "speech.chat.settler",
@@ -37290,6 +37367,10 @@ simulation_clock:
 - turn_state:
     time: 2163909.7499
     value: '{"through": 1349, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163909.9416
+    value: '{"through": 1354, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

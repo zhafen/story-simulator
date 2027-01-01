@@ -8669,6 +8669,32 @@ anhes_check_in_264:
 - involved_entity: anhes
 - check_in_attention:
     wake: true
+anhes_check_in_265:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2479
+    start_time: 2164466.02
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I wind the gold thread once more round my fingers and lean in over
+      it. \"I''ll do it myself, gladly. Putting things where they belong together
+      is what I''m for, and if some of it needs another hand, the others are right
+      here beside me. Tell me what goes where, and I''ll start.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:50:35.451645+00:00'
+    time: 2164466.2679
+- description:
+    time: 2164466.02
+    value: 'anhes''s check-in 265: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2164466.02
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    wake: true
 anhes_check_in_27:
 - object:
     type: event
@@ -12758,6 +12784,16 @@ anhes_ring_below:
 - object:
     type: shrine
 - speech:
+    duration: 17.1111
+    heard_by: anhes world_soul
+    start_time: 2164447.9
+    text: It's good to be back. Montague has already showed me the shore. It's really
+      great. That said, we actually want to reorganize things a little bit. So we
+      need you and/or the other gods' help to reorder the shore. Do you want to do
+      it yourself, or would you like for us to get the help of a different god?
+    thread: main
+    type: chat
+- speech:
     duration: 1.1
     heard_by: anhes world_soul
     start_time: 2164436.4
@@ -13362,6 +13398,33 @@ anhes_turn_21644375:
     time: 2164437.5
     value: Peach Tea has said "Hi, Anhes?" and waits in the ring in Shore for an answer,
       with Montague beside them. They hear only what Anhes says aloud down the thread.
+anhes_turn_21644660:
+- event_state:
+    time: 2164466.02
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T15:50:13.935203+00:00'
+    time: 2164466.02
+- event:
+    duration: 0.52
+    start_time: 2164465.5
+- outcome:
+    progress: complete
+    value: Heard.
+- involved_entity: anhes
+- description:
+    time: 2164465.5
+    value: 'Peach Tea answers down in the ring in Shore, with Montague beside them:
+      "It''s good to be back. Montague has already showed me the shore. It''s really
+      great. That said, we actually want to reorganize things a little bit. So we
+      need you and/or the other gods'' help to reorder the shore. Do you want to do
+      it yourself, or would you like for us to get the help of a different god?" They
+      wait for an answer, and hear only what Anhes says aloud down the thread. The
+      others at the table hear it only through Anhes.'
 anhes_waist_cord:
 - object:
     type: clothing
@@ -52862,12 +52925,14 @@ return_to_ground_1:
 simulation_clock:
 - random_seed: 20261224
 - turn_state:
-    time: 2164438.2222
-    value: '{"through": 4139, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 2164466.2679
+    value: '{"through": 4143, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek"], "dolris": ["anhes", "instes", "owzek"], "instes": ["anhes", "dolris",
       "owzek"], "owzek": ["anhes", "dolris", "instes"], "player": []}}'
+- world_clock: 2164466.02
 - world_clock: 2164437.5
 - world_clock: 2164438.2222
+- world_clock: 2164466.2679
 - world_clock: 2164438.02
 - world_clock: 2123545.4332
 - world_clock: 1325.1

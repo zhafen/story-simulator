@@ -567,6 +567,13 @@ anhes_ring:
     thread: main
     type: chat
 - speech:
+    duration: 7.5556
+    start_time: 2163836.0
+    text: It is. I can feel it from end to end now, like one breath. You two saw what
+      it needed. I can't wait to sit at your table down there, Peach Tea.
+    thread: main
+    type: chat
+- speech:
     duration: 12.4444
     start_time: 2163407.0
     text: I had that the wrong way round. My house has stopped just short of Dolris's
@@ -5514,9 +5521,9 @@ mallet:
 - object:
     type: tool
 - position:
-    time: 2163480.5
-    x: 1.8
-    y: -18.8
+    time: 2163829.5
+    x: 12.1
+    y: -18.9
     z: 0.0
 - picture:
     file: docs/images/things/mallet.png
@@ -9748,6 +9755,28 @@ player_check_in_95:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_96:
+- event:
+    duration: 0.1543
+    start_time: 2163843.5556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:52:15.897646+00:00'
+    time: 2163843.7099
+- object:
+    type: event
+- description:
+    time: 2163834.6003
+    value: 'player''s check-in 96: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163834.6003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 player_chuckles:
 - object:
     type: event
@@ -11310,13 +11339,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -11324,6 +11346,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -11367,11 +11396,6 @@ settler:
     text: And now it's a street. Shall we be the first to walk it properly?
     thread: main
     type: chat
-- position:
-    time: 2163825.0
-    x: 11.9
-    y: -18.3
-    z: 1.1
 - speech:
     duration: 12.2222
     start_time: 2162454.5001
@@ -11380,11 +11404,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
-- velocity:
-    time: 2163825.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 2163834.0
+    x: 9.6
+    y: -20.6
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -11427,6 +11451,11 @@ settler:
       table. But first, your house!
     thread: main
     type: chat
+- velocity:
+    time: 2163834.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - object:
     type: person
 - speech:
@@ -15367,8 +15396,15 @@ settler_check_in_172:
 - event:
     duration: 0.1966
     start_time: 2163827.1318
+- event_state:
+    time: 2163827.3284
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler lays the mallet down, steps into the ring and sits down beside
+      the player's place at the knot.
 - pending_resolution:
     answers: '["I lay the mallet down outside the stones, step in after the player
       by the opening, careful of the thread, and sit down cross-legged to one side,
@@ -15380,13 +15416,55 @@ settler_check_in_172:
 - description:
     time: 2163827.1318
     value: 'settler''s check-in 172: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163827.1318
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_grabs_the_knot ended
+settler_check_in_173:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1559
+    start_time: 2163834.4444
+- event_state:
+    time: 2163834.6003
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler nods hard at the thread and goes on listening.
+- pending_resolution:
+    answers: '["I nod hard at the gold thread, all the way down to my chin and up
+      again, and stay sitting with my hands in my lap, listening for Anhes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:51:50.159947+00:00'
+    time: 2163834.6003
+- description:
+    time: 2163827.3284
+    value: 'settler''s check-in 173: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_174:
+- event:
+    duration: 0.2464
+    start_time: 2163843.5556
+- object:
+    type: event
+- description:
+    time: 2163843.7099
+    value: 'settler''s check-in 174: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163843.7099
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_18:
 - check_in_attention:
     chose: true
@@ -19840,6 +19918,20 @@ settler_moves_the_path_pegs:
       them along the same line until they are level with the east end of Dolris's
       home. There the player holds the two pegs, 3 m apart, the settler knocks them
       in and ties the rope to the nearer one.
+settler_nods_at_the_thread:
+- object:
+    type: event
+- event:
+    duration: 1.2
+    start_time: 2163834.7
+- event_state:
+    time: 2163834.7
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163834.7
+    value: The settler nods hard at the gold thread, chin all the way down and up
+      again, and stays sitting with their hands in their lap, listening for Anhes.
 settler_offers_a_dance:
 - object:
     type: event
@@ -20547,6 +20639,22 @@ settler_sits_down_hard:
     time: 2162176.758
     value: complete
 - involved_entity: player
+settler_sits_down_in_the_ring:
+- object:
+    type: event
+- event:
+    duration: 6.5
+    start_time: 2163828.5
+- event_state:
+    time: 2163828.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163828.5
+    value: The settler lays the mallet down outside the stones, steps in after the
+      player by the opening, careful of the thread, and sits down cross-legged to
+      one side, leaving the player the place in front of the knot. They fold their
+      hands in their lap and wait, saying nothing.
 settler_sits_in_the_ring:
 - object:
     type: event
@@ -21482,10 +21590,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163827.3284
-    value: '{"through": 1298, "queue": [{"timestamp": "2163834.4444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2163843.7099
+    value: '{"through": 1305, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -21583,6 +21690,7 @@ simulation_clock:
 - world_clock: 2163325.2033999995
 - world_clock: 2162761.4129000003
 - world_clock: 2163301.3600999997
+- world_clock: 2163843.7099
 - world_clock: 2162557.1723
 - world_clock: 2163355.252
 - world_clock: 2162265.9820999997
@@ -21597,6 +21705,7 @@ simulation_clock:
 - world_clock: 2163704.566
 - world_clock: 2163492.305
 - world_clock: 2162466.9277
+- world_clock: 2163834.6003
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
@@ -22511,6 +22620,23 @@ world_soul:
       for your answer.'
     time: 2162229.176
 - narration:
+    text: 'You step in through the opening, go to the middle, and close your hand
+      round the knot. It draws tight.
+
+
+      “Thank you so much, Anhes. This is much better.”
+
+
+      Montague has laid the mallet down outside. They come in after you, careful of
+      the thread, and sit down cross-legged to one side with their hands folded in
+      their lap, leaving you the place in front of the knot.
+
+
+      “It is,” says the thread, warm and close. “I can feel it from end to end now,
+      like one breath. You two saw what it needed. I can''t wait to sit at your table
+      down there, Peach Tea.”'
+    time: 2163828.5
+- narration:
     text: '“All right, let''s head in,” you say, and walk up to the doors.
 
 
@@ -22528,6 +22654,21 @@ world_soul:
 
       Montague stays in their bow outside, leaving you to go in first.'
     time: 2162255.5294
+- narration:
+    text: '“I did indeed,” you say. “Solid enough, huh?”
+
+
+      Montague puffs out their chest and raps their knuckles on the head of the mallet.
+      “Solid enough to waltz! Two pegs in every joint.”
+
+
+      Up go both thumbs again, at arm''s length, one eye shut, along the row from
+      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
+      mallet under one arm, and holds out the other elbow to you, nodding at the path.
+
+
+      “And now it''s a street. Shall we be the first to walk it properly?”'
+    time: 2163687.0
 - narration:
     text: 'Montague goes up on their toes and comes down again, hands still clasped,
       their eyes going wherever yours go. Then it bursts out of them.
@@ -22704,21 +22845,6 @@ world_soul:
       house, beckoning you along with one arm.'
     time: 2162388.0
 - narration:
-    text: '“I did indeed,” you say. “Solid enough, huh?”
-
-
-      Montague puffs out their chest and raps their knuckles on the head of the mallet.
-      “Solid enough to waltz! Two pegs in every joint.”
-
-
-      Up go both thumbs again, at arm''s length, one eye shut, along the row from
-      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
-      mallet under one arm, and holds out the other elbow to you, nodding at the path.
-
-
-      “And now it''s a street. Shall we be the first to walk it properly?”'
-    time: 2163687.0
-- narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 
 
@@ -22837,19 +22963,6 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
-- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -22899,6 +23012,19 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
+- narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines

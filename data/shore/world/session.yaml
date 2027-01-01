@@ -6795,6 +6795,16 @@ player:
     text: Hi, Anhes?
     thread: main
     type: chat
+- position:
+    time: 2163704.0
+    x: -3.05
+    y: -22.85
+    z: 1.1
+- velocity:
+    time: 2163704.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -6821,16 +6831,6 @@ player:
     text: What time is it, by the way, and when will the pantheon be arriving?
     thread: main
     type: chat
-- position:
-    time: 2163628.0
-    x: -3.4
-    y: -22.6
-    z: 1.1
-- velocity:
-    time: 2163628.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -9605,6 +9605,9 @@ player_check_in_92:
 - event:
     duration: 0.1966
     start_time: 2163692.8889
+- event_state:
+    time: 2163693.0855
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9612,11 +9615,33 @@ player_check_in_92:
     time: 2163693.0855
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player takes the settler's arm.
 - description:
     time: 2163689.2378
     value: 'player''s check-in 92: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_93:
+- event:
+    duration: 0.2019
+    start_time: 2163702.0556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:17:47.393054+00:00'
+    time: 2163702.2575000003
+- object:
+    type: event
+- description:
+    time: 2163693.0855
+    value: 'player''s check-in 93: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163689.2378
+    time: 2163693.0855
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -10103,6 +10128,20 @@ player_takes_settlers_hand:
     time: 2162302.5426
     value: The player, still asking their question, takes the settler's outstretched
       hand and holds it.
+player_takes_the_offered_arm:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2163703.0
+- event_state:
+    time: 2163703.0
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163703.0
+    value: The player steps up beside the settler and takes the elbow they hold out,
+      ready to walk the new street with them.
 player_thanks_with_eyes_closed:
 - object:
     type: event
@@ -21093,10 +21132,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163693.0855
-    value: '{"through": 1267, "queue": [{"timestamp": "2163702.0556", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}, {"timestamp": "2163704.3333", "tag": "speech.chat.settler",
+    time: 2163702.2575000003
+    value: '{"through": 1271, "queue": [{"timestamp": "2163704.3333", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163571.2462
@@ -21135,8 +21172,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -21172,15 +21209,16 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163486.6459
+- world_clock: 2163702.2575000003
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

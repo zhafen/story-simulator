@@ -621,8 +621,8 @@ anhes_ring:
     thread: main
     type: chat
 - position:
-    time: 2163465.0
-    x: 0.0
+    time: 2163668.0
+    x: 10.34
     y: -21.1
     z: 0.0
 - speech:
@@ -643,7 +643,7 @@ anhes_ring:
     thread: main
     type: chat
 - velocity:
-    time: 2163465.0
+    time: 2163668.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -4753,21 +4753,21 @@ instes_doorway:
 - picture:
     file: docs/images/shrines/instes_chatgpt.png
     front: 131 48 891 985
+- position:
+    time: 2163686.0
+    x: -1.13
+    y: -19.76
+    z: 0.0
 - mass: 38.0
+- velocity:
+    time: 2163686.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     x: 1.0
     y: 0.12
     z: 2.0
-- position:
-    time: 2163420.0
-    x: -6.3
-    y: -19.76
-    z: 0.0
-- velocity:
-    time: 2163420.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 instes_front_peg:
 - object:
     type: peg
@@ -5265,6 +5265,24 @@ ladders_appear:
 - event_state:
     time: 27965.700800000002
     value: complete
+last_shrines_follow_their_houses:
+- object:
+    type: event
+- event:
+    duration: 52.0
+    start_time: 2163634.0
+- event_state:
+    time: 2163634.0
+    value: complete
+- involved_entity: player settler
+- description:
+    time: 2163634.0
+    value: With both of them clear, Anhes's ring lifts knee-high, every stone in its
+      place, thread and knot and all, goes 10.3 m east and comes down straight behind
+      his round house. Then Instes's wooden doorway goes 5.2 m east along its own
+      side of the path, until it stands straight behind hers, its knocking stick swinging.
+      Every house is 7 m from the next, and every shrine stands behind its own god's
+      house again.
 last_timber_appears:
 - object:
     type: event
@@ -9470,6 +9488,31 @@ player_check_in_88:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_89:
+- event:
+    duration: 0.1911
+    start_time: 2163571.0
+- event_state:
+    time: 2163571.1911
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:10:30.169454+00:00'
+    time: 2163571.1911
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player does as Anhes asks.
+- description:
+    time: 2163556.4888
+    value: 'player''s check-in 89: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 player_check_in_9:
 - event:
     duration: 0.2318
@@ -9490,6 +9533,28 @@ player_check_in_9:
 - event_state:
     time: 10.840000000000002
     value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_90:
+- event:
+    duration: 0.1844
+    start_time: 2163634.7556000003
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:11:08.856852+00:00'
+    time: 2163634.9400000004
+- object:
+    type: event
+- description:
+    time: 2163571.2462
+    value: 'player''s check-in 90: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163571.2462
+    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -10818,6 +10883,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 5.5556
+    start_time: 2163629.2
+    text: Both clear! My house went for a walk, Peach Tea, did you see? A whole metre,
+      and it never even creaked.
+    thread: main
+    type: chat
+- speech:
     duration: 12.2222
     start_time: 2162749.0
     text: Three metres wide, so two can stroll arm in arm and a third can carry the
@@ -10940,16 +11012,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -10965,13 +11037,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -10979,6 +11044,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -11052,6 +11124,11 @@ settler:
     pronouns: they/them
     time: 0.0
     value: nonbinary
+- position:
+    time: 2163629.0
+    x: -2.5
+    y: -22.9
+    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -11068,13 +11145,8 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2163475.2
-    x: 1.5
-    y: -18.9
-    z: 1.1
 - velocity:
-    time: 2163475.2
+    time: 2163629.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14764,8 +14836,14 @@ settler_check_in_165:
 - event:
     duration: 0.2062
     start_time: 2163556.2826
+- event_state:
+    time: 2163556.4888
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler picks up the mallet and waits by the stones for Anhes's answer.
 - pending_resolution:
     answers: '["I glance up as the player walks off westward, follow them a moment
       with my eyes, and stay by the stones with my ear toward the thread, waiting
@@ -14776,13 +14854,42 @@ settler_check_in_165:
 - description:
     time: 2163556.2826
     value: 'settler''s check-in 165: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163556.2826
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_leaves_the_ring_again ended
+settler_check_in_166:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2462
+    start_time: 2163571.0
+- event_state:
+    time: 2163571.2462
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler hurries round to the player and calls that both are clear.
+      Anhes carries his ring and then Instes's doorway behind their houses.
+- pending_resolution:
+    answers: '["I hurry west round the outside of the ring, the mallet under my arm,
+      and stop beside the player, off the path and well clear. I turn round to watch
+      and wave the mallet over my head.\n\"Both clear! My house went for a walk, Peach
+      Tea, did you see? A whole metre, and it never even creaked.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T17:10:44.028249+00:00'
+    time: 2163571.2462
+- description:
+    time: 2163571.1911
+    value: 'settler''s check-in 166: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes_ring said something
+    woken_by_speech: true
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -18744,6 +18851,21 @@ settler_is_dressed:
 - event_state:
     time: 324.5
     value: complete
+settler_joins_the_player_in_the_west:
+- object:
+    type: event
+- event:
+    duration: 4.2
+    start_time: 2163625.0
+- event_state:
+    time: 2163625.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163625.0
+    value: The settler hurries west round the outside of the ring, the mallet under
+      their arm, stops beside the player, off the path and well clear, turns round
+      to watch and waves the mallet over their head.
 settler_kneels_at_the_thread:
 - object:
     type: event
@@ -19356,6 +19478,20 @@ settler_pegs_the_path_at_the_player_s_home:
     value: The settler measures 1 m straight back from the east corner of the player's
       back wall, heel to toe, then 3 m more, and knocks a peg in at each spot while
       the player holds them. Then they tie the rope to the nearer one.
+settler_picks_the_mallet_up_again:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 2163556.5
+- event_state:
+    time: 2163556.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163556.5
+    value: Still bent toward the thread, the settler picks the mallet up again, in
+      case it's to be pegs, and waits for Anhes's answer.
 settler_plucks_at_a_sleeve:
 - object:
     type: event
@@ -20798,11 +20934,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163556.4888
-    value: '{"through": 1243, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
+    time: 2163634.9400000004
+    value: '{"through": 1251, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -20821,6 +20956,7 @@ simulation_clock:
 - world_clock: 2162613.0169
 - world_clock: 2162445.5001000003
 - world_clock: 2162710.0304
+- world_clock: 2163634.9400000004
 - world_clock: 2162708.2624
 - world_clock: 2162302.0426
 - world_clock: 2162283.1147
@@ -20836,14 +20972,15 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
 - world_clock: 2163504.7435
 - world_clock: 2162255.7651
+- world_clock: 2163571.1911
 - world_clock: 2162224.5442
 - world_clock: 2162275.9821
 - world_clock: 2162370.0143999998
@@ -20870,15 +21007,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228

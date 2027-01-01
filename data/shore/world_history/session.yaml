@@ -14,6 +14,26 @@ a_quiet_evening_and_a_night:
       goes down. The settler gives the player their blanket and pillow. Both sleep,
       the player in their own home and the settler on the sack of shavings in theirs,
       until they are rested, and are slow about getting up.
+agenda_paper:
+- object:
+    type: paper
+- description:
+    time: 2264472.0
+    value: Ten loose sheets of plain cream paper, 21 by 30 cm, stacked square, blank.
+      Owzek's gift to Peach Tea. Mass estimated.
+- position:
+    time: 2264472.0
+    x: -12.0
+    y: -20.75
+    z: 0.0
+- dimensions:
+    time: 2264472.0
+    x: 0.21
+    y: 0.3
+    z: 0.001
+- mass:
+    time: 2260807.8047
+    value: 0.05
 anhes:
 - facing:
     time: 2266922.6
@@ -1860,6 +1880,26 @@ both_leave_the_ring:
       their heart. Having answered, they get up, step out by the ring's opening without
       touching the thread, pick up the mallet and wait outside the stones. The player
       lets go of the knot and comes out after them, onto the path, clear of the ring.
+brass_weight:
+- object:
+    type: tool
+- description:
+    time: 2264472.0
+    value: A flat brass weight the size of a coin, holding down the paper at the foot
+      of Owzek's post. Owzek's. Mass estimated.
+- position:
+    time: 2264472.0
+    x: -12.0
+    y: -20.75
+    z: 0.001
+- dimensions:
+    time: 2264472.0
+    x: 0.03
+    y: 0.03
+    z: 0.005
+- mass:
+    time: 2260807.8047
+    value: 0.03
 breakfast_appears:
 - object:
     type: event
@@ -1874,6 +1914,26 @@ breakfast_appears:
 - event_state:
     time: 78376.56490000001
     value: complete
+cedar_pencil:
+- object:
+    type: tool
+- description:
+    time: 2264472.0
+    value: A cedar pencil, 18 cm long, sharpened. Owzek's, on loan to Peach Tea until
+      the dinner. Mass estimated.
+- position:
+    time: 2264472.0
+    x: -11.75
+    y: -20.75
+    z: 0.0
+- dimensions:
+    time: 2264472.0
+    x: 0.18
+    y: 0.008
+    z: 0.008
+- mass:
+    time: 2260807.8047
+    value: 0.006
 clay_cup:
 - dimensions:
     time: 17957.0467
@@ -11047,6 +11107,21 @@ owzek_home:
     file: docs/images/buildings/owzek_home.png
     front: 410 247 1122 785
     time: 1559730.6228
+owzek_lends_a_pencil:
+- object:
+    type: event
+- event:
+    duration: 1.0
+    start_time: 2264472.0
+- event_state:
+    time: 2264472.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2264472.0
+    value: At the foot of Owzek's post, on the side facing their home, appear a sharpened
+      cedar pencil and ten loose sheets of cream paper, stacked square under a brass
+      weight the size of a coin.
 owzek_post:
 - object:
     type: shrine
@@ -11059,6 +11134,17 @@ owzek_post:
     x: -3.6
     y: -10.6
     z: 0.0
+- speech:
+    duration: 23.5556
+    start_time: 2264473.1
+    text: 'Peach Tea. Owzek here, I have you. Look at the foot of the post: one pencil,
+      sharpened, and ten sheets of paper, with a brass weight on them. The paper is
+      yours to keep. The pencil is a loan: bring it back to me at dinner, whatever
+      length is left of it. That''s one link on my chain, and I''ll enjoy taking it
+      off. And put me down for a few minutes on your agenda, please. I want to hear
+      what we each think we owe one another.'
+    thread: main
+    type: chat
 - description: 'Owzek''s shrine: a plain oak post, set firm in the ground and about
     chest high, with a short brass chain hanging from it so its last link sits at
     hand height. Take hold of the last link and ask Owzek. Mass estimated from its
@@ -12163,6 +12249,11 @@ player:
     x: -4.4
     y: -16.4
     z: 1.1
+- position:
+    time: 2162436.5
+    x: -4.4
+    y: -16.4
+    z: 1.1
 - speech:
     duration: 24.6667
     start_time: 2162345.1322
@@ -12339,11 +12430,6 @@ player:
     time: 69.4603
     value: none
 - position:
-    time: 2162436.5
-    x: -4.4
-    y: -16.4
-    z: 1.1
-- position:
     time: 2162445.0
     x: -8.8
     y: -8.6
@@ -12351,6 +12437,11 @@ player:
 - position:
     time: 2162466.9277
     x: -8.8
+    y: -9.4
+    z: 1.1
+- position:
+    time: 2162479.9277
+    x: 3.2
     y: -9.4
     z: 1.1
 - speech:
@@ -12508,13 +12599,13 @@ player:
     x: -0.5176
     y: 0.9176
     z: 0.0
+- velocity:
+    time: 2162445.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - description: 'The creator-player: the human player''s own body in this world, made
     to work with the settler, to guide them and build beside them. No name yet.'
-- position:
-    time: 2162479.9277
-    x: 3.2
-    y: -9.4
-    z: 1.1
 - position:
     time: 2162482.4277
     x: 4.95
@@ -12665,26 +12756,6 @@ player:
     x: 21.5
     y: -15.6
     z: 1.1
-- velocity:
-    time: 2162445.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2162466.9277
-    x: 0.92
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2162479.9277
-    x: 0.7
-    y: 0.35
-    z: 0.0
-- dimensions:
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
 - position:
     time: 2162950.0
     x: 21.5
@@ -12695,16 +12766,41 @@ player:
     x: 21.5
     y: -18.6
     z: 1.1
-- position:
-    time: 2162996.0
-    x: -8.5
-    y: -15.6
-    z: 1.1
+- velocity:
+    time: 2162466.9277
+    x: 0.92
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2162479.9277
+    x: 0.7
+    y: 0.35
+    z: 0.0
 - velocity:
     time: 2162482.4277
     x: 0.7
     y: -0.35
     z: 0.0
+- dimensions:
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
+- position:
+    time: 2162996.0
+    x: -8.5
+    y: -15.6
+    z: 1.1
+- position:
+    time: 2163030.0
+    x: -8.5
+    y: -15.6
+    z: 1.1
+- position:
+    time: 2163040.0
+    x: -8.5
+    y: -18.6
+    z: 1.1
 - velocity:
     time: 2162484.9277
     x: 0.875
@@ -12855,18 +12951,18 @@ player:
     x: 0.0
     y: -0.3
     z: 0.0
+- velocity:
+    time: 2162960.0
+    x: -0.8333
+    y: 0.0833
+    z: 0.0
+- velocity:
+    time: 2162996.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - dimensions:
     time: 441.241
-- position:
-    time: 2163030.0
-    x: -8.5
-    y: -15.6
-    z: 1.1
-- position:
-    time: 2163040.0
-    x: -8.5
-    y: -18.6
-    z: 1.1
 - position:
     time: 2163080.0
     x: -12.8
@@ -12947,6 +13043,21 @@ player:
     x: 5.3
     y: -10.6
     z: 1.1
+- position:
+    time: 2163441.0
+    x: 5.3
+    y: -10.6
+    z: 1.1
+- position:
+    time: 2163442.6
+    x: 5.3
+    y: -10.6
+    z: 1.1
+- position:
+    time: 2163445.4
+    x: 5.6
+    y: -8.3
+    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162249.0919
@@ -12966,38 +13077,10 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2162960.0
-    x: -0.8333
-    y: 0.0833
-    z: 0.0
-- velocity:
-    time: 2162996.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
     time: 2163030.0
     x: 0.0
     y: -0.3
     z: 0.0
-- object:
-    type: player
-- position:
-    time: 2163441.0
-    x: 5.3
-    y: -10.6
-    z: 1.1
-- position:
-    time: 2163442.6
-    x: 5.3
-    y: -10.6
-    z: 1.1
-- speech:
-    duration: 3.7778
-    start_time: 2162331.0
-    text: What time is it, by the way, and when will the pantheon be arriving?
-    thread: main
-    type: chat
 - velocity:
     time: 2163040.0
     x: -0.1075
@@ -13008,6 +13091,24 @@ player:
     x: 0.0
     y: -0.175
     z: 0.0
+- object:
+    type: player
+- position:
+    time: 2163456.0
+    x: 5.6
+    y: -8.3
+    z: 1.1
+- position:
+    time: 2163461.0
+    x: 5.2
+    y: -13.2
+    z: 1.1
+- speech:
+    duration: 3.7778
+    start_time: 2162331.0
+    text: What time is it, by the way, and when will the pantheon be arriving?
+    thread: main
+    type: chat
 - velocity:
     time: 2163096.0
     x: 0.0
@@ -13088,21 +13189,21 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- position:
+- velocity:
+    time: 2163442.6
+    x: 0.1071
+    y: 0.8214
+    z: 0.0
+- velocity:
     time: 2163445.4
-    x: 5.6
-    y: -8.3
-    z: 1.1
-- position:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
     time: 2163456.0
-    x: 5.6
-    y: -8.3
-    z: 1.1
-- position:
-    time: 2163461.0
-    x: 5.2
-    y: -13.2
-    z: 1.1
+    x: -0.08
+    y: -0.98
+    z: 0.0
 - position:
     time: 2163465.5
     x: 4.0
@@ -13143,16 +13244,6 @@ player:
     x: -3.4
     y: -22.6
     z: 1.1
-- velocity:
-    time: 2163442.6
-    x: 0.1071
-    y: 0.8214
-    z: 0.0
-- velocity:
-    time: 2163445.4
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - position:
     time: 2163703.0
     x: -3.4
@@ -13163,11 +13254,16 @@ player:
     x: -3.05
     y: -22.85
     z: 1.1
-- velocity:
-    time: 2163456.0
-    x: -0.08
-    y: -0.98
-    z: 0.0
+- position:
+    time: 2163704.5
+    x: -3.05
+    y: -22.85
+    z: 1.1
+- position:
+    time: 2163711.0
+    x: -3.05
+    y: -17.5
+    z: 1.1
 - velocity:
     time: 2163461.0
     x: -0.2667
@@ -13178,6 +13274,16 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
+- position:
+    time: 2163711.0
+    x: -3.05
+    y: -17.5
+    z: 1.1
+- position:
+    time: 2163768.0
+    x: 47.45
+    y: -17.5
+    z: 1.1
 - velocity:
     time: 2163467.0
     x: -1.0
@@ -13213,26 +13319,26 @@ player:
     x: 0.0
     y: 0.0
     z: 0.0
-- position:
+- velocity:
+    time: 2163703.0
+    x: 0.35
+    y: -0.25
+    z: 0.0
+- velocity:
+    time: 2163704.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
     time: 2163704.5
-    x: -3.05
-    y: -22.85
-    z: 1.1
-- position:
+    x: 0.0
+    y: 0.8231
+    z: 0.0
+- velocity:
     time: 2163711.0
-    x: -3.05
-    y: -17.5
-    z: 1.1
-- position:
-    time: 2163711.0
-    x: -3.05
-    y: -17.5
-    z: 1.1
-- position:
-    time: 2163768.0
-    x: 47.45
-    y: -17.5
-    z: 1.1
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - position:
     time: 2163777.0
     x: 47.45
@@ -13253,54 +13359,6 @@ player:
     x: 10.34
     y: -19.2
     z: 1.1
-- velocity:
-    time: 2163703.0
-    x: 0.35
-    y: -0.25
-    z: 0.0
-- speech:
-    duration: 8.2222
-    heard_by: settler world_soul
-    start_time: 49.4886
-    text: The only one I have is Montague. For grand days, you go by your full name,
-      Montague. And when you're feeling a bit more humble, you go by Monty.
-    thread: main
-    type: chat
-- velocity:
-    time: 2163704.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2163704.5
-    x: 0.0
-    y: 0.8231
-    z: 0.0
-- velocity:
-    time: 2163711.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2163711.0
-    x: 0.886
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2163768.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
-- velocity:
-    time: 2163777.0
-    x: -1.205
-    y: -0.0133
-    z: 0.0
-- velocity:
-    time: 2163807.0
-    x: -0.48
-    y: -0.65
-    z: 0.0
 - position:
     time: 2163830.0
     x: 10.34
@@ -13326,20 +13384,34 @@ player:
     x: 11.7
     y: -17.0
     z: 1.1
+- velocity:
+    time: 2163711.0
+    x: 0.886
+    y: 0.0
+    z: 0.0
 - speech:
-    duration: 3.1111
+    duration: 8.2222
     heard_by: settler world_soul
-    start_time: 10.4157
-    text: Well, part of what I'm here for is to help you find a name.
+    start_time: 49.4886
+    text: The only one I have is Montague. For grand days, you go by your full name,
+      Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
-- speech:
-    duration: 2.2222
-    heard_by: settler world_soul
-    start_time: 67.0392
-    text: Hi, Montague. Nice to meet you again.
-    thread: main
-    type: chat
+- velocity:
+    time: 2163768.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163777.0
+    x: -1.205
+    y: -0.0133
+    z: 0.0
+- velocity:
+    time: 2163807.0
+    x: -0.48
+    y: -0.65
+    z: 0.0
 - velocity:
     time: 2163809.0
     x: 0.0
@@ -13380,6 +13452,80 @@ player:
     x: 6.1
     y: -12.2
     z: 1.1
+- position:
+    time: 2163940.5
+    x: 8.0
+    y: -15.8
+    z: 1.1
+- position:
+    time: 2163951.0
+    x: 18.3
+    y: -15.6
+    z: 1.1
+- position:
+    time: 2163955.0
+    x: 18.3
+    y: -15.6
+    z: 1.1
+- speech:
+    duration: 3.1111
+    heard_by: settler world_soul
+    start_time: 10.4157
+    text: Well, part of what I'm here for is to help you find a name.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    heard_by: settler world_soul
+    start_time: 67.0392
+    text: Hi, Montague. Nice to meet you again.
+    thread: main
+    type: chat
+- velocity:
+    time: 2163915.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163917.0
+    x: -1.08
+    y: 0.22
+    z: 0.0
+- velocity:
+    time: 2163922.0
+    x: -0.05
+    y: 0.925
+    z: 0.0
+- velocity:
+    time: 2163926.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- velocity:
+    time: 2163936.0
+    x: 0.4222
+    y: -0.8
+    z: 0.0
+- velocity:
+    time: 2163940.5
+    x: 0.981
+    y: 0.019
+    z: 0.0
+- position:
+    time: 2163963.0
+    x: 22.6
+    y: -12.4
+    z: 1.1
+- position:
+    time: 2178000.0
+    x: 22.6
+    y: -12.4
+    z: 1.1
+- position:
+    time: 2178030.0
+    x: 34.2
+    y: -13.0
+    z: 1.1
 - speech:
     duration: 3.3333
     heard_by: settler world_soul
@@ -13398,29 +13544,29 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163915.0
+    time: 2163951.0
     x: 0.0
     y: 0.0
     z: 0.0
 - velocity:
-    time: 2163917.0
-    x: -1.08
-    y: 0.22
+    time: 2163955.0
+    x: 0.5375
+    y: 0.4
     z: 0.0
 - velocity:
-    time: 2163922.0
-    x: -0.05
-    y: 0.925
+    time: 2163963.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - position:
-    time: 2163940.5
-    x: 8.0
-    y: -15.8
+    time: 2235590.0
+    x: 34.2
+    y: -13.0
     z: 1.1
 - position:
-    time: 2163951.0
-    x: 18.3
-    y: -15.6
+    time: 2235600.0
+    x: 36.0
+    y: -11.0
     z: 1.1
 - speech:
     duration: 29.5556
@@ -13443,19 +13589,19 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163926.0
+    time: 2178000.0
+    x: 0.3867
+    y: -0.02
+    z: 0.0
+- velocity:
+    time: 2178030.0
     x: 0.0
     y: 0.0
     z: 0.0
-- velocity:
-    time: 2163936.0
-    x: 0.4222
-    y: -0.8
-    z: 0.0
 - position:
-    time: 2163955.0
-    x: 18.3
-    y: -15.6
+    time: 2260800.0
+    x: 36.0
+    y: -11.0
     z: 1.1
 - speech:
     duration: 1.3333
@@ -13473,9 +13619,9 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163940.5
-    x: 0.981
-    y: 0.019
+    time: 2235590.0
+    x: 0.18
+    y: 0.2
     z: 0.0
 - speech:
     duration: 1.1111
@@ -13573,9 +13719,9 @@ player:
       work with the settler, to guide them and build beside them. They have introduced
       themselves as Peach Tea.'
 - position:
-    time: 2163963.0
-    x: 22.6
-    y: -12.4
+    time: 2266715.0
+    x: 36.0
+    y: -11.0
     z: 1.1
 - speech:
     duration: 4.8889
@@ -13586,24 +13732,24 @@ player:
     thread: main
     type: chat
 - velocity:
-    time: 2163951.0
+    time: 2235600.0
     x: 0.0
     y: 0.0
     z: 0.0
 - velocity:
-    time: 2163955.0
-    x: 0.5375
-    y: 0.4
+    time: 2260800.0
+    x: 0.0
+    y: 0.0
     z: 0.0
 - position:
-    time: 2178000.0
-    x: 22.6
-    y: -12.4
+    time: 2266717.0
+    x: 36.2
+    y: -9.6
     z: 1.1
 - position:
-    time: 2178030.0
-    x: 34.2
-    y: -13.0
+    time: 2264400.0
+    x: 36.0
+    y: -11.0
     z: 1.1
 - sprite:
     back: '....................
@@ -13836,9 +13982,9 @@ player:
 
       '
 - velocity:
-    time: 2163963.0
-    x: 0.0
-    y: 0.0
+    time: 2266715.0
+    x: 0.1
+    y: 0.7
     z: 0.0
 - facing:
     time: 2162297.2471
@@ -13851,28 +13997,28 @@ player:
     front: 15 40 526 950
     side: 527 40 1003 950
 - velocity:
-    time: 2178000.0
-    x: 0.3867
-    y: -0.02
-    z: 0.0
-- velocity:
-    time: 2178030.0
+    time: 2266717.0
     x: 0.0
     y: 0.0
+    z: 0.0
+- velocity:
+    time: 2264400.0
+    x: 0.0
+    y: 1.0
     z: 0.0
 - attention_mask:
     time: 2162174.231
     value: speech contact sight
 - mass: 75.0
 - position:
-    time: 2235590.0
-    x: 34.2
-    y: -13.0
+    time: 2264402.0
+    x: 36.0
+    y: -9.0
     z: 1.1
 - position:
-    time: 2235600.0
-    x: 36.0
-    y: -11.0
+    time: 2264406.0
+    x: 29.0
+    y: -9.0
     z: 1.1
 - dimensions:
     time: 2162174.231
@@ -13881,49 +14027,49 @@ player:
     z: 1.8
     z_offset: -1.0
 - velocity:
-    time: 2235590.0
-    x: 0.18
-    y: 0.2
+    time: 2264402.0
+    x: -1.75
+    y: 0.0
     z: 0.0
 - velocity:
-    time: 2235600.0
-    x: 0.0
-    y: 0.0
+    time: 2264406.0
+    x: -0.05
+    y: -1.4167
     z: 0.0
 - facing:
     time: 2162334.9607
     x: 0.2
     y: 1.0
 - position:
-    time: 2260800.0
-    x: 36.0
-    y: -11.0
+    time: 2264412.0
+    x: 28.7
+    y: -17.5
     z: 1.1
 - position:
-    time: 2266715.0
-    x: 36.0
-    y: -11.0
+    time: 2264451.0
+    x: -11.0
+    y: -17.8
     z: 1.1
 - velocity:
-    time: 2260800.0
-    x: 0.0
-    y: 0.0
+    time: 2264412.0
+    x: -1.0179
+    y: -0.0077
     z: 0.0
 - velocity:
-    time: 2266715.0
-    x: 0.1
-    y: 0.7
+    time: 2264451.0
+    x: -0.3333
+    y: -0.8667
     z: 0.0
 - character_energy:
     binding: 1500.0
     store: 600.0
 - position:
-    time: 2266717.0
-    x: 36.2
-    y: -9.6
+    time: 2264454.0
+    x: -12.0
+    y: -20.4
     z: 1.1
 - velocity:
-    time: 2266717.0
+    time: 2264454.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -14211,6 +14357,10 @@ player_check_in_104:
     progress: complete
     value: The player rests, gets ready, and goes to their own doors as the cream
       light fades, to meet the gods with the settler.
+- outcome:
+    progress: complete
+    value: The player rests until five in the afternoon, then walks to Owzek's shrine
+      and takes hold of the last link of its chain.
 - description:
     time: 2260801.4612
     value: 'player''s check-in 104: player takes in the surroundings and may act.'
@@ -14226,6 +14376,9 @@ player_check_in_105:
 - event:
     duration: 0.1577
     start_time: 2260807.8046999997
+- event:
+    duration: 0.1577
+    start_time: 2264496.6556
 - event_state:
     time: 2260807.8046999997
     value: planned
@@ -14234,6 +14387,11 @@ player_check_in_105:
     is_checkpoint: false
     saved_at: '2027-01-01T18:41:21.690040+00:00'
     time: 2260807.9623999996
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:47:59.163090+00:00'
+    time: 2264496.8133
 - object:
     type: event
 - outcome:
@@ -14242,10 +14400,20 @@ player_check_in_105:
 - description:
     time: 2260807.8046999997
     value: 'player''s check-in 105: player takes in the surroundings and may act.'
+- description:
+    time: 2260807.8047
+    value: 'player''s check-in 105: player takes in the surroundings and may act.'
 - event_state:
     time: 2260807.9624
     value: complete
+- event_state:
+    time: 2260807.8047
+    value: planned
 - involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek_post said something
+    woken_by_speech: true
 - check_in_attention:
     wake: true
     why: anhes came into sight; dolris came into sight; instes came into sight; owzek
@@ -18019,6 +18187,19 @@ player_reaches_the_ring:
 - description:
     time: 2163776.5
     value: The player stands at the opening of Anhes's ring, the settler beside it.
+player_rests_before_the_dinner:
+- object:
+    type: event
+- event:
+    duration: 3590.0
+    start_time: 2260809.0
+- event_state:
+    time: 2260809.0
+    value: complete
+- description:
+    time: 2260809.0
+    value: The player rests at home until five in the afternoon, while the settler
+      is off getting dressed.
 player_sets_dolris_line_peg:
 - object:
     type: event
@@ -18218,6 +18399,20 @@ player_takes_settlers_hand:
     time: 2162302.5426
     value: The player, still asking their question, takes the settler's outstretched
       hand and holds it.
+player_takes_the_last_link:
+- object:
+    type: event
+- event:
+    duration: 15.0
+    start_time: 2264454.0
+- event_state:
+    time: 2264454.0
+    value: complete
+- description:
+    time: 2264454.0
+    value: The player takes hold of the last link of the brass chain and asks Owzek
+      for a pencil and some paper, to sketch out an agenda for what to talk about
+      at the dinner.
 player_takes_the_offered_arm:
 - object:
     type: event
@@ -18346,6 +18541,20 @@ player_walks_the_rope_east:
       the back of Anhes's round place, and round Anhes's ring with the rope lifted
       over its stones. The rope runs out at the front corner of Montague's home nearest
       to them, which stands right on the line.
+player_walks_to_owzeks_shrine:
+- object:
+    type: event
+- event:
+    duration: 53.0
+    start_time: 2264400.0
+- event_state:
+    time: 2264400.0
+    value: complete
+- description:
+    time: 2264400.0
+    value: 'At five in the afternoon, an hour before the dinner, the player walks
+      west along the path behind the houses to Owzek''s shrine at the far end: the
+      chest-high oak post with the short brass chain.'
 player_waves:
 - object:
     type: event
@@ -20376,16 +20585,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -20401,6 +20610,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -20408,13 +20624,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -28714,16 +28923,16 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
-- outcome:
-    progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon.'
 - outcome:
     progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon, and every night lit differently by the far colours.'
+- outcome:
+    progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -38308,6 +38517,9 @@ simulation_clock:
 - turn_state:
     time: 9795.8076
     value: '{"through": 459, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 17923.357
+    value: '{"through": 462, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -38325,6 +38537,7 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
+- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
 - world_clock: 2162885.6569
@@ -38378,6 +38591,7 @@ simulation_clock:
 - world_clock: 2163635.1609000005
 - world_clock: 2162326.6667
 - world_clock: 2163904.3
+- world_clock: 2260807.8047
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
 - world_clock: 2260801.3
@@ -38461,9 +38675,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 17923.357
-    value: '{"through": 462, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 17923.6065
     value: '{"through": 464, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -39186,6 +39397,10 @@ simulation_clock:
     time: 2162831.7925
     value: '{"through": 1074, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162837.5563000003
+    value: '{"through": 1077, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -39422,10 +39637,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162837.5563000003
-    value: '{"through": 1077, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162874.9925
     value: '{"through": 1080, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -40011,6 +40222,10 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2264496.8133
+    value: '{"through": 1393, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

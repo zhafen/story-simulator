@@ -33,7 +33,7 @@ def rows(who: str, kind: str, file: str = FILES[1]) -> list[dict]:
 @pytest.mark.parametrize("who", ["shore_site", "shore_city_map"])
 def test_a_frame_has_right_angles_and_is_the_same_in_every_file(who):
     (row,), *others = (rows(who, "local_frame", f) for f in FILES)
-    assert others == [[row], [row]]
+    assert all(copies and all(copy == row for copy in copies) for copies in others)  # the history keeps taken-back copies too
     frame = LocalFrame.of(row)
     axes = frame.east, frame.north, frame.up
     for n, a in enumerate(axes):

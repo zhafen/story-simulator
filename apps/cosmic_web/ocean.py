@@ -31,7 +31,8 @@ import build as b  # noqa: E402
 DEPTH = 4.28 / b.SCALE  # mean depth of the Pacific Ocean
 SHORE = np.array([9.03, 7.88, 15.06])  # where the user wants Shore city now that its old place is drowned: on a large dry land by the sea. Finer ground shows it just under water, so the city stands on the nearest ground that fits, about 2 km off
 WANTED = np.array([12.6645, 8.9423, 4.3314])  # where the user put Shore city in the Allsides explorer, "approximate"
-SITE = np.array([12.4937, 8.7738, 3.9076])  # where it stands there: the most level shore on the same side of the land, 2.4 km off. It is dry only with the sea lowered as in the explorer, so the pictures keep the place by SHORE until ocean and city are laid out anew for them
+HOMES = np.array([12.4488, 8.6975, 3.7899])  # the middle of the row of houses in data/shore, a few steps from the sea
+SITE = np.array([12.4648, 8.7838, 3.8645])  # the middle of Shore city: 550 m straight inland of HOMES, half its width and some more, so that it begins behind the houses and no tower stands in the sea. It is dry only with the sea lowered as in the explorer, so the pictures keep the place by SHORE until ocean and city are laid out anew for them
 WATCHED = np.array([11.5723, 9.4238, 1.3184])  # the narrowest place, about 1 km wide, of the water between the central sea and the channel that leaves the box; the citizens keep watch over it
 AMOUNT = (323_000, 0.15, 0.8)  # the ocean picked: this many drops, this wide, let fall for 100 s, and the share of their water kept
 PACKED = 0.6  # share of space that drops at rest fill

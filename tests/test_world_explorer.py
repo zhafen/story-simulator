@@ -189,6 +189,7 @@ def test_shore_city_is_near_the_users_pick_and_the_page_looks_over_it_to_the_str
     import ocean
 
     assert np.linalg.norm(ocean.SITE - ocean.WANTED) * b.SCALE < 3
+    assert 0.5 < np.linalg.norm(ocean.SITE - ocean.HOMES) * b.SCALE < 0.7  # half the city inland of the houses
     away = ocean.WATCHED - ocean.SITE
     assert 10 < np.linalg.norm(away - 25 * np.round(away / 25)) * b.SCALE < 20
     page = (Path(b.__file__).parent / "world.html").read_text()

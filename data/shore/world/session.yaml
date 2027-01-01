@@ -8739,6 +8739,28 @@ player_check_in_76:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+player_check_in_77:
+- event:
+    duration: 0.1805
+    start_time: 2163378.3630999997
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:05:32.115197+00:00'
+    time: 2163378.5435999995
+- object:
+    type: event
+- description:
+    time: 2163355.4703
+    value: 'player''s check-in 77: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163355.4703
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_8:
 - event:
     duration: 3.97
@@ -13489,8 +13511,14 @@ settler_check_in_153:
 - event:
     duration: 0.1814
     start_time: 2163355.2889
+- event_state:
+    time: 2163355.4703
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler goes on with the list.
 - pending_resolution:
     answers: '["I go on with my list, one finger at a time, and then wait for the
       player and for Anhes."]'
@@ -13500,9 +13528,6 @@ settler_check_in_153:
 - description:
     time: 2163355.2889
     value: 'settler''s check-in 153: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163355.2889
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -19436,11 +19461,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163355.4703
-    value: '{"through": 1156, "queue": [{"timestamp": "2163378.3630999997", "tag":
-      "speech.chat.settler", "source": "settler", "description": "{\"why\": \"settler
-      said something\", \"reaches\": [\"player\"]}"}, {"timestamp": "2163402.5777999996",
-      "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
+    time: 2163378.5435999995
+    value: '{"through": 1159, "queue": [{"timestamp": "2163402.5777999996", "tag":
+      "speech.chat.anhes_ring", "source": "anhes_ring", "description": "{\"why\":
       \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp":
       "2163419.4444", "tag": "speech.chat.anhes_ring", "source": "anhes_ring", "description":
       "{\"why\": \"anhes_ring said something\", \"reaches\": [\"player\", \"settler\"]}"},
@@ -19473,8 +19496,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -19524,6 +19547,7 @@ simulation_clock:
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2162466.9277
+- world_clock: 2163378.5435999995
 - world_clock: 2162304.4730999996
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
@@ -20765,6 +20789,50 @@ world_soul:
       It has run out right at the near front corner of Montague''s own house. The
       house stands on the line already.'
     time: 2162498.9277
+- narration:
+    text: 'You nod back. Montague beams, folds their hands and turns to the thread.
+
+
+      “Here they come, slowly: the houses first, then the shrines. Stay where you
+      are until they''ve settled. My ring goes last, so once all is still, step outside
+      the stones, and I''ll carry it to its peg, thread, knot and all. A straight
+      line of homes with a clear way behind them. I like it very much, Montague.”
+
+
+      And the houses move.
+
+
+      They go whole and upright, no faster than a stroll, and the earth parts in front
+      of their posts and closes again behind them. West of you, Instes''s six walls
+      come forward toward the water. Far to the east, Dolris''s home draws back a
+      single step and stands. Close by, Anhes''s round place slides away from the
+      sea, roof and posts and the seat in the middle.
+
+
+      Then it stops short. Dolris''s stone stands right in front of its posts, and
+      Instes''s doorway just beside it, on the very ground the house is meant to have.
+
+
+      “I had that the wrong way round,” says the thread. “My house has stopped just
+      short of Dolris''s stone, and nothing''s hurt. I''m lifting the shrines over
+      to their pegs first, then the house goes the rest of the way. Keep sitting,
+      you two. I''ll say when it''s time to step out.”
+
+
+      The flat stone goes up first, straight up, higher than the roofs, and the wooden
+      doorway with its knocking stick after it, and then Owzek''s post with its brass
+      chain. They pass over the houses against the black sky and come down across
+      the path, one by one, each behind its own god''s house.
+
+
+      The round place slides back its last step. From one end of the shore to the
+      other, six fronts stand on one line.
+
+
+      “There, all six fronts are on one line, and the other three shrines are at their
+      pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
+      the knot tied. Once you''re clear, I''ll carry it across.”'
+    time: 2163385.3
 - narration:
     text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
       you''re more interested in the bread than actually me, though, which is perfectly

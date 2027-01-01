@@ -7489,6 +7489,9 @@ player_check_in_102:
 - event:
     duration: 0.2372
     start_time: 2163933.0222
+- event_state:
+    time: 2163933.2594
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7496,12 +7499,37 @@ player_check_in_102:
     time: 2163933.2594
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits.
 - description:
     time: 2163932.9516
     value: 'player''s check-in 102: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_103:
+- event:
+    duration: 0.1743
+    start_time: 2163959.1667
 - event_state:
-    time: 2163932.9516
-    value: planned
+    time: 2163959.341
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:38:19.851334+00:00'
+    time: 2163959.341
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player waits.
+- description:
+    time: 2163933.2594
+    value: 'player''s check-in 103: player takes in the surroundings and may act.'
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -10400,15 +10428,6 @@ player_reaches_the_ring:
 player_sets_dolris_line_peg:
 - object:
     type: event
-- position:
-    time: 2178000.0
-    x: 21.3
-    y: -12.9
-    z: 0.43
-- description:
-    time: 2178000.0
-    value: An oak marker peg, pulled up and put away on the peg sacks in Montague's
-      home; its hole is trodden flat.
 - event:
     duration: 7.0
     start_time: 2162709.0
@@ -10416,18 +10435,14 @@ player_sets_dolris_line_peg:
     time: 2162709.0
     value: complete
 - involved_entity: settler
+- description:
+    time: 2162709.0
+    value: The settler holds the rope down with one shoe at the west wall of Dolris's
+      home, where the line runs into it, the player holds a peg at their toe, and
+      the settler knocks it in and ties the rope off, tight.
 player_sets_instes_peg:
 - object:
     type: event
-- position:
-    time: 2178000.0
-    x: 21.3
-    y: -12.9
-    z: 0.43
-- description:
-    time: 2178000.0
-    value: An oak marker peg, pulled up and put away on the peg sacks in Montague's
-      home; its hole is trodden flat.
 - event:
     duration: 6.0
     start_time: 2162627.0
@@ -10435,18 +10450,13 @@ player_sets_instes_peg:
     time: 2162627.0
     value: complete
 - involved_entity: settler
+- description:
+    time: 2162627.0
+    value: The player kneels and holds a peg upright on the line in front of the middle
+      of Instes's home, and the settler knocks it in with the mallet.
 player_sets_the_round_place_peg:
 - object:
     type: event
-- position:
-    time: 2178000.0
-    x: 21.3
-    y: -12.9
-    z: 0.43
-- description:
-    time: 2178000.0
-    value: An oak marker peg, pulled up and put away on the peg sacks in Montague's
-      home; its hole is trodden flat.
 - event:
     duration: 6.0
     start_time: 2162606.0
@@ -10454,6 +10464,10 @@ player_sets_the_round_place_peg:
     time: 2162606.0
     value: complete
 - involved_entity: settler
+- description:
+    time: 2162606.0
+    value: The player kneels and holds a peg upright on the line where the settler
+      points, and the settler knocks it in with the mallet.
 player_sits_by_the_thread:
 - object:
     type: event
@@ -10764,15 +10778,6 @@ pulley:
 ring_flies_to_its_peg:
 - object:
     type: event
-- position:
-    time: 2178000.0
-    x: 21.3
-    y: -12.9
-    z: 0.43
-- description:
-    time: 2178000.0
-    value: An oak marker peg, pulled up and put away on the peg sacks in Montague's
-      home; its hole is trodden flat.
 - event:
     duration: 13.0
     start_time: 2163452.0
@@ -10780,6 +10785,14 @@ ring_flies_to_its_peg:
     time: 2163452.0
     value: complete
 - involved_entity: player settler
+- description:
+    time: 2163452.0
+    value: With nobody left in it, Anhes's ring of knee-low stones rises all at once,
+      every stone in its place, the gold thread hanging still in the middle with the
+      slip knot tied. What lay on the ground inside it stays lying on the bare ground.
+      The ring passes over Anhes's round house and the path and comes down at its
+      own peg, straight behind the house, its opening toward it. All four shrines
+      now stand in a row across the path, each facing its god's house.
 round_beams:
 - parent: anhes_place
 - object:
@@ -16110,6 +16123,42 @@ settler_check_in_183:
     instead_of: 2163933.8
     wake: true
     why: settler_hears_the_offer ended
+settler_check_in_184:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1612
+    start_time: 2260801.3
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I step back from the table, straighten one oak plate by the width
+      of a finger, and clap.\n\"Two hours! I''m going to go and be magnificent. Meet
+      me at your doors when the cream starts to fade?\"\nI walk home and take my time.
+      I wash at the sea''s edge, hair and all, comb it dry with my fingers and tie
+      it back with the black ribbon. I unwind the linen from my palms. Then on goes
+      everything: the shirt, the striped trousers, the cream waistcoat, the bow tie,
+      the gold-linked cuffs, the gleaming shoes, wiped with a sleeve, and last the
+      midnight-blue tailcoat.\nIn good time I come back to the player''s home, open
+      both doors and both shutters as wide as they go, and take my place on the threshold,
+      on the left side, heels together, one hand behind my back. I leave the right
+      side and the middle free for the player, whose house it is, and look out along
+      the street and the shore."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:39:11.382544+00:00'
+    time: 2260801.4612
+- description:
+    time: 2260801.3
+    value: 'settler''s check-in 184: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2260801.3
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2260802.3
+    wake: true
+    why: settler_sees_the_light_going ended
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -20180,15 +20229,6 @@ settler_kneels_at_the_thread:
 settler_knocks_in_the_first_peg:
 - object:
     type: event
-- position:
-    time: 2178000.0
-    x: 21.3
-    y: -12.9
-    z: 0.43
-- description:
-    time: 2178000.0
-    value: An oak marker peg, pulled up and put away on the peg sacks in Montague's
-      home; its hole is trodden flat.
 - event:
     duration: 9.0
     start_time: 2162445.5001
@@ -20196,6 +20236,10 @@ settler_knocks_in_the_first_peg:
     time: 2162445.5001
     value: complete
 - involved_entity: owzek_home
+- description:
+    time: 2162445.5001
+    value: The settler drops the sacks of pegs with a thump, kneels at the front corner
+      of Owzek's home, knocks in a peg right against it and ties the rope to it.
 settler_lays_the_roof:
 - object:
     type: event
@@ -21196,14 +21240,22 @@ settler_sags_against_the_wall:
       on their chest, then holds both bandaged palms out to the player and wiggles
       all ten fingers.
 settler_sees_the_light_going:
+- event_state:
+    time: 2260801.3
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:38:33.375593+00:00'
+    time: 2260801.3
 - event:
     duration: 0.3
     start_time: 2260801.0
-- event_state:
-    time: 2260800.0
-    value: planned
+- outcome:
+    progress: complete
+    value: Seen.
 - involved_entity: settler
 - description:
     time: 2260800.0
@@ -22393,10 +22445,9 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163933.2594
-    value: '{"through": 1363, "queue": [{"timestamp": "2163959.1667", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2260801.4612
+    value: '{"through": 1372, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -22438,8 +22489,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -22466,6 +22517,7 @@ simulation_clock:
 - world_clock: 2163904.3
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
+- world_clock: 2260801.3
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
 - world_clock: 2163892.4476
@@ -22484,9 +22536,10 @@ simulation_clock:
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
+- world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -22495,8 +22548,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -22506,6 +22559,7 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
+- world_clock: 2163959.341
 - world_clock: 2162761.4129000003
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997

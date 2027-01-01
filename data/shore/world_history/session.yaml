@@ -12717,6 +12717,9 @@ player_check_in_102:
 - event:
     duration: 0.2372
     start_time: 2163933.0222
+- event_state:
+    time: 2163932.9516
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12724,12 +12727,43 @@ player_check_in_102:
     time: 2163933.2594
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits.
 - description:
     time: 2163932.9516
     value: 'player''s check-in 102: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163932.9516
+    time: 2163933.2594
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_103:
+- event:
+    duration: 0.1743
+    start_time: 2163959.1667
+- event_state:
+    time: 2163933.2594
     value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:38:19.851334+00:00'
+    time: 2163959.341
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player waits.
+- description:
+    time: 2163933.2594
+    value: 'player''s check-in 103: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163959.341
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -28673,6 +28707,42 @@ settler_check_in_183:
     instead_of: 2163933.8
     wake: true
     why: settler_hears_the_offer ended
+settler_check_in_184:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1612
+    start_time: 2260801.3
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I step back from the table, straighten one oak plate by the width
+      of a finger, and clap.\n\"Two hours! I''m going to go and be magnificent. Meet
+      me at your doors when the cream starts to fade?\"\nI walk home and take my time.
+      I wash at the sea''s edge, hair and all, comb it dry with my fingers and tie
+      it back with the black ribbon. I unwind the linen from my palms. Then on goes
+      everything: the shirt, the striped trousers, the cream waistcoat, the bow tie,
+      the gold-linked cuffs, the gleaming shoes, wiped with a sleeve, and last the
+      midnight-blue tailcoat.\nIn good time I come back to the player''s home, open
+      both doors and both shutters as wide as they go, and take my place on the threshold,
+      on the left side, heels together, one hand behind my back. I leave the right
+      side and the middle free for the player, whose house it is, and look out along
+      the street and the shore."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:39:11.382544+00:00'
+    time: 2260801.4612
+- description:
+    time: 2260801.3
+    value: 'settler''s check-in 184: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2260801.3
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2260802.3
+    wake: true
+    why: settler_sees_the_light_going ended
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -34396,14 +34466,25 @@ settler_sags_against_the_wall:
       on their chest, then holds both bandaged palms out to the player and wiggles
       all ten fingers.
 settler_sees_the_light_going:
-- object:
-    type: event
-- event:
-    duration: 0.3
-    start_time: 2260801.0
 - event_state:
     time: 2260800.0
     value: planned
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:38:33.375593+00:00'
+    time: 2260801.3
+- event:
+    duration: 0.3
+    start_time: 2260801.0
+- outcome:
+    progress: complete
+    value: Seen.
+- event_state:
+    time: 2260801.3
+    value: complete
 - involved_entity: settler
 - description:
     time: 2260800.0
@@ -36477,6 +36558,12 @@ simulation_clock:
 - turn_state:
     time: 606.8000000000001
     value: '{"through": 447, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 606.8751000000001
+    value: '{"through": 449, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 654.898
+    value: '{"through": 452, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -36520,8 +36607,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -36549,6 +36636,7 @@ simulation_clock:
 - world_clock: 2163904.3
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
+- world_clock: 2260801.3
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
 - world_clock: 2163892.4476
@@ -36567,9 +36655,10 @@ simulation_clock:
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
+- world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -36578,8 +36667,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -36589,6 +36678,7 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
+- world_clock: 2163959.341
 - world_clock: 2162761.4129000003
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997
@@ -36623,12 +36713,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 606.8751000000001
-    value: '{"through": 449, "queue": [], "sight": {"player": [], "settler": []}}'
-- turn_state:
-    time: 654.898
-    value: '{"through": 452, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 655.1345
     value: '{"through": 454, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -37332,6 +37416,20 @@ simulation_clock:
     time: 2162708.0208
     value: '{"through": 1055, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162708.2624
+    value: '{"through": 1057, "queue": [{"timestamp": "2162709.8333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162710.0304
+    value: '{"through": 1060, "queue": [{"timestamp": "2162748.3333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162748.577
+    value: '{"through": 1063, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -37568,20 +37666,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162708.2624
-    value: '{"through": 1057, "queue": [{"timestamp": "2162709.8333", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
-- turn_state:
-    time: 2162710.0304
-    value: '{"through": 1060, "queue": [{"timestamp": "2162748.3333", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
-- turn_state:
-    time: 2162748.577
-    value: '{"through": 1063, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162761.4129000003
     value: '{"through": 1066, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -38142,6 +38226,18 @@ simulation_clock:
     value: '{"through": 1363, "queue": [{"timestamp": "2163959.1667", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2163959.341
+    value: '{"through": 1366, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2260801.3
+    value: '{"through": 1369, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2260801.4612
+    value: '{"through": 1372, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

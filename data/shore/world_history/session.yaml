@@ -14210,6 +14210,9 @@ player_check_in_105:
 - event:
     duration: 0.1577
     start_time: 2260807.8046999997
+- event_state:
+    time: 2260807.8046999997
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -14217,17 +14220,42 @@ player_check_in_105:
     time: 2260807.9623999996
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits.
 - description:
     time: 2260807.8046999997
     value: 'player''s check-in 105: player takes in the surroundings and may act.'
 - event_state:
-    time: 2260807.8046999997
-    value: planned
+    time: 2260807.9624
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: anhes came into sight; dolris came into sight; instes came into sight; owzek
       came into sight
+player_check_in_106:
+- event:
+    duration: 0.1941
+    start_time: 2266937.9556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:42:34.062020+00:00'
+    time: 2266938.1497
+- object:
+    type: event
+- description:
+    time: 2260807.9968999997
+    value: 'player''s check-in 106: player takes in the surroundings and may act.'
+- event_state:
+    time: 2260807.9968999997
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes said something
+    woken_by_speech: true
 player_check_in_11:
 - event:
     duration: 3.97
@@ -20036,6 +20064,13 @@ settler:
     file: docs/images/characters/base.png
     front: 60 60 500 920
     side: 550 60 985 920
+- picture:
+    back: 873 60 1200 755
+    faces: right
+    file: docs/images/characters/montague.png
+    front: 60 60 395 755
+    side: 465 60 797 755
+    time: 371.707
 - position:
     x: 0.0
     y: -8.0
@@ -20199,6 +20234,19 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 1.3333
+    start_time: 2266951.0
+    text: Welcome home. All of you.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.0
+    start_time: 2163844.4
+    text: There's a bench with room for all of you, Anhes. I planed it myself, not
+      one splinter. I'll wear the tailcoat!
+    thread: main
+    type: chat
+- speech:
     duration: 8.0
     start_time: 2163207.0
     text: Every last one marked! Anhes's back five, Instes's forward two and a half,
@@ -20249,19 +20297,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 6.0
-    start_time: 2163844.4
-    text: There's a bench with room for all of you, Anhes. I planed it myself, not
-      one splinter. I'll wear the tailcoat!
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
-    thread: main
-    type: chat
-- speech:
     duration: 15.1111
     start_time: 2163521.0
     text: Oh, you're right! Three of them huddle in the west, and then there's that
@@ -20284,6 +20319,12 @@ settler:
       keep their own hours. Ice flares several times a day, white twice, and apricot
       takes most of a week, the diva. So every night''s lit differently, by whoever''s
       still up. No two alike! And I''ve slept through most of it.'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -20319,16 +20360,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -20344,13 +20385,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -20358,6 +20392,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -21402,10 +21443,10 @@ settler:
 - picture:
     back: 873 60 1200 755
     faces: right
-    file: docs/images/characters/montague.png
+    file: docs/images/characters/montague_plain_trousers.png
     front: 60 60 395 755
     side: 465 60 797 755
-    time: 371.707
+    time: 324.5
 - position:
     time: 116354.857
     x: 16.6
@@ -21507,10 +21548,10 @@ settler:
 - picture:
     back: 873 60 1200 755
     faces: right
-    file: docs/images/characters/montague_plain_trousers.png
+    file: docs/images/characters/montague.png
     front: 60 60 395 755
     side: 465 60 797 755
-    time: 324.5
+    time: 382.332
 - position:
     time: 165416.699
     x: 21.5
@@ -21596,12 +21637,12 @@ settler:
     x: 0.0
     y: 1.0
 - picture:
-    back: 873 60 1200 755
+    back: 1063 74 1454 915
     faces: right
-    file: docs/images/characters/montague.png
-    front: 60 60 395 755
-    side: 465 60 797 755
-    time: 382.332
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    front: 77 74 473 915
+    side: 566 74 964 915
+    time: 391.296
 - position:
     time: 181225.391
     x: 18.0
@@ -21657,12 +21698,12 @@ settler:
     x: -1.0
     y: 0.0
 - picture:
-    back: 1063 74 1454 915
+    back: 894 79 1180 741
     faces: right
-    file: docs/images/characters/montague_silver_chatgpt_1.png
-    front: 77 74 473 915
-    side: 566 74 964 915
-    time: 391.296
+    file: docs/images/characters/montague_shirt_sleeves.png
+    front: 78 79 366 741
+    side: 482 79 777 741
+    time: 10107.124
 - position:
     time: 181677.575
     x: 13.6
@@ -21719,12 +21760,12 @@ settler:
     x: 0.0
     y: 1.0
 - picture:
-    back: 894 79 1180 741
+    back: 1063 74 1454 915
     faces: right
-    file: docs/images/characters/montague_shirt_sleeves.png
-    front: 78 79 366 741
-    side: 482 79 777 741
-    time: 10107.124
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    front: 77 74 473 915
+    side: 566 74 964 915
+    time: 353171.0
 - position:
     time: 181682.12
     x: 16.6
@@ -22451,19 +22492,19 @@ settler:
     x: 0.0
     y: -1.0
 - picture:
-    back: 1063 74 1454 915
-    faces: right
-    file: docs/images/characters/montague_silver_chatgpt_1.png
-    front: 77 74 473 915
-    side: 566 74 964 915
-    time: 353171.0
-- picture:
     back: 894 79 1180 741
     faces: right
     file: docs/images/characters/montague_shirt_sleeves.png
     front: 78 79 366 741
     side: 482 79 777 741
     time: 389600.0
+- picture:
+    back: 1063 74 1454 915
+    faces: right
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    front: 77 74 473 915
+    side: 566 74 964 915
+    time: 1107286.3252
 - played_by:
     time: 0.0
     value: model
@@ -22772,12 +22813,12 @@ settler:
     x: 0.0
     y: 1.0
 - picture:
-    back: 1063 74 1454 915
+    back: 894 79 1180 741
     faces: right
-    file: docs/images/characters/montague_silver_chatgpt_1.png
-    front: 77 74 473 915
-    side: 566 74 964 915
-    time: 1107286.3252
+    file: docs/images/characters/montague_shirt_sleeves.png
+    front: 78 79 366 741
+    side: 482 79 777 741
+    time: 1108766.499
 - position:
     time: 659256.69
     x: 21.5
@@ -23596,12 +23637,12 @@ settler:
     x: 0.0
     y: -1.0
 - picture:
-    back: 894 79 1180 741
+    back: 1063 74 1454 915
     faces: right
-    file: docs/images/characters/montague_shirt_sleeves.png
-    front: 78 79 366 741
-    side: 482 79 777 741
-    time: 1108766.499
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    front: 77 74 473 915
+    side: 566 74 964 915
+    time: 2122222.9938
 - position:
     time: 1228839.4
     x: 4.6
@@ -24500,12 +24541,12 @@ settler:
     x: 0.0
     y: 1.0
 - picture:
-    back: 1063 74 1454 915
+    back: 894 79 1180 741
     faces: right
-    file: docs/images/characters/montague_silver_chatgpt_1.png
-    front: 77 74 473 915
-    side: 566 74 964 915
-    time: 2122222.9938
+    file: docs/images/characters/montague_shirt_sleeves.png
+    front: 78 79 366 741
+    side: 482 79 777 741
+    time: 2162114.131
 - position:
     time: 2162238.8688
     x: 35.5
@@ -25269,12 +25310,12 @@ settler:
     x: 0.0
     y: 1.0
 - picture:
-    back: 894 79 1180 741
+    back: 873 60 1200 755
     faces: right
-    file: docs/images/characters/montague_shirt_sleeves.png
-    front: 78 79 366 741
-    side: 482 79 777 741
-    time: 2162114.131
+    file: docs/images/characters/montague.png
+    front: 60 60 395 755
+    side: 465 60 797 755
+    time: 2266680.0
 - position:
     time: 2163038.0
     x: -9.4
@@ -26090,11 +26131,11 @@ settler:
     y: -9.6
     z: 1.1
 - picture:
-    back: 873 60 1200 755
+    back: 1063 74 1454 915
     faces: right
-    file: docs/images/characters/montague.png
-    front: 60 60 395 755
-    side: 465 60 797 755
+    file: docs/images/characters/montague_silver_chatgpt_1.png
+    front: 77 74 473 915
+    side: 566 74 964 915
     time: 2266680.0
 settler_admires_their_hair:
 - object:
@@ -26285,6 +26326,22 @@ settler_bows:
 - event_state:
     time: 3.7099
     value: complete
+settler_bows_four_times:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2266941.0
+- event_state:
+    time: 2266941.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes
+- description:
+    time: 2266941.0
+    value: The settler's eyes go wide and travel over all four gods, one by one. Their
+      free hand finds the doorpost and holds on to it. Then they let go, click their
+      heels together and bow four times, slowly, once to each, the velvet tails swinging
+      up behind them. They stay down in the last one.
 settler_bows_low:
 - event:
     duration: 7.8715
@@ -28641,16 +28698,16 @@ settler_check_in_145:
     type: event
 - outcome:
     progress: complete
+    value: The settler points up at the bands and explains how the whole sky swells
+      and fades once a day, and that it is about nine in the morning.
+- outcome:
+    progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon.'
 - outcome:
     progress: complete
     value: 'The settler points up at the bands and explains how they tell the time
       by them: a little past noon, and every night lit differently by the far colours.'
-- outcome:
-    progress: complete
-    value: The settler points up at the bands and explains how the whole sky swells
-      and fades once a day, and that it is about nine in the morning.
 - pending_resolution:
     answers: '["I tip my head right back and point straight up, then draw my finger
       along the glowing bands.\n\"Middle of the morning, about nine. No clock, no
@@ -30321,22 +30378,56 @@ settler_check_in_184:
     wake: true
     why: settler_sees_the_light_going ended
 settler_check_in_185:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 0.1922
     start_time: 2260807.8046999997
+- event_state:
+    time: 2260807.9623999996
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler bows to the four gods, once to each, and welcomes them home.
+- pending_resolution:
+    answers: '["My eyes go wide and travel over all four of them, one by one. My free
+      hand finds the doorpost and holds on to it. Then I let go, click my heels together,
+      and bow four times, slowly, once to each, the velvet tails swinging up behind
+      me. I stay down in the last one.\n\"Welcome home. All of you.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:42:04.648236+00:00'
+    time: 2260807.9968999997
 - description:
     time: 2260807.9623999996
     value: 'settler''s check-in 185: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2260807.9623999996
-    value: planned
+    time: 2260807.9969
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player_gets_ready ended; player_stands_at_the_doors ended; anhes came into
       sight; dolris came into sight; instes came into sight; owzek came into sight
+settler_check_in_186:
+- event:
+    duration: 0.2015
+    start_time: 2266937.9556
+- object:
+    type: event
+- description:
+    time: 2266938.1497
+    value: 'settler''s check-in 186: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2266938.1497
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes said something
+    woken_by_speech: true
 settler_check_in_19:
 - check_in_attention:
     chose: true
@@ -38198,6 +38289,9 @@ simulation_clock:
 - turn_state:
     time: 9795.645
     value: '{"through": 457, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 9795.8076
+    value: '{"through": 459, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
@@ -38274,6 +38368,7 @@ simulation_clock:
 - world_clock: 2260807.8046999997
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
+- world_clock: 2260807.9968999997
 - world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
@@ -38308,6 +38403,7 @@ simulation_clock:
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
+- world_clock: 2266938.1497
 - world_clock: 2162874.9925
 - world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
@@ -38349,9 +38445,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 9795.8076
-    value: '{"through": 459, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 17923.357
     value: '{"through": 462, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -39068,6 +39161,15 @@ simulation_clock:
     time: 2162800.977
     value: '{"through": 1069, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162812.9123
+    value: '{"through": 1071, "queue": [{"timestamp": "2162831.6111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+- turn_state:
+    time: 2162831.7925
+    value: '{"through": 1074, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -39304,15 +39406,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162812.9123
-    value: '{"through": 1071, "queue": [{"timestamp": "2162831.6111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
-- turn_state:
-    time: 2162831.7925
-    value: '{"through": 1074, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162837.5563000003
     value: '{"through": 1077, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -39877,6 +39970,26 @@ simulation_clock:
     value: '{"through": 1378, "queue": [{"timestamp": "2266937.9556", "tag": "speech.chat.anhes",
       "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
       [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2260807.9968999997
+    value: '{"through": 1383, "queue": [{"timestamp": "2266937.9556", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2266938.1497
+    value: '{"through": 1385, "queue": [{"timestamp": "2266952.3333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
       "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":

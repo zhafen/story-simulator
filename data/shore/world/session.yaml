@@ -6837,17 +6837,17 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 11.3333
-    start_time: 2163884.0
-    text: Great. Thanks, Anhes. One more thing. Could you please have the shrines
-      lined up via the center of the shrines instead? Unless Montague disagrees. Montague
-      and I are off then to go ahead and pick things up.
-    thread: main
-    type: chat
-- speech:
     duration: 1.5556
     start_time: 2163477.0
     text: Thank you for your work, Anhes!
+    thread: main
+    type: chat
+- speech:
+    duration: 11.3333
+    start_time: 2163893.5
+    text: Great. Thanks, Anhes. One more thing. Could you please have the shrines
+      lined up via the center of the shrines instead? Unless Montague disagrees. Montague
+      and I are off then to go ahead and pick things up.
     thread: main
     type: chat
 - speech:
@@ -7397,6 +7397,28 @@ player_check_in_10:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_100:
+- event:
+    duration: 0.2254
+    start_time: 2163892.2222
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:24:07.856572+00:00'
+    time: 2163892.4476
+- object:
+    type: event
+- description:
+    time: 2163883.1918
+    value: 'player''s check-in 100: player takes in the surroundings and may act.'
+- event_state:
+    time: 2163883.1918
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_11:
 - event:
     duration: 3.97
@@ -9861,6 +9883,9 @@ player_check_in_99:
 - event:
     duration: 0.181
     start_time: 2163882.9444
+- event_state:
+    time: 2163883.1254
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9868,12 +9893,12 @@ player_check_in_99:
     time: 2163883.1254
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player waits.
 - description:
     time: 2163866.7629
     value: 'player''s check-in 99: player takes in the surroundings and may act.'
-- event_state:
-    time: 2163866.7629
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -11430,16 +11455,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -11455,6 +11480,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
+    thread: main
+    type: chat
+- speech:
     duration: 4.0
     start_time: 2162500.0
     text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
@@ -11462,11 +11495,11 @@ settler:
     thread: main
     type: shout
 - speech:
-    duration: 8.6667
-    start_time: 2162634.5
-    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
-      rope at Owzek's and carry it past you, and we pull it on from the peg at my
-      corner.
+    duration: 8.2222
+    start_time: 2163884.0
+    text: Tomorrow! Tailcoat, waistcoat, cuffs, the lot, I swear it. Only we've no
+      sun to go down, Anhes. Come when the cream's fading, and you'll find the doors
+      wide open.
     thread: main
     type: chat
 - speech:
@@ -15685,17 +15718,32 @@ settler_check_in_177:
     wake: true
     why: player said something
 settler_check_in_178:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2474
     start_time: 2163882.9444
+- event_state:
+    time: 2163883.1918
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler promises the tailcoat and tells Anhes to come when the cream
+      light is fading, as Shore has no sun.
+- pending_resolution:
+    answers: '["I gasp and grab the player''s sleeve with both hands, then let go
+      and sit up very tall for the gold thread.\n\"Tomorrow! Tailcoat, waistcoat,
+      cuffs, the lot, I swear it. Only we''ve no sun to go down, Anhes. Come when
+      the cream''s fading, and you''ll find the doors wide open.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T18:23:38.725379+00:00'
+    time: 2163883.1918
 - description:
     time: 2163883.1254
     value: 'settler''s check-in 178: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2163883.1254
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -19554,6 +19602,20 @@ settler_grabs_the_sleeve:
       settler watches the houses slide, grabs the player's sleeve without looking
       and goes up on their toes, looking from one house to the next. They sit down
       again while the shrines are carried over.
+settler_grabs_the_sleeve_again:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2163883.0
+- event_state:
+    time: 2163883.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2163883.0
+    value: The settler gasps and grabs the player's sleeve with both hands, then lets
+      go and sits up very tall for the gold thread.
 settler_half_swoons:
 - object:
     type: event
@@ -19570,20 +19632,20 @@ settler_half_swoons:
     time: 69.4603
     value: complete
 settler_hears_about_the_centres:
-- object:
-    type: event
 - event:
     duration: 0.3
-    start_time: 2163894.5
+    start_time: 2163904.0
+- object:
+    type: event
 - event_state:
-    time: 2163884.0
+    time: 2163893.5
     value: planned
-- involved_entity: settler
 - description:
-    time: 2163884.0
+    time: 2163893.5
     value: 'The settler has heard the player out: line the shrines up by their centres
       instead of their fronts, unless the settler disagrees, and then off to pick
       things up.'
+- involved_entity: settler
 settler_hears_the_players_thanks:
 - event_state:
     time: 2163776.3
@@ -21920,8 +21982,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2163883.1254
-    value: '{"through": 1329, "queue": [{"timestamp": "2163895.3333", "tag": "speech.chat.player",
+    time: 2163892.4476
+    value: '{"through": 1335, "queue": [{"timestamp": "2163895.3333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}, {"timestamp": "2163904.8333", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2163571.2462
@@ -21988,6 +22052,7 @@ simulation_clock:
 - world_clock: 2162562.0169
 - world_clock: 2163452.5459000003
 - world_clock: 2163343.3326
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -22030,6 +22095,7 @@ simulation_clock:
 - world_clock: 2163843.7099
 - world_clock: 2162557.1723
 - world_clock: 2163355.252
+- world_clock: 2163883.1918
 - world_clock: 2162265.9820999997
 - world_clock: 2162708.0208
 - world_clock: 2163402.7802999998

@@ -8458,6 +8458,12 @@ player:
     type: chat
 - speech:
     duration: 2.4444
+    start_time: 2163537.0
+    text: I agree, let's make every gap the same.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
     start_time: 2162301.8027
     text: What? So you danced on my floor by yourself?
     thread: main
@@ -8466,13 +8472,6 @@ player:
     duration: 3.7778
     start_time: 2162279.0942
     text: This looks amazing. Thank you. This must have taken a lot of effort.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.6667
-    start_time: 2162212.3149
-    text: Have you thought about how you want to arrange all the houses alongside
-      the shrines?
     thread: main
     type: chat
 - speech:
@@ -8510,6 +8509,13 @@ player:
     text: Montague, what do you think? I think everything seems to be in line now,
       but I'd say that the spacing between the houses is maybe not quite what we want.
       What do you think?
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    start_time: 2162212.3149
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
     thread: main
     type: chat
 - speech:
@@ -12864,6 +12870,9 @@ player_check_in_87:
 - event:
     duration: 0.2283
     start_time: 2163536.1111
+- event_state:
+    time: 2163517.503
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12871,12 +12880,15 @@ player_check_in_87:
     time: 2163536.3394
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The player agrees: every gap the same.'
 - description:
     time: 2163517.503
     value: 'player''s check-in 87: player takes in the surroundings and may act.'
 - event_state:
-    time: 2163517.503
-    value: planned
+    time: 2163536.3394
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -15074,16 +15086,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -15099,13 +15111,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -15113,6 +15118,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 1.3333
     start_time: 2163480.0
@@ -23799,6 +23811,35 @@ settler_check_in_163:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_164:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.234
+    start_time: 2163539.4444
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I clap my hands once, turn to the gold thread and clasp them in front
+      of me, bending over the stones toward it.\n\"Anhes, one more dance, please?
+      Keep them on the line, but make all five gaps between the houses the same. Owzek''s
+      and Dolris''s stay, the other four slide along until it''s even, and every shrine
+      ends up straight behind its own house again. Can you feel that out from up there,
+      or shall we peg it first?\"\nI wait, still bent over, one ear toward the thread."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T16:54:20.698634+00:00'
+    time: 2163539.6784
+- description:
+    time: 2163536.3394
+    value: 'settler''s check-in 164: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2163536.3394
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_17:
 - check_in_attention:
     chose: true
@@ -31160,6 +31201,10 @@ simulation_clock:
     time: 338.8639
     value: '{"through": 324, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 340.44419999999997
+    value: '{"through": 329, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -31194,8 +31239,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
 - world_clock: 2162238.8688000003
@@ -31208,6 +31253,7 @@ simulation_clock:
 - world_clock: 2162370.0143999998
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
+- world_clock: 2163539.6784
 - world_clock: 2163438.1244
 - world_clock: 2162302.2874
 - world_clock: 2162800.977
@@ -31227,15 +31273,15 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
 - world_clock: 2162345.1322000003
 - world_clock: 2162603.4443
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -31267,10 +31313,6 @@ simulation_clock:
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2163315.3545
-- turn_state:
-    time: 340.44419999999997
-    value: '{"through": 329, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 345.79280000000006
     value: '{"through": 332, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -31953,6 +31995,10 @@ simulation_clock:
     time: 2162276.2069
     value: '{"through": 921, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162279.0942
+    value: '{"through": 924, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -32189,10 +32235,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2162279.0942
-    value: '{"through": 924, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162283.1147
     value: '{"through": 929, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -32737,6 +32779,10 @@ simulation_clock:
 - turn_state:
     time: 2163536.3394
     value: '{"through": 1230, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163539.6784
+    value: '{"through": 1236, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
 sixth_timber:
 - dimensions:

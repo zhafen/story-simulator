@@ -5565,17 +5565,17 @@ path_far_peg_player:
 - object:
     type: peg
 - description:
-    time: 2162820.0
-    value: 'An oak peg knocked into the ground 4 m behind the east corner of the back
-      wall of Peach Tea''s home: the far edge of the path, 9 m behind the line of
-      the front walls.'
+    time: 2162872.0
+    value: 'An oak peg knocked into the ground level with the east end of Dolris''s
+      home, 9 m behind the line of the front walls: the far edge of the path, at its
+      east end.'
 - position:
-    time: 2162820.0
-    x: 39.0
+    time: 2162872.0
+    x: 51.0
     y: -19.0
     z: 0.0
 - dimensions:
-    time: 2162820.0
+    time: 2162872.0
     x: 0.025
     y: 0.025
     z: 0.08
@@ -5583,17 +5583,17 @@ path_near_peg_player:
 - object:
     type: peg
 - description:
-    time: 2162812.0
-    value: 'An oak peg knocked into the ground 1 m behind the east corner of the back
-      wall of Peach Tea''s home: the near edge of the path, 6 m behind the line of
-      the front walls.'
+    time: 2162864.0
+    value: 'An oak peg knocked into the ground level with the east end of Dolris''s
+      home, 6 m behind the line of the front walls: the near edge of the path, at
+      its east end.'
 - position:
-    time: 2162812.0
-    x: 39.0
+    time: 2162864.0
+    x: 51.0
     y: -16.0
     z: 0.0
 - dimensions:
-    time: 2162812.0
+    time: 2162864.0
     x: 0.025
     y: 0.025
     z: 0.08
@@ -5874,15 +5874,10 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162822.0
-    x: 39.5
-    y: -16.4
+    time: 2162874.0
+    x: 50.0
+    y: -16.8
     z: 1.1
-- velocity:
-    time: 2162822.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 8.2222
     heard_by: settler world_soul
@@ -5891,6 +5886,11 @@ player:
       Montague. And when you're feeling a bit more humble, you go by Monty.
     thread: main
     type: chat
+- velocity:
+    time: 2162874.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 3.1111
     heard_by: settler world_soul
@@ -7971,6 +7971,9 @@ player_check_in_68:
 - event:
     duration: 0.2456
     start_time: 2162812.6667
+- event_state:
+    time: 2162812.9123
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -7978,12 +7981,37 @@ player_check_in_68:
     time: 2162812.9123
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
 - description:
     time: 2162800.977
     value: 'player''s check-in 68: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_69:
+- event:
+    duration: 0.1674
+    start_time: 2162837.3889
 - event_state:
-    time: 2162800.977
-    value: planned
+    time: 2162837.5563
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:02:00.471357+00:00'
+    time: 2162837.5563000003
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player stays by the settler and helps as asked.
+- description:
+    time: 2162831.7925
+    value: 'player''s check-in 69: player takes in the surroundings and may act.'
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -9230,6 +9258,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.8889
+    start_time: 2162832.5
+    text: Dolris! You're right, of course it does. Hold on, we start again at her
+      east corner. Bring the pegs!
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162276.2069
     text: Well? Say something, I'm perishing over here!
@@ -9255,13 +9290,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -9269,6 +9297,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 7.5556
     start_time: 2162549.1696
@@ -9349,22 +9384,17 @@ settler:
     text: Oh, you're good at this!
     thread: main
     type: chat
-- position:
-    time: 2162826.0
-    x: 36.5
-    y: -16.1
-    z: 1.1
 - speech:
     duration: 1.1111
     start_time: 2162254.4183
     text: Welcome home, Peach Tea.
     thread: main
     type: chat
-- velocity:
-    time: 2162826.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
+- position:
+    time: 2162874.0
+    x: 50.7
+    y: -16.3
+    z: 1.1
 - speech:
     duration: 12.2222
     start_time: 2162406.0
@@ -9373,6 +9403,11 @@ settler:
       four shrines, in a line of their own, each opposite its god's back wall.
     thread: main
     type: chat
+- velocity:
+    time: 2162874.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 4.6667
     heard_by: player world_soul
@@ -12100,13 +12135,79 @@ settler_check_in_140:
 - event:
     duration: 32.0
     start_time: 2162800.977
+- event_state:
+    time: 2162831.7925
+    value: interrupted
 - object:
     type: event
 - description:
     time: 2162812.9123
     value: 'settler''s check-in 140: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
+settler_check_in_141:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1814
+    start_time: 2162831.6111
 - event_state:
+    time: 2162831.7925
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'The two pegs are moved: the path now starts level with the east end of
+      Dolris''s home, its near edge 6 m and its far edge 9 m behind the line. The
+      player has held both pegs and the settler has knocked them in and tied the rope
+      to the nearer one. West of here the path has to run 64 m to pass Owzek''s home,
+      and the rope is 30 m long.'
+- pending_resolution:
+    answers: '["I stop dead, slap my forehead with the linen palm and turn round.\n\"Dolris!
+      You''re right, of course it does. Hold on, we start again at her east corner.
+      Bring the pegs!\"\nI untie the rope, pull up the two pegs we just set, tuck
+      them under my arm and hurry east along the same line, until I stand level with
+      the east end of Dolris''s home. There I point the mallet at the ground for the
+      first peg, and three metres further back for the second."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:01:41.187912+00:00'
+    time: 2162831.7925
+- description:
     time: 2162812.9123
+    value: 'settler''s check-in 141: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2162832.977
+    wake: true
+    why: player said something
+settler_check_in_142:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 43.2
+    start_time: 2162831.7925
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I tug the knot, hand the free end of the rope to the player with a
+      small bow, and get down on my belly behind the peg, one eye shut, ready to squint
+      along it.\n\"West with it, as far as it goes. Then a peg, and three metres further
+      back another. Then we carry the rope on, and again, until we''re behind Owzek''s.\"\nWhen
+      the player has it taut I check it against the line of the sea, take up the mallet
+      and the sack of pegs, and follow the rope west to knock both pegs in."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T01:02:13.090178+00:00'
+    time: 2162874.9925
+- description:
+    time: 2162837.5563000003
+    value: 'settler''s check-in 142: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162837.5563000003
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -16419,6 +16520,22 @@ settler_misses_a_step:
     time: 2162326.6667
     value: The settler misses a step altogether, catches it with a little hop, and
       dances on with their chin a good inch higher, saying nothing.
+settler_moves_the_path_pegs:
+- object:
+    type: event
+- event:
+    duration: 32.0
+    start_time: 2162842.0
+- event_state:
+    time: 2162842.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2162842.0
+    value: The settler unties the rope, pulls up the two pegs and hurries east with
+      them along the same line until they are level with the east end of Dolris's
+      home. There the player holds the two pegs, 3 m apart, the settler knocks them
+      in and ties the rope to the nearer one.
 settler_offers_a_dance:
 - object:
     type: event
@@ -17913,17 +18030,13 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2162812.9123
-    value: '{"through": 1071, "queue": [{"timestamp": "2162831.6111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
 - world_clock: 2162224.323
 - world_clock: 2162229.3527
 - world_clock: 2162250.4182999996
+- world_clock: 2162831.7925
 - world_clock: 2162418.4001
 - world_clock: 2162276.2069
 - world_clock: 2162531.1695999997
@@ -17939,8 +18052,8 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2162204.37
 - world_clock: 2162643.381
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2162249.0919
 - world_clock: 2162238.8688000003
 - world_clock: 2162634.0208
@@ -17968,8 +18081,10 @@ simulation_clock:
 - world_clock: 2162603.4443
 - world_clock: 2162293.7471000003
 - world_clock: 2162301.8027
+- world_clock: 2162874.9925
 - world_clock: 2162678.4451
 - world_clock: 2162549.1695999997
+- world_clock: 2162837.5563000003
 - world_clock: 2162761.4129000003
 - world_clock: 2162557.1723
 - world_clock: 2162265.9820999997
@@ -17980,6 +18095,10 @@ simulation_clock:
 - world_clock: 2162304.4730999996
 - world_clock: 2162675.0208
 - world_clock: 2162324.509
+- turn_state:
+    time: 2162874.9925
+    value: '{"through": 1080, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

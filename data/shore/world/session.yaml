@@ -11,6 +11,24 @@ anhes_answers_the_knot:
 - event_state:
     time: 203.1965
     value: complete
+anhes_front_peg:
+- object:
+    type: peg
+- description:
+    time: 2162612.0
+    value: 'An oak peg knocked into the ground on the rope''s line, 5 m straight back
+      from the front of Anhes''s round place: where the middle of its front is to
+      stand.'
+- position:
+    time: 2162612.0
+    x: 0.0
+    y: -9.97
+    z: 0.0
+- dimensions:
+    time: 2162612.0
+    x: 0.025
+    y: 0.025
+    z: 0.08
 anhes_has_answered_1023585:
 - object:
     type: event
@@ -5743,12 +5761,12 @@ player:
     thread: main
     type: chat
 - position:
-    time: 2162580.1696
-    x: 3.9
-    y: -8.8
+    time: 2162596.0
+    x: 0.6
+    y: -9.3
     z: 1.1
 - velocity:
-    time: 2162580.1696
+    time: 2162596.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -8054,6 +8072,20 @@ player_points_out_the_trousers:
     time: 348.793
     value: complete
 - involved_entity: settler
+player_sets_the_round_place_peg:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 2162606.0
+- event_state:
+    time: 2162606.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2162606.0
+    value: The player kneels and holds a peg upright on the line where the settler
+      points, and the settler knocks it in with the mallet.
 player_sits_in_the_ring:
 - object:
     type: event
@@ -8860,6 +8892,13 @@ settler:
     x: -0.4
     y: 0.9
 - speech:
+    duration: 6.2222
+    start_time: 2162597.0
+    text: The front of it belongs on the rope, so the whole thing goes straight back
+      by this much. Peg there, please, and I'll knock it in.
+    thread: main
+    type: chat
+- speech:
     duration: 12.0
     start_time: 2162217.176
     text: Only as far as one long row, every door to the sea, like guests lined up
@@ -8917,11 +8956,6 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
-- position:
-    time: 2162580.1696
-    x: 3.0
-    y: -9.4
-    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -8946,15 +8980,15 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
-- velocity:
-    time: 2162580.1696
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
     value: nonbinary
+- position:
+    time: 2162596.0
+    x: 0.0
+    y: -9.6
+    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -8971,6 +9005,11 @@ settler:
     type: chat
 - object:
     type: person
+- velocity:
+    time: 2162596.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -11209,8 +11248,16 @@ settler_check_in_127:
 - event:
     duration: 0.2172
     start_time: 2162556.9551000004
+- event_state:
+    time: 2162557.1723
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'At the round place the settler paces off how far it has to go back: 5
+      metres. The player sets a peg on the line straight behind the middle of the
+      house and the settler knocks it in. Anhes''s new place is marked.'
 - pending_resolution:
     answers: '["I go to the edge of the round place nearest the water and, heel to
       toe, pace back from there to the rope, counting the steps on my fingers. Then
@@ -11224,14 +11271,73 @@ settler_check_in_127:
 - description:
     time: 2162556.9551000004
     value: 'settler''s check-in 127: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2162556.9551000004
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     instead_of: 2162581.9551000004
     wake: true
     why: player_walks_along_with_the_pegs ended
+settler_check_in_128:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1913
+    start_time: 2162557.1723
+- event_state:
+    time: 2162557.3636
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'The settler goes on with the one thing they already mean to do: pace the
+      round place back to the rope and have its front marked there.'
+- pending_resolution:
+    answers: '["I walk round to the sea side of the round place, then come back from
+      there to the rope heel to toe, counting the steps on my fingers. I stop behind
+      the middle of the house and tap the ground under the rope with the mallet.\n\"The
+      front of it belongs here, on the rope, so the whole thing goes straight back.
+      One peg here, please, and I''ll knock it in.\"\nI kneel by the spot, mallet
+      ready."]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:57:00.995404+00:00'
+    time: 2162557.3636000003
+- description:
+    time: 2162557.1723
+    value: 'settler''s check-in 128: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    instead_of: 2162614.1723
+    wake: true
+    why: player_sets_the_round_place_peg ended
+settler_check_in_129:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1836
+    start_time: 2162561.8333
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I kneel by the rope behind the middle of Anhes''s round place and
+      tap the ground right under it with the mallet.\n\"Right here! This is where
+      the front of Anhes''s goes, so the whole thing moves straight back. Hold the
+      peg upright, and mind your fingers.\"\nI wait for the peg, mallet raised, then
+      knock it in with three careful taps.\ncontinue: settler"]'
+    is_checkpoint: false
+    saved_at: '2027-01-01T00:57:18.581827+00:00'
+    time: 2162562.0169
+- description:
+    time: 2162557.3636000003
+    value: 'settler''s check-in 129: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2162557.3636000003
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_13:
 - check_in_attention:
     chose: true
@@ -15682,6 +15788,21 @@ settler_opens_the_players_doors:
       back at the player over their shoulder and swings the two leaves inward, wide
       open, at once. Then they step aside, clear of the doorway, and bow with one
       arm held out toward the room.
+settler_paces_back_to_the_rope:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2162583.0
+- event_state:
+    time: 2162583.0
+    value: complete
+- involved_entity: anhes_place
+- description:
+    time: 2162583.0
+    value: The settler goes to the edge of the round place nearest the water and paces
+      back from there to the rope, heel to toe, counting on their fingers, then points
+      with the mallet at the rope straight behind the middle of the house.
 settler_pats_their_corner_post:
 - object:
     type: event
@@ -16976,10 +17097,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2162557.1723
-    value: '{"through": 1022, "queue": [{"timestamp": "2162561.8333", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
+    time: 2162562.0169
+    value: '{"through": 1028, "queue": [{"timestamp": "2162603.2222", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -17004,12 +17125,14 @@ simulation_clock:
 - world_clock: 2162370.0143999998
 - world_clock: 2162302.2874
 - world_clock: 2162326.6667
+- world_clock: 2162562.0169
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
 - world_clock: 2162547.0569
 - world_clock: 2162467.1695999997
+- world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823

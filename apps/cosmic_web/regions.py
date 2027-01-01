@@ -7,7 +7,7 @@ random from the World Viewer's seven. The same SEED always gives the same sky. L
 
 Components
 ----------
-- how: How is the colour of far-off light drawn?
+- how: How does far-off light get its colour?
 - how_parent: story_sim_light_color_palette_regions
 """
 import json

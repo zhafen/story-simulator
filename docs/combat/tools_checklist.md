@@ -9,7 +9,7 @@ and does the tool do what the rule says? The user signs off on each section befo
 |---|---|---|---|
 | 1. A fighter | `spend_energy`, `plan_action` | below | |
 | 2. Time | `plan_action` | New: constant power, 1500 W at most, in place of the even push. No tool says what a swing has built up partway | |
-| 3. Attacks | `plan_action` strike, throw | New: paid wholly from the store, no windup, so mass and reach set the energy. Bare reach still differs for punch and kick | |
+| 3. Attacks | `plan_action` strike, throw | New: at the spend rate, the refill counting, no windup; so mass and reach set the energy. Bare reach still differs for punch and kick | |
 | 4. Damage | `resolve_collision` | Knockback is worked out but not written. Rawhide needs a `material` row of its own | |
 | 5. Contests | `settle_contest`, `plan_action` limb | Grabbing a swinging limb needs what the swing has built up (section 2) | |
 | 6. Movement | `walk`, `plan_action` step | New: constant power, which speeds up along the way; rows are straight lines at one speed. A step or dodge isn't written by any tool | |

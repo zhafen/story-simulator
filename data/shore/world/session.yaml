@@ -416,6 +416,22 @@ anhes_check_in_1:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_2:
+- event:
+    duration: 9.0
+    start_time: 2267084.5
+- object:
+    type: event
+- description:
+    time: 2267085.5
+    value: 'anhes''s check-in 2: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2267085.5
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_front_peg:
 - object:
     type: peg
@@ -2980,6 +2996,14 @@ dolris:
       does, and it's a very fine coat.
     thread: main
     type: chat
+- speech:
+    duration: 10.4444
+    start_time: 2267090.0
+    text: 'Onion soup, World Soul, and plenty for everyone. Onions, water, old bread:
+      almost nothing, until somebody gives them an hour. And I want that duck, Montague.
+      I''ve never had any.'
+    thread: main
+    type: chat
 - gender:
     pronouns: she/her
     time: 2266886.56
@@ -3510,6 +3534,41 @@ dolris_check_in_1:
 - check_in_attention:
     arrival: true
     wake: true
+dolris_check_in_2:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 1.0
+    start_time: 2267084.5
+- event_state:
+    time: 2267085.5
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Dolris makes a pot of onion soup, serves the World Soul first and says
+      she wants to try the duck.
+- pending_resolution:
+    answers: '["I wait until Montague has finished about the coat, then cup both empty
+      hands on the oak in front of me. When I open them there is a wide copper pot
+      between them, steaming, with a ladle in it: onion soup, brown and sweet, with
+      toasted bread and melted cheese on top. I stand, lean over, fill the clay bowl
+      in the ring of shavings first, and set the ladle back with its handle toward
+      the others.\n\n\"Onion soup, World Soul, and plenty for everyone. Onions, water,
+      old bread: almost nothing, until somebody gives them an hour. And I want that
+      duck, Montague. I''ve never had any.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:57:05.710028+00:00'
+    time: 2267085.5
+- description:
+    time: 2267084.5
+    value: 'dolris''s check-in 2: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
 dolris_door:
 - parent: dolris_home
 - texture:
@@ -3640,6 +3699,23 @@ dolris_line_peg:
     x: 0.025
     y: 0.025
     z: 0.08
+dolris_makes_onion_soup:
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 2267087.5
+- event_state:
+    time: 2267087.5
+    value: complete
+- involved_entity: player settler anhes owzek instes world_soul
+- description:
+    time: 2267087.5
+    value: 'Dolris cups both empty hands on the oak in front of her. When she opens
+      them there is a wide copper pot between them, steaming, with a ladle in it:
+      onion soup, brown and sweet, with toasted bread and melted cheese on top. She
+      stands, leans over, fills the clay bowl in the ring of shavings first, and sets
+      the ladle back with its handle toward the others.'
 dolris_post_1:
 - parent: dolris_home
 - texture:
@@ -6097,6 +6173,22 @@ instes_check_in_1:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_2:
+- event:
+    duration: 17.0
+    start_time: 2267084.5
+- object:
+    type: event
+- description:
+    time: 2267085.5
+    value: 'instes''s check-in 2: instes takes in the surroundings and may act.'
+- event_state:
+    time: 2267085.5
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_doorway:
 - object:
     type: shrine
@@ -7106,6 +7198,24 @@ off_to_pick_things_up:
       and Instes's houses toward the sea side, the mallet on their shoulder, beckoning
       the player along. The player goes with them, to where the jug, the shoes and
       the sacks still lie on the bare ground at the old place of Anhes's ring.
+onion_soup:
+- object:
+    type: food
+- description:
+    time: 2267088.5
+    value: A wide copper pot of onion soup with a ladle in it, brown and sweet, steaming,
+      with toasted bread and melted cheese on top. Made by Dolris at the dinner; plenty
+      for everyone.
+- position:
+    time: 2267088.5
+    x: 36.8
+    y: -12.75
+    z: 0.83
+- dimensions:
+    time: 2267088.5
+    x: 0.35
+    y: 0.35
+    z: 0.2
 owzek:
 - description:
     time: 2266885.06
@@ -7581,6 +7691,22 @@ owzek_check_in_1:
 - description:
     time: 2266960.5
     value: 'owzek''s check-in 1: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_2:
+- event:
+    duration: 25.0
+    start_time: 2267084.5
+- object:
+    type: event
+- description:
+    time: 2267085.5
+    value: 'owzek''s check-in 2: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 2267085.5
+    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -9822,6 +9948,9 @@ player_check_in_124:
 - event:
     duration: 0.1705
     start_time: 2267081.0556
+- event_state:
+    time: 2267081.2261
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -9829,16 +9958,38 @@ player_check_in_124:
     time: 2267081.2261
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2267081.2111
     value: 'player''s check-in 124: player takes in the surroundings and may act.'
-- event_state:
-    time: 2267081.2111
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: world_soul said something
+    woken_by_speech: true
+player_check_in_125:
+- event:
+    duration: 0.1705
+    start_time: 2267085.5556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:57:26.218660+00:00'
+    time: 2267085.7261
+- object:
+    type: event
+- description:
+    time: 2267085.5
+    value: 'player''s check-in 125: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267085.5
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_13:
 - event:
@@ -14098,16 +14249,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -14136,13 +14287,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -14150,6 +14294,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -25801,9 +25952,19 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2267085.7261
+    value: '{"through": 1531, "queue": [{"timestamp": "2267100.4444", "tag": "speech.chat.dolris",
+      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
+      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2266915.9929
 - world_clock: 2163571.2462
+- world_clock: 2266915.9929
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -25826,11 +25987,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2267012.9503
@@ -25855,14 +26016,15 @@ simulation_clock:
 - world_clock: 2163215.2343
 - world_clock: 2266980.7725
 - world_clock: 2162613.1808
-- world_clock: 2163904.9915
 - world_clock: 2267071.9455
+- world_clock: 2163904.9915
+- world_clock: 2267085.5
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
 - world_clock: 2267026.9949
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -25897,10 +26059,11 @@ simulation_clock:
 - world_clock: 2260801.3
 - world_clock: 2267050.5223999997
 - world_clock: 2260807.8046999997
+- world_clock: 2267085.7261
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
-- world_clock: 2266994.2626
 - world_clock: 2163892.4476
+- world_clock: 2266994.2626
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -25921,8 +26084,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267061.2606
@@ -25934,8 +26097,8 @@ simulation_clock:
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
 - world_clock: 2267034.7841999996
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2267081.2111
@@ -25975,6 +26138,7 @@ simulation_clock:
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2163834.6003
+- world_clock: 2267084.5
 - world_clock: 2266980.7666
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
@@ -25985,23 +26149,13 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266960.5
 - world_clock: 2266938.9439000003
+- world_clock: 2266960.5
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
-- turn_state:
-    time: 2267081.2261
-    value: '{"through": 1524, "queue": [{"timestamp": "2267085.5556", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -26374,8 +26528,16 @@ supper_is_talked_over:
 - event:
     duration: 0.5
     start_time: 2267087.0
+- event_state:
+    time: 2267087.5
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:56:46.993944+00:00'
+    time: 2267084.5
 - description:
     time: 2267071.5
     value: 'Peach Tea has sat down on the near bench and asked everybody what they
@@ -26389,9 +26551,9 @@ supper_is_talked_over:
       bread, cheese, ham, apples, walnuts, butter and honey, and water. Each answers
       for themselves, briefly, so that the others get a word in. A god who wants to
       make a dish can do so and say what it is.'
-- event_state:
-    time: 2267028.5
-    value: planned
+- outcome:
+    progress: complete
+    value: Heard.
 - involved_entity: anhes owzek dolris instes settler
 supper_tray:
 - object:

@@ -19212,10 +19212,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -20703,6 +20703,14 @@ settler:
     text: Hot. Perfect.
     thread: main
     type: chat
+- thought:
+    text: I want the house for the bodies on our street, where I can wave at it in
+      the mornings. I won't have anybody's first steps be lonely ones.
+    time: 2269204.3498
+- thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269198.0118
 - thought:
     text: Four offers on the table and every one of them kind. I want to hear what
       Peach Tea makes of it, so for once I shall hold my tongue.
@@ -29408,8 +29416,14 @@ settler_check_in_304:
 - event:
     duration: 0.1618
     start_time: 2269197.6889
+- event_state:
+    time: 2269197.8507
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague sits up and starts rolling back their velvet cuffs.
 - pending_resolution:
     answers: '["I sit bolt upright, drop the crumbs onto my plate, dust off my palms
       and start rolling back my velvet cuffs, one turn and then another, my eyes on
@@ -29420,8 +29434,64 @@ settler_check_in_304:
 - description:
     time: 2269186.1159
     value: 'settler''s check-in 304: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_305:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1611
+    start_time: 2269197.8507
 - event_state:
-    time: 2269186.1159
+    time: 2269198.0118
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: 'Montague carries on as they were: cuffs rolled back, waiting for the player
+      to read, eyes on the agenda.'
+- pending_resolution:
+    answers: '["I sit bolt upright, tip the crumbs onto my plate and dust off my palms.
+      I roll back my velvet cuffs, one turn each, and wait for the player to read,
+      my eyes on the agenda."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:35:33.307727+00:00'
+    time: 2269198.0118
+- description:
+    time: 2269197.8507
+    value: 'settler''s check-in 305: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_rolls_cuffs ended
+settler_check_in_306:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2054
+    start_time: 2269204.1444
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put my finger up, high this time. \"The house for the bodies, next.
+      And on our street, please, at one end of it, so the first thing anybody does
+      on their new feet is stroll past all of us. As for orderly: every door opens
+      onto a path, and nobody builds across anybody''s view of the sea.\" I draw one
+      long straight line along the oak with my fingertip and dab little houses down
+      the side of it."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:36:04.923695+00:00'
+    time: 2269204.3498
+- description:
+    time: 2269198.0118
+    value: 'settler''s check-in 306: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269198.0118
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -35013,6 +35083,21 @@ settler_rocks_back:
 - event_state:
     time: 11.2082
     value: complete
+settler_rolls_cuffs:
+- object:
+    type: event
+- event:
+    duration: 7.0
+    start_time: 2269198.4
+- event_state:
+    time: 2269198.4
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2269198.4
+    value: Montague sits bolt upright, drops the crumbs onto their plate, dusts off
+      their palms and starts rolling back their velvet cuffs, one turn and then another,
+      their eyes on the agenda in front of the player.
 settler_sags_against_the_wall:
 - object:
     type: event
@@ -36750,15 +36835,13 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269197.8507
-    value: '{"through": 2221, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
+    time: 2269204.3498
+    value: '{"through": 2227, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -36845,6 +36928,7 @@ simulation_clock:
 - world_clock: 2268742.2
 - world_clock: 2268528.0270000002
 - world_clock: 2267012.9503
+- world_clock: 2269204.3498
 - world_clock: 2162445.5001000003
 - world_clock: 2266693.8795
 - world_clock: 2162710.0304
@@ -36996,6 +37080,7 @@ simulation_clock:
 - world_clock: 2268881.3000000003
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
+- world_clock: 2269198.0118
 - world_clock: 2268382.9312
 - world_clock: 2267969.5034
 - world_clock: 2162212.3149

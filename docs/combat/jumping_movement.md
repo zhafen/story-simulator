@@ -267,3 +267,6 @@ code still use the hops.
   assumed), nor a kick's moving mass (3.5 kg assumed). 0.5 to 0.7 m of travel puts the
   Olympic straight at 1480 to 1050 W. Speeds are cubed, so strikers differ widely.
 - **At 1500 W:** bare strike 0.144 s, 216 J; cane 0.165 s, 247 J; 10 m sprint 1.82 s.
+- **No windup is added** (decided 2027-01-02): a strike's energy has to be saved up first,
+  which already takes the time. Paid wholly from the store, a 2.9 kg fist's 138 J takes
+  0.15 s to save at 900 W and 0.09 s to drive: 0.25 s, within the measured 0.22 to 0.36 s.

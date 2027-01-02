@@ -16158,6 +16158,9 @@ player_check_in_215:
 - event:
     duration: 0.2301
     start_time: 2269181.5333000002
+- event_state:
+    time: 2269181.7634
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -16165,12 +16168,12 @@ player_check_in_215:
     time: 2269181.7634
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269178.459
     value: 'player''s check-in 215: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269178.459
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -19209,10 +19212,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -20709,6 +20712,13 @@ settler:
       the bread. I want every one of them to get to keep that, and I am frightened
       of how many will have to stand in line for it.'
     time: 2269178.2259
+- thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269197.8507
+- thought:
+    text: I do hope the mirror gets its own line.
+    time: 2269186.1159
 - speech:
     duration: 10.0
     start_time: 2162334.9607
@@ -29363,6 +29373,60 @@ settler_check_in_302:
 - check_in_attention:
     wake: true
     why: settler_closes_hand ended
+settler_check_in_303:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1715
+    start_time: 2269185.9444
+- event_state:
+    time: 2269186.1159
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague clears the table round the ledger and watches Owzek's stylus.
+- pending_resolution:
+    answers: '["I move the empty plates and the bread board out of the way of the
+      ledger, sweep the crumbs off the oak into my palm, and watch Owzek''s stylus."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:34:37.927927+00:00'
+    time: 2269186.1159
+- description:
+    time: 2269181.7634
+    value: 'settler''s check-in 303: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_304:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1618
+    start_time: 2269197.6889
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I sit bolt upright, drop the crumbs onto my plate, dust off my palms
+      and start rolling back my velvet cuffs, one turn and then another, my eyes on
+      the agenda in front of the player."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:35:05.575278+00:00'
+    time: 2269197.8507
+- description:
+    time: 2269186.1159
+    value: 'settler''s check-in 304: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269186.1159
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_31:
 - check_in_attention:
     chose: true
@@ -31863,6 +31927,20 @@ settler_claps_without_a_sound:
     value: Inside the ring, head tipped back and hands clasped under their chin, the
       settler follows the shrines down with their eyes until each stands at its peg,
       then claps without a sound, fingertips only, and waits for Anhes's word.
+settler_clears_table:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2269186.3
+- event_state:
+    time: 2269186.3
+    value: complete
+- involved_entity: settler owzek
+- description:
+    time: 2269186.3
+    value: Montague moves the empty plates and the bread board out of the way of the
+      ledger, sweeps the crumbs off the oak into their palm, and watches Owzek's stylus.
 settler_closes_hand:
 - object:
     type: event
@@ -36672,13 +36750,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269181.7634
-    value: '{"through": 2215, "queue": [{"timestamp": "2269185.9444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269197.6889", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269204.1444", "tag": "speech.chat.player",
+    time: 2269197.8507
+    value: '{"through": 2221, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
@@ -36729,6 +36802,7 @@ simulation_clock:
 - world_clock: 2163635.1008000006
 - world_clock: 2267879.0
 - world_clock: 2162250.4182999996
+- world_clock: 2269197.8507
 - world_clock: 2268789.1688
 - world_clock: 2162831.7925
 - world_clock: 2162418.4001
@@ -36746,6 +36820,7 @@ simulation_clock:
 - world_clock: 2268880.3000000003
 - world_clock: 2163933.2594
 - world_clock: 2268590.4507000004
+- world_clock: 2269186.1159
 - world_clock: 2268070.5132
 - world_clock: 2268639.4504
 - world_clock: 2163355.2889

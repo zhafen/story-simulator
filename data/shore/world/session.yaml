@@ -195,6 +195,11 @@ anhes:
       me. I want that more than I expected to, and I want Peach Tea to have a thread
       to follow back as well.
     time: 2269258.3000000003
+- thought:
+    text: I gave all those boards gladly, and only now see that they had no beginning.
+      I hope Montague still comes and sits by the thread when there is nothing to
+      ask for.
+    time: 2269354.0
 - gender:
     pronouns: he/him
     time: 2266883.56
@@ -816,11 +821,24 @@ anhes_check_in_15:
     arrival: true
     wake: true
 anhes_check_in_16:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 34.0
     start_time: 2269320.0
 - object:
     type: event
+- pending_resolution:
+    answers: '["I let Instes finish, my eyes on the three acorns in front of Montague.
+      Then I pick one up, turn it between finger and thumb, and set it back beside
+      the other two.\n\n\"I liked being asked, Montague. But everything I gave you
+      came from nowhere, and nobody can follow a board back to nowhere. So let me
+      give differently. Enough oak for the first two houses, and then the tools that
+      make tools. After that I''d rather be called for company.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:03:32.776427+00:00'
+    time: 2269354.0
 - description:
     time: 2269320.0103999996
     value: 'anhes''s check-in 16: anhes takes in the surroundings and may act.'
@@ -7632,6 +7650,16 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 18.2222
+    start_time: 2269340.1
+    text: Here. Plant them inland, where they won't shade anybody. But an oak takes
+      longer than we have patience for, so until then, bring me what's broken. Split
+      boards, bent hinges, blunt saws, it all goes in a yard behind my house, and
+      nobody asks for new before they've looked there. My own walls are your offcuts,
+      Montague, and I've never had better.
+    thread: main
+    type: chat
+- speech:
     duration: 19.7778
     start_time: 2269076.0
     text: 'Let me have the place where bodies are built. I''d put it under one roof
@@ -7735,6 +7763,10 @@ instes:
       right the first time. I want that workshop, thick wall and all, and I want the
       houses able to grow.
     time: 2269238.3000000003
+- thought:
+    text: I've eaten so much oak and never thought about the tree either. I want to
+      see one standing, and I'd like to be useful in the long years before it is timber.
+    time: 2269336.0
 - gender:
     pronouns: she/her
     time: 2266888.06
@@ -8363,17 +8395,35 @@ instes_check_in_14:
     arrival: true
     wake: true
 instes_check_in_15:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 16.0
     start_time: 2269320.0
+- event_state:
+    time: 2269336.0
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Instes gives Montague three acorns, and offers a yard behind her house
+      for whatever is broken.
+- pending_resolution:
+    answers: '["I cup one hand on the oak by Montague''s plate and turn it over. Three
+      acorns roll out, and I push them across to Montague with one finger.\n\n\"Here.
+      Plant them inland, where they won''t shade anybody. But an oak takes longer
+      than we have patience for, so until then, bring me what''s broken. Split boards,
+      bent hinges, blunt saws, it all goes in a yard behind my house, and nobody asks
+      for new before they''ve looked there. My own walls are your offcuts, Montague,
+      and I''ve never had better.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:02:21.565843+00:00'
+    time: 2269336.0
 - description:
     time: 2269320.0103999996
     value: 'instes''s check-in 15: instes takes in the surroundings and may act.'
-- event_state:
-    time: 2269320.0103999996
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -9070,6 +9120,20 @@ instes_rafters:
 - mass:
     time: 1925822.8052
     value: 54.0
+instes_rolls_acorns:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2269336.1
+- event_state:
+    time: 2269336.1
+    value: complete
+- involved_entity: instes settler
+- description:
+    time: 2269336.1
+    value: Instes cups one hand on the oak by Montague's plate and turns it over.
+      Three acorns roll out, and she pushes them across to Montague with one finger.
 instes_roof:
 - parent: instes_home
 - object:
@@ -12384,6 +12448,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 7.5556
+    start_time: 2163851.0
+    text: Me too! Montague, remind me the timing for that? We need to pick up and
+      put away the remaining items on the ground before then.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     start_time: 2267860.0
     text: There is an agenda for tonight. Owzek, it was nice of you not to bring your
@@ -12425,13 +12496,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 7.5556
-    start_time: 2163851.0
-    text: Me too! Montague, remind me the timing for that? We need to pick up and
-      put away the remaining items on the ground before then.
-    thread: main
-    type: chat
-- speech:
     duration: 17.1111
     start_time: 2163326.0
     text: It's good to be back. Montague has already showed me the shore. It's really
@@ -12468,6 +12532,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 9.3333
+    start_time: 2163508.0
+    text: Montague, what do you think? I think everything seems to be in line now,
+      but I'd say that the spacing between the houses is maybe not quite what we want.
+      What do you think?
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     start_time: 2163832.0
     text: Thank you so much, Anhes. This is much better.
@@ -12478,14 +12550,6 @@ player:
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
       the shrines?
-    thread: main
-    type: chat
-- speech:
-    duration: 9.3333
-    start_time: 2163508.0
-    text: Montague, what do you think? I think everything seems to be in line now,
-      but I'd say that the spacing between the houses is maybe not quite what we want.
-      What do you think?
     thread: main
     type: chat
 - speech:
@@ -16843,6 +16907,9 @@ player_check_in_225:
 - event:
     duration: 0.1822
     start_time: 2269334.5222
+- event_state:
+    time: 2269334.7044
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -16850,12 +16917,12 @@ player_check_in_225:
     time: 2269334.7044
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269320.0103999996
     value: 'player''s check-in 225: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269320.0103999996
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -20801,13 +20868,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.8889
-    start_time: 2267878.5
-    text: Tomorrow! You've only just come home. Then I'm packing your food, and I
-      won't be argued with.
-    thread: main
-    type: chat
-- speech:
     duration: 4.2222
     start_time: 2269302.0
     text: A square! Oh, Dolris, yes. Nothing on it, ever, except a bench. And dancing.
@@ -20859,10 +20919,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
+    duration: 1.5556
+    start_time: 2267221.0
+    text: Then you'd better check again.
     thread: main
     type: chat
 - speech:
@@ -20873,16 +20932,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
-    thread: main
-    type: chat
-- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -20934,12 +20993,6 @@ settler:
     duration: 2.6667
     start_time: 2266873.0
     text: Well? Do I dare open the door to gods in this?
-    thread: main
-    type: chat
-- speech:
-    duration: 1.5556
-    start_time: 2267221.0
-    text: Then you'd better check again.
     thread: main
     type: chat
 - speech:
@@ -20999,6 +21052,26 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    start_time: 2267878.5
+    text: Tomorrow! You've only just come home. Then I'm packing your food, and I
+      won't be argued with.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
+    thread: main
+    type: chat
+- speech:
     duration: 23.1111
     start_time: 2163355.252
     text: 'It''s all pegged! Every front wall on one line, level with Owzek''s, and
@@ -21008,12 +21081,6 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -21121,18 +21188,18 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
-    thread: main
-    type: chat
-- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -21210,16 +21277,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -21261,6 +21328,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -21268,13 +21342,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -38035,14 +38102,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2269334.7044
-    value: '{"through": 2300, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -38299,6 +38358,7 @@ simulation_clock:
 - world_clock: 2269198.0118
 - world_clock: 2268382.9312
 - world_clock: 2267969.5034
+- world_clock: 2269354.0
 - world_clock: 2162212.3149
 - world_clock: 2269301.8830999997
 - world_clock: 2267883.5935
@@ -38402,6 +38462,7 @@ simulation_clock:
 - world_clock: 2268675.8933
 - world_clock: 2162549.1695999997
 - world_clock: 2267117.0921
+- world_clock: 2269336.0
 - world_clock: 2268408.5375
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
@@ -38517,6 +38578,16 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
+- turn_state:
+    time: 2269354.0
+    value: '{"through": 2305, "queue": [{"timestamp": "2269358.3222000003", "tag":
+      "speech.chat.instes", "source": "instes", "description": "{\"why\": \"instes
+      said something\", \"reaches\": [\"anhes\", \"dolris\", \"owzek\", \"player\",
+      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
+      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
+      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
+      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
+      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -39198,6 +39269,26 @@ thousand_pegs:
 - mass:
     time: 2116822.8052000003
     value: 16.0
+three_acorns:
+- object:
+    type: seed
+- description:
+    time: 2269336.1
+    value: Three acorns, which Instes turned out of her cupped hand for Montague to
+      plant, lying on the oak by Montague's plate.
+- position:
+    time: 2269336.1
+    x: 35.9
+    y: -12.13
+    z: 0.83
+- dimensions:
+    time: 2269336.1
+    x: 0.07
+    y: 0.05
+    z: 0.02
+- mass:
+    time: 2269336.1
+    value: 0.012
 three_shrines_slide_back:
 - object:
     type: event

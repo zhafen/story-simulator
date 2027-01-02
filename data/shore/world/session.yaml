@@ -8515,6 +8515,13 @@ player:
     type: chat
 - speech:
     duration: 5.1111
+    start_time: 2162199.052
+    text: So, Montague, this all looks really great so far, and I'm looking forward
+      to seeing the inside.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.1111
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
       to reach over there too.
@@ -8548,13 +8555,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 5.1111
-    start_time: 2162199.052
-    text: So, Montague, this all looks really great so far, and I'm looking forward
-      to seeing the inside.
-    thread: main
-    type: chat
-- speech:
     duration: 9.5556
     start_time: 2163271.0
     text: So, before I reach out, what time is it, anyways? Do we even have any idea?
@@ -8580,14 +8580,6 @@ player:
     text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
       Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
       your preference?
-    thread: main
-    type: chat
-- speech:
-    duration: 13.7778
-    start_time: 2267028.5
-    text: Great. Now, we haven't actually talked about the dinner part itself. Fortunately,
-      four out of six of us here are gods, and so we can just summon up what we think
-      would be good to eat. What is everybody interested in having?
     thread: main
     type: chat
 - speech:
@@ -9565,18 +9557,68 @@ player_check_in_115:
 - event:
     duration: 0.207
     start_time: 2266994.0556
+- event_state:
+    time: 2266994.2626
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:50:45.768211+00:00'
+    time: 2266994.2626
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2266994.2579
     value: 'player''s check-in 115: player takes in the surroundings and may act.'
-- event_state:
-    time: 2266994.2579
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+player_check_in_116:
+- event:
+    duration: 0.2233
+    start_time: 2266999.6111
+- event_state:
+    time: 2266999.8344
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:50:58.647568+00:00'
+    time: 2266999.8344
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2266994.2626
+    value: 'player''s check-in 116: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_117:
+- event:
+    duration: 0.2281
+    start_time: 2267012.7222
+- object:
+    type: event
+- description:
+    time: 2267012.9024
+    value: 'player''s check-in 117: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267012.9024
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 player_check_in_12:
 - event:
@@ -13839,16 +13881,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -13858,9 +13900,23 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2267022.8
+    text: They... well. They were very elegant hands once, Dolris. I like these better.
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2163481.8
     text: Bravo, Anhes! Bravissimo! Twenty days of hauling, and you do it in the air!
+    thread: main
+    type: chat
+- speech:
+    duration: 8.6667
+    start_time: 2162634.5
+    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
+      rope at Owzek's and carry it past you, and we pull it on from the peg at my
+      corner.
     thread: main
     type: chat
 - speech:
@@ -13870,14 +13926,6 @@ settler:
       peg!
     thread: main
     type: shout
-- speech:
-    duration: 8.6667
-    start_time: 2162634.5
-    text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
-      rope at Owzek's and carry it past you, and we pull it on from the peg at my
-      corner.
-    thread: main
-    type: chat
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -13965,6 +14013,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- position:
+    time: 2267031.5
+    x: 35.8
+    y: -11.7
+    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -13989,15 +14042,15 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
+- velocity:
+    time: 2267031.5
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
     value: nonbinary
-- position:
-    time: 2267010.0
-    x: 33.6
-    y: -12.2
-    z: 1.1
 - speech:
     duration: 3.3333
     start_time: 2162298.2471
@@ -14014,11 +14067,6 @@ settler:
     type: chat
 - object:
     type: person
-- velocity:
-    time: 2267010.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -18766,8 +18814,15 @@ settler_check_in_194:
 - event:
     duration: 0.2023
     start_time: 2266994.0556
+- event_state:
+    time: 2266994.2579
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler answers Dolris about their hands and sits down on the near
+      bench.
 - pending_resolution:
     answers: '["I look down at my palms, turn them over and back, and for once have
       to start twice.\n\"They... well. They were very elegant hands once, Dolris.
@@ -18780,13 +18835,38 @@ settler_check_in_194:
 - description:
     time: 2266987.5285
     value: 'settler''s check-in 194: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2266987.5285
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+settler_check_in_195:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1802
+    start_time: 2267012.7222
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put a hand flat on my waistcoat and bow to Owzek as far as the table
+      lets me, then slide a big walnut across to the place in front of them.\n\"Here,
+      give the arm this to hold. And I opened and shut your door three times just
+      for the click.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:51:15.855246+00:00'
+    time: 2267012.9024
+- description:
+    time: 2266999.8344
+    value: 'settler''s check-in 195: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2266999.8344
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 settler_check_in_2:
 - event:
@@ -23063,6 +23143,22 @@ settler_looks_along_the_roofs:
 - event_state:
     time: 2122477.2703
     value: complete
+settler_looks_at_their_hands:
+- object:
+    type: event
+- event:
+    duration: 10.0
+    start_time: 2267022.0
+- event_state:
+    time: 2267022.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes
+- description:
+    time: 2267022.0
+    value: The settler looks down at their palms, turns them over and back, and for
+      once has to start twice. Then they sweep their tails out behind them and sit
+      down on the near bench beside the player, back straight, hands on the edge of
+      the table.
 settler_looks_back_at_the_row:
 - object:
     type: event
@@ -25183,25 +25279,23 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2266994.2579
-    value: '{"through": 1475, "queue": [{"timestamp": "2266999.6111", "tag": "speech.chat.settler",
+    time: 2267012.9024
+    value: '{"through": 1483, "queue": [{"timestamp": "2267021.4444", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2267012.7222", "tag": "speech.chat.owzek", "source": "owzek", "description":
-      "{\"why\": \"owzek said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"player\", \"settler\"]}"}, {"timestamp": "2267021.4444", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2267042.2778", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
-      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
-      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
-      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
-      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+      "2267026.8", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}, {"timestamp": "2267042.2778", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
+      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
+      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
+      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
+      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
+      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -25223,11 +25317,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2162445.5001000003
@@ -25253,8 +25347,8 @@ simulation_clock:
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -25289,6 +25383,7 @@ simulation_clock:
 - world_clock: 2260807.8046999997
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
+- world_clock: 2266994.2626
 - world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
@@ -25302,14 +25397,15 @@ simulation_clock:
 - world_clock: 2163895.5233
 - world_clock: 2162621.3674
 - world_clock: 2162467.1695999997
+- world_clock: 2266999.8344
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -25319,8 +25415,8 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -25348,6 +25444,7 @@ simulation_clock:
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
 - world_clock: 2266938.9108
+- world_clock: 2267012.9024
 - world_clock: 2163693.0855
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
@@ -25367,8 +25464,8 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
@@ -25741,21 +25838,10 @@ supper_appears_again:
 supper_is_talked_over:
 - object:
     type: event
-- event:
-    duration: 0.5
-    start_time: 2267043.0
 - event_state:
     time: 2267028.5
     value: planned
 - involved_entity: anhes owzek dolris instes settler
-- description:
-    time: 2267028.5
-    value: 'Peach Tea has sat down on the near bench and asked everybody what they
-      would like to eat, since the gods can simply make it appear. On the table already:
-      two warm dark loaves, and a tray with rye bread, cheese, ham, apples, walnuts,
-      butter and honey, and water. Each answers for themselves, briefly, so that the
-      others get a word in. A god who wants to make a dish can do so and say what
-      it is.'
 supper_tray:
 - object:
     type: food

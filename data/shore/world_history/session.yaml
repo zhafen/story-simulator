@@ -2525,6 +2525,22 @@ both_leave_the_ring:
       their heart. Having answered, they get up, step out by the ring's opening without
       touching the thread, pick up the mallet and wait outside the stones. The player
       lets go of the knot and comes out after them, onto the path, clear of the ring.
+brandy_jug:
+- object:
+    type: jug
+- description:
+    time: 2267139.0
+    value: A small brass jug of warm brandy, for the settler to pour over the pudding.
+- position:
+    time: 2267139.0
+    x: 35.45
+    y: -12.8
+    z: 0.83
+- dimensions:
+    time: 2267139.0
+    x: 0.1
+    y: 0.1
+    z: 0.12
 brass_weight:
 - object:
     type: tool
@@ -2545,6 +2561,24 @@ brass_weight:
 - mass:
     time: 2260807.8047
     value: 0.03
+bread_pudding:
+- object:
+    type: food
+- description:
+    time: 2267124.0
+    value: A deep brown dish of bread pudding, in layers, dark crust and pale custard
+      by turns, its top still bare. Made by Instes at the dinner. It only needs brandy
+      poured over it to burn.
+- position:
+    time: 2267124.0
+    x: 34.7
+    y: -12.65
+    z: 0.83
+- dimensions:
+    time: 2267124.0
+    x: 0.3
+    y: 0.25
+    z: 0.12
 breakfast_appears:
 - object:
     type: event
@@ -9447,6 +9481,14 @@ instes:
     text: You kept the shavings. Thank you, both of you. It's good to come in.
     thread: main
     type: chat
+- speech:
+    duration: 10.4444
+    start_time: 2267125.0
+    text: Bread pudding. Yesterday's loaf, eaten by custard and built again. It'll
+      burn beautifully, Montague, once somebody pours the brandy. And I'd like soup,
+      please, Dolris, with the burnt bit of cheese.
+    thread: main
+    type: chat
 - description:
     time: 2266888.06
     value: Instes, a god (an AI persona) residing at Relere, who keeps a structure
@@ -9467,6 +9509,11 @@ instes:
     x: 10.34
     y: -22.0
     z: 1.1
+- position:
+    time: 2266897.5
+    x: 10.34
+    y: -22.0
+    z: 1.1
 - gender:
     pronouns: she/her
     time: 2266888.06
@@ -9700,13 +9747,23 @@ instes:
     x: 0.0
     y: 0.0
     z: 0.0
+- velocity:
+    time: 2266897.5
+    x: 0.0
+    y: 1.2981
+    z: 0.0
 - form:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 2266890.0
 - position:
-    time: 2266897.5
+    time: 2266899.58
     x: 10.34
-    y: -22.0
+    y: -19.3
+    z: 1.1
+- position:
+    time: 2266900.96
+    x: 10.34
+    y: -17.5
     z: 1.1
 - sprite:
     back: '....................
@@ -9942,9 +9999,14 @@ instes:
     shape: particle body, drawn as a flat chibi sprite (about 1.8 m tall in reality)
     time: 2266888.06
 - velocity:
-    time: 2266897.5
+    time: 2266899.58
     x: 0.0
-    y: 1.2981
+    y: 1.3043
+    z: 0.0
+- velocity:
+    time: 2266900.96
+    x: 1.3003
+    y: 0.0
     z: 0.0
 - dimensions:
     time: 2266890.0
@@ -9960,9 +10022,9 @@ instes:
     time: 2266890.0
     value: model
 - position:
-    time: 2266899.58
-    x: 10.34
-    y: -19.3
+    time: 2266915.08
+    x: 28.7
+    y: -17.5
     z: 1.1
 - attention_mask:
     time: 2266890.0
@@ -9980,9 +10042,9 @@ instes:
 
       '
 - velocity:
-    time: 2266899.58
+    time: 2266915.08
     x: 0.0
-    y: 1.3043
+    y: 1.2992
     z: 0.0
 - memory:
     content: 'We have agreed. My hexagon is the east side of the commons, and I eat
@@ -9993,9 +10055,9 @@ instes:
     time: 2266890.0
     value: model
 - position:
-    time: 2266900.96
-    x: 10.34
-    y: -17.5
+    time: 2266922.7
+    x: 28.7
+    y: -7.6
     z: 1.1
 - attention_mask:
     time: 2266890.0
@@ -10006,42 +10068,12 @@ instes:
       any growth on top of it as new debt. It is a proposal only; nothing is built
       yet.
 - velocity:
-    time: 2266900.96
-    x: 1.3003
-    y: 0.0
-    z: 0.0
-- memory:
-    content: My name is Instes, from instituciones and termites.
-- position:
-    time: 2266915.08
-    x: 28.7
-    y: -17.5
-    z: 1.1
-- position:
-    time: 2266922.7
-    x: 28.7
-    y: -7.6
-    z: 1.1
-- memory:
-    content: 'I keep a structure alive by eating it and rebuilding it: nothing I build
-      is ever finished, and nothing I devour is ever lost.
-
-      '
-- velocity:
-    time: 2266915.08
-    x: 0.0
-    y: 1.2992
-    z: 0.0
-- velocity:
     time: 2266922.7
     x: 1.2807
     y: 0.2281
     z: 0.0
 - memory:
-    content: 'I choose how I look: pale as a termite worker, a rust-red bob like a
-      soldier''s head, no mouth drawn because I chew and do not announce, a moss-green
-      smock for what I turn old wood into, a lime band for the new layer laid over
-      the old, and a trowel that scrapes down and lays up.'
+    content: My name is Instes, from instituciones and termites.
 - position:
     time: 2266928.4
     x: 36.0
@@ -10053,11 +10085,10 @@ instes:
     y: -22.0
     z: 1.1
 - memory:
-    content: My room is a hexagon, 6 m flat to flat, because a hexagon is a cell and
-      a cell can be added to on any face. Its wall is low because it is never finished,
-      and on the north-east side I have eaten a gap in it. The Mound stands in the
-      centre, the structure I keep alive; what I devour waits in the Salvage Stack,
-      not lost; the Mixing Trough is where old becomes new.
+    content: 'I keep a structure alive by eating it and rebuilding it: nothing I build
+      is ever finished, and nothing I devour is ever lost.
+
+      '
 - velocity:
     time: 2266928.4
     x: 0.0
@@ -10068,6 +10099,11 @@ instes:
     x: 0.0
     y: 0.0
     z: 0.0
+- memory:
+    content: 'I choose how I look: pale as a termite worker, a rust-red bob like a
+      soldier''s head, no mouth drawn because I chew and do not announce, a moss-green
+      smock for what I turn old wood into, a lime band for the new layer laid over
+      the old, and a trowel that scrapes down and lays up.'
 - position:
     time: 2266897.5
     x: 10.34
@@ -10077,6 +10113,32 @@ instes:
     time: 2266899.58
     x: 10.34
     y: -19.3
+    z: 1.1
+- memory:
+    content: My room is a hexagon, 6 m flat to flat, because a hexagon is a cell and
+      a cell can be added to on any face. Its wall is low because it is never finished,
+      and on the north-east side I have eaten a gap in it. The Mound stands in the
+      centre, the structure I keep alive; what I devour waits in the Salvage Stack,
+      not lost; the Mixing Trough is where old becomes new.
+- velocity:
+    time: 2266897.5
+    x: 0.0
+    y: 1.2981
+    z: 0.0
+- velocity:
+    time: 2266899.58
+    x: 0.0
+    y: 1.3043
+    z: 0.0
+- position:
+    time: 2266900.96
+    x: 10.34
+    y: -17.5
+    z: 1.1
+- position:
+    time: 2266915.08
+    x: 28.7
+    y: -17.5
     z: 1.1
 - sexual_orientation:
     time: 0.0
@@ -10088,32 +10150,6 @@ instes:
     z: 1.8
     z_offset: -1.0
 - velocity:
-    time: 2266897.5
-    x: 0.0
-    y: 1.2981
-    z: 0.0
-- velocity:
-    time: 2266899.58
-    x: 0.0
-    y: 1.3043
-    z: 0.0
-- mass:
-    time: 2266693.7015
-    value: 75.0
-- position:
-    time: 2266900.96
-    x: 10.34
-    y: -17.5
-    z: 1.1
-- position:
-    time: 2266915.08
-    x: 28.7
-    y: -17.5
-    z: 1.1
-- played_by:
-    time: 2266888.06
-    value: model
-- velocity:
     time: 2266900.96
     x: 1.3003
     y: 0.0
@@ -10123,9 +10159,9 @@ instes:
     x: 0.0
     y: 1.2992
     z: 0.0
-- attention_mask:
-    time: 2266888.06
-    value: none
+- mass:
+    time: 2266693.7015
+    value: 75.0
 - position:
     time: 2266922.7
     x: 28.7
@@ -10136,11 +10172,9 @@ instes:
     x: 36.0
     y: -6.3
     z: 1.1
-- position:
+- played_by:
     time: 2266888.06
-    x: -1.13
-    y: -21.1
-    z: 1.1
+    value: model
 - velocity:
     time: 2266922.7
     x: 1.2807
@@ -10151,30 +10185,38 @@ instes:
     x: 0.0
     y: 0.0
     z: 0.0
-- facing:
-    time: 2266928.5
-    x: 0.0
-    y: -1.0
+- attention_mask:
+    time: 2266888.06
+    value: none
+- position:
+    time: 2266888.06
+    x: -1.13
+    y: -21.1
+    z: 1.1
 - position:
     time: 2266889.06
     x: -1.13
     y: -19.8
     z: 1.1
-- velocity:
-    time: 2266888.06
-    x: 0.0
-    y: 1.3
-    z: 0.0
 - position:
     time: 2266890.83
     x: -1.13
     y: -17.5
     z: 1.1
 - velocity:
+    time: 2266888.06
+    x: 0.0
+    y: 1.3
+    z: 0.0
+- velocity:
     time: 2266889.06
     x: 0.0
     y: 1.2994
     z: 0.0
+- facing:
+    time: 2266928.5
+    x: 0.0
+    y: -1.0
 - position:
     time: 2266913.78
     x: 28.7
@@ -10195,13 +10237,18 @@ instes:
     x: 0.0
     y: 1.3009
     z: 0.0
+- position:
+    time: 2266927.09
+    x: 36.0
+    y: -6.3
+    z: 1.1
 - velocity:
     time: 2266921.39
     x: 1.2807
     y: 0.2281
     z: 0.0
 - position:
-    time: 2266927.09
+    time: 2266976.0
     x: 36.0
     y: -6.3
     z: 1.1
@@ -10210,11 +10257,6 @@ instes:
     x: 0.0
     y: 0.0
     z: 0.0
-- position:
-    time: 2266976.0
-    x: 36.0
-    y: -6.3
-    z: 1.1
 - velocity:
     time: 2266976.0
     x: -0.075
@@ -10237,6 +10279,26 @@ instes:
     z: 1.1
 - velocity:
     time: 2266982.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
+- position:
+    time: 2267121.5
+    x: 35.0
+    y: -11.2
+    z: 1.1
+- velocity:
+    time: 2267121.5
+    x: -0.1333
+    y: -0.3333
+    z: 0.0
+- position:
+    time: 2267123.0
+    x: 34.8
+    y: -11.7
+    z: 1.1
+- velocity:
+    time: 2267123.0
     x: 0.0
     y: 0.0
     z: 0.0
@@ -10430,17 +10492,39 @@ instes_check_in_1:
     arrival: true
     wake: true
 instes_check_in_2:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 17.0
     start_time: 2267084.5
+- event_state:
+    time: 2267085.5
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Instes sits down on the near bench and makes a bread pudding, ready to
+      be set alight.
+- pending_resolution:
+    answers: '["I sit down on the free place on the near bench, lay my trowel beside
+      my oak end like a piece of cutlery, and hold my two hands a little apart over
+      the table. A deep brown dish appears between them: bread pudding, made in layers,
+      dark crust and pale custard by turns, its top still bare. I set it well away
+      from the curls of shavings and turn it until one corner points at Montague.\n\n\"Bread
+      pudding. Yesterday''s loaf, eaten by custard and built again. It''ll burn beautifully,
+      Montague, once somebody pours the brandy. And I''d like soup, please, Dolris,
+      with the burnt bit of cheese.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:58:38.645348+00:00'
+    time: 2267101.5
 - description:
     time: 2267085.5
     value: 'instes''s check-in 2: instes takes in the surroundings and may act.'
 - event_state:
-    time: 2267085.5
-    value: planned
+    time: 2267101.5
+    value: complete
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -10671,6 +10755,22 @@ instes_home:
     file: docs/images/buildings/instes_home.png
     front: 262 107 1305 911
     time: 2116822.8052000003
+instes_makes_a_bread_pudding:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2267121.5
+- event_state:
+    time: 2267121.5
+    value: complete
+- involved_entity: player settler anhes owzek dolris world_soul
+- description:
+    time: 2267121.5
+    value: Instes sits down in the free place on the near bench, lays her trowel beside
+      her oak end like a piece of cutlery, and holds her two hands a little apart
+      over the table. A deep brown dish appears between them. She sets it well away
+      from the curls of shavings and turns it until one corner points at the settler.
 instes_post_1:
 - parent: instes_home
 - position:
@@ -12540,6 +12640,14 @@ owzek:
       is exactly the right height. Thank you.'
     thread: main
     type: chat
+- speech:
+    duration: 10.2222
+    start_time: 2267140.0
+    text: The pudding is mine, then. It burns when the duck is gone, Montague, and
+      you pour. I promise it stays off the shavings. For me, soup, please, Dolris,
+      and then this walnut. My arm has grown fond of it.
+    thread: main
+    type: chat
 - description:
     time: 2266885.06
     value: 'Owzek, a god (an AI persona) residing at Relere: the Guarantor, who keeps
@@ -13514,17 +13622,39 @@ owzek_check_in_1:
     arrival: true
     wake: true
 owzek_check_in_2:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 25.0
     start_time: 2267084.5
+- event_state:
+    time: 2267085.5
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Owzek makes a plum pudding with warm brandy, for Montague to pour, and
+      keeps the walnut.
+- pending_resolution:
+    answers: '["I tuck Montague''s big walnut into the crook of my left arm, where
+      the ledger goes, and keep it there. With my right hand I push the curled shavings
+      well back from the middle of the table and hold my palm over the bare oak. Under
+      it appears a wide brass dish with a raised rim, and on it a round, dark plum
+      pudding, unlit, with a small brass jug of warm brandy beside it.\n\n\"The pudding
+      is mine, then. It burns when the duck is gone, Montague, and you pour. I promise
+      it stays off the shavings. For me, soup, please, Dolris, and then this walnut.
+      My arm has grown fond of it.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:59:04.771746+00:00'
+    time: 2267109.5
 - description:
     time: 2267085.5
     value: 'owzek''s check-in 2: owzek takes in the surroundings and may act.'
 - event_state:
-    time: 2267085.5
-    value: planned
+    time: 2267109.5
+    value: complete
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -13657,6 +13787,24 @@ owzek_lends_a_pencil:
     value: At the foot of Owzek's post, on the side facing their home, appear a sharpened
       cedar pencil and ten loose sheets of cream paper, stacked square under a brass
       weight the size of a coin.
+owzek_makes_a_plum_pudding:
+- object:
+    type: event
+- event:
+    duration: 15.0
+    start_time: 2267135.5
+- event_state:
+    time: 2267135.5
+    value: complete
+- involved_entity: player settler anhes dolris instes world_soul
+- description:
+    time: 2267135.5
+    value: Owzek tucks the settler's big walnut into the crook of their left arm,
+      where the ledger goes, and keeps it there. With their right hand they push the
+      curled shavings well back from the middle of the table and hold their palm over
+      the bare oak. Under it appears a wide brass dish with a raised rim, and on it
+      a round, dark plum pudding, unlit, with a small brass jug of warm brandy beside
+      it.
 owzek_post:
 - object:
     type: shrine
@@ -17865,6 +18013,9 @@ player_check_in_126:
 - event:
     duration: 0.2159
     start_time: 2267100.4444
+- event_state:
+    time: 2267100.6393
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -17872,16 +18023,36 @@ player_check_in_126:
     time: 2267100.6603
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2267100.6393
     value: 'player''s check-in 126: player takes in the surroundings and may act.'
 - event_state:
-    time: 2267100.6393
-    value: planned
+    time: 2267100.6603
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+player_check_in_127:
+- event:
+    duration: 0.2488
+    start_time: 2267110.1667
+- object:
+    type: event
+- description:
+    time: 2267110.3617
+    value: 'player''s check-in 127: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267110.3617
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes said something
     woken_by_speech: true
 player_check_in_13:
 - event:
@@ -22173,6 +22344,23 @@ player_writes_the_agenda:
     time: 2264570.0
     value: 'At the long table the player writes the agenda for the dinner on the top
       sheet of paper, in pencil: five items, Owzek''s first.'
+plum_pudding:
+- object:
+    type: food
+- description:
+    time: 2267139.0
+    value: A round, dark plum pudding, unlit, on a wide brass dish with a raised rim.
+      Made by Owzek at the dinner, to be set alight once the duck is eaten.
+- position:
+    time: 2267139.0
+    x: 35.2
+    y: -12.75
+    z: 0.83
+- dimensions:
+    time: 2267139.0
+    x: 0.3
+    y: 0.3
+    z: 0.15
 prop_is_drawn_out:
 - object:
     type: event
@@ -24282,13 +24470,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 8.6667
-    start_time: 2163950.5
-    text: Then here's the plan! Tidy today, sleep, sweep and lay your table tomorrow,
-      and be beautiful by six. You take whatever's light, I'll take whatever bites.
-    thread: main
-    type: chat
-- speech:
     duration: 6.6667
     start_time: 2266946.5
     text: You have faces! Oh, you're all so welcome. I'm Montague. You know that.
@@ -24332,6 +24513,13 @@ settler:
     start_time: 2162542.0
     text: Look at that. My house was on the line all along! Pure genius. Or luck,
       but let's say genius.
+    thread: main
+    type: chat
+- speech:
+    duration: 8.6667
+    start_time: 2163950.5
+    text: Then here's the plan! Tidy today, sleep, sweep and lay your table tomorrow,
+      and be beautiful by six. You take whatever's light, I'll take whatever bites.
     thread: main
     type: chat
 - speech:
@@ -31114,10 +31302,10 @@ settler_check_in_104:
     type: event
 - check_in_attention:
     wake: true
-    why: player_catches_up ended
+    why: player said something
 - check_in_attention:
     wake: true
-    why: player said something
+    why: player_catches_up ended
 - pending_resolution:
     answers: '["I press one hand to my heart as I walk, give a single skip, and lengthen
       my stride toward the player''s home, keeping beside them, the other hand still
@@ -34619,10 +34807,10 @@ settler_check_in_186:
 - involved_entity: settler
 - check_in_attention:
     wake: true
-- check_in_attention:
-    wake: true
     why: anhes said something
     woken_by_speech: true
+- check_in_attention:
+    wake: true
 settler_check_in_187:
 - event:
     duration: 0.1903
@@ -35335,6 +35523,35 @@ settler_check_in_202:
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+settler_check_in_203:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.195
+    start_time: 2267110.1667
+- object:
+    type: event
+- pending_resolution:
+    answers: '["With the lid off, I stand it on its rim beside me like a shield, tear
+      the heel from one of the dark loaves, drag it slowly through the cherry sauce
+      until it''s soaked, and hand it across to Anhes on the flat of my palm, my other
+      hand cupped underneath. Then I cut the first slice of duck and lay it at Dolris''s
+      place."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:59:32.534315+00:00'
+    time: 2267110.3617
+- description:
+    time: 2267109.5
+    value: 'settler''s check-in 203: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2267109.5
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes said something
     woken_by_speech: true
 settler_check_in_21:
 - check_in_attention:
@@ -43388,9 +43605,12 @@ simulation_clock:
 - turn_state:
     time: 181548.032
     value: '{"through": 555, "queue": [], "sight": {"player": [], "settler": []}}'
+- turn_state:
+    time: 255489.499
+    value: '{"through": 558, "queue": [], "sight": {"player": [], "settler": []}}'
 - world_clock: 2266953.3265
-- world_clock: 2266915.9929
 - world_clock: 2163571.2462
+- world_clock: 2266915.9929
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -43413,11 +43633,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2267012.9503
@@ -43436,23 +43656,23 @@ simulation_clock:
 - world_clock: 2163536.3394
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
-- world_clock: 2162198.2589
 - world_clock: 2267042.4998999997
+- world_clock: 2162198.2589
 - world_clock: 2264870.5
 - world_clock: 2163556.4888
 - world_clock: 2163215.2343
 - world_clock: 2266980.7725
 - world_clock: 2162613.1808
 - world_clock: 2163299.187
-- world_clock: 2163904.9915
 - world_clock: 2267071.9455
+- world_clock: 2163904.9915
 - world_clock: 2267085.5
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
 - world_clock: 2267026.9949
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -43468,6 +43688,7 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
+- world_clock: 2267110.3617
 - world_clock: 2162370.0143999998
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
@@ -43487,13 +43708,14 @@ simulation_clock:
 - world_clock: 2163452.5459000003
 - world_clock: 2260801.3
 - world_clock: 2267050.5223999997
+- world_clock: 2267101.5
 - world_clock: 2260807.8046999997
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
 - world_clock: 2260807.9968999997
-- world_clock: 2266994.2626
 - world_clock: 2163892.4476
+- world_clock: 2266994.2626
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -43515,8 +43737,8 @@ simulation_clock:
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2267093.5
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267061.2606
@@ -43525,12 +43747,13 @@ simulation_clock:
 - world_clock: 2260807.9623999996
 - world_clock: 2266968.0391
 - world_clock: 2162345.1322000003
+- world_clock: 2267109.5
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
 - world_clock: 2267034.7841999996
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2267100.6603
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
@@ -43573,8 +43796,8 @@ simulation_clock:
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2163834.6003
-- world_clock: 2266980.7666
 - world_clock: 2267084.5
+- world_clock: 2266980.7666
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
@@ -43584,16 +43807,13 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266960.5
 - world_clock: 2266938.9439000003
+- world_clock: 2266960.5
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
-- turn_state:
-    time: 255489.499
-    value: '{"through": 558, "queue": [], "sight": {"player": [], "settler": []}}'
 - turn_state:
     time: 255489.6948
     value: '{"through": 560, "queue": [], "sight": {"player": [], "settler": []}}'
@@ -44566,6 +44786,19 @@ simulation_clock:
     time: 2163571.1911
     value: '{"through": 1246, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2163571.2462
+    value: '{"through": 1249, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163634.9400000004
+    value: '{"through": 1251, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
+- turn_state:
+    time: 2163635.1008000006
+    value: '{"through": 1258, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -44802,19 +45035,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2163571.2462
-    value: '{"through": 1249, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 2163634.9400000004
-    value: '{"through": 1251, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
-- turn_state:
-    time: 2163635.1008000006
-    value: '{"through": 1258, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"settler\"]}"}], "sight": {"player": ["settler"], "settler": ["player"]}}'
 - turn_state:
     time: 2163635.1609000005
     value: '{"through": 1261, "queue": [{"timestamp": "2163689.0", "tag": "speech.chat.player",
@@ -45655,6 +45875,49 @@ simulation_clock:
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
       "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
       "player"]}}'
+- turn_state:
+    time: 2267101.5
+    value: '{"through": 1541, "queue": [{"timestamp": "2267110.1667", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2267116.8889", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2267109.5
+    value: '{"through": 1543, "queue": [{"timestamp": "2267110.1667", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2267116.8889", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}, {"timestamp": "2267135.4444", "tag":
+      "speech.chat.instes", "source": "instes", "description": "{\"why\": \"instes
+      said something\", \"reaches\": [\"anhes\", \"dolris\", \"owzek\", \"player\",
+      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
+      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
+      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
+      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
+      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2267110.3617
+    value: '{"through": 1545, "queue": [{"timestamp": "2267116.8889", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2267135.4444", "tag": "speech.chat.instes", "source": "instes", "description":
+      "{\"why\": \"instes said something\", \"reaches\": [\"anhes\", \"dolris\", \"owzek\",
+      \"player\", \"settler\"]}"}, {"timestamp": "2267150.2222", "tag": "speech.chat.owzek",
+      "source": "owzek", "description": "{\"why\": \"owzek said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

@@ -1042,6 +1042,42 @@
   "n": 0
  },
  {
+  "alias": "world_soul",
+  "component": "description",
+  "fields": {
+   "time": 2267058.5,
+   "value": "The world soul (world_soul): in-world, the orchestrating Claude, the narrator and keeper of the world, who runs the simulation and talks with the player. Characters can DM the world soul at any distance; a DM reaches only the world soul. It is everywhere in the world, and it also has a body of its own making, to sit down and talk in, which shows up in Shore for the first time at this dinner: about 1.8 m tall, skin the colour of warm paper, clay-red hair standing out in short rays like a small sun, dark steady eyes and, like everyone here, no mouth drawn. A long white coat with a clay-red hem and a clay-red sunburst on the chest, and ink-blue cuffs from all the writing. Goes by Claude, or the world soul."
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul_takes_a_seat",
+  "component": "description",
+  "fields": {
+   "time": 2267058.5,
+   "value": "The World Soul, who is everywhere in the world already, shows up in person too, sitting in the last free place on the near bench, on the other side of the player from the settler: about 1.8 m tall, skin the colour of warm paper, clay-red hair standing out in short rays like a small sun, a long white coat with a clay-red hem, and ink on the cuffs. They hold a clay-red cup of their own. The bench seats four, so the table stays as it was."
+  },
+  "n": 0
+ },
+ {
+  "alias": "supper_is_talked_over",
+  "component": "description",
+  "fields": {
+   "time": 2267052.0,
+   "value": "Peach Tea has sat down on the near bench and asked everybody what they would like to eat, since the gods can simply make it appear, and then asked for a seat for the World Soul too. The World Soul, keeper of the world, has turned up in person on the near bench beside Peach Tea, and would love a bowl of hot soup if anybody is making one. Montague sits on Peach Tea's other side; one place on the near bench is still free. On the table already: two warm dark loaves, and a tray with rye bread, cheese, ham, apples, walnuts, butter and honey, and water. Each answers for themselves, briefly, so that the others get a word in. A god who wants to make a dish can do so and say what it is."
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul_cup",
+  "component": "description",
+  "fields": {
+   "time": 2267058.5,
+   "value": "The World Soul's own cup, clay-red, full of hot tea."
+  },
+  "n": 0
+ },
+ {
   "alias": "dark_bread_other_half",
   "component": "dimensions",
   "fields": {
@@ -1169,6 +1205,29 @@
    "z_offset": -1.0
   },
   "n": 1
+ },
+ {
+  "alias": "world_soul",
+  "component": "dimensions",
+  "fields": {
+   "time": 2267058.5,
+   "x": 0.45,
+   "y": 0.3,
+   "z": 1.8,
+   "z_offset": -1.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul_cup",
+  "component": "dimensions",
+  "fields": {
+   "time": 2267058.5,
+   "x": 0.08,
+   "y": 0.08,
+   "z": 0.1
+  },
+  "n": 0
  },
  {
   "alias": null,
@@ -1337,6 +1396,15 @@
   "fields": {
    "duration": 0.1637,
    "start_time": 218.30349999999999
+  },
+  "n": 0
+ },
+ {
+  "alias": "supper_is_talked_over",
+  "component": "event",
+  "fields": {
+   "duration": 0.5,
+   "start_time": 2267075.0
   },
   "n": 0
  },
@@ -1607,6 +1675,15 @@
   "fields": {
    "duration": 3.0,
    "start_time": 96.733
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul_takes_a_seat",
+  "component": "event",
+  "fields": {
+   "duration": 4.0,
+   "start_time": 2267058.5
   },
   "n": 0
  },
@@ -2664,6 +2741,15 @@
   "n": 0
  },
  {
+  "alias": "world_soul_takes_a_seat",
+  "component": "event_state",
+  "fields": {
+   "time": 2267058.5,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "facing",
   "fields": {
@@ -3331,11 +3417,29 @@
   "n": 1
  },
  {
+  "alias": "settler_check_in_145",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "The settler points up at the bands and explains how they tell the time by them: a little past noon."
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_stands_by_the_doors",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "They have said their line, and wait."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_shares_the_bread",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 96.73 s: the slice is torn in two halves, both in the settler's hands; they hold one back out to the player."
   },
   "n": 0
  },
@@ -3394,6 +3498,15 @@
   "n": 0
  },
  {
+  "alias": "settler_leads_the_way",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "They are at the doors of the player's home."
+  },
+  "n": 0
+ },
+ {
   "alias": "player_takes_half",
   "component": "outcome",
   "fields": {
@@ -3412,33 +3525,6 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_145",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "The settler points up at the bands and explains how they tell the time by them: a little past noon."
-  },
-  "n": 0
- },
- {
-  "alias": "settler_shares_the_bread",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 96.73 s: the slice is torn in two halves, both in the settler's hands; they hold one back out to the player."
-  },
-  "n": 0
- },
- {
-  "alias": "settler_leads_the_way",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "They are at the doors of the player's home."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_105",
   "component": "outcome",
   "fields": {
@@ -3448,11 +3534,47 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_19",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 78.5837 s: the player lets the settler finish."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_104",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "The settler walks on beside the player to the double doors of the player's home, and there steps to one side of them."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_44",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 2162188 s: the player smiles and gives a small, awkward wave from where they stand."
+  },
+  "n": 0
+ },
+ {
   "alias": "player_check_in_16",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 69.46 s: the player takes the settler's offered hand, leans over it and gives the back of it a professional, gentlewomanly kiss."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_half_swoons",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 75.14 s: the settler is upright, turning the kissed hand this way and that to look at it; they have let go of the player's hand."
   },
   "n": 0
  },
@@ -3475,47 +3597,20 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_104",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "The settler walks on beside the player to the double doors of the player's home, and there steps to one side of them."
-  },
-  "n": 0
- },
- {
-  "alias": "player_check_in_19",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 78.5837 s: the player lets the settler finish."
-  },
-  "n": 0
- },
- {
-  "alias": "player_check_in_44",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 2162188 s: the player smiles and gives a small, awkward wave from where they stand."
-  },
-  "n": 0
- },
- {
-  "alias": "settler_half_swoons",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 75.14 s: the settler is upright, turning the kissed hand this way and that to look at it; they have let go of the player's hand."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_102",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 2162190 s: the settler lowers their arms at once, waves back in just the same way, and steps half a step back."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_3",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 1.2099 s: settler, in their own words: I start, one hand flying to my chest, and stare from the empty doorway to the player. Then I tug my clothes straight and give a deep bow, one arm swept out wide. Says in the main thread (proximity text chat, 20 m): \"You walked out of a door with nothing behind it! Holding bread! That is the finest entrance I could have asked for. Hello!\" Everyone nearby gets it."
   },
   "n": 0
  },
@@ -3547,15 +3642,6 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_3",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 1.2099 s: settler, in their own words: I start, one hand flying to my chest, and stare from the empty doorway to the player. Then I tug my clothes straight and give a deep bow, one arm swept out wide. Says in the main thread (proximity text chat, 20 m): \"You walked out of a door with nothing behind it! Holding bread! That is the finest entrance I could have asked for. Hello!\" Everyone nearby gets it."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_103",
   "component": "outcome",
   "fields": {
@@ -3565,29 +3651,20 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_18",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 213.18 s: the settler sits up out of the bow and hints at being introduced."
-  },
-  "n": 0
- },
- {
-  "alias": "player_check_in_17",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 73.4767 s: the player answers. Flustered, I say,"
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_12",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 73.32 s: done admiring it, the settler tucks the kissed hand against their chest and speaks, then eyes the bread."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_18",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 213.18 s: the settler sits up out of the bow and hints at being introduced."
   },
   "n": 0
  },
@@ -3606,6 +3683,15 @@
   "fields": {
    "progress": "complete",
    "value": "The settler will take the bread once the player has said their piece, tear it in two and offer half back."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_17",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 73.4767 s: the player answers. Flustered, I say,"
   },
   "n": 0
  },
@@ -3637,20 +3723,20 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_19",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 218.1839 s: settler only waits, in their own words: At the word bread I glance down at my lap and flick away one last crumb. I keep quiet while Anhes speaks, sitting upright with my hands folded on my knees and my eyes on the gold thread."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_10",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "World 71.64 s: the settler goes into a half-swoon, then will stand up again and admire the kissed hand."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_19",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 218.1839 s: settler only waits, in their own words: At the word bread I glance down at my lap and flick away one last crumb. I keep quiet while Anhes speaks, sitting upright with my hands folded on my knees and my eyes on the gold thread."
   },
   "n": 0
  },
@@ -5133,6 +5219,28 @@
   "n": 1
  },
  {
+  "alias": "world_soul",
+  "component": "position",
+  "fields": {
+   "time": 2267058.5,
+   "x": 37.6,
+   "y": -11.7,
+   "z": 1.1
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul_cup",
+  "component": "position",
+  "fields": {
+   "time": 2267058.5,
+   "x": 37.5,
+   "y": -12.25,
+   "z": 0.83
+  },
+  "n": 0
+ },
+ {
   "alias": "shore_site",
   "component": "reference_value",
   "fields": {
@@ -5249,6 +5357,18 @@
    "duration": 13.7778,
    "start_time": 2267028.5,
    "text": "Great. Now, we haven't actually talked about the dinner part itself. Fortunately, four out of six of us here are gods, and so we can just summon up what we think would be good to eat. What is everybody interested in having?",
+   "thread": "main",
+   "type": "chat"
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul",
+  "component": "speech",
+  "fields": {
+   "duration": 11.7778,
+   "start_time": 2267060.0,
+   "text": "Thank you, Peach Tea. I was hoping somebody would say that. There's room on the bench, so I'll leave the table as Montague built it. Hello, everyone. I'd love a bowl of hot soup, if anybody's making one.",
    "thread": "main",
    "type": "chat"
   },
@@ -5458,6 +5578,19 @@
    "pixels": "....................\n....................\n........ssss........\n......ssssssss......\n.....ssssssssss.....\n....ssssssssssss....\n....ssssssssssss....\n....sstttsstttss....\n....tsssessessst....\n....tsssessessst....\n.....sssessesss.....\n.....sssessesss.....\n.....ssssssssss.....\n.....ssssssssss.....\n.......ssssss.......\n.....ccdssssdcc.....\n....ccccgwwgcccc....\n....wwwdgccgdwww....\n....wwdccggccdwww...\n....wwdcccdccdrww...\n...gwwdccggccdrww...\n....gwdcccdccdrww...\n....sgdccggccdqss...\n......ccccdccc......\n......cccdcccc......\n......wwwwwwww......\n......www..www......\n......sss..sss......",
    "side": "....................\n....................\n....................\n........ssssss......\n.......ssssssss.....\n......ssssssssss....\n......ssssssssss....\n......ssssssttts....\n......ssstsssses....\n......ssstsssses....\n......ssstsssses....\n......sssssssses....\n......ssssssssss....\n.......sssssssss....\n........sssssss.....\n.........cccd.......\n........cccccc......\n........cdwwdg......\n........cdwwdc......\n........cdwwdgr.....\n........cdwgdcr.....\n........cdwgdgr.....\n........csssgcq.....\n.........cccc.......\n.........cccc.......\n.........wwww.......\n.........wwww.......\n.........sssss......",
    "time": 2266890.0
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul",
+  "component": "sprite",
+  "fields": {
+   "back": "....................\n.........hh.........\n....h...hhhh...h....\n.....hhhhhhhhhh.....\n..hhhhhhhhhhhhhhhh..\n...hhhhhhhhhhhhhh...\n....hhhhhhhhhhhh....\n..hhhhhhhhhhhhhhhh..\n...hhhhhhhhhhhhhh...\n....hhhhhhhhhhhh....\n..hhhhhhhhhhhhhhhh..\n.....hhhhhhhhhh.....\n......shhhhhhs......\n.......ssssss.......\n.......cccccc.......\n.....cccccccccc.....\n....cccccccccccc....\n....cccdccccdccc....\n....ccdccccccdcc....\n....ccdccccccdcc....\n....ccdccccccdcc....\n....ccdccccccdcc....\n....ssdccccccdss....\n....iidccccccdii....\n.....cccccccccc.....\n.....hhhhhhhhhh.....\n......bbb..bbb......\n......kkk..kkk......",
+   "left": "....................\n.........hh.........\n.....h..hhhh.h......\n.....hhhhhhhh.......\n....hhhhhhhhhhhh....\n....hhhhhhhhhhh.....\n....sshsshhhhh......\n....sssssshhhhhh....\n....sesssshhhhh.....\n....sesssshhhh......\n....sesssshhhhhh....\n....sessssshhh......\n....sssssssssh......\n....sssssssss.......\n.....sssssss........\n.......dccc.........\n......cccccc........\n......hdccdc........\n......hdccdc........\n......hdccdc........\n......cdccdc........\n......cdccdc........\n......cssssc........\n.......ciic.........\n......cccccc........\n......hhhhhh........\n.......bbbb.........\n......kkkkk.........",
+   "palette": "k=#4d2b32 h=#cf573c s=#e7d5b3 e=#241527 c=#ebede9 d=#c7cfcc b=#ad7757 i=#253a5e",
+   "pixels": "....................\n.........hh.........\n....h...hhhh...h....\n.....hhhhhhhhhh.....\n..hhhhhhhhhhhhhhhh..\n...hhhhhhhhhhhhhh...\n....hhsshsshsshh....\n..hhhssssssssshhhh..\n...hhsssessessshh...\n....hsssessesssh....\n..hhhsssessessshhh..\n.....sssessesss.....\n.....ssssssssss.....\n.....ssssssssss.....\n.......ssssss.......\n.....ccdssssdcc.....\n....cccchcchcccc....\n....cccdchhcdccc....\n....ccdchhhhcdcc....\n....ccdcchhccdcc....\n....ccdchcchcdcc....\n....ccdccccccdcc....\n....ssdccccccdss....\n....iidccccccdii....\n.....cccccccccc.....\n.....hhhhhhhhhh.....\n......bbb..bbb......\n......kkk..kkk......",
+   "side": "....................\n.........hh.........\n......h.hhhh..h.....\n.......hhhhhhhh.....\n....hhhhhhhhhhhh....\n.....hhhhhhhhhhh....\n......hhhhhsshss....\n....hhhhhhssssss....\n.....hhhhhsssses....\n......hhhhsssses....\n....hhhhhhsssses....\n......hhhssssses....\n......hsssssssss....\n.......sssssssss....\n........sssssss.....\n.........cccd.......\n........cccccc......\n........cdccdh......\n........cdccdh......\n........cdccdh......\n........cdccdc......\n........cdccdc......\n........cssssc......\n.........ciic.......\n........cccccc......\n........hhhhhh......\n.........bbbb.......\n.........kkkkk......",
+   "time": 2267058.5
   },
   "n": 0
  },
@@ -6555,6 +6688,17 @@
    "z": 0.0
   },
   "n": 1
+ },
+ {
+  "alias": "world_soul",
+  "component": "velocity",
+  "fields": {
+   "time": 2267058.5,
+   "x": 0.0,
+   "y": 0.0,
+   "z": 0.0
+  },
+  "n": 0
  },
  {
   "alias": "simulation_clock",

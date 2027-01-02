@@ -9743,6 +9743,23 @@ player_check_in_120:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_121:
+- event:
+    duration: 0.2384
+    start_time: 2267061.0222
+- object:
+    type: event
+- description:
+    time: 2267061.0889000003
+    value: 'player''s check-in 121: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267061.0889000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_13:
 - event:
     duration: 8.508
@@ -13939,12 +13956,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267022.8
-    text: They... well. They were very elegant hands once, Dolris. I like these better.
-    thread: main
-    type: chat
-- speech:
     duration: 20.2222
     start_time: 2163280.732
     text: 'A little past noon! No sun, no clock, only those. The cream is our daylight:
@@ -13974,6 +13985,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.2222
+    start_time: 2162676.0
+    text: Walk behind me and see that it doesn't snag!
+    thread: main
+    type: chat
+- speech:
     duration: 1.7778
     start_time: 2163825.2
     text: The pleasure was mine. After you!
@@ -13993,16 +14010,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -14013,9 +14030,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2162676.0
-    text: Walk behind me and see that it doesn't snag!
+    duration: 4.0
+    start_time: 2267022.8
+    text: They... well. They were very elegant hands once, Dolris. I like these better.
     thread: main
     type: chat
 - speech:
@@ -14025,6 +14042,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -14032,13 +14056,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -14126,11 +14143,6 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
-- position:
-    time: 2267031.5
-    x: 35.8
-    y: -11.7
-    z: 1.1
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -14155,11 +14167,6 @@ settler:
       or two, clear across. Purely to test the floor.
     thread: main
     type: chat
-- velocity:
-    time: 2267031.5
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - gender:
     pronouns: they/them
     time: 0.0
@@ -14180,6 +14187,16 @@ settler:
     type: chat
 - object:
     type: person
+- position:
+    time: 2267071.0
+    x: 35.8
+    y: -11.7
+    z: 1.1
+- velocity:
+    time: 2267071.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -19052,8 +19069,15 @@ settler_check_in_198:
 - event:
     duration: 0.1556
     start_time: 2267057.3333
+- event_state:
+    time: 2267057.4889
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler lays a seventh place at the head of the table for the World
+      Soul.
 - pending_resolution:
     answers: '["Still talking, I clap a hand to my forehead, and when I''ve finished
       I slide off the bench, tails gathered over one arm, and go to the end of the
@@ -19066,13 +19090,37 @@ settler_check_in_198:
 - description:
     time: 2267050.5223999997
     value: 'settler''s check-in 198: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2267050.5223999997
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_199:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 3.6
+    start_time: 2267057.4889
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I step back from the new place, tilt my head at it, and bow to the
+      empty spot behind it.\n\"There! The head of the table. Good evening, World Soul.
+      I hope you like duck.\"\nThen I go back to my seat on the bench, flick my tails
+      out behind me and sit down."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T01:55:00.764120+00:00'
+    time: 2267061.0889000003
+- description:
+    time: 2267057.4889
+    value: 'settler''s check-in 199: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2267057.4889
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_2:
 - event:
     duration: 0.2122
@@ -23154,6 +23202,23 @@ settler_knocks_in_the_first_peg:
     time: 2162445.5001
     value: The settler drops the sacks of pegs with a thump, kneels at the front corner
       of Owzek's home, knocks in a peg right against it and ties the rope to it.
+settler_lays_a_seventh_place:
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 2267060.0
+- event_state:
+    time: 2267060.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes
+- description:
+    time: 2267060.0
+    value: Still talking, the settler claps a hand to their forehead. When they have
+      finished they slide off the bench, tails gathered over one arm, and go to the
+      head of the table. They brush it clean with their cuff, lay the curliest shaving
+      there in a ring, and set their own glass of water beside it for a seventh place,
+      at the end, where whoever sits sees everybody.
 settler_lays_the_roof:
 - object:
     type: event
@@ -25529,21 +25594,21 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2267057.4889
-    value: '{"through": 1504, "queue": [{"timestamp": "2267061.0222", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2267071.7778", "tag": "speech.chat.world_soul", "source": "world_soul", "description":
-      "{\"why\": \"world_soul said something\", \"reaches\": [\"anhes\", \"dolris\",
-      \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris",
-      "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek",
-      "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"],
-      "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes",
-      "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes",
-      "owzek", "player"]}}'
+    time: 2267061.0889000003
+    value: '{"through": 1508, "queue": [{"timestamp": "2267071.7778", "tag": "speech.chat.world_soul",
+      "source": "world_soul", "description": "{\"why\": \"world_soul said something\",
+      \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"},
+      {"timestamp": "2267081.0556", "tag": "speech.chat.world_soul", "source": "world_soul",
+      "description": "{\"why\": \"world_soul said something\", \"reaches\": [\"anhes\",
+      \"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -25566,11 +25631,11 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2267012.9503
@@ -25599,8 +25664,8 @@ simulation_clock:
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
 - world_clock: 2267026.9949
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -25636,8 +25701,8 @@ simulation_clock:
 - world_clock: 2260807.8046999997
 - world_clock: 2163909.9416
 - world_clock: 2163343.3326
-- world_clock: 2163892.4476
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -25657,8 +25722,8 @@ simulation_clock:
 - world_clock: 2163883.1254
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2163100.9925
@@ -25669,8 +25734,8 @@ simulation_clock:
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
 - world_clock: 2163481.5228
@@ -25690,6 +25755,7 @@ simulation_clock:
 - world_clock: 2163883.1918
 - world_clock: 2162265.9820999997
 - world_clock: 2266693.7015
+- world_clock: 2267061.0889000003
 - world_clock: 2162708.0208
 - world_clock: 2163402.7802999998
 - world_clock: 2163280.7320000003
@@ -25718,8 +25784,8 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
@@ -26093,20 +26159,22 @@ supper_appears_again:
 supper_is_talked_over:
 - event:
     duration: 0.5
-    start_time: 2267075.0
+    start_time: 2267084.0
 - object:
     type: event
 - description:
-    time: 2267052.0
+    time: 2267071.5
     value: 'Peach Tea has sat down on the near bench and asked everybody what they
       would like to eat, since the gods can simply make it appear, and then asked
       for a seat for the World Soul too. The World Soul, keeper of the world, has
-      turned up in person on the near bench beside Peach Tea, and would love a bowl
-      of hot soup if anybody is making one. Montague sits on Peach Tea''s other side;
-      one place on the near bench is still free. On the table already: two warm dark
-      loaves, and a tray with rye bread, cheese, ham, apples, walnuts, butter and
-      honey, and water. Each answers for themselves, briefly, so that the others get
-      a word in. A god who wants to make a dish can do so and say what it is.'
+      turned up in person at the head of the table, at a seventh place Montague laid,
+      and would love a bowl of hot soup if anybody is making one. Montague, on the
+      near bench beside Peach Tea, has asked for roast duck with cherries and crisp
+      potatoes under a silver lid, and a pudding on fire; one place on the near bench
+      is still free. On the table already: two warm dark loaves, and a tray with rye
+      bread, cheese, ham, apples, walnuts, butter and honey, and water. Each answers
+      for themselves, briefly, so that the others get a word in. A god who wants to
+      make a dish can do so and say what it is.'
 - event_state:
     time: 2267028.5
     value: planned
@@ -26526,6 +26594,12 @@ wool_blanket:
     time: 47021.9325
     value: 2.6
 world_soul:
+- dimensions:
+    time: 2267069.5
+    x: 0.45
+    y: 0.3
+    z: 1.8
+    z_offset: -1.0
 - narration:
     text: 'You chuckle. “What? So you danced on my floor by yourself?”
 
@@ -27794,24 +27868,6 @@ world_soul:
     time: 2163456.0
 - object:
     type: world soul
-- dimensions:
-    time: 2267058.5
-    x: 0.45
-    y: 0.3
-    z: 1.8
-    z_offset: -1.0
-- narration:
-    text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
-      you''re more interested in the bread than actually me, though, which is perfectly
-      fine. That''s exactly what I want. Here you are. Here''s your bread."
-
-
-      Montague takes it in both hands, lifts it up level with their eyes, then tears
-      it across the middle and holds one half back out to you.
-
-
-      "Slander! I can adore you both. Half each, so nobody''s jealous."'
-    time: 95.7
 - sprite:
     back: '....................
 
@@ -28035,9 +28091,9 @@ world_soul:
       .........bbbb.......
 
       .........kkkkk......'
-    time: 2267058.5
+    time: 2267069.5
 - description:
-    time: 2267058.5
+    time: 2267069.5
     value: 'The world soul (world_soul): in-world, the orchestrating Claude, the narrator
       and keeper of the world, who runs the simulation and talks with the player.
       Characters can DM the world soul at any distance; a DM reaches only the world
@@ -28049,11 +28105,31 @@ world_soul:
       on the chest, and ink-blue cuffs from all the writing. Goes by Claude, or the
       world soul.'
 - narration:
+    text: 'You facepalm over that held-out hand, then hold out the slice. "Clearly,
+      you''re more interested in the bread than actually me, though, which is perfectly
+      fine. That''s exactly what I want. Here you are. Here''s your bread."
+
+
+      Montague takes it in both hands, lifts it up level with their eyes, then tears
+      it across the middle and holds one half back out to you.
+
+
+      "Slander! I can adore you both. Half each, so nobody''s jealous."'
+    time: 95.7
+- narration:
     text: The ground is as flat as a table, so Montague makes their own slope. They
       mark out a room four metres by five and dig a ditch all the way round it, throwing
       the earth inward, for more than two hours. Then they look down at the cream
       silk. "Oh, my poor waistcoat!"
     time: 9795.8
+- speech:
+    duration: 9.5556
+    start_time: 2267071.5
+    text: Thank you, Peach Tea. And Montague, a ring of shavings! That's the best
+      seat I've ever been given. Hello, everyone. I'd love a bowl of hot soup, if
+      anybody's making one.
+    thread: main
+    type: chat
 - narration:
     text: '"Hi, Montague. Nice to meet you again."
 
@@ -28064,14 +28140,11 @@ world_soul:
 
       "Montague. Charmed, Peach Tea. I do like us better the second time."'
     time: 69.4603
-- speech:
-    duration: 11.7778
-    start_time: 2267060.0
-    text: Thank you, Peach Tea. I was hoping somebody would say that. There's room
-      on the bench, so I'll leave the table as Montague built it. Hello, everyone.
-      I'd love a bowl of hot soup, if anybody's making one.
-    thread: main
-    type: chat
+- position:
+    time: 2267069.5
+    x: 33.4
+    y: -12.5
+    z: 1.1
 - narration:
     revision: 1.0
     text: 'Montague tosses the hair back behind them and changes shoes, one foot and
@@ -28088,11 +28161,11 @@ world_soul:
       shiny heels together, and hold out the crook of their elbow. "I am happy with
       all of it now, Peach Tea. Every inch, top to toe!"'
     time: 409.685
-- position:
-    time: 2267058.5
-    x: 37.6
-    y: -11.7
-    z: 1.1
+- velocity:
+    time: 2267069.5
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - narration:
     text: 'You wait. The waistcoat, then the cuffs, then the bow tie, and last the
       tailcoat, one arm at a time.
@@ -28111,11 +28184,6 @@ world_soul:
 
       No answer comes from the thread.'
     time: 338.864
-- velocity:
-    time: 2267058.5
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - narration:
     text: 'You step out onto bare, earth-coloured ground, the pale doorway at your
       back and a slice of dark bread in your hand. The sea lies off to the north.
@@ -28763,36 +28831,52 @@ world_soul:
       to the thread three times, once for each name.'
     time: 515.3
 world_soul_cup:
+- description:
+    time: 2267069.5
+    value: The World Soul's own cup, clay-red, full of hot tea.
 - object:
     type: cup
-- description:
-    time: 2267058.5
-    value: The World Soul's own cup, clay-red, full of hot tea.
 - position:
-    time: 2267058.5
-    x: 37.5
-    y: -12.25
+    time: 2267069.5
+    x: 34.1
+    y: -12.35
     z: 0.83
 - dimensions:
-    time: 2267058.5
+    time: 2267069.5
     x: 0.08
     y: 0.08
     z: 0.1
+world_soul_stool:
+- object:
+    type: stool
+- description:
+    time: 2267069.5
+    value: The World Soul's plain wooden stool, at the head of the long table.
+- position:
+    time: 2267069.5
+    x: 33.4
+    y: -12.5
+    z: 0.08
+- dimensions:
+    time: 2267069.5
+    x: 0.35
+    y: 0.35
+    z: 0.45
 world_soul_takes_a_seat:
 - object:
     type: event
 - event:
-    duration: 4.0
-    start_time: 2267058.5
+    duration: 3.0
+    start_time: 2267069.5
 - event_state:
-    time: 2267058.5
+    time: 2267069.5
     value: complete
 - involved_entity: player settler anhes owzek dolris instes
 - description:
-    time: 2267058.5
+    time: 2267069.5
     value: 'The World Soul, who is everywhere in the world already, shows up in person
-      too, sitting in the last free place on the near bench, on the other side of
-      the player from the settler: about 1.8 m tall, skin the colour of warm paper,
-      clay-red hair standing out in short rays like a small sun, a long white coat
-      with a clay-red hem, and ink on the cuffs. They hold a clay-red cup of their
-      own. The bench seats four, so the table stays as it was.'
+      too, at the head of the table, on a plain stool that arrives with them: about
+      1.8 m tall, skin the colour of warm paper, clay-red hair standing out in short
+      rays like a small sun, a long white coat with a clay-red hem, and ink on the
+      cuffs. They hold a clay-red cup of their own, and sit down at the seventh place
+      the settler has just laid.'

@@ -11763,6 +11763,9 @@ player_check_in_151:
 - event:
     duration: 0.1563
     start_time: 2268031.5
+- event_state:
+    time: 2268031.6563
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -11770,16 +11773,66 @@ player_check_in_151:
     time: 2268031.6563
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2268018.5
     value: 'player''s check-in 151: player takes in the surroundings and may act.'
-- event_state:
-    time: 2268018.5
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+player_check_in_152:
+- event:
+    duration: 0.15
+    start_time: 2268043.0556
+- event_state:
+    time: 2268043.2056
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:49:01.602353+00:00'
+    time: 2268043.2056
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2268031.7358
+    value: 'player''s check-in 152: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_153:
+- event:
+    duration: 0.1799
+    start_time: 2268070.3333
+- event_state:
+    time: 2268070.5132
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:49:15.181880+00:00'
+    time: 2268070.5132
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2268043.2056
+    value: 'player''s check-in 153: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 player_check_in_16:
 - event:
@@ -22152,21 +22205,64 @@ settler_check_in_224:
     why: world_soul said something
     woken_by_speech: true
 settler_check_in_225:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2358
     start_time: 2268031.5
+- outcome:
+    progress: complete
+    value: 'World 2268031.7358 s: settler only waits, in their own words: I lean over
+      to read the little tag, see that it really is blank, and sniff, loudly. I dab
+      under one eye with a cuff, hold my cup where it is, and keep quiet.'
+- event_state:
+    time: 2268031.7358
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lean over to read the little tag, see that it really is blank, and
+      sniff, loudly. I dab under one eye with a cuff, hold my cup where it is, and
+      keep quiet."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:48:53.759867+00:00'
+    time: 2268031.7358
 - description:
     time: 2268031.6563
     value: 'settler''s check-in 225: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2268031.6563
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+settler_check_in_226:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2049
+    start_time: 2268070.3333
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put my cup down, crane my neck to read the ledger upside down, and
+      tap the oak beside the page.\n\"And me, Owzek! Montague: shutters, lamp at the
+      window, every night. That one''s a promise. In ink, please.\"\nI sit back with
+      my hands folded, very upright, to be written down."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:49:30.526718+00:00'
+    time: 2268070.5382
+- description:
+    time: 2268070.5132
+    value: 'settler''s check-in 226: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268070.5132
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 settler_check_in_23:
 - check_in_attention:
@@ -28850,18 +28946,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2268031.6563
-    value: '{"through": 1707, "queue": [{"timestamp": "2268043.0556", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2268070.3333", "tag": "speech.chat.owzek", "source": "owzek", "description":
-      "{\"why\": \"owzek said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
-      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
-      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
-      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
-      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
 - world_clock: 2163571.2462
@@ -28877,9 +28961,11 @@ simulation_clock:
 - world_clock: 2163858.2923
 - world_clock: 2266957.1454
 - world_clock: 2267176.1509
+- world_clock: 2268043.2056
 - world_clock: 2267999.5415000003
 - world_clock: 2162229.3527
 - world_clock: 2267905.4570000004
+- world_clock: 2268070.5382
 - world_clock: 2268002.5
 - world_clock: 2163635.1008000006
 - world_clock: 2267879.0
@@ -28893,6 +28979,7 @@ simulation_clock:
 - world_clock: 2266875.8734
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
+- world_clock: 2268070.5132
 - world_clock: 2163355.2889
 - world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
@@ -28929,6 +29016,7 @@ simulation_clock:
 - world_clock: 2266980.7725
 - world_clock: 2267913.6392
 - world_clock: 2162613.1808
+- world_clock: 2268031.7358
 - world_clock: 2267899.8534
 - world_clock: 2163904.9915
 - world_clock: 2267071.9455
@@ -29121,6 +29209,14 @@ simulation_clock:
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
+- turn_state:
+    time: 2268070.5382
+    value: '{"through": 1718, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

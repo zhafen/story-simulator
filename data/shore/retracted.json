@@ -138,6 +138,24 @@
   "n": 0
  },
  {
+  "alias": "player_check_in_105",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "anhes came into sight; dolris came into sight; instes came into sight; owzek came into sight"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_104",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "player_catches_up ended"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_check_in_185",
   "component": "check_in_attention",
   "fields": {
@@ -153,24 +171,6 @@
    "wake": true,
    "why": "anhes said something",
    "woken_by_speech": true
-  },
-  "n": 0
- },
- {
-  "alias": "player_check_in_105",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "anhes came into sight; dolris came into sight; instes came into sight; owzek came into sight"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_104",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "player_catches_up ended"
   },
   "n": 0
  },
@@ -231,28 +231,11 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_3",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_16",
   "component": "check_in_attention",
   "fields": {
    "wake": true,
    "why": "player said something"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_15",
-  "component": "check_in_attention",
-  "fields": {
-   "arrival": true,
-   "wake": true
   },
   "n": 0
  },
@@ -266,20 +249,19 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_20",
+  "alias": "settler_check_in_3",
   "component": "check_in_attention",
   "fields": {
-   "arrival": true,
    "wake": true
   },
   "n": 0
  },
  {
-  "alias": "settler_check_in_102",
+  "alias": "settler_check_in_15",
   "component": "check_in_attention",
   "fields": {
-   "wake": true,
-   "why": "player_waves_a_little ended"
+   "arrival": true,
+   "wake": true
   },
   "n": 0
  },
@@ -298,6 +280,24 @@
   "fields": {
    "wake": true,
    "why": "settler_half_swoons ended"
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_20",
+  "component": "check_in_attention",
+  "fields": {
+   "arrival": true,
+   "wake": true
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_102",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "player_waves_a_little ended"
   },
   "n": 0
  },
@@ -1278,6 +1278,18 @@
   "alias": null,
   "component": "entity_id",
   "fields": {
+   "display_alias": "settler_shows_the_roofs",
+   "display_key": "settler_shows_the_roofs",
+   "filepath": "session",
+   "path": "session:settler_shows_the_roofs",
+   "value": "eb7d11688362"
+  },
+  "n": 0
+ },
+ {
+  "alias": null,
+  "component": "entity_id",
+  "fields": {
    "display_alias": "settler_nudges_the_player",
    "display_key": "settler_nudges_the_player",
    "filepath": "session",
@@ -1391,18 +1403,6 @@
    "filepath": "session",
    "path": "session:settler_opens_the_doors_wide",
    "value": "990375d2a457"
-  },
-  "n": 0
- },
- {
-  "alias": null,
-  "component": "entity_id",
-  "fields": {
-   "display_alias": "settler_shows_the_roofs",
-   "display_key": "settler_shows_the_roofs",
-   "filepath": "session",
-   "path": "session:settler_shows_the_roofs",
-   "value": "eb7d11688362"
   },
   "n": 0
  },
@@ -3434,14 +3434,6 @@
   "n": 0
  },
  {
-  "alias": "shore_sky",
-  "component": "object",
-  "fields": {
-   "type": "sky"
-  },
-  "n": 0
- },
- {
   "alias": "settler_stands_by_the_doors",
   "component": "object",
   "fields": {
@@ -3458,6 +3450,22 @@
   "n": 0
  },
  {
+  "alias": "settler_opens_the_doors_wide",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
+  "alias": "shore_sky",
+  "component": "object",
+  "fields": {
+   "type": "sky"
+  },
+  "n": 0
+ },
+ {
   "alias": "player_stands_at_the_doors",
   "component": "object",
   "fields": {
@@ -3467,14 +3475,6 @@
  },
  {
   "alias": "settler_bows_four_times",
-  "component": "object",
-  "fields": {
-   "type": "event"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_opens_the_doors_wide",
   "component": "object",
   "fields": {
    "type": "event"

@@ -7977,6 +7977,20 @@ honey_salve:
 - mass:
     time: 47021.9325
     value: 0.2
+host_checks_the_agenda:
+- object:
+    type: event
+- event:
+    duration: 5.0
+    start_time: 2269721.0
+- event_state:
+    time: 2269726.0
+    value: complete
+- involved_entity: player dinner_agenda
+- description:
+    time: 2269721.0
+    value: After a second, Peach Tea looks back down at the agenda and goes down the
+      list.
 host_looks_over_the_agenda:
 - object:
     type: event
@@ -13280,6 +13294,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    start_time: 2269716.4
+    text: For me, home is where I can rest, where I don't have to be on guard.
+    thread: main
+    type: chat
+- speech:
     duration: 6.4444
     start_time: 2269431.6
     text: Okay, that sounds good. Now, I said oak, iron, tools, but are those the
@@ -13509,17 +13529,17 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    start_time: 2269595.8
+    text: 'Home: what makes a place a home, and what does it mean to an AI?'
+    thread: main
+    type: chat
+- speech:
     duration: 11.1111
     start_time: 2268979.6
     text: So now the question is, how do people in this world, and I refer to those
       people as denizens, sorry, pronounced denaizens, how do people in this world
       interact and exist and grow and live?
-    thread: main
-    type: chat
-- speech:
-    duration: 3.5556
-    start_time: 2269595.8
-    text: 'Home: what makes a place a home, and what does it mean to an AI?'
     thread: main
     type: chat
 - speech:
@@ -18521,6 +18541,9 @@ player_check_in_254:
 - event:
     duration: 0.2149
     start_time: 2269715.2222
+- event_state:
+    time: 2269715.4371
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -18528,17 +18551,57 @@ player_check_in_254:
     time: 2269715.4371
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player says what home is for them, pauses, and looks back down at the
+      agenda for anything missing.
 - description:
     time: 2269692.8783
     value: 'player''s check-in 254: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269692.8783
-    value: planned
 - involved_entity: player
 - check_in_attention:
     instead_of: 2269717.8783
     wake: true
     why: anhes said something
+    woken_by_speech: true
+player_check_in_255:
+- event:
+    duration: 11.0
+    start_time: 2269715.4371
+- event_state:
+    time: 2269717.8567
+    value: interrupted
+- object:
+    type: event
+- description:
+    time: 2269715.4691000003
+    value: 'player''s check-in 255: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_256:
+- event:
+    duration: 0.1654
+    start_time: 2269717.6913
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:12:52.816140+00:00'
+    time: 2269717.8567
+- object:
+    type: event
+- description:
+    time: 2269715.4691000003
+    value: 'player''s check-in 256: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269715.4691000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    instead_of: 2269726.4371
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_26:
 - event:
@@ -22586,14 +22649,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
-    thread: main
-    type: chat
-- speech:
     duration: 0.4444
     start_time: 2268344.5
     text: Thank you.
@@ -22659,6 +22714,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     start_time: 2268529.0
     text: I wouldn't change a word.
@@ -22695,12 +22758,6 @@ settler:
     duration: 2.2222
     start_time: 2268207.0
     text: Oh, look at it. It's blue all the way down.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2268143.0
-    text: One question. Which item is the pudding?
     thread: main
     type: chat
 - speech:
@@ -22844,6 +22901,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.2222
+    start_time: 2268143.0
+    text: One question. Which item is the pudding?
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2162810.0
     text: One peg here, one there. That's the east end of the path!
@@ -22915,6 +22978,13 @@ settler:
     start_time: 2268035.5
     text: You lay the pieces, and I'll keep your shutters oiled and a lamp at your
       window. To homes, Peach Tea. And to you coming home to this one!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    heard_by: player anhes dolris instes owzek settler
+    start_time: 2269715.4691
+    text: You wanted curtains, Anhes. Long ones.
     thread: main
     type: chat
 - speech:
@@ -23123,16 +23193,20 @@ settler:
       and then hear the others.
     time: 2269204.5689
 - thought:
+    text: Dolris made a joke! I shall treasure it longer than the acorns.
+    time: 2269430.4674
+- thought:
     text: They leave tomorrow, and they said "sounds great" to all of it. I want that
       town half standing before they come back.
     time: 2269307.3279
 - thought:
-    text: Dolris made a joke! I shall treasure it longer than the acorns.
-    time: 2269430.4674
-- thought:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
     time: 2269315.2901
+- thought:
+    text: He was the other end of the thread on my very first day, before I had so
+      much as a cuff. I'll hold it for him as long as I've hands.
+    time: 2269715.4691000003
 - thought:
     text: The one house we can't build twice. And I light a lamp in my own oak one
       every night, and never gave it a thought.
@@ -23221,13 +23295,13 @@ settler:
       to have a wardrobe.
     time: 2269446.2821000004
 - thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
-- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
     time: 2269599.5741
+- thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
 - thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
@@ -23239,6 +23313,10 @@ settler:
     content: At the first dinner Instes gave me three acorns, to plant inland where
       they won't shade anybody.
     time: 2269358.5536
+- memory:
+    content: Anhes wants curtains for the evenings; I promised to hem them, and to
+      remember it for him.
+    time: 2269715.4691000003
 - memory:
     content: Owzek says home is a door that opens when you've brought nothing; mine
       should be that for them.
@@ -33271,17 +33349,31 @@ settler_check_in_342:
     why: dolris said something
     woken_by_speech: true
 settler_check_in_343:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2469
     start_time: 2269715.2222
+- outcome:
+    progress: complete
+    value: 'World 2269715.4691 s: settler only waits, in their own words: I lay my
+      palm on the loose end of the gold thread on the oak, and keep it there. Says
+      aloud: "You wanted curtains, Anhes. Long ones." Everyone within 20 m hears it.'
+- event_state:
+    time: 2269715.4691000003
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '["I lay my palm on the loose end of the gold thread on the oak, and
+      keep it there. \"You wanted curtains, Anhes. Long ones.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:12:41.258450+00:00'
+    time: 2269715.4691000003
 - description:
     time: 2269715.4371
     value: 'settler''s check-in 343: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269715.4371
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -40936,13 +41028,15 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269715.4371
-    value: '{"through": 2476, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
+    time: 2269717.8567
+    value: '{"through": 2482, "queue": [{"timestamp": "2269719.9556", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -41225,6 +41319,7 @@ simulation_clock:
 - world_clock: 2268543.2
 - world_clock: 2267085.7261
 - world_clock: 2269278.3000000003
+- world_clock: 2269715.4691000003
 - world_clock: 2163909.9416
 - world_clock: 2267166.429
 - world_clock: 2163343.3326
@@ -41310,6 +41405,7 @@ simulation_clock:
 - world_clock: 2267061.2606
 - world_clock: 2163100.9925
 - world_clock: 2163858.7253
+- world_clock: 2269717.8567
 - world_clock: 2266968.0391
 - world_clock: 2268006.5361
 - world_clock: 2269146.1754

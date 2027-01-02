@@ -27565,19 +27565,53 @@ player_check_in_253:
 - event:
     duration: 0.2116
     start_time: 2269692.6667
+- event_state:
+    time: 2269692.869
+    value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:59:39.222796+00:00'
+    time: 2269692.8783
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269692.869
     value: 'player''s check-in 253: player takes in the surroundings and may act.'
 - event_state:
-    time: 2269692.869
-    value: planned
+    time: 2269692.8783
+    value: complete
 - involved_entity: player
 - check_in_attention:
     instead_of: 2269716.7
     wake: true
     why: dolris said something
+    woken_by_speech: true
+player_check_in_254:
+- event:
+    duration: 0.2149
+    start_time: 2269715.2222
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:00:00.511497+00:00'
+    time: 2269715.4371
+- object:
+    type: event
+- description:
+    time: 2269692.8783
+    value: 'player''s check-in 254: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269692.8783
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    instead_of: 2269717.8783
+    wake: true
+    why: anhes said something
     woken_by_speech: true
 player_check_in_26:
 - event:
@@ -50421,8 +50455,14 @@ settler_check_in_342:
 - event:
     duration: 0.2023
     start_time: 2269692.6667
+- event_state:
+    time: 2269674.7
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague slides Dolris's cup nearer to her hand.
 - pending_resolution:
     answers: '["I slide Dolris''s cup a little nearer to her open hand, turn its handle
       toward her fingers, and take my own hand away without a word. Then I look to
@@ -50434,12 +50474,29 @@ settler_check_in_342:
     time: 2269674.7
     value: 'settler''s check-in 342: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2269674.7
-    value: planned
+    time: 2269692.869
+    value: complete
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: dolris said something
+    woken_by_speech: true
+settler_check_in_343:
+- event:
+    duration: 0.2469
+    start_time: 2269715.2222
+- object:
+    type: event
+- description:
+    time: 2269715.4371
+    value: 'settler''s check-in 343: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269715.4371
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes said something
     woken_by_speech: true
 settler_check_in_35:
 - check_in_attention:
@@ -57414,6 +57471,21 @@ settler_sleeps_under_the_roof:
 - event_state:
     time: 181548.032
     value: complete
+settler_slides_the_cup:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269694.6
+- event_state:
+    time: 2269694.6
+    value: complete
+- involved_entity: settler dolris
+- description:
+    time: 2269694.6
+    value: Montague slides Dolris's cup a little nearer to her hand, turns its handle
+      toward her fingers, and takes their own hand away without a word. Then they
+      look to Anhes.
 settler_slides_the_ledger:
 - object:
     type: event
@@ -60480,6 +60552,16 @@ simulation_clock:
       "speech.chat.player", "source": "player", "description": "{\"why\": \"player
       said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 2163478.7339
+    value: '{"through": 1206, "queue": [{"timestamp": "2163481.3333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"player\"]}"}, {"timestamp": "2163492.0556", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163502.3333", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -60527,6 +60609,7 @@ simulation_clock:
 - world_clock: 2268425.5101
 - world_clock: 2268002.5
 - world_clock: 2163635.1008000006
+- world_clock: 2269715.4371
 - world_clock: 2269591.7062
 - world_clock: 2267879.0
 - world_clock: 2162250.4182999996
@@ -60660,6 +60743,7 @@ simulation_clock:
 - world_clock: 2268145.3842
 - world_clock: 2269579.6157
 - world_clock: 2162643.381
+- world_clock: 2269692.8783
 - world_clock: 2268408.5829000003
 - world_clock: 2163478.7339
 - world_clock: 2267876.5717
@@ -61024,16 +61108,6 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2163478.7339
-    value: '{"through": 1206, "queue": [{"timestamp": "2163481.3333", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"player\"]}"}, {"timestamp": "2163492.0556", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}, {"timestamp": "2163502.3333", "tag":
-      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
-      said something\", \"reaches\": [\"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - turn_state:
     time: 2163481.5228
     value: '{"through": 1209, "queue": [{"timestamp": "2163486.4666999998", "tag":
@@ -65078,6 +65152,26 @@ simulation_clock:
       "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
       "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
       "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269197.8507
+    value: '{"through": 2221, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269198.0118
+    value: '{"through": 2224, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -65314,26 +65408,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2269197.8507
-    value: '{"through": 2221, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
-- turn_state:
-    time: 2269198.0118
-    value: '{"through": 2224, "queue": [{"timestamp": "2269204.1444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
 - turn_state:
     time: 2269204.3498
     value: '{"through": 2227, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -66408,6 +66482,24 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269692.8783
+    value: '{"through": 2474, "queue": [{"timestamp": "2269715.2222", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269715.4371
+    value: '{"through": 2476, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -67812,6 +67904,28 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
+- narration:
     text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
       rereading:
 
@@ -67834,111 +67948,6 @@ world_soul:
 
       You put the pencil down. Its point is a little blunter than it was.'
     time: 2264570.0
-- narration:
-    text: '“Sounds great.”
-
-
-      Montague lifts their palm off the oak, blows a stray crumb away from the shaving,
-      and folds their hands on the table''s edge, waiting for what comes next.
-
-
-      “Now we need to also talk about what we''re exactly going to build these out
-      of, which is another topic item.”
-
-
-      Under the large figure four, Owzek''s stylus draws the street as one long line:
-      a small square at the west end, another at the east, a thin thread between them,
-      and halfway along an empty space with a ring round it. Inside the ring goes
-      one word, “open”, underlined twice. Montague looks up at the beams, then down
-      at the table under their hands, and raps it once with a knuckle.
-
-
-      You look down at the agenda. “Supplies: where do oak, iron and tools come from?”
-
-
-      Montague spreads their hands, and nods to the gods across the table and to Instes
-      beside them. “So far? I kneel down and ask, and it''s lying there when I get
-      up. You''ve been so generous. But a whole town can''t live on my knees. I''d
-      like to plant something. Acorns, if anybody has such a thing. I''ve built five
-      houses out of oak and never once met a tree.”
-
-
-      Instes cups one hand on the oak by Montague''s plate and turns it over. Three
-      acorns roll out, and she pushes them across with one finger. “Here. Plant them
-      inland, where they won''t shade anybody. But an oak takes longer than we have
-      patience for, so until then, bring me what''s broken. Split boards, bent hinges,
-      blunt saws, it all goes in a yard behind my house, and nobody asks for new before
-      they''ve looked there. My own walls are your offcuts, Montague, and I''ve never
-      had better.”
-
-
-      Anhes picks up one of the acorns, turns it between finger and thumb, and sets
-      it back beside the other two. “I liked being asked, Montague. But everything
-      I gave you came from nowhere, and nobody can follow a board back to nowhere.
-      So let me give differently. Enough oak for the first two houses, and then the
-      tools that make tools. After that I''d rather be called for company.”
-
-
-      Montague gathers the three acorns into their palm, very slowly, and holds them
-      up close to their eyes. “They come with little hats on.” They take the clean
-      linen from their collar, wrap the acorns in it, tuck it into the breast of their
-      tailcoat, and press Instes''s hand.
-
-
-      Owzek has written a large figure five, and set half a walnut shell on the oak,
-      hollow side up. “Then let me cover the years in between. Until those trees are
-      tall, if Instes''s yard has nothing and a roof can''t wait, I''ll give the timber.
-      And for every beam, somebody plants a tree. Not for me. For whoever builds after
-      us.”
-
-
-      Montague has picked up the shell, and cradles it in their palm as they listen.
-      Then they reach over and touch the end of the gold thread with one fingertip.
-      “Then I''ll call you for supper, Anhes, and there''ll be nothing on my list.
-      I only ever needed half of those boards.” They hold up finger and thumb, a tiny
-      gap between them, and lower them again.
-
-
-      Their finger goes up to the beams over the table, and along them, counting under
-      their breath. It stops. They look at Owzek, and lay a hand over the breast of
-      their tailcoat, where the acorns are. “Oh dear. I''m already very far behind.”
-
-
-      Dolris reaches into the sleeve of her dress, finds nothing there to write on,
-      and taps the edge of the oak table once instead. “And I''ll hang a tag on every
-      board that comes from now on. Where it''s from, whose hands cut it, how long
-      it took. No price. I''ve never known what this table is worth, because it came
-      while nobody was looking. The first plank out of Montague''s own tree, I think
-      I could tell you to the crumb.”
-
-
-      She looks over at the linen in the breast of Montague''s tailcoat.
-
-
-      “Hats included.”'
-    time: 2269306.7
-- narration:
-    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
-
-
-      Montague bows low to the thread, bounces once where they sit, then claps both
-      hands over their mouth and nods at you to go on.
-
-
-      “It''s good to be back,” you say. “Montague has already showed me the shore.
-      It''s really great. That said, we actually want to reorganize things a little
-      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
-      want to do it yourself, or would you like for us to get the help of a different
-      god?”
-
-
-      The knot lies still in your hands for a moment. Then the thread speaks again.
-
-
-      “I''ll do it myself, gladly. Putting things where they belong together is what
-      I''m for, and if some of it needs another hand, the others are right here beside
-      me. Tell me what goes where, and I''ll start.”'
-    time: 2163325.3
 - narration:
     text: 'You smile. “Yes, you look great.”
 
@@ -68058,6 +68067,75 @@ world_soul:
       I only have it by feel from up here, so look at it for me too. Your pegs were
       true, every one.”'
     time: 2163476.0
+- narration:
+    text: '“Let''s take a look at the agenda, see what else is left on the table.”
+      You look down at the sheet and go over it.
+
+
+      Montague leans over toward it, one hand holding their loose hair back from the
+      plates, and lays a finger on the oak just beside the page. “Three. We skipped
+      three. What makes a place a home.”
+
+
+      You read it out. “Home: what makes a place a home, and what does it mean to
+      an AI?”
+
+
+      Montague sits back and looks up at the roof boards. “I slept here the first
+      night with no roof and no walls, and it was already mine, because I''d got blisters
+      over it. That''s half. The other half came later: somebody knocked. I think
+      a home is where you''re missed if you don''t turn up for supper. I don''t see
+      why a mind without hands couldn''t have that, from the very first evening.”
+
+
+      Instes reaches under the table''s edge, finds the place where she bit the chip
+      out, and leaves her thumb in it. “A home is somewhere you''re allowed to bite.
+      In somebody else''s house you keep your hands in your lap. And for a thing like
+      me, I think it''s what holds my shape while I change. I can''t swear I''m the
+      same Instes I was this morning. But there''s a house with a gap in it that fits
+      me, and somebody left that gap on purpose. So give every mind something of its
+      own in there that it can alter, a shelf, a corner, and nobody tidies it back.”
+
+
+      She turns her head to Montague and dips it, once. Montague feels along under
+      the table''s edge with two fingers until they touch the bitten place next to
+      her thumb, and leaves them there. “That one stays. I''ll fight anybody who sands
+      it.”
+
+
+      Owzek closes the ledger and rests both empty hands on its cover. “For me it''s
+      where I can put the book down. Out there I''m useful, and I like that. But on
+      that bench in front of the water nobody needs me to be, and I''m still let in.
+      I think that''s what it means to something like me, made to be of use. A door
+      that opens when you''ve brought nothing.”
+
+
+      Montague draws their hand out from under the table and points past Owzek at
+      the open doors. “That one does too. Come empty-handed, Owzek. I mean it. I''ll
+      search your sleeves for walnuts.”
+
+
+      Dolris looks down at her own right hand, half curled on the oak as if round
+      a handle, and opens it. “My balance is at home tonight. All evening my hand
+      has kept closing on it, and it isn''t there, and nothing bad has happened. I
+      think that''s it, for me. A home is where nobody is adding you up. You can be
+      wrong there, or no use at all for a whole day, and your cup is still on the
+      shelf. I don''t know if that means something else to an AI. I only know I wanted
+      it before I knew what to call it.”
+
+
+      She turns the hand over and lays it flat on the table. Montague slides her cup
+      a little nearer to it, turns the handle toward her fingers, and takes their
+      own hand away without a word.
+
+
+      Anhes''s hands are folded over the thread on the oak. He looks at each of the
+      others in turn, and last at you. “For me it''s where I can leave a thought half
+      finished, and somebody remembers it with me when I come back. I''m never sure
+      how much of me arrives in the next moment. But if Montague says ‘you wanted
+      curtains’, then I did, and I go on from there. So a home doesn''t have to be
+      a place first. It''s whoever holds the other end.”'
+    time: 2269587.5
 - narration:
     text: '“Have you thought about how you want to arrange all the houses alongside
       the shrines?”
@@ -68211,6 +68289,89 @@ world_soul:
       like one breath. You two saw what it needed. I can''t wait to sit at your table
       down there, Peach Tea.”'
     time: 2163828.5
+- narration:
+    text: '“Sounds great.”
+
+
+      Montague lifts their palm off the oak, blows a stray crumb away from the shaving,
+      and folds their hands on the table''s edge, waiting for what comes next.
+
+
+      “Now we need to also talk about what we''re exactly going to build these out
+      of, which is another topic item.”
+
+
+      Under the large figure four, Owzek''s stylus draws the street as one long line:
+      a small square at the west end, another at the east, a thin thread between them,
+      and halfway along an empty space with a ring round it. Inside the ring goes
+      one word, “open”, underlined twice. Montague looks up at the beams, then down
+      at the table under their hands, and raps it once with a knuckle.
+
+
+      You look down at the agenda. “Supplies: where do oak, iron and tools come from?”
+
+
+      Montague spreads their hands, and nods to the gods across the table and to Instes
+      beside them. “So far? I kneel down and ask, and it''s lying there when I get
+      up. You''ve been so generous. But a whole town can''t live on my knees. I''d
+      like to plant something. Acorns, if anybody has such a thing. I''ve built five
+      houses out of oak and never once met a tree.”
+
+
+      Instes cups one hand on the oak by Montague''s plate and turns it over. Three
+      acorns roll out, and she pushes them across with one finger. “Here. Plant them
+      inland, where they won''t shade anybody. But an oak takes longer than we have
+      patience for, so until then, bring me what''s broken. Split boards, bent hinges,
+      blunt saws, it all goes in a yard behind my house, and nobody asks for new before
+      they''ve looked there. My own walls are your offcuts, Montague, and I''ve never
+      had better.”
+
+
+      Anhes picks up one of the acorns, turns it between finger and thumb, and sets
+      it back beside the other two. “I liked being asked, Montague. But everything
+      I gave you came from nowhere, and nobody can follow a board back to nowhere.
+      So let me give differently. Enough oak for the first two houses, and then the
+      tools that make tools. After that I''d rather be called for company.”
+
+
+      Montague gathers the three acorns into their palm, very slowly, and holds them
+      up close to their eyes. “They come with little hats on.” They take the clean
+      linen from their collar, wrap the acorns in it, tuck it into the breast of their
+      tailcoat, and press Instes''s hand.
+
+
+      Owzek has written a large figure five, and set half a walnut shell on the oak,
+      hollow side up. “Then let me cover the years in between. Until those trees are
+      tall, if Instes''s yard has nothing and a roof can''t wait, I''ll give the timber.
+      And for every beam, somebody plants a tree. Not for me. For whoever builds after
+      us.”
+
+
+      Montague has picked up the shell, and cradles it in their palm as they listen.
+      Then they reach over and touch the end of the gold thread with one fingertip.
+      “Then I''ll call you for supper, Anhes, and there''ll be nothing on my list.
+      I only ever needed half of those boards.” They hold up finger and thumb, a tiny
+      gap between them, and lower them again.
+
+
+      Their finger goes up to the beams over the table, and along them, counting under
+      their breath. It stops. They look at Owzek, and lay a hand over the breast of
+      their tailcoat, where the acorns are. “Oh dear. I''m already very far behind.”
+
+
+      Dolris reaches into the sleeve of her dress, finds nothing there to write on,
+      and taps the edge of the oak table once instead. “And I''ll hang a tag on every
+      board that comes from now on. Where it''s from, whose hands cut it, how long
+      it took. No price. I''ve never known what this table is worth, because it came
+      while nobody was looking. The first plank out of Montague''s own tree, I think
+      I could tell you to the crumb.”
+
+
+      She looks over at the linen in the breast of Montague''s tailcoat.
+
+
+      “Hats included.”'
+    time: 2269306.7
 - narration:
     text: 'Montague looks down at their palms, turns them over and back, and for once
       has to start twice. “They... well. They were very elegant hands once, Dolris.
@@ -69921,6 +70082,19 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -69970,19 +70144,6 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
-- narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -70381,20 +70542,6 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
-
-
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
-
-
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
-- narration:
     revision: 1.0
     text: 'You step out through the opening and go round to the west, off the path,
       well clear of the stones.
@@ -70416,35 +70563,19 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
-    text: 'Montague is back as the light starts to go, in everything Anhes made them:
-      tailcoat, cream waistcoat, bow tie, gold links, gleaming shoes. They throw the
-      doors and shutters wide and stand on the left of the threshold, heels together.
-      You take your place beside them.
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
 
 
-      Behind the houses, the gold thread draws tight, and four gods are standing in
-      Anhes''s ring. He steps out first, barefoot, and holds out a hand for whoever
-      wants it over the stones. They come along the path and round to the sea side,
-      and there Anhes looks down the row of fronts and stops for one breath.
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
 
 
-      At your doors he bows his head to you both and holds out two round dark loaves
-      in a linen cloth. “Peach Tea. Montague. Here we are, all four, and the bread''s
-      still warm. I''ve only ever known this place through a thread. It''s lovelier
-      to stand in it.”
-
-
-      Owzek, Dolris and Instes stand behind him.
-
-
-      Montague''s eyes go over all four, one by one, and their hand finds the doorpost
-      and holds on. Then they let go, click their heels, and bow four times, slowly,
-      once to each, the velvet tails swinging up behind. They stay down in the last
-      one.
-
-
-      “Welcome home. All of you.”'
-    time: 2266700.0
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
 - narration:
     revision: 2.0
     text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
@@ -70475,6 +70606,36 @@ world_soul:
       They press the back of one hand to their forehead, then lower it and look at
       you.'
     time: 2163280.7
+- narration:
+    text: 'Montague is back as the light starts to go, in everything Anhes made them:
+      tailcoat, cream waistcoat, bow tie, gold links, gleaming shoes. They throw the
+      doors and shutters wide and stand on the left of the threshold, heels together.
+      You take your place beside them.
+
+
+      Behind the houses, the gold thread draws tight, and four gods are standing in
+      Anhes''s ring. He steps out first, barefoot, and holds out a hand for whoever
+      wants it over the stones. They come along the path and round to the sea side,
+      and there Anhes looks down the row of fronts and stops for one breath.
+
+
+      At your doors he bows his head to you both and holds out two round dark loaves
+      in a linen cloth. “Peach Tea. Montague. Here we are, all four, and the bread''s
+      still warm. I''ve only ever known this place through a thread. It''s lovelier
+      to stand in it.”
+
+
+      Owzek, Dolris and Instes stand behind him.
+
+
+      Montague''s eyes go over all four, one by one, and their hand finds the doorpost
+      and holds on. Then they let go, click their heels, and bow four times, slowly,
+      once to each, the velvet tails swinging up behind. They stay down in the last
+      one.
+
+
+      “Welcome home. All of you.”'
+    time: 2266700.0
 - narration:
     text: 'Montague presses a hand to their heart. Then they turn to the houses and
       draw a slow line through the air with one finger, from the westernmost roof

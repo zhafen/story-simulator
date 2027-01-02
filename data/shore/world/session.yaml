@@ -99,17 +99,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 4.8889
-    start_time: 2267183.0
-    text: Four cheeses and three breads, Peach Tea, all simple. Start with the soft
-      one, before it gets away.
-    thread: main
-    type: chat
-- speech:
     duration: 5.5556
     start_time: 2266975.0
     text: Thank you, Peach Tea. And Montague, you kept your word about the tailcoat!
       It's better than I pictured.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    start_time: 2267183.0
+    text: Four cheeses and three breads, Peach Tea, all simple. Start with the soft
+      one, before it gets away.
     thread: main
     type: chat
 - speech:
@@ -1899,15 +1899,16 @@ both_leave_the_ring:
       touching the thread, pick up the mallet and wait outside the stones. The player
       lets go of the knot and comes out after them, onto the path, clear of the ring.
 brandy_jug:
+- description:
+    time: 2268186.5
+    value: 'A small brass jug, empty now: the settler has poured the warm brandy over
+      both puddings.'
 - object:
     type: jug
-- description:
-    time: 2267139.0
-    value: A small brass jug of warm brandy, for the settler to pour over the pudding.
 - position:
-    time: 2267139.0
-    x: 35.45
-    y: -12.8
+    time: 2268186.5
+    x: 34.2
+    y: -12.9
     z: 0.83
 - dimensions:
     time: 2267139.0
@@ -9979,6 +9980,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 9.5556
+    start_time: 2268168.0
+    text: Well, we'd better answer Montague's question first. And that will give us
+      a chance to think about these answers for these different problems. So let's
+      go ahead and light the puddings.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     start_time: 2162199.052
     text: So, Montague, this all looks really great so far, and I'm looking forward
@@ -15615,6 +15624,31 @@ prop_is_drawn_out:
 - event_state:
     time: 1228819.5398
     value: complete
+puddings_are_to_be_lit:
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:24:19.767132+00:00'
+    time: 2268178.0
+- event:
+    duration: 0.5
+    start_time: 2268177.5
+- event_state:
+    time: 2268168.0
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2268168.0
+    value: 'Peach Tea has said that the puddings come first, before item one of the
+      agenda, and that everybody can think about the items meanwhile. Two puddings
+      stand unlit on the table: Owzek''s round plum pudding on its brass dish, and
+      Instes''s bread pudding. Beside them is one small brass jug of warm brandy.
+      It was agreed that Montague pours. Brandy burns blue for a little while once
+      a flame touches it; nobody has brought a flame yet, and a god can make one.
+      The curled shavings have been pushed well back. Owzek''s walnut is there. Each
+      does or says what they like, briefly, so that the others get a turn too.'
 pulley:
 - position:
     time: 2178000.0
@@ -16715,6 +16749,12 @@ settler:
     heard_by: player anhes dolris instes owzek settler
     start_time: 2267188.0611
     text: Anhes. This duck. I'd haul that timber all over again.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    start_time: 2268187.5
+    text: Poured! Sleeves back, everyone. Owzek, will you do the flame?
     thread: main
     type: chat
 - speech:
@@ -23089,6 +23129,40 @@ settler_check_in_236:
     wake: true
     why: anhes said something
     woken_by_speech: true
+settler_check_in_237:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1937
+    start_time: 2268177.5556
+- event_state:
+    time: 2268177.7493
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler pours the brandy over both puddings and asks Owzek for the
+      flame.
+- pending_resolution:
+    answers: '["I''m on my feet before the player has finished. I twist my loose hair
+      back and tuck it down inside my collar, turn up my velvet cuffs, and take the
+      brandy jug in both hands. I pour slowly, half over the top of Owzek''s plum
+      pudding so it runs down the sides into the brass dish, and the other half over
+      Instes''s bread pudding, down to the last drop. I set the jug well away and
+      hold my empty hands up.\n\"Poured! Sleeves back, everyone. Owzek, will you do
+      the flame?\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:23:55.918386+00:00'
+    time: 2268177.7493000003
+- description:
+    time: 2268164.4449
+    value: 'settler''s check-in 237: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_24:
 - check_in_attention:
     chose: true
@@ -27988,6 +28062,24 @@ settler_points_back_at_the_pegs:
     value: The settler nods along, points a thumb over their shoulder at the rows
       of pegs behind them, then clasps their hands under their chin and looks at the
       gold thread, waiting.
+settler_pours_the_brandy:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2268176.5
+- event_state:
+    time: 2268176.5
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268176.5
+    value: On their feet before the player has finished, the settler twists their
+      loose hair back and tucks it down inside their collar, turns up their velvet
+      cuffs, and takes the brandy jug in both hands. They pour slowly, half over the
+      top of Owzek's plum pudding so that it runs down the sides into the brass dish,
+      and the other half over Instes's bread pudding, down to the last drop. They
+      set the jug well away and hold their empty hands up.
 settler_pours_the_water:
 - object:
     type: event
@@ -29812,14 +29904,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2268164.4449
-    value: '{"through": 1779, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
 - world_clock: 2163571.2462
@@ -30074,6 +30158,7 @@ simulation_clock:
 - world_clock: 2266994.2579
 - world_clock: 2267214.9812
 - world_clock: 2267168.5470000003
+- world_clock: 2268178.0
 - world_clock: 2163704.566
 - world_clock: 2163492.305
 - world_clock: 2268141.5
@@ -30090,6 +30175,7 @@ simulation_clock:
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
 - world_clock: 2163827.1318
+- world_clock: 2268177.7493000003
 - world_clock: 2163827.3284
 - world_clock: 2267996.2287999997
 - world_clock: 2163205.9925
@@ -30103,6 +30189,16 @@ simulation_clock:
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
+- turn_state:
+    time: 2268178.0
+    value: '{"through": 1785, "queue": [{"timestamp": "2268190.8333", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

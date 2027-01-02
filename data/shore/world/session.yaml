@@ -18584,6 +18584,9 @@ player_check_in_256:
 - event:
     duration: 0.1654
     start_time: 2269717.6913
+- event_state:
+    time: 2269717.8567
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -18591,18 +18594,55 @@ player_check_in_256:
     time: 2269717.8567
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player looks down the agenda.
 - description:
     time: 2269715.4691000003
     value: 'player''s check-in 256: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269715.4691000003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     instead_of: 2269726.4371
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_257:
+- event:
+    duration: 9.0
+    start_time: 2269717.8567
+- event_state:
+    time: 2269727.197
+    value: interrupted
+- object:
+    type: event
+- description:
+    time: 2269720.197
+    value: 'player''s check-in 257: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
+player_check_in_258:
+- event:
+    duration: 7.0
+    start_time: 2269720.197
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:14:01.584776+00:00'
+    time: 2269727.197
+- object:
+    type: event
+- description:
+    time: 2269720.197
+    value: 'player''s check-in 258: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269720.197
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    arrival: true
+    wake: true
 player_check_in_26:
 - event:
     duration: 0.2353
@@ -21531,10 +21571,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -23193,12 +23233,12 @@ settler:
       and then hear the others.
     time: 2269204.5689
 - thought:
-    text: Dolris made a joke! I shall treasure it longer than the acorns.
-    time: 2269430.4674
-- thought:
     text: They leave tomorrow, and they said "sounds great" to all of it. I want that
       town half standing before they come back.
     time: 2269307.3279
+- thought:
+    text: Dolris made a joke! I shall treasure it longer than the acorns.
+    time: 2269430.4674
 - thought:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
@@ -23236,6 +23276,10 @@ settler:
     text: Four offers on the table and every one of them kind. I want to hear what
       Peach Tea makes of it, so for once I shall hold my tongue.
     time: 2269178.459
+- thought:
+    text: They leave tomorrow, and I don't know how often they get to put their guard
+      down out there. I can at least see to it that they do tonight.
+    time: 2269720.197
 - thought:
     text: She bit my table and I've never been prouder of a table. Nobody is ever
       to mend that gap.
@@ -23295,13 +23339,13 @@ settler:
       to have a wardrobe.
     time: 2269446.2821000004
 - thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
     time: 2269599.5741
-- thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
 - thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
@@ -23335,6 +23379,11 @@ settler:
     text: And now it's a street. Shall we be the first to walk it properly?
     thread: main
     type: chat
+- position:
+    time: 2269722.0
+    x: 36.28
+    y: -11.7
+    z: 1.1
 - speech:
     duration: 12.2222
     start_time: 2162454.5001
@@ -23343,6 +23392,11 @@ settler:
       from the water? I'll squint along it and shout if you wander.
     thread: main
     type: chat
+- velocity:
+    time: 2269722.0
+    x: 0.0
+    y: 0.0
+    z: 0.0
 - speech:
     duration: 9.7778
     start_time: 2162283.1147
@@ -23387,16 +23441,6 @@ settler:
     type: chat
 - object:
     type: person
-- position:
-    time: 2267071.0
-    x: 35.8
-    y: -11.7
-    z: 1.1
-- velocity:
-    time: 2267071.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - speech:
     duration: 1.1111
     start_time: 2162322.9731
@@ -33379,6 +33423,36 @@ settler_check_in_343:
     wake: true
     why: anhes said something
     woken_by_speech: true
+settler_check_in_344:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2414
+    start_time: 2269719.9556
+- event_state:
+    time: 2269720.197
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague shifts along the bench beside the player and turns an open hand
+      up on the oak, saying nothing.
+- pending_resolution:
+    answers: '["Keeping one palm on the thread, I shift along the bench toward the
+      player until our shoulders are nearly touching, and turn my open hand up beside
+      theirs on the oak. I say nothing, and listen in case there is more."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:13:30.297907+00:00'
+    time: 2269720.197
+- description:
+    time: 2269717.8567
+    value: 'settler''s check-in 344: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_35:
 - check_in_attention:
     chose: true
@@ -38465,6 +38539,20 @@ settler_paces_back_to_the_rope:
     value: The settler goes to the edge of the round place nearest the water and paces
       back from there to the rope, heel to toe, counting on their fingers, then points
       with the mallet at the rope straight behind the middle of the house.
+settler_palm_on_the_thread:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269715.5
+- event_state:
+    time: 2269715.5
+    value: complete
+- involved_entity: settler anhes
+- description:
+    time: 2269715.5
+    value: Montague lays their palm on the loose end of the gold thread on the oak,
+      and keeps it there.
 settler_passes_the_board_round:
 - object:
     type: event
@@ -39420,6 +39508,21 @@ settler_shares_the_bread:
 - event_state:
     time: 69.4603
     value: complete
+settler_shifts_along_the_bench:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2269720.4
+- event_state:
+    time: 2269720.4
+    value: complete
+- involved_entity: settler player
+- description:
+    time: 2269720.4
+    value: Montague, one palm still on the thread, shifts along the bench toward Peach
+      Tea until their shoulders are nearly touching, turns their open hand up beside
+      Peach Tea's on the oak, and says nothing.
 settler_shows_how_wide_the_path_is:
 - object:
     type: event
@@ -41028,15 +41131,13 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269717.8567
-    value: '{"through": 2482, "queue": [{"timestamp": "2269719.9556", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
+    time: 2269727.197
+    value: '{"through": 2488, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -41125,6 +41226,7 @@ simulation_clock:
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2268924.3422
+- world_clock: 2269727.197
 - world_clock: 2269095.9527999996
 - world_clock: 2268205.9431
 - world_clock: 2269515.2364
@@ -41336,6 +41438,7 @@ simulation_clock:
 - world_clock: 2267969.5034
 - world_clock: 2269354.0
 - world_clock: 2162212.3149
+- world_clock: 2269720.197
 - world_clock: 2269301.8830999997
 - world_clock: 2267883.5935
 - world_clock: 2268660.0582000003

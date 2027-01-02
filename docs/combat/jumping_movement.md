@@ -207,6 +207,10 @@ P T, 127 J and 336 J with the store counted.
 
 ## Constant power, from first principles (2027-01-02, in the explorer; not a rule)
 
+**Key takeaway:** three numbers and one rule describe movement: an energy cap (600 J), a power
+refill rate (900 W), a maximum power spend rate (1500 W, fitted below), and energy spent at
+constant power.
+
 Energy can only go into motion at some rate. At a constant power P:
 
     dE/dt = P   ->   E = E0 + P t   ->   v = sqrt(2 (E0 + P t) / m)

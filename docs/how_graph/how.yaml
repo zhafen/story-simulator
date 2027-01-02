@@ -1035,6 +1035,44 @@ story_sim_tool_update_registry:
     - how: How does the narrator record what happened?
     - how_parent: story_sim_game_data_access
 
+story_sim_write_speed:
+    - description: >
+          Writing one answer into the registry takes about 10 s: five or so
+          writes of about 2 s each, whatever their size or the world's. Nearly
+          all of it is emc2p's full load, check and derive; the database takes
+          about 6%. Measured on 2027-01-02.
+    - how: How does an answer get written into the registry, given that it takes 10 s?
+    - how_parent: story_sim_game_data_access
+    - question:
+          value: Should writes to the registry be made faster?
+          answer: No, keep them as they are. 10 s isn't worth a change of this size and risk.
+          status: answered
+
+story_sim_full_etl_writes:
+    - description: Every write goes through the whole ETL, as save files do.
+    - pro: Every row is checked, given its defaults and resolved in the one way there is.
+    - con: It takes about 10 s per answer.
+    - solution:
+          value: story_sim_write_speed
+          selected: true
+          date: '2027-01-02'
+          note: Picked by the user, to keep as it is.
+    - how_parent: story_sim_write_speed
+
+story_sim_direct_writes:
+    - description: >
+          Rows of known types go straight into the database, first the game
+          loop's own and then the host's.
+    - pro: Estimated to save about 6 s per answer for the loop's rows, and 3.5 s more for the host's.
+    - con: >
+          It skips the checks, defaults and references, which would need a
+          lighter second version. Only tried as a prototype on two kinds of
+          row, without saving, reloading or undoing.
+    - solution:
+          value: story_sim_write_speed
+          selected: false
+    - how_parent: story_sim_write_speed
+
 story_sim_tool_consolidate_review:
     - description: Every component type recorded so far, for review and consolidation.
     - source_file:

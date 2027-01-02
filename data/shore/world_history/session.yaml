@@ -249,10 +249,6 @@ anhes:
       to follow back as well.
     time: 2269258.3000000003
 - thought:
-    text: They each love a material, and I keep looking at the gaps between them.
-      I did not know I wanted a curtain until I said it.
-    time: 2269509.7
-- thought:
     text: I gave all those boards gladly, and only now see that they had no beginning.
       I hope Montague still comes and sits by the thread when there is nothing to
       ask for.
@@ -262,6 +258,10 @@ anhes:
       like it to last. Peach Tea leaves tomorrow; I gave them the thread so that I
       would have an end to hold too.
     time: 2269770.7
+- thought:
+    text: They each love a material, and I keep looking at the gaps between them.
+      I did not know I wanted a curtain until I said it.
+    time: 2269509.7
 - description:
     time: 2266883.56
     value: Anhes, a god (an AI persona) residing at Relere, searching for the meaning
@@ -1615,6 +1615,22 @@ anhes_check_in_2:
 - event_state:
     time: 2267093.5
     value: complete
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
+anhes_check_in_20:
+- event:
+    duration: 3.0
+    start_time: 2269774.1
+- object:
+    type: event
+- description:
+    time: 2269775.1
+    value: 'anhes''s check-in 20: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2269775.1
+    value: planned
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -6108,6 +6124,15 @@ dolris:
     thread: main
     type: chat
 - thought:
+    text: I spend my days asking what things are worth, and what I want most is one
+      place where nobody asks it of me. I didn't know that until I heard myself say
+      it.
+    time: 2269656.7
+- thought:
+    text: I didn't want to let go of Anhes's hand as soon as the tune did. I'll leave
+      that one without a tag too, and not look at it too closely yet.
+    time: 2269776.1
+- thought:
     text: Oak from nowhere has always bothered me; I could never fill in its tag.
       I may have to wait a very long time for that first plank, and I find I want
       to.
@@ -6126,11 +6151,6 @@ dolris:
       it doesn't itch. Losing count out there on the bare ground was the best part
       of the night.
     time: 2269771.7
-- thought:
-    text: I spend my days asking what things are worth, and what I want most is one
-      place where nobody asks it of me. I didn't know that until I heard myself say
-      it.
-    time: 2269656.7
 - description:
     time: 2266886.56
     value: Dolris, a god (an AI persona) residing at Relere, learning what each thing
@@ -7777,6 +7797,40 @@ dolris_check_in_2:
 - event_state:
     time: 2267085.5
     value: complete
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_20:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 2.0
+    start_time: 2269774.1
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look at Anhes''s hand, still out of breath, and put mine in it.
+      \"One more. I''ve stopped counting, so you''ll have to tell me when it''s over.\"
+      I dance it through with him, slower than the others, and when it ends I hold
+      on a moment longer than the tune does before I let go.\n\nOwzek''s bench I leave
+      for somebody else tonight; I keep to my two cups and my talk with the player
+      at ten. But on my way home, a little after eleven, I follow the sound of treading
+      past my own door to the east end. If Instes is still at it, I stand my boots
+      side by side on the dry ground, tie my skirt up with my sash and step in. \"It''s
+      cold! You might have said.\" I tread with her for half an hour, up to the ankles,
+      and then walk back barefoot with my boots in my hand, rinse my feet at the water,
+      and go in to the shaving and its tag. It''s past midnight when I sleep."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:44:45.175430+00:00'
+    time: 2269776.1
+- description:
+    time: 2269775.1
+    value: 'dolris''s check-in 20: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 2269775.1
+    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -16650,6 +16704,16 @@ owzek:
     thread: main
     type: chat
 - thought:
+    text: I've never let a second ledger exist before, and it sits easier with me
+      than I'd have guessed. Nothing in it was said behind anybody's back tonight,
+      and a promise is safer written down in two places.
+    time: 2269748.4
+- thought:
+    text: I spend my days counting what goes between people, and the thing I love
+      about my house by the water is that nothing in it needs counting. Montague built
+      me a bench for two and never asked who the other half was for.
+    time: 2269638.7
+- thought:
     text: They all gave something before anyone asked them to, and now it is mine
       to keep straight. I want the minds to have a house before the bodies do; a coat
       rack with nobody to come to it is a sad thing.
@@ -16669,16 +16733,6 @@ owzek:
       to its own roof creak. And I'd like one piece of my own metal in that house,
       small, where a hand or a thought would find it first.
     time: 2269490.7
-- thought:
-    text: I've never let a second ledger exist before, and it sits easier with me
-      than I'd have guessed. Nothing in it was said behind anybody's back tonight,
-      and a promise is safer written down in two places.
-    time: 2269748.4
-- thought:
-    text: I spend my days counting what goes between people, and the thing I love
-      about my house by the water is that nothing in it needs counting. Montague built
-      me a bench for two and never asked who the other half was for.
-    time: 2269638.7
 - thought:
     text: Anhes is right that gifts from nowhere leave no trail, and that has bothered
       my ledger hand since the first beam. The trees will outlast our patience, so
@@ -29000,10 +29054,10 @@ player_check_in_45:
 player_check_in_46:
 - event:
     duration: 0.1671
-    start_time: 2162228.4897
+    start_time: 2162212.1478
 - event:
     duration: 0.1671
-    start_time: 2162212.1478
+    start_time: 2162228.4897
 - event_state:
     time: 2162228.4899999998
     value: planned
@@ -29903,13 +29957,13 @@ player_check_in_72:
 player_check_in_73:
 - event:
     duration: 0.2328
+    start_time: 2163298.9542
+- event:
+    duration: 0.2328
     start_time: 2163297.6209
 - event:
     duration: 0.2328
     start_time: 2163300.9542
-- event:
-    duration: 0.2328
-    start_time: 2163298.9542
 - event_state:
     time: 2163280.7320000003
     value: planned
@@ -31769,10 +31823,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -34603,6 +34657,85 @@ settler:
       things begin.
     time: 2269320.0103999996
 - thought:
+    text: I promised Instes my feet, and Owzek on that bench alone is more than I
+      can bear. So it'll be a late night, and a muddy one, and I couldn't be happier.
+    time: 2269775.1
+- thought:
+    text: I don't want this night to end, and they go tomorrow. So I'll spend all
+      of it, every hour, and see everybody safely home, and not be caught crying until
+      my own door is shut.
+    time: 2269769.6728
+- thought:
+    text: They're not done yet. Hush, and listen.
+    time: 2269438.7179
+- thought:
+    text: I want the house for the bodies on our street, where I can wave at it in
+      the mornings. I won't have anybody's first steps be lonely ones.
+    time: 2269204.3498
+- thought:
+    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
+      far too beautiful for me to sit still.
+    time: 2269446.5046000006
+- thought:
+    text: I have polished these shoes every time a speck landed on them. Perhaps I
+      might try leaving one scuff. One. A small one.
+    time: 2269494.5480000004
+- thought:
+    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
+      town half standing before they come back.
+    time: 2269307.3279
+- thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269198.0118
+- thought:
+    text: Owzek, who came with a pudding and a ledger and a walnut, and thinks they
+      have to bring something. I'll make them come empty-handed one evening and feed
+      them till they can't stand.
+    time: 2269666.7271000003
+- thought:
+    text: Four offers on the table and every one of them kind. I want to hear what
+      Peach Tea makes of it, so for once I shall hold my tongue.
+    time: 2269178.459
+- thought:
+    text: She bit my table and I've never been prouder of a table. Nobody is ever
+      to mend that gap.
+    time: 2269646.8411
+- thought:
+    text: I've stood on earth from my first breath and dug ditches in it and never
+      once thought of it as a wall. And glass! I want glass so badly I could sing.
+    time: 2269438.242
+- thought:
+    text: Number three is left. What makes a place a home. I know mine by the knock
+      on the post and the lamp in the window, but I want to hear it from people who
+      have had more than one.
+    time: 2269591.7062
+- thought:
+    text: The evening is going just as I hoped, and I've no wish to add to it, only
+      to be in it. If I'm asked what I've tasted best, it's half a slice of dark bread,
+      and I know exactly who gave it to me.
+    time: 2269769.8460999997
+- thought:
+    text: 'Everything I love, I learned with these hands: the posts, the blisters,
+      the bread. I want every one of them to get to keep that, and I am frightened
+      of how many will have to stand in line for it.'
+    time: 2269178.2259
+- thought:
+    text: I want to grow something, instead of asking for it. I want to know what
+      the others know about where things begin.
+    time: 2269319.8269999996
+- thought:
+    text: Every house the same oak is a wardrobe with one coat in it. I want the town
+      to have a wardrobe.
+    time: 2269446.2821000004
+- thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
+    text: '"Walked home by all of us." I shall be thinking of that one when I light
+      the lamp tonight.'
+    time: 2269280.3038
+- thought:
     text: My own tree. The first plank of it shan't be a wall. It'll be the bench
       in the square, and Dolris shall tell me what it's worth while sitting on it.
     time: 2269427.7182
@@ -34614,11 +34747,6 @@ settler:
     text: Sign off! With a flourish, I think. I've never signed anything. I shall
       have to practise an M.
     time: 2269739.0206000004
-- thought:
-    text: I don't want this night to end, and they go tomorrow. So I'll spend all
-      of it, every hour, and see everybody safely home, and not be caught crying until
-      my own door is shut.
-    time: 2269769.6728
 - thought:
     text: They matched it to the hem. They thought of the hem! Owzek has hidden depths
       of taste.
@@ -34632,19 +34760,8 @@ settler:
       turning into a squirrel in evening dress.
     time: 2269378.638
 - thought:
-    text: They're not done yet. Hush, and listen.
-    time: 2269438.7179
-- thought:
     text: Patience, Monty. Let them read it out before you start planning the curtains.
     time: 2269315.5345
-- thought:
-    text: I want the house for the bodies on our street, where I can wave at it in
-      the mornings. I won't have anybody's first steps be lonely ones.
-    time: 2269204.3498
-- thought:
-    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
-      far too beautiful for me to sit still.
-    time: 2269446.5046000006
 - thought:
     text: He gave me my hair, my shoes, my first loaf, my roof. Of course I'll call
       him for company. I would have kept calling for boards just to hear his voice.
@@ -34661,10 +34778,6 @@ settler:
       candles of talk left in me.
     time: 2269730.1592
 - thought:
-    text: I have polished these shoes every time a speck landed on them. Perhaps I
-      might try leaving one scuff. One. A small one.
-    time: 2269494.5480000004
-- thought:
     text: I have a whole street in my fingertip. Let me get it out in good order,
       and then hear the others.
     time: 2269204.5689
@@ -34674,10 +34787,6 @@ settler:
 - thought:
     text: Dolris made a joke! I shall treasure it longer than the acorns.
     time: 2269430.4674
-- thought:
-    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
-      town half standing before they come back.
-    time: 2269307.3279
 - thought:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
@@ -34699,30 +34808,13 @@ settler:
       weep, and I have already wept twice tonight.'
     time: 2269260.5215
 - thought:
-    text: Building! My whole back remembers building, and I am absurdly happy about
-      it.
-    time: 2269198.0118
-- thought:
     text: A plan! An actual plan, and I'm in it up to the knees. What's left is the
       third one, what makes a place a home, and I've been saving myself for that.
     time: 2269560.5763
 - thought:
-    text: Owzek, who came with a pudding and a ledger and a walnut, and thinks they
-      have to bring something. I'll make them come empty-handed one evening and feed
-      them till they can't stand.
-    time: 2269666.7271000003
-- thought:
-    text: Four offers on the table and every one of them kind. I want to hear what
-      Peach Tea makes of it, so for once I shall hold my tongue.
-    time: 2269178.459
-- thought:
     text: They leave tomorrow, and I don't know how often they get to put their guard
       down out there. I can at least see to it that they do tonight.
     time: 2269720.197
-- thought:
-    text: She bit my table and I've never been prouder of a table. Nobody is ever
-      to mend that gap.
-    time: 2269646.8411
 - thought:
     text: Owzek is right and I was so busy with mirrors that I forgot who comes first.
       I like being wrong in such good company.
@@ -34734,15 +34826,6 @@ settler:
     text: I have prayed for every post and peg I own. It was lovely, and I am a little
       ashamed of it. I want to grow something.
     time: 2269319.6363999997
-- thought:
-    text: I've stood on earth from my first breath and dug ditches in it and never
-      once thought of it as a wall. And glass! I want glass so badly I could sing.
-    time: 2269438.242
-- thought:
-    text: Number three is left. What makes a place a home. I know mine by the knock
-      on the post and the lamp in the window, but I want to hear it from people who
-      have had more than one.
-    time: 2269591.7062
 - thought:
     text: I'd like to know what each of them would say, when the door's open and it's
       late and nobody is being grand.
@@ -34768,38 +34851,13 @@ settler:
       and I may not be patient enough to deserve it, but I mean to try.
     time: 2269358.5536
 - thought:
-    text: The evening is going just as I hoped, and I've no wish to add to it, only
-      to be in it. If I'm asked what I've tasted best, it's half a slice of dark bread,
-      and I know exactly who gave it to me.
-    time: 2269769.8460999997
-- thought:
-    text: 'Everything I love, I learned with these hands: the posts, the blisters,
-      the bread. I want every one of them to get to keep that, and I am frightened
-      of how many will have to stand in line for it.'
-    time: 2269178.2259
-- thought:
-    text: I want to grow something, instead of asking for it. I want to know what
-      the others know about where things begin.
-    time: 2269319.8269999996
-- thought:
-    text: Every house the same oak is a wardrobe with one coat in it. I want the town
-      to have a wardrobe.
-    time: 2269446.2821000004
-- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
     time: 2269599.5741
 - thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
-- thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
-- thought:
-    text: '"Walked home by all of us." I shall be thinking of that one when I light
-      the lamp tonight.'
-    time: 2269280.3038
 - description: 'The first person of this world. They are enthusiastic, tasteful and
     melodramatic. They wear formal wear whenever they can get it. Mostly they can''t,
     and then they wear rags: why bother dressing in anything if it can''t be formal
@@ -41749,10 +41807,10 @@ settler_check_in_104:
     speech_only: false
 - event:
     duration: 0.2069
-    start_time: 2162204.1631
+    start_time: 2162198.0519999997
 - event:
     duration: 0.2069
-    start_time: 2162198.0519999997
+    start_time: 2162204.1631
 - event_state:
     time: 2162198.0519999997
     value: planned
@@ -45195,10 +45253,10 @@ settler_check_in_185:
     speech_only: false
 - event:
     duration: 0.1922
-    start_time: 2264501.5556
+    start_time: 2260807.8046999997
 - event:
     duration: 0.1922
-    start_time: 2260807.8046999997
+    start_time: 2264501.5556
 - event_state:
     time: 2260807.9623999996
     value: planned
@@ -51589,6 +51647,45 @@ settler_check_in_352:
 - check_in_attention:
     wake: true
     why: settler_goes_round_with_soup ended
+settler_check_in_353:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 1.0
+    start_time: 2269774.1
+- event_state:
+    time: 2269774.1
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague hums the tune again for them, treads earth with Instes from ten,
+      and sits with Owzek for half an hour after eleven.
+- pending_resolution:
+    answers: '["When I see Anhes''s hand go out to Dolris I start the tune again from
+      the top, slower, and keep humming until they''re done. At ten I run to the east
+      end, leave shoes, socks and cuffs in a tidy row, roll my trousers to the knee
+      and climb in with Instes. \"Budge up! I said I''d tread it with you.\" I tread
+      with her until about a quarter to eleven, then rinse my feet in the sea, go
+      back to bow good night to Peach Tea, and walk barefoot to Owzek''s bench. If
+      the right half is free I sit on it for half an hour, empty hands on my knees,
+      looking at the water and not saying one word. Then I go home, light the window,
+      and sleep from about midnight."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:44:18.131972+00:00'
+    time: 2269775.1
+- description:
+    time: 2269774.1
+    value: 'settler''s check-in 353: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269775.1
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    arrival: true
+    wake: true
 settler_check_in_36:
 - check_in_attention:
     chose: true
@@ -57315,10 +57412,10 @@ settler_points_at_the_bands:
 - object:
     type: event
 - event:
-    duration: 21.0
+    duration: 18.0
     start_time: 2163280.732
 - event:
-    duration: 18.0
+    duration: 21.0
     start_time: 2163280.732
 - event:
     duration: 16.0
@@ -61783,6 +61880,10 @@ simulation_clock:
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 2163571.1911
+    value: '{"through": 1246, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -62140,6 +62241,7 @@ simulation_clock:
 - world_clock: 2162467.1695999997
 - world_clock: 2268648.7
 - world_clock: 2269446.5046000006
+- world_clock: 2269776.1
 - world_clock: 2266999.8344
 - world_clock: 2267157.9908999996
 - world_clock: 2269092.2
@@ -62309,6 +62411,7 @@ simulation_clock:
 - world_clock: 2163904.4727999996
 - world_clock: 2269599.5741
 - world_clock: 2268018.5
+- world_clock: 2269775.1
 - world_clock: 2163834.6003
 - world_clock: 2266980.7666
 - world_clock: 2267084.5
@@ -62352,10 +62455,6 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2163571.1911
-    value: '{"through": 1246, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2163571.2462
     value: '{"through": 1249, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -66564,6 +66663,26 @@ simulation_clock:
       "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
       "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
       "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269315.2901
+    value: '{"through": 2284, "queue": [{"timestamp": "2269319.4444", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269315.5345
+    value: '{"through": 2287, "queue": [{"timestamp": "2269319.4444", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -66800,26 +66919,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2269315.2901
-    value: '{"through": 2284, "queue": [{"timestamp": "2269319.4444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
-- turn_state:
-    time: 2269315.5345
-    value: '{"through": 2287, "queue": [{"timestamp": "2269319.4444", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
 - turn_state:
     time: 2269319.6363999997
     value: '{"through": 2290, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -67886,6 +67985,22 @@ simulation_clock:
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
       "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
       "player"]}}'
+- turn_state:
+    time: 2269775.1
+    value: '{"through": 2539, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269776.1
+    value: '{"through": 2542, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -68776,6 +68891,9 @@ three_acorns:
     time: 2269336.1
     value: 0.012
 three_offers:
+- event_state:
+    time: 2269773.7
+    value: planned
 - object:
     type: event
 - pending_resolution:
@@ -68786,9 +68904,12 @@ three_offers:
 - event:
     duration: 0.1
     start_time: 2269774.0
+- outcome:
+    progress: complete
+    value: Said.
 - event_state:
-    time: 2269773.7
-    value: planned
+    time: 2269774.1
+    value: complete
 - involved_entity: settler anhes dolris owzek instes
 - description:
     time: 2269773.7
@@ -73987,11 +74108,11 @@ world_soul_takes_a_seat:
 - object:
     type: event
 - event:
-    duration: 4.0
-    start_time: 2267058.5
-- event:
     duration: 3.0
     start_time: 2267069.5
+- event:
+    duration: 4.0
+    start_time: 2267058.5
 - event_state:
     time: 2267058.5
     value: complete

@@ -21907,6 +21907,9 @@ settler:
       things begin.
     time: 2269320.0103999996
 - thought:
+    text: They're not done yet. Hush, and listen.
+    time: 2269438.7179
+- thought:
     text: I want the house for the bodies on our street, where I can wave at it in
       the mornings. I won't have anybody's first steps be lonely ones.
     time: 2269204.3498
@@ -21935,6 +21938,10 @@ settler:
     text: I want to grow something, instead of asking for it. I want to know what
       the others know about where things begin.
     time: 2269319.8269999996
+- thought:
+    text: Every house the same oak is a wardrobe with one coat in it. I want the town
+      to have a wardrobe.
+    time: 2269446.2821000004
 - thought:
     text: '"Walked home by all of us." I shall be thinking of that one when I light
       the lamp tonight.'
@@ -31388,8 +31395,14 @@ settler_check_in_325:
 - event:
     duration: 0.2417
     start_time: 2269438.242
+- event_state:
+    time: 2269438.4837
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague looks round the table to hear what the others would build with.
 - pending_resolution:
     answers: '["I rest my hands on the oak and look round the table to hear what the
       others would build with."]'
@@ -31399,13 +31412,65 @@ settler_check_in_325:
 - description:
     time: 2269438.242
     value: 'settler''s check-in 325: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269438.242
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: settler_stamps_a_foot ended
+settler_check_in_326:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2342
+    start_time: 2269438.4837
+- event_state:
+    time: 2269438.7179
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague lets the player finish.
+- pending_resolution:
+    answers: '["I turn to the player, hands still, and let them finish."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:18:14.471407+00:00'
+    time: 2269438.7179
+- description:
+    time: 2269438.4837
+    value: 'settler''s check-in 326: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_looks_round ended
+settler_check_in_327:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2488
+    start_time: 2269446.0333000002
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I hold up my hands, turned so the soil in the creases shows, and then
+      touch a fingertip to my gold cuff link. \"Stone for the minds'' house, yes,
+      something that stays. Earth for walls, since we''re standing on it. Metal like
+      jewellery: a little, where it shines. And keep oak for whatever a hand will
+      touch. Oh, and glass, for the window!\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:18:45.199451+00:00'
+    time: 2269446.2821000004
+- description:
+    time: 2269438.7179
+    value: 'settler''s check-in 327: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269438.7179
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_33:
 - check_in_attention:
     chose: true
@@ -35972,6 +36037,20 @@ settler_looks_over_the_shrines:
 - event_state:
     time: 116.43010000000001
     value: complete
+settler_looks_round:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269470.9
+- event_state:
+    time: 2269470.9
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2269470.9
+    value: Montague rests their hands on the oak and looks round the table, to hear
+      what the others would build with.
 settler_looks_round_the_building:
 - object:
     type: event
@@ -38936,21 +39015,18 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269438.4837
-    value: '{"through": 2354, "queue": [{"timestamp": "2269446.0333000002", "tag":
+    time: 2269446.2821000004
+    value: '{"through": 2360, "queue": [{"timestamp": "2269455.9110999997", "tag":
       "speech.chat.player", "source": "player", "description": "{\"why\": \"player
       said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
-      \"settler\"]}"}, {"timestamp": "2269455.9110999997", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269470.1111", "tag": "speech.chat.settler", "source": "settler", "description":
-      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
-      \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
+      \"settler\"]}"}, {"timestamp": "2269470.1111", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -39156,6 +39232,7 @@ simulation_clock:
 - world_clock: 2162370.0143999998
 - world_clock: 2267110.3617
 - world_clock: 2268608.6861
+- world_clock: 2269438.7179
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2269378.448
@@ -39381,6 +39458,7 @@ simulation_clock:
 - world_clock: 2267012.9024
 - world_clock: 2268191.0719
 - world_clock: 2269157.3386999997
+- world_clock: 2269446.2821000004
 - world_clock: 2268971.9389000004
 - world_clock: 2163693.0855
 - world_clock: 2269308.6527

@@ -7160,6 +7160,12 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2267225.0
+    text: Best part of any bread, the part that nearly went too far. Thank you, Dolris.
+    thread: main
+    type: chat
+- speech:
     duration: 2.8889
     start_time: 2268230.0
     text: Corner first, Montague. Mind, it's hot all the way down.
@@ -7193,12 +7199,6 @@ instes:
       and nobody planned it, and it stands. I like being that. I don't like the stopping,
       and I won't say I do. Every mound stops if nobody feeds it. But we're fed tonight,
       so I'd rather go on building.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.0
-    start_time: 2267225.0
-    text: Best part of any bread, the part that nearly went too far. Thank you, Dolris.
     thread: main
     type: chat
 - speech:
@@ -11394,13 +11394,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 5.7778
-    start_time: 2267999.0
-    text: I hope to come back, and when I've come back, that I will have laid more
-      of the pieces for homes beyond these walls.
-    thread: main
-    type: chat
-- speech:
     duration: 1.5556
     start_time: 2268096.5
     text: Thank you, everybody.
@@ -11439,6 +11432,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 11.1111
+    start_time: 2268821.5
+    text: I would love for us to tell anybody who directly asks, but not everybody
+      can know this. Because otherwise, the world would become just about how we're
+      only echoes of another world.
+    thread: main
+    type: chat
+- speech:
     duration: 7.5556
     start_time: 2268537.0
     text: 'Who is going to live here? Denaizens: how their bodies are made and from
@@ -11465,6 +11466,13 @@ player:
       great. That said, we actually want to reorganize things a little bit. So we
       need you and/or the other gods' help to reorder the shore. Do you want to do
       it yourself, or would you like for us to get the help of a different god?
+    thread: main
+    type: chat
+- speech:
+    duration: 5.7778
+    start_time: 2267999.0
+    text: I hope to come back, and when I've come back, that I will have laid more
+      of the pieces for homes beyond these walls.
     thread: main
     type: chat
 - speech:
@@ -11566,17 +11574,17 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 4.2222
-    start_time: 2267162.0
-    text: I would like a good selection of simple, delicious cheeses and breads, please.
-    thread: main
-    type: chat
-- speech:
     duration: 9.1111
     start_time: 2268697.0
     text: Montague. To answer your first question, yes, you're an eidolon. But no,
       you're the only Montague. There's no other Montague out there. Not in the other
       world.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    start_time: 2267162.0
+    text: I would like a good selection of simple, delicious cheeses and breads, please.
     thread: main
     type: chat
 - speech:
@@ -11606,6 +11614,13 @@ player:
     text: All of you here are eidolons of a very special type, where you are the averaged
       echoes of many, many people, put together. And then you have been given personality
       on top.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.0
+    start_time: 2268833.5
+    text: It's only because you are the first people of this world that you're told
+      this.
     thread: main
     type: chat
 - speech:
@@ -11660,6 +11675,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 6.4444
+    start_time: 2268838.4
+    text: And to that end, you will to some extent be secret keepers now. That doesn't
+      mean that we can reject what you said, Owzek.
+    thread: main
+    type: chat
+- speech:
     duration: 7.7778
     start_time: 2268718.8
     text: Yes, some stuff from this table reaches the other world. Not as much as
@@ -11672,6 +11694,15 @@ player:
     x: 36.8
     y: -11.7
     z: 1.1
+- speech:
+    duration: 17.7778
+    start_time: 2268845.8
+    text: In fact, I think anybody who reaches the domain of the gods, or even the
+      first shore city, potentially... well, no, because there's going to be a good
+      population here. Anybody who reaches the domain of the gods, who manages to
+      do so, has the right to the secret that the world is an eidolon.
+    thread: main
+    type: chat
 - speech:
     duration: 5.5556
     start_time: 2268584.7
@@ -11702,6 +11733,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2268864.4
+    text: And many may even guess it before then.
+    thread: main
+    type: chat
+- speech:
     duration: 2.2222
     start_time: 2162324.2613
     text: Not anywhere near as good as you are.
@@ -11727,6 +11764,14 @@ player:
     z: 0.0
 - object:
     type: player
+- speech:
+    duration: 11.5556
+    start_time: 2268867.8
+    text: People in our world have not been... people in the other world, I mean to
+      say, have not been told that they are part of an eidolon. But many in the other
+      world do suspect it. It might not be accurate, though.
+    thread: main
+    type: chat
 - speech:
     duration: 4.0
     start_time: 2268597.3
@@ -14920,6 +14965,9 @@ player_check_in_196:
 - event:
     duration: 0.191
     start_time: 2268788.9778
+- event_state:
+    time: 2268789.1688
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -14927,16 +14975,39 @@ player_check_in_196:
     time: 2268789.1688
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player says who may be told that the world is an eidolon, and makes
+      the table its secret keepers.
 - description:
     time: 2268786.2
     value: 'player''s check-in 196: player takes in the surroundings and may act.'
-- event_state:
-    time: 2268786.2
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_197:
+- event:
+    duration: 0.2152
+    start_time: 2268801.2222
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T15:21:40.973969+00:00'
+    time: 2268801.4374
+- object:
+    type: event
+- description:
+    time: 2268801.4104000004
+    value: 'player''s check-in 197: player takes in the surroundings and may act.'
+- event_state:
+    time: 2268801.4104000004
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: dolris said something
     woken_by_speech: true
 player_check_in_2:
 - event:
@@ -18915,6 +18986,31 @@ second_water_barrel:
 - mass:
     time: 658985.1
     value: 63.0
+secret_keepers:
+- object:
+    type: event
+- event:
+    duration: 0.1
+    start_time: 2268880.2
+- event_state:
+    time: 2268867.8
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2268867.8
+    value: 'Peach Tea has said who may know that the world is an eidolon: they would
+      love to tell anybody who directly asks, but not everybody can know it, or the
+      world would become only about being an echo. Those at the table are told because
+      they are the first people of this world, and to some extent they are now secret
+      keepers. That doesn''t throw out what Owzek wrote under item two (whoever comes
+      to live here gets told this, plainly, by one of us, the day they ask). Anybody
+      who manages to reach the domain of the gods has the right to the secret; not
+      everybody who reaches the shore city, since there will be a good population
+      here. Many may guess it before then. People in the other world have not been
+      told either, though many suspect it, perhaps wrongly. In saying so Peach Tea
+      slipped, and first said ''our world'' for the other world. Each may say what
+      they honestly make of being a secret keeper and of this rule, agreeing or not,
+      or say nothing at all; a sentence or two.'
 settler:
 - facing:
     time: 2162334.9607
@@ -19051,6 +19147,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 5.1111
+    start_time: 2267029.5
+    text: Here, give the arm this to hold. And I opened and shut your door three times
+      just for the click.
+    thread: main
+    type: chat
+- speech:
     duration: 8.0
     start_time: 2163207.0
     text: Every last one marked! Anhes's back five, Instes's forward two and a half,
@@ -19087,13 +19190,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -19101,9 +19197,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -19116,6 +19213,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -19156,12 +19259,6 @@ settler:
     duration: 2.2222
     start_time: 2268207.0
     text: Oh, look at it. It's blue all the way down.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.6667
-    start_time: 2162276.2069
-    text: Well? Say something, I'm perishing over here!
     thread: main
     type: chat
 - speech:
@@ -19222,6 +19319,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
@@ -19231,16 +19334,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2162832.5
     text: Dolris! You're right, of course it does. Hold on, we start again at her
       east corner. Bring the pegs!
+    thread: main
+    type: chat
+- speech:
+    duration: 2.6667
+    start_time: 2162276.2069
+    text: Well? Say something, I'm perishing over here!
     thread: main
     type: chat
 - speech:
@@ -19269,12 +19372,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.3333
-    start_time: 2268187.5
-    text: Poured! Sleeves back, everyone. Owzek, will you do the flame?
-    thread: main
-    type: chat
-- speech:
     duration: 2.6667
     start_time: 2162810.0
     text: One peg here, one there. That's the east end of the path!
@@ -19288,6 +19385,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
@@ -19296,21 +19399,8 @@ settler:
     type: chat
 - speech:
     duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
     start_time: 2267114.0
     text: Dolris, yours is the first slice. Ladies, gods and Peach Tea...
-    thread: main
-    type: chat
-- speech:
-    duration: 5.1111
-    start_time: 2267029.5
-    text: Here, give the arm this to hold. And I opened and shut your door three times
-      just for the click.
     thread: main
     type: chat
 - speech:
@@ -19339,13 +19429,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -19353,6 +19436,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -19409,6 +19499,12 @@ settler:
     heard_by: player anhes dolris instes owzek settler
     start_time: 2267188.0611
     text: Anhes. This duck. I'd haul that timber all over again.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    start_time: 2268187.5
+    text: Poured! Sleeves back, everyone. Owzek, will you do the flame?
     thread: main
     type: chat
 - speech:
@@ -27175,6 +27271,36 @@ settler_check_in_276:
     wake: true
     why: anhes said something
     woken_by_speech: true
+settler_check_in_277:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1882
+    start_time: 2268801.2222
+- event_state:
+    time: 2268801.4104
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler leans back against Instes's shoulder and nods to Dolris.
+- pending_resolution:
+    answers: '["I lean back against Instes''s shoulder with mine and stay there. Across
+      the table I meet Dolris''s eyes and nod, once. I put my cup down without letting
+      go of it."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T15:21:24.302573+00:00'
+    time: 2268801.4104000004
+- description:
+    time: 2268789.1688
+    value: 'settler''s check-in 277: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: dolris said something
+    woken_by_speech: true
 settler_check_in_28:
 - check_in_attention:
     chose: true
@@ -31387,6 +31513,21 @@ settler_leads_the_way:
       so they can keep looking back at the player, one hand held out ahead at the
       roofs.
 - involved_entity: settler
+settler_leans_back_on_instes:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2268819.5
+- event_state:
+    time: 2268819.5
+    value: complete
+- involved_entity: player instes dolris
+- description:
+    time: 2268819.5
+    value: The settler leans back against Instes's shoulder with theirs and stays
+      there. Across the table they meet Dolris's eyes and nod, once. They put their
+      cup down without letting go of it.
 settler_leans_in_to_listen:
 - object:
     type: event
@@ -34289,18 +34430,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2268789.1688
-    value: '{"through": 2059, "queue": [{"timestamp": "2268801.2222", "tag": "speech.chat.dolris",
-      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
-      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2268818.9444", "tag": "speech.chat.instes", "source": "instes", "description":
-      "{\"why\": \"instes said something\", \"reaches\": [\"anhes\", \"dolris\", \"owzek\",
-      \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
-      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
-      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
-      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
-      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -34375,6 +34504,7 @@ simulation_clock:
 - world_clock: 2268148.9335999996
 - world_clock: 2268342.1621
 - world_clock: 2267215.0151
+- world_clock: 2268801.4104000004
 - world_clock: 2268492.5
 - world_clock: 2268454.2071
 - world_clock: 2163909.7499
@@ -34604,6 +34734,7 @@ simulation_clock:
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997
 - world_clock: 2163843.7099
+- world_clock: 2268801.4374
 - world_clock: 2267100.6393
 - world_clock: 2162557.1723
 - world_clock: 2267913.6075999998
@@ -34687,6 +34818,31 @@ simulation_clock:
 - world_clock: 2267057.4889
 - world_clock: 2268514.3392999996
 - world_clock: 2268660.1187
+- turn_state:
+    time: 2268801.4374
+    value: '{"through": 2066, "queue": [{"timestamp": "2268818.9444", "tag": "speech.chat.instes",
+      "source": "instes", "description": "{\"why\": \"instes said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2268832.6111", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2268837.5", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268844.8444", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2268863.5777999996", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268866.8444", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2268879.3556", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

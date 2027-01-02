@@ -1767,6 +1767,9 @@ cedar_pencil:
 cheese_is_asked_for:
 - event:
     duration: 0.5
+    start_time: 2267177.5
+- event:
+    duration: 0.5
     start_time: 2267169.5
 - event:
     duration: 0.5
@@ -10355,6 +10358,9 @@ player_check_in_131:
 - event:
     duration: 0.2131
     start_time: 2267157.7778
+- event_state:
+    time: 2267157.9909
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -10362,12 +10368,12 @@ player_check_in_131:
     time: 2267157.9908999996
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2267150.4590000003
     value: 'player''s check-in 131: player takes in the surroundings and may act.'
-- event_state:
-    time: 2267150.4590000003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -14502,6 +14508,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2267173.5
+    text: Here's a start! The rye's good with the honey.
+    thread: main
+    type: chat
+- speech:
     duration: 2.8889
     start_time: 2163690.0
     text: Solid enough to waltz! Two pegs in every joint.
@@ -14649,16 +14661,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -14693,6 +14705,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -14700,13 +14719,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -20049,6 +20061,93 @@ settler_check_in_205:
     wake: true
     why: owzek said something
     woken_by_speech: true
+settler_check_in_206:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2068
+    start_time: 2267166.2222
+- event_state:
+    time: 2267166.429
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler slides their own tray of bread and cheese over to the player.
+- pending_resolution:
+    answers: '["I put down the carving knife, take the tray I cut myself this morning
+      by both ends and slide it along until it stands right in front of the player,
+      and turn it so the cheese faces them.\n\"Here''s a start! The rye''s good with
+      the honey.\"\nI move the other dark loaf over next to it, leaving a clear space
+      on the oak in case one of the gods has more in mind, and pop a potato into my
+      mouth."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:15:12.232224+00:00'
+    time: 2267166.429
+- description:
+    time: 2267157.9908999996
+    value: 'settler''s check-in 206: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_207:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2137
+    start_time: 2267168.3333
+- event_state:
+    time: 2267168.547
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler takes their first proper bite of duck.
+- pending_resolution:
+    answers: '["I nod to the player, tuck the end of the bread linen into my collar
+      to guard the bow tie, and take my first proper bite of duck. I put the fork
+      down, shut my eyes, and lay one hand flat on the table until it passes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:15:35.541771+00:00'
+    time: 2267168.5470000003
+- description:
+    time: 2267166.429
+    value: 'settler''s check-in 207: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_208:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2264
+    start_time: 2267172.6667
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I reach for the water jug, stop with my hand halfway, and turn my
+      empty palms up at the gods across the table, eyebrows raised. Then I slide the
+      empty glass over in front of the player, ready, and go back to my potatoes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:15:57.169722+00:00'
+    time: 2267172.8931
+- description:
+    time: 2267168.5470000003
+    value: 'settler''s check-in 208: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2267168.5470000003
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_21:
 - check_in_attention:
     chose: true
@@ -25699,6 +25798,23 @@ settler_sleeps_under_the_roof:
 - event_state:
     time: 181548.032
     value: complete
+settler_slides_the_tray_over:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 2267173.0
+- event_state:
+    time: 2267173.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2267173.0
+    value: The settler puts down the carving knife, takes the tray they cut themself
+      by both ends, slides it along until it stands right in front of the player,
+      and turns it so the cheese faces them. They move the other dark loaf over next
+      to it, leaving a clear space on the oak in case one of the gods has more in
+      mind, and pop a potato into their mouth.
 settler_stands_listening:
 - object:
     type: event
@@ -25901,6 +26017,21 @@ settler_takes_the_loaves:
       up, the healed blisters showing, and breathe in the warm of them. Having spoken,
       they step aside from the doorway with the loaves hugged to their waistcoat and
       leave the way in clear.
+settler_tastes_the_duck:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2267181.0
+- event_state:
+    time: 2267181.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2267181.0
+    value: The settler tucks the end of the bread linen into their collar to guard
+      the bow tie and takes their first proper bite of duck. They put the fork down,
+      shut their eyes, and lay one hand flat on the table until it passes.
 settler_tells_anhes_what_goes_where:
 - object:
     type: event
@@ -26554,23 +26685,18 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2267157.9908999996
-    value: '{"through": 1567, "queue": [{"timestamp": "2267166.2222", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2267168.3333", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2267172.6667", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+    time: 2267172.8931
+    value: '{"through": 1576, "queue": [{"timestamp": "2267175.9444", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
       "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2266915.9929
 - world_clock: 2163571.2462
+- world_clock: 2266915.9929
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -26593,12 +26719,12 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2267012.9503
@@ -26623,15 +26749,15 @@ simulation_clock:
 - world_clock: 2163215.2343
 - world_clock: 2266980.7725
 - world_clock: 2162613.1808
-- world_clock: 2163904.9915
 - world_clock: 2267071.9455
+- world_clock: 2163904.9915
 - world_clock: 2267085.5
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
 - world_clock: 2267026.9949
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -26648,8 +26774,8 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2162370.0143999998
 - world_clock: 2267110.3617
+- world_clock: 2162370.0143999998
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2163539.6784
@@ -26672,9 +26798,10 @@ simulation_clock:
 - world_clock: 2260807.8046999997
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
+- world_clock: 2267166.429
 - world_clock: 2163343.3326
-- world_clock: 2266994.2626
 - world_clock: 2163892.4476
+- world_clock: 2266994.2626
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -26698,8 +26825,8 @@ simulation_clock:
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2267093.5
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267061.2606
@@ -26711,9 +26838,10 @@ simulation_clock:
 - world_clock: 2163776.3
 - world_clock: 2162603.4443
 - world_clock: 2163866.7629
+- world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2267100.6603
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
@@ -26752,13 +26880,14 @@ simulation_clock:
 - world_clock: 2162258.1821000003
 - world_clock: 2162293.3249
 - world_clock: 2266994.2579
+- world_clock: 2267168.5470000003
 - world_clock: 2163704.566
 - world_clock: 2163492.305
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2163834.6003
-- world_clock: 2266980.7666
 - world_clock: 2267084.5
+- world_clock: 2266980.7666
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
@@ -26768,8 +26897,8 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266960.5
 - world_clock: 2266938.9439000003
+- world_clock: 2266960.5
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
@@ -27178,9 +27307,9 @@ supper_tray:
 - object:
     type: food
 - position:
-    time: 2260700.0
-    x: 35.98
-    y: -12.5
+    time: 2267175.0
+    x: 36.6
+    y: -12.3
     z: 0.83
 - description:
     time: 2260700.0

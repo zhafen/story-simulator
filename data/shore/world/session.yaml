@@ -1761,8 +1761,8 @@ bedding_appears:
     value: complete
 black_hair_ribbon:
 - equipment:
-    equipped_to: ''
-    time: 2267934.0
+    equipped_to: player
+    time: 2268092.0
 - position:
     time: 2267937.0
     x: 36.65
@@ -1783,6 +1783,9 @@ black_hair_ribbon:
     time: 389.296
     value: 0.005
 blank_tag:
+- equipment:
+    equipped_to: player
+    time: 2268094.0
 - object:
     type: tag
 - description:
@@ -1834,6 +1837,9 @@ brandy_jug:
     y: 0.1
     z: 0.12
 brass_link:
+- equipment:
+    equipped_to: player
+    time: 2268088.0
 - object:
     type: chain link
 - description:
@@ -5172,6 +5178,9 @@ gods_walk_to_the_dinner:
       As they come round he looks along the row of fronts and stops for one breath.
 - involved_entity: player settler
 gold_thread_length:
+- equipment:
+    equipped_to: player
+    time: 2268090.0
 - object:
     type: thread
 - description:
@@ -9623,13 +9632,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 7.3333
-    start_time: 2267999.0
-    text: I hope to come back, and when I've come back, that I will have laid more
-      of the pieces for homes beyond these walls. Homes beyond eternity.
-    thread: main
-    type: chat
-- speech:
     duration: 13.7778
     start_time: 2267036.5
     text: Great. Now, we haven't actually talked about the dinner part itself. Fortunately,
@@ -9663,12 +9665,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163832.0
-    text: Thank you so much, Anhes. This is much better.
-    thread: main
-    type: chat
-- speech:
     duration: 1.1111
     start_time: 2163302.3
     text: Thank you, Montague.
@@ -9691,6 +9687,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.7778
+    start_time: 2267999.0
+    text: I hope to come back, and when I've come back, that I will have laid more
+      of the pieces for homes beyond these walls.
+    thread: main
+    type: chat
+- speech:
     duration: 2.6667
     start_time: 2267170.0
     text: Oh, and to drink, I would like a nice iced tea.
@@ -9708,6 +9711,12 @@ player:
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
       to reach over there too.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163832.0
+    text: Thank you so much, Anhes. This is much better.
     thread: main
     type: chat
 - speech:
@@ -11838,6 +11847,9 @@ player_check_in_154:
 - event:
     duration: 0.175
     start_time: 2268082.5
+- event_state:
+    time: 2268082.675
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -11845,12 +11857,12 @@ player_check_in_154:
     time: 2268082.675
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player takes all five keepsakes.
 - description:
     time: 2268070.5382
     value: 'player''s check-in 154: player takes in the surroundings and may act.'
-- event_state:
-    time: 2268070.5382
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -14855,6 +14867,21 @@ player_takes_settlers_hand:
     time: 2162302.5426
     value: The player, still asking their question, takes the settler's outstretched
       hand and holds it.
+player_takes_the_keepsakes:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2268084.0
+- event_state:
+    time: 2268084.0
+    value: complete
+- involved_entity: settler anhes owzek dolris instes world_soul
+- description:
+    time: 2268084.0
+    value: 'The player takes the chip of oak from Instes''s open palm, and then gathers
+      up the rest of the row one by one: Owzek''s brass link, Anhes''s length of gold
+      thread, the settler''s black ribbon, and Dolris''s blank tag.'
 player_takes_the_last_link:
 - object:
     type: event
@@ -16012,6 +16039,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
+    thread: main
+    type: chat
+- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -16019,10 +16053,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -16035,12 +16068,6 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -16142,16 +16169,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -16193,6 +16220,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -16200,13 +16234,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -22296,6 +22323,36 @@ settler_check_in_226:
     wake: true
     why: owzek said something
     woken_by_speech: true
+settler_check_in_227:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.181
+    start_time: 2268082.675
+- outcome:
+    progress: complete
+    value: 'World 2268082.856 s: settler only waits, in their own words: I stay sitting
+      upright with my hands folded, watch the tip of Owzek''s stylus, and wait, saying
+      nothing.'
+- event_state:
+    time: 2268082.8559999997
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I stay sitting upright with my hands folded, watch the tip of Owzek''s
+      stylus, and wait, saying nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:55:58.329203+00:00'
+    time: 2268082.8559999997
+- description:
+    time: 2268082.675
+    value: 'settler''s check-in 227: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_23:
 - check_in_attention:
     chose: true
@@ -28994,16 +29051,16 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268082.675
-    value: '{"through": 1721, "queue": [], "sight": {"anhes": ["dolris", "instes",
+    time: 2268082.8559999997
+    value: '{"through": 1731, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
       "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
       "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
       "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2267897.0
 - world_clock: 2162311.7885
@@ -29036,12 +29093,12 @@ simulation_clock:
 - world_clock: 2163933.2594
 - world_clock: 2268070.5132
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2264871.5
@@ -29073,9 +29130,9 @@ simulation_clock:
 - world_clock: 2267913.6392
 - world_clock: 2162613.1808
 - world_clock: 2268031.7358
-- world_clock: 2267071.9455
-- world_clock: 2163904.9915
 - world_clock: 2267899.8534
+- world_clock: 2163904.9915
+- world_clock: 2267071.9455
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
 - world_clock: 2162204.37
@@ -29083,8 +29140,8 @@ simulation_clock:
 - world_clock: 2163478.7339
 - world_clock: 2267876.5717
 - world_clock: 2267026.9949
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -29102,8 +29159,8 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2163539.6784
@@ -29131,10 +29188,10 @@ simulation_clock:
 - world_clock: 2267204.3779
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
-- world_clock: 2163892.4476
+- world_clock: 2267166.429
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
 - world_clock: 2267969.5034
@@ -29164,8 +29221,8 @@ simulation_clock:
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2267093.5
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267999.4991
@@ -29183,8 +29240,8 @@ simulation_clock:
 - world_clock: 2267229.2407
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2163328.4438
 - world_clock: 2267866.8558
@@ -29225,6 +29282,7 @@ simulation_clock:
 - world_clock: 2267239.8345999997
 - world_clock: 2163280.7320000003
 - world_clock: 2268016.2771
+- world_clock: 2268082.8559999997
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
 - world_clock: 2266693.8918
@@ -29244,8 +29302,8 @@ simulation_clock:
 - world_clock: 2163904.4727999996
 - world_clock: 2268018.5
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2267989.7152
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
@@ -29258,8 +29316,8 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
@@ -29692,6 +29750,9 @@ supper_tray:
     time: 358923.748
     value: 3.0
 table_chip:
+- equipment:
+    equipped_to: player
+    time: 2268086.0
 - object:
     type: wood chip
 - description:
@@ -30165,6 +30226,145 @@ world_soul:
       anything.'
     time: 2163354.2
 - narration:
+    text: 'You give a slight smile. “Not anywhere near as good as you are.”
+
+
+      Montague misses a step altogether, catches it with a little hop, and dances
+      on with their chin a good inch higher, saying nothing.
+
+
+      You go on for a few beats more. “What time is it, by the way, and when will
+      the pantheon be arriving?”
+
+
+      They slow you both to a stop facing the open doors, glance out at the light
+      on the sea, and give your hand a small bow before they let it go.
+
+
+      “Still morning! I''d only just got to the ring when you turned up. As for the
+      gods, I couldn''t tell you the hour. Anhes would know, we''ve only to ask at
+      the thread. Oh, and I''m in shirt sleeves!”
+
+
+      They pluck at one sleeve and brush at the sawdust on it.'
+    time: 2162334.9607
+- narration:
+    text: 'You step out through the opening and go round to the west, off the path,
+      until there is nothing but bare ground between you and the sea of dark behind
+      the shrines.
+
+
+      Montague comes hurrying after you, the mallet under one arm, and turns round
+      to wave it over their head. “Both clear! My house went for a walk, Peach Tea,
+      did you see? A whole metre, and it never even creaked.”
+
+
+      The ring lifts. It goes east knee-high, every stone in its place, the knotted
+      thread swaying a little in the middle, and comes down straight behind the round
+      house. Then Instes''s doorway sets off after it, upright, its knocking stick
+      ticking against the wood, like a door that has remembered somewhere to be. It
+      stops straight behind hers.
+
+
+      Nothing moves any more. Six houses, seven metres from each to the next, and
+      behind them four shrines, each looking its own house in the eye.'
+    time: 2163622.0
+- narration:
+    text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
+      rereading:
+
+
+      Agenda for the dinner
+
+
+      1. Owzek''s item: what does each of us think we owe one another?
+
+      2. Who is going to live here? Denaizens: how their bodies are made and from
+      what, how they are powered, and how a new identity begins.
+
+      3. Home: what makes a place a home, and what does it mean to an AI?
+
+      4. What gets built next, and where, and how the town stays loosely orderly as
+      it grows.
+
+      5. Supplies: where do oak, iron and tools come from?
+
+
+      You put the pencil down. Its point is a little blunter than it was.'
+    time: 2264570.0
+- narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
+- narration:
+    text: 'You smile. “Yes, you look great.”
+
+
+      You take the right side of the threshold, and then they come round the corner.
+      Anhes stops there for one breath and looks down the whole row of fronts. At
+      your doors he bows his head to you both and holds out two round dark loaves
+      in a linen cloth.
+
+
+      “Peach Tea. Montague. All four of us, as promised, and the bread''s still warm.
+      I''ve only ever known this place by a thread. It''s lovelier to stand in it.”
+
+
+      Owzek, Dolris and Instes stand behind him.
+
+
+      Montague holds their breath. Both hands come up in front of their chest, fingers
+      spread, before they remember them and tuck them behind their back. They sink
+      into one long bow, as low as the tailcoat allows, and come up looking from face
+      to face to face to face.
+
+
+      “You have faces! Oh, you''re all so welcome. I''m Montague. You know that. Forgive
+      me, I''ve only ever talked to a thread.”'
+    time: 2266881.0
+- narration:
+    text: 'You leave the agenda and the pencil on the table, and go for a walk along
+      the edge of the sea: east past Dolris''s home, then all the way back west to
+      Owzek''s bench, in no hurry, with the cream light slowly going soft on the water.
+
+
+      When you come home, Montague is at your doors in full dress: midnight-blue tailcoat,
+      cream waistcoat, bow tie, gold links, and shoes they''ve walked over on tiptoe
+      to keep shining. They turn once all the way round on their heel, tails flying,
+      and stop with their arms held out.
+
+
+      “Well? Do I dare open the door to gods in this?”
+
+
+      Then they throw both shutters wide and take their place on the left of your
+      threshold, heels together, one hand behind their back, with the right side left
+      free for you.
+
+
+      Behind the houses, the gold thread in Anhes''s ring has drawn tight. Four gods
+      have stepped out over the stones, Anhes first, barefoot, with a bundle of linen
+      under his arm, and they''re on their way along the path.'
+    time: 2264875.0
+- narration:
     text: '“I like your suggestion, Montague. Let''s go ahead and make sure we do
       that. Maybe when the gods come over for dinner. Maybe beforehand. I don''t know.
       What''s your preference?”
@@ -30204,6 +30404,123 @@ world_soul:
       I only have it by feel from up here, so look at it for me too. Your pegs were
       true, every one.”'
     time: 2163476.0
+- narration:
+    text: '“Have you thought about how you want to arrange all the houses alongside
+      the shrines?”
+
+
+      Still walking, Montague sweeps an arm slowly along the shore, from the westernmost
+      roof to the easternmost, then turns the hand over toward the shrines behind
+      you. “Only as far as one long row, every door to the sea, like guests lined
+      up for a dance! The shrines I built around and never moved. But I''d love a
+      path from them to every door. Would you have it otherwise?”
+
+
+      By then you''ve reached your own house, and the two of you stop in front of
+      its wide double doors, which are shut. Montague''s eyes stay on you, waiting
+      for your answer.'
+    time: 2162229.176
+- narration:
+    text: 'You step in through the opening, go to the middle, and close your hand
+      round the knot. It draws tight.
+
+
+      “Thank you so much, Anhes. This is much better.”
+
+
+      Montague has laid the mallet down outside. They come in after you, careful of
+      the thread, and sit down cross-legged to one side with their hands folded in
+      their lap, leaving you the place in front of the knot.
+
+
+      “It is,” says the thread, warm and close. “I can feel it from end to end now,
+      like one breath. You two saw what it needed. I can''t wait to sit at your table
+      down there, Peach Tea.”'
+    time: 2163828.5
+- narration:
+    text: 'Montague looks down at their palms, turns them over and back, and for once
+      has to start twice. “They... well. They were very elegant hands once, Dolris.
+      I like these better.”
+
+
+      You take a free spot on the near bench, across from the gods, and Montague sweeps
+      their tails out and sits down beside you. They slide a big walnut across to
+      Owzek. “Here, give the arm this to hold. And I opened and shut your door three
+      times just for the click.”
+
+
+      “Great,” you say. “Now, we haven''t actually talked about the dinner part itself.
+      Fortunately, four out of six of us here are gods, and so we can just summon
+      up what we think would be good to eat. What is everybody interested in having?”
+
+
+      Montague''s hand shoots up as if they were at school. “Something hot, under
+      a silver lid, that somebody lifts! Roast duck, with cherries—”
+
+
+      “Oh, and we forgot about a spot for our dear friend, the World Soul,” you say,
+      straight across them. “Let''s definitely make one.”
+
+
+      “—and a pudding on fire, if that''s allowed near the shavings.” Montague claps
+      a hand to their forehead and is off the bench. They brush the head of the table
+      clean with their cuff, lay the curliest shaving there in a ring, set their own
+      glass of water beside it, and bow to the empty spot behind it. “There! The head
+      of the table. Good evening, World Soul. I hope you like duck.”
+
+
+      And the World Soul is there, stool and all: clay-red hair standing out like
+      a small sun, a long white coat, ink on the cuffs, a clay-red cup in one hand.
+      Montague jumps so hard that the bench creaks.
+
+
+      “Thank you, Peach Tea. And Montague, a ring of shavings! That''s the best seat
+      I''ve ever been given. Hello, everyone. I''d love a bowl of hot soup, if anybody''s
+      making one.”
+
+
+      Montague puts the one clay bowl inside the ring. “Soup first, then duck. That''s
+      how it''s properly done. And that coat! The hem!”
+
+
+      Dolris cups her empty hands on the oak, and when she opens them there''s a copper
+      pot steaming between them, with toasted bread and melted cheese on top. She
+      fills the World Soul''s bowl first. “Onion soup, World Soul, and plenty for
+      everyone. Onions, water, old bread: almost nothing, until somebody gives them
+      an hour. And I want that duck, Montague. I''ve never had any.”
+
+
+      Anhes draws a slow circle on the table with one finger. Inside it stands a wide
+      silver dish under a high domed lid. He turns the handle toward Montague. “The
+      duck''s mine to make, then. You''ve lifted every beam on this shore, Montague,
+      so you lift the lid. All I want is a heel of the dark bread, dipped in that
+      sauce.”
+
+
+      Montague points at their own chest, gets up, and tugs both cuffs straight. “Dolris,
+      yours is the first slice. Ladies, gods and Peach Tea...” Off comes the lid,
+      up and over their head, and they lean into the steam with their eyes shut.
+
+
+      Instes sits down on the near bench, lays her trowel beside her place like a
+      piece of cutlery, and holds her hands a little apart. A deep brown dish appears
+      between them. “Bread pudding. Yesterday''s loaf, eaten by custard and built
+      again. It''ll burn beautifully, Montague, once somebody pours the brandy. And
+      I''d like soup, please, Dolris, with the burnt bit of cheese.”
+
+
+      Owzek has the walnut tucked into the crook of their left arm, where the ledger
+      goes. They push the shavings well back and hold a palm over the bare oak, and
+      up comes a round, dark plum pudding, with a small brass jug beside it. “The
+      pudding is mine, then. It burns when the duck is gone, Montague, and you pour.
+      I promise it stays off the shavings. For me, soup, please, Dolris, and then
+      this walnut. My arm has grown fond of it.”
+
+
+      Montague soaks a heel of dark bread in the cherry sauce and hands it across
+      to Anhes on the flat of their palm, then lays the first slice of duck at Dolris''s
+      place. That makes two puddings, and one jug of brandy.'
+    time: 2267022.0
 - narration:
     text: '“All right, let''s head in,” you say, and walk up to the doors.
 
@@ -30272,6 +30589,75 @@ world_soul:
       written down. Mine included, if there''s one going.” They hold out their plate
       of flat oak.'
     time: 2267152.0
+- narration:
+    text: 'For a while everybody just eats. Duck, soup, bread and cheese go round
+      the table until there''s little left of the duck but bones. The two puddings
+      wait, unlit, with the brandy beside them.
+
+
+      Then you reach across and hand Owzek their pencil. “There is an agenda for tonight.
+      Owzek, it was nice of you not to bring your ledger. But you might want it after
+      all.
+
+
+      “Because I will be leaving tomorrow, for a journey. And before that, I want
+      to make sure that we''re all set up to have a robust home here for everyone.”
+
+
+      Montague''s finger slips off the handle of the brandy jug. “Tomorrow! You''ve
+      only just come home. Then I''m packing your food, and I won''t be argued with.”
+      They push the agenda along the table until it''s right in front of you.
+
+
+      Owzek turns the pencil once between their fingers. Then they unhook the newest
+      link from their brass chain and lay it in front of you. “Lent and returned,
+      with plenty of pencil left. That link is yours, Peach Tea, to take along. I
+      don''t like that it''s tomorrow. But if you''re going, I want tonight''s promises
+      in ink, so yes, I''ll fetch the ledger. Start without me, I''ll be quick.” They
+      put the walnut down to keep their place, and go.
+
+
+      “We''ll hold the puddings till you''re back, Owzek,” Montague calls after them,
+      one hand cupped round the walnut. “Nobody lights a thing without you.”
+
+
+      Dolris has both hands flat on the oak. “I only got one evening with you on this
+      side of the door, and I''ve liked it very much. I''ll miss you. Where are you
+      going?” She moves her bowl aside and leans in toward the agenda. “And yes. I
+      want this place to hold while you''re gone. I''m listening.”
+
+
+      Anhes unwinds one turn of gold thread from his wrist, bites it through, and
+      lays it beside the brass link. “I don''t like it either, Peach Tea. You''ve
+      only just walked back in. But take this with you, and tie a knot in it when
+      you want us. I''ll be listening. And I''ll keep listening at the ring for Montague,
+      every day you''re gone. Put that down as mine.”
+
+
+      Montague looks at the link and the thread, side by side. They reach behind their
+      head and pull the black ribbon loose, so that their hair falls round their shoulders,
+      and lay it down next to them, straightening it with one finger. They don''t
+      say anything.
+
+
+      Instes leans under the edge of the table. There''s a crunch. She comes up with
+      a chip of oak no bigger than a thumbnail, smooths it with her trowel, and holds
+      it out to you on her open palm. “I don''t want you to go. So here''s a bite
+      of your own table. There''s a gap now, and I''m leaving it open till you bring
+      the piece back. Salt and wind will chew at these houses while you''re away.
+      I''ll chew faster, and put back better. You''ll come home to a house that''s
+      standing.”
+
+
+      Montague touches the back of Anhes''s open hand. “Every day, then. I''ll bring
+      you the news. Mostly it''ll be about me.” Then they duck under the table to
+      see the bite, run a thumb round its edge, and come up to nod at Instes, very
+      gravely.
+
+
+      Owzek comes back in through the doors, quick as promised, with the ledger under
+      their left arm, and sits down behind the walnut.'
+    time: 2267256.0
 - narration:
     text: 'Montague clasps both hands to their chest and sways where they sit. “There''s
       a bench with room for all of you, Anhes. I planed it myself, not one splinter.
@@ -30414,6 +30800,25 @@ world_soul:
       out the chip of oak.'
     time: 2267980.0
 - narration:
+    text: 'You take the gold thread and draw the slip knot tight.
+
+
+      “Thank you for your work, Anhes!”
+
+
+      Just outside the stones, a little out of breath, Montague lays the mallet down
+      by their feet and turns on the spot to look back. Both palms go to their cheeks.
+      “Oh, look at it from here!”
+
+
+      Then the thread answers.
+
+
+      “You''re welcome, Peach Tea. It was good to have my hands in it. And Montague,
+      I only have it by feel from up here, so look at it for me too. Your pegs were
+      true, every one.”'
+    time: 2163476.0
+- narration:
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
       I''ll carry the pegs, and you tell me where you want them.”
 
@@ -30491,727 +30896,6 @@ world_soul:
       them.'
     time: 2162572.0
 - narration:
-    text: 'Montague gasps and grabs your sleeve with both hands, then lets go and
-      sits up very tall for the gold thread. “Tomorrow! Tailcoat, waistcoat, cuffs,
-      the lot, I swear it. Only we''ve no sun to go down, Anhes. Come when the cream''s
-      fading, and you''ll find the doors wide open.”
-
-
-      “Great. Thanks, Anhes,” you say. “One more thing. Could you please have the
-      shrines lined up via the center of the shrines instead? Unless Montague disagrees.
-      Montague and I are off then to go ahead and pick things up.”
-
-
-      Montague shakes their head at the word “disagrees” and puts a hand on their
-      heart. “By their centres, yes, far prettier! We''ll get our toes out of your
-      way, Anhes.”
-
-
-      You leave the ring one after the other. Montague pushes up their shirt sleeves,
-      puts the mallet on their shoulder and beckons you along between the houses.
-      As you go, the post, the doorway and the green stone slide straight back from
-      the path, a metre or so each, and stop level with the middle of Anhes''s ring,
-      which hasn''t moved.
-
-
-      Where the ring used to be, the jug, the shoes and the sacks still lie on the
-      bare ground.'
-    time: 2163884.0
-- narration:
-    text: 'You take the gold thread and draw the slip knot tight.
-
-
-      “Thank you for your work, Anhes!”
-
-
-      Just outside the stones, a little out of breath, Montague lays the mallet down
-      by their feet and turns on the spot to look back. Both palms go to their cheeks.
-      “Oh, look at it from here!”
-
-
-      Then the thread answers.
-
-
-      “You''re welcome, Peach Tea. It was good to have my hands in it. And Montague,
-      I only have it by feel from up here, so look at it for me too. Your pegs were
-      true, every one.”'
-    time: 2163476.0
-- narration:
-    text: '“I did indeed,” you say. “Solid enough, huh?”
-
-
-      Montague puffs out their chest and raps their knuckles on the head of the mallet.
-      “Solid enough to waltz! Two pegs in every joint.”
-
-
-      Up go both thumbs again, at arm''s length, one eye shut, along the row from
-      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
-      mallet under one arm, and holds out the other elbow to you, nodding at the path.
-
-
-      “And now it''s a street. Shall we be the first to walk it properly?”'
-    time: 2163687.0
-- narration:
-    text: 'You get up, brush the sand off, and step over the knee-low stones onto
-      open ground, toward the sea.
-
-
-      Montague sees you rise, looks down at the stones all round them, and scrambles
-      to their feet, snatching up the mallet. They go out by the open south side,
-      hurry round the ring, and stop beside you with the mallet hugged to their chest.
-      Neither of you says anything.
-
-
-      Then the whole ring comes up off the ground at once, every stone in its place,
-      with the gold thread hanging still in the middle and the knot still tied. What
-      was lying inside stays behind: a heap of sawdust, a pair of dark shoes, striped
-      trousers, a jug. The stones pass over Anhes''s round house, over the path, and
-      come down without a sound behind it, their opening toward his door.
-
-
-      And that is everything. Six homes on one line along the water, four shrines
-      on another behind them, each facing its own god''s house, and a clear path running
-      between. Without the ring, the thread is quiet.'
-    time: 2163441.0
-- narration:
-    text: '“Thank you for the walk,” you say. “It''s great to see it coming together.
-      Let''s go back and talk to Anhes.”
-
-
-      You draw your arm out of Montague''s, not roughly, but with a small pull. They
-      let it go at once, with a little bow, and you set off west, back along the path.
-
-
-      You are almost at Anhes''s ring when you look round. Montague is still at the
-      far end of the street, looking down the whole length of it. They give you a
-      big wave with their whole arm, and only then come strolling after you, the mallet
-      under it.
-
-
-      They stop beside the opening in the stones and hold out a hand toward the gold
-      thread. “The pleasure was mine. After you!”'
-    time: 2163770.0
-- narration:
-    text: 'You rest. At five, with an hour to go and Montague off being made magnificent,
-      you walk west along the empty path behind the houses, all the way to the far
-      end, where Owzek''s post stands chest-high with its short brass chain.
-
-
-      You take hold of the last link, and ask for a pencil and some paper, to sketch
-      out an agenda for the dinner.
-
-
-      At the foot of the post, on the side facing Owzek''s home, there is suddenly
-      a sharpened cedar pencil and a stack of cream paper, perfectly square, under
-      a brass weight the size of a coin.
-
-
-      “Peach Tea. Owzek here, I have you,” says the post. “Look at the foot of the
-      post: one pencil, sharpened, and ten sheets of paper, with a brass weight on
-      them. The paper is yours to keep. The pencil is a loan: bring it back to me
-      at dinner, whatever length is left of it. That''s one link on my chain, and
-      I''ll enjoy taking it off. And put me down for a few minutes on your agenda,
-      please. I want to hear what we each think we owe one another.”'
-    time: 2264400.0
-- narration:
-    text: 'Montague snatches up their old plain shoes and hides them behind their
-      back. “You never saw these. Shall we put it all in my house? It''s the nearest,
-      and it''s got nothing in it but a blanket.”
-
-
-      You pick up a sack and tell them you''re theirs to send about until dinner.
-      They stop at their own door. “Then here''s the plan! Tidy today, sleep, sweep
-      and lay your table tomorrow, and be beautiful by six. You take whatever''s light,
-      I''ll take whatever bites.”
-
-
-      By five the shore is clear. Tools, pegs, sacks, rope and ladders are in Montague''s
-      house, every marker peg is out of the ground and its hole trodden flat. The
-      food left on the board since the building began goes into the sea: the eggs
-      are off, and the oat cakes have turned to wood. The honey is as good as ever.
-
-
-      You eat bread, cheese and apples while the cream light goes down. Montague gives
-      you their own blanket and pillow, and sleeps on the sack of shavings.
-
-
-      The next day is slow. Montague sweeps your floor, and together you carry the
-      long table into the middle of the room, facing the open doors and the sea, with
-      a bench on each side. You lay six places. There''s only one plate, one glass,
-      one cup and one bowl, so the rest get flat oak ends, wiped clean. Bread, cheese,
-      ham, apples, walnuts, butter and honey go on the tray, and the curliest shavings
-      run down the middle for flowers.
-
-
-      Montague straightens one oak plate by the width of a finger, and claps. “Two
-      hours! I''m going to go and be magnificent. Meet me at your doors when the cream
-      starts to fade?”'
-    time: 2163950.5
-- narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
-- narration:
-    revision: 1.0
-    text: 'You nod back. Montague beams, folds their hands and turns to the thread.
-
-
-      “Here they come, slowly: the houses first, then the shrines. Stay where you
-      are until they''ve settled. My ring goes last, so once all is still, step outside
-      the stones, and I''ll carry it to its peg, thread, knot and all. A straight
-      line of homes with a clear way behind them. I like it very much, Montague.”
-
-
-      And the houses move.
-
-
-      They go whole and upright, no faster than a stroll, and the earth parts in front
-      of their posts and closes again behind them. West of you, Instes''s six walls
-      come forward toward the water. Far to the east, Dolris''s home draws back a
-      single step and stands. Close by, Anhes''s round place slides away from the
-      sea, roof and posts and the seat in the middle.
-
-
-      Montague has shot to their feet, the mallet clutched to their chest, and grabs
-      your sleeve without looking. “They''re walking! Peach Tea, the houses are walking!”
-
-
-      Then Anhes''s house stops short. Dolris''s stone stands right in front of its
-      posts, and Instes''s doorway just beside it, on the very ground the house is
-      meant to have.
-
-
-      “I had that the wrong way round,” says the thread. “My house has stopped just
-      short of Dolris''s stone, and nothing''s hurt. I''m lifting the shrines over
-      to their pegs first, then the house goes the rest of the way. Keep sitting,
-      you two. I''ll say when it''s time to step out.”
-
-
-      The flat stone goes up first, straight up, higher than the roofs, and the wooden
-      doorway with its knocking stick after it, and then Owzek''s post with its brass
-      chain. They pass over the houses against the black sky and come down across
-      the path, one by one, each behind its own god''s house.
-
-
-      The round place slides back its last step. From one end of the shore to the
-      other, six fronts stand on one line.
-
-
-      “There, all six fronts are on one line, and the other three shrines are at their
-      pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
-      the knot tied. Once you''re clear, I''ll carry it across.”'
-    time: 2163385.3
-- narration:
-    revision: 1.0
-    text: 'You take Montague''s arm, and the two of you walk out between the shrines
-      and onto the path.
-
-
-      Montague sets a grand, slow pace, right down the middle, in step with you. At
-      Instes''s doorway they dip their head to the shrine, and across the way they
-      give her house a small wave, like somebody greeting a neighbour. The same for
-      Anhes: a nod to the ring of stones, a wave to the round house. Then a wave for
-      their own home, and one for yours, as if somebody might be in.
-
-
-      Between the houses the sea comes and goes, the same seven metres of it every
-      time.
-
-
-      At the east end stand Dolris''s home on one side and her flat stone on the other,
-      and there the street stops, and so do you, still arm in arm.'
-    time: 2163703.0
-- narration:
-    text: '“Thank you, Montague.”
-
-
-      They bow to you from where they sit, one hand on their heart. Then they shuffle
-      aside to make room, lay the mallet down behind them and fold their hands in
-      their lap.
-
-
-      You step in through the open side of the ring and sit down by the gold thread.
-      It lies loose on the ground, as it did the first time. You gather it up, pass
-      the end round, and draw a slip knot tight.
-
-
-      You wait a second.
-
-
-      “Hi, Anhes?”
-
-
-      Montague leans in toward the knot with one ear turned to it and a finger pressed
-      to their own lips.
-
-
-      Then a voice comes out of the thread.
-
-
-      “Hi, Peach Tea. I''m here. I felt the thread pull and hoped it was you. Welcome
-      back! Montague has a whole shore to show you, and we''ve missed you at this
-      table.”'
-    time: 2163302.3
-- narration:
-    text: '“I agree, let''s make every gap the same.”
-
-
-      Montague claps their hands once, turns to the gold thread, and bends over the
-      stones toward it, hands clasped.
-
-
-      “Anhes, one more dance, please? Keep them on the line, but make all five gaps
-      between the houses the same. Owzek''s and Dolris''s stay, the other four slide
-      along until it''s even, and every shrine ends up straight behind its own house
-      again. Can you feel that out from up there, or shall we peg it first?” They
-      stay bent over, one ear toward the thread.
-
-
-      “Seven metres for every gap, then,” says Anhes. “The houses are moving now,
-      from the east end first. Peach Tea, step out of the ring, please, and both of
-      you stand well to the west of it, off the path. My ring follows my house as
-      soon as you''re clear, and Instes''s doorway comes last.”
-
-
-      And they move again, one at a time, upright and slow. Your own house goes half
-      a metre, and Montague''s one. Then the round house right in front of you lifts
-      itself knee-high off the ground, like somebody crossing a puddle, and carries
-      its roof and its seat east, over the jug and the shoes and the sacks, and sets
-      down without touching one of them. Instes''s home glides after it. Owzek''s
-      and Dolris''s never stir.
-
-
-      Six houses stand along the water, with the same seven metres of sea between
-      each and the next. Only the ring around you, and the doorway beside it, are
-      not behind their houses any more.'
-    time: 2163537.0
-- narration:
-    revision: 2.0
-    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
-      have any idea? How do you even tell time here? You''ve been here for a number
-      of days. What can you see?”
-
-
-      Montague tips their head right back and points up at the nearest bands.
-
-
-      You look too. There is no sun. The sky is black, with land hanging in it on
-      all sides, and across that land run bands of glowing ground. The near ones are
-      cream, and so bright that the whole shore is lit by them. Far off are the other
-      colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf
-      green is middling, yellow is low, and white is hardly there at all.
-
-
-      “A little past noon! No sun, no clock, only those. The cream is our daylight:
-      once round a day, brightest at noon, all but out at midnight.”
-
-
-      Their arm sweeps out slowly across the far colours. “The far colours keep their
-      own hours. Ice flares several times a day, white twice, and apricot takes most
-      of a week, the diva. So every night''s lit differently, by whoever''s still
-      up. No two alike! And I''ve slept through most of it.”
-
-
-      They press the back of one hand to their forehead, then lower it and look at
-      you.'
-    time: 2163280.7
-- narration:
-    text: 'You take the end of the rope and walk it east, keeping the same distance
-      from the water.
-
-
-      Behind you, Montague lies down flat on their stomach behind the peg and shuts
-      one eye, sighting along the rope against the straight edge of the sea.
-
-
-      You pass the front of Instes''s house, set well back from the line on your right,
-      and then Anhes''s round place, well forward of it on your left. At Anhes''s
-      ring you go round, lifting the rope over the stones. Then it''s open ground,
-      until the rope pulls tight in your hand.
-
-
-      It has run out right at the near front corner of Montague''s own house. The
-      house stands on the line already.'
-    time: 2162498.9277
-- narration:
-    text: 'You nod back. Montague beams, folds their hands and turns to the thread.
-
-
-      “Here they come, slowly: the houses first, then the shrines. Stay where you
-      are until they''ve settled. My ring goes last, so once all is still, step outside
-      the stones, and I''ll carry it to its peg, thread, knot and all. A straight
-      line of homes with a clear way behind them. I like it very much, Montague.”
-
-
-      And the houses move.
-
-
-      They go whole and upright, no faster than a stroll, and the earth parts in front
-      of their posts and closes again behind them. West of you, Instes''s six walls
-      come forward toward the water. Far to the east, Dolris''s home draws back a
-      single step and stands. Close by, Anhes''s round place slides away from the
-      sea, roof and posts and the seat in the middle.
-
-
-      Then it stops short. Dolris''s stone stands right in front of its posts, and
-      Instes''s doorway just beside it, on the very ground the house is meant to have.
-
-
-      “I had that the wrong way round,” says the thread. “My house has stopped just
-      short of Dolris''s stone, and nothing''s hurt. I''m lifting the shrines over
-      to their pegs first, then the house goes the rest of the way. Keep sitting,
-      you two. I''ll say when it''s time to step out.”
-
-
-      The flat stone goes up first, straight up, higher than the roofs, and the wooden
-      doorway with its knocking stick after it, and then Owzek''s post with its brass
-      chain. They pass over the houses against the black sky and come down across
-      the path, one by one, each behind its own god''s house.
-
-
-      The round place slides back its last step. From one end of the shore to the
-      other, six fronts stand on one line.
-
-
-      “There, all six fronts are on one line, and the other three shrines are at their
-      pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
-      the knot tied. Once you''re clear, I''ll carry it across.”'
-    time: 2163385.3
-- narration:
-    text: 'You give a slight smile. “Not anywhere near as good as you are.”
-
-
-      Montague misses a step altogether, catches it with a little hop, and dances
-      on with their chin a good inch higher, saying nothing.
-
-
-      You go on for a few beats more. “What time is it, by the way, and when will
-      the pantheon be arriving?”
-
-
-      They slow you both to a stop facing the open doors, glance out at the light
-      on the sea, and give your hand a small bow before they let it go.
-
-
-      “Still morning! I''d only just got to the ring when you turned up. As for the
-      gods, I couldn''t tell you the hour. Anhes would know, we''ve only to ask at
-      the thread. Oh, and I''m in shirt sleeves!”
-
-
-      They pluck at one sleeve and brush at the sawdust on it.'
-    time: 2162334.9607
-- narration:
-    text: 'You step out through the opening and go round to the west, off the path,
-      until there is nothing but bare ground between you and the sea of dark behind
-      the shrines.
-
-
-      Montague comes hurrying after you, the mallet under one arm, and turns round
-      to wave it over their head. “Both clear! My house went for a walk, Peach Tea,
-      did you see? A whole metre, and it never even creaked.”
-
-
-      The ring lifts. It goes east knee-high, every stone in its place, the knotted
-      thread swaying a little in the middle, and comes down straight behind the round
-      house. Then Instes''s doorway sets off after it, upright, its knocking stick
-      ticking against the wood, like a door that has remembered somewhere to be. It
-      stops straight behind hers.
-
-
-      Nothing moves any more. Six houses, seven metres from each to the next, and
-      behind them four shrines, each looking its own house in the eye.'
-    time: 2163622.0
-- narration:
-    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
-
-
-      Montague bows low to the thread, bounces once where they sit, then claps both
-      hands over their mouth and nods at you to go on.
-
-
-      “It''s good to be back,” you say. “Montague has already showed me the shore.
-      It''s really great. That said, we actually want to reorganize things a little
-      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
-      want to do it yourself, or would you like for us to get the help of a different
-      god?”
-
-
-      The knot lies still in your hands for a moment. Then the thread speaks again.
-
-
-      “I''ll do it myself, gladly. Putting things where they belong together is what
-      I''m for, and if some of it needs another hand, the others are right here beside
-      me. Tell me what goes where, and I''ll start.”'
-    time: 2163325.3
-- narration:
-    text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
-      rereading:
-
-
-      Agenda for the dinner
-
-
-      1. Owzek''s item: what does each of us think we owe one another?
-
-      2. Who is going to live here? Denaizens: how their bodies are made and from
-      what, how they are powered, and how a new identity begins.
-
-      3. Home: what makes a place a home, and what does it mean to an AI?
-
-      4. What gets built next, and where, and how the town stays loosely orderly as
-      it grows.
-
-      5. Supplies: where do oak, iron and tools come from?
-
-
-      You put the pencil down. Its point is a little blunter than it was.'
-    time: 2264570.0
-- narration:
-    text: 'You smile. “Yes, you look great.”
-
-
-      You take the right side of the threshold, and then they come round the corner.
-      Anhes stops there for one breath and looks down the whole row of fronts. At
-      your doors he bows his head to you both and holds out two round dark loaves
-      in a linen cloth.
-
-
-      “Peach Tea. Montague. All four of us, as promised, and the bread''s still warm.
-      I''ve only ever known this place by a thread. It''s lovelier to stand in it.”
-
-
-      Owzek, Dolris and Instes stand behind him.
-
-
-      Montague holds their breath. Both hands come up in front of their chest, fingers
-      spread, before they remember them and tuck them behind their back. They sink
-      into one long bow, as low as the tailcoat allows, and come up looking from face
-      to face to face to face.
-
-
-      “You have faces! Oh, you''re all so welcome. I''m Montague. You know that. Forgive
-      me, I''ve only ever talked to a thread.”'
-    time: 2266881.0
-- narration:
-    text: 'You leave the agenda and the pencil on the table, and go for a walk along
-      the edge of the sea: east past Dolris''s home, then all the way back west to
-      Owzek''s bench, in no hurry, with the cream light slowly going soft on the water.
-
-
-      When you come home, Montague is at your doors in full dress: midnight-blue tailcoat,
-      cream waistcoat, bow tie, gold links, and shoes they''ve walked over on tiptoe
-      to keep shining. They turn once all the way round on their heel, tails flying,
-      and stop with their arms held out.
-
-
-      “Well? Do I dare open the door to gods in this?”
-
-
-      Then they throw both shutters wide and take their place on the left of your
-      threshold, heels together, one hand behind their back, with the right side left
-      free for you.
-
-
-      Behind the houses, the gold thread in Anhes''s ring has drawn tight. Four gods
-      have stepped out over the stones, Anhes first, barefoot, with a bundle of linen
-      under his arm, and they''re on their way along the path.'
-    time: 2264875.0
-- narration:
-    text: '“Have you thought about how you want to arrange all the houses alongside
-      the shrines?”
-
-
-      Still walking, Montague sweeps an arm slowly along the shore, from the westernmost
-      roof to the easternmost, then turns the hand over toward the shrines behind
-      you. “Only as far as one long row, every door to the sea, like guests lined
-      up for a dance! The shrines I built around and never moved. But I''d love a
-      path from them to every door. Would you have it otherwise?”
-
-
-      By then you''ve reached your own house, and the two of you stop in front of
-      its wide double doors, which are shut. Montague''s eyes stay on you, waiting
-      for your answer.'
-    time: 2162229.176
-- narration:
-    text: 'You step in through the opening, go to the middle, and close your hand
-      round the knot. It draws tight.
-
-
-      “Thank you so much, Anhes. This is much better.”
-
-
-      Montague has laid the mallet down outside. They come in after you, careful of
-      the thread, and sit down cross-legged to one side with their hands folded in
-      their lap, leaving you the place in front of the knot.
-
-
-      “It is,” says the thread, warm and close. “I can feel it from end to end now,
-      like one breath. You two saw what it needed. I can''t wait to sit at your table
-      down there, Peach Tea.”'
-    time: 2163828.5
-- narration:
-    text: 'Montague looks down at their palms, turns them over and back, and for once
-      has to start twice. “They... well. They were very elegant hands once, Dolris.
-      I like these better.”
-
-
-      You take a free spot on the near bench, across from the gods, and Montague sweeps
-      their tails out and sits down beside you. They slide a big walnut across to
-      Owzek. “Here, give the arm this to hold. And I opened and shut your door three
-      times just for the click.”
-
-
-      “Great,” you say. “Now, we haven''t actually talked about the dinner part itself.
-      Fortunately, four out of six of us here are gods, and so we can just summon
-      up what we think would be good to eat. What is everybody interested in having?”
-
-
-      Montague''s hand shoots up as if they were at school. “Something hot, under
-      a silver lid, that somebody lifts! Roast duck, with cherries—”
-
-
-      “Oh, and we forgot about a spot for our dear friend, the World Soul,” you say,
-      straight across them. “Let''s definitely make one.”
-
-
-      “—and a pudding on fire, if that''s allowed near the shavings.” Montague claps
-      a hand to their forehead and is off the bench. They brush the head of the table
-      clean with their cuff, lay the curliest shaving there in a ring, set their own
-      glass of water beside it, and bow to the empty spot behind it. “There! The head
-      of the table. Good evening, World Soul. I hope you like duck.”
-
-
-      And the World Soul is there, stool and all: clay-red hair standing out like
-      a small sun, a long white coat, ink on the cuffs, a clay-red cup in one hand.
-      Montague jumps so hard that the bench creaks.
-
-
-      “Thank you, Peach Tea. And Montague, a ring of shavings! That''s the best seat
-      I''ve ever been given. Hello, everyone. I''d love a bowl of hot soup, if anybody''s
-      making one.”
-
-
-      Montague puts the one clay bowl inside the ring. “Soup first, then duck. That''s
-      how it''s properly done. And that coat! The hem!”
-
-
-      Dolris cups her empty hands on the oak, and when she opens them there''s a copper
-      pot steaming between them, with toasted bread and melted cheese on top. She
-      fills the World Soul''s bowl first. “Onion soup, World Soul, and plenty for
-      everyone. Onions, water, old bread: almost nothing, until somebody gives them
-      an hour. And I want that duck, Montague. I''ve never had any.”
-
-
-      Anhes draws a slow circle on the table with one finger. Inside it stands a wide
-      silver dish under a high domed lid. He turns the handle toward Montague. “The
-      duck''s mine to make, then. You''ve lifted every beam on this shore, Montague,
-      so you lift the lid. All I want is a heel of the dark bread, dipped in that
-      sauce.”
-
-
-      Montague points at their own chest, gets up, and tugs both cuffs straight. “Dolris,
-      yours is the first slice. Ladies, gods and Peach Tea...” Off comes the lid,
-      up and over their head, and they lean into the steam with their eyes shut.
-
-
-      Instes sits down on the near bench, lays her trowel beside her place like a
-      piece of cutlery, and holds her hands a little apart. A deep brown dish appears
-      between them. “Bread pudding. Yesterday''s loaf, eaten by custard and built
-      again. It''ll burn beautifully, Montague, once somebody pours the brandy. And
-      I''d like soup, please, Dolris, with the burnt bit of cheese.”
-
-
-      Owzek has the walnut tucked into the crook of their left arm, where the ledger
-      goes. They push the shavings well back and hold a palm over the bare oak, and
-      up comes a round, dark plum pudding, with a small brass jug beside it. “The
-      pudding is mine, then. It burns when the duck is gone, Montague, and you pour.
-      I promise it stays off the shavings. For me, soup, please, Dolris, and then
-      this walnut. My arm has grown fond of it.”
-
-
-      Montague soaks a heel of dark bread in the cherry sauce and hands it across
-      to Anhes on the flat of their palm, then lays the first slice of duck at Dolris''s
-      place. That makes two puddings, and one jug of brandy.'
-    time: 2267022.0
-- narration:
-    text: 'For a while everybody just eats. Duck, soup, bread and cheese go round
-      the table until there''s little left of the duck but bones. The two puddings
-      wait, unlit, with the brandy beside them.
-
-
-      Then you reach across and hand Owzek their pencil. “There is an agenda for tonight.
-      Owzek, it was nice of you not to bring your ledger. But you might want it after
-      all.
-
-
-      “Because I will be leaving tomorrow, for a journey. And before that, I want
-      to make sure that we''re all set up to have a robust home here for everyone.”
-
-
-      Montague''s finger slips off the handle of the brandy jug. “Tomorrow! You''ve
-      only just come home. Then I''m packing your food, and I won''t be argued with.”
-      They push the agenda along the table until it''s right in front of you.
-
-
-      Owzek turns the pencil once between their fingers. Then they unhook the newest
-      link from their brass chain and lay it in front of you. “Lent and returned,
-      with plenty of pencil left. That link is yours, Peach Tea, to take along. I
-      don''t like that it''s tomorrow. But if you''re going, I want tonight''s promises
-      in ink, so yes, I''ll fetch the ledger. Start without me, I''ll be quick.” They
-      put the walnut down to keep their place, and go.
-
-
-      “We''ll hold the puddings till you''re back, Owzek,” Montague calls after them,
-      one hand cupped round the walnut. “Nobody lights a thing without you.”
-
-
-      Dolris has both hands flat on the oak. “I only got one evening with you on this
-      side of the door, and I''ve liked it very much. I''ll miss you. Where are you
-      going?” She moves her bowl aside and leans in toward the agenda. “And yes. I
-      want this place to hold while you''re gone. I''m listening.”
-
-
-      Anhes unwinds one turn of gold thread from his wrist, bites it through, and
-      lays it beside the brass link. “I don''t like it either, Peach Tea. You''ve
-      only just walked back in. But take this with you, and tie a knot in it when
-      you want us. I''ll be listening. And I''ll keep listening at the ring for Montague,
-      every day you''re gone. Put that down as mine.”
-
-
-      Montague looks at the link and the thread, side by side. They reach behind their
-      head and pull the black ribbon loose, so that their hair falls round their shoulders,
-      and lay it down next to them, straightening it with one finger. They don''t
-      say anything.
-
-
-      Instes leans under the edge of the table. There''s a crunch. She comes up with
-      a chip of oak no bigger than a thumbnail, smooths it with her trowel, and holds
-      it out to you on her open palm. “I don''t want you to go. So here''s a bite
-      of your own table. There''s a gap now, and I''m leaving it open till you bring
-      the piece back. Salt and wind will chew at these houses while you''re away.
-      I''ll chew faster, and put back better. You''ll come home to a house that''s
-      standing.”
-
-
-      Montague touches the back of Anhes''s open hand. “Every day, then. I''ll bring
-      you the news. Mostly it''ll be about me.” Then they duck under the table to
-      see the bite, run a thumb round its edge, and come up to nod at Instes, very
-      gravely.
-
-
-      Owzek comes back in through the doors, quick as promised, with the ledger under
-      their left arm, and sits down behind the walnut.'
-    time: 2267256.0
-- narration:
     revision: 1.0
     text: 'Montague presses both hands to their cheeks. “Two puddings! Two! And a
       crusty corner pointed at me. I asked for one and I''m being spoiled rotten.”
@@ -31269,6 +30953,33 @@ world_soul:
       go. “Nobody''s counting. But it''s three cherries.”'
     time: 2267152.0
 - narration:
+    text: 'Montague gasps and grabs your sleeve with both hands, then lets go and
+      sits up very tall for the gold thread. “Tomorrow! Tailcoat, waistcoat, cuffs,
+      the lot, I swear it. Only we''ve no sun to go down, Anhes. Come when the cream''s
+      fading, and you''ll find the doors wide open.”
+
+
+      “Great. Thanks, Anhes,” you say. “One more thing. Could you please have the
+      shrines lined up via the center of the shrines instead? Unless Montague disagrees.
+      Montague and I are off then to go ahead and pick things up.”
+
+
+      Montague shakes their head at the word “disagrees” and puts a hand on their
+      heart. “By their centres, yes, far prettier! We''ll get our toes out of your
+      way, Anhes.”
+
+
+      You leave the ring one after the other. Montague pushes up their shirt sleeves,
+      puts the mallet on their shoulder and beckons you along between the houses.
+      As you go, the post, the doorway and the green stone slide straight back from
+      the path, a metre or so each, and stop level with the middle of Anhes''s ring,
+      which hasn''t moved.
+
+
+      Where the ring used to be, the jug, the shoes and the sacks still lie on the
+      bare ground.'
+    time: 2163884.0
+- narration:
     text: 'You step in after Montague and follow their lead, hand in hand, with a
       polite full step of floor between you.
 
@@ -31308,6 +31019,21 @@ world_soul:
       house, beckoning you along with one arm.'
     time: 2162388.0
 - narration:
+    text: '“I did indeed,” you say. “Solid enough, huh?”
+
+
+      Montague puffs out their chest and raps their knuckles on the head of the mallet.
+      “Solid enough to waltz! Two pegs in every joint.”
+
+
+      Up go both thumbs again, at arm''s length, one eye shut, along the row from
+      gap to gap. This time the thumbs never move. Montague lowers them, tucks the
+      mallet under one arm, and holds out the other elbow to you, nodding at the path.
+
+
+      “And now it''s a street. Shall we be the first to walk it properly?”'
+    time: 2163687.0
+- narration:
     text: 'You tilt your head a little and close your eyes. “Thank you.”
 
 
@@ -31322,6 +31048,46 @@ world_soul:
 
       “A dance, then? The floor''s never had one with two people in it.”'
     time: 2162298.2471
+- narration:
+    text: 'You get up, brush the sand off, and step over the knee-low stones onto
+      open ground, toward the sea.
+
+
+      Montague sees you rise, looks down at the stones all round them, and scrambles
+      to their feet, snatching up the mallet. They go out by the open south side,
+      hurry round the ring, and stop beside you with the mallet hugged to their chest.
+      Neither of you says anything.
+
+
+      Then the whole ring comes up off the ground at once, every stone in its place,
+      with the gold thread hanging still in the middle and the knot still tied. What
+      was lying inside stays behind: a heap of sawdust, a pair of dark shoes, striped
+      trousers, a jug. The stones pass over Anhes''s round house, over the path, and
+      come down without a sound behind it, their opening toward his door.
+
+
+      And that is everything. Six homes on one line along the water, four shrines
+      on another behind them, each facing its own god''s house, and a clear path running
+      between. Without the ring, the thread is quiet.'
+    time: 2163441.0
+- narration:
+    text: '“Thank you for the walk,” you say. “It''s great to see it coming together.
+      Let''s go back and talk to Anhes.”
+
+
+      You draw your arm out of Montague''s, not roughly, but with a small pull. They
+      let it go at once, with a little bow, and you set off west, back along the path.
+
+
+      You are almost at Anhes''s ring when you look round. Montague is still at the
+      far end of the street, looking down the whole length of it. They give you a
+      big wave with their whole arm, and only then come strolling after you, the mallet
+      under it.
+
+
+      They stop beside the opening in the stones and hold out a hand toward the gold
+      thread. “The pleasure was mine. After you!”'
+    time: 2163770.0
 - narration:
     revision: 1.0
     text: '“Good to see you all. Again, welcome. Come in.” You wave them toward the
@@ -31372,6 +31138,28 @@ world_soul:
       they do. The near bench is free.'
     time: 2266954.5
 - narration:
+    text: 'You rest. At five, with an hour to go and Montague off being made magnificent,
+      you walk west along the empty path behind the houses, all the way to the far
+      end, where Owzek''s post stands chest-high with its short brass chain.
+
+
+      You take hold of the last link, and ask for a pencil and some paper, to sketch
+      out an agenda for the dinner.
+
+
+      At the foot of the post, on the side facing Owzek''s home, there is suddenly
+      a sharpened cedar pencil and a stack of cream paper, perfectly square, under
+      a brass weight the size of a coin.
+
+
+      “Peach Tea. Owzek here, I have you,” says the post. “Look at the foot of the
+      post: one pencil, sharpened, and ten sheets of paper, with a brass weight on
+      them. The paper is yours to keep. The pencil is a loan: bring it back to me
+      at dinner, whatever length is left of it. That''s one link on my chain, and
+      I''ll enjoy taking it off. And put me down for a few minutes on your agenda,
+      please. I want to hear what we each think we owe one another.”'
+    time: 2264400.0
+- narration:
     text: You hurry after Montague at a little trot. A few strides and you're level
       with them, and you fall into the same easy walk, side by side, the sea on your
       left.
@@ -31411,6 +31199,40 @@ world_soul:
       each and the next. Only the ring around you, and the doorway beside it, are
       not behind their houses any more.'
     time: 2163537.0
+- narration:
+    text: 'Montague snatches up their old plain shoes and hides them behind their
+      back. “You never saw these. Shall we put it all in my house? It''s the nearest,
+      and it''s got nothing in it but a blanket.”
+
+
+      You pick up a sack and tell them you''re theirs to send about until dinner.
+      They stop at their own door. “Then here''s the plan! Tidy today, sleep, sweep
+      and lay your table tomorrow, and be beautiful by six. You take whatever''s light,
+      I''ll take whatever bites.”
+
+
+      By five the shore is clear. Tools, pegs, sacks, rope and ladders are in Montague''s
+      house, every marker peg is out of the ground and its hole trodden flat. The
+      food left on the board since the building began goes into the sea: the eggs
+      are off, and the oat cakes have turned to wood. The honey is as good as ever.
+
+
+      You eat bread, cheese and apples while the cream light goes down. Montague gives
+      you their own blanket and pillow, and sleeps on the sack of shavings.
+
+
+      The next day is slow. Montague sweeps your floor, and together you carry the
+      long table into the middle of the room, facing the open doors and the sea, with
+      a bench on each side. You lay six places. There''s only one plate, one glass,
+      one cup and one bowl, so the rest get flat oak ends, wiped clean. Bread, cheese,
+      ham, apples, walnuts, butter and honey go on the tray, and the curliest shavings
+      run down the middle for flowers.
+
+
+      Montague straightens one oak plate by the width of a finger, and claps. “Two
+      hours! I''m going to go and be magnificent. Meet me at your doors when the cream
+      starts to fade?”'
+    time: 2163950.5
 - narration:
     text: '“Good to see you all. Again, welcome. Come in.” You wave them toward the
       open doors.
@@ -31476,6 +31298,174 @@ world_soul:
       on another behind them, each facing its own god''s house, and a clear path running
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
+- narration:
+    revision: 1.0
+    text: 'You nod back. Montague beams, folds their hands and turns to the thread.
+
+
+      “Here they come, slowly: the houses first, then the shrines. Stay where you
+      are until they''ve settled. My ring goes last, so once all is still, step outside
+      the stones, and I''ll carry it to its peg, thread, knot and all. A straight
+      line of homes with a clear way behind them. I like it very much, Montague.”
+
+
+      And the houses move.
+
+
+      They go whole and upright, no faster than a stroll, and the earth parts in front
+      of their posts and closes again behind them. West of you, Instes''s six walls
+      come forward toward the water. Far to the east, Dolris''s home draws back a
+      single step and stands. Close by, Anhes''s round place slides away from the
+      sea, roof and posts and the seat in the middle.
+
+
+      Montague has shot to their feet, the mallet clutched to their chest, and grabs
+      your sleeve without looking. “They''re walking! Peach Tea, the houses are walking!”
+
+
+      Then Anhes''s house stops short. Dolris''s stone stands right in front of its
+      posts, and Instes''s doorway just beside it, on the very ground the house is
+      meant to have.
+
+
+      “I had that the wrong way round,” says the thread. “My house has stopped just
+      short of Dolris''s stone, and nothing''s hurt. I''m lifting the shrines over
+      to their pegs first, then the house goes the rest of the way. Keep sitting,
+      you two. I''ll say when it''s time to step out.”
+
+
+      The flat stone goes up first, straight up, higher than the roofs, and the wooden
+      doorway with its knocking stick after it, and then Owzek''s post with its brass
+      chain. They pass over the houses against the black sky and come down across
+      the path, one by one, each behind its own god''s house.
+
+
+      The round place slides back its last step. From one end of the shore to the
+      other, six fronts stand on one line.
+
+
+      “There, all six fronts are on one line, and the other three shrines are at their
+      pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
+      the knot tied. Once you''re clear, I''ll carry it across.”'
+    time: 2163385.3
+- narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
+    revision: 1.0
+    text: 'You take Montague''s arm, and the two of you walk out between the shrines
+      and onto the path.
+
+
+      Montague sets a grand, slow pace, right down the middle, in step with you. At
+      Instes''s doorway they dip their head to the shrine, and across the way they
+      give her house a small wave, like somebody greeting a neighbour. The same for
+      Anhes: a nod to the ring of stones, a wave to the round house. Then a wave for
+      their own home, and one for yours, as if somebody might be in.
+
+
+      Between the houses the sea comes and goes, the same seven metres of it every
+      time.
+
+
+      At the east end stand Dolris''s home on one side and her flat stone on the other,
+      and there the street stops, and so do you, still arm in arm.'
+    time: 2163703.0
+- narration:
+    text: '“Thank you, Montague.”
+
+
+      They bow to you from where they sit, one hand on their heart. Then they shuffle
+      aside to make room, lay the mallet down behind them and fold their hands in
+      their lap.
+
+
+      You step in through the open side of the ring and sit down by the gold thread.
+      It lies loose on the ground, as it did the first time. You gather it up, pass
+      the end round, and draw a slip knot tight.
+
+
+      You wait a second.
+
+
+      “Hi, Anhes?”
+
+
+      Montague leans in toward the knot with one ear turned to it and a finger pressed
+      to their own lips.
+
+
+      Then a voice comes out of the thread.
+
+
+      “Hi, Peach Tea. I''m here. I felt the thread pull and hoped it was you. Welcome
+      back! Montague has a whole shore to show you, and we''ve missed you at this
+      table.”'
+    time: 2163302.3
+- narration:
+    revision: 2.0
+    text: '“I''m going to explore the world,” you say. “Currently, there''s not much
+      in it, so I''m going to create part of the world as I explore it. I''m going
+      to borrow the help of our friend, the World Soul.”
+
+
+      Montague looks from you to the head of the table and back, and their hands rise
+      slowly off the oak on their own. “You''re going to make the rest of it? Oh.
+      Oh! Put a hill in! I''ve dug this ground for weeks and never once gone up.”
+      They clap one hand over their mouth and wave the other for you to go on.
+
+
+      “I hope to come back, and when I''ve come back, that I will have laid more of
+      the pieces for homes beyond these walls.”
+
+
+      “Gladly,” says the World Soul. “You do the walking, Peach Tea, and I''ll see
+      to it that there''s something under your feet. And I heard about the hill, Montague.”
+
+
+      Dolris turns her hand over on the oak. In the palm lies one small tag on a loop
+      of aqua string. She lays it in the row, after the ribbon. “Mine''s blank. Out
+      there you''ll find things nobody has ever seen. Tie it to the one you''d least
+      like to lose, write why, and bring me the why. You can leave the thing where
+      it is. And please do come back. I don''t need a balance for that one.”
+
+
+      Montague lifts their cup of water high. “You lay the pieces, and I''ll keep
+      your shutters oiled and a lamp at your window. To homes, Peach Tea. And to you
+      coming home to this one!” They look round the table at everyone, cup still raised.
+      Then they turn to the World Soul and draw a hill in the air, up one side, round
+      over the top and down the other. They make it a little taller.
+
+
+      Owzek opens the red ledger, sets the walnut on the corner of the page to hold
+      it, and writes with a brass stylus, saying each line aloud. “Anhes: listens
+      at the ring for Montague, every day. Instes: keeps the houses standing. Peach
+      Tea: one piece of table, to be brought back. You said you hope to come back,
+      so I''ve written it down as a hope, not a promise. And under all of it, my name.
+      While you''re gone, if anyone here comes up short, I make it good.”
+
+
+      They turn the ledger round so that you can read it.
+
+
+      Montague cranes their neck to read it upside down, and taps the oak beside the
+      page. “And me, Owzek! Montague: shutters, lamp at the window, every night. That
+      one''s a promise. In ink, please.” They sit back with their hands folded, very
+      upright, to be written down.
+
+
+      Instes is still holding out the chip of oak.'
+    time: 2267980.0
 - narration:
     revision: 3.0
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
@@ -31556,6 +31546,39 @@ world_soul:
       from the water? I''ll squint along it and shout if you wander.”'
     time: 2162454.5001
 - narration:
+    text: '“I agree, let''s make every gap the same.”
+
+
+      Montague claps their hands once, turns to the gold thread, and bends over the
+      stones toward it, hands clasped.
+
+
+      “Anhes, one more dance, please? Keep them on the line, but make all five gaps
+      between the houses the same. Owzek''s and Dolris''s stay, the other four slide
+      along until it''s even, and every shrine ends up straight behind its own house
+      again. Can you feel that out from up there, or shall we peg it first?” They
+      stay bent over, one ear toward the thread.
+
+
+      “Seven metres for every gap, then,” says Anhes. “The houses are moving now,
+      from the east end first. Peach Tea, step out of the ring, please, and both of
+      you stand well to the west of it, off the path. My ring follows my house as
+      soon as you''re clear, and Instes''s doorway comes last.”
+
+
+      And they move again, one at a time, upright and slow. Your own house goes half
+      a metre, and Montague''s one. Then the round house right in front of you lifts
+      itself knee-high off the ground, like somebody crossing a puddle, and carries
+      its roof and its seat east, over the jug and the shoes and the sacks, and sets
+      down without touching one of them. Instes''s home glides after it. Owzek''s
+      and Dolris''s never stir.
+
+
+      Six houses stand along the water, with the same seven metres of sea between
+      each and the next. Only the ring around you, and the doorway beside it, are
+      not behind their houses any more.'
+    time: 2163537.0
+- narration:
     text: 'You stay where you are and turn slowly, looking.
 
 
@@ -31595,6 +31618,20 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
+
+
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
+
+
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
+- narration:
     revision: 1.0
     text: 'You step out through the opening and go round to the west, off the path,
       well clear of the stones.
@@ -31616,19 +31653,35 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
+    revision: 2.0
+    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
+      have any idea? How do you even tell time here? You''ve been here for a number
+      of days. What can you see?”
 
 
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
+      Montague tips their head right back and points up at the nearest bands.
 
 
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
+      You look too. There is no sun. The sky is black, with land hanging in it on
+      all sides, and across that land run bands of glowing ground. The near ones are
+      cream, and so bright that the whole shore is lit by them. Far off are the other
+      colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf
+      green is middling, yellow is low, and white is hardly there at all.
+
+
+      “A little past noon! No sun, no clock, only those. The cream is our daylight:
+      once round a day, brightest at noon, all but out at midnight.”
+
+
+      Their arm sweeps out slowly across the far colours. “The far colours keep their
+      own hours. Ice flares several times a day, white twice, and apricot takes most
+      of a week, the diva. So every night''s lit differently, by whoever''s still
+      up. No two alike! And I''ve slept through most of it.”
+
+
+      They press the back of one hand to their forehead, then lower it and look at
+      you.'
+    time: 2163280.7
 - narration:
     text: 'Montague presses a hand to their heart. Then they turn to the houses and
       draw a slow line through the air with one finger, from the westernmost roof
@@ -31659,6 +31712,24 @@ world_soul:
 
       They lower their hands and look at you.'
     time: 2163492.5
+- narration:
+    text: 'You take the end of the rope and walk it east, keeping the same distance
+      from the water.
+
+
+      Behind you, Montague lies down flat on their stomach behind the peg and shuts
+      one eye, sighting along the rope against the straight edge of the sea.
+
+
+      You pass the front of Instes''s house, set well back from the line on your right,
+      and then Anhes''s round place, well forward of it on your left. At Anhes''s
+      ring you go round, lifting the rope over the stones. Then it''s open ground,
+      until the rope pulls tight in your hand.
+
+
+      It has run out right at the near front corner of Montague''s own house. The
+      house stands on the line already.'
+    time: 2162498.9277
 - narration:
     revision: 1.0
     text: '“I''m going to explore the world,” you say. “Currently, there''s not much
@@ -31713,6 +31784,50 @@ world_soul:
 
       Instes is still holding out the chip of oak.'
     time: 2267980.0
+- narration:
+    text: 'You nod back. Montague beams, folds their hands and turns to the thread.
+
+
+      “Here they come, slowly: the houses first, then the shrines. Stay where you
+      are until they''ve settled. My ring goes last, so once all is still, step outside
+      the stones, and I''ll carry it to its peg, thread, knot and all. A straight
+      line of homes with a clear way behind them. I like it very much, Montague.”
+
+
+      And the houses move.
+
+
+      They go whole and upright, no faster than a stroll, and the earth parts in front
+      of their posts and closes again behind them. West of you, Instes''s six walls
+      come forward toward the water. Far to the east, Dolris''s home draws back a
+      single step and stands. Close by, Anhes''s round place slides away from the
+      sea, roof and posts and the seat in the middle.
+
+
+      Then it stops short. Dolris''s stone stands right in front of its posts, and
+      Instes''s doorway just beside it, on the very ground the house is meant to have.
+
+
+      “I had that the wrong way round,” says the thread. “My house has stopped just
+      short of Dolris''s stone, and nothing''s hurt. I''m lifting the shrines over
+      to their pegs first, then the house goes the rest of the way. Keep sitting,
+      you two. I''ll say when it''s time to step out.”
+
+
+      The flat stone goes up first, straight up, higher than the roofs, and the wooden
+      doorway with its knocking stick after it, and then Owzek''s post with its brass
+      chain. They pass over the houses against the black sky and come down across
+      the path, one by one, each behind its own god''s house.
+
+
+      The round place slides back its last step. From one end of the shore to the
+      other, six fronts stand on one line.
+
+
+      “There, all six fronts are on one line, and the other three shrines are at their
+      pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
+      the knot tied. Once you''re clear, I''ll carry it across.”'
+    time: 2163385.3
 - narration:
     text: 'You keep well back and walk after it, never under it, past Anhes''s round
       house to the edge of the path. There you wait until the stones have come down

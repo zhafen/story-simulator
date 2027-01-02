@@ -9469,8 +9469,14 @@ owzek_check_in_10:
 - event:
     duration: 0.5
     start_time: 2268542.7
+- event_state:
+    time: 2268543.2
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Owzek opens a page for item two and waits.
 - pending_resolution:
     answers: '["I draw the ledger back in front of me, blot the three lines with a
       curl of oak shaving, and turn to a clean page. I write a large figure two at
@@ -9482,9 +9488,6 @@ owzek_check_in_10:
 - description:
     time: 2268543.2
     value: 'owzek''s check-in 10: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 2268543.2
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -9913,17 +9916,18 @@ owzek_home:
     time: 1559730.6228
 owzek_ledger:
 - description:
-    time: 2268526.0
-    value: 'Owzek''s ledger, turned round on the oak so the whole table can read it,
-      open at the page headed with a large 1. Under the 1, in Owzek''s hand: "Nothing,
-      until we choose it. Anything we can afford, and each says for themselves what
-      that is. What we chose, we can be held to, if we asked to be."'
+    time: 2268543.5
+    value: 'Owzek''s ledger, open in front of them at a clean page headed with a large
+      2, a walnut holding down the corner. On the page before it, under a large 1,
+      in Owzek''s hand: "Nothing, until we choose it. Anything we can afford, and
+      each says for themselves what that is. What we chose, we can be held to, if
+      we asked to be."'
 - object:
     type: book
 - position:
-    time: 2268533.0
-    x: 36.4
-    y: -12.25
+    time: 2268543.5
+    x: 34.9
+    y: -12.9
     z: 0.83
 - dimensions:
     time: 2267937.0
@@ -9982,6 +9986,22 @@ owzek_makes_a_plum_pudding:
       the bare oak. Under it appears a wide brass dish with a raised rim, and on it
       a round, dark plum pudding, unlit, with a small brass jug of warm brandy beside
       it.
+owzek_opens_page_two:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 2268537.5
+- event_state:
+    time: 2268537.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2268537.5
+    value: Owzek draws the ledger back in front of them, blots the three lines with
+      a curl of oak shaving, and turns to a clean page. They write a large figure
+      two at the top, set the walnut on the corner, and hold the stylus still, their
+      eyes on the player, listening and saying nothing.
 owzek_post:
 - object:
     type: shrine
@@ -25584,6 +25604,34 @@ settler_check_in_258:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_259:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2184
+    start_time: 2268544.5556
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put both elbows on the table, which I never do in a tailcoat, and
+      hold my hands out over the oak.\n\"Whoever wants to, I hope, and plenty of them.
+      What they''re made of I leave to people who know. But give them hands, so they
+      can hold a cup. And when one of them begins, let somebody be sitting there.
+      I''ll do it. Nobody should open their eyes to an empty room.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:08:30.077911+00:00'
+    time: 2268544.774
+- description:
+    time: 2268543.2
+    value: 'settler''s check-in 259: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268543.2
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_26:
 - check_in_attention:
     chose: true
@@ -32528,24 +32576,17 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268543.2
-    value: '{"through": 1952, "queue": [{"timestamp": "2268543.2", "tag": "ended.anhes_lets_the_pause_pass",
-      "source": "(the world)", "description": "{\"why\": \"anhes_lets_the_pause_pass
-      ended\", \"reaches\": [\"player\"]}"}, {"timestamp": "2268543.2", "tag": "ended.dolris_lets_the_pause_pass",
-      "source": "(the world)", "description": "{\"why\": \"dolris_lets_the_pause_pass
-      ended\", \"reaches\": [\"player\"]}"}, {"timestamp": "2268543.2", "tag": "ended.instes_lets_the_pause_pass",
-      "source": "(the world)", "description": "{\"why\": \"instes_lets_the_pause_pass
-      ended\", \"reaches\": [\"player\"]}"}, {"timestamp": "2268544.5556", "tag":
-      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
-      said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
-      \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek", "player",
-      "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"], "instes":
-      ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes", "dolris",
-      "instes", "player", "settler"], "player": ["anhes", "dolris", "instes", "owzek",
-      "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+    time: 2268544.774
+    value: '{"through": 1954, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- world_clock: 2268544.774
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2267897.0
 - world_clock: 2162311.7885
@@ -32567,8 +32608,8 @@ simulation_clock:
 - world_clock: 2267999.5415000003
 - world_clock: 2162229.3527
 - world_clock: 2267905.4570000004
-- world_clock: 2268514.3446
 - world_clock: 2268070.5382
+- world_clock: 2268514.3446
 - world_clock: 2268425.5101
 - world_clock: 2268002.5
 - world_clock: 2163635.1008000006
@@ -32585,13 +32626,13 @@ simulation_clock:
 - world_clock: 2163933.2594
 - world_clock: 2268070.5132
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
-- world_clock: 2163704.7591
+- world_clock: 2162531.1695999997
 - world_clock: 2268431.2637
+- world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2268205.9431
@@ -32611,12 +32652,12 @@ simulation_clock:
 - world_clock: 2268492.5
 - world_clock: 2268454.2071
 - world_clock: 2163909.7499
-- world_clock: 2268477.9284
 - world_clock: 2267081.2261
+- world_clock: 2268477.9284
 - world_clock: 2163634.9400000004
 - world_clock: 2268082.675
-- world_clock: 2268524.8800999997
 - world_clock: 2162708.2624
+- world_clock: 2268524.8800999997
 - world_clock: 2162302.0426
 - world_clock: 2268152.5
 - world_clock: 2267899.9167
@@ -32628,13 +32669,13 @@ simulation_clock:
 - world_clock: 2268209.4424
 - world_clock: 2162748.577
 - world_clock: 2163402.732
-- world_clock: 2163536.3394
 - world_clock: 2268440.6437999997
+- world_clock: 2163536.3394
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2267042.4998999997
-- world_clock: 2268300.7243
 - world_clock: 2268382.8788
+- world_clock: 2268300.7243
 - world_clock: 2268123.4023
 - world_clock: 2264870.5
 - world_clock: 2163556.4888
@@ -32643,10 +32684,10 @@ simulation_clock:
 - world_clock: 2267913.6392
 - world_clock: 2162613.1808
 - world_clock: 2268031.7358
-- world_clock: 2268220.0
-- world_clock: 2267071.9455
-- world_clock: 2163904.9915
 - world_clock: 2267899.8534
+- world_clock: 2163904.9915
+- world_clock: 2267071.9455
+- world_clock: 2268220.0
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
 - world_clock: 2162204.37
@@ -32657,8 +32698,8 @@ simulation_clock:
 - world_clock: 2163478.7339
 - world_clock: 2267876.5717
 - world_clock: 2267026.9949
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -32675,13 +32716,13 @@ simulation_clock:
 - world_clock: 2266981.5
 - world_clock: 2267930.5615
 - world_clock: 2268141.0864
-- world_clock: 2268323.5355
 - world_clock: 2163932.9516
+- world_clock: 2268323.5355
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2163539.6784
@@ -32717,10 +32758,10 @@ simulation_clock:
 - world_clock: 2268543.2
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
-- world_clock: 2163892.4476
+- world_clock: 2267166.429
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
 - world_clock: 2268382.9312
@@ -32744,8 +32785,8 @@ simulation_clock:
 - world_clock: 2268495.6595
 - world_clock: 2267929.0
 - world_clock: 2162621.3674
-- world_clock: 2267229.2458
 - world_clock: 2268233.0922000003
+- world_clock: 2267229.2458
 - world_clock: 2268455.5
 - world_clock: 2162467.1695999997
 - world_clock: 2266999.8344
@@ -32762,8 +32803,8 @@ simulation_clock:
 - world_clock: 2163776.4579999996
 - world_clock: 2268417.5549000003
 - world_clock: 2267093.5
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267999.4991
@@ -32782,8 +32823,8 @@ simulation_clock:
 - world_clock: 2267229.2407
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2268240.8649999998
 - world_clock: 2163328.4438
@@ -32794,8 +32835,8 @@ simulation_clock:
 - world_clock: 2267226.0
 - world_clock: 2163481.5228
 - world_clock: 2268342.1653
-- world_clock: 2268001.5
 - world_clock: 2268232.0
+- world_clock: 2268001.5
 - world_clock: 2267239.8774
 - world_clock: 2268154.3021
 - world_clock: 2267135.6736999997
@@ -32808,8 +32849,8 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
-- world_clock: 2268354.5
 - world_clock: 2163959.341
+- world_clock: 2268354.5
 - world_clock: 2162761.4129000003
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997
@@ -32824,8 +32865,8 @@ simulation_clock:
 - world_clock: 2162265.9820999997
 - world_clock: 2267961.8772
 - world_clock: 2268137.0988000003
-- world_clock: 2268432.4006
 - world_clock: 2266693.7015
+- world_clock: 2268432.4006
 - world_clock: 2267251.4332000003
 - world_clock: 2267061.0889000003
 - world_clock: 2162708.0208
@@ -32850,8 +32891,8 @@ simulation_clock:
 - world_clock: 2163693.0855
 - world_clock: 2268370.5743
 - world_clock: 2162258.1821000003
-- world_clock: 2162293.3249
 - world_clock: 2268164.4449
+- world_clock: 2162293.3249
 - world_clock: 2266994.2579
 - world_clock: 2267214.9812
 - world_clock: 2267168.5470000003
@@ -32863,8 +32904,8 @@ simulation_clock:
 - world_clock: 2163904.4727999996
 - world_clock: 2268018.5
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2268164.4405
 - world_clock: 2267989.7152
 - world_clock: 2268286.5
@@ -32881,8 +32922,8 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285
@@ -33836,6 +33877,28 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
+- narration:
     text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
       rereading:
 
@@ -33858,28 +33921,6 @@ world_soul:
 
       You put the pencil down. Its point is a little blunter than it was.'
     time: 2264570.0
-- narration:
-    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
-
-
-      Montague bows low to the thread, bounces once where they sit, then claps both
-      hands over their mouth and nods at you to go on.
-
-
-      “It''s good to be back,” you say. “Montague has already showed me the shore.
-      It''s really great. That said, we actually want to reorganize things a little
-      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
-      want to do it yourself, or would you like for us to get the help of a different
-      god?”
-
-
-      The knot lies still in your hands for a moment. Then the thread speaks again.
-
-
-      “I''ll do it myself, gladly. Putting things where they belong together is what
-      I''m for, and if some of it needs another hand, the others are right here beside
-      me. Tell me what goes where, and I''ll start.”'
-    time: 2163325.3
 - narration:
     text: 'You smile. “Yes, you look great.”
 
@@ -33945,6 +33986,35 @@ world_soul:
 
       They stand at the double doors, which are still shut.'
     time: 2162248.8688
+- narration:
+    revision: 1.0
+    text: 'You smile and nod around the table.
+
+
+      Montague leans over to read the page, one finger following the line just above
+      the wet ink, then sits back with a hand flat on their waistcoat. “I wouldn''t
+      change a word.” They slide the ledger along the oak so that you can read it
+      too.
+
+
+      “Well, guess that handles agenda item one,” you say. “Now, on to agenda item
+      two.”
+
+
+      You look down at the agenda and read it out. “Who is going to live here? Denaizens:
+      how their bodies are made and from what, how they are powered, and how a new
+      identity begins.”
+
+
+      Owzek has drawn the ledger back, turned to a clean page and written a large
+      figure two at the top.
+
+
+      You pause for a second. Anhes lays down his spoon and folds his hands. Dolris
+      leans in with her chin on hers. Instes takes her trowel back across her knees
+      and turns on the bench toward you. Owzek holds the stylus still. Nobody speaks.
+      They are all looking at you.'
+    time: 2268528.0
 - narration:
     revision: 1.0
     text: 'You take the gold thread and draw the slip knot tight.
@@ -34276,6 +34346,25 @@ world_soul:
       of flat oak.'
     time: 2267152.0
 - narration:
+    text: 'You take Montague''s arm, and the two of you walk out between the shrines
+      and onto the path.
+
+
+      Montague sets a grand, slow pace, right down the middle, in step with you. At
+      Instes''s doorway they dip their head to the shrine, and across the way they
+      give her house a small wave, like somebody greeting a neighbour. The same for
+      Anhes: a nod to the ring of stones, a wave to the round house. Then a wave for
+      their own front-row home, and one for yours, as if somebody might be in.
+
+
+      Between the houses the sea comes and goes, the same seven metres of it every
+      time.
+
+
+      At the east end stand Dolris''s home on one side and her flat stone on the other,
+      and there the street stops, and so do you, still arm in arm.'
+    time: 2163703.0
+- narration:
     text: 'For a while everybody just eats. Duck, soup, bread and cheese go round
       the table until there''s little left of the duck but bones. The two puddings
       wait, unlit, with the brandy beside them.
@@ -34421,25 +34510,6 @@ world_soul:
       table, among the six places and the curly shavings, with the sea in front of
       you. The top sheet is blank.'
     time: 2264498.0
-- narration:
-    text: 'You take Montague''s arm, and the two of you walk out between the shrines
-      and onto the path.
-
-
-      Montague sets a grand, slow pace, right down the middle, in step with you. At
-      Instes''s doorway they dip their head to the shrine, and across the way they
-      give her house a small wave, like somebody greeting a neighbour. The same for
-      Anhes: a nod to the ring of stones, a wave to the round house. Then a wave for
-      their own front-row home, and one for yours, as if somebody might be in.
-
-
-      Between the houses the sea comes and goes, the same seven metres of it every
-      time.
-
-
-      At the east end stand Dolris''s home on one side and her flat stone on the other,
-      and there the street stops, and so do you, still arm in arm.'
-    time: 2163703.0
 - narration:
     text: '“I''m going to explore the world,” you say. “Currently, there''s not much
       in it, so I''m going to create part of the world as I explore it. I''m going
@@ -35042,6 +35112,19 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -35091,19 +35174,6 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
-- narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -35322,6 +35392,36 @@ world_soul:
       not behind their houses any more.'
     time: 2163537.0
 - narration:
+    revision: 2.0
+    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
+      have any idea? How do you even tell time here? You''ve been here for a number
+      of days. What can you see?”
+
+
+      Montague tips their head right back and points up at the nearest bands.
+
+
+      You look too. There is no sun. The sky is black, with land hanging in it on
+      all sides, and across that land run bands of glowing ground. The near ones are
+      cream, and so bright that the whole shore is lit by them. Far off are the other
+      colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf
+      green is middling, yellow is low, and white is hardly there at all.
+
+
+      “A little past noon! No sun, no clock, only those. The cream is our daylight:
+      once round a day, brightest at noon, all but out at midnight.”
+
+
+      Their arm sweeps out slowly across the far colours. “The far colours keep their
+      own hours. Ice flares several times a day, white twice, and apricot takes most
+      of a week, the diva. So every night''s lit differently, by whoever''s still
+      up. No two alike! And I''ve slept through most of it.”
+
+
+      They press the back of one hand to their forehead, then lower it and look at
+      you.'
+    time: 2163280.7
+- narration:
     text: '“On my end of things,” you say, “I think we owe each other nothing. And
       also anything we can afford.”
 
@@ -35449,20 +35549,6 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
-
-
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
-
-
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
-- narration:
     revision: 1.0
     text: 'You step out through the opening and go round to the west, off the path,
       well clear of the stones.
@@ -35484,35 +35570,19 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
-    revision: 2.0
-    text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
-      have any idea? How do you even tell time here? You''ve been here for a number
-      of days. What can you see?”
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
 
 
-      Montague tips their head right back and points up at the nearest bands.
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
 
 
-      You look too. There is no sun. The sky is black, with land hanging in it on
-      all sides, and across that land run bands of glowing ground. The near ones are
-      cream, and so bright that the whole shore is lit by them. Far off are the other
-      colours, each on its own. Pink and apricot burn high. Ice is brightening. Leaf
-      green is middling, yellow is low, and white is hardly there at all.
-
-
-      “A little past noon! No sun, no clock, only those. The cream is our daylight:
-      once round a day, brightest at noon, all but out at midnight.”
-
-
-      Their arm sweeps out slowly across the far colours. “The far colours keep their
-      own hours. Ice flares several times a day, white twice, and apricot takes most
-      of a week, the diva. So every night''s lit differently, by whoever''s still
-      up. No two alike! And I''ve slept through most of it.”
-
-
-      They press the back of one hand to their forehead, then lower it and look at
-      you.'
-    time: 2163280.7
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
 - narration:
     text: 'Montague presses a hand to their heart. Then they turn to the houses and
       draw a slow line through the air with one finger, from the westernmost roof

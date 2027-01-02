@@ -228,14 +228,14 @@ anhes:
       to follow back as well.
     time: 2269258.3000000003
 - thought:
+    text: They each love a material, and I keep looking at the gaps between them.
+      I did not know I wanted a curtain until I said it.
+    time: 2269509.7
+- thought:
     text: I gave all those boards gladly, and only now see that they had no beginning.
       I hope Montague still comes and sits by the thread when there is nothing to
       ask for.
     time: 2269354.0
-- thought:
-    text: They each love a material, and I keep looking at the gaps between them.
-      I did not know I wanted a curtain until I said it.
-    time: 2269509.7
 - gender:
     pronouns: he/him
     time: 2266883.56
@@ -4284,11 +4284,6 @@ dolris:
     thread: main
     type: chat
 - thought:
-    text: I spend my days asking what things are worth, and what I want most is one
-      place where nobody asks it of me. I didn't know that until I heard myself say
-      it.
-    time: 2269656.7
-- thought:
     text: Oak from nowhere has always bothered me; I could never fill in its tag.
       I may have to wait a very long time for that first plank, and I find I want
       to.
@@ -4302,6 +4297,11 @@ dolris:
     text: If I get one copper roof on this street, I will walk past it every day to
       see how far it has turned. That's vanity, I think, and I don't mind it.
     time: 2269471.7
+- thought:
+    text: I spend my days asking what things are worth, and what I want most is one
+      place where nobody asks it of me. I didn't know that until I heard myself say
+      it.
+    time: 2269656.7
 - gender:
     pronouns: she/her
     time: 2266886.56
@@ -10186,6 +10186,25 @@ ledger_asked_for:
       making a quick copy of it with their godly powers. The ledger is closed under
       Owzek's hands. The World Soul sits on the stool at the head of the table, within
       reach. Owzek decides what to do and what to say, if anything.
+ledger_copy:
+- object:
+    type: book
+- dimensions:
+    time: 2269752.0
+    x: 0.2
+    y: 0.3
+    z: 0.04
+- description:
+    time: 2269752.0
+    value: A copy of Owzek's ledger, page for page as it stood at the end of the dinner's
+      agenda, in Owzek's hand, with the same page folded and empty pages at the back.
+      Its cover is clay red, to match the World Soul's hem. Made by Owzek for the
+      World Soul.
+- position:
+    time: 2269765.5
+    x: 33.6
+    y: -12.5
+    z: 0.85
 linen_bandage:
 - object:
     type: bandage
@@ -10831,6 +10850,14 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 9.3333
+    start_time: 2269754.3
+    text: Here. Every page, as it stands tonight. The folded one is folded in yours
+      as well; you were here, you know what's in it. The empty pages at the back are
+      for the next steps.
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268751.0
     text: 'Thank you for not softening it. Then there''s one thing here I can''t guarantee,
@@ -10877,16 +10904,6 @@ owzek:
     thread: main
     type: chat
 - thought:
-    text: I've never let a second ledger exist before, and it sits easier with me
-      than I'd have guessed. Nothing in it was said behind anybody's back tonight,
-      and a promise is safer written down in two places.
-    time: 2269748.4
-- thought:
-    text: I spend my days counting what goes between people, and the thing I love
-      about my house by the water is that nothing in it needs counting. Montague built
-      me a bench for two and never asked who the other half was for.
-    time: 2269638.7
-- thought:
     text: They all gave something before anyone asked them to, and now it is mine
       to keep straight. I want the minds to have a house before the bodies do; a coat
       rack with nobody to come to it is a sad thing.
@@ -10901,6 +10918,16 @@ owzek:
       to its own roof creak. And I'd like one piece of my own metal in that house,
       small, where a hand or a thought would find it first.
     time: 2269490.7
+- thought:
+    text: I've never let a second ledger exist before, and it sits easier with me
+      than I'd have guessed. Nothing in it was said behind anybody's back tonight,
+      and a promise is safer written down in two places.
+    time: 2269748.4
+- thought:
+    text: I spend my days counting what goes between people, and the thing I love
+      about my house by the water is that nothing in it needs counting. Montague built
+      me a bench for two and never asked who the other half was for.
+    time: 2269638.7
 - thought:
     text: Anhes is right that gifts from nowhere leave no trail, and that has bothered
       my ledger hand since the first beam. The trees will outlast our patience, so
@@ -11789,8 +11816,15 @@ owzek_check_in_20:
 - event:
     duration: 1.0
     start_time: 2269747.4
+- event_state:
+    time: 2269748.4
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Owzek draws a copy of the whole ledger out of the original and gives it
+      to the World Soul.
 - pending_resolution:
     answers: '["I lay my palm flat on the red cover, and draw my hand slowly sideways
       over the oak. Under it a second ledger appears, the same size and the same pages,
@@ -11805,9 +11839,6 @@ owzek_check_in_20:
 - description:
     time: 2269747.47
     value: 'owzek''s check-in 20: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 2269747.47
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -12114,6 +12145,22 @@ owzek_door:
     x: -12.0
     y: -9.98
     z: 0.1
+owzek_draws_out_a_copy:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2269748.6
+- event_state:
+    time: 2269748.6
+    value: complete
+- involved_entity: owzek owzek_ledger ledger_copy
+- description:
+    time: 2269748.6
+    value: Owzek lays their palm flat on the red cover and draws their hand slowly
+      sideways over the oak. Under it a second ledger appears, the same size and with
+      the same pages, the folded page folded in it too, but with a clay-red cover
+      to match the World Soul's hem.
 owzek_draws_the_street:
 - object:
     type: event
@@ -12212,6 +12259,20 @@ owzek_goes_in_and_sits:
       the settler and the player can both see it. Then they step in, barefoot, go
       round to the far bench and sit down on the other side of Anhes, facing the sea.
       Their eyes go along the six places, then to the sheet at the end of the table.
+owzek_holds_out_the_copy:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2269752.7
+- event_state:
+    time: 2269752.7
+    value: complete
+- involved_entity: owzek world_soul ledger_copy
+- description:
+    time: 2269752.7
+    value: Owzek picks the second ledger up in both hands and holds it out to the
+      World Soul at the head of the table.
 owzek_home:
 - object:
     type: building site
@@ -18806,6 +18867,29 @@ player_check_in_260:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_261:
+- event:
+    duration: 0.1722
+    start_time: 2269763.6333
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:26:27.311688+00:00'
+    time: 2269763.8055
+- object:
+    type: event
+- description:
+    time: 2269763.8041
+    value: 'player''s check-in 261: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269763.8041
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    instead_of: 2269767.4
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
 player_check_in_27:
 - event:
     duration: 0.1641
@@ -23238,6 +23322,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.2222
+    heard_by: player anhes dolris instes owzek settler
+    start_time: 2269763.8041
+    text: It matches your hem! Oh, Owzek, well done.
+    thread: main
+    type: chat
+- speech:
     duration: 6.6667
     start_time: 2266946.5
     text: You have faces! Oh, you're all so welcome. I'm Montague. You know that.
@@ -23331,71 +23422,6 @@ settler:
       things begin.
     time: 2269320.0103999996
 - thought:
-    text: They're not done yet. Hush, and listen.
-    time: 2269438.7179
-- thought:
-    text: I want the house for the bodies on our street, where I can wave at it in
-      the mornings. I won't have anybody's first steps be lonely ones.
-    time: 2269204.3498
-- thought:
-    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
-      far too beautiful for me to sit still.
-    time: 2269446.5046000006
-- thought:
-    text: I have polished these shoes every time a speck landed on them. Perhaps I
-      might try leaving one scuff. One. A small one.
-    time: 2269494.5480000004
-- thought:
-    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
-      town half standing before they come back.
-    time: 2269307.3279
-- thought:
-    text: Building! My whole back remembers building, and I am absurdly happy about
-      it.
-    time: 2269198.0118
-- thought:
-    text: Owzek, who came with a pudding and a ledger and a walnut, and thinks they
-      have to bring something. I'll make them come empty-handed one evening and feed
-      them till they can't stand.
-    time: 2269666.7271000003
-- thought:
-    text: Four offers on the table and every one of them kind. I want to hear what
-      Peach Tea makes of it, so for once I shall hold my tongue.
-    time: 2269178.459
-- thought:
-    text: She bit my table and I've never been prouder of a table. Nobody is ever
-      to mend that gap.
-    time: 2269646.8411
-- thought:
-    text: I've stood on earth from my first breath and dug ditches in it and never
-      once thought of it as a wall. And glass! I want glass so badly I could sing.
-    time: 2269438.242
-- thought:
-    text: Number three is left. What makes a place a home. I know mine by the knock
-      on the post and the lamp in the window, but I want to hear it from people who
-      have had more than one.
-    time: 2269591.7062
-- thought:
-    text: 'Everything I love, I learned with these hands: the posts, the blisters,
-      the bread. I want every one of them to get to keep that, and I am frightened
-      of how many will have to stand in line for it.'
-    time: 2269178.2259
-- thought:
-    text: I want to grow something, instead of asking for it. I want to know what
-      the others know about where things begin.
-    time: 2269319.8269999996
-- thought:
-    text: Every house the same oak is a wardrobe with one coat in it. I want the town
-      to have a wardrobe.
-    time: 2269446.2821000004
-- thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
-- thought:
-    text: '"Walked home by all of us." I shall be thinking of that one when I light
-      the lamp tonight.'
-    time: 2269280.3038
-- thought:
     text: My own tree. The first plank of it shan't be a wall. It'll be the bench
       in the square, and Dolris shall tell me what it's worth while sitting on it.
     time: 2269427.7182
@@ -23408,6 +23434,10 @@ settler:
       have to practise an M.
     time: 2269739.0206000004
 - thought:
+    text: They matched it to the hem. They thought of the hem! Owzek has hidden depths
+      of taste.
+    time: 2269763.8041
+- thought:
     text: For whoever builds after us. I owe this world a small forest already, if
       I count honestly, and I find I like owing that.
     time: 2269397.4645
@@ -23416,8 +23446,19 @@ settler:
       turning into a squirrel in evening dress.
     time: 2269378.638
 - thought:
+    text: They're not done yet. Hush, and listen.
+    time: 2269438.7179
+- thought:
     text: Patience, Monty. Let them read it out before you start planning the curtains.
     time: 2269315.5345
+- thought:
+    text: I want the house for the bodies on our street, where I can wave at it in
+      the mornings. I won't have anybody's first steps be lonely ones.
+    time: 2269204.3498
+- thought:
+    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
+      far too beautiful for me to sit still.
+    time: 2269446.5046000006
 - thought:
     text: He gave me my hair, my shoes, my first loaf, my roof. Of course I'll call
       him for company. I would have kept calling for boards just to hear his voice.
@@ -23434,6 +23475,10 @@ settler:
       candles of talk left in me.
     time: 2269730.1592
 - thought:
+    text: I have polished these shoes every time a speck landed on them. Perhaps I
+      might try leaving one scuff. One. A small one.
+    time: 2269494.5480000004
+- thought:
     text: I have a whole street in my fingertip. Let me get it out in good order,
       and then hear the others.
     time: 2269204.5689
@@ -23443,6 +23488,10 @@ settler:
 - thought:
     text: Dolris made a joke! I shall treasure it longer than the acorns.
     time: 2269430.4674
+- thought:
+    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
+      town half standing before they come back.
+    time: 2269307.3279
 - thought:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
@@ -23464,13 +23513,30 @@ settler:
       weep, and I have already wept twice tonight.'
     time: 2269260.5215
 - thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269198.0118
+- thought:
     text: A plan! An actual plan, and I'm in it up to the knees. What's left is the
       third one, what makes a place a home, and I've been saving myself for that.
     time: 2269560.5763
 - thought:
+    text: Owzek, who came with a pudding and a ledger and a walnut, and thinks they
+      have to bring something. I'll make them come empty-handed one evening and feed
+      them till they can't stand.
+    time: 2269666.7271000003
+- thought:
+    text: Four offers on the table and every one of them kind. I want to hear what
+      Peach Tea makes of it, so for once I shall hold my tongue.
+    time: 2269178.459
+- thought:
     text: They leave tomorrow, and I don't know how often they get to put their guard
       down out there. I can at least see to it that they do tonight.
     time: 2269720.197
+- thought:
+    text: She bit my table and I've never been prouder of a table. Nobody is ever
+      to mend that gap.
+    time: 2269646.8411
 - thought:
     text: Owzek is right and I was so busy with mirrors that I forgot who comes first.
       I like being wrong in such good company.
@@ -23482,6 +23548,15 @@ settler:
     text: I have prayed for every post and peg I own. It was lovely, and I am a little
       ashamed of it. I want to grow something.
     time: 2269319.6363999997
+- thought:
+    text: I've stood on earth from my first breath and dug ditches in it and never
+      once thought of it as a wall. And glass! I want glass so badly I could sing.
+    time: 2269438.242
+- thought:
+    text: Number three is left. What makes a place a home. I know mine by the knock
+      on the post and the lamp in the window, but I want to hear it from people who
+      have had more than one.
+    time: 2269591.7062
 - thought:
     text: I'd like to know what each of them would say, when the door's open and it's
       late and nobody is being grand.
@@ -23507,13 +23582,33 @@ settler:
       and I may not be patient enough to deserve it, but I mean to try.
     time: 2269358.5536
 - thought:
+    text: 'Everything I love, I learned with these hands: the posts, the blisters,
+      the bread. I want every one of them to get to keep that, and I am frightened
+      of how many will have to stand in line for it.'
+    time: 2269178.2259
+- thought:
+    text: I want to grow something, instead of asking for it. I want to know what
+      the others know about where things begin.
+    time: 2269319.8269999996
+- thought:
+    text: Every house the same oak is a wardrobe with one coat in it. I want the town
+      to have a wardrobe.
+    time: 2269446.2821000004
+- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
     time: 2269599.5741
 - thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
+- thought:
+    text: '"Walked home by all of us." I shall be thinking of that one when I light
+      the lamp tonight.'
+    time: 2269280.3038
 - memory:
     content: At the first dinner Instes gave me three acorns, to plant inland where
       they won't shade anybody.
@@ -33798,6 +33893,39 @@ settler_check_in_35:
 - check_in_attention:
     wake: true
     why: player_fades_out ended; player left sight
+settler_check_in_350:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1708
+    start_time: 2269763.6333
+- outcome:
+    progress: complete
+    value: 'World 2269763.8041 s: settler only waits, in their own words: I look from
+      the clay-red cover to the World Soul''s hem and back again, and clap, softly,
+      with just my fingertips. Says aloud: "It matches your hem! Oh, Owzek, well done."
+      Everyone within 20 m hears it.'
+- event_state:
+    time: 2269763.8041
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look from the clay-red cover to the World Soul''s hem and back again,
+      and clap, softly, with just my fingertips. \"It matches your hem! Oh, Owzek,
+      well done.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:26:19.072633+00:00'
+    time: 2269763.8041
+- description:
+    time: 2269748.4
+    value: 'settler''s check-in 350: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
 settler_check_in_36:
 - check_in_attention:
     chose: true
@@ -41939,6 +42067,7 @@ simulation_clock:
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997
 - world_clock: 2163843.7099
+- world_clock: 2269763.8055
 - world_clock: 2268801.4374
 - world_clock: 2267100.6393
 - world_clock: 2269430.4674
@@ -42014,6 +42143,7 @@ simulation_clock:
 - world_clock: 2163834.6003
 - world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2269763.8041
 - world_clock: 2268164.4405
 - world_clock: 2269372.0
 - world_clock: 2267989.7152
@@ -42054,13 +42184,15 @@ simulation_clock:
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
 - turn_state:
-    time: 2269748.4
-    value: '{"through": 2511, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
+    time: 2269763.8055
+    value: '{"through": 2516, "queue": [{"timestamp": "2269766.0263", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -47096,3 +47228,17 @@ world_soul_takes_a_seat:
       rays like a small sun, a long white coat with a clay-red hem, and ink on the
       cuffs. They hold a clay-red cup of their own, and sit down at the seventh place
       the settler has just laid.'
+world_soul_takes_the_copy:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2269763.8
+- event_state:
+    time: 2269763.8
+    value: complete
+- involved_entity: world_soul owzek ledger_copy
+- description:
+    time: 2269763.8
+    value: The World Soul takes the clay-red ledger in both hands, and bows their
+      head to Owzek.

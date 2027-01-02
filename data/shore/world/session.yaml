@@ -7329,8 +7329,21 @@ iron_hinges:
     y: -10.2
     z: 0.0
 journey_is_explained:
+- event:
+    duration: 0.5
+    start_time: 2268017.0
 - object:
     type: event
+- description:
+    time: 2268008.5
+    value: 'Peach Tea has answered Dolris''s question: they are going to explore the
+      world, and since there is not much in it yet, create part of it as they go,
+      with the World Soul''s help. They hope to come back, having laid more of the
+      pieces for homes beyond these walls. The World Soul has said yes. Instes is
+      still holding out the chip of oak to Peach Tea, and the agenda for tonight lies
+      in front of Peach Tea, not yet begun. Owzek is back with the ledger and the
+      pencil. Each answers for themselves, briefly, so that the others get a word
+      in.'
 - event:
     duration: 0.5
     start_time: 2268001.0
@@ -7338,14 +7351,6 @@ journey_is_explained:
     time: 2267994.0
     value: planned
 - involved_entity: anhes owzek dolris instes settler
-- description:
-    time: 2267994.0
-    value: 'Peach Tea has answered Dolris''s question: they are going to explore the
-      world, and since there is not much in it yet, create part of it as they go,
-      with the World Soul''s help. The World Soul has said yes. Instes is still holding
-      out the chip of oak to Peach Tea, and the agenda for tonight lies in front of
-      Peach Tea, not yet begun. Owzek is back with the ledger and the pencil. Each
-      answers for themselves, briefly, so that the others get a word in.'
 ladders_appear:
 - object:
     type: event
@@ -9469,6 +9474,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 7.3333
+    start_time: 2267999.0
+    text: I hope to come back, and when I've come back, that I will have laid more
+      of the pieces for homes beyond these walls. Homes beyond eternity.
+    thread: main
+    type: chat
+- speech:
     duration: 13.7778
     start_time: 2267036.5
     text: Great. Now, we haven't actually talked about the dinner part itself. Fortunately,
@@ -11498,6 +11510,53 @@ player_check_in_147:
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_148:
+- event:
+    duration: 0.151
+    start_time: 2267996.0777999996
+- event_state:
+    time: 2267996.2288
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:45:55.224028+00:00'
+    time: 2267996.2287999997
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2267989.7152
+    value: 'player''s check-in 148: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_149:
+- event:
+    duration: 0.1658
+    start_time: 2267999.3333
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:46:08.612572+00:00'
+    time: 2267999.4991
+- object:
+    type: event
+- description:
+    time: 2267996.2287999997
+    value: 'player''s check-in 149: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267996.2287999997
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: world_soul said something
     woken_by_speech: true
 player_check_in_15:
 - event:
@@ -15679,13 +15738,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -15693,9 +15745,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -15708,6 +15761,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -15783,6 +15842,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 5.7778
+    start_time: 2267990.3
+    text: You're going to make the rest of it? Oh. Oh! Put a hill in! I've dug this
+      ground for weeks and never once gone up.
+    thread: main
+    type: chat
+- speech:
     duration: 1.7778
     start_time: 2163825.2
     text: The pleasure was mine. After you!
@@ -15802,16 +15868,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -15846,13 +15912,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -15860,6 +15919,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -16955,6 +17021,22 @@ settler_answers_as_if_on_oath:
     time: 2162304.4731
     value: The settler straightens up, chin high, keeping hold of the player's hand,
       and lays the other hand on their breast as if swearing an oath.
+settler_asks_for_a_hill:
+- object:
+    type: event
+- event:
+    duration: 8.0
+    start_time: 2267989.8
+- event_state:
+    time: 2267989.8
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2267989.8
+    value: The settler looks from the player to the World Soul at the head of the
+      table and back, and their hands rise slowly off the oak on their own. Having
+      spoken, they clap one hand over their mouth and wave the other for the player
+      to go on.
 settler_asks_for_one_more_dance:
 - object:
     type: event
@@ -21748,8 +21830,14 @@ settler_check_in_221:
 - event:
     duration: 0.1596
     start_time: 2267989.5556
+- event_state:
+    time: 2267989.7152
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler asks for a hill, then waves the player on.
 - pending_resolution:
     answers: '["I look from the player to the World Soul at the head of the table
       and back, and my hands rise slowly off the oak on their own.\n\"You''re going
@@ -21762,13 +21850,27 @@ settler_check_in_221:
 - description:
     time: 2267969.5034
     value: 'settler''s check-in 221: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2267969.5034
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_222:
+- event:
+    duration: 0.2082
+    start_time: 2267999.3333
+- object:
+    type: event
+- description:
+    time: 2267999.4991
+    value: 'settler''s check-in 222: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2267999.4991
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: world_soul said something
+    woken_by_speech: true
 settler_check_in_23:
 - check_in_attention:
     chose: true
@@ -28407,15 +28509,18 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2267989.7152
-    value: '{"through": 1680, "queue": [{"timestamp": "2267999.3333", "tag": "speech.chat.world_soul",
-      "source": "world_soul", "description": "{\"why\": \"world_soul said something\",
-      \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}],
-      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
-      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
-      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
-      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
-      ["anhes", "dolris", "instes", "owzek", "player"]}}'
+    time: 2267999.4991
+    value: '{"through": 1687, "queue": [{"timestamp": "2268006.3333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268016.0556", "tag": "speech.chat.world_soul", "source": "world_soul", "description":
+      "{\"why\": \"world_soul said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris",
+      "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek",
+      "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"],
+      "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes",
+      "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes",
+      "owzek", "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
 - world_clock: 2163571.2462
@@ -28574,6 +28679,7 @@ simulation_clock:
 - world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
+- world_clock: 2267999.4991
 - world_clock: 2267061.2606
 - world_clock: 2163100.9925
 - world_clock: 2163858.7253
@@ -28654,6 +28760,7 @@ simulation_clock:
 - world_clock: 2162304.4730999996
 - world_clock: 2163827.1318
 - world_clock: 2163827.3284
+- world_clock: 2267996.2287999997
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
@@ -31032,10 +31139,10 @@ world_soul:
 - object:
     type: world soul
 - speech:
-    duration: 5.3333
-    start_time: 2267994.0
+    duration: 7.5556
+    start_time: 2268008.5
     text: Gladly. You do the walking, Peach Tea, and I'll see to it that there's something
-      under your feet.
+      under your feet. And I heard about the hill, Montague.
     thread: main
     type: chat
 - sprite:

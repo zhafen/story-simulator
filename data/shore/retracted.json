@@ -138,24 +138,6 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_105",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "anhes came into sight; dolris came into sight; instes came into sight; owzek came into sight"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_104",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "player_catches_up ended"
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_185",
   "component": "check_in_attention",
   "fields": {
@@ -171,6 +153,24 @@
    "wake": true,
    "why": "anhes said something",
    "woken_by_speech": true
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_105",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "anhes came into sight; dolris came into sight; instes came into sight; owzek came into sight"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_104",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "player_catches_up ended"
   },
   "n": 0
  },
@@ -231,28 +231,19 @@
   "n": 0
  },
  {
+  "alias": "settler_check_in_3",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_check_in_16",
   "component": "check_in_attention",
   "fields": {
    "wake": true,
    "why": "player said something"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_14",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true,
-   "why": "settler_half_swoons ended; player said something"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_3",
-  "component": "check_in_attention",
-  "fields": {
-   "wake": true
   },
   "n": 0
  },
@@ -266,20 +257,11 @@
   "n": 0
  },
  {
-  "alias": "settler_check_in_11",
-  "component": "check_in_attention",
-  "fields": {
-   "arrival": true,
-   "wake": true
-  },
-  "n": 0
- },
- {
-  "alias": "settler_check_in_12",
+  "alias": "settler_check_in_14",
   "component": "check_in_attention",
   "fields": {
    "wake": true,
-   "why": "settler_half_swoons ended"
+   "why": "settler_half_swoons ended; player said something"
   },
   "n": 0
  },
@@ -298,6 +280,24 @@
   "fields": {
    "wake": true,
    "why": "player_waves_a_little ended"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_11",
+  "component": "check_in_attention",
+  "fields": {
+   "arrival": true,
+   "wake": true
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_12",
+  "component": "check_in_attention",
+  "fields": {
+   "wake": true,
+   "why": "settler_half_swoons ended"
   },
   "n": 0
  },
@@ -1083,6 +1083,15 @@
   "fields": {
    "time": 2267869.0,
    "value": "After ten quiet minutes of eating, Peach Tea has handed Owzek's pencil back, said that there is an agenda for tonight and that Owzek might want the ledger after all, and told everybody that they leave tomorrow on a journey, and that before then they want to make sure everyone here is set up to have a home. It is the first anyone at the table has heard of a journey: where to and for how long has not been said. The sheet with the agenda lies at the end of the table. The duck is down to bones; the two puddings wait, unlit. Owzek has the pencil; the ledger is on the shelf by the door of Owzek's house, at the far west end of the row. Each answers for themselves, briefly, so that the others get a word in."
+  },
+  "n": 0
+ },
+ {
+  "alias": "journey_is_explained",
+  "component": "description",
+  "fields": {
+   "time": 2267994.0,
+   "value": "Peach Tea has answered Dolris's question: they are going to explore the world, and since there is not much in it yet, create part of it as they go, with the World Soul's help. The World Soul has said yes. Instes is still holding out the chip of oak to Peach Tea, and the agenda for tonight lies in front of Peach Tea, not yet begun. Owzek is back with the ledger and the pencil. Each answers for themselves, briefly, so that the others get a word in."
   },
   "n": 0
  },
@@ -5267,9 +5276,9 @@
   "alias": "settler",
   "component": "speech",
   "fields": {
-   "duration": 16.8889,
-   "start_time": 2163280.732,
-   "text": "A little past noon. No sun, no clock, only those! The cream ones light us: round once a day, brightest at noon, almost nothing at midnight, and then I sleep. They're just past their best now. The far ones please themselves. Ice flares several times a day, white twice, and apricot takes most of a week, the diva.",
+   "duration": 5.3333,
+   "start_time": 2163699.0,
+   "text": "Perfect. Not a tooth missing. Peach Tea, we have a street! Shall we be the first to walk it properly?",
    "thread": "main",
    "type": "chat"
   },
@@ -5279,9 +5288,9 @@
   "alias": "settler",
   "component": "speech",
   "fields": {
-   "duration": 5.3333,
-   "start_time": 2163699.0,
-   "text": "Perfect. Not a tooth missing. Peach Tea, we have a street! Shall we be the first to walk it properly?",
+   "duration": 16.8889,
+   "start_time": 2163280.732,
+   "text": "A little past noon. No sun, no clock, only those! The cream ones light us: round once a day, brightest at noon, almost nothing at midnight, and then I sleep. They're just past their best now. The far ones please themselves. Ice flares several times a day, white twice, and apricot takes most of a week, the diva.",
    "thread": "main",
    "type": "chat"
   },
@@ -5330,6 +5339,18 @@
    "duration": 13.7778,
    "start_time": 2267028.5,
    "text": "Great. Now, we haven't actually talked about the dinner part itself. Fortunately, four out of six of us here are gods, and so we can just summon up what we think would be good to eat. What is everybody interested in having?",
+   "thread": "main",
+   "type": "chat"
+  },
+  "n": 0
+ },
+ {
+  "alias": "world_soul",
+  "component": "speech",
+  "fields": {
+   "duration": 5.3333,
+   "start_time": 2267994.0,
+   "text": "Gladly. You do the walking, Peach Tea, and I'll see to it that there's something under your feet.",
    "thread": "main",
    "type": "chat"
   },

@@ -1096,6 +1096,33 @@
   "n": 0
  },
  {
+  "alias": "secret_keepers",
+  "component": "description",
+  "fields": {
+   "time": 2268867.8,
+   "value": "Peach Tea has said who may know that the world is an eidolon: they would love to tell anybody who directly asks, but not everybody can know it, or the world would become only about being an echo. Those at the table are told because they are the first people of this world, and to some extent they are now secret keepers. That doesn't throw out what Owzek wrote under item two (whoever comes to live here gets told this, plainly, by one of us, the day they ask). Anybody who manages to reach the domain of the gods has the right to the secret; not everybody who reaches the shore city, since there will be a good population here. Many may guess it before then. People in the other world have not been told either, though many suspect it, perhaps wrongly. In saying so Peach Tea slipped, and first said 'our world' for the other world. Each may say what they honestly make of being a secret keeper and of this rule, agreeing or not, or say nothing at all; a sentence or two."
+  },
+  "n": 0
+ },
+ {
+  "alias": "dolris_keeps_the_secret",
+  "component": "description",
+  "fields": {
+   "time": 2268908.0,
+   "value": "Dolris waits for Owzek to finish, the curled shaving turning slowly between her fingers, and answers. Then she tucks the shaving into her sash, and looks at the player as she says the last of it."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_bumps_the_players_elbow",
+  "component": "description",
+  "fields": {
+   "time": 2268932.4,
+   "value": "The settler looks from Dolris to the player and gives a small firm nod, and bumps the player's elbow lightly with theirs, saying nothing."
+  },
+  "n": 0
+ },
+ {
   "alias": "dark_bread_other_half",
   "component": "dimensions",
   "fields": {
@@ -1607,6 +1634,15 @@
   "n": 0
  },
  {
+  "alias": "settler_bumps_the_players_elbow",
+  "component": "event",
+  "fields": {
+   "duration": 2.0,
+   "start_time": 2268932.4
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_check_in_105",
   "component": "event",
   "fields": {
@@ -1756,6 +1792,15 @@
   "fields": {
    "duration": 12.0,
    "start_time": 2266929.4
+  },
+  "n": 0
+ },
+ {
+  "alias": "dolris_keeps_the_secret",
+  "component": "event",
+  "fields": {
+   "duration": 25.0,
+   "start_time": 2268908.0
   },
   "n": 0
  },
@@ -2768,6 +2813,24 @@
   "n": 0
  },
  {
+  "alias": "dolris_keeps_the_secret",
+  "component": "event_state",
+  "fields": {
+   "time": 2268908.0,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_bumps_the_players_elbow",
+  "component": "event_state",
+  "fields": {
+   "time": 2268932.4,
+   "value": "complete"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler",
   "component": "facing",
   "fields": {
@@ -2954,6 +3017,14 @@
   "n": 0
  },
  {
+  "alias": "settler_bumps_the_players_elbow",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player dolris"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_offers_an_elbow",
   "component": "involved_entity",
   "fields": {
@@ -2966,14 +3037,6 @@
   "component": "involved_entity",
   "fields": {
    "value": "settler player"
-  },
-  "n": 0
- },
- {
-  "alias": "settler_opens_the_doors_wide",
-  "component": "involved_entity",
-  "fields": {
-   "value": "player"
   },
   "n": 0
  },
@@ -2994,10 +3057,26 @@
   "n": 0
  },
  {
+  "alias": "dolris_keeps_the_secret",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player settler anhes owzek instes world_soul"
+  },
+  "n": 0
+ },
+ {
   "alias": "player_stands_at_the_doors",
   "component": "involved_entity",
   "fields": {
    "value": "settler"
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_opens_the_doors_wide",
+  "component": "involved_entity",
+  "fields": {
+   "value": "player"
   },
   "n": 0
  },
@@ -3307,6 +3386,14 @@
   "n": 0
  },
  {
+  "alias": "settler_bumps_the_players_elbow",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_shows_the_roofs",
   "component": "object",
   "fields": {
@@ -3324,6 +3411,14 @@
  },
  {
   "alias": "the_sky_this_morning",
+  "component": "object",
+  "fields": {
+   "type": "event"
+  },
+  "n": 0
+ },
+ {
+  "alias": "dolris_keeps_the_secret",
   "component": "object",
   "fields": {
    "type": "event"
@@ -3435,6 +3530,15 @@
   "n": 1
  },
  {
+  "alias": "dolris_check_in_13",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "Dolris will keep it too, without sending anybody the wrong way, and lets the player know she heard 'our world'."
+  },
+  "n": 0
+ },
+ {
   "alias": "settler_stands_by_the_doors",
   "component": "outcome",
   "fields": {
@@ -3458,6 +3562,15 @@
   "fields": {
    "progress": "complete",
    "value": "World 71.46 s: the kiss given, the player straightens up, the settler's hand still in theirs."
+  },
+  "n": 0
+ },
+ {
+  "alias": "settler_check_in_287",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "The settler agrees with Dolris about 'our world'."
   },
   "n": 0
  },
@@ -3579,20 +3692,20 @@
   "n": 0
  },
  {
-  "alias": "player_check_in_19",
-  "component": "outcome",
-  "fields": {
-   "progress": "complete",
-   "value": "World 78.5837 s: the player lets the settler finish."
-  },
-  "n": 0
- },
- {
   "alias": "settler_check_in_104",
   "component": "outcome",
   "fields": {
    "progress": "complete",
    "value": "The settler walks on beside the player to the double doors of the player's home, and there steps to one side of them."
+  },
+  "n": 0
+ },
+ {
+  "alias": "player_check_in_19",
+  "component": "outcome",
+  "fields": {
+   "progress": "complete",
+   "value": "World 78.5837 s: the player lets the settler finish."
   },
   "n": 0
  },
@@ -5321,6 +5434,18 @@
   "n": 0
  },
  {
+  "alias": "dolris",
+  "component": "speech",
+  "fields": {
+   "duration": 12.6667,
+   "start_time": 2268911.5,
+   "text": "I'll keep it too. I leave tags blank when I can't say a thing's worth. This will be the first one I leave blank when I can. But if I see somebody bent over it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question. Ask it.'",
+   "thread": "main",
+   "type": "chat"
+  },
+  "n": 0
+ },
+ {
   "alias": "player",
   "component": "speech",
   "fields": {
@@ -5399,6 +5524,18 @@
    "duration": 13.7778,
    "start_time": 2267028.5,
    "text": "Great. Now, we haven't actually talked about the dinner part itself. Fortunately, four out of six of us here are gods, and so we can just summon up what we think would be good to eat. What is everybody interested in having?",
+   "thread": "main",
+   "type": "chat"
+  },
+  "n": 0
+ },
+ {
+  "alias": "dolris",
+  "component": "speech",
+  "fields": {
+   "duration": 4.2222,
+   "start_time": 2268928.0,
+   "text": "And I did hear you say 'our world', just now. You don't have to take that back for us.",
    "thread": "main",
    "type": "chat"
   },

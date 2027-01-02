@@ -3762,15 +3762,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 12.6667
-    start_time: 2268911.5
-    text: I'll keep it too. I leave tags blank when I can't say a thing's worth. This
-      will be the first one I leave blank when I can. But if I see somebody bent over
-      it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question.
-      Ask it.'
-    thread: main
-    type: chat
-- speech:
     duration: 18.4444
     start_time: 2268323.5
     text: I think we owe each other a proper look. Before I say what somebody's work
@@ -3784,6 +3775,15 @@ dolris:
     duration: 1.1111
     start_time: 2268153.0
     text: None from me either.
+    thread: main
+    type: chat
+- speech:
+    duration: 13.1111
+    start_time: 2268912.0
+    text: I can keep it too. I leave a tag blank when there's something I'm not saying
+      yet, and anyone may ask me why it's blank. What I won't do is write something
+      false on it. So if somebody guesses, and asks me whether they're right, I'll
+      say yes.
     thread: main
     type: chat
 - speech:
@@ -3859,13 +3859,6 @@ dolris:
     duration: 1.7778
     start_time: 2267213.0
     text: Oh. No, I couldn't have weighed that.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.2222
-    start_time: 2268928.0
-    text: And I did hear you say 'our world', just now. You don't have to take that
-      back for us.
     thread: main
     type: chat
 - sprite:
@@ -4306,6 +4299,23 @@ dolris_beam_west:
 - mass:
     time: 1646641.8927
     value: 37.0
+dolris_can_keep_it_too:
+- object:
+    type: event
+- event:
+    duration: 22.0
+    start_time: 2268908.0
+- event_state:
+    time: 2268908.0
+    value: complete
+- involved_entity: player settler anhes owzek instes world_soul
+- description:
+    time: 2268908.0
+    value: Dolris turns her head to Owzek and keeps still until they have finished.
+      Then she opens her right hand on the oak, the curled shaving lying in it, and
+      looks across at the player. Having spoken, she closes her fingers loosely round
+      the shaving again and reaches over with her other hand for a crust of the dark
+      bread.
 dolris_chair_east:
 - parent: dolris_home
 - picture:
@@ -4530,12 +4540,12 @@ dolris_check_in_13:
 - event_state:
     time: 2268896.3
     value: complete
-- object:
-    type: event
 - outcome:
     progress: complete
-    value: Dolris will keep it too, without sending anybody the wrong way, and lets
-      the player know she heard 'our world'.
+    value: 'Dolris will keep it too, but won''t write anything false on a blank tag:
+      whoever guesses and asks gets a yes.'
+- object:
+    type: event
 - pending_resolution:
     answers: '["I wait for Owzek to finish, the curled shaving turning slowly between
       my fingers.\n\n\"I''ll keep it too. I leave tags blank when I can''t say a thing''s
@@ -4964,21 +4974,7 @@ dolris_keeps_a_shaving:
       breathes in, and lays both hands flat on the oak, fingers spread, as if to feel
       the whole length of it. Having spoken, she reaches over, picks one curled shaving
       out of the heap, and closes it carefully in her right hand to keep.
-dolris_keeps_the_secret:
-- object:
-    type: event
-- event:
-    duration: 25.0
-    start_time: 2268908.0
-- event_state:
-    time: 2268908.0
-    value: complete
-- involved_entity: player settler anhes owzek instes world_soul
-- description:
-    time: 2268908.0
-    value: Dolris waits for Owzek to finish, the curled shaving turning slowly between
-      her fingers, and answers. Then she tucks the shaving into her sash, and looks
-      at the player as she says the last of it.
+dolris_keeps_the_secret: []
 dolris_lets_the_pause_pass:
 - object:
     type: event
@@ -11724,13 +11720,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 4.6667
-    start_time: 2162212.3149
-    text: Have you thought about how you want to arrange all the houses alongside
-      the shrines?
-    thread: main
-    type: chat
-- speech:
     duration: 5.1111
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
@@ -11741,6 +11730,13 @@ player:
     duration: 2.4444
     start_time: 2163832.0
     text: Thank you so much, Anhes. This is much better.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.6667
+    start_time: 2162212.3149
+    text: Have you thought about how you want to arrange all the houses alongside
+      the shrines?
     thread: main
     type: chat
 - speech:
@@ -19347,6 +19343,20 @@ second_water_barrel:
     time: 658985.1
     value: 63.0
 secret_keepers:
+- description:
+    time: 2268867.8
+    value: 'Peach Tea has said who may know that the world is an eidolon: they would
+      love to tell anybody who directly asks, but not everybody can know it, or the
+      world would become only about being an echo. Those at the table are told because
+      they are the first people of this world, and to some extent they are now secret
+      keepers. That doesn''t throw out what Owzek wrote under item two (whoever comes
+      to live here gets told this, plainly, by one of us, the day they ask). Anybody
+      who manages to reach the domain of the gods has the right to the secret; not
+      everybody who reaches the shore city, since there will be a good population
+      here. Many may guess it before then. People in the other world have not been
+      told either, though many suspect it, perhaps wrongly. Each may say what they
+      honestly make of being a secret keeper and of this rule, agreeing or not, or
+      say nothing at all; a sentence or two.'
 - event_state:
     time: 2268880.3
     value: complete
@@ -19364,21 +19374,6 @@ secret_keepers:
     progress: complete
     value: Said.
 - involved_entity: anhes owzek dolris instes settler
-- description:
-    time: 2268867.8
-    value: 'Peach Tea has said who may know that the world is an eidolon: they would
-      love to tell anybody who directly asks, but not everybody can know it, or the
-      world would become only about being an echo. Those at the table are told because
-      they are the first people of this world, and to some extent they are now secret
-      keepers. That doesn''t throw out what Owzek wrote under item two (whoever comes
-      to live here gets told this, plainly, by one of us, the day they ask). Anybody
-      who manages to reach the domain of the gods has the right to the secret; not
-      everybody who reaches the shore city, since there will be a good population
-      here. Many may guess it before then. People in the other world have not been
-      told either, though many suspect it, perhaps wrongly. In saying so Peach Tea
-      slipped, and first said ''our world'' for the other world. Each may say what
-      they honestly make of being a secret keeper and of this rule, agreeing or not,
-      or say nothing at all; a sentence or two.'
 settler:
 - facing:
     time: 2162334.9607
@@ -19402,19 +19397,6 @@ settler:
     start_time: 2260802.5
     text: Two hours! I'm going to go and be magnificent. Meet me at your doors when
       the cream starts to fade?
-    thread: main
-    type: chat
-- speech:
-    duration: 6.6667
-    start_time: 2162614.5
-    text: Five metres back for Anhes. And Instes is hiding behind the line, two and
-      a half! She comes forward. Next peg here, please.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2267114.0
-    text: Dolris, yours is the first slice. Ladies, gods and Peach Tea...
     thread: main
     type: chat
 - speech:
@@ -19451,6 +19433,13 @@ settler:
     start_time: 2163926.8
     text: You never saw these. Shall we put it all in my house? It's the nearest,
       and it's got nothing in it but a blanket.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.6667
+    start_time: 2162614.5
+    text: Five metres back for Anhes. And Instes is hiding behind the line, two and
+      a half! She comes forward. Next peg here, please.
     thread: main
     type: chat
 - speech:
@@ -19557,13 +19546,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -19571,9 +19553,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -19586,6 +19569,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -19693,18 +19682,18 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -19759,6 +19748,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
@@ -19767,8 +19762,8 @@ settler:
     type: chat
 - speech:
     duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
+    start_time: 2267114.0
+    text: Dolris, yours is the first slice. Ladies, gods and Peach Tea...
     thread: main
     type: chat
 - speech:
@@ -19804,13 +19799,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -19818,6 +19806,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -21442,20 +21437,7 @@ settler_builds_the_round_place:
     time: 1228766.499
     value: complete
 - involved_entity: settler
-settler_bumps_the_players_elbow:
-- object:
-    type: event
-- event:
-    duration: 2.0
-    start_time: 2268932.4
-- event_state:
-    time: 2268932.4
-    value: complete
-- involved_entity: player dolris
-- description:
-    time: 2268932.4
-    value: The settler looks from Dolris to the player and gives a small firm nod,
-      and bumps the player's elbow lightly with theirs, saying nothing.
+settler_bumps_the_players_elbow: []
 settler_carries_the_rope_east:
 - object:
     type: event
@@ -28003,11 +27985,11 @@ settler_check_in_287:
 - event_state:
     time: 2268932.4225
     value: complete
-- object:
-    type: event
 - outcome:
     progress: complete
-    value: The settler agrees with Dolris about 'our world'.
+    value: The settler listens.
+- object:
+    type: event
 - pending_resolution:
     answers: '["I look from Dolris to the player and give a small firm nod, and bump
       the player''s elbow lightly with mine. I say nothing."]'
@@ -36636,6 +36618,28 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
+- narration:
     text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
       rereading:
 
@@ -36658,28 +36662,6 @@ world_soul:
 
       You put the pencil down. Its point is a little blunter than it was.'
     time: 2264570.0
-- narration:
-    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
-
-
-      Montague bows low to the thread, bounces once where they sit, then claps both
-      hands over their mouth and nods at you to go on.
-
-
-      “It''s good to be back,” you say. “Montague has already showed me the shore.
-      It''s really great. That said, we actually want to reorganize things a little
-      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
-      want to do it yourself, or would you like for us to get the help of a different
-      god?”
-
-
-      The knot lies still in your hands for a moment. Then the thread speaks again.
-
-
-      “I''ll do it myself, gladly. Putting things where they belong together is what
-      I''m for, and if some of it needs another hand, the others are right here beside
-      me. Tell me what goes where, and I''ll start.”'
-    time: 2163325.3
 - narration:
     text: 'You smile. “Yes, you look great.”
 
@@ -38105,6 +38087,19 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
+- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -38154,19 +38149,6 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
-- narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -38512,20 +38494,6 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
-
-
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
-
-
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
-- narration:
     revision: 1.0
     text: 'You step out through the opening and go round to the west, off the path,
       well clear of the stones.
@@ -38546,6 +38514,20 @@ world_soul:
       Nothing moves any more. Six houses, seven metres from each to the next, and
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
+- narration:
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
+
+
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
+
+
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
 - narration:
     revision: 2.0
     text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
@@ -38709,6 +38691,85 @@ world_soul:
       It has run out right at the near front corner of Montague''s own house. The
       house stands on the line already.'
     time: 2162498.9277
+- narration:
+    revision: 2.0
+    text: '“I would love for us to tell anybody who directly asks,” you say, “but
+      not everybody can know this. Because otherwise, the world would become just
+      about how we''re only echoes of another world.”
+
+
+      Montague turns their cup round once on the oak, thinking it over, and then nods.
+
+
+      “It''s only because you are the first people of this world that you''re told
+      this.”
+
+
+      Montague looks round the table, one face after the other, and last at you, and
+      lays a hand on their heart.
+
+
+      “And to that end, you will to some extent be secret keepers now. That doesn''t
+      mean that we can reject what you said, Owzek.”
+
+
+      At “secret keepers” Montague glances over their shoulder at the open doors and
+      the dark beyond them, and lays one finger to their lips.
+
+
+      “In fact, I think anybody who reaches the domain of the gods, or even the first
+      shore city, potentially... well, no, because there''s going to be a good population
+      here. Anybody who reaches the domain of the gods, who manages to do so, has
+      the right to the secret that the world is an eidolon. And many may even guess
+      it before then.” Montague has counted the gods round the table on one finger,
+      and got as far as their own waistcoat.
+
+
+      “People in our world have not been... people in the other world, I mean to say,
+      have not been told that they are part of an eidolon. But many in the other world
+      do suspect it. It might not be accurate, though.”
+
+
+      “I can do that,” Montague says. “Nobody''s first morning should be about it.
+      Breakfast first. But if they ask me to my face, they''ll get it straight.” They
+      look at you for a long moment, then pick up the board of bread and cheese and
+      hold it out to you, the best piece turned your way, before they pass it on round
+      the table.
+
+
+      Owzek adds a few words to the line under the figure two, folds the page over
+      on itself, corner to corner, and presses the crease flat with a thumb so that
+      the writing is hidden. “I can keep it. I wrote ‘the day they ask’, and that
+      still stands. I won''t go knocking on doors with it. But I won''t lie about
+      it either: if somebody looks at me and asks, they get a yes, wherever they''re
+      standing. And this ledger goes home to Relere, so nobody trips over that page
+      by accident.”
+
+
+      Dolris opens her right hand on the oak, the curled shaving lying in it, and
+      looks across at you. “I can keep it too. I leave a tag blank when there''s something
+      I''m not saying yet, and anyone may ask me why it''s blank. What I won''t do
+      is write something false on it. So if somebody guesses, and asks me whether
+      they''re right, I''ll say yes.” She closes her fingers loosely round the shaving
+      again, and reaches for a crust of the dark bread.
+
+
+      Anhes winds the gold thread back round his left wrist, one slow turn at a time.
+      “It doesn''t sit easily with me. I built my room without walls so that nothing
+      would be hidden in it. But I can wait to be asked, as long as I never have to
+      pretend. And if I see somebody following the thread towards it, I won''t steer
+      them off. I''ll walk beside them, so they aren''t alone when they get there.”
+
+
+      Instes takes a piece of rye bread from the board, and taps the water jug with
+      a knuckle so that it rings. “I''ll keep it. But a secret nobody can get at goes
+      rotten, like a beam plastered over. So I''ll leave a gap by it, as I do in my
+      own wall: I won''t point, and I won''t brick it up. Anybody who puts an eye
+      to the gap and asks me can come in.”
+
+
+      She bites into the bread.'
+    time: 2268821.0
 - narration:
     revision: 1.0
     text: 'You smile and try a bit of both at once. Across the table Montague already

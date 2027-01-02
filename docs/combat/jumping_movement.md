@@ -177,7 +177,7 @@ Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
    calculation, charging the magnitude m v_0 Δv − ½ m Δv², so braking
    costs more the faster you go and a full stop costs ½ m v_0².
 
-## One polynomial force in place of hops (tried 2027-01-02, not a rule)
+## One polynomial force compared with the hops (2027-01-02; the hops stay the travel rule)
 
 A single smooth push that moves about as the sprinting hops do. Fit:
 `polynomial_force_fit.py`; compare in `ui/jump_explorer.html`.

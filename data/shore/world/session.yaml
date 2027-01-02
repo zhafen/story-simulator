@@ -15377,6 +15377,9 @@ player_check_in_201:
 - event:
     duration: 0.1755
     start_time: 2268924.1667
+- event_state:
+    time: 2268924.3422
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -15384,11 +15387,28 @@ player_check_in_201:
     time: 2268924.3422
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2268924.3000000003
     value: 'player''s check-in 201: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: dolris said something
+    woken_by_speech: true
+player_check_in_202:
+- event:
+    duration: 0.2453
+    start_time: 2268932.2222
+- object:
+    type: event
+- description:
+    time: 2268932.4225000003
+    value: 'player''s check-in 202: player takes in the surroundings and may act.'
 - event_state:
-    time: 2268924.3000000003
+    time: 2268932.4225000003
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -27925,16 +27945,55 @@ settler_check_in_285:
     why: owzek said something
     woken_by_speech: true
 settler_check_in_286:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.1919
     start_time: 2268924.1667
+- event_state:
+    time: 2268924.3586
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler smiles at Dolris and listens to Anhes and Instes.
+- pending_resolution:
+    answers: '["I smile at Dolris over the last of the cheese and dust the crumbs
+      off my fingers. Then I sit quietly, hands round my cup, looking from Anhes to
+      Instes."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T15:27:31.004106+00:00'
+    time: 2268924.3586
 - description:
     time: 2268924.3000000003
     value: 'settler''s check-in 286: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: dolris said something
+    woken_by_speech: true
+settler_check_in_287:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2003
+    start_time: 2268932.2222
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I look from Dolris to the player and give a small firm nod, and bump
+      the player''s elbow lightly with mine. I say nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T15:28:03.248990+00:00'
+    time: 2268932.4225000003
+- description:
+    time: 2268924.3586
+    value: 'settler''s check-in 287: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2268924.3000000003
+    time: 2268924.3586
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -34076,6 +34135,21 @@ settler_smiles_at_anhes:
     value: The settler looks at Anhes's hand closed round the thread, and smiles at
       him. Then they turn to Owzek's side of the table, hands folded, to hear the
       last answer.
+settler_smiles_at_dolris:
+- object:
+    type: event
+- event:
+    duration: 20.0
+    start_time: 2268932.5
+- event_state:
+    time: 2268932.5
+    value: complete
+- involved_entity: player dolris anhes instes
+- description:
+    time: 2268932.5
+    value: The settler smiles at Dolris over the last of the cheese and dusts the
+      crumbs off their fingers. Then they sit quietly, hands round their cup, looking
+      from Anhes to Instes.
 settler_stands_listening:
 - object:
     type: event
@@ -35138,6 +35212,18 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2268932.4225000003
+    value: '{"through": 2114, "queue": [{"timestamp": "2268954.5556", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2268971.7222", "tag": "speech.chat.instes", "source": "instes", "description":
+      "{\"why\": \"instes said something\", \"reaches\": [\"anhes\", \"dolris\", \"owzek\",
+      \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -35393,6 +35479,7 @@ simulation_clock:
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
 - world_clock: 2163883.1254
+- world_clock: 2268932.4225000003
 - world_clock: 2268163.5
 - world_clock: 2267961.8863999997
 - world_clock: 2268128.0239999997
@@ -35517,6 +35604,7 @@ simulation_clock:
 - world_clock: 2268164.4405
 - world_clock: 2267989.7152
 - world_clock: 2268286.5
+- world_clock: 2268924.3586
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
 - world_clock: 2268620.7
@@ -35543,21 +35631,6 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2268924.3422
-    value: '{"through": 2110, "queue": [{"timestamp": "2268932.2222", "tag": "speech.chat.dolris",
-      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
-      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2268954.5556", "tag": "speech.chat.anhes", "source": "anhes", "description":
-      "{\"why\": \"anhes said something\", \"reaches\": [\"dolris\", \"instes\", \"owzek\",
-      \"player\", \"settler\"]}"}, {"timestamp": "2268971.7222", "tag": "speech.chat.instes",
-      "source": "instes", "description": "{\"why\": \"instes said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

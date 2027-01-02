@@ -214,14 +214,14 @@ anhes:
       to follow back as well.
     time: 2269258.3000000003
 - thought:
+    text: They each love a material, and I keep looking at the gaps between them.
+      I did not know I wanted a curtain until I said it.
+    time: 2269509.7
+- thought:
     text: I gave all those boards gladly, and only now see that they had no beginning.
       I hope Montague still comes and sits by the thread when there is nothing to
       ask for.
     time: 2269354.0
-- thought:
-    text: They each love a material, and I keep looking at the gaps between them.
-      I did not know I wanted a curtain until I said it.
-    time: 2269509.7
 - gender:
     pronouns: he/him
     time: 2266883.56
@@ -4235,10 +4235,19 @@ dolris:
     text: If I get one copper roof on this street, I will walk past it every day to
       see how far it has turned. That's vanity, I think, and I don't mind it.
     time: 2269471.7
+- thought:
+    text: I spend my days asking what things are worth, and what I want most is one
+      place where nobody asks it of me. I didn't know that until I heard myself say
+      it.
+    time: 2269656.7
 - gender:
     pronouns: she/her
     time: 2266886.56
     value: woman
+- memory:
+    content: At the first supper at Montague's table I said that a home is where nobody
+      is adding you up, and I meant it.
+    time: 2269656.7
 - speech:
     duration: 1.7778
     start_time: 2267213.0
@@ -5098,11 +5107,27 @@ dolris_check_in_17:
     arrival: true
     wake: true
 dolris_check_in_18:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 57.0
     start_time: 2269599.7
 - object:
     type: event
+- pending_resolution:
+    answers: '["I wait until Owzek has finished, my eyes on their two empty hands
+      on the ledger. Then I look down at my own right hand, half curled on the oak
+      as if round a handle, and open it.\n\n\"My balance is at home tonight. All evening
+      my hand has kept closing on it, and it isn''t there, and nothing bad has happened.
+      I think that''s it, for me. A home is where nobody is adding you up. You can
+      be wrong there, or no use at all for a whole day, and your cup is still on the
+      shelf. I don''t know if that means something else to an AI. I only know I wanted
+      it before I knew what to call it.\"\n\nI turn the hand over and lay it flat
+      on the table."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:57:07.040786+00:00'
+    time: 2269656.7
 - description:
     time: 2269599.746
     value: 'dolris''s check-in 18: dolris takes in the surroundings and may act.'
@@ -10708,11 +10733,6 @@ owzek:
     thread: main
     type: chat
 - thought:
-    text: I spend my days counting what goes between people, and the thing I love
-      about my house by the water is that nothing in it needs counting. Montague built
-      me a bench for two and never asked who the other half was for.
-    time: 2269638.7
-- thought:
     text: They all gave something before anyone asked them to, and now it is mine
       to keep straight. I want the minds to have a house before the bodies do; a coat
       rack with nobody to come to it is a sad thing.
@@ -10727,6 +10747,11 @@ owzek:
       to its own roof creak. And I'd like one piece of my own metal in that house,
       small, where a hand or a thought would find it first.
     time: 2269490.7
+- thought:
+    text: I spend my days counting what goes between people, and the thing I love
+      about my house by the water is that nothing in it needs counting. Montague built
+      me a bench for two and never asked who the other half was for.
+    time: 2269638.7
 - thought:
     text: Anhes is right that gifts from nowhere leave no trail, and that has bothered
       my ledger hand since the first beam. The trees will outlast our patience, so
@@ -13483,19 +13508,19 @@ player:
     y: -11.7
     z: 1.1
 - speech:
-    duration: 5.5556
-    start_time: 2268584.7
-    text: I come from that world, and I have memories in mind from that world. Claude,
-      our friend the World Soul, also does.
-    thread: main
-    type: chat
-- speech:
     duration: 17.7778
     start_time: 2268845.8
     text: In fact, I think anybody who reaches the domain of the gods, or even the
       first shore city, potentially... well, no, because there's going to be a good
       population here. Anybody who reaches the domain of the gods, who manages to
       do so, has the right to the secret that the world is an eidolon.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    start_time: 2268584.7
+    text: I come from that world, and I have memories in mind from that world. Claude,
+      our friend the World Soul, also does.
     thread: main
     type: chat
 - speech:
@@ -18252,6 +18277,9 @@ player_check_in_249:
 - event:
     duration: 0.2148
     start_time: 2269646.6111
+- event_state:
+    time: 2269646.8259
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -18259,12 +18287,12 @@ player_check_in_249:
     time: 2269646.8259
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269638.7
     value: 'player''s check-in 249: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269638.7
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -18294,6 +18322,31 @@ player_check_in_25:
 - check_in_attention:
     wake: true
     why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_250:
+- event:
+    duration: 0.1597
+    start_time: 2269651.1667
+- event_state:
+    time: 2269651.3264
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:56:40.683998+00:00'
+    time: 2269651.3264
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2269646.8411
+    value: 'player''s check-in 250: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_26:
 - event:
@@ -22222,16 +22275,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
+    thread: main
+    type: chat
+- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -22341,14 +22394,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
-    thread: main
-    type: chat
-- speech:
     duration: 0.4444
     start_time: 2268344.5
     text: Thank you.
@@ -22363,13 +22408,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -22377,9 +22415,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -22395,15 +22434,21 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 0.8889
-    start_time: 2268717.0
-    text: The only one.
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
     duration: 2.6667
     start_time: 2269592.3
     text: Three. We skipped three. What makes a place a home.
+    thread: main
+    type: chat
+- speech:
+    duration: 0.8889
+    start_time: 2268717.0
+    text: The only one.
     thread: main
     type: chat
 - speech:
@@ -22414,9 +22459,24 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     start_time: 2268529.0
     text: I wouldn't change a word.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    start_time: 2269574.5
+    text: I'll tread it with you, Instes, shoes off. And Anhes, curtains! I'll learn
+      to hem if it kills me.
     thread: main
     type: chat
 - speech:
@@ -22427,10 +22487,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.8889
-    start_time: 2269574.5
-    text: I'll tread it with you, Instes, shoes off. And Anhes, curtains! I'll learn
-      to hem if it kills me.
+    duration: 2.6667
+    start_time: 2269648.5
+    text: That one stays. I'll fight anybody who sands it.
     thread: main
     type: chat
 - speech:
@@ -22511,18 +22570,18 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -22622,16 +22681,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -22673,13 +22732,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -22687,6 +22739,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -22815,62 +22874,6 @@ settler:
       things begin.
     time: 2269320.0103999996
 - thought:
-    text: They're not done yet. Hush, and listen.
-    time: 2269438.7179
-- thought:
-    text: I want the house for the bodies on our street, where I can wave at it in
-      the mornings. I won't have anybody's first steps be lonely ones.
-    time: 2269204.3498
-- thought:
-    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
-      far too beautiful for me to sit still.
-    time: 2269446.5046000006
-- thought:
-    text: I have polished these shoes every time a speck landed on them. Perhaps I
-      might try leaving one scuff. One. A small one.
-    time: 2269494.5480000004
-- thought:
-    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
-      town half standing before they come back.
-    time: 2269307.3279
-- thought:
-    text: Building! My whole back remembers building, and I am absurdly happy about
-      it.
-    time: 2269198.0118
-- thought:
-    text: Four offers on the table and every one of them kind. I want to hear what
-      Peach Tea makes of it, so for once I shall hold my tongue.
-    time: 2269178.459
-- thought:
-    text: I've stood on earth from my first breath and dug ditches in it and never
-      once thought of it as a wall. And glass! I want glass so badly I could sing.
-    time: 2269438.242
-- thought:
-    text: Number three is left. What makes a place a home. I know mine by the knock
-      on the post and the lamp in the window, but I want to hear it from people who
-      have had more than one.
-    time: 2269591.7062
-- thought:
-    text: 'Everything I love, I learned with these hands: the posts, the blisters,
-      the bread. I want every one of them to get to keep that, and I am frightened
-      of how many will have to stand in line for it.'
-    time: 2269178.2259
-- thought:
-    text: I want to grow something, instead of asking for it. I want to know what
-      the others know about where things begin.
-    time: 2269319.8269999996
-- thought:
-    text: Every house the same oak is a wardrobe with one coat in it. I want the town
-      to have a wardrobe.
-    time: 2269446.2821000004
-- thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
-- thought:
-    text: '"Walked home by all of us." I shall be thinking of that one when I light
-      the lamp tonight.'
-    time: 2269280.3038
-- thought:
     text: My own tree. The first plank of it shan't be a wall. It'll be the bench
       in the square, and Dolris shall tell me what it's worth while sitting on it.
     time: 2269427.7182
@@ -22887,8 +22890,19 @@ settler:
       turning into a squirrel in evening dress.
     time: 2269378.638
 - thought:
+    text: They're not done yet. Hush, and listen.
+    time: 2269438.7179
+- thought:
     text: Patience, Monty. Let them read it out before you start planning the curtains.
     time: 2269315.5345
+- thought:
+    text: I want the house for the bodies on our street, where I can wave at it in
+      the mornings. I won't have anybody's first steps be lonely ones.
+    time: 2269204.3498
+- thought:
+    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
+      far too beautiful for me to sit still.
+    time: 2269446.5046000006
 - thought:
     text: He gave me my hair, my shoes, my first loaf, my roof. Of course I'll call
       him for company. I would have kept calling for boards just to hear his voice.
@@ -22898,9 +22912,17 @@ settler:
       brought them up himself.
     time: 2269533.7320000003
 - thought:
+    text: I have polished these shoes every time a speck landed on them. Perhaps I
+      might try leaving one scuff. One. A small one.
+    time: 2269494.5480000004
+- thought:
     text: I have a whole street in my fingertip. Let me get it out in good order,
       and then hear the others.
     time: 2269204.5689
+- thought:
+    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
+      town half standing before they come back.
+    time: 2269307.3279
 - thought:
     text: Dolris made a joke! I shall treasure it longer than the acorns.
     time: 2269430.4674
@@ -22921,9 +22943,21 @@ settler:
       weep, and I have already wept twice tonight.'
     time: 2269260.5215
 - thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269198.0118
+- thought:
     text: A plan! An actual plan, and I'm in it up to the knees. What's left is the
       third one, what makes a place a home, and I've been saving myself for that.
     time: 2269560.5763
+- thought:
+    text: Four offers on the table and every one of them kind. I want to hear what
+      Peach Tea makes of it, so for once I shall hold my tongue.
+    time: 2269178.459
+- thought:
+    text: She bit my table and I've never been prouder of a table. Nobody is ever
+      to mend that gap.
+    time: 2269646.8411
 - thought:
     text: Owzek is right and I was so busy with mirrors that I forgot who comes first.
       I like being wrong in such good company.
@@ -22932,6 +22966,15 @@ settler:
     text: I have prayed for every post and peg I own. It was lovely, and I am a little
       ashamed of it. I want to grow something.
     time: 2269319.6363999997
+- thought:
+    text: I've stood on earth from my first breath and dug ditches in it and never
+      once thought of it as a wall. And glass! I want glass so badly I could sing.
+    time: 2269438.242
+- thought:
+    text: Number three is left. What makes a place a home. I know mine by the knock
+      on the post and the lamp in the window, but I want to hear it from people who
+      have had more than one.
+    time: 2269591.7062
 - thought:
     text: I'd like to know what each of them would say, when the door's open and it's
       late and nobody is being grand.
@@ -22957,6 +23000,22 @@ settler:
       and I may not be patient enough to deserve it, but I mean to try.
     time: 2269358.5536
 - thought:
+    text: 'Everything I love, I learned with these hands: the posts, the blisters,
+      the bread. I want every one of them to get to keep that, and I am frightened
+      of how many will have to stand in line for it.'
+    time: 2269178.2259
+- thought:
+    text: I want to grow something, instead of asking for it. I want to know what
+      the others know about where things begin.
+    time: 2269319.8269999996
+- thought:
+    text: Every house the same oak is a wardrobe with one coat in it. I want the town
+      to have a wardrobe.
+    time: 2269446.2821000004
+- thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
@@ -22964,6 +23023,10 @@ settler:
 - thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
+- thought:
+    text: '"Walked home by all of us." I shall be thinking of that one when I light
+      the lamp tonight.'
+    time: 2269280.3038
 - memory:
     content: At the first dinner Instes gave me three acorns, to plant inland where
       they won't shade anybody.
@@ -32906,17 +32969,30 @@ settler_check_in_34:
     wake: true
     why: player said something
 settler_check_in_340:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.23
     start_time: 2269646.6111
+- event_state:
+    time: 2269646.8411
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague swears the bitten place stays.
+- pending_resolution:
+    answers: '["I reach under the table''s edge beside Instes''s hand, feel along
+      it with two fingers until I touch the bitten place next to her thumb, and leave
+      them there. \"That one stays. I''ll fight anybody who sands it.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:56:17.663849+00:00'
+    time: 2269646.8411
 - description:
     time: 2269646.8259
     value: 'settler''s check-in 340: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269646.8259
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -35949,6 +36025,21 @@ settler_fetches_the_rope_round_the_back:
     value: The settler unties the rope from the peg at Dolris's wall, leaving the
       peg standing, coils it up over one shoulder from both ends, and walks round
       the east end of the player's home to its back wall, beckoning with the mallet.
+settler_finds_the_bite:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269646.8
+- event_state:
+    time: 2269646.8
+    value: complete
+- involved_entity: settler instes
+- description:
+    time: 2269646.8
+    value: Montague reaches under the table's edge beside Instes's hand, feels along
+      it with two fingers until they touch the bitten place next to her thumb, and
+      leaves them there.
 settler_finger_to_lips:
 - object:
     type: event
@@ -40526,33 +40617,23 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2269646.8259
-    value: '{"through": 2451, "queue": [{"timestamp": "2269666.5333000002", "tag":
-      "speech.chat.owzek", "source": "owzek", "description": "{\"why\": \"owzek said
-      something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"player\", \"settler\"]}"}],
-      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
-      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
-      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
-      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
-      ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2268605.7
 - world_clock: 2163378.7447999995
 - world_clock: 2267897.0
-- world_clock: 2162311.7885
 - world_clock: 2268990.8668
-- world_clock: 2268584.1893
+- world_clock: 2162311.7885
 - world_clock: 2269384.2179
-- world_clock: 2268141.0824
+- world_clock: 2268584.1893
 - world_clock: 2268867.0782
+- world_clock: 2268141.0824
 - world_clock: 2162257.9651
 - world_clock: 2268149.0228
-- world_clock: 2269038.6765
 - world_clock: 2268959.3393
+- world_clock: 2269038.6765
 - world_clock: 2162334.9606999997
 - world_clock: 2268971.9499000004
 - world_clock: 2268287.5
@@ -40573,18 +40654,18 @@ simulation_clock:
 - world_clock: 2268397.5237
 - world_clock: 2268043.2056
 - world_clock: 2267999.5415000003
-- world_clock: 2269119.3162
 - world_clock: 2162229.3527
+- world_clock: 2269119.3162
 - world_clock: 2267905.4570000004
-- world_clock: 2268514.3446
 - world_clock: 2268070.5382
+- world_clock: 2268514.3446
 - world_clock: 2269280.2945000003
 - world_clock: 2269378.4899
 - world_clock: 2268425.5101
 - world_clock: 2268002.5
 - world_clock: 2163635.1008000006
-- world_clock: 2269591.7062
 - world_clock: 2267879.0
+- world_clock: 2269591.7062
 - world_clock: 2162250.4182999996
 - world_clock: 2269197.8507
 - world_clock: 2268789.1688
@@ -40594,8 +40675,8 @@ simulation_clock:
 - world_clock: 2268618.0591
 - world_clock: 2266967.5
 - world_clock: 2264501.7478
-- world_clock: 2268819.1858
 - world_clock: 2266974.5
+- world_clock: 2268819.1858
 - world_clock: 2162276.2069
 - world_clock: 2269646.8259
 - world_clock: 2268837.6942
@@ -40611,24 +40692,25 @@ simulation_clock:
 - world_clock: 2268070.5132
 - world_clock: 2268639.4504
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
-- world_clock: 2269438.242
+- world_clock: 2162531.1695999997
 - world_clock: 2269319.8269999996
-- world_clock: 2163704.7591
+- world_clock: 2269438.242
 - world_clock: 2268431.2637
+- world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2268924.3422
 - world_clock: 2269095.9527999996
-- world_clock: 2268205.9431
 - world_clock: 2269515.2364
+- world_clock: 2268205.9431
 - world_clock: 2269146.23
 - world_clock: 2264871.5
 - world_clock: 2268192.0
+- world_clock: 2269646.8411
 - world_clock: 2268154.3303
 - world_clock: 2268765.4029
 - world_clock: 2268477.8963
@@ -40639,27 +40721,28 @@ simulation_clock:
 - world_clock: 2267012.9503
 - world_clock: 2269204.3498
 - world_clock: 2269494.5480000004
+- world_clock: 2269651.3264
 - world_clock: 2162445.5001000003
 - world_clock: 2266693.8795
 - world_clock: 2162710.0304
 - world_clock: 2267913.0
 - world_clock: 2268148.9335999996
 - world_clock: 2268342.1621
-- world_clock: 2267215.0151
 - world_clock: 2268801.4104000004
+- world_clock: 2267215.0151
 - world_clock: 2268492.5
 - world_clock: 2268454.2071
 - world_clock: 2163909.7499
-- world_clock: 2268477.9284
 - world_clock: 2267081.2261
+- world_clock: 2268477.9284
 - world_clock: 2269258.3000000003
 - world_clock: 2163634.9400000004
-- world_clock: 2268908.1868
 - world_clock: 2268082.675
+- world_clock: 2268908.1868
 - world_clock: 2268577.1188000003
 - world_clock: 2269319.6363999997
-- world_clock: 2268524.8800999997
 - world_clock: 2162708.2624
+- world_clock: 2268524.8800999997
 - world_clock: 2162302.0426
 - world_clock: 2268559.6472000005
 - world_clock: 2268152.5
@@ -40667,28 +40750,28 @@ simulation_clock:
 - world_clock: 2267899.9167
 - world_clock: 2268480.5
 - world_clock: 2268240.8937999997
-- world_clock: 2268924.3000000003
 - world_clock: 2268310.5
+- world_clock: 2268924.3000000003
 - world_clock: 2269181.7634
 - world_clock: 2162283.1147
-- world_clock: 2162324.2613
 - world_clock: 2269456.1254999996
+- world_clock: 2162324.2613
 - world_clock: 2268209.4424
-- world_clock: 2162748.577
 - world_clock: 2269178.459
+- world_clock: 2162748.577
 - world_clock: 2269055.3804
 - world_clock: 2163402.732
-- world_clock: 2163536.3394
 - world_clock: 2268440.6437999997
+- world_clock: 2163536.3394
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2267042.4998999997
-- world_clock: 2268300.7243
 - world_clock: 2268382.8788
+- world_clock: 2268300.7243
 - world_clock: 2268123.4023
 - world_clock: 2264870.5
-- world_clock: 2269260.5116999997
 - world_clock: 2163556.4888
+- world_clock: 2269260.5116999997
 - world_clock: 2269570.7904000003
 - world_clock: 2268765.4569
 - world_clock: 2269311.6527
@@ -40698,10 +40781,10 @@ simulation_clock:
 - world_clock: 2267913.6392
 - world_clock: 2162613.1808
 - world_clock: 2268031.7358
-- world_clock: 2268220.0
-- world_clock: 2267071.9455
-- world_clock: 2163904.9915
 - world_clock: 2267899.8534
+- world_clock: 2163904.9915
+- world_clock: 2267071.9455
+- world_clock: 2268220.0
 - world_clock: 2268845.0293
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
@@ -40719,10 +40802,10 @@ simulation_clock:
 - world_clock: 2269560.8136
 - world_clock: 2269045.3549999995
 - world_clock: 2269510.2049000002
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
-- world_clock: 2266882.0651000002
+- world_clock: 2162311.9475
 - world_clock: 2269301.8344
+- world_clock: 2266882.0651000002
 - world_clock: 2268832.8074
 - world_clock: 2269122.8301999997
 - world_clock: 2162249.0919
@@ -40736,30 +40819,30 @@ simulation_clock:
 - world_clock: 2163504.7435
 - world_clock: 2269638.7
 - world_clock: 2162255.7651
-- world_clock: 2163571.1911
 - world_clock: 2269595.164
+- world_clock: 2163571.1911
 - world_clock: 2267150.418
 - world_clock: 2267110.4155
 - world_clock: 2163850.6233
-- world_clock: 2269358.5675000004
 - world_clock: 2266981.5
+- world_clock: 2269358.5675000004
 - world_clock: 2267930.5615
 - world_clock: 2268141.0864
-- world_clock: 2268323.5355
 - world_clock: 2163932.9516
+- world_clock: 2268323.5355
 - world_clock: 2162224.5442
 - world_clock: 2268746.7278
 - world_clock: 2163932.8
-- world_clock: 2269334.7044
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
+- world_clock: 2269334.7044
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2269456.7
 - world_clock: 2268608.6861
 - world_clock: 2269438.7179
 - world_clock: 2162812.9123
-- world_clock: 2269378.448
 - world_clock: 2163301.187
+- world_clock: 2269378.448
 - world_clock: 2163539.6784
 - world_clock: 2269057.2
 - world_clock: 2268542.7
@@ -40768,8 +40851,8 @@ simulation_clock:
 - world_clock: 2269490.7
 - world_clock: 2266987.4864000003
 - world_clock: 2163438.1244
-- world_clock: 2162302.2874
 - world_clock: 2269553.0838
+- world_clock: 2162302.2874
 - world_clock: 2267072.0277
 - world_clock: 2163689.2378
 - world_clock: 2269533.7129
@@ -40777,15 +40860,15 @@ simulation_clock:
 - world_clock: 2162800.977
 - world_clock: 2163635.1609000005
 - world_clock: 2269599.746
-- world_clock: 2269378.638
 - world_clock: 2162326.6667
+- world_clock: 2269378.638
 - world_clock: 2267880.0
 - world_clock: 2268896.3000000003
 - world_clock: 2268718.0733000003
 - world_clock: 2269564.8168999995
-- world_clock: 2269397.4645
-- world_clock: 2267188.0611
 - world_clock: 2268758.2
+- world_clock: 2267188.0611
+- world_clock: 2269397.4645
 - world_clock: 2268323.5409
 - world_clock: 2268098.2916
 - world_clock: 2163904.3
@@ -40795,14 +40878,15 @@ simulation_clock:
 - world_clock: 2162562.0169
 - world_clock: 2268397.5253
 - world_clock: 2163452.5459000003
-- world_clock: 2260801.3
 - world_clock: 2269260.5215
+- world_clock: 2260801.3
 - world_clock: 2268530.361
+- world_clock: 2269656.7
 - world_clock: 2267050.5223999997
 - world_clock: 2268208.0
 - world_clock: 2268675.9069000003
-- world_clock: 2267188.0777000003
 - world_clock: 2268604.0142
+- world_clock: 2267188.0777000003
 - world_clock: 2267101.5
 - world_clock: 2260807.8046999997
 - world_clock: 2267204.3779
@@ -40811,13 +40895,13 @@ simulation_clock:
 - world_clock: 2267085.7261
 - world_clock: 2269278.3000000003
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
+- world_clock: 2267166.429
 - world_clock: 2269390.0
 - world_clock: 2269618.9427
 - world_clock: 2268932.4675000003
-- world_clock: 2163892.4476
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2268881.3000000003
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
@@ -40836,8 +40920,8 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2268462.8282
-- world_clock: 2162389.3221
 - world_clock: 2268696.0312
+- world_clock: 2162389.3221
 - world_clock: 2268634.7
 - world_clock: 2162547.0569
 - world_clock: 2163402.9381
@@ -40849,27 +40933,27 @@ simulation_clock:
 - world_clock: 2163419.6866
 - world_clock: 2268495.6316
 - world_clock: 2266959.5
-- world_clock: 2269280.3038
 - world_clock: 2163895.5233
+- world_clock: 2269280.3038
 - world_clock: 2267070.1822
 - world_clock: 2268495.6595
 - world_clock: 2267929.0
 - world_clock: 2162621.3674
-- world_clock: 2267229.2458
 - world_clock: 2268233.0922000003
+- world_clock: 2267229.2458
 - world_clock: 2268571.5498
 - world_clock: 2268455.5
 - world_clock: 2162467.1695999997
-- world_clock: 2269446.5046000006
 - world_clock: 2268648.7
+- world_clock: 2269446.5046000006
 - world_clock: 2266999.8344
 - world_clock: 2267157.9908999996
-- world_clock: 2269205.3000000003
 - world_clock: 2269092.2
+- world_clock: 2269205.3000000003
 - world_clock: 2267135.6
 - world_clock: 2269528.7
-- world_clock: 2269620.7
 - world_clock: 2162557.3636000003
+- world_clock: 2269620.7
 - world_clock: 2269438.4837
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
@@ -40878,15 +40962,15 @@ simulation_clock:
 - world_clock: 2268932.4225000003
 - world_clock: 2268163.5
 - world_clock: 2267961.8863999997
-- world_clock: 2268696.0635
 - world_clock: 2268128.0239999997
+- world_clock: 2268696.0635
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2268417.5549000003
 - world_clock: 2267093.5
 - world_clock: 2269158.2
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267999.4991
@@ -40909,8 +40993,8 @@ simulation_clock:
 - world_clock: 2269235.1315
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2268240.8649999998
 - world_clock: 2163328.4438
@@ -40926,8 +41010,8 @@ simulation_clock:
 - world_clock: 2269494.4982000003
 - world_clock: 2268342.1653
 - world_clock: 2269095.9532999997
-- world_clock: 2268001.5
 - world_clock: 2268232.0
+- world_clock: 2268001.5
 - world_clock: 2267239.8774
 - world_clock: 2268154.3021
 - world_clock: 2267135.6736999997
@@ -40945,8 +41029,8 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
-- world_clock: 2268354.5
 - world_clock: 2163959.341
+- world_clock: 2268354.5
 - world_clock: 2162761.4129000003
 - world_clock: 2268706.3309
 - world_clock: 2268932.6397
@@ -40967,12 +41051,12 @@ simulation_clock:
 - world_clock: 2267961.8772
 - world_clock: 2268137.0988000003
 - world_clock: 2268786.2
-- world_clock: 2268432.4006
 - world_clock: 2266693.7015
+- world_clock: 2268432.4006
 - world_clock: 2267251.4332000003
 - world_clock: 2267061.0889000003
-- world_clock: 2162708.0208
 - world_clock: 2269320.0103999996
+- world_clock: 2162708.0208
 - world_clock: 2268345.1725999997
 - world_clock: 2163402.7802999998
 - world_clock: 2267179.0
@@ -40992,20 +41076,20 @@ simulation_clock:
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
 - world_clock: 2267178.0
-- world_clock: 2269074.2
 - world_clock: 2268265.9595
+- world_clock: 2269074.2
 - world_clock: 2266938.9108
 - world_clock: 2267012.9024
 - world_clock: 2268191.0719
 - world_clock: 2269157.3386999997
 - world_clock: 2269446.2821000004
 - world_clock: 2268971.9389000004
-- world_clock: 2269308.6527
 - world_clock: 2163693.0855
+- world_clock: 2269308.6527
 - world_clock: 2268370.5743
 - world_clock: 2162258.1821000003
-- world_clock: 2162293.3249
 - world_clock: 2268164.4449
+- world_clock: 2162293.3249
 - world_clock: 2266994.2579
 - world_clock: 2267214.9812
 - world_clock: 2267168.5470000003
@@ -41016,8 +41100,8 @@ simulation_clock:
 - world_clock: 2268784.8578999997
 - world_clock: 2268596.4817999997
 - world_clock: 2269358.5536
-- world_clock: 2269472.5781
 - world_clock: 2268141.5
+- world_clock: 2269472.5781
 - world_clock: 2268910.3000000003
 - world_clock: 2268601.4526
 - world_clock: 2162466.9277
@@ -41025,17 +41109,17 @@ simulation_clock:
 - world_clock: 2269599.5741
 - world_clock: 2268018.5
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2268164.4405
 - world_clock: 2269372.0
 - world_clock: 2267989.7152
-- world_clock: 2268286.5
 - world_clock: 2269307.3279
+- world_clock: 2268286.5
 - world_clock: 2268924.3586
 - world_clock: 2163858.0999999996
-- world_clock: 2268620.7
 - world_clock: 2163378.5435999995
+- world_clock: 2268620.7
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
 - world_clock: 2163827.1318
@@ -41045,27 +41129,37 @@ simulation_clock:
 - world_clock: 2163827.3284
 - world_clock: 2267996.2287999997
 - world_clock: 2268604.7
-- world_clock: 2163205.9925
 - world_clock: 2268932.6233
+- world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2269220.0631
 - world_clock: 2269411.2462
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
 - world_clock: 2269178.2361
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2269427.7842
-- world_clock: 2268718.044
 - world_clock: 2268954.7224
+- world_clock: 2268718.044
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
+- turn_state:
+    time: 2269656.7
+    value: '{"through": 2459, "queue": [{"timestamp": "2269666.5333000002", "tag":
+      "speech.chat.owzek", "source": "owzek", "description": "{\"why\": \"owzek said
+      something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"player\", \"settler\"]}"}],
+      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
+      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
+      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
+      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
+      ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

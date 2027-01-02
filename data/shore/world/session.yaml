@@ -13154,6 +13154,9 @@ player_check_in_173:
 - event:
     duration: 0.1566
     start_time: 2268382.7222
+- event_state:
+    time: 2268382.8788
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -13161,11 +13164,28 @@ player_check_in_173:
     time: 2268382.8788
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2268370.5743
     value: 'player''s check-in 173: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: anhes said something
+    woken_by_speech: true
+player_check_in_174:
+- event:
+    duration: 0.2475
+    start_time: 2268397.2778
+- object:
+    type: event
+- description:
+    time: 2268397.5237
+    value: 'player''s check-in 174: player takes in the surroundings and may act.'
 - event_state:
-    time: 2268370.5743
+    time: 2268397.5237
     value: planned
 - involved_entity: player
 - check_in_attention:
@@ -24329,16 +24349,57 @@ settler_check_in_245:
     why: instes said something
     woken_by_speech: true
 settler_check_in_246:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.209
     start_time: 2268382.7222
+- event_state:
+    time: 2268382.9312
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler is moved by what Anhes says about the thread.
+- pending_resolution:
+    answers: '["I rub one knee under the table, the one I kneel on, and keep my eyes
+      on Anhes. I press the folded edge of the linen to my eyes, first one, then the
+      other, and nod for him to go on with the knot."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:48:31.823812+00:00'
+    time: 2268382.9312
 - description:
     time: 2268382.8788
     value: 'settler''s check-in 246: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: anhes said something
+    woken_by_speech: true
+settler_check_in_247:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2459
+    start_time: 2268397.2778
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I put the linen down and turn to the player, hands open on my knees.\n\"What
+      he said. I made a fuss about tomorrow, and I''ll make another at the door, but
+      that''s only noise. Go and see it all.\"\nI nudge the player''s plate of pudding
+      an inch closer to them."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:49:05.780027+00:00'
+    time: 2268397.5237
+- description:
+    time: 2268382.9312
+    value: 'settler''s check-in 247: settler takes in the surroundings and may act.'
 - event_state:
-    time: 2268382.8788
+    time: 2268382.9312
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -28331,6 +28392,21 @@ settler_is_dressed:
 - event_state:
     time: 324.5
     value: complete
+settler_is_moved_by_anhes:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2268380.5
+- event_state:
+    time: 2268380.5
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268380.5
+    value: The settler rubs one knee under the table, the one they kneel on, and keeps
+      their eyes on Anhes. They press the folded edge of the linen to their eyes,
+      first one, then the other, and nod for him to go on with the knot.
 settler_is_ready:
 - object:
     type: event
@@ -31163,18 +31239,15 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268382.8788
-    value: '{"through": 1860, "queue": [{"timestamp": "2268397.2778", "tag": "speech.chat.anhes",
-      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
-      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2268408.3333", "tag": "speech.chat.world_soul", "source": "world_soul", "description":
-      "{\"why\": \"world_soul said something\", \"reaches\": [\"anhes\", \"dolris\",
-      \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris",
-      "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek",
-      "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"],
-      "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes",
-      "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes",
-      "owzek", "player"]}}'
+    time: 2268397.5237
+    value: '{"through": 1865, "queue": [{"timestamp": "2268408.3333", "tag": "speech.chat.world_soul",
+      "source": "world_soul", "description": "{\"why\": \"world_soul said something\",
+      \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}],
+      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
+      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
+      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
+      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
+      ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
 - world_clock: 2163571.2462
@@ -31194,6 +31267,7 @@ simulation_clock:
 - world_clock: 2163858.2923
 - world_clock: 2266957.1454
 - world_clock: 2267176.1509
+- world_clock: 2268397.5237
 - world_clock: 2268043.2056
 - world_clock: 2267999.5415000003
 - world_clock: 2162229.3527
@@ -31335,6 +31409,7 @@ simulation_clock:
 - world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
+- world_clock: 2268382.9312
 - world_clock: 2267969.5034
 - world_clock: 2162212.3149
 - world_clock: 2267883.5935

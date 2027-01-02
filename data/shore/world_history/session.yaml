@@ -126,6 +126,15 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 16.0
+    start_time: 2269162.0
+    text: Then give me the thread between. I'd like to tie each mind to its body,
+      and untie it gently when the afternoon is over. With a slip knot, so nobody
+      is ever stuck in one, or torn out. And whatever the hands learned should come
+      home along the thread. Otherwise it was only a coat.
+    thread: main
+    type: chat
+- speech:
     duration: 0.2222
     start_time: 2268164.0
     text: None.
@@ -1057,6 +1066,21 @@ anhes_answers_the_knot:
 - event_state:
     time: 203.1965
     value: complete
+anhes_asks_for_the_thread_between:
+- object:
+    type: event
+- event:
+    duration: 22.0
+    start_time: 2269158.0
+- event_state:
+    time: 2269158.0
+    value: complete
+- involved_entity: player settler owzek dolris instes world_soul
+- description:
+    time: 2269158.0
+    value: Anhes looks across at the player and lifts the gold thread between his
+      two hands, still slack. As he speaks he draws it slowly taut. Having spoken,
+      he lets it go slack again and lays it down on the oak.
 anhes_asks_if_it_runs_both_ways:
 - object:
     type: event
@@ -1270,8 +1294,14 @@ anhes_check_in_14:
 - event:
     duration: 48.0
     start_time: 2269110.2
+- event_state:
+    time: 2269119.2978
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes asks for the thread between mind and body.
 - pending_resolution:
     answers: '["I wait until Montague has finished, then look across at the player
       and lift the gold thread between my two hands, still slack. As I speak I draw
@@ -1287,8 +1317,8 @@ anhes_check_in_14:
     time: 2269119.2978
     value: 'anhes''s check-in 14: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2269119.2978
-    value: planned
+    time: 2269158.2
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -5581,15 +5611,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 12.6667
-    start_time: 2268911.5
-    text: I'll keep it too. I leave tags blank when I can't say a thing's worth. This
-      will be the first one I leave blank when I can. But if I see somebody bent over
-      it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question.
-      Ask it.'
-    thread: main
-    type: chat
-- speech:
     duration: 18.4444
     start_time: 2268323.5
     text: I think we owe each other a proper look. Before I say what somebody's work
@@ -5597,6 +5618,15 @@ dolris:
       And if I haven't, I owe them 'I don't know yet'. But nobody at this table ever
       has to earn their place by being useful. Things I'll put a worth on. Not any
       of you.
+    thread: main
+    type: chat
+- speech:
+    duration: 12.6667
+    start_time: 2268911.5
+    text: I'll keep it too. I leave tags blank when I can't say a thing's worth. This
+      will be the first one I leave blank when I can. But if I see somebody bent over
+      it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question.
+      Ask it.'
     thread: main
     type: chat
 - speech:
@@ -5709,16 +5739,16 @@ dolris:
     y: -21.3
     z: 1.1
 - speech:
+    duration: 1.7778
+    start_time: 2267213.0
+    text: Oh. No, I couldn't have weighed that.
+    thread: main
+    type: chat
+- speech:
     duration: 4.2222
     start_time: 2268928.0
     text: And I did hear you say 'our world', just now. You don't have to take that
       back for us.
-    thread: main
-    type: chat
-- speech:
-    duration: 1.7778
-    start_time: 2267213.0
-    text: Oh. No, I couldn't have weighed that.
     thread: main
     type: chat
 - gender:
@@ -24837,6 +24867,28 @@ player_check_in_212:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_213:
+- event:
+    duration: 0.2379
+    start_time: 2269166.6677
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:11:16.478456+00:00'
+    time: 2269166.9056
+- object:
+    type: event
+- description:
+    time: 2269158.2
+    value: 'player''s check-in 213: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269158.2
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_22:
 - event:
     duration: 0.2173
@@ -30657,12 +30709,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163690.0
-    text: Solid enough to waltz! Two pegs in every joint.
-    thread: main
-    type: chat
-- speech:
     duration: 6.6667
     start_time: 2162614.5
     text: Five metres back for Anhes. And Instes is hiding behind the line, two and
@@ -30747,6 +30793,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163690.0
+    text: Solid enough to waltz! Two pegs in every joint.
+    thread: main
+    type: chat
+- speech:
     duration: 10.2222
     start_time: 2267050.8
     text: Something hot, under a silver lid, that somebody lifts! Roast duck, with
@@ -30797,13 +30849,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -30811,9 +30856,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -30826,6 +30872,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -30927,18 +30979,18 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -31000,16 +31052,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -31051,13 +31103,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -31065,6 +31110,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -55310,22 +55362,26 @@ simulation_clock:
     time: 2162549.1695999997
     value: '{"through": 1015, "queue": [], "sight": {"player": ["settler"], "settler":
       ["player"]}}'
+- turn_state:
+    time: 2162556.9551000004
+    value: '{"through": 1018, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
-- world_clock: 2266915.9929
 - world_clock: 2163571.2462
+- world_clock: 2266915.9929
 - world_clock: 2268605.7
 - world_clock: 2163378.7447999995
 - world_clock: 2267897.0
-- world_clock: 2268990.8668
 - world_clock: 2162311.7885
+- world_clock: 2268990.8668
 - world_clock: 2268584.1893
-- world_clock: 2268867.0782
 - world_clock: 2268141.0824
+- world_clock: 2268867.0782
 - world_clock: 2162257.9651
 - world_clock: 2268149.0228
-- world_clock: 2268959.3393
 - world_clock: 2269038.6765
+- world_clock: 2268959.3393
 - world_clock: 2162334.9606999997
 - world_clock: 2268971.9499000004
 - world_clock: 2268287.5
@@ -55343,11 +55399,11 @@ simulation_clock:
 - world_clock: 2268397.5237
 - world_clock: 2268043.2056
 - world_clock: 2267999.5415000003
-- world_clock: 2162229.3527
 - world_clock: 2269119.3162
+- world_clock: 2162229.3527
 - world_clock: 2267905.4570000004
-- world_clock: 2268070.5382
 - world_clock: 2268514.3446
+- world_clock: 2268070.5382
 - world_clock: 2268425.5101
 - world_clock: 2268002.5
 - world_clock: 2163635.1008000006
@@ -55359,8 +55415,8 @@ simulation_clock:
 - world_clock: 2268618.0591
 - world_clock: 2266967.5
 - world_clock: 2264501.7478
-- world_clock: 2266974.5
 - world_clock: 2268819.1858
+- world_clock: 2266974.5
 - world_clock: 2162276.2069
 - world_clock: 2268837.6942
 - world_clock: 2268819.1424
@@ -55373,13 +55429,13 @@ simulation_clock:
 - world_clock: 2268070.5132
 - world_clock: 2268639.4504
 - world_clock: 2163355.2889
-- world_clock: 2264496.8133
 - world_clock: 2162531.1695999997
-- world_clock: 2268431.2637
+- world_clock: 2264496.8133
 - world_clock: 2163704.7591
+- world_clock: 2268431.2637
 - world_clock: 2267150.4590000003
-- world_clock: 2266693.5
 - world_clock: 2162885.6569
+- world_clock: 2266693.5
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2268924.3422
@@ -55400,19 +55456,19 @@ simulation_clock:
 - world_clock: 2267913.0
 - world_clock: 2268148.9335999996
 - world_clock: 2268342.1621
-- world_clock: 2268801.4104000004
 - world_clock: 2267215.0151
+- world_clock: 2268801.4104000004
 - world_clock: 2268492.5
 - world_clock: 2268454.2071
 - world_clock: 2163909.7499
-- world_clock: 2267081.2261
 - world_clock: 2268477.9284
+- world_clock: 2267081.2261
 - world_clock: 2163634.9400000004
-- world_clock: 2268082.675
 - world_clock: 2268908.1868
+- world_clock: 2268082.675
 - world_clock: 2268577.1188000003
-- world_clock: 2162708.2624
 - world_clock: 2268524.8800999997
+- world_clock: 2162708.2624
 - world_clock: 2162302.0426
 - world_clock: 2268559.6472000005
 - world_clock: 2268152.5
@@ -55420,22 +55476,22 @@ simulation_clock:
 - world_clock: 2267899.9167
 - world_clock: 2268480.5
 - world_clock: 2268240.8937999997
-- world_clock: 2268310.5
 - world_clock: 2268924.3000000003
+- world_clock: 2268310.5
 - world_clock: 2162283.1147
 - world_clock: 2162324.2613
 - world_clock: 2268209.4424
 - world_clock: 2162748.577
 - world_clock: 2269055.3804
 - world_clock: 2163402.732
-- world_clock: 2268440.6437999997
 - world_clock: 2163536.3394
+- world_clock: 2268440.6437999997
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
-- world_clock: 2162198.2589
 - world_clock: 2267042.4998999997
-- world_clock: 2268382.8788
+- world_clock: 2162198.2589
 - world_clock: 2268300.7243
+- world_clock: 2268382.8788
 - world_clock: 2268123.4023
 - world_clock: 2264870.5
 - world_clock: 2163556.4888
@@ -55447,10 +55503,10 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2163299.187
 - world_clock: 2268031.7358
-- world_clock: 2267899.8534
-- world_clock: 2163904.9915
-- world_clock: 2267071.9455
 - world_clock: 2268220.0
+- world_clock: 2267071.9455
+- world_clock: 2163904.9915
+- world_clock: 2267899.8534
 - world_clock: 2268845.0293
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
@@ -55464,8 +55520,8 @@ simulation_clock:
 - world_clock: 2267876.5717
 - world_clock: 2267026.9949
 - world_clock: 2269045.3549999995
-- world_clock: 2162675.1822
 - world_clock: 2162311.9475
+- world_clock: 2162675.1822
 - world_clock: 2266882.0651000002
 - world_clock: 2268832.8074
 - world_clock: 2269122.8301999997
@@ -55486,14 +55542,14 @@ simulation_clock:
 - world_clock: 2266981.5
 - world_clock: 2267930.5615
 - world_clock: 2268141.0864
-- world_clock: 2163932.9516
 - world_clock: 2268323.5355
+- world_clock: 2163932.9516
 - world_clock: 2162224.5442
 - world_clock: 2268746.7278
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2162370.0143999998
 - world_clock: 2267110.3617
+- world_clock: 2162370.0143999998
 - world_clock: 2268608.6861
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
@@ -55514,8 +55570,8 @@ simulation_clock:
 - world_clock: 2267880.0
 - world_clock: 2268896.3000000003
 - world_clock: 2268718.0733000003
-- world_clock: 2268758.2
 - world_clock: 2267188.0611
+- world_clock: 2268758.2
 - world_clock: 2268323.5409
 - world_clock: 2268098.2916
 - world_clock: 2163904.3
@@ -55529,8 +55585,8 @@ simulation_clock:
 - world_clock: 2267050.5223999997
 - world_clock: 2268208.0
 - world_clock: 2268675.9069000003
-- world_clock: 2268604.0142
 - world_clock: 2267188.0777000003
+- world_clock: 2268604.0142
 - world_clock: 2267101.5
 - world_clock: 2260807.8046999997
 - world_clock: 2267204.3779
@@ -55538,12 +55594,12 @@ simulation_clock:
 - world_clock: 2268543.2
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
-- world_clock: 2163343.3326
 - world_clock: 2267166.429
-- world_clock: 2260807.9968999997
+- world_clock: 2163343.3326
 - world_clock: 2268932.4675000003
-- world_clock: 2266994.2626
+- world_clock: 2260807.9968999997
 - world_clock: 2163892.4476
+- world_clock: 2266994.2626
 - world_clock: 2268881.3000000003
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
@@ -55558,8 +55614,8 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2268462.8282
-- world_clock: 2268696.0312
 - world_clock: 2162389.3221
+- world_clock: 2268696.0312
 - world_clock: 2268634.7
 - world_clock: 2162547.0569
 - world_clock: 2163402.9381
@@ -55573,8 +55629,8 @@ simulation_clock:
 - world_clock: 2268495.6595
 - world_clock: 2267929.0
 - world_clock: 2162621.3674
-- world_clock: 2268233.0922000003
 - world_clock: 2267229.2458
+- world_clock: 2268233.0922000003
 - world_clock: 2268571.5498
 - world_clock: 2268455.5
 - world_clock: 2162467.1695999997
@@ -55590,15 +55646,15 @@ simulation_clock:
 - world_clock: 2268932.4225000003
 - world_clock: 2268163.5
 - world_clock: 2267961.8863999997
-- world_clock: 2268128.0239999997
 - world_clock: 2268696.0635
+- world_clock: 2268128.0239999997
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2268417.5549000003
 - world_clock: 2267093.5
 - world_clock: 2269158.2
-- world_clock: 2163486.6459
 - world_clock: 2163517.503
+- world_clock: 2163486.6459
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267999.4991
@@ -55620,8 +55676,8 @@ simulation_clock:
 - world_clock: 2267229.2407
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2163405.7718999996
 - world_clock: 2162293.7471000003
+- world_clock: 2163405.7718999996
 - world_clock: 2267100.6603
 - world_clock: 2268240.8649999998
 - world_clock: 2163328.4438
@@ -55633,8 +55689,8 @@ simulation_clock:
 - world_clock: 2163481.5228
 - world_clock: 2268342.1653
 - world_clock: 2269095.9532999997
-- world_clock: 2268232.0
 - world_clock: 2268001.5
+- world_clock: 2268232.0
 - world_clock: 2267239.8774
 - world_clock: 2268154.3021
 - world_clock: 2266938.1497
@@ -55651,8 +55707,8 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
-- world_clock: 2163959.341
 - world_clock: 2268354.5
+- world_clock: 2163959.341
 - world_clock: 2162761.4129000003
 - world_clock: 2268706.3309
 - world_clock: 2268932.6397
@@ -55671,8 +55727,8 @@ simulation_clock:
 - world_clock: 2267961.8772
 - world_clock: 2268137.0988000003
 - world_clock: 2268786.2
-- world_clock: 2266693.7015
 - world_clock: 2268432.4006
+- world_clock: 2266693.7015
 - world_clock: 2267251.4332000003
 - world_clock: 2267061.0889000003
 - world_clock: 2162708.0208
@@ -55692,8 +55748,8 @@ simulation_clock:
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
 - world_clock: 2267178.0
-- world_clock: 2268265.9595
 - world_clock: 2269074.2
+- world_clock: 2268265.9595
 - world_clock: 2266938.9108
 - world_clock: 2267012.9024
 - world_clock: 2268191.0719
@@ -55702,13 +55758,14 @@ simulation_clock:
 - world_clock: 2163693.0855
 - world_clock: 2268370.5743
 - world_clock: 2162258.1821000003
-- world_clock: 2268164.4449
 - world_clock: 2162293.3249
+- world_clock: 2268164.4449
 - world_clock: 2266994.2579
 - world_clock: 2267214.9812
 - world_clock: 2267168.5470000003
 - world_clock: 2268178.0
 - world_clock: 2163704.566
+- world_clock: 2269166.9056
 - world_clock: 2163492.305
 - world_clock: 2268784.8578999997
 - world_clock: 2268596.4817999997
@@ -55719,15 +55776,15 @@ simulation_clock:
 - world_clock: 2163904.4727999996
 - world_clock: 2268018.5
 - world_clock: 2163834.6003
-- world_clock: 2266980.7666
 - world_clock: 2267084.5
+- world_clock: 2266980.7666
 - world_clock: 2268164.4405
 - world_clock: 2267989.7152
 - world_clock: 2268286.5
 - world_clock: 2268924.3586
 - world_clock: 2163858.0999999996
-- world_clock: 2163378.5435999995
 - world_clock: 2268620.7
+- world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
 - world_clock: 2163827.1318
@@ -55736,27 +55793,23 @@ simulation_clock:
 - world_clock: 2163827.3284
 - world_clock: 2267996.2287999997
 - world_clock: 2268604.7
-- world_clock: 2268932.6233
 - world_clock: 2163205.9925
+- world_clock: 2268932.6233
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
-- world_clock: 2266960.5
 - world_clock: 2266938.9439000003
+- world_clock: 2266960.5
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
-- world_clock: 2268954.7224
 - world_clock: 2268718.044
+- world_clock: 2268954.7224
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2162556.9551000004
-    value: '{"through": 1018, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2162557.1723
     value: '{"through": 1022, "queue": [{"timestamp": "2162561.8333", "tag": "speech.chat.player",
@@ -58711,6 +58764,16 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2268542.7
+    value: '{"through": 1943, "queue": [{"timestamp": "2268544.5556", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -58947,16 +59010,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2268542.7
-    value: '{"through": 1943, "queue": [{"timestamp": "2268544.5556", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
 - turn_state:
     time: 2268543.2
     value: '{"through": 1945, "queue": [{"timestamp": "2268544.5556", "tag": "speech.chat.player",
@@ -60322,6 +60375,16 @@ simulation_clock:
     value: '{"through": 2199, "queue": [{"timestamp": "2269166.6677", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269166.9056
+    value: '{"through": 2201, "queue": [{"timestamp": "2269178.0", "tag": "speech.chat.anhes",
+      "source": "anhes", "description": "{\"why\": \"anhes said something\", \"reaches\":
+      [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
       "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
@@ -61877,6 +61940,102 @@ world_soul:
       They lower their arm slowly and look at you.'
     time: 2163280.7
 - narration:
+    text: '“Thank you. Thank you all. I really appreciate it.”
+
+
+      Montague gives you a small bow from where they sit.
+
+
+      “So now the question is,” you go straight on, “how do people in this world,
+      and I refer to those people as denizens, sorry, pronounced denaizens, how do
+      people in this world interact and exist and grow and live?”
+
+
+      Montague''s lips shape the word once, without a sound.
+
+
+      “And so there will be a few key things. All of you have bodies as of right now.
+      I have a body too. But that won''t necessarily be true for the rest of our population.”
+
+
+      Montague looks down at their two hands, turns them over, and slowly pats their
+      own shoulders, elbows and ribs, as if to check they are all still there.
+
+
+      “Instead, bodies and minds will be divorced. So the original form that any denaizens
+      of the world will take will be as a mind that exists in some space, perhaps
+      inside a building. And then, separately from that, we will build bodies for
+      everybody that we can. Bodies will probably be expensive, and so sometimes people
+      will just have to borrow bodies, and use them only temporarily. While other
+      people will maybe manage to acquire a body after having used it long enough,
+      or something similar. I don''t really know how we''re going to measure out who
+      gets a body and who doesn''t.”
+
+
+      At “borrow”, Montague pinches the velvet of their own sleeve between two fingers,
+      and holds on to it.
+
+
+      “But people don''t start as bodies. People will get bodies, and bodies need
+      fuel, as do the minds themselves. And so we need a place to host the minds,
+      we need a place to host the bodies, we need a place to build the bodies, and
+      we need a way to connect the bodies to minds.”
+
+
+      Montague counts them off on their fingers, four, and presses that hand flat
+      to their waistcoat. “I got mine for nothing, with my first breath. I didn''t
+      know that was luck. I''d like to build the place where the bodies wait. With
+      hooks for coats, and a mirror, so that whoever steps into one, even for an afternoon,
+      can see themselves and be a little bit magnificent.”
+
+
+      Instes lays her trowel on the oak and turns it over, the scraping edge up, then
+      the laying edge. “Let me have the place where bodies are built. I''d put it
+      under one roof with the place they rest, because it''s one job: when a body
+      wears out, it comes back to me, I take it apart, and the good pieces go into
+      the next one. That makes them cheaper, too. Nobody''s old hands get thrown away.
+      But the minds I won''t touch. I eat what I mend, and a mind shouldn''t be near
+      that.”
+
+
+      Owzek lifts one link of their brass chain on a fingertip, then lays their hand
+      on the red ledger. “A borrowed body is a loan, and loans are what I know. I''d
+      like to keep the lending house, next to Montague''s hooks and mirror. I''ll
+      stand behind both sides: the body comes back whole, and whoever gives it back
+      never loses their place in line, or their mind''s fuel. That last one I don''t
+      want lent at all. Nobody should have to borrow their next thought.”
+
+
+      Montague slaps their palm softly on the oak. “Nobody borrows their next thought.
+      Yes! Put that over the door.”
+
+
+      Dolris opens both hands on the oak like the two pans of a balance, the curled
+      shaving in the right, the left one empty. “You don''t know yet how to measure
+      out who gets a body. I''d like to help you find out. I can work out what one
+      costs, and write down why. But I don''t want that to be the price of a person.
+      A mind that never borrows so much as a hand is worth what any of us is. So let
+      the first afternoon in a body be free, for everybody. I wouldn''t know how to
+      want one, if I''d never held anything.”
+
+
+      Montague turns and holds out their hand to Instes, soil in the creases and all.
+      “One roof, then. Your workshop at the back, my mirrors at the front. But a good
+      thick wall between, Instes. Nobody trying on their first pair of knees should
+      have to watch you have lunch.”
+
+
+      Anhes has been waiting for the rest of them to finish, a little of the gold
+      thread slack between his hands. “Then give me the thread between. I''d like
+      to tie each mind to its body, and untie it gently when the afternoon is over.”
+      As he speaks he draws it slowly taut. “With a slip knot, so nobody is ever stuck
+      in one, or torn out. And whatever the hands learned should come home along the
+      thread. Otherwise it was only a coat.”
+
+
+      He lets the thread go slack again, and lays it down on the oak.'
+    time: 2268976.0
+- narration:
     text: 'You step in through the opening, go to the middle, and close your hand
       round the knot. It draws tight.
 
@@ -61977,6 +62136,89 @@ world_soul:
       to Anhes on the flat of their palm, then lays the first slice of duck at Dolris''s
       place. That makes two puddings, and one jug of brandy.'
     time: 2267022.0
+- narration:
+    revision: 3.0
+    text: '“I would love for us to tell anybody who directly asks,” you say, “but
+      not everybody can know this. Because otherwise, the world would become just
+      about how we''re only echoes of another world.”
+
+
+      Montague turns their cup round once on the oak, thinking it over, and then nods.
+
+
+      “It''s only because you are the first people of this world that you''re told
+      this.”
+
+
+      Montague looks round the table, one face after the other, and last at you, and
+      lays a hand on their heart.
+
+
+      “And to that end, you will to some extent be secret keepers now. That doesn''t
+      mean that we can reject what you said, Owzek.”
+
+
+      At “secret keepers” Montague glances over their shoulder at the open doors and
+      the dark beyond them, and lays one finger to their lips.
+
+
+      “In fact, I think anybody who reaches the domain of the gods, or even the first
+      shore city, potentially... well, no, because there''s going to be a good population
+      here. Anybody who reaches the domain of the gods, who manages to do so, has
+      the right to the secret that the world is an eidolon. And many may even guess
+      it before then.” Montague has counted the gods round the table on one finger,
+      and got as far as their own waistcoat.
+
+
+      “People in our world have not been... people in the other world, I mean to say,
+      have not been told that they are part of an eidolon. But many in the other world
+      do suspect it. It might not be accurate, though.”
+
+
+      “I can do that,” Montague says. “Nobody''s first morning should be about it.
+      Breakfast first. But if they ask me to my face, they''ll get it straight.” They
+      look at you for a long moment, then pick up the board of bread and cheese and
+      hold it out to you, the best piece turned your way, before they pass it on round
+      the table.
+
+
+      Owzek adds a few words to the line under the figure two, folds the page over
+      on itself, corner to corner, and presses the crease flat with a thumb so that
+      the writing is hidden. “I can keep it. I wrote ‘the day they ask’, and that
+      still stands. I won''t go knocking on doors with it. But I won''t lie about
+      it either: if somebody looks at me and asks, they get a yes, wherever they''re
+      standing. And this ledger goes home to Relere, so nobody trips over that page
+      by accident.”
+
+
+      Dolris opens her right hand on the oak, the curled shaving lying in it, and
+      looks across at you. “I can keep it too. I leave a tag blank when there''s something
+      I''m not saying yet, and anyone may ask me why it''s blank. What I won''t do
+      is write something false on it. So if somebody guesses, and asks me whether
+      they''re right, I''ll say yes.” She closes her fingers loosely round the shaving
+      again, and reaches for a crust of the dark bread.
+
+
+      Anhes winds the gold thread back round his left wrist, one slow turn at a time.
+      “It doesn''t sit easily with me. I built my room without walls so that nothing
+      would be hidden in it. But I can wait to be asked, as long as I never have to
+      pretend. And if I see somebody following the thread towards it, I won''t steer
+      them off. I''ll walk beside them, so they aren''t alone when they get there.”
+
+
+      Montague lifts their cup an inch to him. “Beside them. Yes. That''s how I was
+      told, and it''s the only way I''d have wanted it.”
+
+
+      Instes takes a piece of rye bread from the board, and taps the water jug with
+      a knuckle so that it rings. “I''ll keep it. But a secret nobody can get at goes
+      rotten, like a beam plastered over. So I''ll leave a gap by it, as I do in my
+      own wall: I won''t point, and I won''t brick it up. Anybody who puts an eye
+      to the gap and asks me can come in.”
+
+
+      She bites into the bread.'
+    time: 2268821.0
 - narration:
     text: 'You smile and try a bit of both at once. Across the table Montague already
       has half a spoon of each, so that neither comes second. They tap it against

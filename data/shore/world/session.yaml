@@ -14525,6 +14525,9 @@ player_check_in_190:
 - event:
     duration: 0.1711
     start_time: 2268675.7222
+- event_state:
+    time: 2268675.8933
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -14532,16 +14535,41 @@ player_check_in_190:
     time: 2268675.8933
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2268660.1187
     value: 'player''s check-in 190: player takes in the surroundings and may act.'
-- event_state:
-    time: 2268660.1187
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: instes said something
+    woken_by_speech: true
+player_check_in_191:
+- event:
+    duration: 0.1979
+    start_time: 2268695.8333
+- event_state:
+    time: 2268696.0312
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:59:36.469173+00:00'
+    time: 2268696.0312
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2268675.9069000003
+    value: 'player''s check-in 191: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 player_check_in_2:
 - event:
@@ -26491,17 +26519,29 @@ settler_check_in_268:
     why: dolris said something
     woken_by_speech: true
 settler_check_in_269:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.1847
     start_time: 2268675.7222
+- event_state:
+    time: 2268675.9069
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler looks along the beams and pats the table.
+- pending_resolution:
+    answers: '["I look up at the beams over us, along one and back down the next,
+      and pat the table twice. I rest my hand there and look to the player again."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:59:14.129951+00:00'
+    time: 2268675.9069000003
 - description:
     time: 2268675.8933
     value: 'settler''s check-in 269: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2268675.8933
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -26534,6 +26574,63 @@ settler_check_in_27:
 - event_state:
     time: 368.6981
     value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_270:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2302
+    start_time: 2268695.8333
+- outcome:
+    progress: complete
+    value: 'World 2268696.0635 s: settler only waits, in their own words: I set down
+      the crust, lay both hands in my lap, and keep my eyes on the player, waiting
+      to hear it.'
+- event_state:
+    time: 2268696.0635
+    value: complete
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I set down the crust, lay both hands in my lap, and keep my eyes on
+      the player, waiting to hear it."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:59:55.786172+00:00'
+    time: 2268696.0635
+- description:
+    time: 2268696.0312
+    value: 'settler''s check-in 270: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
+settler_check_in_271:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2198
+    start_time: 2268706.1111
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I let out a long breath. I sit up, tug both cuffs straight, smooth
+      my lapels, and push my loose hair back off my shoulders.\n\"The only one,\"
+      I say, trying it out. I nod to the player, and look over at Anhes for his turn."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T15:00:08.487981+00:00'
+    time: 2268706.3309
+- description:
+    time: 2268696.0635
+    value: 'settler''s check-in 271: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268696.0635
+    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -31402,6 +31499,21 @@ settler_passes_the_question_on:
     value: The settler opens their mouth, counts on their fingers, runs out of anything
       to count and turns both palms up. Having answered, they look from the player
       to the gold thread, eyebrows up.
+settler_pats_the_table:
+- object:
+    type: event
+- event:
+    duration: 7.0
+    start_time: 2268677.0
+- event_state:
+    time: 2268677.0
+    value: complete
+- involved_entity: player instes
+- description:
+    time: 2268677.0
+    value: The settler looks up at the beams over them, along one and back down the
+      next, and pats the table twice. They rest their hand there and look to the player
+      again.
 settler_pats_their_corner_post:
 - object:
     type: event
@@ -33543,13 +33655,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268675.8933
-    value: '{"through": 2011, "queue": [{"timestamp": "2268695.8333", "tag": "speech.chat.owzek",
-      "source": "owzek", "description": "{\"why\": \"owzek said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2268706.1111", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2268717.8111", "tag": "speech.chat.player",
+    time: 2268706.3309
+    value: '{"through": 2021, "queue": [{"timestamp": "2268717.8111", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
       "2268726.5777999996", "tag": "speech.chat.player", "source": "player", "description":
@@ -33739,6 +33846,7 @@ simulation_clock:
 - world_clock: 2268530.361
 - world_clock: 2267050.5223999997
 - world_clock: 2268208.0
+- world_clock: 2268675.9069000003
 - world_clock: 2268604.0142
 - world_clock: 2267188.0777000003
 - world_clock: 2267101.5
@@ -33762,6 +33870,7 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2268462.8282
+- world_clock: 2268696.0312
 - world_clock: 2162389.3221
 - world_clock: 2268634.7
 - world_clock: 2162547.0569
@@ -33792,6 +33901,7 @@ simulation_clock:
 - world_clock: 2268163.5
 - world_clock: 2267961.8863999997
 - world_clock: 2268128.0239999997
+- world_clock: 2268696.0635
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2268417.5549000003
@@ -33846,6 +33956,7 @@ simulation_clock:
 - world_clock: 2163959.341
 - world_clock: 2268354.5
 - world_clock: 2162761.4129000003
+- world_clock: 2268706.3309
 - world_clock: 2163843.802
 - world_clock: 2163301.3600999997
 - world_clock: 2163843.7099

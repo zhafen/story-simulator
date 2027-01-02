@@ -10253,6 +10253,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 13.5556
+    start_time: 2269221.4
+    text: It's all noted, a name by each. For what comes next, I'd put the house for
+      the minds first, or at least beside Montague's. They'll be here before any body
+      is. Give it my end of the street, the west. I'd like them for neighbours, and
+      I'm up late anyway.
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268751.0
     text: 'Thank you for not softening it. Then there''s one thing here I can''t guarantee,
@@ -10269,15 +10278,6 @@ owzek:
       to come back, so I''ve written it down as a hope, not a promise. And under all
       of it, my name. While you''re gone, if anyone here comes up short, I make it
       good.'
-    thread: main
-    type: chat
-- speech:
-    duration: 13.5556
-    start_time: 2269221.4
-    text: It's all noted, a name by each. For what comes next, I'd put the house for
-      the minds first, or at least beside Montague's. They'll be here before any body
-      is. Give it my end of the street, the west. I'd like them for neighbours, and
-      I'm up late anyway.
     thread: main
     type: chat
 - speech:
@@ -12609,6 +12609,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.7778
+    start_time: 2267999.0
+    text: I hope to come back, and when I've come back, that I will have laid more
+      of the pieces for homes beyond these walls.
+    thread: main
+    type: chat
+- speech:
     duration: 11.1111
     start_time: 2268821.5
     text: I would love for us to tell anybody who directly asks, but not everybody
@@ -12627,13 +12634,6 @@ player:
     duration: 1.1111
     start_time: 2163302.3
     text: Thank you, Montague.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.7778
-    start_time: 2267999.0
-    text: I hope to come back, and when I've come back, that I will have laid more
-      of the pieces for homes beyond these walls.
     thread: main
     type: chat
 - speech:
@@ -17148,6 +17148,9 @@ player_check_in_229:
 - event:
     duration: 0.1523
     start_time: 2269397.2443999997
+- event_state:
+    time: 2269397.3967
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -17155,12 +17158,12 @@ player_check_in_229:
     time: 2269397.3967
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269390.0
     value: 'player''s check-in 229: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269390.0
-    value: planned
 - involved_entity: player
 - check_in_attention:
     instead_of: 2269431.0
@@ -17192,6 +17195,29 @@ player_check_in_23:
 - involved_entity: player
 - check_in_attention:
     wake: true
+player_check_in_230:
+- event:
+    duration: 0.1825
+    start_time: 2269404.4444
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:09:48.571014+00:00'
+    time: 2269404.6269
+- object:
+    type: event
+- description:
+    time: 2269397.4645
+    value: 'player''s check-in 230: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269397.4645
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    instead_of: 2269431.4645
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_24:
 - event:
     duration: 0.2195
@@ -20175,10 +20201,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -21171,16 +21197,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
-    thread: main
-    type: chat
-- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -21226,6 +21252,12 @@ settler:
     start_time: 2266960.5
     text: Anhes! So that's the voice's face. Come in, come in, all of you. Everything
       you gave me is standing up, and it's been waiting for you.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2269408.6
+    text: Oh dear. I'm already very far behind.
     thread: main
     type: chat
 - speech:
@@ -21297,6 +21329,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
+    thread: main
+    type: chat
+- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -21304,10 +21343,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -21320,12 +21358,6 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -21440,18 +21472,18 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
-    thread: main
-    type: chat
-- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -21529,16 +21561,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -21580,6 +21612,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -21587,13 +21626,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -21747,6 +21779,10 @@ settler:
     text: Building! My whole back remembers building, and I am absurdly happy about
       it.
     time: 2269197.8507
+- thought:
+    text: For whoever builds after us. I owe this world a small forest already, if
+      I count honestly, and I find I like owing that.
+    time: 2269397.4645
 - thought:
     text: Three acorns over my heart, and Owzek's walnut shell beside my plate. I'm
       turning into a squirrel in evening dress.
@@ -31049,17 +31085,31 @@ settler_check_in_320:
     wake: true
     why: settler_tiny_gap ended
 settler_check_in_321:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2201
     start_time: 2269397.2443999997
+- event_state:
+    time: 2269397.4645
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague counts the beams over the table and finds they already owe a good
+      many trees.
+- pending_resolution:
+    answers: '["I look up, and my finger goes along the beams over the table, counting
+      under my breath. I stop, look at Owzek, and lay my hand over the breast of my
+      tailcoat where the acorns are. \"Oh dear. I''m already very far behind.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:09:22.797532+00:00'
+    time: 2269397.4645
 - description:
     time: 2269397.3967
     value: 'settler''s check-in 321: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269397.3967
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -33587,6 +33637,21 @@ settler_considers_their_looks:
 - event_state:
     time: 377.19399999999996
     value: complete
+settler_counts_beams:
+- object:
+    type: event
+- event:
+    duration: 5.0
+    start_time: 2269405.5
+- event_state:
+    time: 2269405.5
+    value: complete
+- involved_entity: settler owzek
+- description:
+    time: 2269405.5
+    value: Montague looks up, and their finger goes along the beams over the table
+      as they count under their breath. They stop, look at Owzek, and lay their hand
+      over the breast of their tailcoat, where the acorns are.
 settler_counts_ten_fingers:
 - object:
     type: event
@@ -38537,8 +38602,8 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269397.3967
-    value: '{"through": 2326, "queue": [{"timestamp": "2269404.4444", "tag": "speech.chat.settler",
+    time: 2269404.6269
+    value: '{"through": 2331, "queue": [{"timestamp": "2269411.0444", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
       "2269427.5556", "tag": "speech.chat.dolris", "source": "dolris", "description":
@@ -38777,6 +38842,7 @@ simulation_clock:
 - world_clock: 2268718.0733000003
 - world_clock: 2268758.2
 - world_clock: 2267188.0611
+- world_clock: 2269397.4645
 - world_clock: 2268323.5409
 - world_clock: 2268098.2916
 - world_clock: 2163904.3
@@ -38857,6 +38923,7 @@ simulation_clock:
 - world_clock: 2162557.3636000003
 - world_clock: 2162556.9551000004
 - world_clock: 2163702.2575000003
+- world_clock: 2269404.6269
 - world_clock: 2163883.1254
 - world_clock: 2268932.4225000003
 - world_clock: 2268163.5

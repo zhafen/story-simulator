@@ -1766,6 +1766,23 @@ brandy_jug:
     x: 0.1
     y: 0.1
     z: 0.12
+brass_link:
+- object:
+    type: chain link
+- description:
+    time: 2267886.5
+    value: A single loose brass link, the newest from Owzek's chain, given to Peach
+      Tea at the dinner to take along on their journey.
+- position:
+    time: 2267886.5
+    x: 36.7
+    y: -12.1
+    z: 0.83
+- dimensions:
+    time: 2267886.5
+    x: 0.03
+    y: 0.03
+    z: 0.01
 brass_weight:
 - object:
     type: tool
@@ -3216,6 +3233,14 @@ dolris:
       I''ve never had any.'
     thread: main
     type: chat
+- speech:
+    duration: 10.4444
+    start_time: 2267903.0
+    text: I only got one evening with you on this side of the door, and I've liked
+      it very much. I'll miss you. Where are you going? And yes. I want this place
+      to hold while you're gone. I'm listening.
+    thread: main
+    type: chat
 - gender:
     pronouns: she/her
     time: 2266886.56
@@ -3823,17 +3848,34 @@ dolris_check_in_3:
     arrival: true
     wake: true
 dolris_check_in_4:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 18.0
     start_time: 2267879.0
+- event_state:
+    time: 2267897.0
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Dolris says she will miss the player, asks where they are going, and is
+      ready for the agenda.
+- pending_resolution:
+    answers: '["I put my spoon down and keep both hands flat on the oak, looking at
+      Peach Tea across the table, until Owzek has finished speaking.\n\n\"I only got
+      one evening with you on this side of the door, and I''ve liked it very much.
+      I''ll miss you. Where are you going?\"\n\nThen I move my empty bowl aside, so
+      that the oak between us is clear, and lean in toward the sheet without touching
+      it. \"And yes. I want this place to hold while you''re gone. I''m listening.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:31:23.369281+00:00'
+    time: 2267897.0
 - description:
     time: 2267880.0
     value: 'dolris''s check-in 4: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 2267880.0
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -3985,6 +4027,22 @@ dolris_makes_onion_soup:
       onion soup, brown and sweet, with toasted bread and melted cheese on top. She
       stands, leans over, fills the clay bowl in the ring of shavings first, and sets
       the ladle back with its handle toward the others.'
+dolris_makes_room_for_the_agenda:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2267901.5
+- event_state:
+    time: 2267901.5
+    value: complete
+- involved_entity: player settler anhes owzek instes world_soul
+- description:
+    time: 2267901.5
+    value: Dolris puts her spoon down and keeps both hands flat on the oak, looking
+      at the player across the table. Having asked where they are going, she moves
+      her empty bowl aside, so that the oak between them is clear, and leans in toward
+      the sheet without touching it.
 dolris_post_1:
 - parent: dolris_home
 - texture:
@@ -7708,6 +7766,15 @@ owzek:
 - object:
     type: god
 - speech:
+    duration: 12.6667
+    start_time: 2267887.0
+    text: Lent and returned, with plenty of pencil left. That link is yours, Peach
+      Tea, to take along. I don't like that it's tomorrow. But if you're going, I
+      want tonight's promises in ink, so yes, I'll fetch the ledger. Start without
+      me, I'll be quick.
+    thread: main
+    type: chat
+- speech:
     duration: 10.2222
     start_time: 2267002.5
     text: 'Good evening, both of you. No ledger: it''s on the shelf by my door, as
@@ -8000,19 +8067,9 @@ owzek:
       promises: whoever is owed, I guarantee they will be repaid.
 
       '
-- position:
-    time: 2267022.0
-    x: 34.9
-    y: -13.3
-    z: 1.1
 - sexual_orientation:
     time: 0.0
     value: asexual
-- velocity:
-    time: 2267022.0
-    x: 0.0
-    y: 0.0
-    z: 0.0
 - mass:
     time: 2266693.7015
     value: 75.0
@@ -8020,6 +8077,16 @@ owzek:
     time: 2266922.97
     x: 0.0
     y: -1.0
+- position:
+    time: 2267970.5
+    x: 34.9
+    y: -13.3
+    z: 1.1
+- velocity:
+    time: 2267970.5
+    x: 0.0
+    y: 0.0
+    z: 0.0
 owzek_beam_back:
 - parent: owzek_home
 - texture:
@@ -8267,8 +8334,15 @@ owzek_check_in_4:
 - event:
     duration: 1.0
     start_time: 2267879.0
+- event_state:
+    time: 2267880.0
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Owzek gives the player a link of their chain and goes home to fetch the
+      ledger.
 - pending_resolution:
     answers: '["I take the pencil from Peach Tea and turn it once between my fingers.
       I unhook the newest link from my brass chain and lay the loose link on the table
@@ -8285,9 +8359,6 @@ owzek_check_in_4:
 - description:
     time: 2267879.0
     value: 'owzek''s check-in 4: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 2267879.0
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -8337,6 +8408,22 @@ owzek_door:
     x: -12.0
     y: -9.98
     z: 0.1
+owzek_fetches_the_ledger:
+- object:
+    type: event
+- event:
+    duration: 68.0
+    start_time: 2267902.5
+- event_state:
+    time: 2267902.5
+    value: complete
+- involved_entity: player settler anhes dolris instes world_soul
+- description:
+    time: 2267902.5
+    value: Owzek steps out from behind the bench, goes out through the open doors
+      and walks briskly west along the house fronts to their own house, takes the
+      ledger from the shelf by the door, and comes straight back with it under their
+      left arm.
 owzek_finishes_the_soup:
 - object:
     type: event
@@ -8354,6 +8441,22 @@ owzek_finishes_the_soup:
       without putting the spoon down. They tip the bowl to get the last of it, wipe
       it clean with a crust of dark bread, and set it back in front of Dolris, empty.
       Then they hold out their oak end to the settler for some duck.
+owzek_gives_a_link:
+- object:
+    type: event
+- event:
+    duration: 16.0
+    start_time: 2267885.5
+- event_state:
+    time: 2267885.5
+    value: complete
+- involved_entity: player settler anhes dolris instes world_soul
+- description:
+    time: 2267885.5
+    value: Owzek turns the pencil once between their fingers. They unhook the newest
+      link from their brass chain and lay the loose link on the table in front of
+      the player. Then they stand up and set the walnut down at their place to keep
+      it.
 owzek_goes_in_and_sits:
 - object:
     type: event
@@ -11067,6 +11170,53 @@ player_check_in_140:
 - check_in_attention:
     wake: true
     why: settler said something
+    woken_by_speech: true
+player_check_in_141:
+- event:
+    duration: 0.2046
+    start_time: 2267883.3889
+- event_state:
+    time: 2267883.5935
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:31:06.985101+00:00'
+    time: 2267883.5935
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2267880.0
+    value: 'player''s check-in 141: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_142:
+- event:
+    duration: 0.1867
+    start_time: 2267899.6667
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:31:42.792141+00:00'
+    time: 2267899.8534
+- object:
+    type: event
+- description:
+    time: 2267897.0
+    value: 'player''s check-in 142: player takes in the surroundings and may act.'
+- event_state:
+    time: 2267897.0
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek said something
     woken_by_speech: true
 player_check_in_15:
 - event:
@@ -15173,12 +15323,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 7.3333
     start_time: 2266960.5
     text: Anhes! So that's the voice's face. Come in, come in, all of you. Everything
@@ -15252,6 +15396,12 @@ settler:
     start_time: 2267066.0
     text: There! The head of the table. Good evening, World Soul. I hope you like
       duck.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -21140,6 +21290,23 @@ settler_check_in_216:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_217:
+- event:
+    duration: 0.25
+    start_time: 2267899.6667
+- object:
+    type: event
+- description:
+    time: 2267899.8534
+    value: 'settler''s check-in 217: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2267899.8534
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
 settler_check_in_22:
 - check_in_attention:
     chose: true
@@ -27750,19 +27917,20 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2267880.0
-    value: '{"through": 1641, "queue": [{"timestamp": "2267883.3889", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
+    time: 2267899.8534
+    value: '{"through": 1649, "queue": [{"timestamp": "2267913.4444", "tag": "speech.chat.dolris",
+      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
+      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes":
       ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
       "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
+- world_clock: 2267897.0
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
 - world_clock: 2162334.9606999997
@@ -27786,12 +27954,12 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2264871.5
@@ -27818,8 +27986,9 @@ simulation_clock:
 - world_clock: 2163215.2343
 - world_clock: 2266980.7725
 - world_clock: 2162613.1808
-- world_clock: 2267071.9455
+- world_clock: 2267899.8534
 - world_clock: 2163904.9915
+- world_clock: 2267071.9455
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
 - world_clock: 2162204.37
@@ -27827,8 +27996,8 @@ simulation_clock:
 - world_clock: 2163478.7339
 - world_clock: 2267876.5717
 - world_clock: 2267026.9949
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -27845,8 +28014,8 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2163539.6784
@@ -27873,12 +28042,13 @@ simulation_clock:
 - world_clock: 2267204.3779
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
-- world_clock: 2163892.4476
+- world_clock: 2267166.429
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
+- world_clock: 2267883.5935
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2162389.3221
@@ -27901,8 +28071,8 @@ simulation_clock:
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2267093.5
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267061.2606
@@ -27918,8 +28088,8 @@ simulation_clock:
 - world_clock: 2267229.2407
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2163328.4438
 - world_clock: 2267866.8558
@@ -27974,8 +28144,8 @@ simulation_clock:
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
@@ -27986,8 +28156,8 @@ simulation_clock:
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285

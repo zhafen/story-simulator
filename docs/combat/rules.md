@@ -20,9 +20,9 @@ as of commit 035d9b06. Not decided yet: see [Open points](#open-points).
 - One action per turn; none are queued.
 - A character stronger than usual has an `energy_limits` row.
 
-## 2. Time: one formula for every body action
+## 2. Time: one formula for strikes, guards and pushes
 
-Strikes, blocks, parries, grabs and magic pushes all move a mass m over a distance
+Strikes, blocks, parries, grabs and magic pushes (not travel: section 6) all move a mass m over a distance
 D, pushed evenly from rest with energy E:
 
 - Time: **T = D·√(2m/E)**
@@ -118,10 +118,24 @@ still (7.05 kg with the arm), those 50 J last 0.38 s.
   weight. A full stop costs ½mv².
 - Braking happens only at a ground contact. If the store can't pay for the stop, the
   body brakes as far as it can and hops on.
-- There is no top speed, only what the store can pay.
+- There is no top speed in the hop model, only what the store can pay.
+
+**How long a trip takes** isn't the formula of section 2, since the store refills on the
+way and speed already gained is kept:
+- Of P, m·v_z²/T_hop goes into keeping up the hops (T_hop = 0.15 s, v_z = g·T_hop/2):
+  271 W. That leaves P' = 629 W for speed.
+- **Whole store forward** (a sprint): the first hop spends the store, the later ones what
+  has refilled, so **v(t) ≈ √(2(E + P'·t)/m)**. The time to cover D is then about
+  **T ≈ ((E^1.5 + 1.5·P'·D·√(m/2))^(2/3) − E)/P'**. Counted in whole hops, it is somewhat longer.
+- **A steady pace** v, which the code's `walk` uses: **T = D/v**. The pace is reached at
+  once for ½mv² and stopped at the end for the same; it is lowered until the store can
+  pay both. From rest with 600 J, that is 4 m/s at most. (See open point 4.)
+
+From rest with 600 J: 10 m takes 1.95 s in sprinting hops, without a stop, and 2.55 s with `walk`.
 
 **A single step or dodge** over distance L, already going v₀ that way:
-v₁ = √(v₀² + 2E/m), T = 2L/(v₀ + v₁).
+v₁ = √(v₀² + 2E/m), T = 2L/(v₀ + v₁). From rest this is
+the formula of section 2 (1 m at 600 J: 0.5 s).
 
 ## 7. Perception and talk
 
@@ -213,6 +227,8 @@ body, what they carry, their magic, what they see, and that the player is an ene
    use it yet; check-ins draw their own times.
 3. **Friction.** A gliding thing never slows down. Suggested: energy decaying over
    about 0.25 s for what slides on the ground, none for what flies.
+4. **Travel.** The agreed hop model speeds up over the trip; `walk` holds one pace, so it
+   is slower over longer distances and never passes 4 m/s from rest at 600 J.
 
 ## Where each rule is in code
 

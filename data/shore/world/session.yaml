@@ -458,6 +458,37 @@ anhes_check_in_2:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_3:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 1.0
+    start_time: 2267178.0
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I lean over the table and lay my palm on the clear space by Montague''s
+      tray. When I lift it, a long plain oak board stands there in front of Peach
+      Tea: a soft white cheese, just starting to run, a firm golden one in a wedge,
+      a small round of fresh goat''s cheese and a mild blue, with a torn baguette,
+      a few slices of seeded brown and a warm flat bread beside them. I break the
+      heel off my dark loaf and reach across to dip it in the cherry sauce.\n\n\"Four
+      cheeses and three breads, Peach Tea, all simple. Start with the soft one, before
+      it gets away.\" I take a bite, and close my eyes while I chew."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:16:45.495000+00:00'
+    time: 2267179.0
+- description:
+    time: 2267178.0
+    value: 'anhes''s check-in 3: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2267178.0
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_front_peg:
 - object:
     type: peg
@@ -1774,8 +1805,16 @@ cheese_is_asked_for:
 - event:
     duration: 0.5
     start_time: 2267174.0
+- event_state:
+    time: 2267178.0
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:16:25.489589+00:00'
+    time: 2267178.0
 - description:
     time: 2267170.0
     value: 'Peach Tea has asked for a good selection of simple, delicious cheeses
@@ -1788,9 +1827,9 @@ cheese_is_asked_for:
 - event:
     duration: 0.5
     start_time: 2267167.0
-- event_state:
-    time: 2267162.0
-    value: planned
+- outcome:
+    progress: complete
+    value: Heard.
 - involved_entity: anhes owzek dolris instes settler
 clay_cup:
 - position:
@@ -3669,6 +3708,22 @@ dolris_check_in_2:
 - description:
     time: 2267084.5
     value: 'dolris''s check-in 2: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_3:
+- event:
+    duration: 16.0
+    start_time: 2267178.0
+- object:
+    type: event
+- description:
+    time: 2267179.0
+    value: 'dolris''s check-in 3: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 2267179.0
+    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -6320,6 +6375,22 @@ instes_check_in_2:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_3:
+- event:
+    duration: 32.0
+    start_time: 2267178.0
+- object:
+    type: event
+- description:
+    time: 2267179.0
+    value: 'instes''s check-in 3: instes takes in the surroundings and may act.'
+- event_state:
+    time: 2267179.0
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_doorway:
 - object:
     type: shrine
@@ -7881,6 +7952,22 @@ owzek_check_in_2:
 - description:
     time: 2267085.5
     value: 'owzek''s check-in 2: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_3:
+- event:
+    duration: 48.0
+    start_time: 2267178.0
+- object:
+    type: event
+- description:
+    time: 2267179.0
+    value: 'owzek''s check-in 3: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 2267179.0
+    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -10374,6 +10461,31 @@ player_check_in_131:
 - description:
     time: 2267150.4590000003
     value: 'player''s check-in 131: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_132:
+- event:
+    duration: 0.2065
+    start_time: 2267175.9444
+- event_state:
+    time: 2267176.1509
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:16:14.945678+00:00'
+    time: 2267176.1509
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2267172.8931
+    value: 'player''s check-in 132: player takes in the surroundings and may act.'
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -20129,8 +20241,15 @@ settler_check_in_208:
 - event:
     duration: 0.2264
     start_time: 2267172.6667
+- event_state:
+    time: 2267172.8931
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler sets an empty glass before the player and turns to the gods
+      for the iced tea.
 - pending_resolution:
     answers: '["I reach for the water jug, stop with my hand halfway, and turn my
       empty palms up at the gods across the table, eyebrows raised. Then I slide the
@@ -20141,9 +20260,6 @@ settler_check_in_208:
 - description:
     time: 2267168.5470000003
     value: 'settler''s check-in 208: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2267168.5470000003
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -25394,6 +25510,22 @@ settler_sets_off_for_pegs:
     value: The settler goes out through the open doors and west along the shore toward
       their own house to fetch pegs and the rope, beckoning the player along with
       one arm.
+settler_sets_out_a_glass:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2267176.5
+- event_state:
+    time: 2267176.5
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2267176.5
+    value: The settler reaches for the water jug, stops with their hand halfway, and
+      turns their empty palms up at the gods across the table, eyebrows raised. Then
+      they slide an empty glass over in front of the player, ready, and go back to
+      their potatoes.
 settler_sets_the_last_posts:
 - object:
     type: event
@@ -26685,18 +26817,16 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2267172.8931
-    value: '{"through": 1576, "queue": [{"timestamp": "2267175.9444", "tag": "speech.chat.settler",
-      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
+    time: 2267179.0
+    value: '{"through": 1584, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2163378.7447999995
 - world_clock: 2162311.7885
 - world_clock: 2162257.9651
@@ -26706,6 +26836,7 @@ simulation_clock:
 - world_clock: 2267021.6332
 - world_clock: 2163858.2923
 - world_clock: 2266957.1454
+- world_clock: 2267176.1509
 - world_clock: 2162229.3527
 - world_clock: 2163635.1008000006
 - world_clock: 2162250.4182999996
@@ -26719,12 +26850,12 @@ simulation_clock:
 - world_clock: 2163492.2746
 - world_clock: 2163933.2594
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
+- world_clock: 2162531.1695999997
 - world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2264871.5
 - world_clock: 2267012.9503
@@ -26749,15 +26880,15 @@ simulation_clock:
 - world_clock: 2163215.2343
 - world_clock: 2266980.7725
 - world_clock: 2162613.1808
-- world_clock: 2267071.9455
 - world_clock: 2163904.9915
+- world_clock: 2267071.9455
 - world_clock: 2267085.5
 - world_clock: 2162204.37
 - world_clock: 2162643.381
 - world_clock: 2163478.7339
 - world_clock: 2267026.9949
-- world_clock: 2162311.9475
 - world_clock: 2162675.1822
+- world_clock: 2162311.9475
 - world_clock: 2266882.0651000002
 - world_clock: 2162249.0919
 - world_clock: 2163325.1169999996
@@ -26774,8 +26905,8 @@ simulation_clock:
 - world_clock: 2162224.5442
 - world_clock: 2163932.8
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2162812.9123
 - world_clock: 2163301.187
 - world_clock: 2163539.6784
@@ -26798,10 +26929,10 @@ simulation_clock:
 - world_clock: 2260807.8046999997
 - world_clock: 2267085.7261
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
-- world_clock: 2163892.4476
+- world_clock: 2267166.429
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2163405.5505999997
 - world_clock: 2162212.3149
 - world_clock: 2162217.176
@@ -26825,8 +26956,8 @@ simulation_clock:
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2267093.5
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267061.2606
@@ -26840,8 +26971,8 @@ simulation_clock:
 - world_clock: 2163866.7629
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2163328.4438
 - world_clock: 2162301.8027
@@ -26869,11 +27000,13 @@ simulation_clock:
 - world_clock: 2267061.0889000003
 - world_clock: 2162708.0208
 - world_clock: 2163402.7802999998
+- world_clock: 2267179.0
 - world_clock: 2163280.7320000003
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
+- world_clock: 2267178.0
 - world_clock: 2266938.9108
 - world_clock: 2267012.9024
 - world_clock: 2163693.0855
@@ -26886,8 +27019,8 @@ simulation_clock:
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2163858.0999999996
 - world_clock: 2163378.5435999995
 - world_clock: 2163438.0849
@@ -26897,8 +27030,8 @@ simulation_clock:
 - world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2163502.5794
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2266987.5285

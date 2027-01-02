@@ -1542,8 +1542,15 @@ anhes_check_in_19:
 - event:
     duration: 1.0
     start_time: 2269769.7
+- event_state:
+    time: 2269769.8460999997
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Anhes dances, asks Dolris for one more, answers Montague, sits with Peach
+      Tea at about ten, goes home near eleven and sleeps there after midnight.
 - pending_resolution:
     answers: '["I stay at the table for the first hour and a half, with soup, and
       a piece of the blue cheese if there is one. When Montague calls, I wind the
@@ -1569,8 +1576,8 @@ anhes_check_in_19:
     time: 2269769.8460999997
     value: 'anhes''s check-in 19: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2269769.8460999997
-    value: planned
+    time: 2269770.7
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -6119,6 +6126,11 @@ dolris:
     text: If I get one copper roof on this street, I will walk past it every day to
       see how far it has turned. That's vanity, I think, and I don't mind it.
     time: 2269471.7
+- thought:
+    text: I left that tag blank because I can't explain the worth yet, but for once
+      it doesn't itch. Losing count out there on the bare ground was the best part
+      of the night.
+    time: 2269771.7
 - description:
     time: 2266886.56
     value: Dolris, a god (an AI persona) residing at Relere, learning what each thing
@@ -6133,6 +6145,10 @@ dolris:
     pronouns: she/her
     time: 2266890.0
     value: woman
+- memory:
+    content: I danced with Montague on the empty square the night of the first supper,
+      lost count, and was glad of it.
+    time: 2269771.7
 - memory:
     content: At the first supper at Montague's table I said that a home is where nobody
       is adding you up, and I meant it.
@@ -7674,17 +7690,55 @@ dolris_check_in_18:
     arrival: true
     wake: true
 dolris_check_in_19:
-- event:
-    duration: 2.0
-    start_time: 2269769.7
-- object:
-    type: event
+- check_in_attention:
+    chose: true
+    speech_only: false
 - description:
     time: 2269769.8460999997
     value: 'dolris''s check-in 19: dolris takes in the surroundings and may act.'
+- event:
+    duration: 2.0
+    start_time: 2269769.7
 - event_state:
     time: 2269769.8460999997
     value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Dolris eats, dances, answers Montague, sits with Peach Tea, helps clear,
+      and sleeps in her own house by midnight, the shaving in one pan of her balance.
+- pending_resolution:
+    answers: '["I eat soup and bread, and then cheese on the bread, and for the first
+      hour I ask nobody why about anything. When Montague calls from the square, a
+      little after eight, I get up at once and go out to them. I dance badly and very
+      seriously, counting under my breath, one hand holding my skirt clear of my boots,
+      until I lose count, and then I go on without it for two more tunes. \"I had
+      it exact,\" I say, out of breath, \"and it was much worse.\"\n\nLater, on the
+      threshold, when Montague asks me for the best thing I ever tasted, I say: \"Tonight''s
+      plum pudding. The last piece, the crumbled one. Nobody would have picked it,
+      so I got to keep it, and I was sitting here when I ate it. Don''t ask me how
+      much of it was the plums.\"\n\nAround ten I sit down beside the player with
+      two cups and push one over to them. \"You told us a hard thing tonight, and
+      you told it plainly. Thank you. I''d sooner know.\" I don''t ask for anything
+      back, and if they''d rather be quiet, I am quiet with them.\n\nWhen Montague
+      has gone home, I help clear the plates, pick the curled shaving up off the oak,
+      say good night to everyone by name, and walk along the shore to my own house.
+      There I take my balance down and lay the shaving in one pan. I don''t put anything
+      in the other. I write a tag for it: \"From the first supper.\" Under that, where
+      the worth should go, I leave it blank. I''m asleep by midnight, and I sleep
+      until it''s light."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:42:18.714186+00:00'
+    time: 2269771.7
+- description:
+    time: 2269769.7
+    value: 'Also known of the evening so far: Anhes goes out barefoot when Montague
+      calls, and dances until the tune stops. Then he holds out his hand to Dolris
+      for one more.'
+- event_state:
+    time: 2269771.7
+    value: complete
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -12123,6 +12177,11 @@ instes:
     thread: main
     type: chat
 - thought:
+    text: I have eaten plenty tonight, and the thing I keep tasting is that scorched
+      corner I gave away. Peach Tea leaves tomorrow, and I'd like there to be one
+      wall begun before they go.
+    time: 2269772.7
+- thought:
     text: Montague built my house out of leftovers and left the gap in it, and I have
       never told them what that did to me. I don't know how much of me carries over
       from one moment to the next, but that gap is still there when I look.
@@ -12156,6 +12215,10 @@ instes:
     pronouns: she/her
     time: 2266890.0
     value: woman
+- memory:
+    content: On the night of the dinner I began the earth wall at the east end of
+      the street, where the house for the bodies is to stand.
+    time: 2269772.7
 - position:
     time: 2266890.0
     x: 10.34
@@ -13483,14 +13546,43 @@ instes_check_in_17:
     arrival: true
     wake: true
 instes_check_in_18:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- description:
+    time: 2269769.8460999997
+    value: 'instes''s check-in 18: instes takes in the surroundings and may act.'
 - event:
     duration: 3.0
     start_time: 2269769.7
 - object:
     type: event
+- pending_resolution:
+    answers: '["Until eight I eat whatever has gone hard: the crusts, the burnt rim
+      of my own pudding dish, and the walnut shells nobody wants. When Montague calls
+      from the square I go out and dance, two dances, all elbows and stamping, with
+      my smock tucked up. \"I only know how to dance in mud,\" I tell them, \"so stand
+      clear of my boots.\"\n\nWhen Montague asks me on the threshold for the best
+      thing I ever tasted, I say: \"The chip out of your table. Your sweat''s in it.\"\n\nAround
+      ten I take a bucket of seawater, the brown lump from the table and an armful
+      of my own sawdust to the bare ground at the east end, well past Dolris''s house.
+      I take my boots off and tread earth. I call back toward the lit doors, \"There''s
+      room in here for more feet!\" Whoever comes or doesn''t, I lay one low piece
+      of wall, as long as I am and as high as my knee, and press my palm into the
+      end of it while it''s wet.\n\nPast midnight I rinse my legs in the sea, stop
+      at Peach Tea''s doors and, if they''re still up, say quietly: \"Keep that chip
+      in your pocket. When you''re back, we''ll see if it still fits.\" Then I go
+      home to my own house on the shore, in through the gap and not the door, and
+      sleep on the floor with my trowel under my hand until it''s light."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:42:52.343623+00:00'
+    time: 2269772.7
 - description:
-    time: 2269769.8460999997
-    value: 'instes''s check-in 18: instes takes in the surroundings and may act.'
+    time: 2269769.7
+    value: 'Also known of the evening so far: Anhes and Dolris both go out and dance
+      when Montague calls. At about ten each of them in turn sits down beside Peach
+      Tea for a while with a cup of tea. Anhes walks home along the sea near eleven,
+      and Dolris helps clear the plates and then goes to her own house.'
 - event_state:
     time: 2269769.8460999997
     value: planned
@@ -61665,6 +61757,7 @@ simulation_clock:
 - world_clock: 2162224.323
 - world_clock: 2268016.3001
 - world_clock: 2267021.6332
+- world_clock: 2269771.7
 - world_clock: 2163858.2923
 - world_clock: 2269221.3000000003
 - world_clock: 2269315.2901
@@ -61849,6 +61942,7 @@ simulation_clock:
 - world_clock: 2268454.5
 - world_clock: 2162634.0208
 - world_clock: 2268468.5
+- world_clock: 2269772.7
 - world_clock: 2268639.4159000004
 - world_clock: 2163504.7435
 - world_clock: 2269638.7
@@ -66373,6 +66467,22 @@ simulation_clock:
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
       "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
       "player"]}}'
+- turn_state:
+    time: 2269306.6527
+    value: '{"through": 2275, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269307.3279
+    value: '{"through": 2277, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -66609,22 +66719,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2269306.6527
-    value: '{"through": 2275, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
-- turn_state:
-    time: 2269307.3279
-    value: '{"through": 2277, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - turn_state:
     time: 2269308.6527
     value: '{"through": 2280, "queue": [{"timestamp": "2269315.0444", "tag": "speech.chat.player",
@@ -67698,6 +67792,22 @@ simulation_clock:
 - turn_state:
     time: 2269770.7
     value: '{"through": 2529, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269771.7
+    value: '{"through": 2531, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269772.7
+    value: '{"through": 2533, "queue": [], "sight": {"anhes": ["dolris", "instes",
       "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
       "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",

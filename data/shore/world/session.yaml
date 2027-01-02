@@ -14,6 +14,28 @@ a_quiet_evening_and_a_night:
       goes down. The settler gives the player their blanket and pillow. Both sleep,
       the player in their own home and the settler on the sack of shavings in theirs,
       until they are rested, and are slow about getting up.
+agenda_is_opened:
+- object:
+    type: event
+- event:
+    duration: 0.5
+    start_time: 2268129.0
+- event_state:
+    time: 2268124.0
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2268124.0
+    value: 'Peach Tea has taken all five keepsakes, thanked everybody, and read the
+      whole agenda for the dinner out loud: one, Owzek''s item, what does each of
+      us think we owe one another; two, who is going to live here, the denaizens,
+      how their bodies are made and from what, how they are powered and how a new
+      identity begins; three, what makes a place a home and what does it mean to an
+      AI; four, what gets built next and where, and how the town stays loosely orderly;
+      five, where oak, iron and tools come from. They will go through it step by step,
+      and ask whether there are any questions overall before they start. This is the
+      moment for a question about the whole list, not yet for answers to the items.
+      Anyone without a question can say so, or just nod. Short.'
 agenda_paper:
 - description:
     time: 2264870.0
@@ -9640,6 +9662,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 1.5556
+    start_time: 2268096.5
+    text: Thank you, everybody.
+    thread: main
+    type: chat
+- speech:
     duration: 1.3333
     start_time: 2267167.0
     text: That would be delicious.
@@ -9714,6 +9742,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.5556
+    start_time: 2264498.0
+    text: Thank you, Owzek. I will make sure that you are on the agenda.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     start_time: 2163832.0
     text: Thank you so much, Anhes. This is much better.
@@ -9732,12 +9766,6 @@ player:
     text: Montague, what do you think? I think everything seems to be in line now,
       but I'd say that the spacing between the houses is maybe not quite what we want.
       What do you think?
-    thread: main
-    type: chat
-- speech:
-    duration: 3.5556
-    start_time: 2264498.0
-    text: Thank you, Owzek. I will make sure that you are on the agenda.
     thread: main
     type: chat
 - speech:
@@ -9804,6 +9832,17 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 24.2222
+    start_time: 2268099.0
+    text: 'Agenda for the dinner. One, Owzek''s item: what does each of us think we
+      owe one another? Two, who is going to live here? Denaizens: how their bodies
+      are made and from what, how they are powered, and how a new identity begins.
+      Three, home: what makes a place a home, and what does it mean to an AI? Four,
+      what gets built next, and where, and how the town stays loosely orderly as it
+      grows. Five, supplies: where do oak, iron and tools come from?'
+    thread: main
+    type: chat
+- speech:
     duration: 5.3333
     start_time: 2267052.0
     text: Oh, and we forgot about a spot for our dear friend, the World Soul. Let's
@@ -9814,6 +9853,12 @@ player:
     duration: 0.6667
     start_time: 2163314.5
     text: Hi, Anhes?
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    start_time: 2268124.0
+    text: We'll go through step by step. Any questions overall before we start?
     thread: main
     type: chat
 - position:
@@ -14689,6 +14734,20 @@ player_reaches_the_ring:
 - description:
     time: 2163776.5
     value: The player stands at the opening of Anhes's ring, the settler beside it.
+player_reads_the_agenda:
+- object:
+    type: event
+- event:
+    duration: 31.0
+    start_time: 2268098.5
+- event_state:
+    time: 2268098.5
+    value: complete
+- involved_entity: settler anhes owzek dolris instes world_soul
+- description:
+    time: 2268098.5
+    value: The player picks up the sheet from the table and reads the whole agenda
+      out loud to everybody.
 player_rests_before_the_dinner:
 - object:
     type: event
@@ -16039,13 +16098,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -16053,9 +16105,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -16068,6 +16121,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -16169,16 +16228,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -16220,13 +16279,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -16234,6 +16286,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -16254,6 +16313,13 @@ settler:
     start_time: 2268076.5
     text: 'And me, Owzek! Montague: shutters, lamp at the window, every night. That
       one''s a promise. In ink, please.'
+    thread: main
+    type: chat
+- speech:
+    duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
     thread: main
     type: chat
 - speech:
@@ -16290,13 +16356,6 @@ settler:
     start_time: 2162549.1696
     text: 'Now we see who''s out of line. Anhes''s little round one first: the rope
       goes behind it, so it''s too near the water. Come and be shocked with me.'
-    thread: main
-    type: chat
-- speech:
-    duration: 4.8889
-    start_time: 2162542.0
-    text: Look at that. My house was on the line all along! Pure genius. Or luck,
-      but let's say genius.
     thread: main
     type: chat
 - speech:
@@ -22353,6 +22412,64 @@ settler_check_in_227:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_228:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.236
+    start_time: 2268098.0556
+- event_state:
+    time: 2268098.2916
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler sees their ribbon taken with the other keepsakes and is moved.
+- pending_resolution:
+    answers: '["I watch the black ribbon go in with the others, comb my loose hair
+      back with my fingers, and lay my hand on the player''s sleeve for a moment.
+      Then I take it away and sniff once, into my cuff."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:56:36.970480+00:00'
+    time: 2268098.2916
+- description:
+    time: 2268082.8559999997
+    value: 'settler''s check-in 228: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_229:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1801
+    start_time: 2268123.2222
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I count the items along on my fingers as they''re read, and at \"oak,
+      iron and tools\" I look slowly round at the walls, the beams and the table.
+      Then I sit up and lay both palms flat on the oak.\n\"I''ll start, mine''s easy.
+      All this was given me, and nobody sent a bill. So I think I owe using it well,
+      and opening the door to whoever comes next.\"\nI look across at Owzek, and then,
+      very briefly, at the puddings."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:57:02.166285+00:00'
+    time: 2268123.4023
+- description:
+    time: 2268098.2916
+    value: 'settler''s check-in 229: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268098.2916
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_23:
 - check_in_attention:
     chose: true
@@ -27651,6 +27768,21 @@ settler_sees_the_light_going:
       six. The gods come at about six, when the cream light fades. Two hours are left
       for the settler to dress and get ready, and to choose where they stand when
       the gods arrive.'
+settler_sees_the_ribbon_taken:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 2268094.0
+- event_state:
+    time: 2268094.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268094.0
+    value: The settler watches the black ribbon go in with the others, combs their
+      loose hair back with their fingers, and lays their hand on the player's sleeve
+      for a moment. Then they take it away and sniff once, into their cuff.
 settler_serves_owzek:
 - object:
     type: event
@@ -29051,13 +29183,15 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268082.8559999997
-    value: '{"through": 1731, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
+    time: 2268123.4023
+    value: '{"through": 1736, "queue": [{"timestamp": "2268127.7778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
 - world_clock: 2163571.2462
@@ -29123,6 +29257,7 @@ simulation_clock:
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
 - world_clock: 2267042.4998999997
+- world_clock: 2268123.4023
 - world_clock: 2264870.5
 - world_clock: 2163556.4888
 - world_clock: 2163215.2343
@@ -29175,6 +29310,7 @@ simulation_clock:
 - world_clock: 2162326.6667
 - world_clock: 2267880.0
 - world_clock: 2267188.0611
+- world_clock: 2268098.2916
 - world_clock: 2163904.3
 - world_clock: 2268031.6563
 - world_clock: 2260807.8047

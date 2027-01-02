@@ -27,7 +27,7 @@ from emc2p.utils import dhash
 from story_simulator.debug_log import read_log
 from story_simulator.workflow_graph import graph
 
-from world_viewer_timeline import page_row
+from world_viewer_timeline import page_row, private_thought
 
 # How many events, newest first, the page carries.
 LIMIT = 40
@@ -39,7 +39,7 @@ def debug_view(save_dir: Path, history: dict[str, list[dict]], index: dict[int, 
     `history` is every history row by entity, in file order, and `index`
     the place in the page of each that the player may see, by the row's
     id(). This tab alone also holds the others, in full, as each step's
-    ``kept``, for looking into what went wrong. ``steps`` holds the
+    ``kept``, for looking into what went wrong, save for private thoughts. ``steps`` holds the
     newest `limit` events, newest first, ``total`` how many the log has,
     and ``summary`` the times of every span in the log by kind and name.
     `since` leaves out what ran before the world first reached that time.
@@ -364,7 +364,7 @@ def written_rows(save_dir: Path, history: dict[str, list[dict]], index: dict[int
         if entry := written.get((table, f"{content}#{seen[table, content]}")):
             if id(row) in index:
                 out[entry].append(index[id(row)])
-            else:
+            elif not private_thought(alias, component, value):
                 kept[entry].append(page_row(alias, component, value))
         seen[table, content] += 1
     return out, kept

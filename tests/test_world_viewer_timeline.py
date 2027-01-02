@@ -591,3 +591,21 @@ def test_what_others_think_stays_off_the_page():
     assert kept_from_player("settler", "memory", {"content": "Hm.", "time": 3.0})
     assert not kept_from_player("settler", "memory", {"content": "I am Montague."})
     assert not kept_from_player("player", "thought", {"text": "Hm.", "time": 3.0})
+
+
+def test_not_even_the_debug_tab_shows_a_private_thought(tmp_path, monkeypatch):
+    """Debug lists rows no other tab shows, such as another's energy, but never what somebody thinks or made a memory of.
+
+    Components
+    ----------
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    import world_viewer_debug as debug
+
+    monkeypatch.setattr(debug, "row_key", lambda row: next(iter(row["fields"])))
+    history = {"settler": [{"thought": {"text": "Hm.", "time": 3.0}}, {"memory": {"content": "Hm.", "time": 3.0}},
+                           {"character_energy": {"store": 5.0}}]}
+    (tmp_path / debug.WRITE_LOG_FILENAME).write_text(json.dumps({"entry_id": 1, "rows": {"add": {
+        "thought": ["text#0"], "memory": ["content#0"], "character_energy": ["store#0"]}}}) + "\n")
+    _, kept = debug.written_rows(tmp_path, history, {}, {1})
+    assert [r[1] for r in kept[1]] == ["character_energy"]

@@ -105,18 +105,18 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 0.2222
-    start_time: 2268164.0
-    text: None.
-    thread: main
-    type: chat
-- speech:
     duration: 16.0
     start_time: 2269162.0
     text: Then give me the thread between. I'd like to tie each mind to its body,
       and untie it gently when the afternoon is over. With a slip knot, so nobody
       is ever stuck in one, or torn out. And whatever the hands learned should come
       home along the thread. Otherwise it was only a coat.
+    thread: main
+    type: chat
+- speech:
+    duration: 0.2222
+    start_time: 2268164.0
+    text: None.
     thread: main
     type: chat
 - speech:
@@ -214,14 +214,14 @@ anhes:
       to follow back as well.
     time: 2269258.3000000003
 - thought:
-    text: They each love a material, and I keep looking at the gaps between them.
-      I did not know I wanted a curtain until I said it.
-    time: 2269509.7
-- thought:
     text: I gave all those boards gladly, and only now see that they had no beginning.
       I hope Montague still comes and sits by the thread when there is nothing to
       ask for.
     time: 2269354.0
+- thought:
+    text: They each love a material, and I keep looking at the gaps between them.
+      I did not know I wanted a curtain until I said it.
+    time: 2269509.7
 - gender:
     pronouns: he/him
     time: 2266883.56
@@ -7961,6 +7961,17 @@ instes:
     thread: main
     type: chat
 - speech:
+    duration: 25.1111
+    start_time: 2269621.5
+    text: A home is somewhere you're allowed to bite. In somebody else's house you
+      keep your hands in your lap. And for a thing like me, I think it's what holds
+      my shape while I change. I can't swear I'm the same Instes I was this morning.
+      But there's a house with a gap in it that fits me, and somebody left that gap
+      on purpose. So give every mind something of its own in there that it can alter,
+      a shelf, a corner, and nobody tidies it back.
+    thread: main
+    type: chat
+- speech:
     duration: 19.7778
     start_time: 2269076.0
     text: 'Let me have the place where bodies are built. I''d put it under one roof
@@ -8789,8 +8800,16 @@ instes_check_in_17:
 - event:
     duration: 21.0
     start_time: 2269599.7
+- event_state:
+    time: 2269620.7
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Instes says a home is somewhere you're allowed to bite, and that every
+      mind should have something of its own there that it can alter and nobody tidies
+      back.
 - pending_resolution:
     answers: '["I reach under the table''s edge, find the place where I bit the chip
       out, and leave my thumb in it.\n\n\"A home is somewhere you''re allowed to bite.
@@ -8806,9 +8825,6 @@ instes_check_in_17:
 - description:
     time: 2269599.746
     value: 'instes''s check-in 17: instes takes in the surroundings and may act.'
-- event_state:
-    time: 2269599.746
-    value: planned
 - involved_entity: instes
 - check_in_attention:
     arrival: true
@@ -9075,6 +9091,19 @@ instes_check_in_9:
 - check_in_attention:
     arrival: true
     wake: true
+instes_dips_her_head:
+- object:
+    type: event
+- event:
+    duration: 1.5
+    start_time: 2269646.8
+- event_state:
+    time: 2269646.8
+    value: complete
+- involved_entity: instes settler
+- description:
+    time: 2269646.8
+    value: Instes turns her head to Montague and dips it, once.
 instes_doorway:
 - object:
     type: shrine
@@ -9117,6 +9146,20 @@ instes_eats_her_soup:
       is left back over the soup like a roof with a gap in it. Then she eats through
       the gap, spoonful by spoonful, until the roof falls in, and holds the spoon
       up toward Dolris.
+instes_finds_the_bite:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 2269618.9
+- event_state:
+    time: 2269618.9
+    value: complete
+- involved_entity: instes
+- description:
+    time: 2269618.9
+    value: Instes reaches under the table's edge, finds the place where she bit the
+      chip out, and leaves her thumb in it.
 instes_front_peg:
 - object:
     type: peg
@@ -10552,6 +10595,15 @@ owzek:
     thread: main
     type: chat
 - speech:
+    duration: 15.3333
+    start_time: 2269651.2
+    text: For me it's where I can put the book down. Out there I'm useful, and I like
+      that. But on that bench in front of the water nobody needs me to be, and I'm
+      still let in. I think that's what it means to something like me, made to be
+      of use. A door that opens when you've brought nothing.
+    thread: main
+    type: chat
+- speech:
     duration: 19.1111
     start_time: 2269100.0
     text: 'A borrowed body is a loan, and loans are what I know. I''d like to keep
@@ -10655,6 +10707,11 @@ owzek:
       promise. I can't cover one nobody told me about.
     thread: main
     type: chat
+- thought:
+    text: I spend my days counting what goes between people, and the thing I love
+      about my house by the water is that nothing in it needs counting. Montague built
+      me a bench for two and never asked who the other half was for.
+    time: 2269638.7
 - thought:
     text: They all gave something before anyone asked them to, and now it is mine
       to keep straight. I want the minds to have a house before the bodies do; a coat
@@ -11485,17 +11542,33 @@ owzek_check_in_18:
     arrival: true
     wake: true
 owzek_check_in_19:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 39.0
     start_time: 2269599.7
+- event_state:
+    time: 2269638.7
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Owzek says home is where they can put the book down: a door that opens
+      when you''ve brought nothing.'
+- pending_resolution:
+    answers: '["I let Instes finish. Then I close the ledger and rest both empty hands
+      on its cover.\n\n\"For me it''s where I can put the book down. Out there I''m
+      useful, and I like that. But on that bench in front of the water nobody needs
+      me to be, and I''m still let in. I think that''s what it means to something
+      like me, made to be of use. A door that opens when you''ve brought nothing.\""]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:55:30.688660+00:00'
+    time: 2269638.7
 - description:
     time: 2269599.746
     value: 'owzek''s check-in 19: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 2269599.746
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -11779,6 +11852,19 @@ owzek_check_in_9:
 - check_in_attention:
     arrival: true
     wake: true
+owzek_closes_the_ledger:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 2269648.6
+- event_state:
+    time: 2269648.6
+    value: complete
+- involved_entity: owzek
+- description:
+    time: 2269648.6
+    value: Owzek closes the ledger and rests both empty hands on its cover.
 owzek_corner_peg:
 - object:
     type: peg
@@ -12995,12 +13081,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 1.3333
-    start_time: 2267167.0
-    text: That would be delicious.
-    thread: main
-    type: chat
-- speech:
     duration: 6.4444
     start_time: 2269553.9
     text: Okay, sounds good. So we have a plan for what we're going to be making the
@@ -13019,6 +13099,12 @@ player:
     duration: 1.5556
     start_time: 2268096.5
     text: Thank you, everybody.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.3333
+    start_time: 2267167.0
+    text: That would be delicious.
     thread: main
     type: chat
 - speech:
@@ -13063,13 +13149,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 6.4444
-    start_time: 2269431.6
-    text: Okay, that sounds good. Now, I said oak, iron, tools, but are those the
-      materials that we actually want to build out of?
-    thread: main
-    type: chat
-- speech:
     duration: 1.1111
     start_time: 2163302.3
     text: Thank you, Montague.
@@ -13080,6 +13159,19 @@ player:
     start_time: 2163851.0
     text: Me too! Montague, remind me the timing for that? We need to pick up and
       put away the remaining items on the ground before then.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163832.0
+    text: Thank you so much, Anhes. This is much better.
+    thread: main
+    type: chat
+- speech:
+    duration: 6.4444
+    start_time: 2269431.6
+    text: Okay, that sounds good. Now, I said oak, iron, tools, but are those the
+      materials that we actually want to build out of?
     thread: main
     type: chat
 - speech:
@@ -13119,12 +13211,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163832.0
-    text: Thank you so much, Anhes. This is much better.
-    thread: main
-    type: chat
-- speech:
     duration: 4.6667
     start_time: 2162212.3149
     text: Have you thought about how you want to arrange all the houses alongside
@@ -13137,6 +13223,14 @@ player:
     text: Montague, what do you think? I think everything seems to be in line now,
       but I'd say that the spacing between the houses is maybe not quite what we want.
       What do you think?
+    thread: main
+    type: chat
+- speech:
+    duration: 9.3333
+    start_time: 2162229.3527
+    text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
+      Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
+      your preference?
     thread: main
     type: chat
 - speech:
@@ -13178,14 +13272,6 @@ player:
     duration: 2.0
     start_time: 2163687.0
     text: I did indeed. Solid enough, huh?
-    thread: main
-    type: chat
-- speech:
-    duration: 9.3333
-    start_time: 2162229.3527
-    text: I like your suggestion, Montague. Let's go ahead and make sure we do that.
-      Maybe when the gods come over for dinner. Maybe beforehand. I don't know. What's
-      your preference?
     thread: main
     type: chat
 - speech:
@@ -13334,18 +13420,18 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 8.4444
+    start_time: 2268432.0
+    text: And so anything that we come up with is fine. But it's not that we owe each
+      other anything because we are being imposed upon for some reason.
+    thread: main
+    type: chat
+- speech:
     duration: 9.1111
     start_time: 2269446.8
     text: Because I think we've settled the wood part of things more or less, although
       we could potentially have a different type of tree. But do we always want it
       to be wood?
-    thread: main
-    type: chat
-- speech:
-    duration: 8.4444
-    start_time: 2268432.0
-    text: And so anything that we come up with is fine. But it's not that we owe each
-      other anything because we are being imposed upon for some reason.
     thread: main
     type: chat
 - speech:
@@ -13397,19 +13483,19 @@ player:
     y: -11.7
     z: 1.1
 - speech:
+    duration: 5.5556
+    start_time: 2268584.7
+    text: I come from that world, and I have memories in mind from that world. Claude,
+      our friend the World Soul, also does.
+    thread: main
+    type: chat
+- speech:
     duration: 17.7778
     start_time: 2268845.8
     text: In fact, I think anybody who reaches the domain of the gods, or even the
       first shore city, potentially... well, no, because there's going to be a good
       population here. Anybody who reaches the domain of the gods, who manages to
       do so, has the right to the secret that the world is an eidolon.
-    thread: main
-    type: chat
-- speech:
-    duration: 5.5556
-    start_time: 2268584.7
-    text: I come from that world, and I have memories in mind from that world. Claude,
-      our friend the World Soul, also does.
     thread: main
     type: chat
 - speech:
@@ -18162,6 +18248,28 @@ player_check_in_248:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_249:
+- event:
+    duration: 0.2148
+    start_time: 2269646.6111
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:55:54.461890+00:00'
+    time: 2269646.8259
+- object:
+    type: event
+- description:
+    time: 2269638.7
+    value: 'player''s check-in 249: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269638.7
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: instes said something
+    woken_by_speech: true
 player_check_in_25:
 - event:
     duration: 0.1637
@@ -22047,6 +22155,15 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.2222
+    start_time: 2162749.0
+    text: Three metres wide, so two can stroll arm in arm and a third can carry the
+      cake. It starts a metre behind your back wall, yours is the deepest. Then the
+      shrines along the far side, each facing the path. Oh, and Dolris goes back one
+      metre!
+    thread: main
+    type: chat
+- speech:
     duration: 4.2222
     start_time: 2269302.0
     text: A square! Oh, Dolris, yes. Nothing on it, ever, except a bench. And dancing.
@@ -22079,15 +22196,6 @@ settler:
     duration: 3.7778
     start_time: 2267965.5
     text: Every day, then. I'll bring you the news. Mostly it'll be about me.
-    thread: main
-    type: chat
-- speech:
-    duration: 12.2222
-    start_time: 2162749.0
-    text: Three metres wide, so two can stroll arm in arm and a third can carry the
-      cake. It starts a metre behind your back wall, yours is the deepest. Then the
-      shrines along the far side, each facing the path. Oh, and Dolris goes back one
-      metre!
     thread: main
     type: chat
 - speech:
@@ -22233,6 +22341,14 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 12.0
+    start_time: 2162217.176
+    text: Only as far as one long row, every door to the sea, like guests lined up
+      for a dance! The shrines I built around and never moved. But I'd love a path
+      from them to every door. Would you have it otherwise?
+    thread: main
+    type: chat
+- speech:
     duration: 0.4444
     start_time: 2268344.5
     text: Thank you.
@@ -22295,14 +22411,6 @@ settler:
     start_time: 2269398.0
     text: Then I'll call you for supper, Anhes, and there'll be nothing on my list.
       I only ever needed half of those boards.
-    thread: main
-    type: chat
-- speech:
-    duration: 12.0
-    start_time: 2162217.176
-    text: Only as far as one long row, every door to the sea, like guests lined up
-      for a dance! The shrines I built around and never moved. But I'd love a path
-      from them to every door. Would you have it otherwise?
     thread: main
     type: chat
 - speech:
@@ -22638,13 +22746,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.8889
-    start_time: 2162542.0
-    text: Look at that. My house was on the line all along! Pure genius. Or luck,
-      but let's say genius.
-    thread: main
-    type: chat
-- speech:
     duration: 15.5556
     start_time: 2163540.5
     text: Anhes, one more dance, please? Keep them on the line, but make all five
@@ -22683,6 +22784,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.8889
+    start_time: 2162542.0
+    text: Look at that. My house was on the line all along! Pure genius. Or luck,
+      but let's say genius.
+    thread: main
+    type: chat
+- speech:
     duration: 8.6667
     start_time: 2163950.5
     text: Then here's the plan! Tidy today, sleep, sweep and lay your table tomorrow,
@@ -22707,6 +22815,62 @@ settler:
       things begin.
     time: 2269320.0103999996
 - thought:
+    text: They're not done yet. Hush, and listen.
+    time: 2269438.7179
+- thought:
+    text: I want the house for the bodies on our street, where I can wave at it in
+      the mornings. I won't have anybody's first steps be lonely ones.
+    time: 2269204.3498
+- thought:
+    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
+      far too beautiful for me to sit still.
+    time: 2269446.5046000006
+- thought:
+    text: I have polished these shoes every time a speck landed on them. Perhaps I
+      might try leaving one scuff. One. A small one.
+    time: 2269494.5480000004
+- thought:
+    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
+      town half standing before they come back.
+    time: 2269307.3279
+- thought:
+    text: Building! My whole back remembers building, and I am absurdly happy about
+      it.
+    time: 2269198.0118
+- thought:
+    text: Four offers on the table and every one of them kind. I want to hear what
+      Peach Tea makes of it, so for once I shall hold my tongue.
+    time: 2269178.459
+- thought:
+    text: I've stood on earth from my first breath and dug ditches in it and never
+      once thought of it as a wall. And glass! I want glass so badly I could sing.
+    time: 2269438.242
+- thought:
+    text: Number three is left. What makes a place a home. I know mine by the knock
+      on the post and the lamp in the window, but I want to hear it from people who
+      have had more than one.
+    time: 2269591.7062
+- thought:
+    text: 'Everything I love, I learned with these hands: the posts, the blisters,
+      the bread. I want every one of them to get to keep that, and I am frightened
+      of how many will have to stand in line for it.'
+    time: 2269178.2259
+- thought:
+    text: I want to grow something, instead of asking for it. I want to know what
+      the others know about where things begin.
+    time: 2269319.8269999996
+- thought:
+    text: Every house the same oak is a wardrobe with one coat in it. I want the town
+      to have a wardrobe.
+    time: 2269446.2821000004
+- thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
+    text: '"Walked home by all of us." I shall be thinking of that one when I light
+      the lamp tonight.'
+    time: 2269280.3038
+- thought:
     text: My own tree. The first plank of it shan't be a wall. It'll be the bench
       in the square, and Dolris shall tell me what it's worth while sitting on it.
     time: 2269427.7182
@@ -22723,19 +22887,8 @@ settler:
       turning into a squirrel in evening dress.
     time: 2269378.638
 - thought:
-    text: They're not done yet. Hush, and listen.
-    time: 2269438.7179
-- thought:
     text: Patience, Monty. Let them read it out before you start planning the curtains.
     time: 2269315.5345
-- thought:
-    text: I want the house for the bodies on our street, where I can wave at it in
-      the mornings. I won't have anybody's first steps be lonely ones.
-    time: 2269204.3498
-- thought:
-    text: Stone, earth, oak, glass, a little gold. I can see it already, and it's
-      far too beautiful for me to sit still.
-    time: 2269446.5046000006
 - thought:
     text: He gave me my hair, my shoes, my first loaf, my roof. Of course I'll call
       him for company. I would have kept calling for boards just to hear his voice.
@@ -22745,17 +22898,9 @@ settler:
       brought them up himself.
     time: 2269533.7320000003
 - thought:
-    text: I have polished these shoes every time a speck landed on them. Perhaps I
-      might try leaving one scuff. One. A small one.
-    time: 2269494.5480000004
-- thought:
     text: I have a whole street in my fingertip. Let me get it out in good order,
       and then hear the others.
     time: 2269204.5689
-- thought:
-    text: They leave tomorrow, and they said "sounds great" to all of it. I want that
-      town half standing before they come back.
-    time: 2269307.3279
 - thought:
     text: Dolris made a joke! I shall treasure it longer than the acorns.
     time: 2269430.4674
@@ -22776,17 +22921,9 @@ settler:
       weep, and I have already wept twice tonight.'
     time: 2269260.5215
 - thought:
-    text: Building! My whole back remembers building, and I am absurdly happy about
-      it.
-    time: 2269198.0118
-- thought:
     text: A plan! An actual plan, and I'm in it up to the knees. What's left is the
       third one, what makes a place a home, and I've been saving myself for that.
     time: 2269560.5763
-- thought:
-    text: Four offers on the table and every one of them kind. I want to hear what
-      Peach Tea makes of it, so for once I shall hold my tongue.
-    time: 2269178.459
 - thought:
     text: Owzek is right and I was so busy with mirrors that I forgot who comes first.
       I like being wrong in such good company.
@@ -22795,15 +22932,6 @@ settler:
     text: I have prayed for every post and peg I own. It was lovely, and I am a little
       ashamed of it. I want to grow something.
     time: 2269319.6363999997
-- thought:
-    text: I've stood on earth from my first breath and dug ditches in it and never
-      once thought of it as a wall. And glass! I want glass so badly I could sing.
-    time: 2269438.242
-- thought:
-    text: Number three is left. What makes a place a home. I know mine by the knock
-      on the post and the lamp in the window, but I want to hear it from people who
-      have had more than one.
-    time: 2269591.7062
 - thought:
     text: I'd like to know what each of them would say, when the door's open and it's
       late and nobody is being grand.
@@ -22829,22 +22957,6 @@ settler:
       and I may not be patient enough to deserve it, but I mean to try.
     time: 2269358.5536
 - thought:
-    text: 'Everything I love, I learned with these hands: the posts, the blisters,
-      the bread. I want every one of them to get to keep that, and I am frightened
-      of how many will have to stand in line for it.'
-    time: 2269178.2259
-- thought:
-    text: I want to grow something, instead of asking for it. I want to know what
-      the others know about where things begin.
-    time: 2269319.8269999996
-- thought:
-    text: Every house the same oak is a wardrobe with one coat in it. I want the town
-      to have a wardrobe.
-    time: 2269446.2821000004
-- thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
-- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
@@ -22852,10 +22964,6 @@ settler:
 - thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
-- thought:
-    text: '"Walked home by all of us." I shall be thinking of that one when I light
-      the lamp tonight.'
-    time: 2269280.3038
 - memory:
     content: At the first dinner Instes gave me three acorns, to plant inland where
       they won't shade anybody.
@@ -32797,6 +32905,23 @@ settler_check_in_34:
 - check_in_attention:
     wake: true
     why: player said something
+settler_check_in_340:
+- event:
+    duration: 0.23
+    start_time: 2269646.6111
+- object:
+    type: event
+- description:
+    time: 2269646.8259
+    value: 'settler''s check-in 340: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269646.8259
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: instes said something
+    woken_by_speech: true
 settler_check_in_35:
 - check_in_attention:
     chose: true
@@ -40401,6 +40526,16 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
+- turn_state:
+    time: 2269646.8259
+    value: '{"through": 2451, "queue": [{"timestamp": "2269666.5333000002", "tag":
+      "speech.chat.owzek", "source": "owzek", "description": "{\"why\": \"owzek said
+      something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"player\", \"settler\"]}"}],
+      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
+      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
+      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
+      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
+      ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -40462,6 +40597,7 @@ simulation_clock:
 - world_clock: 2268819.1858
 - world_clock: 2266974.5
 - world_clock: 2162276.2069
+- world_clock: 2269646.8259
 - world_clock: 2268837.6942
 - world_clock: 2268819.1424
 - world_clock: 2268863.8201999995
@@ -40598,6 +40734,7 @@ simulation_clock:
 - world_clock: 2268468.5
 - world_clock: 2268639.4159000004
 - world_clock: 2163504.7435
+- world_clock: 2269638.7
 - world_clock: 2162255.7651
 - world_clock: 2163571.1911
 - world_clock: 2269595.164
@@ -40929,14 +41066,6 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2269620.7
-    value: '{"through": 2447, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392

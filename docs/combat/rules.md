@@ -131,7 +131,8 @@ way and speed already gained is kept:
   once for ½mv² and stopped at the end for the same; it is lowered until the store can
   pay both. From rest with 600 J, that is 4 m/s at most. (See open point 4.)
 
-From rest with 600 J: 10 m takes 1.95 s in sprinting hops, without a stop, and 2.55 s with `walk`.
+From rest with 600 J: 10 m takes 1.85 s in sprinting hops, without a stop, and 2.55 s with `walk`.
+Compare the modes in [the jump explorer](ui/jump_explorer.html).
 
 **A single step or dodge** over distance L, already going v₀ that way:
 v₁ = √(v₀² + 2E/m), T = 2L/(v₀ + v₁). From rest this is

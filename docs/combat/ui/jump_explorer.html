@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jump explorer</title>
-<meta name="claude:search" content="Interactive physics explorer comparing two options for a fighter who travels by jumping. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted side by side. A jump simulator or calculator with four line charts.">
+<meta name="claude:search" content="Interactive physics explorer comparing three ways a fighter can travel: by hops, by one even push, or at a steady pace. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted together. A movement or jump simulator with four line charts.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--a:light-dark(#1f5fbf,#6ea6ff);--b:light-dark(#c4501b,#ff8a55)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--a:light-dark(#1f5fbf,#6ea6ff);--b:light-dark(#c4501b,#ff8a55);--c:light-dark(#177a52,#56cf9a)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;margin:0;padding:16px max(4vw,14px) 40px}
 h1{font-size:1.35rem;margin:0 0 2px}
@@ -14,8 +14,9 @@ p.lede{color:var(--mute);margin:0 0 14px;max-width:70ch}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:14px}
 fieldset{border:1px solid var(--line);border-radius:10px;background:var(--sheet);padding:10px 12px;margin:0}
 legend{font-weight:700;padding:0 4px}
-fieldset.A legend{color:var(--a)}fieldset.B legend{color:var(--b)}
+fieldset.A legend{color:var(--a)}fieldset.B legend{color:var(--b)}fieldset.C legend{color:var(--c)}
 .row{display:grid;grid-template-columns:8.5em 1fr 6.5em;gap:8px;align-items:center;margin:5px 0}
+.mode{grid-template-columns:8.5em 1fr}
 .row label{color:var(--mute);font-size:.9rem}
 select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%}
 input.idle:not(:focus),select.idle:not(:focus){color:var(--mute);border-style:dashed}
@@ -23,7 +24,7 @@ input.idle:not(:focus),select.idle:not(:focus){color:var(--mute);border-style:da
 .sum b{color:var(--ink)}
 .shared{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px}
 .shared label{color:var(--mute);font-size:.9rem}.shared input{width:6em}
-.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
 figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px}
 figcaption{font-size:.85rem;color:var(--mute);margin-bottom:4px}
 canvas{width:100%;height:260px;display:block}
@@ -32,11 +33,11 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 </head>
 <body>
 <h1>Jump explorer</h1>
-<p class="lede">Two options side by side. A fighter starts at rest and travels by jumping. Each option sets how a kick's angle, how much energy it spends, and how the landing is handled. Every number can be edited; a dashed box isn't in use yet, and typing in it switches its setting on.</p>
+<p class="lede">Three ways to get from rest to the goal line: <b>A</b> by hops, <b>B</b> by the general rule (one even push, as for a strike), <b>C</b> at a steady pace (the game's walk). Change any option's movement mode or numbers; a dashed box isn't in use, and typing in it switches its setting on.</p>
 
 <div class="shared">
-  <label>Run for <input id="T" type="number" value="2" min="0.1" step="0.1"> s</label>
-  <label>Goal line <input id="D" type="number" value="6" min="0" step="0.5"> m</label>
+  <label>Run for <input id="T" type="number" value="4" min="0.1" step="0.1"> s</label>
+  <label>Goal line <input id="D" type="number" value="10" min="0" step="0.5"> m</label>
   <label>Mass <input id="m" type="number" value="75" step="1"> kg</label>
 </div>
 
@@ -53,6 +54,8 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <ul>
 <li>A kick of energy E adds speed v<sub>k</sub> = √(2E/m) at angle θ on top of the forward speed already carried. Flight time 2v<sub>k</sub>sinθ/g, from and back to the same height.</li>
 <li>The store refills at the power P all the time (in the air and on the ground), up to its capacity.</li>
+<li><b>General rule</b>: the whole store pushes the body evenly all the way to the goal, as in a strike: T = D·√(2m/E). The store refills meanwhile but adds nothing to this push. Nothing is paid for hops or for stopping.</li>
+<li><b>Steady pace</b>: as the game's walk does now. The pace is reached at once for ½mv² and stopped at the goal for the same, with the hops' upkeep m·v<sub>z</sub>²/air time in between; the pace is lowered until the store can pay. Its hops aren't drawn.</li>
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
 <li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
 <li>Kick cost: <b>ground push</b> (default) charges the change in ground-frame kinetic energy, ½m(Δv<sub>x</sub>² + v<sub>z</sub>²) + m v₀ Δv<sub>x</sub>: the foot is planted, so the leg pushes against ground that the body is moving over at v₀ (the same in the body's frame once the Earth's energy is counted). The landing does not brake the body's forward speed. <b>Particle frame</b> charges only ½m v<sub>k</sub>², as if pushing off something moving with the body. Under ground push, max distance and target distance are found numerically.</li>
@@ -65,30 +68,49 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <script>
 const G=9.81;
 const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
-const EN={all:'All available',cap:'All available, up to a cap',cruise:'Just enough to reach a cruise speed',spare:'Fixed air time, spare energy forward',airall:'Fixed air time, whole store forward'};
+const EN={all:'Hops: all available',cap:'Hops: all available, up to a cap',cruise:'Hops: just enough to reach a cruise speed',spare:'Hops: fixed air time, spare energy forward',airall:'Hops: fixed air time, whole store forward',push:'General rule: one even push to the goal',walk:'Steady pace: walk, stops at the goal'};
 const COST={ground:'Ground push: ½m v_k² + m v₀ Δvₓ',particle:'Particle frame: ½m v_k²'};
 const LAND={absorb:'Absorb vertical (forward kept)'};
-const DEF={A:{cost:'ground',ang:'max',angArg:45,en:'airall',enArg:0.204,land:'absorb',P:900,cap:0.408,vc:2,air:0.15},
-           B:{cost:'ground',ang:'max',angArg:45,en:'cruise',enArg:0.204,land:'absorb',P:900,cap:0.408,vc:2,air:0.15}};
+const base={cost:'ground',ang:'max',angArg:45,enArg:0.204,land:'absorb',P:900,cap:0.8155,vc:2,air:0.15};  // cap 0.8155 m is 600 J at 75 kg
+const KEYS=['A','B','C'];
+const DEF={A:{...base,en:'airall'},B:{...base,en:'push'},C:{...base,en:'walk',vc:12}};
 const $=id=>document.getElementById(id);
 function sel(o,v){return Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
 function panel(k){const d=DEF[k];return `<fieldset class="${k}"><legend>Option ${k}</legend>
-<div class="row"><label>Kick cost</label><select data-k="${k}" data-f="cost">${sel(COST,d.cost)}</select><span></span></div>
-<div class="row"><label>Launch angle</label><select data-k="${k}" data-f="ang">${sel(ANG,d.ang)}</select><input data-k="${k}" data-f="angArg" type="number" step="any" value="${d.angArg}" title="angle (deg) or target distance (m)"></div>
-<div class="row"><label>Energy spent</label><select data-k="${k}" data-f="en">${sel(EN,d.en)}</select><input data-k="${k}" data-f="enArg" type="number" step="any" value="${d.enArg}" title="cap, h = E/mg (m)"></div>
-<div class="row"><label>Landing cost</label><select data-k="${k}" data-f="land">${sel(LAND,d.land)}</select><span></span></div>
-<div class="row"><label>Power (W)</label><input data-k="${k}" data-f="P" type="number" step="any" value="${d.P}"><span></span></div>
-<div class="row"><label>Store cap h (m)</label><input data-k="${k}" data-f="cap" type="number" step="any" value="${d.cap}"><span></span></div>
-<div class="row"><label>Cruise speed (m/s)</label><input data-k="${k}" data-f="vc" type="number" step="any" value="${d.vc}" title="cruise speed; default a recreational run, 3.53 m/s"><span></span></div>
-<div class="row"><label>Cruise air time (s)</label><input data-k="${k}" data-f="air" type="number" step="any" value="${d.air}" title="air time of each straight-up hop at cruise speed; hop length = cruise speed × air time"><span></span></div>
+<div class="row mode"><label>Movement mode</label><select id="${k}-en" data-k="${k}" data-f="en">${sel(EN,d.en)}</select></div>
+<div class="row"><label>Energy cap h (m)</label><input id="${k}-enArg" data-k="${k}" data-f="enArg" type="number" step="any" value="${d.enArg}" title="cap, h = E/mg (m)"><span></span></div>
+<div class="row"><label>Kick cost</label><select id="${k}-cost" data-k="${k}" data-f="cost">${sel(COST,d.cost)}</select><span></span></div>
+<div class="row"><label>Launch angle</label><select id="${k}-ang" data-k="${k}" data-f="ang">${sel(ANG,d.ang)}</select><input id="${k}-angArg" data-k="${k}" data-f="angArg" type="number" step="any" value="${d.angArg}" title="angle (deg) or target distance (m)"></div>
+<div class="row"><label>Landing cost</label><select id="${k}-land" data-k="${k}" data-f="land">${sel(LAND,d.land)}</select><span></span></div>
+<div class="row"><label>Power (W)</label><input id="${k}-P" data-k="${k}" data-f="P" type="number" step="any" value="${d.P}"><span></span></div>
+<div class="row"><label>Store cap h (m)</label><input id="${k}-cap" data-k="${k}" data-f="cap" type="number" step="any" value="${d.cap}"><span></span></div>
+<div class="row"><label>Cruise speed or pace (m/s)</label><input id="${k}-vc" data-k="${k}" data-f="vc" type="number" step="any" value="${d.vc}" title="cruise speed of hops, or the pace wanted in steady-pace mode, lowered to what the store can pay"><span></span></div>
+<div class="row"><label>Cruise air time (s)</label><input id="${k}-air" data-k="${k}" data-f="air" type="number" step="any" value="${d.air}" title="air time of each hop; hop length = speed × air time"><span></span></div>
 <div class="sum" id="sum${k}"></div></fieldset>`}
-$('opts').innerHTML=panel('A')+panel('B');
+$('opts').innerHTML=KEYS.map(panel).join('');
 
 function dist(vk,v0,th){return 2*vk*Math.sin(th)/G*(vk*Math.cos(th)+v0)}
 function maxAngle(vk,v0){const b=v0/vk;return Math.acos((-b+Math.sqrt(b*b+8))/4)}
 function targetAngle(vk,v0,d){const tm=maxAngle(vk,v0);if(dist(vk,v0,tm)<d)return tm;let lo=0,hi=tm;for(let i=0;i<60;i++){const mid=(lo+hi)/2;dist(vk,v0,mid)<d?lo=mid:hi=mid}return (lo+hi)/2}
 
-function simulate(o,m,T){
+// The general rule: the whole store, pushed evenly over the distance D, T = D√(2m/E); then it glides on.
+function evenPush(o,m,D){
+  const E=o.cap,v=Math.sqrt(2*E/m),L=Math.max(D,1e-6),t=2*L/v;
+  return {segs:[{t0:0,t1:t,x0:0,vx:0,vz:0,ax:v/t},{t0:t,t1:Infinity,x0:L,vx:v,vz:0}],land:[],estore:[[0,E],[0,0],[1e9,o.cap]],
+    stopped:`${E.toFixed(0)} J over ${D} m: an average force of ${(E/L).toFixed(0)} N, ${v.toFixed(2)} m/s at the goal, then it glides on`};
+}
+// As story_simulator/movement.py walk: one pace from start to goal, lowered until the store pays the start and the stop.
+function steady(o,m,D){
+  const up=m*(G*o.air/2)**2/Math.max(o.air,1e-6),L=Math.max(D,1e-6);let v=Math.max(o.vc,0.01);
+  const after=v=>Math.min(o.cap,o.cap-m*v*v/2+(o.P-up)*L/v);
+  while(v>0.01&&(m*v*v/2>o.cap+1e-9||after(v)<m*v*v/2-1e-9))v*=0.98;
+  const t=L/v,c=m*v*v/2;
+  return {segs:[{t0:0,t1:t,x0:0,vx:v,vz:0},{t0:t,t1:Infinity,x0:L,vx:0,vz:0}],land:[],estore:[[0,o.cap],[0,o.cap-c,o.P-up],[t,after(v)],[t,after(v)-c],[1e9,o.cap]],
+    stopped:`pace ${v.toFixed(2)} m/s${v<o.vc-1e-9?', lowered to what the store can pay':''}; ${c.toFixed(0)} J to start and again to stop, ${up.toFixed(0)} W to keep going`};
+}
+function simulate(o,m,T,D){
+  if(o.en==='push')return evenPush(o,m,D);
+  if(o.en==='walk')return steady(o,m,D);
   let t=0,x=0,v0=0,e=o.cap,stopped='';const segs=[],land=[],estore=[[0,e]];
   const refill=(dt)=>{e=Math.min(o.cap,e+o.P*dt)};
   const angle=(vk,v0)=>o.ang==='fixed'?o.angArg*Math.PI/180:o.ang==='max'?maxAngle(vk,v0):targetAngle(vk,v0,o.angArg);
@@ -130,9 +152,9 @@ function simulate(o,m,T){
   if(stopped&&t<T)estore.push([T,Math.min(o.cap,e+o.P*(T-t))]);  // the store keeps refilling while holding
   return {segs,land,estore,tEnd:t,stopped:[cruiseNote,stopped].filter(Boolean).join('; ')};
 }
-function posAt(r,t){let x=0;for(const s of r.segs){if(t<s.t0)break;x=s.x0+s.vx*(Math.min(t,s.t1)-s.t0)}return x}
-function velAt(r,t){let v=0;for(const s of r.segs){if(t<s.t0)break;if(t<=s.t1)v=s.vx}return v}
-function tReach(r,D){for(const s of r.segs){if(s.vx>0&&s.x0+s.vx*(s.t1-s.t0)>=D&&s.x0<D)return s.t0+(D-s.x0)/s.vx;if(s.x0>=D)return s.t0}return NaN}
+function posAt(r,t){let x=0;for(const s of r.segs){if(t<s.t0)break;const u=Math.min(t,s.t1)-s.t0;x=s.x0+s.vx*u+(s.ax||0)*u*u/2}return x}
+function velAt(r,t){let v=0;for(const s of r.segs){if(t<s.t0)break;if(t<=s.t1)v=s.vx+(s.ax||0)*(t-s.t0)}return v}
+function tReach(r,D){for(const s of r.segs){if(s.ax){if(D<=s.x0+s.ax*(s.t1-s.t0)**2/2+1e-9)return s.t0+Math.sqrt(2*D/s.ax);continue}if(s.vx>0&&s.x0+s.vx*(s.t1-s.t0)>=D-1e-9&&s.x0<D)return s.t0+(D-s.x0)/s.vx;if(s.x0>=D)return s.t0}return NaN}
 
 function css(v){const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
 function axes(cv,xmax,ymax,xl,yl){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
@@ -148,14 +170,15 @@ const LAST={};
 function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
-  const opts={};for(const k of 'AB'){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
+  const opts={};for(const k of KEYS){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
     const fixedAir=o.en==='cruise'||o.en==='spare'||o.en==='airall';  // fixed air time sets the angle itself
-    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise');idle('air',!fixedAir);}
-  const runs={A:simulate(opts.A,m,T),B:simulate(opts.B,m,T)},col={A:css('--a'),B:css('--b')};
+    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise'&&o.en!=='walk');idle('air',!fixedAir&&o.en!=='walk');
+    const plain=o.en==='push'||o.en==='walk';idle('cost',plain);idle('land',plain);if(plain){idle('ang',true);idle('angArg',true)}}
+  const runs={},col={A:css('--a'),B:css('--b'),C:css('--c')};for(const k of KEYS)runs[k]=simulate(opts[k],m,T,D);
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
-  const xmax=Math.max(D,...'AB'.split('').map(k=>posAt(runs[k],T)))*1.05||1;
+  const xmax=Math.max(D,...KEYS.map(k=>posAt(runs[k],T)))*1.05||1;
   let g=axes($('cx'),T,xmax,'t (s)','x (m)');
   g.c.setLineDash([3,3]);g.c.strokeStyle=css('--mute');g.c.beginPath();g.c.moveTo(g.X(0),g.Y(D));g.c.lineTo(g.X(T),g.Y(D));g.c.stroke();g.c.setLineDash([]);
   // faint references, from rest: x = v(t - tau(1 - e^(-t/tau))) (Furusawa-style acceleration; rough values)
@@ -166,31 +189,36 @@ function draw(){
     let tl=T;if(xr(T)>xmax){let lo=0,hi=T;for(let i=0;i<40;i++){const md=(lo+hi)/2;xr(md)>xmax?hi=md:lo=md}tl=lo}
     g.c.fillText(name,g.X(tl)-g.c.measureText(name).width-3,g.Y(xr(tl))+(xr(T)>xmax?12:-4))}
   g.c.restore();
-  for(const k of 'AB'){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(posAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke();
-    g.c.fillStyle=col[k];for(const [t,x] of r.land)if(t<=T){g.c.beginPath();g.c.arc(g.X(t),g.Y(x),2,0,7);g.c.fill()}}
-  const zmax=Math.max(0.05,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.1;
+  for(const k of KEYS){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(posAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke();
+    g.c.fillStyle=col[k];for(const [t,x] of r.land)if(t<=T){g.c.beginPath();g.c.arc(g.X(t),g.Y(x),2,0,7);g.c.fill()}
+    g.c.font='bold 13px system-ui';g.c.fillText(k,g.X(T)-12,g.Y(posAt(r,T))-5);g.c.font='11px system-ui'}
+  const zmax=Math.max(0.05,...KEYS.flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vz*s.vz/(2*G))))*1.1;
   // equal scales: 1 m up = 1 m across, so widen whichever axis has room to spare
   let pxm=xmax,pzm=zmax;{const cv=$('cz'),pw=cv.getBoundingClientRect().width-52;cv.style.height=Math.min(260,Math.max(110,34+pw*2.5*zmax/xmax))+'px';const r=cv.getBoundingClientRect(),k=(r.height-26-8)/(r.width-42-10);pzm=Math.max(zmax,xmax*k);pxm=pzm/k}
   g=axes($('cz'),pxm,pzm,'x (m)','height above start (m)');
-  for(const k of 'AB'){g.c.strokeStyle=col[k];g.c.lineWidth=1.6;for(const s of runs[k].segs){if(s.t0>=T||s.vz===0)continue;g.c.beginPath();for(let i=0;i<=30;i++){const tt=Math.min(s.t1,T)-s.t0,u=tt*i/30,p=[g.X(s.x0+s.vx*u),g.Y(s.vz*u-G*u*u/2)];i?g.c.lineTo(...p):g.c.moveTo(...p)}g.c.stroke()}}
-  const vmax=Math.max(0.5,...'AB'.split('').flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vx)))*1.1;
+  for(const k of KEYS){g.c.strokeStyle=col[k];g.c.lineWidth=1.6;for(const s of runs[k].segs){if(s.t0>=T||(s.vz===0&&!s.vx&&!s.ax))continue;g.c.beginPath();for(let i=0;i<=30;i++){const tt=Math.min(s.t1,T)-s.t0,u=tt*i/30,p=[g.X(s.x0+s.vx*u+(s.ax||0)*u*u/2),g.Y(s.vz?s.vz*u-G*u*u/2:0)];i?g.c.lineTo(...p):g.c.moveTo(...p)}g.c.stroke()}}
+  const vmax=Math.max(0.5,...KEYS.flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vx+(s.ax||0)*(Math.min(s.t1,T)-s.t0))))*1.1;
   g=axes($('cv'),T,vmax,'t (s)','vₓ (m/s)');
-  for(const k of 'AB'){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(velAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke()}
-  const mg=m*G,emax=Math.max(opts.A.h,opts.B.h)*1.05||1;
+  for(const k of KEYS){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(velAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke()}
+  const mg=m*G,emax=Math.max(...KEYS.map(k=>opts[k].h))*1.05||1;
   g=axes($('ce'),T,emax,'t (s)','store, h = E/mg (m)');{const Y0=g.Y;g.Y=e=>Y0(e/mg)}
-  for(const k of 'AB'){const r=runs[k],o=opts[k];g.c.strokeStyle=col[k];g.c.lineWidth=1.6;g.c.beginPath();let started=false;
+  for(const k of KEYS){const r=runs[k],o=opts[k];g.c.strokeStyle=col[k];g.c.lineWidth=1.6;g.c.beginPath();let started=false;
     // the store rises at P between recorded points, capped
-    for(let i=0;i<r.estore.length;i++){const [t,e]=r.estore[i];if(t>T)break;const p=[g.X(t),g.Y(e)];started?g.c.lineTo(...p):(g.c.moveTo(...p),started=true);
-      const nx=r.estore[i+1];if(nx&&nx[0]>t){const tc=Math.min(nx[0],T,t+(o.cap-e)/Math.max(o.P,1e-9));g.c.lineTo(g.X(tc),g.Y(Math.min(o.cap,e+o.P*(tc-t))));if(tc<Math.min(nx[0],T))g.c.lineTo(g.X(Math.min(nx[0],T)),g.Y(o.cap))}}
+    for(let i=0;i<r.estore.length;i++){const [t,e,rate=o.P]=r.estore[i];if(t>T)break;const p=[g.X(t),g.Y(e)];started?g.c.lineTo(...p):(g.c.moveTo(...p),started=true);
+      const nx=r.estore[i+1];if(nx&&nx[0]>t){const tc=Math.min(nx[0],T,t+(o.cap-e)/Math.max(rate,1e-9));g.c.lineTo(g.X(tc),g.Y(Math.min(o.cap,e+rate*(tc-t))));if(tc<Math.min(nx[0],T))g.c.lineTo(g.X(Math.min(nx[0],T)),g.Y(o.cap))}}
     g.c.stroke()}
-  for(const k of 'AB'){const r=runs[k],tr=tReach(r,D),nl=r.land.filter(l=>l[0]<=T).length;
-    $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl} landings${r.stopped?'<br>Note: '+r.stopped:''}`}
+  for(const k of KEYS){const r=runs[k],tr=tReach(r,D),nl=r.land.filter(l=>l[0]<=T).length;
+    $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl?nl+' landings':'no hops'}${r.stopped?'<br>Note: '+r.stopped:''}`}
 }
 // Typing a number the current setting ignores switches to the setting that uses it.
 const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise']};
 document.addEventListener('input',e=>{const el=e.target,u=USES[el.dataset.f];
   if(u&&el.classList.contains('idle')&&isFinite(parseFloat(el.value)))document.querySelector(`[data-k="${el.dataset.k}"][data-f="${u[0]}"]`).value=u[1];
   draw()});addEventListener('resize',draw);draw();
+// What was typed survives a new version of the page.
+const fields=()=>[...document.querySelectorAll('input,select')],hot=window.claude?.hot;
+hot?.snapshot?.(()=>Object.fromEntries(fields().map(e=>[e.id,e.value])));
+hot?.ready?.(d=>{for(const e of fields())if(d?.[e.id]!==undefined)e.value=d[e.id];draw()});
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jump explorer</title>
-<meta name="claude:search" content="Interactive physics explorer comparing ways a fighter can travel: by hops, at constant power, by a polynomial force with an adjustable exponent, by one even push, or at a steady pace. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted together. A movement or jump simulator with four line charts.">
+<meta name="claude:search" content="Interactive physics explorer comparing how long a fighter's actions take: strikes, teleports, flight, and travel by hops, at constant power, by a polynomial force with an adjustable exponent, by one even push, or at a steady pace. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted together. A movement or jump simulator with four line charts.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--a:light-dark(#1f5fbf,#6ea6ff);--b:light-dark(#c4501b,#ff8a55);--c:light-dark(#177a52,#56cf9a)}
 *{box-sizing:border-box;min-width:0}
@@ -28,12 +28,16 @@ input.idle:not(:focus),select.idle:not(:focus){color:var(--mute);border-style:da
 figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px}
 figcaption{font-size:.85rem;color:var(--mute);margin-bottom:4px}
 canvas{width:100%;height:260px;display:block}
+h2{font-size:1.05rem;margin:0 0 8px}.all{margin:0 0 18px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;min-width:8.5em}
+th{font-size:.85rem;color:var(--mute);font-weight:600}td small{display:block;color:var(--mute);font-size:.82rem}
+button{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}button:hover{border-color:var(--ink)}#presets span{color:var(--mute);font-size:.9rem}
 details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 </style>
 </head>
 <body>
 <h1>Jump explorer</h1>
-<p class="lede">Three ways to get from rest to the goal line: <b>A</b> by hops, <b>B</b> at constant power from rest, spending energy just as fast as it refills, <b>C</b> at constant power after putting the whole store in at the start. Change any option's movement mode or numbers; a dashed box isn't in use, and typing in it switches its setting on.</p>
+<p class="lede">How long strikes, teleports, flight and travel take when energy goes into motion at a constant power, next to the hops and today's rule. The table covers every action; the three options below it plot any of them. A dashed box isn't in use, and typing in it switches its setting on.</p>
 
 <div class="shared">
   <label>Run for <input id="T" type="number" value="4" min="0.1" step="0.1"> s</label>
@@ -41,6 +45,17 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
   <label>Mass <input id="m" type="number" value="75" step="1"> kg</label>
 </div>
 
+<section class="all">
+<h2>Every action</h2>
+<div class="shared">
+  <label>Store <input id="tE" type="number" value="600" min="1" step="50"> J</label>
+  <label>Power <input id="tP" type="number" value="900" min="1" step="100"> W</label>
+  <label>Spend rate <input id="tS" type="number" value="3000" min="1" step="100"> W</label>
+</div>
+<div class="scroll"><table><thead><tr><th>Action</th><th>Today: whole store, even push</th><th>Constant power, refill only</th><th id="hS">Constant power, at the spend rate</th><th>Whole store at once, then power</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sum">Each cell: time, energy spent, speed at the end. Strikes go their reach, everything else to the goal line. The spend rate is only a trial value. Above the power, the store pays the difference until it is empty. Magic does ten times the work of the energy spent. Nothing is charged for stopping.</p>
+</section>
+<div class="shared" id="presets"><span>Plot:</span><button type="button" data-p="travel">Travel</button><button type="button" data-p="strike">Cane strike</button><button type="button" data-p="magic">Teleport and flight</button></div>
 <div class="opts" id="opts"></div>
 
 <div class="plots">
@@ -73,12 +88,16 @@ const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
 const EN={all:'Hops: all available',cap:'Hops: all available, up to a cap',cruise:'Hops: just enough to reach a cruise speed',spare:'Hops: fixed air time, spare energy forward',airall:'Hops: fixed air time, whole store forward',power:'Constant power: at the spend rate',powerall:'Constant power: whole store first',poly:'Polynomial force: power × time over the distance',polystore:'Polynomial force: store + spare power × time',push:'General rule: one even push to the goal',walk:'Steady pace: walk, stops at the goal'};
 const COST={ground:'Ground push: ½m v_k² + m v₀ Δvₓ',particle:'Particle frame: ½m v_k²'};
 const LAND={absorb:'Absorb vertical (forward kept)'};
-const base={cost:'ground',ang:'max',angArg:45,enArg:0.204,land:'absorb',P:900,cap:0.8155,vc:2,air:0.15,gam:-0.83,rate:900};  // cap 0.8155 m is 600 J at 75 kg
+const base={cost:'ground',ang:'max',angArg:45,enArg:0.204,land:'absorb',P:900,cap:0.8155,vc:2,air:0.15,gam:-0.83,rate:900,who:'body'};  // cap 0.8155 m is 600 J at 75 kg
 const KEYS=['A','B','C'];
+// What moves: its mass (the shared one if none), work done per joule k, and its own distance (a strike's reach). k times the work moves as m/k would.
+const WHO={body:{t:'The fighter (travel)',k:1},bare:{t:'Bare strike: 4 kg, 1 m',m:4,k:1,D:1},cane:{t:'Steel cane strike: 5.58 kg, 1.035 m',m:5.58,k:1,D:1.035},
+  tele:{t:'Teleport: 80 kg, tenfold work',m:80,k:10,jump:1},fly:{t:'Flight: 80 kg, tenfold work',m:80,k:10}};
 const DEF={A:{...base,en:'airall'},B:{...base,en:'power'},C:{...base,en:'powerall',gam:-0.79}};
 const $=id=>document.getElementById(id);
 function sel(o,v){return Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
 function panel(k){const d=DEF[k];return `<fieldset class="${k}"><legend>Option ${k}</legend>
+<div class="row mode"><label>What moves</label><select id="${k}-who" data-k="${k}" data-f="who">${sel(Object.fromEntries(Object.entries(WHO).map(([w,x])=>[w,x.t])),d.who)}</select></div>
 <div class="row mode"><label>Movement mode</label><select id="${k}-en" data-k="${k}" data-f="en">${sel(EN,d.en)}</select></div>
 <div class="row"><label>Energy cap h (m)</label><input id="${k}-enArg" data-k="${k}" data-f="enArg" type="number" step="any" value="${d.enArg}" title="cap, h = E/mg (m)"><span></span></div>
 <div class="row"><label>Spend rate (W)</label><input id="${k}-rate" data-k="${k}" data-f="rate" type="number" step="any" min="1" value="${d.rate}" title="how fast energy can be put into motion; above the power, the difference comes from the store until it is empty"><span></span></div>
@@ -101,7 +120,7 @@ function targetAngle(vk,v0,d){const tm=maxAngle(vk,v0);if(dist(vk,v0,tm)<d)retur
 function evenPush(o,m,D){
   const E=o.cap,v=Math.sqrt(2*E/m),L=Math.max(D,1e-6),t=2*L/v;
   return {segs:[{t0:0,t1:t,x0:0,vx:0,vz:0,ax:v/t},{t0:t,t1:Infinity,x0:L,vx:v,vz:0}],land:[],estore:[[0,E],[0,0],[1e9,o.cap]],
-    stopped:`${E.toFixed(0)} J over ${D} m: an average force of ${(E/L).toFixed(0)} N, ${v.toFixed(2)} m/s at the goal, then it glides on`};
+    stopped:`${E.toFixed(0)} J over ${D} m: an average force of ${(o.k*E/L).toFixed(0)} N, ${v.toFixed(2)} m/s at the goal, then it glides on`};
 }
 // dK/dt = S, the spend rate: K = S t from rest. Above the refill P the store pays the rest until it is empty at ts; then dK/dt = P.
 // Integrating v = √(2K/m): x = (2/3R)√(2/m)(K₁^1.5 − K₀^1.5) over a stretch at rate R.
@@ -125,7 +144,7 @@ function polyForce(o,m,D){
     segs.push({t0:T*a,t1:T*b,x0:xa,vx:(xb-xa)/dt,vz:0,v:[va,vb]});
     const next=Math.min(o.cap,e+P*dt-W*(b**(2*g+2)-a**(2*g+2)));estore.push([T*a,e,(next-e)/dt]);e=next;short=Math.max(short,-e)}
   const v=n*L/T;segs.push({t0:T,t1:Infinity,x0:L,vx:v,vz:0});estore.push([T,e],[1e9,o.cap]);
-  return {segs,land:[],estore,stopped:`${W.toFixed(0)} J over ${D} m: ${(W/L).toFixed(0)} N on average, ${v.toFixed(2)} m/s at the goal, then it glides on${short>1?`; the store would fall ${short.toFixed(0)} J short on the way`:''}`};
+  return {segs,land:[],estore,stopped:`${W.toFixed(0)} J over ${D} m: ${(o.k*W/L).toFixed(0)} N on average, ${v.toFixed(2)} m/s at the goal, then it glides on${short>1?`; the store would fall ${short.toFixed(0)} J short on the way`:''}`};
 }
 // As story_simulator/movement.py walk: one pace from start to goal, lowered until the store pays the start and the stop.
 function steady(o,m,D){
@@ -135,6 +154,14 @@ function steady(o,m,D){
   const t=L/v,c=m*v*v/2;
   return {segs:[{t0:0,t1:t,x0:0,vx:v,vz:0},{t0:t,t1:Infinity,x0:L,vx:0,vz:0}],land:[],estore:[[0,o.cap],[0,o.cap-c,o.P-up],[t,after(v)],[t,after(v)-c],[1e9,o.cap]],
     stopped:`pace ${v.toFixed(2)} m/s${v<o.vc-1e-9?', lowered to what the store can pay':''}; ${c.toFixed(0)} J to start and again to stop, ${up.toFixed(0)} W to keep going`};
+}
+const PLAIN=['push','power','powerall','poly','polystore'];
+// One option's run: what moves over its own distance. A teleport stays put until its time is up; a strike ends at its reach.
+function run(o,m,T,goal){
+  const w=WHO[o.who],D=w.D??goal;o.k=w.k;const r=simulate(o,(w.m??m)/w.k,T,D);r.D=D;
+  if(w.D||w.jump){const last=r.segs.at(-1);if(w.jump)r.segs=[{t0:0,t1:last.t0,x0:0,vx:0,vz:0}];else r.segs.pop();r.segs.push({...last,vx:0});
+    r.stopped=r.stopped.replace(/, [\d.]+ m\/s at the goal, then it glides on/,s=>w.jump?', then it is there at once':s.replace('at the goal, then it glides on','at contact'))}
+  return r;
 }
 function simulate(o,m,T,D){
   if(o.en==='power'||o.en==='powerall')return constPower(o,m,D);
@@ -196,21 +223,35 @@ function axes(cv,xmax,ymax,xl,yl){const r=cv.getBoundingClientRect(),dpr=deviceP
   for(let v=0;v<=ymax+1e-9;v+=sy){c.beginPath();c.moveTo(L,Y(v));c.lineTo(W-R,Y(v));c.stroke();c.fillText(+v.toFixed(2),4,Y(v)+4)}
   c.fillStyle=css('--mute');c.fillText(xl,W-R-c.measureText(xl).width,H-B-4);c.fillText(yl,L+4,Tp+10);c.globalAlpha=1;return {c,X,Y}}
 
+function table(m,D,E,P,S){
+  const g=m*G,cell=(r,w,M)=>{const t=tReach(r,r.D),last=r.segs.at(-1),v=r.vend;return `<td><b>${t.toFixed(t<0.5?3:2)} s</b><small>${r.spent.toFixed(0)} J${w.jump?'':`, ${v.toFixed(1)} m/s`}</small></td>`};
+  const one=(key,en,rate)=>{const w=WHO[key],L=Math.max(w.D??D,1e-6),M=(w.m??m)/w.k,o={...base,k:w.k,en,rate,P,cap:E},r=simulate(o,M,0,L);r.D=L;r.vend=r.segs.at(-1).vx;r.spent=M*r.vend**2/2;return cell(r,w,M)};
+  const names={bare:'Bare strike',cane:'Steel cane strike',body:'Travel',tele:'Teleport',fly:'Flight'};
+  const hop=simulate({...base,k:1,en:'airall',P,cap:E},m,60,D),th=tReach(hop,Math.max(D,1e-6));
+  $('rows').innerHTML=Object.entries(names).map(([w,n])=>`<tr><td>${n}<small>${WHO[w].m??m} kg, ${WHO[w].D??D} m</small></td>${one(w,'push')}${one(w,'power',P)}${one(w,'power',S)}${one(w,'powerall')}</tr>`).join('')
+    +`<tr><td>Hops, for comparison<small>${m} kg, ${D} m</small></td><td colspan="4"><b>${isNaN(th)?'—':th.toFixed(2)+' s'}</b><small>whole store forward</small></td></tr>`;
+}
+const PRE={travel:{T:4,A:['body','airall',900],B:['body','power',900],C:['body','powerall',900]},
+  strike:{T:0.25,A:['cane','push',900],B:['cane','power',3000],C:['cane','powerall',900]},
+  magic:{T:2.5,A:['body','airall',900],B:['tele','powerall',900],C:['fly','powerall',900]}};
+$('presets').addEventListener('click',e=>{const q=PRE[e.target.dataset.p];if(!q)return;$('T').value=q.T;for(const k of KEYS){$(k+'-who').value=q[k][0];$(k+'-en').value=q[k][1];$(k+'-rate').value=q[k][2]}draw()});
 const LAST={};
 function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
+  for(const k of KEYS)if($(k+'-who').value!=='body'&&!PLAIN.includes($(k+'-en').value))$(k+'-en').value='powerall';  // only the fighter hops or walks
+  table(m,D,num('tE',1,600),num('tP',1,900),num('tS',1,3000));
   const opts={};for(const k of KEYS){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
     const fixedAir=o.en==='cruise'||o.en==='spare'||o.en==='airall';  // fixed air time sets the angle itself
     idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise'&&o.en!=='walk');idle('air',!fixedAir&&o.en!=='walk'&&o.en!=='polystore');
     const poly=o.en==='poly'||o.en==='polystore',plain=o.en==='push'||o.en==='walk'||o.en==='power'||o.en==='powerall'||poly;idle('gam',!poly);idle('rate',o.en!=='power');idle('cost',plain);idle('land',plain);if(plain){idle('ang',true);idle('angArg',true)}}
-  const runs={},col={A:css('--a'),B:css('--b'),C:css('--c')};for(const k of KEYS)runs[k]=simulate(opts[k],m,T,D);
+  const runs={},col={A:css('--a'),B:css('--b'),C:css('--c')};for(const k of KEYS)runs[k]=run(opts[k],m,T,D);
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
-  const xmax=Math.max(D,...KEYS.map(k=>posAt(runs[k],T)))*1.05||1;
+  const xmax=Math.max(...KEYS.map(k=>runs[k].D),...KEYS.map(k=>posAt(runs[k],T)))*1.05||1;
   let g=axes($('cx'),T,xmax,'t (s)','x (m)');
-  g.c.setLineDash([3,3]);g.c.strokeStyle=css('--mute');g.c.beginPath();g.c.moveTo(g.X(0),g.Y(D));g.c.lineTo(g.X(T),g.Y(D));g.c.stroke();g.c.setLineDash([]);
+  g.c.setLineDash([3,3]);g.c.strokeStyle=css('--mute');g.c.beginPath();if(D<=xmax){g.c.moveTo(g.X(0),g.Y(D));g.c.lineTo(g.X(T),g.Y(D));g.c.stroke()}g.c.setLineDash([]);
   // faint references, from rest: x = v(t - tau(1 - e^(-t/tau))) (Furusawa-style acceleration; rough values)
   g.c.save();g.c.beginPath();g.c.rect(g.X(0),g.Y(xmax),g.X(T)-g.X(0),g.Y(0)-g.Y(xmax));g.c.clip();
   g.c.globalAlpha=.45;g.c.strokeStyle=css('--mute');g.c.fillStyle=css('--mute');g.c.lineWidth=1.2;g.c.setLineDash([6,4]);
@@ -237,8 +278,8 @@ function draw(){
     for(let i=0;i<r.estore.length;i++){const [t,e,rate=o.P]=r.estore[i];if(t>T)break;const p=[g.X(t),g.Y(e)];started?g.c.lineTo(...p):(g.c.moveTo(...p),started=true);
       const nx=r.estore[i+1];if(nx&&nx[0]>t){const tc=Math.min(nx[0],T,t+(o.cap-e)/Math.max(rate,1e-9));g.c.lineTo(g.X(tc),g.Y(Math.min(o.cap,e+rate*(tc-t))));if(tc<Math.min(nx[0],T))g.c.lineTo(g.X(Math.min(nx[0],T)),g.Y(o.cap))}}
     g.c.stroke()}
-  for(const k of KEYS){const r=runs[k],tr=tReach(r,D),nl=r.land.filter(l=>l[0]<=T).length;
-    $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl?nl+' landings':'no hops'}${r.stopped?'<br>Note: '+r.stopped:''}`}
+  for(const k of KEYS){const r=runs[k],tr=tReach(r,r.D),nl=r.land.filter(l=>l[0]<=T).length;
+    $('sum'+k).innerHTML=`Reaches ${r.D} m at <b>${isNaN(tr)?'—':tr.toFixed(tr<0.5?3:2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl?nl+' landings':'no hops'}${r.stopped?'<br>Note: '+r.stopped:''}`}
 }
 // Typing a number the current setting ignores switches to the setting that uses it.
 const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise'],gam:['en','poly'],rate:['en','power']};

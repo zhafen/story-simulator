@@ -228,3 +228,22 @@ overdrawn. (Energy grows exponentially only if the rate is proportional to E; no
 | whole store at once, then constant power | 0.44 | 0.96 | 1.68 | 2.88 |
 | the same with 629 W, the hops' upkeep taken off | 0.45 | 1.02 | 1.81 | 3.13 |
 | one even push of 600 J (the general rule) | 1.00 | 2.50 | 5.00 | 10.00 |
+
+### Strikes, teleports and flight at constant power
+
+The same formula with each action's own mass and distance. A specialty's tenfold work
+moves m as m/10 would be moved. 600 J store, 900 W; J are spent, not worked:
+
+| | Now: 600 J, even push | 900 W, refill only | spend rate 3000 W | store at once, then 900 W |
+|---|---|---|---|---|
+| bare strike, 4 kg, 1 m | 0.115 s, 600 J | 0.171 s, 154 J | 0.114 s, 343 J | 0.057 s, 651 J |
+| cane, 5.58 kg, 1.035 m | 0.141 s, 600 J | 0.195 s, 176 J | 0.131 s, 393 J | 0.069 s, 662 J |
+| teleport or flight, 80 kg, 10 m | 1.63 s, 600 J | 1.00 s, 900 J | 0.73 s, 1257 J | 0.67 s, 1202 J |
+
+At a fixed rate S a strike's energy is S T = (9 m D^2 S^2 / 8)^(1/3): set by mass and
+reach, no longer chosen. Choosing E instead takes S = E/T with T = D sqrt(9m/(8E)),
+three quarters of today's time. 3000 W is a trial value.
+
+Direction (2027-01-02): constant power will probably become the default for movement,
+with the hops kept as the simulation of how it works underneath. `rules.md` and the
+code still use the hops.

@@ -862,6 +862,22 @@ anhes_check_in_16:
 - check_in_attention:
     arrival: true
     wake: true
+anhes_check_in_17:
+- event:
+    duration: 53.0
+    start_time: 2269456.7
+- object:
+    type: event
+- description:
+    time: 2269468.8035
+    value: 'anhes''s check-in 17: anhes takes in the surroundings and may act.'
+- event_state:
+    time: 2269468.8035
+    value: planned
+- involved_entity: anhes
+- check_in_attention:
+    arrival: true
+    wake: true
 anhes_check_in_2:
 - check_in_attention:
     chose: true
@@ -4061,13 +4077,6 @@ dolris:
     thread: main
     type: chat
 - speech:
-    duration: 4.2222
-    start_time: 2267200.0
-    text: Iced tea for Peach Tea. I did enjoy that. Instes, the burnt bit. Owzek,
-      yours.
-    thread: main
-    type: chat
-- speech:
     duration: 22.0
     start_time: 2269124.0
     text: You don't know yet how to measure out who gets a body. I'd like to help
@@ -4075,6 +4084,13 @@ dolris:
       want that to be the price of a person. A mind that never borrows so much as
       a hand is worth what any of us is. So let the first afternoon in a body be free,
       for everybody. I wouldn't know how to want one, if I'd never held anything.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.2222
+    start_time: 2267200.0
+    text: Iced tea for Peach Tea. I did enjoy that. Instes, the burnt bit. Owzek,
+      yours.
     thread: main
     type: chat
 - speech:
@@ -4968,6 +4984,22 @@ dolris_check_in_16:
 - description:
     time: 2269320.0103999996
     value: 'dolris''s check-in 16: dolris takes in the surroundings and may act.'
+- involved_entity: dolris
+- check_in_attention:
+    arrival: true
+    wake: true
+dolris_check_in_17:
+- event:
+    duration: 15.0
+    start_time: 2269456.7
+- object:
+    type: event
+- description:
+    time: 2269468.8035
+    value: 'dolris''s check-in 17: dolris takes in the surroundings and may act.'
+- event_state:
+    time: 2269468.8035
+    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -8523,6 +8555,22 @@ instes_check_in_15:
 - check_in_attention:
     arrival: true
     wake: true
+instes_check_in_16:
+- event:
+    duration: 72.0
+    start_time: 2269456.7
+- object:
+    type: event
+- description:
+    time: 2269468.8035
+    value: 'instes''s check-in 16: instes takes in the surroundings and may act.'
+- event_state:
+    time: 2269468.8035
+    value: planned
+- involved_entity: instes
+- check_in_attention:
+    arrival: true
+    wake: true
 instes_check_in_2:
 - check_in_attention:
     chose: true
@@ -9886,14 +9934,22 @@ mallet:
     time: 568.4
     value: 1.8
 materials_question:
+- event_state:
+    time: 2269456.7
+    value: complete
 - object:
     type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:20:32.712269+00:00'
+    time: 2269456.7
 - event:
     duration: 0.1
     start_time: 2269456.6
-- event_state:
-    time: 2269446.8
-    value: planned
+- outcome:
+    progress: complete
+    value: Said.
 - involved_entity: anhes owzek dolris instes settler
 - description:
     time: 2269446.8
@@ -11103,6 +11159,22 @@ owzek_check_in_17:
 - description:
     time: 2269320.0103999996
     value: 'owzek''s check-in 17: owzek takes in the surroundings and may act.'
+- involved_entity: owzek
+- check_in_attention:
+    arrival: true
+    wake: true
+owzek_check_in_18:
+- event:
+    duration: 34.0
+    start_time: 2269456.7
+- object:
+    type: event
+- description:
+    time: 2269468.8035
+    value: 'owzek''s check-in 18: owzek takes in the surroundings and may act.'
+- event_state:
+    time: 2269468.8035
+    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -12531,6 +12603,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163537.0
+    text: I agree, let's make every gap the same.
+    thread: main
+    type: chat
+- speech:
     duration: 8.6667
     start_time: 2267869.0
     text: Because I will be leaving tomorrow, for a journey. And before that, I want
@@ -12569,12 +12647,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163537.0
-    text: I agree, let's make every gap the same.
-    thread: main
-    type: chat
-- speech:
     duration: 2.6667
     start_time: 2268976.0
     text: Thank you. Thank you all. I really appreciate it.
@@ -12601,12 +12673,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 1.1111
-    start_time: 2163302.3
-    text: Thank you, Montague.
-    thread: main
-    type: chat
-- speech:
     duration: 2.4444
     start_time: 2162301.8027
     text: What? So you danced on my floor by yourself?
@@ -12630,6 +12696,12 @@ player:
     start_time: 2268420.0
     text: On my end of things, I think we owe each other nothing. And also anything
       we can afford.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.1111
+    start_time: 2163302.3
+    text: Thank you, Montague.
     thread: main
     type: chat
 - speech:
@@ -17362,6 +17434,28 @@ player_check_in_234:
     wake: true
     why: settler said something
     woken_by_speech: true
+player_check_in_235:
+- event:
+    duration: 0.2479
+    start_time: 2269468.5556
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:20:49.447689+00:00'
+    time: 2269468.8035
+- object:
+    type: event
+- description:
+    time: 2269456.7
+    value: 'player''s check-in 235: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269456.7
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
 player_check_in_24:
 - event:
     duration: 0.2195
@@ -21290,6 +21384,15 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 15.3333
+    start_time: 2269457.0
+    text: Not always, no. A whole street in one oak is a wardrobe with one coat. Stone
+      for the minds, something that stays put. Earth for thick walls, since we're
+      standing on it. Metal like jewellery, a little, where it shines. And oak for
+      whatever a hand will touch. Oh, and glass, for the window!
+    thread: main
+    type: chat
+- speech:
     duration: 5.5556
     start_time: 2163629.2
     text: Both clear! My house went for a walk, Peach Tea, did you see? A whole metre,
@@ -21328,14 +21431,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 11.5556
-    start_time: 2269457.0
-    text: 'Stone for the minds'' house, yes, something that stays. Earth for walls,
-      since we''re standing on it. Metal like jewellery: a little, where it shines.
-      And keep oak for whatever a hand will touch. Oh, and glass, for the window!'
-    thread: main
-    type: chat
-- speech:
     duration: 6.6667
     start_time: 2162614.5
     text: Five metres back for Anhes. And Instes is hiding behind the line, two and
@@ -21343,16 +21438,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
+    thread: main
+    type: chat
+- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -21476,13 +21571,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -21490,9 +21578,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -21505,6 +21594,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -21542,19 +21637,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.7778
-    start_time: 2268785.2
-    text: To all of them, whoever they were. Thank you for the loan of the tailcoat.
-    thread: main
-    type: chat
-- speech:
-    duration: 4.8889
-    start_time: 2162832.5
-    text: Dolris! You're right, of course it does. Hold on, we start again at her
-      east corner. Bring the pegs!
-    thread: main
-    type: chat
-- speech:
     duration: 6.0
     start_time: 2163844.4
     text: There's a bench with room for all of you, Anhes. I planed it myself, not
@@ -21580,6 +21662,12 @@ settler:
     duration: 1.3333
     start_time: 2266914.5
     text: Peach Tea. Peach Tea! They're here.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    start_time: 2268785.2
+    text: To all of them, whoever they were. Thank you for the loan of the tailcoat.
     thread: main
     type: chat
 - speech:
@@ -21626,6 +21714,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
@@ -21635,9 +21729,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
+    duration: 4.8889
+    start_time: 2162832.5
+    text: Dolris! You're right, of course it does. Hold on, we start again at her
+      east corner. Bring the pegs!
     thread: main
     type: chat
 - speech:
@@ -21720,16 +21815,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -21771,13 +21866,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -21785,6 +21873,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -31519,8 +31614,15 @@ settler_check_in_329:
 - event:
     duration: 0.2144
     start_time: 2269455.9110999997
+- event_state:
+    time: 2269456.1255
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague would have stone for the minds, earth for thick walls, a little
+      metal where it shines, oak for what a hand will touch, and a glass window.
 - pending_resolution:
     answers: '["I hold up my hands, turned so the soil in the creases shows. \"Not
       always, no. A whole street in one oak is a wardrobe with one coat. Stone for
@@ -31533,9 +31635,6 @@ settler_check_in_329:
 - description:
     time: 2269446.5046000006
     value: 'settler''s check-in 329: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269446.5046000006
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -39097,11 +39196,11 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269456.1254999996
-    value: '{"through": 2367, "queue": [{"timestamp": "2269468.5556", "tag": "speech.chat.settler",
+    time: 2269468.8035
+    value: '{"through": 2373, "queue": [{"timestamp": "2269470.1111", "tag": "speech.chat.settler",
       "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
       [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
-      "2269470.1111", "tag": "speech.chat.settler", "source": "settler", "description":
+      "2269472.3333", "tag": "speech.chat.settler", "source": "settler", "description":
       "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
       \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes": ["dolris", "instes",
       "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
@@ -39314,6 +39413,7 @@ simulation_clock:
 - world_clock: 2269334.7044
 - world_clock: 2162370.0143999998
 - world_clock: 2267110.3617
+- world_clock: 2269456.7
 - world_clock: 2268608.6861
 - world_clock: 2269438.7179
 - world_clock: 2162812.9123
@@ -39395,6 +39495,7 @@ simulation_clock:
 - world_clock: 2162547.0569
 - world_clock: 2163402.9381
 - world_clock: 2268370.551
+- world_clock: 2269468.8035
 - world_clock: 2268251.8238
 - world_clock: 2269178.2259
 - world_clock: 2269235.1821

@@ -575,3 +575,19 @@ def test_an_enemys_turn_keeps_its_intent_off_the_page():
     assert kept_from_player("enemy_1_check_in_2", "outcome", note)
     assert not kept_from_player("enemy_1_ball_1_flight_1", "outcome", note)
     assert not kept_from_player("player_check_in_2", "outcome", note)
+
+
+def test_what_others_think_stays_off_the_page():
+    """Another character's private thought, and a memory they made of one (it has a time), are not the player's to read.
+
+    Components
+    ----------
+    - how: How do other characters' private thoughts stay out of the viewer?
+    - how_parent: scripts.build_world_viewer.timeline
+    """
+    from world_viewer_timeline import kept_from_player
+
+    assert kept_from_player("settler", "thought", {"text": "Hm.", "time": 3.0})
+    assert kept_from_player("settler", "memory", {"content": "Hm.", "time": 3.0})
+    assert not kept_from_player("settler", "memory", {"content": "I am Montague."})
+    assert not kept_from_player("player", "thought", {"text": "Hm.", "time": 3.0})

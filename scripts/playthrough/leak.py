@@ -11,7 +11,7 @@ def viewer(s):
     d=json.loads(re.search(r"const D=(.*?);\nconst \$",s,re.S)[1])
     log=json.loads(gzip.decompress(base64.b64decode(d["log"])))
     w=[r for r in log if r[1].startswith("speech") and r[3].get("type")=="whisper"]
-    print("rows",len(log),"pending",sum(r[1].startswith("pending_resolution") for r in log),"whispers",len(w),"not player's",sum(r[0]!="player" and "player" not in str(r[3].get("heard_by")).split() for r in w),"enemy notes",sum(r[0].startswith("enemy_") and "_check_in_" in r[0] and r[1].startswith("outcome") for r in log),"page text",s.count("pending_resolution")-json.dumps(d["debug"]).count("pending_resolution"))
+    print("rows",len(log),"pending",sum(r[1].startswith("pending_resolution") for r in log),"whispers",len(w),"not player's",sum(r[0]!="player" and "player" not in str(r[3].get("heard_by")).split() for r in w),"thoughts",sum(r[0]!="player" and (r[1].startswith("thought") or r[1].startswith("memory") and r[3].get("time") is not None) for r in log),"enemy notes",sum(r[0].startswith("enemy_") and "_check_in_" in r[0] and r[1].startswith("outcome") for r in log),"page text",s.count("pending_resolution")-json.dumps(d["debug"]).count("pending_resolution"))
 def secrets(history):
     """Every sentence of others' choices, outcomes and lines that the player didn't hear, read straight from the save rather than from the page's own rules.
 
@@ -28,6 +28,8 @@ def secrets(history):
         for r in rs:
             if t:=said(r): texts.append(t)
             if isinstance(r.get("pending_resolution"),dict): texts+=json.loads(r["pending_resolution"].get("answers") or "[]")[:1]
+            if isinstance(r.get("thought"),dict): texts.append(str(r["thought"].get("text")))
+            if isinstance(r.get("memory"),dict) and r["memory"].get("time") is not None: texts.append(str(r["memory"].get("content")))
             if isinstance(r.get("outcome"),dict): texts.append(str(r["outcome"].get("value")))
     parts={p.strip(' "“”') for t in texts for p in re.split(r'(?<=[.!?])\s+|\n+|["“”]',t)}
     return {p for p in parts if len(p)>=20 and p not in known}

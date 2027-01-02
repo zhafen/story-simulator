@@ -154,6 +154,10 @@ Its prompt is rebuilt from the registry each time — persona rows
 check-in's description, characters in sight, and speech heard within
 20 m that ended strictly before now. `private_notes` (e.g. a secret number) go only
 into that character's prompt, held in process memory, never the registry.
+An answer's `think: …` lines are taken out before anyone else gets it and
+saved as `thought` rows (`text`, `time`); the character alone is shown its
+latest 12 again. A `remember: …` line becomes a `memory` row with a time, shown
+to it for good. Neither shows in the World Viewer.
 A character's `played_by` row in the save (`model`, `host` or `nobody`)
 overrides the session's list and outlives a restart; `nobody` leaves it out
 of the turns altogether. A character of object type `enemy` gets a short

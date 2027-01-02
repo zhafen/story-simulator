@@ -789,3 +789,59 @@ player:
 """)
     assert found["speech.chat.player"] == ["anhes", "instes", "owzek"]  # dolris is 30 m off
     assert found["speech.whisper.player"] == ["instes"]
+
+
+def test_a_private_thought_is_kept_for_its_thinker_alone(registrar, monkeypatch):
+    """The think: and remember: lines of an answer are saved as rows and shown again to who thought them only;
+    the choice that goes on to the host, and is banked, holds neither.
+
+    Components
+    ----------
+    - how: How is a private thought checked to stay private?
+    - how_parent: story_sim_judgment_tests
+    """
+    answer = 'I nod.\n"Well."\nthink: I don\'t trust: the "lamp".\nRemember: Anhes paused well.\ncontinue: owzek in 2 s'
+
+    async def acompletion(*, model, messages, **kwargs):
+        """Stand-in completion with a private thought and a memory."""
+        message = SimpleNamespace(content=answer, tool_calls=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=None, model=model)
+
+    monkeypatch.setattr("litellm.acompletion", acompletion)
+    monkeypatch.setattr(keyed_subagent, "USAGE_LOG_PATH", MagicMock())
+    session, replay = MagicMock(), TurnReplay()
+    character.configure(session, ["owzek", "anhes"])
+    choice = asyncio.run(character.choose(registrar, session, "owzek", "owzek_check_in_1", 10.0, replay))
+    assert choice == 'I nod.\n"Well."\ncontinue: owzek in 2 s' and replay.answers == [choice]
+    assert character._rows(registrar, "thought", "owzek", current=False) == [
+        {"alias": "owzek", "text": 'I don\'t trust: the "lamp".', "time": 10.0}]
+    mine = character.build_prompt(registrar, session, "owzek", "owzek_check_in_1", 10.0)
+    assert "don't trust" in mine and "Anhes paused well." in mine
+    others = character.build_prompt(registrar, session, "anhes", "owzek_check_in_1", 10.0)
+    assert "don't trust" not in others and "Anhes paused well." not in others
+
+
+def test_only_the_latest_thoughts_are_shown(registrar):
+    """Older thoughts stay on record but leave the prompt.
+
+    Components
+    ----------
+    - how: How is a private thought checked to stay private?
+    - how_parent: story_sim_judgment_tests
+    """
+    n = character.THOUGHTS_SHOWN + 1
+    registrar.update(yaml_strings={SOURCE_KEY: "owzek:\n" + "".join(
+        f"    - thought: {{text: 'idea {i}.', time: {i}.0}}\n" for i in range(n))})
+    prompt = character.build_prompt(registrar, MagicMock(), "owzek", "owzek_check_in_1", 10.0)
+    assert "idea 0." not in prompt and "idea 1." in prompt and f"idea {n - 1}." in prompt
+
+
+@pytest.mark.parametrize("answer, act", [("think: hm.", "I wait."), ("I think: no.", "I think: no.")])
+def test_an_answer_of_thought_alone_is_a_wait(answer, act):
+    """A thought line opens its own line, and leaves a wait behind if it is all there is.
+
+    Components
+    ----------
+    - how_parent: story_sim_judgment_tests
+    """
+    assert character.split_private(answer)[0] == act

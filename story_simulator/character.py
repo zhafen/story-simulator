@@ -42,6 +42,8 @@ import math
 import re
 from typing import Any
 
+import yaml
+
 from story_simulator.config import instant_speech, model_driven_characters
 from story_simulator.debug_log import Span, timed
 from story_simulator.resolve import JudgmentRequest, TurnReplay
@@ -53,6 +55,10 @@ SHOUT_RANGE_M = 100.0
 SIGHT_RANGE_M = 100.0
 SPEECH_WINDOW_S = 120.0
 _PERSONA_COMPONENTS = ("description", "gender", "sexual_orientation", "form", "memory", "name_source", "character_energy", "quirk")
+# How many of its own latest private thoughts a character is shown again.
+THOUGHTS_SHOWN = 12
+# A line of an answer that nobody else gets: a thought, or something to keep for good.
+_PRIVATE_LINE = re.compile(r"^[ \t]*(think|remember):[ \t]*(.+?)[ \t]*$\n?", re.I | re.M)
 # Accumulating logs: every row stays current, so read them uncollapsed.
 _LOG_COMPONENTS = ("memory", "name_source", "quirk")
 _CHARACTER_TYPES = ("god", "player", "character", "person", "npc", "enemy")
@@ -224,6 +230,34 @@ def persona_card(registrar, who: str) -> str:
                 text = "; ".join(f"{k}: {_undrawn(str(v).strip())}" for k, v in fields.items())
                 lines.append(f"- {component}: {text}")
     return "\n".join(lines) or "- (nothing recorded)"
+
+
+def split_private(answer: str) -> tuple[str, list[dict]]:
+    """`answer` without its private lines, and those lines as `thought` and `memory` rows (no time yet).
+
+    Components
+    ----------
+    - how: How does a character keep private thoughts?
+    """
+    rows = [
+        {"thought": {"text": text}} if kind.lower() == "think" else {"memory": {"content": text}}
+        for kind, text in _PRIVATE_LINE.findall(answer)
+    ]
+    return (_PRIVATE_LINE.sub("", answer).strip() or "I wait.") if rows else answer, rows
+
+
+def _thoughts(registrar, who: str) -> str:
+    """`who`'s latest private thoughts as a section of its prompt; "" if it has none.
+
+    Components
+    ----------
+    - how: How does a character keep private thoughts?
+    """
+    rows = sorted(_rows(registrar, "thought", who, current=False), key=lambda r: r["time"])[-THOUGHTS_SHOWN:]
+    if not rows:
+        return ""
+    return "\n\nYour own latest private thoughts (no one else knows them):\n" + "\n".join(
+        f"- t {r['time']:g} s: {r['text']}" for r in rows)
 
 
 def _hears(row: dict, who: str, positions: dict) -> bool:
@@ -614,7 +648,7 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
     private = f"\n\nPrivate to you (no one else knows this unless you say it):\n{note}" if note else ""
     return (
         f"You are {who}. Stay in character. Your persona:\n{persona_card(registrar, who)}"
-        f"{private}\n\n"
+        f"{private}{_thoughts(registrar, who)}\n\n"
         f"What you perceive:\n{perception(registrar, who, alias, now, said)}\n\n"
         "Rules: you communicate only by speaking aloud, heard by everyone within "
         f"{EARSHOT_M:g} m (strictly). Saying a line takes time, about {WORDS_PER_S:g} words a second, and it is {'heard at once all the same' if instant_speech() else 'only heard whole once you are done'}: "
@@ -636,12 +670,15 @@ def build_prompt(registrar, session, who: str, alias: str, now: float) -> str:
         "Silence is normal: say something only when it "
         "matters, in as few words as the moment has time for (a word or two in a fight, more at a table). "
         "Answer briefly, first person: what you visibly do (or that you wait), and any message you send, in quotes. Only what "
-        "others could see or read -- no private thoughts. Describe only your eyes, hands, body "
+        "others could see or read -- no private thoughts in it. Describe only your eyes, hands, body "
         "and what you hold; say nothing else about your face. You will be asked again whenever "
         "something new reaches you (a message, a contact, someone coming into or leaving sight, "
         "your own action finishing, e.g. arriving where you walked to); meanwhile you carry on "
         "with what you are doing. To act again with nothing new, end with a line "
-        f"'continue: {who}', or 'continue: {who} in <seconds> s' to wait first."
+        f"'continue: {who}', or 'continue: {who} in <seconds> s' to wait first.\n\n"
+        "Before that, on a line of its own, add one private thought: 'think: <a sentence or two>', what you make of this, "
+        "feel, want or mean to do. No one else ever sees it, and you will be shown your latest ones again. If something should "
+        "stay with you for good, add a line 'remember: <one sentence>' too; do so seldom."
     )
 
 
@@ -775,6 +812,15 @@ async def choose(
         prompt = build_prompt(registrar, session, who, alias, now)
         if note := _turn_note(who, turn):
             prompt += "\n\n" + note.strip()
-        return await replay.resolve(
+        fresh = replay.call_index >= len(replay.answers)
+        answer = await replay.resolve(
             JudgmentRequest(prompt=prompt, origin="choose_action", character=who), responder="keyed_subagent", session=session)
+        if fresh:
+            # Taken out before the answer is banked, so neither the host nor a replay ever holds it.
+            answer, private = split_private(answer)
+            replay.answers[-1] = answer
+            if private:
+                rows = [{kind: {**fields, "time": float(now)}} for row in private for kind, fields in row.items()]
+                (write or (lambda text: _write(registrar, text)))(yaml.safe_dump({who: rows}, allow_unicode=True, sort_keys=False))
+        return answer
     return None

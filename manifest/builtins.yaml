@@ -45,6 +45,24 @@ memory:
             nullable: true
             units: seconds
 
+thought:
+    - description: One private thought of the owning entity, in its own words,
+        known to nobody else. An accumulating log like memory, not a
+        current-value fact -- one row per thought, and every row stays
+        current. Only the latest few are shown to its owner again; what
+        should last, the owner makes a memory of.
+    - component_type
+    - field:
+        text:
+            description: What the entity thought.
+            type: str
+        time:
+            description: World time (seconds since world creation) the
+                thought was had at. Not time_dimension'd -- thoughts
+                accumulate rather than replace each other.
+            type: float
+            units: seconds
+
 quirk:
     - description: >
         One personality quirk of the owning entity, such as a petty,

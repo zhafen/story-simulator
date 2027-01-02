@@ -28396,8 +28396,14 @@ settler_check_in_293:
 - event:
     duration: 0.1919
     start_time: 2269001.3778
+- event_state:
+    time: 2269001.5697
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler checks that they are all still there.
 - pending_resolution:
     answers: '["My hands let go of my knee. I look down at the two of them, turn them
       over, and then slowly pat my own shoulders, elbows and ribs, as if to check
@@ -28409,8 +28415,60 @@ settler_check_in_293:
 - description:
     time: 2268990.8668
     value: 'settler''s check-in 293: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_294:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1711
+    start_time: 2269017.8556
 - event_state:
-    time: 2268990.8668
+    time: 2269018.0267
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler holds on to their bow tie and looks round the building.
+- pending_resolution:
+    answers: '["At \"divorced\" one hand goes up to my bow tie and holds on to it.
+      At \"building\" my eyes travel round the four walls and along the roof boards,
+      slowly, and come back to the player. I say nothing and lean in for the rest."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:03:50.391781+00:00'
+    time: 2269018.0267
+- description:
+    time: 2269001.5697
+    value: 'settler''s check-in 294: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_295:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1987
+    start_time: 2269038.4778
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I pinch the velvet of my own sleeve between two fingers at the word
+      \"borrow\", and hold on to it. My other hand closes round my cup, feels the
+      clay, and stays there. I keep my eyes on the player and let them finish."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:04:19.770207+00:00'
+    time: 2269038.6765
+- description:
+    time: 2269018.0267
+    value: 'settler''s check-in 295: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269018.0267
     value: planned
 - involved_entity: settler
 - check_in_attention:
@@ -32920,6 +32978,22 @@ settler_looks_over_the_shrines:
 - event_state:
     time: 116.43010000000001
     value: complete
+settler_looks_round_the_building:
+- object:
+    type: event
+- event:
+    duration: 12.0
+    start_time: 2269006.0
+- event_state:
+    time: 2269006.0
+    value: complete
+- involved_entity: player
+- description:
+    time: 2269006.0
+    value: At "divorced" one of the settler's hands goes up to their bow tie and holds
+      on to it. At "building" their eyes travel round the four walls and along the
+      roof boards, slowly, and come back to the player. They say nothing and lean
+      in for the rest.
 settler_looks_round_the_first_people:
 - object:
     type: event
@@ -33437,6 +33511,22 @@ settler_pats_their_corner_post:
     time: 2162541.0
     value: The settler looks from the rope to the corner of their own home, standing
       right on it, and pats the corner post.
+settler_pats_themselves_down:
+- object:
+    type: event
+- event:
+    duration: 6.0
+    start_time: 2269001.5
+- event_state:
+    time: 2269001.5
+    value: complete
+- involved_entity: player
+- description:
+    time: 2269001.5
+    value: The settler's hands let go of their knee. They look down at the two of
+      them, turn them over, and then slowly pat their own shoulders, elbows and ribs,
+      as if to check they are all still there. They fold their hands tight in their
+      lap and look back up at the player, listening.
 settler_pegs_down_the_rope:
 - object:
     type: event
@@ -35654,22 +35744,18 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2269001.5697
-    value: '{"through": 2149, "queue": [{"timestamp": "2269017.8556", "tag": "speech.chat.player",
+    time: 2269038.6765
+    value: '{"through": 2155, "queue": [{"timestamp": "2269045.1777999997", "tag":
+      "speech.chat.player", "source": "player", "description": "{\"why\": \"player
+      said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\", \"owzek\",
+      \"settler\"]}"}, {"timestamp": "2269055.2111", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269038.4778", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269045.1777999997", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269055.2111", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
-      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
-      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
-      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
-      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
@@ -35684,6 +35770,7 @@ simulation_clock:
 - world_clock: 2268867.0782
 - world_clock: 2162257.9651
 - world_clock: 2268149.0228
+- world_clock: 2269038.6765
 - world_clock: 2268959.3393
 - world_clock: 2162334.9606999997
 - world_clock: 2268971.9499000004
@@ -36022,6 +36109,7 @@ simulation_clock:
 - world_clock: 2163280.7320000003
 - world_clock: 2268016.2771
 - world_clock: 2268233.0902
+- world_clock: 2269018.0267
 - world_clock: 2268082.8559999997
 - world_clock: 2163303.6463999995
 - world_clock: 2268284.6734

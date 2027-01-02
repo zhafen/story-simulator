@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jump explorer</title>
-<meta name="claude:search" content="Interactive physics explorer comparing three ways a fighter can travel: by hops, by one even push, or at a steady pace. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted together. A movement or jump simulator with four line charts.">
+<meta name="claude:search" content="Interactive physics explorer comparing ways a fighter can travel: by hops, by a polynomial force with an adjustable exponent, by one even push, or at a steady pace. Edit launch angle, energy spent, landing rule, power and energy store for each option, and see position, path, speed and stored energy plotted together. A movement or jump simulator with four line charts.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1c24);--ink:light-dark(#13242e,#e6eef2);--mute:light-dark(#5d6b73,#93a3ab);--line:light-dark(#dfe5e8,#24363f);--sheet:light-dark(#f5f8f6,#112630);--a:light-dark(#1f5fbf,#6ea6ff);--b:light-dark(#c4501b,#ff8a55);--c:light-dark(#177a52,#56cf9a)}
 *{box-sizing:border-box;min-width:0}
@@ -33,7 +33,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 </head>
 <body>
 <h1>Jump explorer</h1>
-<p class="lede">Three ways to get from rest to the goal line: <b>A</b> by hops, <b>B</b> by the general rule (one even push, as for a strike), <b>C</b> at a steady pace (the game's walk). Change any option's movement mode or numbers; a dashed box isn't in use, and typing in it switches its setting on.</p>
+<p class="lede">Three ways to get from rest to the goal line: <b>A</b> by hops, <b>B</b> by a polynomial force F ∝ t<sup>γ</sup> fed by the power alone, <b>C</b> by the same force with the starting store counted too. The γ values are fitted to the hops' speed over 2 to 20 m. Change any option's movement mode or numbers; a dashed box isn't in use, and typing in it switches its setting on.</p>
 
 <div class="shared">
   <label>Run for <input id="T" type="number" value="4" min="0.1" step="0.1"> s</label>
@@ -55,6 +55,7 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <li>A kick of energy E adds speed v<sub>k</sub> = √(2E/m) at angle θ on top of the forward speed already carried. Flight time 2v<sub>k</sub>sinθ/g, from and back to the same height.</li>
 <li>The store refills at the power P all the time (in the air and on the ground), up to its capacity.</li>
 <li><b>General rule</b>: the whole store pushes the body evenly all the way to the goal, as in a strike: T = D·√(2m/E). The store refills meanwhile but adds nothing to this push. Nothing is paid for hops or for stopping.</li>
+<li><b>Polynomial force</b>: F = F₀(t/T)<sup>γ</sup>, so x = D(t/T)<sup>γ+2</sup> and v = (γ+2)(D/T)(t/T)<sup>γ+1</sup>. Averaged over the distance, the force is the energy spent divided by D. With <b>power × time</b>, P·T, that gives T = ((γ+2)²·m·D²/(2P))<sup>1/3</sup>. With the <b>store + spare power</b>, E + P′T (P′ is P less the hops' upkeep), T solves (γ+2)²·m·D²/(2T²) = E + P′T.</li>
 <li><b>Steady pace</b>: as the game's walk does now. The pace is reached at once for ½mv² and stopped at the goal for the same, with the hops' upkeep m·v<sub>z</sub>²/air time in between; the pace is lowered until the store can pay. Its hops aren't drawn.</li>
 <li>Angle: <b>fixed</b> θ; <b>max distance</b>: cosθ = −v₀/(4v<sub>k</sub>) + √(v₀²/(16v<sub>k</sub>²) + 1/2); <b>target distance</b>: the lower angle landing that far away (the max-distance angle if out of reach).</li>
 <li>Energies are entered and shown as heights, h = E/(mg): the height the energy would lift the fighter. A full 300 J store at 75 kg is h = 0.408 m, and that is also the highest a kick from rest can rise.</li>
@@ -68,17 +69,18 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <script>
 const G=9.81;
 const ANG={fixed:'Fixed angle',max:'Max distance',target:'Target distance'};
-const EN={all:'Hops: all available',cap:'Hops: all available, up to a cap',cruise:'Hops: just enough to reach a cruise speed',spare:'Hops: fixed air time, spare energy forward',airall:'Hops: fixed air time, whole store forward',push:'General rule: one even push to the goal',walk:'Steady pace: walk, stops at the goal'};
+const EN={all:'Hops: all available',cap:'Hops: all available, up to a cap',cruise:'Hops: just enough to reach a cruise speed',spare:'Hops: fixed air time, spare energy forward',airall:'Hops: fixed air time, whole store forward',poly:'Polynomial force: power × time over the distance',polystore:'Polynomial force: store + spare power × time',push:'General rule: one even push to the goal',walk:'Steady pace: walk, stops at the goal'};
 const COST={ground:'Ground push: ½m v_k² + m v₀ Δvₓ',particle:'Particle frame: ½m v_k²'};
 const LAND={absorb:'Absorb vertical (forward kept)'};
-const base={cost:'ground',ang:'max',angArg:45,enArg:0.204,land:'absorb',P:900,cap:0.8155,vc:2,air:0.15};  // cap 0.8155 m is 600 J at 75 kg
+const base={cost:'ground',ang:'max',angArg:45,enArg:0.204,land:'absorb',P:900,cap:0.8155,vc:2,air:0.15,gam:-0.83};  // cap 0.8155 m is 600 J at 75 kg
 const KEYS=['A','B','C'];
-const DEF={A:{...base,en:'airall'},B:{...base,en:'push'},C:{...base,en:'walk',vc:12}};
+const DEF={A:{...base,en:'airall'},B:{...base,en:'poly'},C:{...base,en:'polystore',gam:-0.79}};
 const $=id=>document.getElementById(id);
 function sel(o,v){return Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}
 function panel(k){const d=DEF[k];return `<fieldset class="${k}"><legend>Option ${k}</legend>
 <div class="row mode"><label>Movement mode</label><select id="${k}-en" data-k="${k}" data-f="en">${sel(EN,d.en)}</select></div>
 <div class="row"><label>Energy cap h (m)</label><input id="${k}-enArg" data-k="${k}" data-f="enArg" type="number" step="any" value="${d.enArg}" title="cap, h = E/mg (m)"><span></span></div>
+<div class="row"><label>Force exponent γ</label><input id="${k}-gam" data-k="${k}" data-f="gam" type="number" step="0.01" min="-0.99" value="${d.gam}" title="F ∝ t^γ: 0 is a constant force, -0.5 constant power; above -1"><span></span></div>
 <div class="row"><label>Kick cost</label><select id="${k}-cost" data-k="${k}" data-f="cost">${sel(COST,d.cost)}</select><span></span></div>
 <div class="row"><label>Launch angle</label><select id="${k}-ang" data-k="${k}" data-f="ang">${sel(ANG,d.ang)}</select><input id="${k}-angArg" data-k="${k}" data-f="angArg" type="number" step="any" value="${d.angArg}" title="angle (deg) or target distance (m)"></div>
 <div class="row"><label>Landing cost</label><select id="${k}-land" data-k="${k}" data-f="land">${sel(LAND,d.land)}</select><span></span></div>
@@ -99,6 +101,18 @@ function evenPush(o,m,D){
   return {segs:[{t0:0,t1:t,x0:0,vx:0,vz:0,ax:v/t},{t0:t,t1:Infinity,x0:L,vx:v,vz:0}],land:[],estore:[[0,E],[0,0],[1e9,o.cap]],
     stopped:`${E.toFixed(0)} J over ${D} m: an average force of ${(E/L).toFixed(0)} N, ${v.toFixed(2)} m/s at the goal, then it glides on`};
 }
+// F = F0 (t/T)^γ from rest: x = D (t/T)^(γ+2). Averaged over the distance, F is the energy spent over D.
+function polyForce(o,m,D){
+  const g=Math.max(o.gam,-0.99),n=g+2,L=Math.max(D,1e-6),withStore=o.en==='polystore',up=m*(G*o.air/2)**2/Math.max(o.air,1e-6);
+  const P=withStore?Math.max(o.P-up,0):o.P,E0=withStore?o.cap:0;
+  let lo=1e-6,hi=1e4;for(let i=0;i<100;i++){const T=(lo+hi)/2;n*n*m*L*L/(2*T*T)>E0+P*T?lo=T:hi=T}
+  const T=(lo+hi)/2,W=E0+P*T,N=300,segs=[],estore=[];let e=o.cap,short=0;
+  for(let i=0;i<N;i++){const a=i/N,b=(i+1)/N,dt=T/N,xa=L*a**n,xb=L*b**n,va=n*L/T*a**(g+1),vb=n*L/T*b**(g+1);
+    segs.push({t0:T*a,t1:T*b,x0:xa,vx:(xb-xa)/dt,vz:0,v:[va,vb]});
+    const next=Math.min(o.cap,e+P*dt-W*(b**(2*g+2)-a**(2*g+2)));estore.push([T*a,e,(next-e)/dt]);e=next;short=Math.max(short,-e)}
+  const v=n*L/T;segs.push({t0:T,t1:Infinity,x0:L,vx:v,vz:0});estore.push([T,e],[1e9,o.cap]);
+  return {segs,land:[],estore,stopped:`${W.toFixed(0)} J over ${D} m: ${(W/L).toFixed(0)} N on average, ${v.toFixed(2)} m/s at the goal, then it glides on${short>1?`; the store would fall ${short.toFixed(0)} J short on the way`:''}`};
+}
 // As story_simulator/movement.py walk: one pace from start to goal, lowered until the store pays the start and the stop.
 function steady(o,m,D){
   const up=m*(G*o.air/2)**2/Math.max(o.air,1e-6),L=Math.max(D,1e-6);let v=Math.max(o.vc,0.01);
@@ -109,6 +123,7 @@ function steady(o,m,D){
     stopped:`pace ${v.toFixed(2)} m/s${v<o.vc-1e-9?', lowered to what the store can pay':''}; ${c.toFixed(0)} J to start and again to stop, ${up.toFixed(0)} W to keep going`};
 }
 function simulate(o,m,T,D){
+  if(o.en==='poly'||o.en==='polystore')return polyForce(o,m,D);
   if(o.en==='push')return evenPush(o,m,D);
   if(o.en==='walk')return steady(o,m,D);
   let t=0,x=0,v0=0,e=o.cap,stopped='';const segs=[],land=[],estore=[[0,e]];
@@ -153,7 +168,7 @@ function simulate(o,m,T,D){
   return {segs,land,estore,tEnd:t,stopped:[cruiseNote,stopped].filter(Boolean).join('; ')};
 }
 function posAt(r,t){let x=0;for(const s of r.segs){if(t<s.t0)break;const u=Math.min(t,s.t1)-s.t0;x=s.x0+s.vx*u+(s.ax||0)*u*u/2}return x}
-function velAt(r,t){let v=0;for(const s of r.segs){if(t<s.t0)break;if(t<=s.t1)v=s.vx+(s.ax||0)*(t-s.t0)}return v}
+function velAt(r,t){let v=0;for(const s of r.segs){if(t<s.t0)break;if(t<=s.t1)v=s.v?s.v[0]+(s.v[1]-s.v[0])*(t-s.t0)/(s.t1-s.t0):s.vx+(s.ax||0)*(t-s.t0)}return v}
 function tReach(r,D){for(const s of r.segs){if(s.ax){if(D<=s.x0+s.ax*(s.t1-s.t0)**2/2+1e-9)return s.t0+Math.sqrt(2*D/s.ax);continue}if(s.vx>0&&s.x0+s.vx*(s.t1-s.t0)>=D-1e-9&&s.x0<D)return s.t0+(D-s.x0)/s.vx;if(s.x0>=D)return s.t0}return NaN}
 
 function css(v){const d=document.createElement('i');d.style.color=`var(${v})`;document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
@@ -174,8 +189,8 @@ function draw(){
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);
     const fixedAir=o.en==='cruise'||o.en==='spare'||o.en==='airall';  // fixed air time sets the angle itself
-    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise'&&o.en!=='walk');idle('air',!fixedAir&&o.en!=='walk');
-    const plain=o.en==='push'||o.en==='walk';idle('cost',plain);idle('land',plain);if(plain){idle('ang',true);idle('angArg',true)}}
+    idle('ang',fixedAir);idle('angArg',fixedAir||o.ang==='max');idle('enArg',o.en!=='cap');idle('vc',o.en!=='cruise'&&o.en!=='walk');idle('air',!fixedAir&&o.en!=='walk'&&o.en!=='polystore');
+    const poly=o.en==='poly'||o.en==='polystore',plain=o.en==='push'||o.en==='walk'||poly;idle('gam',!poly);idle('cost',plain);idle('land',plain);if(plain){idle('ang',true);idle('angArg',true)}}
   const runs={},col={A:css('--a'),B:css('--b'),C:css('--c')};for(const k of KEYS)runs[k]=simulate(opts[k],m,T,D);
   const N=600,ts=[...Array(N+1)].map((_,i)=>T*i/N);
   const xmax=Math.max(D,...KEYS.map(k=>posAt(runs[k],T)))*1.05||1;
@@ -197,7 +212,7 @@ function draw(){
   let pxm=xmax,pzm=zmax;{const cv=$('cz'),pw=cv.getBoundingClientRect().width-52;cv.style.height=Math.min(260,Math.max(110,34+pw*2.5*zmax/xmax))+'px';const r=cv.getBoundingClientRect(),k=(r.height-26-8)/(r.width-42-10);pzm=Math.max(zmax,xmax*k);pxm=pzm/k}
   g=axes($('cz'),pxm,pzm,'x (m)','height above start (m)');
   for(const k of KEYS){g.c.strokeStyle=col[k];g.c.lineWidth=1.6;for(const s of runs[k].segs){if(s.t0>=T||(s.vz===0&&!s.vx&&!s.ax))continue;g.c.beginPath();for(let i=0;i<=30;i++){const tt=Math.min(s.t1,T)-s.t0,u=tt*i/30,p=[g.X(s.x0+s.vx*u+(s.ax||0)*u*u/2),g.Y(s.vz?s.vz*u-G*u*u/2:0)];i?g.c.lineTo(...p):g.c.moveTo(...p)}g.c.stroke()}}
-  const vmax=Math.max(0.5,...KEYS.flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.vx+(s.ax||0)*(Math.min(s.t1,T)-s.t0))))*1.1;
+  const vmax=Math.max(0.5,...KEYS.flatMap(k=>runs[k].segs.filter(s=>s.t0<T).map(s=>s.v?s.v[1]:s.vx+(s.ax||0)*(Math.min(s.t1,T)-s.t0))))*1.1;
   g=axes($('cv'),T,vmax,'t (s)','vₓ (m/s)');
   for(const k of KEYS){const r=runs[k];g.c.strokeStyle=col[k];g.c.lineWidth=2;g.c.beginPath();ts.forEach((t,i)=>{const p=[g.X(t),g.Y(velAt(r,t))];i?g.c.lineTo(...p):g.c.moveTo(...p)});g.c.stroke()}
   const mg=m*G,emax=Math.max(...KEYS.map(k=>opts[k].h))*1.05||1;
@@ -211,7 +226,7 @@ function draw(){
     $('sum'+k).innerHTML=`Reaches ${D} m at <b>${isNaN(tr)?'—':tr.toFixed(2)+' s'}</b> · at ${T} s: <b>${posAt(r,T).toFixed(2)} m</b>, ${velAt(r,T).toFixed(2)} m/s · ${nl?nl+' landings':'no hops'}${r.stopped?'<br>Note: '+r.stopped:''}`}
 }
 // Typing a number the current setting ignores switches to the setting that uses it.
-const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise']};
+const USES={angArg:['ang','fixed'],enArg:['en','cap'],vc:['en','cruise'],air:['en','cruise'],gam:['en','poly']};
 document.addEventListener('input',e=>{const el=e.target,u=USES[el.dataset.f];
   if(u&&el.classList.contains('idle')&&isFinite(parseFloat(el.value)))document.querySelector(`[data-k="${el.dataset.k}"][data-f="${u[0]}"]`).value=u[1];
   draw()});addEventListener('resize',draw);draw();

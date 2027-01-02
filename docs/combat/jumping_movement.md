@@ -176,3 +176,31 @@ Agreed with the user; how-graph record: `docs/how_graph/jumping_movement.yaml`.
 8. **Forward braking** at landing (for stopping and turning) uses the same
    calculation, charging the magnitude m v_0 Δv − ½ m Δv², so braking
    costs more the faster you go and a full stop costs ½ m v_0².
+
+## One polynomial force in place of hops (tried 2027-01-02, not a rule)
+
+A single smooth push that moves about as the sprinting hops do. Fit:
+`polynomial_force_fit.py`; compare in `ui/jump_explorer.html`.
+
+    F(t) = F0 (t/T)^gamma                     gamma > -1
+    x(t) = D (t/T)^(gamma+2)
+    v(t) = (gamma+2) (D/T) (t/T)^(gamma+1)
+
+Averaged over the distance, a force is the energy it spends over D. Fed by the
+power alone that is P T / D, so F0 = 2 (gamma+1)/(gamma+2) P T / D and
+
+    T = ( (gamma+2)^2 m D^2 / (2 P) )^(1/3)
+
+Fitted to the hops' speed over goals of 2, 5, 10 and 20 m (75 kg, 600 J, 900 W):
+
+| Energy spent | gamma | T at 2, 5, 10, 20 m | Speed error |
+|---|---|---|---|
+| hops | | 0.47, 1.05, 1.85, 3.19 s | |
+| P T | -0.83 | 0.61, 1.13, 1.79, 2.84 s | 26, 10, 7, 18 % |
+| E + P' T, P' = 629 W | -0.79 | 0.49, 1.04, 1.78, 2.97 s | 12, 8, 8, 11 % |
+
+With P T alone the best gamma drifts from -0.99 at 2 m to -0.66 at 20 m, since it
+leaves out the store the hops start with. With the store counted, T has no such
+short form: (gamma+2)^2 m D^2 / (2 T^2) = E + P' T. Both spend faster than the
+store can pay for a while on longer trips: 9 J short at 10 m and 366 J at 20 m with
+P T, 127 J and 336 J with the store counted.

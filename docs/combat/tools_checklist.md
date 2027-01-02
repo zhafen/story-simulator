@@ -2,6 +2,7 @@
 
 Going through [rules.md](rules.md) section by section: does the host have a tool for each rule,
 and does the tool do what the rule says? The user signs off on each section before the next.
+**Nothing is signed off yet** (2027-01-02): the tools are to be assembled carefully together first.
 "New" marks what was decided on 2027-01-02 and isn't in `rules.md` or the code yet.
 
 | Section | Tools | Gaps | Signed off |
@@ -30,4 +31,4 @@ and does the tool do what the rule says? The user signs off on each section befo
 | One action per turn | none | the host's to keep |
 | At most 1500 W into motion | none | New: comes with section 2 |
 
-Suggested: refuse a beaten fighter in `spend_energy` and `walk`, and add one read-only tool, `check_fighter`.
+Suggested, not agreed: refuse a beaten fighter in `spend_energy` and `walk`, and add one read-only tool, `check_fighter`.

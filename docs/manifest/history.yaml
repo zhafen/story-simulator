@@ -8,6 +8,31 @@ file_info:
           that; load this file too only when the history itself is useful.
     - file_info
 
+historical_event:
+    - description: >
+          A turning point in this repository, tied to the moment in the story
+          at which it took hold. Code and saves share the repository, so a
+          commit and a world time name the same point from both sides. The
+          owning entity's description says what changed.
+    - component_type
+    - field:
+        commit:
+            description: The commit that made the change.
+            type: str
+        time:
+            description: When it took hold, as an ISO 8601 UTC time.
+            type: str
+        world:
+            description: The save, under data/, whose story it first reached.
+            type: str
+        world_time:
+            description: World time of the first turn played with the change.
+            type: float
+            units: seconds
+        turn:
+            description: Alias of that turn, a check-in of that save.
+            type: str
+
 project_history:
     data:
         - description: >
@@ -797,3 +822,44 @@ project_history:
               something gets a turn after their reaction time, in place of
               the one already planned, the player included. Entries above
               that name those functions describe the earlier loop.
+
+    switched_to_deepseek:
+        - description: >
+              The gods began to choose for themselves, each asked through a
+              DeepSeek model. Before, the session hosting the game decided for
+              them. It came during the sparring bout, when the save was still
+              called illacc.
+        - historical_event:
+              commit: '6157211'
+              time: '2026-12-25T22:07:10Z'
+              world: allsides
+              world_time: 264.1747
+              turn: instes_check_in_29
+    switched_back_to_claude:
+        - description: >
+              The gods were answered for by Claude again, now with one agent
+              of the session for each of them, rather than the host deciding
+              for them all. The turns DeepSeek had just given from 878.68 to
+              883.15 s were played again, so its last answers that stand are
+              from 815.67 s. After a server restart the same evening it
+              answered once more, from 908.70 to 930.79 s; those turns were
+              played again too, and commit 68ffb7a keeps it from recurring.
+        - historical_event:
+              commit: 857a7dc
+              time: '2026-12-29T19:59:35Z'
+              world: allsides
+              world_time: 878.6787
+              turn: owzek_check_in_166
+    switched_to_concordia:
+        - description: >
+              Concordia's interrupt-driven engine took over from the
+              simulation's own event loop (commit 08adc08, merged in 854351b);
+              see concordia_replaced_the_event_loop. The player had just
+              arrived in Shore through Instes's door, and that opening was
+              played again with it.
+        - historical_event:
+              commit: 854351b
+              time: '2026-12-30T03:28:21Z'
+              world: shore
+              world_time: 1.2099
+              turn: settler_check_in_3

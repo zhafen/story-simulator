@@ -11,6 +11,8 @@ Components
 - how_parent: story_sim_project_tooling_tests
 """
 
+from pathlib import Path
+
 import pytest
 
 from emc2p.dataflows.derive.resolve_paths import (
@@ -112,3 +114,18 @@ class TestHumanValidatedTestFrameworkDependencies:
         missing_work_state = dependency_ids - work_state_ids
         assert not missing_location, f"missing location: {missing_location}"
         assert not missing_work_state, f"missing work_state: {missing_work_state}"
+
+
+def test_every_historical_event_names_a_commit_and_a_turn():
+    """A turning point is tied to both sides: each field is filled, and the save it names is there.
+
+    Components
+    ----------
+    - how: How is a change in the code tied to its moment in the story?
+    - how_parent: story_sim_manifest_test_keys
+    """
+    events = Registrar.from_manifest(["docs/manifest"]).view("historical_event").to_pandas()
+    fields = [c for c in events if c.startswith("historical_event.")]
+    assert len(events) >= 3 and len(fields) == 5 and not events[fields].isna().any().any()
+    data = Path(__file__).parents[1] / "data"
+    assert all((data / world).is_dir() for world in events["historical_event.world"])

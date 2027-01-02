@@ -28019,6 +28019,9 @@ player_check_in_262:
 - event:
     duration: 0.228
     start_time: 2269766.0263
+- event_state:
+    time: 2269763.8055
+    value: planned
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -28026,12 +28029,15 @@ player_check_in_262:
     time: 2269766.2543
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2269763.8055
     value: 'player''s check-in 262: player takes in the surroundings and may act.'
 - event_state:
-    time: 2269763.8055
-    value: planned
+    time: 2269766.2543
+    value: complete
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -34369,6 +34375,11 @@ settler:
       have to practise an M.
     time: 2269739.0206000004
 - thought:
+    text: I don't want this night to end, and they go tomorrow. So I'll spend all
+      of it, every hour, and see everybody safely home, and not be caught crying until
+      my own door is shut.
+    time: 2269769.6728
+- thought:
     text: They matched it to the hem. They thought of the hem! Owzek has hidden depths
       of taste.
     time: 2269763.8041
@@ -34421,12 +34432,12 @@ settler:
     text: What a table. What an evening. I want to keep every crumb of it.
     time: 2269739.2659000005
 - thought:
-    text: Dolris made a joke! I shall treasure it longer than the acorns.
-    time: 2269430.4674
-- thought:
     text: They leave tomorrow, and they said "sounds great" to all of it. I want that
       town half standing before they come back.
     time: 2269307.3279
+- thought:
+    text: Dolris made a joke! I shall treasure it longer than the acorns.
+    time: 2269430.4674
 - thought:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
@@ -34530,13 +34541,13 @@ settler:
       to have a wardrobe.
     time: 2269446.2821000004
 - thought:
+    text: They're drawing breath for the next thing. I'll keep still for once.
+    time: 2269560.8136
+- thought:
     text: I called it my own room when it had no roof and no walls. So it was never
       the walls. But it only stopped being a room and became home once there was somebody
       to keep a lamp for.
     time: 2269599.5741
-- thought:
-    text: They're drawing breath for the next thing. I'll keep still for once.
-    time: 2269560.8136
 - thought:
     text: I do hope the mirror gets its own line.
     time: 2269186.1159
@@ -51250,6 +51261,66 @@ settler_check_in_350:
     wake: true
     why: owzek said something
     woken_by_speech: true
+settler_check_in_351:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.1728
+    start_time: 2269769.5
+- event_state:
+    time: 2269766.2543
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague serves, opens a square to dance on at about eight, asks everybody
+      for the best thing they ever tasted, and sleeps at home from about midnight
+      with a light in the window.
+- pending_resolution:
+    answers: '["I fill every cup before my own and go round with the soup and the
+      bread. Around eight, when the plates are empty, I step out through the open
+      doors onto the bare ground toward the sea, pace out a square with my heels,
+      and hold out both hands to the table. \"The square''s open! No stalls yet. Who''s
+      dancing?\" I hum the tune myself, badly, and dance with anyone who''ll have
+      me, and on my own in between. Later I hang my tailcoat on a peg with the acorns
+      still in it, sit down on the threshold in my shirt sleeves, and ask each of
+      them in turn for the best thing they ever tasted. Around eleven I offer Peach
+      Tea my arm and walk them along to their own door, and bow to them there. Back
+      home I wash the cups, close the shutters to a hand''s width and set a light
+      in the window for whoever is still out. I leave the doors on the latch, lay
+      the three acorns in Owzek''s walnut shell and the linen beside my pillow, and
+      go to sleep in my own house at about midnight."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:40:15.443001+00:00'
+    time: 2269769.6728
+- description:
+    time: 2269766.2543
+    value: 'settler''s check-in 351: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269769.6728
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_352:
+- event:
+    duration: 0.1733
+    start_time: 2269769.6728
+- object:
+    type: event
+- description:
+    time: 2269769.7
+    value: 'settler''s check-in 352: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269769.7
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: settler_goes_round_with_soup ended
 settler_check_in_36:
 - check_in_attention:
     chose: true
@@ -54788,6 +54859,20 @@ settler_goes_back_to_the_ring:
 - event_state:
     time: 17923.6065
     value: complete
+settler_goes_round_with_soup:
+- object:
+    type: event
+- event:
+    duration: 600.0
+    start_time: 2269771.0
+- event_state:
+    time: 2269771.0
+    value: complete
+- involved_entity: settler
+- description:
+    time: 2269771.0
+    value: Montague fills every cup before their own, and goes round with the soup
+      and the bread.
 settler_goes_to_ask_for_ladders:
 - object:
     type: event
@@ -61424,6 +61509,12 @@ simulation_clock:
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 2163556.4888
+    value: '{"through": 1243, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -61526,6 +61617,7 @@ simulation_clock:
 - world_clock: 2268154.3303
 - world_clock: 2268765.4029
 - world_clock: 2268477.8963
+- world_clock: 2269769.6728
 - world_clock: 2269471.7
 - world_clock: 2269427.7182
 - world_clock: 2268742.2
@@ -61573,6 +61665,7 @@ simulation_clock:
 - world_clock: 2269178.459
 - world_clock: 2162748.577
 - world_clock: 2269055.3804
+- world_clock: 2269769.7
 - world_clock: 2163402.732
 - world_clock: 2268440.6437999997
 - world_clock: 2163536.3394
@@ -61985,12 +62078,6 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2163556.4888
-    value: '{"through": 1243, "queue": [{"timestamp": "2163571.0", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
 - turn_state:
     time: 2163571.1911
     value: '{"through": 1246, "queue": [], "sight": {"player": ["settler"], "settler":
@@ -66131,6 +66218,22 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269301.8344
+    value: '{"through": 2264, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269301.8830999997
+    value: '{"through": 2267, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -66367,22 +66470,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2269301.8344
-    value: '{"through": 2264, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
-- turn_state:
-    time: 2269301.8830999997
-    value: '{"through": 2267, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - turn_state:
     time: 2269306.444
     value: '{"through": 2270, "queue": [], "sight": {"anhes": ["dolris", "instes",
@@ -67461,6 +67548,22 @@ simulation_clock:
       "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
       ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
       "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269769.6728
+    value: '{"through": 2522, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
+- turn_state:
+    time: 2269769.7
+    value: '{"through": 2525, "queue": [], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113
@@ -67931,15 +68034,6 @@ table_chip:
     y: 0.02
     z: 0.01
 the_evening_opens:
-- object:
-    type: event
-- event:
-    duration: 0.1
-    start_time: 2269769.6
-- event_state:
-    time: 2269767.5
-    value: planned
-- involved_entity: anhes owzek dolris instes settler world_soul player
 - description:
     time: 2269767.5
     value: 'The agenda is done for tonight, and Peach Tea has called for feasting
@@ -67954,6 +68048,42 @@ the_evening_opens:
       Instes''s door is open to those who would rather go back. You may also just
       let the evening pass quietly. Say only what you yourself do: what the others
       make of it is up to them. A few sentences.'
+- object:
+    type: event
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T18:40:43.973170+00:00'
+    time: 2269769.7
+- event:
+    duration: 0.1
+    start_time: 2269769.6
+- event_state:
+    time: 2269767.5
+    value: planned
+- involved_entity: anhes owzek dolris instes settler world_soul player
+- description:
+    time: 2269769.6
+    value: 'The agenda is done for tonight, and Peach Tea has called for feasting
+      and chatting. It is half past six in the evening. There is still bread, cheese,
+      soup, pudding and plenty to drink. Peach Tea means to eat and talk for the rest
+      of the evening and then go to sleep in their own house, where the table stands.
+      Time now passes by the hour instead of by the second, until about eight the
+      next morning. So this one turn covers the whole evening and night. What is known
+      of it so far: around eight Montague goes out through the open doors onto the
+      bare ground toward the sea, paces out a square with their heels, holds out both
+      hands to the table and calls, "The square''s open! No stalls yet. Who''s dancing?"
+      They hum a tune and dance with anyone who will, and on their own in between.
+      Later they sit on the threshold in their shirt sleeves and ask each of the others
+      in turn for the best thing they ever tasted. Around eleven they bow to Peach
+      Tea and go home, and there is a light in their window all night. Your turn:
+      what you do, in your own words, with about when; whether you dance, and what
+      you answer Montague, if you like; anything you start, bring out, show, or ask
+      of somebody; something you say aloud; and when and where you go to sleep, if
+      you sleep. All of you have a home on this shore, and Instes''s door is open
+      to those who would rather go back. You may also just let the evening pass quietly.
+      Say only what you yourself do: what the others make of it is up to them. A few
+      sentences.'
 the_gifts_are_all_there:
 - object:
     type: event

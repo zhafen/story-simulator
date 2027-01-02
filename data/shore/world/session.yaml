@@ -10088,6 +10088,11 @@ owzek:
       to keep straight. I want the minds to have a house before the bodies do; a coat
       rack with nobody to come to it is a sad thing.
     time: 2269221.3000000003
+- thought:
+    text: They gave the minds my end of the street without a moment's haggling. I
+      didn't expect to be this glad of neighbours, and Dolris's empty ground is the
+      promise I most want to hold people to.
+    time: 2269308.6527
 - gender:
     pronouns: they/them
     time: 2266885.06
@@ -10800,17 +10805,33 @@ owzek_check_in_15:
     arrival: true
     wake: true
 owzek_check_in_16:
+- check_in_attention:
+    chose: true
+    speech_only: false
 - event:
     duration: 2.0
     start_time: 2269306.6527
+- event_state:
+    time: 2269308.6527
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Owzek draws the street under the figure four, with the open ground marked,
+      and listens.
+- pending_resolution:
+    answers: '["Under the large figure four I draw the street as one long line: a
+      small square at the west end, another at the east, a thin thread between them,
+      and halfway along an empty space with a ring round it. Inside the ring I write
+      one word, \"open\", and underline it twice. Then I keep the stylus still and
+      look at the player, listening, and say nothing."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:58:49.393398+00:00'
+    time: 2269308.6527
 - description:
     time: 2269307.3279
     value: 'owzek''s check-in 16: owzek takes in the surroundings and may act.'
-- event_state:
-    time: 2269307.3279
-    value: planned
 - involved_entity: owzek
 - check_in_attention:
     arrival: true
@@ -11139,6 +11160,23 @@ owzek_door:
     x: -12.0
     y: -9.98
     z: 0.1
+owzek_draws_the_street:
+- object:
+    type: event
+- event:
+    duration: 9.0
+    start_time: 2269308.7
+- event_state:
+    time: 2269308.7
+    value: complete
+- involved_entity: owzek
+- description:
+    time: 2269308.7
+    value: 'Under the large figure four Owzek draws the street as one long line: a
+      small square at the west end, another at the east, a thin thread between them,
+      and halfway along an empty space with a ring round it. Inside the ring they
+      write one word, "open", and underline it twice. Then they keep the stylus still
+      and look at the player, listening.'
 owzek_fetches_the_ledger:
 - object:
     type: event
@@ -11254,12 +11292,14 @@ owzek_home:
     time: 1559730.6228
 owzek_ledger:
 - description:
-    time: 2269221.3
+    time: 2269317.7
     value: 'Owzek''s ledger, open in front of them at a clean page after the folded
       one headed 2. In Owzek''s hand, one line under another: "Instes, workshop. Montague,
       mirrors and hooks. Dolris, what a body costs, and the first afternoon free.
       Anhes, the thread, with a slip knot. Owzek, the lending." Under them, a large
-      figure 4.'
+      figure 4, and under that the street drawn as one long line: a small square at
+      the west end, another at the east, a thin thread between them, and halfway along
+      an empty space with a ring round it and the word "open" inside, underlined twice.'
 - object:
     type: book
 - position:
@@ -12434,19 +12474,18 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 6.4444
+    start_time: 2269308.6
+    text: Now we need to also talk about what we're exactly going to build these out
+      of, which is another topic item.
+    thread: main
+    type: chat
+- speech:
     duration: 9.5556
     start_time: 2267980.0
     text: I'm going to explore the world. Currently, there's not much in it, so I'm
       going to create part of the world as I explore it. I'm going to borrow the help
       of our friend, the World Soul.
-    thread: main
-    type: chat
-- speech:
-    duration: 11.3333
-    start_time: 2163893.5
-    text: Great. Thanks, Anhes. One more thing. Could you please have the shrines
-      lined up via the center of the shrines instead? Unless Montague disagrees. Montague
-      and I are off then to go ahead and pick things up.
     thread: main
     type: chat
 - speech:
@@ -12477,6 +12516,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 11.3333
+    start_time: 2163893.5
+    text: Great. Thanks, Anhes. One more thing. Could you please have the shrines
+      lined up via the center of the shrines instead? Unless Montague disagrees. Montague
+      and I are off then to go ahead and pick things up.
+    thread: main
+    type: chat
+- speech:
     duration: 5.1111
     start_time: 2268426.0
     text: When I say nothing, I mean that there is no rule or guideline or set of
@@ -12496,6 +12543,12 @@ player:
     start_time: 2268833.5
     text: It's only because you are the first people of this world that you're told
       this.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2269317.0
+    text: 'Supplies: where do oak, iron and tools come from?'
     thread: main
     type: chat
 - speech:
@@ -16702,6 +16755,11 @@ player_check_in_224:
 - event:
     duration: 5.0
     start_time: 2269306.6527
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T16:59:09.898645+00:00'
+    time: 2269311.6527
 - object:
     type: event
 - description:
@@ -19722,10 +19780,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -20654,13 +20712,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.8889
-    start_time: 2267878.5
-    text: Tomorrow! You've only just come home. Then I'm packing your food, and I
-      won't be argued with.
-    thread: main
-    type: chat
-- speech:
     duration: 4.2222
     start_time: 2269302.0
     text: A square! Oh, Dolris, yes. Nothing on it, ever, except a bench. And dancing.
@@ -20726,16 +20777,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
-    thread: main
-    type: chat
-- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -20796,6 +20847,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.8889
+    start_time: 2267878.5
+    text: Tomorrow! You've only just come home. Then I'm packing your food, and I
+      won't be argued with.
+    thread: main
+    type: chat
+- speech:
     duration: 2.4444
     start_time: 2267173.5
     text: Here's a start! The rye's good with the honey.
@@ -20852,6 +20910,12 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
+    thread: main
+    type: chat
+- speech:
     duration: 23.1111
     start_time: 2163355.252
     text: 'It''s all pegged! Every front wall on one line, level with Owzek''s, and
@@ -20861,12 +20925,6 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -20974,18 +21032,18 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
-    thread: main
-    type: chat
-- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -21063,16 +21121,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -21114,6 +21172,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -21121,13 +21186,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -30249,8 +30307,14 @@ settler_check_in_312:
 - event:
     duration: 0.1835
     start_time: 2269307.1444
+- event_state:
+    time: 2269307.3279
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague turns to the player and waits for what comes next.
 - pending_resolution:
     answers: '["I lift my palm off the oak, blow a stray crumb away from the shaving,
       and turn to the player, hands folded on the table''s edge, waiting for what
@@ -30261,9 +30325,6 @@ settler_check_in_312:
 - description:
     time: 2269306.6527
     value: 'settler''s check-in 312: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269306.6527
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -33480,6 +33541,21 @@ settler_finishes_the_walls_and_doors:
     time: 351671.302
     value: complete
 - involved_entity: settler
+settler_folds_hands:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269307.3279
+- event_state:
+    time: 2269307.3279
+    value: complete
+- involved_entity: settler player
+- description:
+    time: 2269307.3279
+    value: Montague lifts their palm off the oak, blows a stray crumb away from the
+      shaving, and turns to the player, hands folded on the table's edge, waiting
+      for what comes next.
 settler_follows_out_of_the_ring:
 - object:
     type: event
@@ -37656,14 +37732,6 @@ silk_waistcoat:
     time: 236.9387
     value: 0.25
 simulation_clock:
-- turn_state:
-    time: 2269307.3279
-    value: '{"through": 2277, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -37803,6 +37871,7 @@ simulation_clock:
 - world_clock: 2163556.4888
 - world_clock: 2269260.5116999997
 - world_clock: 2268765.4569
+- world_clock: 2269311.6527
 - world_clock: 2163215.2343
 - world_clock: 2268784.7887
 - world_clock: 2266980.7725
@@ -38071,6 +38140,7 @@ simulation_clock:
 - world_clock: 2269157.3386999997
 - world_clock: 2268971.9389000004
 - world_clock: 2163693.0855
+- world_clock: 2269308.6527
 - world_clock: 2268370.5743
 - world_clock: 2162258.1821000003
 - world_clock: 2268164.4449
@@ -38129,6 +38199,18 @@ simulation_clock:
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
+- turn_state:
+    time: 2269311.6527
+    value: '{"through": 2282, "queue": [{"timestamp": "2269315.0444", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269319.4444", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
@@ -38555,6 +38637,24 @@ supper_tray:
 - mass:
     time: 358923.748
     value: 3.0
+supplies_item_read:
+- object:
+    type: event
+- event:
+    duration: 0.1
+    start_time: 2269319.9
+- event_state:
+    time: 2269317.0
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2269317.0
+    value: 'Peach Tea has said that the plan for the street sounds great, and that
+      what the new houses are to be built out of also has to be talked about. They
+      have looked down at the agenda and read out its fifth item: supplies, and where
+      oak, iron and tools come from. Each may say what they honestly make of it, offer
+      something, ask something, disagree, or say nothing at all; a few sentences at
+      most.'
 table_chip:
 - equipment:
     equipped_to: player

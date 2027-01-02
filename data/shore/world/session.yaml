@@ -1782,6 +1782,25 @@ black_hair_ribbon:
 - mass:
     time: 389.296
     value: 0.005
+blank_tag:
+- object:
+    type: tag
+- description:
+    time: 2268018.0
+    value: 'A small tag on a loop of aqua string, blank on both sides, given to Peach
+      Tea by Dolris: to be tied to the one thing out in the world they would least
+      like to lose, with the reason written on it, and the reason brought back to
+      her.'
+- position:
+    time: 2268018.0
+    x: 36.55
+    y: -12.0
+    z: 0.83
+- dimensions:
+    time: 2268018.0
+    x: 0.05
+    y: 0.03
+    z: 0.005
 both_leave_the_ring:
 - object:
     type: event
@@ -3267,6 +3286,15 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 12.0
+    start_time: 2268019.5
+    text: Mine's blank. Out there you'll find things nobody has ever seen. Tie it
+      to the one you'd least like to lose, write why, and bring me the why. You can
+      leave the thing where it is. And please do come back. I don't need a balance
+      for that one.
+    thread: main
+    type: chat
+- speech:
     duration: 4.2222
     start_time: 2267200.0
     text: Iced tea for Peach Tea. I did enjoy that. Instes, the burnt bit. Owzek,
@@ -3935,8 +3963,15 @@ dolris_check_in_5:
 - event:
     duration: 1.0
     start_time: 2268001.5
+- event_state:
+    time: 2268002.5
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Dolris gives the player a blank tag for the one thing out there they would
+      least like to lose.
 - pending_resolution:
     answers: '["I let Peach Tea finish. Then I turn my right hand over on the oak,
       and in the palm lies one small tag on a loop of aqua string, blank on both sides.
@@ -3951,9 +3986,6 @@ dolris_check_in_5:
 - description:
     time: 2268001.5
     value: 'dolris''s check-in 5: dolris takes in the surroundings and may act.'
-- event_state:
-    time: 2268001.5
-    value: planned
 - involved_entity: dolris
 - check_in_attention:
     arrival: true
@@ -3991,6 +4023,22 @@ dolris_door:
 - mass:
     time: 1843641.8927
     value: 38.0
+dolris_gives_a_blank_tag:
+- object:
+    type: event
+- event:
+    duration: 18.0
+    start_time: 2268017.0
+- event_state:
+    time: 2268017.0
+    value: complete
+- involved_entity: player settler anhes owzek instes world_soul
+- description:
+    time: 2268017.0
+    value: Dolris turns her right hand over on the oak, and in the palm lies one small
+      tag on a loop of aqua string, blank on both sides. She lays it down in the row,
+      after the ribbon, and straightens it once with a fingertip. Then she draws her
+      hand back into her lap.
 dolris_goes_in_and_sits:
 - object:
     type: event
@@ -9568,6 +9616,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163832.0
+    text: Thank you so much, Anhes. This is much better.
+    thread: main
+    type: chat
+- speech:
     duration: 1.1111
     start_time: 2163302.3
     text: Thank you, Montague.
@@ -9607,12 +9661,6 @@ player:
     start_time: 2162826.5
     text: Wait, what about Dolris? If her shrine goes behind her house, the path has
       to reach over there too.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163832.0
-    text: Thank you so much, Anhes. This is much better.
     thread: main
     type: chat
 - speech:
@@ -11639,6 +11687,23 @@ player_check_in_15:
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_150:
+- event:
+    duration: 0.2445
+    start_time: 2268016.0556
+- object:
+    type: event
+- description:
+    time: 2268016.2771
+    value: 'player''s check-in 150: player takes in the surroundings and may act.'
+- event_state:
+    time: 2268016.2771
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: world_soul said something
+    woken_by_speech: true
 player_check_in_16:
 - event:
     duration: 0.1888
@@ -15963,6 +16028,20 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 7.5556
+    start_time: 2268035.5
+    text: You lay the pieces, and I'll keep your shutters oiled and a lamp at your
+      window. To homes, Peach Tea. And to you coming home to this one!
+    thread: main
+    type: chat
+- speech:
+    duration: 6.6667
+    start_time: 2266946.5
+    text: You have faces! Oh, you're all so welcome. I'm Montague. You know that.
+      Forgive me, I've only ever talked to a thread.
+    thread: main
+    type: chat
+- speech:
     duration: 4.6667
     start_time: 2163481.8
     text: Bravo, Anhes! Bravissimo! Twenty days of hauling, and you do it in the air!
@@ -15996,13 +16075,6 @@ settler:
     start_time: 2163905.5
     text: By their centres, yes, far prettier! We'll get our toes out of your way,
       Anhes.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.6667
-    start_time: 2266946.5
-    text: You have faces! Oh, you're all so welcome. I'm Montague. You know that.
-      Forgive me, I've only ever talked to a thread.
     thread: main
     type: chat
 - speech:
@@ -21940,6 +22012,65 @@ settler_check_in_222:
     wake: true
     why: world_soul said something
     woken_by_speech: true
+settler_check_in_223:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2028
+    start_time: 2268006.3333
+- event_state:
+    time: 2268006.5361
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The settler raises their cup in a toast to homes and to the player's coming
+      back.
+- pending_resolution:
+    answers: '["I take my hand from my mouth, pick up my cup of water and hold it
+      high, the cuff link catching the last of the light.\n\"You lay the pieces, and
+      I''ll keep your shutters oiled and a lamp at your window. To homes, Peach Tea.
+      And to you coming home to this one!\"\nI keep the cup raised and look round
+      the table at everyone."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:47:21.642469+00:00'
+    time: 2268006.5361
+- description:
+    time: 2268002.5
+    value: 'settler''s check-in 223: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
+settler_check_in_224:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.2215
+    start_time: 2268016.0556
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I turn to the World Soul and draw a hill in the air with my free hand,
+      up one side, round over the top and down the other, and then make it a little
+      taller. I lay the hand on my heart and bow my head to them over my raised cup."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T03:47:42.969836+00:00'
+    time: 2268016.2771
+- description:
+    time: 2268006.5361
+    value: 'settler''s check-in 224: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268006.5361
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: world_soul said something
+    woken_by_speech: true
 settler_check_in_23:
 - check_in_attention:
     chose: true
@@ -26896,6 +27027,21 @@ settler_raises_a_hand:
     value: The settler's hand shoots up as if they were at school, and their gold
       links flash. Afterwards they pat the edge of the tray of bread and cheese, gently,
       as if it might have heard.
+settler_raises_a_toast:
+- object:
+    type: event
+- event:
+    duration: 20.0
+    start_time: 2268034.0
+- event_state:
+    time: 2268034.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268034.0
+    value: The settler takes their hand from their mouth, picks up their cup of water
+      and holds it high, a cuff link catching the last of the light. Having spoken,
+      they keep the cup raised and look round the table at everyone.
 settler_raises_the_beams:
 - object:
     type: event
@@ -28592,18 +28738,18 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268002.5
-    value: '{"through": 1694, "queue": [{"timestamp": "2268006.3333", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2268016.0556", "tag": "speech.chat.world_soul", "source": "world_soul", "description":
-      "{\"why\": \"world_soul said something\", \"reaches\": [\"anhes\", \"dolris\",
-      \"instes\", \"owzek\", \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris",
-      "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek",
-      "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"],
-      "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes",
-      "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes",
-      "owzek", "player"]}}'
+    time: 2268016.2771
+    value: '{"through": 1700, "queue": [{"timestamp": "2268031.5", "tag": "speech.chat.dolris",
+      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
+      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+      "2268043.0556", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 2266953.3265
 - world_clock: 2163571.2462
 - world_clock: 2266915.9929
@@ -28769,6 +28915,7 @@ simulation_clock:
 - world_clock: 2163100.9925
 - world_clock: 2163858.7253
 - world_clock: 2266968.0391
+- world_clock: 2268006.5361
 - world_clock: 2162345.1322000003
 - world_clock: 2267109.5
 - world_clock: 2163776.3
@@ -28819,6 +28966,7 @@ simulation_clock:
 - world_clock: 2267179.0
 - world_clock: 2267239.8345999997
 - world_clock: 2163280.7320000003
+- world_clock: 2268016.2771
 - world_clock: 2163303.6463999995
 - world_clock: 2163114.441
 - world_clock: 2266693.8918

@@ -164,6 +164,15 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 15.3333
+    start_time: 2269518.2
+    text: Any of them, all in one house if you like. What I care about is where they
+      meet. Pegs, knots, lashings, things you can see and undo again, so stone can
+      be next to oak without either being forced. And cloth, please. My own house
+      has no walls, and on some evenings I'd like to draw a curtain.
+    thread: main
+    type: chat
+- speech:
     duration: 8.2222
     start_time: 2266930.5
     text: Peach Tea. Montague. All four of us, as promised, and the bread's still
@@ -1436,8 +1445,15 @@ anhes_check_in_17:
 - event:
     duration: 53.0
     start_time: 2269456.7
+- event_state:
+    time: 2269468.8035
+    value: planned
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'Anhes cares about where the materials meet: pegs, knots, lashings, which
+      can be seen and undone; and would like cloth.'
 - pending_resolution:
     answers: '["I wait until Owzek has finished. Then I reach up to the nearest joint
       of the long table I can find, feel under its edge for the peg, and tap it twice
@@ -1452,8 +1468,8 @@ anhes_check_in_17:
     time: 2269468.8035
     value: 'anhes''s check-in 17: anhes takes in the surroundings and may act.'
 - event_state:
-    time: 2269468.8035
-    value: planned
+    time: 2269509.7
+    value: complete
 - involved_entity: anhes
 - check_in_attention:
     arrival: true
@@ -3245,6 +3261,20 @@ anhes_shrine_peg:
     x: 0.025
     y: 0.025
     z: 0.08
+anhes_taps_the_peg:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269515.2
+- event_state:
+    time: 2269515.2
+    value: complete
+- involved_entity: anhes
+- description:
+    time: 2269515.2
+    value: Anhes reaches for the nearest joint of the long table, feels under its
+      edge for the peg, and taps it twice with a fingertip.
 anhes_tries_both_puddings:
 - object:
     type: event
@@ -5807,6 +5837,15 @@ dolris:
     thread: main
     type: chat
 - speech:
+    duration: 12.6667
+    start_time: 2268911.5
+    text: I'll keep it too. I leave tags blank when I can't say a thing's worth. This
+      will be the first one I leave blank when I can. But if I see somebody bent over
+      it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question.
+      Ask it.'
+    thread: main
+    type: chat
+- speech:
     duration: 18.4444
     start_time: 2268323.5
     text: I think we owe each other a proper look. Before I say what somebody's work
@@ -5814,15 +5853,6 @@ dolris:
       And if I haven't, I owe them 'I don't know yet'. But nobody at this table ever
       has to earn their place by being useful. Things I'll put a worth on. Not any
       of you.
-    thread: main
-    type: chat
-- speech:
-    duration: 12.6667
-    start_time: 2268911.5
-    text: I'll keep it too. I leave tags blank when I can't say a thing's worth. This
-      will be the first one I leave blank when I can. But if I see somebody bent over
-      it, puzzling, I won't send them the wrong way. I'll say, 'That's a good question.
-      Ask it.'
     thread: main
     type: chat
 - speech:
@@ -19522,16 +19552,16 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 1.1111
-    start_time: 2163302.3
-    text: Thank you, Montague.
-    thread: main
-    type: chat
-- speech:
     duration: 5.3333
     start_time: 2268420.0
     text: On my end of things, I think we owe each other nothing. And also anything
       we can afford.
+    thread: main
+    type: chat
+- speech:
+    duration: 1.1111
+    start_time: 2163302.3
+    text: Thank you, Montague.
     thread: main
     type: chat
 - speech:
@@ -26621,6 +26651,34 @@ player_check_in_238:
     wake: true
     why: dolris said something
     woken_by_speech: true
+player_check_in_239:
+- event:
+    duration: 0.1605
+    start_time: 2269510.0444
+- event_state:
+    time: 2269509.7
+    value: planned
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:24:17.973357+00:00'
+    time: 2269510.2049000002
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2269509.7
+    value: 'player''s check-in 239: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269510.2049
+    value: complete
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
 player_check_in_24:
 - event:
     duration: 0.2195
@@ -26672,6 +26730,28 @@ player_check_in_24:
 - check_in_attention:
     wake: true
     why: anhes_ring said something
+    woken_by_speech: true
+player_check_in_240:
+- event:
+    duration: 0.192
+    start_time: 2269515.0444
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:25:03.256734+00:00'
+    time: 2269515.2364
+- object:
+    type: event
+- description:
+    time: 2269510.2934
+    value: 'player''s check-in 240: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269510.2934
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
     woken_by_speech: true
 player_check_in_25:
 - event:
@@ -32399,16 +32479,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 3.3333
+    start_time: 2269178.2
+    text: Only a coat! Anhes, I am wounded on behalf of coats.
+    thread: main
+    type: chat
+- speech:
     duration: 5.7778
     start_time: 2267152.0
     text: Two puddings! Two! And a crusty corner pointed at me. I asked for one and
       I'm being spoiled rotten.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.3333
-    start_time: 2269178.2
-    text: Only a coat! Anhes, I am wounded on behalf of coats.
     thread: main
     type: chat
 - speech:
@@ -32545,13 +32625,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -32559,9 +32632,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -32574,6 +32648,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -32611,12 +32691,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 3.7778
-    start_time: 2268785.2
-    text: To all of them, whoever they were. Thank you for the loan of the tailcoat.
-    thread: main
-    type: chat
-- speech:
     duration: 6.0
     start_time: 2163844.4
     text: There's a bench with room for all of you, Anhes. I planed it myself, not
@@ -32651,6 +32725,12 @@ settler:
     duration: 1.3333
     start_time: 2266914.5
     text: Peach Tea. Peach Tea! They're here.
+    thread: main
+    type: chat
+- speech:
+    duration: 3.7778
+    start_time: 2268785.2
+    text: To all of them, whoever they were. Thank you for the loan of the tailcoat.
     thread: main
     type: chat
 - speech:
@@ -32697,18 +32777,18 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.4444
+    start_time: 2163402.9
+    text: They're walking! Peach Tea, the houses are walking!
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2268545.2
     text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
       to people who know. But give them hands, so they can hold a cup. And when one
       of them begins, let somebody be sitting there. I'll do it. Nobody should open
       their eyes to an empty room.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.4444
-    start_time: 2163402.9
-    text: They're walking! Peach Tea, the houses are walking!
     thread: main
     type: chat
 - speech:
@@ -32798,16 +32878,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -32849,13 +32929,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -32863,6 +32936,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -33082,6 +33162,10 @@ settler:
     text: Oak, oak and more oak is all I know, and every stick of it was given to
       me. It's high time I found out where a plank comes from.
     time: 2269315.2901
+- thought:
+    text: The one house we can't build twice. And I light a lamp in my own oak one
+      every night, and never gave it a thought.
+    time: 2269510.2934
 - thought:
     text: 'Look at it: a town in crumbs and thread, and nobody drew it alone. I could
       weep, and I have already wept twice tonight.'
@@ -49040,6 +49124,39 @@ settler_check_in_330:
     wake: true
     why: dolris said something
     woken_by_speech: true
+settler_check_in_331:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.249
+    start_time: 2269510.0444
+- event_state:
+    time: 2269510.2049000002
+    value: planned
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague looks at the bright place on Owzek's chain and nods to them.
+- pending_resolution:
+    answers: '["I look at the one bright place on Owzek''s chain, and bend closer
+      to it. My thumb strokes the air, as if over a door handle. I nod to Owzek, slowly,
+      and turn on the bench toward Instes and Anhes to hear theirs."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:24:40.568244+00:00'
+    time: 2269510.2934
+- description:
+    time: 2269510.2049000002
+    value: 'settler''s check-in 331: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2269510.2934
+    value: complete
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: owzek said something
+    woken_by_speech: true
 settler_check_in_34:
 - check_in_attention:
     chose: true
@@ -56125,6 +56242,21 @@ settler_steps_aside:
 - event_state:
     time: 139.5636
     value: complete
+settler_strokes_the_air:
+- object:
+    type: event
+- event:
+    duration: 4.0
+    start_time: 2269512.0
+- event_state:
+    time: 2269512.0
+    value: complete
+- involved_entity: settler owzek
+- description:
+    time: 2269512.0
+    value: Montague looks at the one bright place on Owzek's chain and bends closer
+      to it. Their thumb strokes the air, as if over a door handle. They nod to Owzek,
+      slowly, and turn on the bench toward Instes and Anhes to hear theirs.
 settler_strokes_the_velvet:
 - object:
     type: event
@@ -58800,23 +58932,33 @@ simulation_clock:
       "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
       \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
       "settler": ["player"]}}'
+- turn_state:
+    time: 2163343.3326
+    value: '{"through": 1147, "queue": [{"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
+      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
+      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
+      "settler": ["player"]}}'
+- turn_state:
+    time: 2163355.252
+    value: '{"through": 1150, "queue": [], "sight": {"player": ["settler"], "settler":
+      ["player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
-- world_clock: 2163571.2462
 - world_clock: 2266915.9929
+- world_clock: 2163571.2462
 - world_clock: 2268605.7
 - world_clock: 2163378.7447999995
 - world_clock: 2267897.0
-- world_clock: 2162311.7885
 - world_clock: 2268990.8668
-- world_clock: 2268584.1893
+- world_clock: 2162311.7885
 - world_clock: 2269384.2179
-- world_clock: 2268141.0824
+- world_clock: 2268584.1893
 - world_clock: 2268867.0782
+- world_clock: 2268141.0824
 - world_clock: 2162257.9651
 - world_clock: 2268149.0228
-- world_clock: 2269038.6765
 - world_clock: 2268959.3393
+- world_clock: 2269038.6765
 - world_clock: 2162334.9606999997
 - world_clock: 2268971.9499000004
 - world_clock: 2268287.5
@@ -58837,11 +58979,11 @@ simulation_clock:
 - world_clock: 2268397.5237
 - world_clock: 2268043.2056
 - world_clock: 2267999.5415000003
-- world_clock: 2269119.3162
 - world_clock: 2162229.3527
+- world_clock: 2269119.3162
 - world_clock: 2267905.4570000004
-- world_clock: 2268514.3446
 - world_clock: 2268070.5382
+- world_clock: 2268514.3446
 - world_clock: 2269280.2945000003
 - world_clock: 2269378.4899
 - world_clock: 2268425.5101
@@ -58857,8 +58999,8 @@ simulation_clock:
 - world_clock: 2268618.0591
 - world_clock: 2266967.5
 - world_clock: 2264501.7478
-- world_clock: 2268819.1858
 - world_clock: 2266974.5
+- world_clock: 2268819.1858
 - world_clock: 2162276.2069
 - world_clock: 2268837.6942
 - world_clock: 2268819.1424
@@ -58873,19 +59015,20 @@ simulation_clock:
 - world_clock: 2268070.5132
 - world_clock: 2268639.4504
 - world_clock: 2163355.2889
-- world_clock: 2162531.1695999997
 - world_clock: 2264496.8133
-- world_clock: 2269438.242
+- world_clock: 2162531.1695999997
 - world_clock: 2269319.8269999996
-- world_clock: 2163704.7591
+- world_clock: 2269438.242
 - world_clock: 2268431.2637
+- world_clock: 2163704.7591
 - world_clock: 2267150.4590000003
-- world_clock: 2162885.6569
 - world_clock: 2266693.5
+- world_clock: 2162885.6569
 - world_clock: 2162613.0169
 - world_clock: 2267194.0
 - world_clock: 2268924.3422
 - world_clock: 2269095.9527999996
+- world_clock: 2269515.2364
 - world_clock: 2268205.9431
 - world_clock: 2269146.23
 - world_clock: 2264871.5
@@ -58906,21 +59049,21 @@ simulation_clock:
 - world_clock: 2267913.0
 - world_clock: 2268148.9335999996
 - world_clock: 2268342.1621
-- world_clock: 2267215.0151
 - world_clock: 2268801.4104000004
+- world_clock: 2267215.0151
 - world_clock: 2268492.5
 - world_clock: 2268454.2071
 - world_clock: 2163909.7499
-- world_clock: 2268477.9284
 - world_clock: 2267081.2261
+- world_clock: 2268477.9284
 - world_clock: 2269258.3000000003
 - world_clock: 2163634.9400000004
-- world_clock: 2268908.1868
 - world_clock: 2268082.675
+- world_clock: 2268908.1868
 - world_clock: 2268577.1188000003
 - world_clock: 2269319.6363999997
-- world_clock: 2268524.8800999997
 - world_clock: 2162708.2624
+- world_clock: 2268524.8800999997
 - world_clock: 2162302.0426
 - world_clock: 2268559.6472000005
 - world_clock: 2268152.5
@@ -58928,29 +59071,29 @@ simulation_clock:
 - world_clock: 2267899.9167
 - world_clock: 2268480.5
 - world_clock: 2268240.8937999997
-- world_clock: 2268924.3000000003
 - world_clock: 2268310.5
+- world_clock: 2268924.3000000003
 - world_clock: 2269181.7634
 - world_clock: 2162283.1147
-- world_clock: 2162324.2613
 - world_clock: 2269456.1254999996
+- world_clock: 2162324.2613
 - world_clock: 2268209.4424
-- world_clock: 2162748.577
 - world_clock: 2269178.459
+- world_clock: 2162748.577
 - world_clock: 2269055.3804
 - world_clock: 2163402.732
-- world_clock: 2163536.3394
 - world_clock: 2268440.6437999997
+- world_clock: 2163536.3394
 - world_clock: 2163328.2741
 - world_clock: 2162293.1171999997
-- world_clock: 2267042.4998999997
 - world_clock: 2162198.2589
-- world_clock: 2268300.7243
+- world_clock: 2267042.4998999997
 - world_clock: 2268382.8788
+- world_clock: 2268300.7243
 - world_clock: 2268123.4023
 - world_clock: 2264870.5
-- world_clock: 2269260.5116999997
 - world_clock: 2163556.4888
+- world_clock: 2269260.5116999997
 - world_clock: 2268765.4569
 - world_clock: 2269311.6527
 - world_clock: 2163215.2343
@@ -58960,10 +59103,10 @@ simulation_clock:
 - world_clock: 2162613.1808
 - world_clock: 2163299.187
 - world_clock: 2268031.7358
-- world_clock: 2268220.0
-- world_clock: 2267071.9455
-- world_clock: 2163904.9915
 - world_clock: 2267899.8534
+- world_clock: 2163904.9915
+- world_clock: 2267071.9455
+- world_clock: 2268220.0
 - world_clock: 2268845.0293
 - world_clock: 2267191.4088
 - world_clock: 2267085.5
@@ -58978,10 +59121,11 @@ simulation_clock:
 - world_clock: 2269470.3172999998
 - world_clock: 2267026.9949
 - world_clock: 2269045.3549999995
-- world_clock: 2162311.9475
+- world_clock: 2269510.2049000002
 - world_clock: 2162675.1822
-- world_clock: 2266882.0651000002
+- world_clock: 2162311.9475
 - world_clock: 2269301.8344
+- world_clock: 2266882.0651000002
 - world_clock: 2268832.8074
 - world_clock: 2269122.8301999997
 - world_clock: 2162249.0919
@@ -58998,25 +59142,25 @@ simulation_clock:
 - world_clock: 2267150.418
 - world_clock: 2267110.4155
 - world_clock: 2163850.6233
-- world_clock: 2269358.5675000004
 - world_clock: 2266981.5
+- world_clock: 2269358.5675000004
 - world_clock: 2267930.5615
 - world_clock: 2268141.0864
-- world_clock: 2268323.5355
 - world_clock: 2163932.9516
+- world_clock: 2268323.5355
 - world_clock: 2162224.5442
 - world_clock: 2268746.7278
 - world_clock: 2163932.8
-- world_clock: 2269334.7044
 - world_clock: 2162275.9821
-- world_clock: 2267110.3617
+- world_clock: 2269334.7044
 - world_clock: 2162370.0143999998
+- world_clock: 2267110.3617
 - world_clock: 2269456.7
 - world_clock: 2268608.6861
 - world_clock: 2269438.7179
 - world_clock: 2162812.9123
-- world_clock: 2269378.448
 - world_clock: 2163301.187
+- world_clock: 2269378.448
 - world_clock: 2163539.6784
 - world_clock: 2269057.2
 - world_clock: 2268542.7
@@ -59031,14 +59175,14 @@ simulation_clock:
 - world_clock: 2163556.2826
 - world_clock: 2162800.977
 - world_clock: 2163635.1609000005
-- world_clock: 2269378.638
 - world_clock: 2162326.6667
+- world_clock: 2269378.638
 - world_clock: 2267880.0
 - world_clock: 2268896.3000000003
 - world_clock: 2268718.0733000003
-- world_clock: 2269397.4645
-- world_clock: 2267188.0611
 - world_clock: 2268758.2
+- world_clock: 2267188.0611
+- world_clock: 2269397.4645
 - world_clock: 2268323.5409
 - world_clock: 2268098.2916
 - world_clock: 2163904.3
@@ -59048,14 +59192,14 @@ simulation_clock:
 - world_clock: 2162562.0169
 - world_clock: 2268397.5253
 - world_clock: 2163452.5459000003
-- world_clock: 2260801.3
 - world_clock: 2269260.5215
+- world_clock: 2260801.3
 - world_clock: 2268530.361
 - world_clock: 2267050.5223999997
 - world_clock: 2268208.0
 - world_clock: 2268675.9069000003
-- world_clock: 2267188.0777000003
 - world_clock: 2268604.0142
+- world_clock: 2267188.0777000003
 - world_clock: 2267101.5
 - world_clock: 2260807.8046999997
 - world_clock: 2267204.3779
@@ -59064,13 +59208,13 @@ simulation_clock:
 - world_clock: 2267085.7261
 - world_clock: 2269278.3000000003
 - world_clock: 2163909.9416
-- world_clock: 2267166.429
 - world_clock: 2163343.3326
+- world_clock: 2267166.429
 - world_clock: 2269390.0
-- world_clock: 2268932.4675000003
 - world_clock: 2260807.9968999997
-- world_clock: 2163892.4476
+- world_clock: 2268932.4675000003
 - world_clock: 2266994.2626
+- world_clock: 2163892.4476
 - world_clock: 2268881.3000000003
 - world_clock: 2163405.5505999997
 - world_clock: 2267930.5065
@@ -59089,8 +59233,8 @@ simulation_clock:
 - world_clock: 2162217.176
 - world_clock: 2162279.0942
 - world_clock: 2268462.8282
-- world_clock: 2162389.3221
 - world_clock: 2268696.0312
+- world_clock: 2162389.3221
 - world_clock: 2268634.7
 - world_clock: 2162547.0569
 - world_clock: 2163402.9381
@@ -59102,23 +59246,23 @@ simulation_clock:
 - world_clock: 2163419.6866
 - world_clock: 2268495.6316
 - world_clock: 2266959.5
-- world_clock: 2269280.3038
 - world_clock: 2163895.5233
+- world_clock: 2269280.3038
 - world_clock: 2267070.1822
 - world_clock: 2268495.6595
 - world_clock: 2267929.0
 - world_clock: 2162621.3674
-- world_clock: 2267229.2458
 - world_clock: 2268233.0922000003
+- world_clock: 2267229.2458
 - world_clock: 2268571.5498
 - world_clock: 2268455.5
 - world_clock: 2162467.1695999997
-- world_clock: 2269446.5046000006
 - world_clock: 2268648.7
+- world_clock: 2269446.5046000006
 - world_clock: 2266999.8344
 - world_clock: 2267157.9908999996
-- world_clock: 2269205.3000000003
 - world_clock: 2269092.2
+- world_clock: 2269205.3000000003
 - world_clock: 2267135.6
 - world_clock: 2162557.3636000003
 - world_clock: 2269438.4837
@@ -59129,15 +59273,15 @@ simulation_clock:
 - world_clock: 2268932.4225000003
 - world_clock: 2268163.5
 - world_clock: 2267961.8863999997
-- world_clock: 2268696.0635
 - world_clock: 2268128.0239999997
+- world_clock: 2268696.0635
 - world_clock: 2260801.4612
 - world_clock: 2163776.4579999996
 - world_clock: 2268417.5549000003
 - world_clock: 2267093.5
 - world_clock: 2269158.2
-- world_clock: 2163517.503
 - world_clock: 2163486.6459
+- world_clock: 2163517.503
 - world_clock: 2162389.1416
 - world_clock: 2162504.1823
 - world_clock: 2267999.4991
@@ -59160,8 +59304,8 @@ simulation_clock:
 - world_clock: 2269235.1315
 - world_clock: 2267172.8931
 - world_clock: 2267034.7841999996
-- world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
+- world_clock: 2162293.7471000003
 - world_clock: 2267100.6603
 - world_clock: 2268240.8649999998
 - world_clock: 2163328.4438
@@ -59176,8 +59320,8 @@ simulation_clock:
 - world_clock: 2269494.4982000003
 - world_clock: 2268342.1653
 - world_clock: 2269095.9532999997
-- world_clock: 2268001.5
 - world_clock: 2268232.0
+- world_clock: 2268001.5
 - world_clock: 2267239.8774
 - world_clock: 2268154.3021
 - world_clock: 2266938.1497
@@ -59195,8 +59339,8 @@ simulation_clock:
 - world_clock: 2163702.4188
 - world_clock: 2162837.5563000003
 - world_clock: 2163325.2033999995
-- world_clock: 2268354.5
 - world_clock: 2163959.341
+- world_clock: 2268354.5
 - world_clock: 2162761.4129000003
 - world_clock: 2268706.3309
 - world_clock: 2268932.6397
@@ -59212,16 +59356,17 @@ simulation_clock:
 - world_clock: 2163355.252
 - world_clock: 2163883.1918
 - world_clock: 2268130.5
+- world_clock: 2269510.2934
 - world_clock: 2162265.9820999997
 - world_clock: 2267961.8772
 - world_clock: 2268137.0988000003
 - world_clock: 2268786.2
-- world_clock: 2268432.4006
 - world_clock: 2266693.7015
+- world_clock: 2268432.4006
 - world_clock: 2267251.4332000003
 - world_clock: 2267061.0889000003
-- world_clock: 2162708.0208
 - world_clock: 2269320.0103999996
+- world_clock: 2162708.0208
 - world_clock: 2268345.1725999997
 - world_clock: 2163402.7802999998
 - world_clock: 2267179.0
@@ -59241,20 +59386,20 @@ simulation_clock:
 - world_clock: 2266693.8918
 - world_clock: 2163853.7706
 - world_clock: 2267178.0
-- world_clock: 2269074.2
 - world_clock: 2268265.9595
+- world_clock: 2269074.2
 - world_clock: 2266938.9108
 - world_clock: 2267012.9024
 - world_clock: 2268191.0719
 - world_clock: 2269157.3386999997
 - world_clock: 2269446.2821000004
 - world_clock: 2268971.9389000004
-- world_clock: 2269308.6527
 - world_clock: 2163693.0855
+- world_clock: 2269308.6527
 - world_clock: 2268370.5743
 - world_clock: 2162258.1821000003
-- world_clock: 2162293.3249
 - world_clock: 2268164.4449
+- world_clock: 2162293.3249
 - world_clock: 2266994.2579
 - world_clock: 2267214.9812
 - world_clock: 2267168.5470000003
@@ -59265,25 +59410,25 @@ simulation_clock:
 - world_clock: 2268784.8578999997
 - world_clock: 2268596.4817999997
 - world_clock: 2269358.5536
-- world_clock: 2269472.5781
 - world_clock: 2268141.5
+- world_clock: 2269472.5781
 - world_clock: 2268910.3000000003
 - world_clock: 2268601.4526
 - world_clock: 2162466.9277
 - world_clock: 2163904.4727999996
 - world_clock: 2268018.5
 - world_clock: 2163834.6003
-- world_clock: 2267084.5
 - world_clock: 2266980.7666
+- world_clock: 2267084.5
 - world_clock: 2268164.4405
 - world_clock: 2269372.0
 - world_clock: 2267989.7152
-- world_clock: 2268286.5
 - world_clock: 2269307.3279
+- world_clock: 2268286.5
 - world_clock: 2268924.3586
 - world_clock: 2163858.0999999996
-- world_clock: 2268620.7
 - world_clock: 2163378.5435999995
+- world_clock: 2268620.7
 - world_clock: 2163438.0849
 - world_clock: 2162304.4730999996
 - world_clock: 2163827.1318
@@ -59293,37 +59438,27 @@ simulation_clock:
 - world_clock: 2163827.3284
 - world_clock: 2267996.2287999997
 - world_clock: 2268604.7
-- world_clock: 2163205.9925
 - world_clock: 2268932.6233
+- world_clock: 2163205.9925
 - world_clock: 2162675.0208
 - world_clock: 2269220.0631
 - world_clock: 2269411.2462
 - world_clock: 2163502.5794
 - world_clock: 2267210.0
 - world_clock: 2269178.2361
-- world_clock: 2266938.9439000003
 - world_clock: 2266960.5
+- world_clock: 2266938.9439000003
 - world_clock: 2163355.4703
 - world_clock: 2162324.509
 - world_clock: 2269427.7842
-- world_clock: 2268718.044
 - world_clock: 2268954.7224
+- world_clock: 2268718.044
 - world_clock: 2266987.5285
 - world_clock: 2163315.3545
 - world_clock: 2267057.4889
 - world_clock: 2268514.3392999996
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
-- turn_state:
-    time: 2163343.3326
-    value: '{"through": 1147, "queue": [{"timestamp": "2163355.0667", "tag": "speech.chat.anhes_ring",
-      "source": "anhes_ring", "description": "{\"why\": \"anhes_ring said something\",
-      \"reaches\": [\"player\", \"settler\"]}"}], "sight": {"player": ["settler"],
-      "settler": ["player"]}}'
-- turn_state:
-    time: 2163355.252
-    value: '{"through": 1150, "queue": [], "sight": {"player": ["settler"], "settler":
-      ["player"]}}'
 - turn_state:
     time: 2163355.2889
     value: '{"through": 1153, "queue": [{"timestamp": "2163378.3630999997", "tag":
@@ -63129,6 +63264,78 @@ simulation_clock:
       "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
       "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
       "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2268971.9389000004
+    value: '{"through": 2138, "queue": [{"timestamp": "2268978.6667", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268990.7111", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269001.3778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269017.8556", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269038.4778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269045.1777999997", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269055.2111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2268971.9499000004
+    value: '{"through": 2141, "queue": [{"timestamp": "2268978.6667", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268990.7111", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269001.3778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269017.8556", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269038.4778", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269045.1777999997", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269055.2111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
+      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
+      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
+      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
+      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
+      "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2268978.8926
+    value: '{"through": 2143, "queue": [{"timestamp": "2268990.7111", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269001.3778", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269017.8556", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269038.4778", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269045.1777999997", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269055.2111", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 78.58370000000001
@@ -63365,78 +63572,6 @@ simulation_clock:
 - world_clock: 78.40480000000001
 - world_clock: 59.211
 - random_seed: 20261228
-- turn_state:
-    time: 2268971.9389000004
-    value: '{"through": 2138, "queue": [{"timestamp": "2268978.6667", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2268990.7111", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269001.3778", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269017.8556", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269038.4778", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269045.1777999997", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269055.2111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
-- turn_state:
-    time: 2268971.9499000004
-    value: '{"through": 2141, "queue": [{"timestamp": "2268978.6667", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2268990.7111", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269001.3778", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269017.8556", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269038.4778", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269045.1777999997", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269055.2111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
-- turn_state:
-    time: 2268978.8926
-    value: '{"through": 2143, "queue": [{"timestamp": "2268990.7111", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269001.3778", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269017.8556", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269038.4778", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269045.1777999997", "tag": "speech.chat.player",
-      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
-      "2269055.2111", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
-      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
-      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
-      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
-      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - turn_state:
     time: 2268990.8668
     value: '{"through": 2146, "queue": [{"timestamp": "2269001.3778", "tag": "speech.chat.player",
@@ -64537,6 +64672,40 @@ simulation_clock:
       ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
       "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
       "player"]}}'
+- turn_state:
+    time: 2269510.2049000002
+    value: '{"through": 2393, "queue": [{"timestamp": "2269515.0444", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2269533.5333000002", "tag": "speech.chat.anhes", "source": "anhes", "description":
+      "{\"why\": \"anhes said something\", \"reaches\": [\"dolris\", \"instes\", \"owzek\",
+      \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269510.2934
+    value: '{"through": 2396, "queue": [{"timestamp": "2269515.0444", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2269533.5333000002", "tag": "speech.chat.anhes", "source": "anhes", "description":
+      "{\"why\": \"anhes said something\", \"reaches\": [\"dolris\", \"instes\", \"owzek\",
+      \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
+- turn_state:
+    time: 2269515.2364
+    value: '{"through": 2398, "queue": [{"timestamp": "2269533.5333000002", "tag":
+      "speech.chat.anhes", "source": "anhes", "description": "{\"why\": \"anhes said
+      something\", \"reaches\": [\"dolris\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}],
+      "sight": {"anhes": ["dolris", "instes", "owzek", "player", "settler"], "dolris":
+      ["anhes", "instes", "owzek", "player", "settler"], "instes": ["anhes", "dolris",
+      "owzek", "player", "settler"], "owzek": ["anhes", "dolris", "instes", "player",
+      "settler"], "player": ["anhes", "dolris", "instes", "owzek", "settler"], "settler":
+      ["anhes", "dolris", "instes", "owzek", "player"]}}'
 sixth_timber:
 - dimensions:
     time: 1843892.113

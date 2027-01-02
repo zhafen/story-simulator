@@ -204,3 +204,27 @@ leaves out the store the hops start with. With the store counted, T has no such
 short form: (gamma+2)^2 m D^2 / (2 T^2) = E + P' T. Both spend faster than the
 store can pay for a while on longer trips: 9 J short at 10 m and 366 J at 20 m with
 P T, 127 J and 336 J with the store counted.
+
+## Constant power, from first principles (2027-01-02, in the explorer; not a rule)
+
+Energy can only go into motion at some rate. At a constant power P:
+
+    dE/dt = P   ->   E = E0 + P t   ->   v = sqrt(2 (E0 + P t) / m)
+    x(t) = (2 / (3 P)) sqrt(2/m) [ (E0 + P t)^(3/2) - E0^(3/2) ]
+
+    T = ( [ E0^(3/2) + (3/2) P D sqrt(m/2) ]^(2/3) - E0 ) / P
+    from rest, E0 = 0:   T = ( 9 m D^2 / (8 P) )^(1/3),   so P ~ m D^2 / T^3
+
+E0 is what is put in at once at the start. With a spend rate S above P, the store pays
+the difference until it is empty at E/(S - P); after that the rate is P. It is never
+overdrawn. (Energy grows exponentially only if the rate is proportional to E; not used.)
+
+75 kg, 900 W, 600 J store, seconds to cover:
+
+| | 2 m | 5 m | 10 m | 20 m |
+|---|---|---|---|---|
+| hops, whole store forward | 0.47 | 1.05 | 1.85 | 3.19 |
+| constant power from rest, store untouched | 0.72 | 1.33 | 2.11 | 3.35 |
+| whole store at once, then constant power | 0.44 | 0.96 | 1.68 | 2.88 |
+| the same with 629 W, the hops' upkeep taken off | 0.45 | 1.02 | 1.81 | 3.13 |
+| one even push of 600 J (the general rule) | 1.00 | 2.50 | 5.00 | 10.00 |

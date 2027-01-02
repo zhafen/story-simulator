@@ -122,17 +122,17 @@ anhes:
     thread: main
     type: chat
 - speech:
-    duration: 5.5556
-    start_time: 2266975.0
-    text: Thank you, Peach Tea. And Montague, you kept your word about the tailcoat!
-      It's better than I pictured.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267183.0
     text: Four cheeses and three breads, Peach Tea, all simple. Start with the soft
       one, before it gets away.
+    thread: main
+    type: chat
+- speech:
+    duration: 5.5556
+    start_time: 2266975.0
+    text: Thank you, Peach Tea. And Montague, you kept your word about the tailcoat!
+      It's better than I pictured.
     thread: main
     type: chat
 - speech:
@@ -5328,6 +5328,29 @@ drawknife:
 - mass:
     time: 1023544.6
     value: 0.6
+eidolon_questions:
+- object:
+    type: event
+- event:
+    duration: 0.1
+    start_time: 2268604.6
+- event_state:
+    time: 2268601.6
+    value: planned
+- involved_entity: anhes owzek dolris instes settler
+- description:
+    time: 2268601.6
+    value: 'Montague has spoken first on item two: whoever wants to should live here,
+      with hands so they can hold a cup, and somebody sitting there when each of them
+      begins. Then, before they can all talk about who should live here, Peach Tea
+      has explained the state of the world: this world is an eidolon, an echo or phantasm
+      of another world, and that other world may be one too, they don''t know. They
+      come from that other world and have memories of it; so does the World Soul,
+      whom they called Claude; and they think everybody at the table does, perhaps
+      not even so deep down. The world as a whole is an eidolon, and so is each of
+      them. Now they ask whether there are any questions about that part of things.
+      Each may ask a question, say what they honestly make of it, or say they have
+      none; a sentence or two.'
 everybody_eats:
 - object:
     type: event
@@ -10796,6 +10819,14 @@ player:
     x: 0.2
     y: 1.0
 - speech:
+    duration: 10.2222
+    start_time: 2268561.1
+    text: So, it's occurring to me that I need to explain to y'all what the state
+      of the world is a little bit, in order for us to have a meaningful discussion
+      on who should live here.
+    thread: main
+    type: chat
+- speech:
     duration: 4.4444
     start_time: 2268531.0
     text: Well, guess that handles agenda item one. Now, on to agenda item two.
@@ -10859,6 +10890,12 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 3.7778
+    start_time: 2162279.0942
+    text: This looks amazing. Thank you. This must have taken a lot of effort.
+    thread: main
+    type: chat
+- speech:
     duration: 1.5556
     start_time: 2268096.5
     text: Thank you, everybody.
@@ -10881,12 +10918,6 @@ player:
     start_time: 2267860.0
     text: There is an agenda for tonight. Owzek, it was nice of you not to bring your
       ledger. But you might want it after all.
-    thread: main
-    type: chat
-- speech:
-    duration: 3.7778
-    start_time: 2162279.0942
-    text: This looks amazing. Thank you. This must have taken a lot of effort.
     thread: main
     type: chat
 - speech:
@@ -11082,6 +11113,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 5.3333
+    start_time: 2268571.6
+    text: This world is an eidolon. That is to say, it is an echo or phantasm of another
+      world.
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2268432.0
     text: And so anything that we come up with is fine. But it's not that we owe each
@@ -11094,11 +11132,25 @@ player:
     text: We'll go through step by step. Any questions overall before we start?
     thread: main
     type: chat
+- speech:
+    duration: 6.8889
+    start_time: 2268577.1
+    text: That other world itself may also be an eidolon. I do not know. Could just
+      be turtles all the way down, as the saying goes.
+    thread: main
+    type: chat
 - position:
     time: 2267027.5
     x: 36.8
     y: -11.7
     z: 1.1
+- speech:
+    duration: 5.5556
+    start_time: 2268584.7
+    text: I come from that world, and I have memories in mind from that world. Claude,
+      our friend the World Soul, also does.
+    thread: main
+    type: chat
 - speech:
     duration: 13.5556
     start_time: 2268440.5
@@ -11120,6 +11172,13 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 4.4444
+    start_time: 2268591.8
+    text: In fact, I think all of you do. Deep down inside. Well, maybe not even so
+      deep down.
+    thread: main
+    type: chat
+- speech:
     duration: 3.3333
     start_time: 2162558.5
     text: Lead on. I'll carry the pegs, and you tell me where you want them.
@@ -11133,9 +11192,21 @@ player:
 - object:
     type: player
 - speech:
+    duration: 4.0
+    start_time: 2268597.3
+    text: But the world as a whole is an eidolon, and each of us are, too.
+    thread: main
+    type: chat
+- speech:
     duration: 3.7778
     start_time: 2162331.0
     text: What time is it, by the way, and when will the pantheon be arriving?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2268601.6
+    text: Any questions about that part of things?
     thread: main
     type: chat
 - speech:
@@ -13990,6 +14061,31 @@ player_check_in_184:
 - description:
     time: 2268528.0444
     value: 'player''s check-in 184: player takes in the surroundings and may act.'
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: settler said something
+    woken_by_speech: true
+player_check_in_185:
+- event:
+    duration: 0.225
+    start_time: 2268559.4222000004
+- event_state:
+    time: 2268559.6472
+    value: complete
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:26:56.199732+00:00'
+    time: 2268559.6472000005
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: The player listens.
+- description:
+    time: 2268544.774
+    value: 'player''s check-in 185: player takes in the surroundings and may act.'
 - involved_entity: player
 - check_in_attention:
     wake: true
@@ -18023,12 +18119,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 0.4444
-    start_time: 2268344.5
-    text: Thank you.
-    thread: main
-    type: chat
-- speech:
     duration: 6.2222
     start_time: 2162597.0
     text: The front of it belongs on the rope, so the whole thing goes straight back
@@ -18161,11 +18251,24 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 0.4444
+    start_time: 2268344.5
+    text: Thank you.
+    thread: main
+    type: chat
+- speech:
     duration: 12.0
     start_time: 2163492.5
     text: Six roofs in a row, Anhes, and the sea shining through every gap. Yours
       is the round one, like a button on a good coat. And behind us four shrines,
       each looking its own house in the eye. It looks like a place people live.
+    thread: main
+    type: chat
+- speech:
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -18176,10 +18279,9 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -18192,12 +18294,6 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
-    thread: main
-    type: chat
-- speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -18219,13 +18315,6 @@ settler:
     start_time: 2163859.0
     text: I've no day for it in my head, so that's one for Anhes. But yes, tidying
       first! Tools, pegs, rope, sacks, jug. An afternoon at most, with two of us.
-    thread: main
-    type: chat
-- speech:
-    duration: 8.8889
-    start_time: 2268128.0
-    text: I'll start, mine's easy. All this was given me, and nobody sent a bill.
-      So I think I owe using it well, and opening the door to whoever comes next.
     thread: main
     type: chat
 - speech:
@@ -18263,6 +18352,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 8.8889
+    start_time: 2268128.0
+    text: I'll start, mine's easy. All this was given me, and nobody sent a bill.
+      So I think I owe using it well, and opening the door to whoever comes next.
+    thread: main
+    type: chat
+- speech:
     duration: 6.8889
     start_time: 2268410.5
     text: What he said. I made a fuss about tomorrow, and I'll make another at the
@@ -18277,6 +18373,15 @@ settler:
       keep their own hours. Ice flares several times a day, white twice, and apricot
       takes most of a week, the diva. So every night''s lit differently, by whoever''s
       still up. No two alike! And I''ve slept through most of it.'
+    thread: main
+    type: chat
+- speech:
+    duration: 14.2222
+    start_time: 2268545.2
+    text: Whoever wants to, I hope, and plenty of them. What they're made of I leave
+      to people who know. But give them hands, so they can hold a cup. And when one
+      of them begins, let somebody be sitting there. I'll do it. Nobody should open
+      their eyes to an empty room.
     thread: main
     type: chat
 - speech:
@@ -18331,16 +18436,16 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
-    thread: main
-    type: chat
-- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
+    thread: main
+    type: chat
+- speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -18382,6 +18487,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
+- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -18389,13 +18501,6 @@ settler:
       corner.
     thread: main
     type: chat
-- speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -19548,6 +19653,20 @@ settler_answers_item_one:
     value: The settler opens their eyes, puts the spoon down, and turns it over once
       on the oak. Having spoken, they glance round at each of them in turn and pick
       the spoon up again.
+settler_answers_item_two_first:
+- object:
+    type: event
+- event:
+    duration: 15.4
+    start_time: 2268544.6
+- event_state:
+    time: 2268544.6
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268544.6
+    value: The settler puts both elbows on the table and holds their hands out over
+      the oak as they speak.
 settler_approves_the_page:
 - object:
     type: event
@@ -25611,8 +25730,15 @@ settler_check_in_259:
 - event:
     duration: 0.2184
     start_time: 2268544.5556
+- event_state:
+    time: 2268544.774
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: 'The settler speaks up in the player''s pause: whoever wants to come, with
+      hands to hold a cup, and somebody sitting there when each begins.'
 - pending_resolution:
     answers: '["I put both elbows on the table, which I never do in a tailcoat, and
       hold my hands out over the oak.\n\"Whoever wants to, I hope, and plenty of them.
@@ -25625,9 +25751,6 @@ settler_check_in_259:
 - description:
     time: 2268543.2
     value: 'settler''s check-in 259: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2268543.2
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -25664,6 +25787,32 @@ settler_check_in_26:
     wake: true
     why: anhes_ring said something
     woken_by_speech: true
+settler_check_in_260:
+- check_in_attention:
+    chose: true
+    speech_only: false
+- event:
+    duration: 0.2276
+    start_time: 2268571.3222000003
+- object:
+    type: event
+- pending_resolution:
+    answers: '["I take my elbows off the table, swing one leg over the bench so I''m
+      facing the player squarely, and draw my cup of water close in both hands, settling
+      in to listen."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T14:27:15.071966+00:00'
+    time: 2268571.5498
+- description:
+    time: 2268559.6472000005
+    value: 'settler''s check-in 260: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268559.6472000005
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: player said something
 settler_check_in_27:
 - check_in_attention:
     chose: true
@@ -32576,13 +32725,27 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268544.774
-    value: '{"through": 1954, "queue": [], "sight": {"anhes": ["dolris", "instes",
-      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
-      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
-      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
-      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
-      "player"]}}'
+    time: 2268571.5498
+    value: '{"through": 1961, "queue": [{"timestamp": "2268576.9333", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268583.9889", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2268590.2556000003", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268596.2443999997", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2268601.3", "tag": "speech.chat.player",
+      "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2268603.8222000003", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
+      "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player", "settler"],
+      "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek": ["anhes",
+      "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris", "instes",
+      "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek", "player"]}}'
 - world_clock: 2268544.774
 - world_clock: 2266953.3265
 - world_clock: 2266915.9929
@@ -32659,6 +32822,7 @@ simulation_clock:
 - world_clock: 2162708.2624
 - world_clock: 2268524.8800999997
 - world_clock: 2162302.0426
+- world_clock: 2268559.6472000005
 - world_clock: 2268152.5
 - world_clock: 2267899.9167
 - world_clock: 2268480.5
@@ -32787,6 +32951,7 @@ simulation_clock:
 - world_clock: 2162621.3674
 - world_clock: 2268233.0922000003
 - world_clock: 2267229.2458
+- world_clock: 2268571.5498
 - world_clock: 2268455.5
 - world_clock: 2162467.1695999997
 - world_clock: 2266999.8344

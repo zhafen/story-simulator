@@ -12612,6 +12612,9 @@ player_check_in_164:
 - event:
     duration: 0.2013
     start_time: 2268232.8889
+- event_state:
+    time: 2268233.0902
+    value: complete
 - pending_resolution:
     answers: '[]'
     is_checkpoint: false
@@ -12619,16 +12622,38 @@ player_check_in_164:
     time: 2268233.0902
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The player listens.
 - description:
     time: 2268232.0
     value: 'player''s check-in 164: player takes in the surroundings and may act.'
-- event_state:
-    time: 2268232.0
-    value: planned
 - involved_entity: player
 - check_in_attention:
     wake: true
     why: instes said something
+    woken_by_speech: true
+player_check_in_165:
+- event:
+    duration: 0.1983
+    start_time: 2268240.6667
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:27:49.458204+00:00'
+    time: 2268240.8649999998
+- object:
+    type: event
+- description:
+    time: 2268233.0922000003
+    value: 'player''s check-in 165: player takes in the surroundings and may act.'
+- event_state:
+    time: 2268233.0922000003
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    wake: true
+    why: dolris said something
     woken_by_speech: true
 player_check_in_17:
 - event:
@@ -16814,13 +16839,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2267066.0
-    text: There! The head of the table. Good evening, World Soul. I hope you like
-      duck.
-    thread: main
-    type: chat
-- speech:
     duration: 4.8889
     start_time: 2267878.5
     text: Tomorrow! You've only just come home. Then I'm packing your food, and I
@@ -16828,9 +16846,10 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 2.2222
-    start_time: 2267249.0
-    text: Nobody's counting. But it's three cherries.
+    duration: 4.0
+    start_time: 2267066.0
+    text: There! The head of the table. Good evening, World Soul. I hope you like
+      duck.
     thread: main
     type: chat
 - speech:
@@ -16843,6 +16862,12 @@ settler:
       rows of pegs: please keep it clear. And across the path, each shrine at its
       own peg, straight behind its god''s house and facing it. Yours too, so mind
       the thread!'
+    thread: main
+    type: chat
+- speech:
+    duration: 2.2222
+    start_time: 2267249.0
+    text: Nobody's counting. But it's three cherries.
     thread: main
     type: chat
 - speech:
@@ -16963,16 +16988,16 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 2.8889
+    start_time: 2163325.2034
+    text: Shown! They've seen nearly all of it, and danced in it!
+    thread: main
+    type: chat
+- speech:
     duration: 8.4444
     start_time: 2162877.0
     text: West with it, as far as it goes. Then a peg, and three metres further back
       another. Then we carry the rope on, and again, until we're behind Owzek's.
-    thread: main
-    type: chat
-- speech:
-    duration: 2.8889
-    start_time: 2163325.2034
-    text: Shown! They've seen nearly all of it, and danced in it!
     thread: main
     type: chat
 - speech:
@@ -17014,13 +17039,6 @@ settler:
     thread: main
     type: chat
 - speech:
-    duration: 4.0
-    start_time: 2162500.0
-    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
-      peg!
-    thread: main
-    type: shout
-- speech:
     duration: 8.6667
     start_time: 2162634.5
     text: The pegs will remember this end. Now yours and Dolris's! I'll untie the
@@ -17028,6 +17046,13 @@ settler:
       corner.
     thread: main
     type: chat
+- speech:
+    duration: 4.0
+    start_time: 2162500.0
+    text: Straight as a ruler! Hold it tight right there, I'm coming to you with a
+      peg!
+    thread: main
+    type: shout
 - speech:
     duration: 8.2222
     start_time: 2163884.0
@@ -17111,6 +17136,12 @@ settler:
     start_time: 2267015.0
     text: Kept them? I've a cup of sawdust next door, every grain swept up for you,
       and your walls have my crookedest cuts in them.
+    thread: main
+    type: chat
+- speech:
+    duration: 0.6667
+    start_time: 2268251.0
+    text: Hot. Perfect.
     thread: main
     type: chat
 - speech:
@@ -23523,17 +23554,32 @@ settler_check_in_238:
     why: owzek said something
     woken_by_speech: true
 settler_check_in_239:
+- check_in_attention:
+    chose: true
+    speech_only: true
 - event:
     duration: 0.2033
     start_time: 2268232.8889
+- event_state:
+    time: 2268233.0922
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: The settler burns their mouth on the corner piece and loves it.
+- pending_resolution:
+    answers: '["I sit, tuck the linen back in my collar, and drive my spoon down through
+      the scorched corner to the plate. I blow on it exactly once and put the whole
+      spoonful in. My eyes go wide and water, I fan my mouth with both hands, and
+      I don''t give any of it up. When it''s down I lay my hand flat on my shirt front.\n\"Hot,\"
+      I tell Instes, hoarsely. \"Perfect.\" And the spoon goes straight back in."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T04:27:22.218467+00:00'
+    time: 2268233.0922000003
 - description:
     time: 2268233.0902
     value: 'settler''s check-in 239: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2268233.0902
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
@@ -23572,6 +23618,23 @@ settler_check_in_24:
 - check_in_attention:
     wake: true
     why: player_points_out_the_trousers ended
+settler_check_in_240:
+- event:
+    duration: 0.2271
+    start_time: 2268240.6667
+- object:
+    type: event
+- description:
+    time: 2268240.8649999998
+    value: 'settler''s check-in 240: settler takes in the surroundings and may act.'
+- event_state:
+    time: 2268240.8649999998
+    value: planned
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: dolris said something
+    woken_by_speech: true
 settler_check_in_25:
 - check_in_attention:
     chose: true
@@ -26664,6 +26727,24 @@ settler_eats_supper:
 - event_state:
     time: 116995.3079
     value: complete
+settler_eats_the_corner_piece:
+- object:
+    type: event
+- event:
+    duration: 14.0
+    start_time: 2268241.0
+- event_state:
+    time: 2268241.0
+    value: complete
+- involved_entity: player anhes owzek dolris instes world_soul
+- description:
+    time: 2268241.0
+    value: The settler sits, tucks the linen back in their collar, and drives their
+      spoon down through the scorched corner to the plate. They blow on it exactly
+      once and put the whole spoonful in. Their eyes go wide and water, they fan their
+      mouth with both hands, and they don't give any of it up. When it is down they
+      lay their hand flat on their shirt front and tell Instes, hoarsely, how it was.
+      And the spoon goes straight back in.
 settler_eats_the_pie:
 - object:
     type: event
@@ -30297,10 +30378,10 @@ silk_waistcoat:
     value: 0.25
 simulation_clock:
 - turn_state:
-    time: 2268233.0902
-    value: '{"through": 1806, "queue": [{"timestamp": "2268240.6667", "tag": "speech.chat.dolris",
-      "source": "dolris", "description": "{\"why\": \"dolris said something\", \"reaches\":
-      [\"anhes\", \"instes\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
+    time: 2268240.8649999998
+    value: '{"through": 1811, "queue": [{"timestamp": "2268251.6667", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
       "2268265.7778", "tag": "speech.chat.anhes", "source": "anhes", "description":
       "{\"why\": \"anhes said something\", \"reaches\": [\"dolris\", \"instes\", \"owzek\",
       \"player\", \"settler\"]}"}], "sight": {"anhes": ["dolris", "instes", "owzek",
@@ -30473,6 +30554,7 @@ simulation_clock:
 - world_clock: 2267929.0
 - world_clock: 2162621.3674
 - world_clock: 2267229.2458
+- world_clock: 2268233.0922000003
 - world_clock: 2162467.1695999997
 - world_clock: 2266999.8344
 - world_clock: 2267157.9908999996
@@ -30510,6 +30592,7 @@ simulation_clock:
 - world_clock: 2162293.7471000003
 - world_clock: 2163405.7718999996
 - world_clock: 2267100.6603
+- world_clock: 2268240.8649999998
 - world_clock: 2163328.4438
 - world_clock: 2267866.8558
 - world_clock: 2162301.8027
@@ -31549,28 +31632,6 @@ world_soul:
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
 - narration:
-    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
-
-
-      Montague bows low to the thread, bounces once where they sit, then claps both
-      hands over their mouth and nods at you to go on.
-
-
-      “It''s good to be back,” you say. “Montague has already showed me the shore.
-      It''s really great. That said, we actually want to reorganize things a little
-      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
-      want to do it yourself, or would you like for us to get the help of a different
-      god?”
-
-
-      The knot lies still in your hands for a moment. Then the thread speaks again.
-
-
-      “I''ll do it myself, gladly. Putting things where they belong together is what
-      I''m for, and if some of it needs another hand, the others are right here beside
-      me. Tell me what goes where, and I''ll start.”'
-    time: 2163325.3
-- narration:
     text: 'You pick up Owzek''s pencil and write. It takes five minutes, and one careful
       rereading:
 
@@ -31593,6 +31654,28 @@ world_soul:
 
       You put the pencil down. Its point is a little blunter than it was.'
     time: 2264570.0
+- narration:
+    text: '“Shown! They''ve seen nearly all of it, and danced in it!”
+
+
+      Montague bows low to the thread, bounces once where they sit, then claps both
+      hands over their mouth and nods at you to go on.
+
+
+      “It''s good to be back,” you say. “Montague has already showed me the shore.
+      It''s really great. That said, we actually want to reorganize things a little
+      bit. So we need you and/or the other gods'' help to reorder the shore. Do you
+      want to do it yourself, or would you like for us to get the help of a different
+      god?”
+
+
+      The knot lies still in your hands for a moment. Then the thread speaks again.
+
+
+      “I''ll do it myself, gladly. Putting things where they belong together is what
+      I''m for, and if some of it needs another hand, the others are right here beside
+      me. Tell me what goes where, and I''ll start.”'
+    time: 2163325.3
 - narration:
     text: 'You smile. “Yes, you look great.”
 
@@ -31818,6 +31901,52 @@ world_soul:
 
       Montague stays in their bow outside, leaving you to go in first.'
     time: 2162255.5294
+- narration:
+    text: '“Well, we''d better answer Montague''s question first,” you say. “And that
+      will give us a chance to think about these answers for these different problems.
+      So let''s go ahead and light the puddings.”
+
+
+      Montague is on their feet before you''ve finished. They tuck their loose hair
+      down inside their collar, turn up their velvet cuffs, and pour the brandy slowly
+      with both hands, half over Owzek''s pudding and half over Instes''s, down to
+      the last drop. “Poured! Sleeves back, everyone. Owzek, will you do the flame?”
+
+
+      Owzek moves the ledger well away, and then the walnut. They hold up one finger,
+      and a small steady flame stands on the tip of it. They touch it to the one pudding
+      and then the other, and the brandy catches and runs blue over both. “With pleasure.
+      Yours first, Instes. There, Montague: two puddings on fire, as ordered, and
+      not one shaving lost.” Both their palms are round the shavings, a wall against
+      the fire.
+
+
+      “Oh, look at it,” says Montague, hands clasped under their chin, the blue running
+      along their cuff links. “It''s blue all the way down.” They don''t move again
+      until the flames start to sink, and then they feel about for a spoon without
+      looking away.
+
+
+      Dolris watches until the last blue thread has gone. “A whole jug of good brandy,
+      for that little while of blue. Worth every drop.”
+
+
+      Instes wipes her trowel clean on her sleeve and lifts out the scorched corner,
+      every layer showing. “Corner first, Montague. Mind, it''s hot all the way down.”
+      The next square is yours. Dolris cuts the plum pudding and sends a dark wedge
+      to every place, and keeps the crumbled one for herself.
+
+
+      Montague blows on theirs exactly once and puts the whole spoonful in. Their
+      eyes go wide and water. They fan their mouth with both hands, and don''t give
+      any of it up. “Hot,” they tell Instes, hoarsely. “Perfect.” The spoon goes straight
+      back in.
+
+
+      Anhes tries the plum pudding, then the bread pudding, then a bit of each on
+      one spoon. He lifts the empty spoon to the two who made them. “Together. Try
+      them together.”'
+    time: 2268168.0
 - narration:
     text: 'Montague presses both hands to their cheeks. “Two puddings! Two! And a
       crusty corner pointed at me. I asked for one and I''m being spoiled rotten.”
@@ -32079,25 +32208,6 @@ world_soul:
       out the chip of oak.'
     time: 2267980.0
 - narration:
-    text: 'You take the gold thread and draw the slip knot tight.
-
-
-      “Thank you for your work, Anhes!”
-
-
-      Just outside the stones, a little out of breath, Montague lays the mallet down
-      by their feet and turns on the spot to look back. Both palms go to their cheeks.
-      “Oh, look at it from here!”
-
-
-      Then the thread answers.
-
-
-      “You''re welcome, Peach Tea. It was good to have my hands in it. And Montague,
-      I only have it by feel from up here, so look at it for me too. Your pegs were
-      true, every one.”'
-    time: 2163476.0
-- narration:
     text: 'You take the pegs off Montague''s hands instead of their arm. “Lead on.
       I''ll carry the pegs, and you tell me where you want them.”
 
@@ -32258,6 +32368,25 @@ world_soul:
       Where the ring used to be, the jug, the shoes and the sacks still lie on the
       bare ground.'
     time: 2163884.0
+- narration:
+    text: 'You take the gold thread and draw the slip knot tight.
+
+
+      “Thank you for your work, Anhes!”
+
+
+      Just outside the stones, a little out of breath, Montague lays the mallet down
+      by their feet and turns on the spot to look back. Both palms go to their cheeks.
+      “Oh, look at it from here!”
+
+
+      Then the thread answers.
+
+
+      “You''re welcome, Peach Tea. It was good to have my hands in it. And Montague,
+      I only have it by feel from up here, so look at it for me too. Your pegs were
+      true, every one.”'
+    time: 2163476.0
 - narration:
     text: 'You step in after Montague and follow their lead, hand in hand, with a
       polite full step of floor between you.
@@ -32635,19 +32764,6 @@ world_soul:
       between. Without the ring, the thread is quiet.'
     time: 2163441.0
 - narration:
-    text: 'You head on in, past Montague and over the threshold, and stop a few steps
-      inside, on the bare middle of the floor.
-
-
-      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
-      They go round you along the wall to the window in the east end and swing its
-      shutters open, and light comes into the room.
-
-
-      Then they stand beside it with their hands clasped under their chin and watch
-      you look. They don''t say a word.'
-    time: 2162265.9821
-- narration:
     revision: 1.0
     text: 'You nod back. Montague beams, folds their hands and turns to the thread.
 
@@ -32697,6 +32813,19 @@ world_soul:
       pegs. Only my ring''s left. Step out over the stones now, both of you, and leave
       the knot tied. Once you''re clear, I''ll carry it across.”'
     time: 2163385.3
+- narration:
+    text: 'You head on in, past Montague and over the threshold, and stop a few steps
+      inside, on the bare middle of the floor.
+
+
+      Behind you, Montague straightens up out of their bow and follows you in on tiptoe.
+      They go round you along the wall to the window in the east end and swing its
+      shutters open, and light comes into the room.
+
+
+      Then they stand beside it with their hands clasped under their chin and watch
+      you look. They don''t say a word.'
+    time: 2162265.9821
 - narration:
     revision: 1.0
     text: 'You take Montague''s arm, and the two of you walk out between the shrines
@@ -32748,6 +32877,24 @@ world_soul:
       back! Montague has a whole shore to show you, and we''ve missed you at this
       table.”'
     time: 2163302.3
+- narration:
+    text: 'You take the end of the rope and walk it east, keeping the same distance
+      from the water.
+
+
+      Behind you, Montague lies down flat on their stomach behind the peg and shuts
+      one eye, sighting along the rope against the straight edge of the sea.
+
+
+      You pass the front of Instes''s house, set well back from the line on your right,
+      and then Anhes''s round place, well forward of it on your left. At Anhes''s
+      ring you go round, lifting the rope over the stones. Then it''s open ground,
+      until the rope pulls tight in your hand.
+
+
+      It has run out right at the near front corner of Montague''s own house. The
+      house stands on the line already.'
+    time: 2162498.9277
 - narration:
     revision: 2.0
     text: '“I''m going to explore the world,” you say. “Currently, there''s not much
@@ -32915,6 +33062,36 @@ world_soul:
       not behind their houses any more.'
     time: 2163537.0
 - narration:
+    text: 'Montague presses a hand to their heart. Then they turn to the houses and
+      draw a slow line through the air with one finger, from the westernmost roof
+      to the easternmost.
+
+
+      “Six roofs in a row, Anhes, and the sea shining through every gap. Yours is
+      the round one, like a button on a good coat. And behind us four shrines, each
+      looking its own house in the eye. It looks like a place people live.” They dab
+      at one eye with the end of the linen.
+
+
+      “Montague, what do you think?” you ask. “I think everything seems to be in line
+      now, but I''d say that the spacing between the houses is maybe not quite what
+      we want. What do you think?”
+
+
+      Montague holds up both thumbs at arm''s length, shuts one eye, and measures
+      the gaps one after another. At the wide one, between Anhes''s round house and
+      their own, the thumbs drift apart, and they let out a small gasp.
+
+
+      “Oh, you''re right! Three of them huddle in the west, and then there''s that
+      great hole where the ring used to be, like a missing tooth. I''d make every
+      gap the same. Owzek''s and Dolris''s stay put as the two ends, the rest spread
+      out evenly between, and each shrine goes along with its house.”
+
+
+      They lower their hands and look at you.'
+    time: 2163492.5
+- narration:
     text: 'You stay where you are and turn slowly, looking.
 
 
@@ -32954,6 +33131,20 @@ world_soul:
       hands clasped under their chin.'
     time: 2162275.9821
 - narration:
+    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
+      effort.”
+
+
+      Montague sags back against the wall beside the window, one hand flat on their
+      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
+      all ten fingers.
+
+
+      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
+      before I had so much as a name. I wanted you to have somewhere to come back
+      to.”'
+    time: 2162283.1147
+- narration:
     revision: 1.0
     text: 'You step out through the opening and go round to the west, off the path,
       well clear of the stones.
@@ -32974,20 +33165,6 @@ world_soul:
       Nothing moves any more. Six houses, seven metres from each to the next, and
       behind them four shrines, each looking its own house in the eye.'
     time: 2163622.0
-- narration:
-    text: '“This looks amazing,” you say. “Thank you. This must have taken a lot of
-      effort.”
-
-
-      Montague sags back against the wall beside the window, one hand flat on their
-      chest. Then they hold both palms out to you, wound in linen bandage, and wiggle
-      all ten fingers.
-
-
-      “Every blister of it, and I''d do it again tomorrow! You gave me half your bread
-      before I had so much as a name. I wanted you to have somewhere to come back
-      to.”'
-    time: 2162283.1147
 - narration:
     revision: 2.0
     text: '“So, before I reach out, what time is it, anyways?” you ask. “Do we even
@@ -33018,54 +33195,6 @@ world_soul:
       They press the back of one hand to their forehead, then lower it and look at
       you.'
     time: 2163280.7
-- narration:
-    text: 'Montague presses a hand to their heart. Then they turn to the houses and
-      draw a slow line through the air with one finger, from the westernmost roof
-      to the easternmost.
-
-
-      “Six roofs in a row, Anhes, and the sea shining through every gap. Yours is
-      the round one, like a button on a good coat. And behind us four shrines, each
-      looking its own house in the eye. It looks like a place people live.” They dab
-      at one eye with the end of the linen.
-
-
-      “Montague, what do you think?” you ask. “I think everything seems to be in line
-      now, but I''d say that the spacing between the houses is maybe not quite what
-      we want. What do you think?”
-
-
-      Montague holds up both thumbs at arm''s length, shuts one eye, and measures
-      the gaps one after another. At the wide one, between Anhes''s round house and
-      their own, the thumbs drift apart, and they let out a small gasp.
-
-
-      “Oh, you''re right! Three of them huddle in the west, and then there''s that
-      great hole where the ring used to be, like a missing tooth. I''d make every
-      gap the same. Owzek''s and Dolris''s stay put as the two ends, the rest spread
-      out evenly between, and each shrine goes along with its house.”
-
-
-      They lower their hands and look at you.'
-    time: 2163492.5
-- narration:
-    text: 'You take the end of the rope and walk it east, keeping the same distance
-      from the water.
-
-
-      Behind you, Montague lies down flat on their stomach behind the peg and shuts
-      one eye, sighting along the rope against the straight edge of the sea.
-
-
-      You pass the front of Instes''s house, set well back from the line on your right,
-      and then Anhes''s round place, well forward of it on your left. At Anhes''s
-      ring you go round, lifting the rope over the stones. Then it''s open ground,
-      until the rope pulls tight in your hand.
-
-
-      It has run out right at the near front corner of Montague''s own house. The
-      house stands on the line already.'
-    time: 2162498.9277
 - narration:
     revision: 1.0
     text: '“I''m going to explore the world,” you say. “Currently, there''s not much

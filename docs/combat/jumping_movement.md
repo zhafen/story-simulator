@@ -242,8 +242,28 @@ moves m as m/10 would be moved. 600 J store, 900 W; J are spent, not worked:
 
 At a fixed rate S a strike's energy is S T = (9 m D^2 S^2 / 8)^(1/3): set by mass and
 reach, no longer chosen. Choosing E instead takes S = E/T with T = D sqrt(9m/(8E)),
-three quarters of today's time. 3000 W is a trial value.
+three quarters of today's time. 3000 W was a trial value; see the fit below.
 
 Direction (2027-01-02): constant power will probably become the default for movement,
 with the hops kept as the simulation of how it works underneath. `rules.md` and the
 code still use the hops.
+
+### The spend rate fitted to the reference data: about 1500 W
+
+`spend_rate_fit.py`, 75 kg, 900 W, 600 J store:
+
+| From | Spend rate |
+|---|---|
+| strike speeds, S = m v^3 / (3 D), 10 values | median 1340 W, geometric mean 1100 W, x/÷ 3.8 |
+| sprint times, 10 and 20 m, 5 values | 1540 W, 6.5% off on average; a shallow best (1250 W: 7.6%, 3000 W: 7.8%) |
+| measured sprint and cycling peak power | 1210 to 2250 W |
+| jump and single-movement peak power | 3800 to 4500 W |
+| strike durations, S = 9 m D^2 / (8 T^3), 5 values | 26 to 220 W |
+
+- **Durations don't fit.** At 1500 W a 2.9 kg fist crosses 0.6 m in 0.09 s and lands at
+  9.8 m/s; measured speed is 9.1 m/s, but a punch lasts 0.22 to 0.36 s. The rest is windup,
+  where the fist hardly moves. Constant power covers the drive only.
+- **Weak inputs:** no source measured how far a strike travels (0.6 m punch, 1 m kick
+  assumed), nor a kick's moving mass (3.5 kg assumed). 0.5 to 0.7 m of travel puts the
+  Olympic straight at 1480 to 1050 W. Speeds are cubed, so strikers differ widely.
+- **At 1500 W:** bare strike 0.144 s, 216 J; cane 0.165 s, 247 J; 10 m sprint 1.82 s.

@@ -50,10 +50,10 @@ details{margin-top:16px;color:var(--mute);font-size:.9rem;max-width:80ch}
 <div class="shared">
   <label>Store <input id="tE" type="number" value="600" min="1" step="50"> J</label>
   <label>Power <input id="tP" type="number" value="900" min="1" step="100"> W</label>
-  <label>Spend rate <input id="tS" type="number" value="3000" min="1" step="100"> W</label>
+  <label>Spend rate <input id="tS" type="number" value="1500" min="1" step="100"> W</label>
 </div>
 <div class="scroll"><table><thead><tr><th>Action</th><th>Today: whole store, even push</th><th>Constant power, refill only</th><th id="hS">Constant power, at the spend rate</th><th>Whole store at once, then power</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="sum">Each cell: time, energy spent, speed at the end. Strikes go their reach, everything else to the goal line. The spend rate is only a trial value. Above the power, the store pays the difference until it is empty. Magic does ten times the work of the energy spent. Nothing is charged for stopping.</p>
+<p class="sum">Each cell: time, energy spent, speed at the end. Strikes go their reach, everything else to the goal line. The spend rate of 1500 W is fitted to measured sprint times and strike speeds. Above the power, the store pays the difference until it is empty. Magic does ten times the work of the energy spent. Nothing is charged for stopping.</p>
 </section>
 <div class="shared" id="presets"><span>Plot:</span><button type="button" data-p="travel">Travel</button><button type="button" data-p="strike">Cane strike</button><button type="button" data-p="magic">Teleport and flight</button></div>
 <div class="opts" id="opts"></div>
@@ -232,7 +232,7 @@ function table(m,D,E,P,S){
     +`<tr><td>Hops, for comparison<small>${m} kg, ${D} m</small></td><td colspan="4"><b>${isNaN(th)?'—':th.toFixed(2)+' s'}</b><small>whole store forward</small></td></tr>`;
 }
 const PRE={travel:{T:4,A:['body','airall',900],B:['body','power',900],C:['body','powerall',900]},
-  strike:{T:0.25,A:['cane','push',900],B:['cane','power',3000],C:['cane','powerall',900]},
+  strike:{T:0.25,A:['cane','push',900],B:['cane','power',1500],C:['cane','powerall',900]},
   magic:{T:2.5,A:['body','airall',900],B:['tele','powerall',900],C:['fly','powerall',900]}};
 $('presets').addEventListener('click',e=>{const q=PRE[e.target.dataset.p];if(!q)return;$('T').value=q.T;for(const k of KEYS){$(k+'-who').value=q[k][0];$(k+'-en').value=q[k][1];$(k+'-rate').value=q[k][2]}draw()});
 const LAST={};
@@ -240,7 +240,7 @@ function draw(){
   const num=(id,lo,fb)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>=lo?(LAST[id]=v):(LAST[id]??fb)};
   const m=num('m',1,75),T=num('T',0.05,2),D=num('D',0,6),cs=getComputedStyle(document.body);
   for(const k of KEYS)if($(k+'-who').value!=='body'&&!PLAIN.includes($(k+'-en').value))$(k+'-en').value='powerall';  // only the fighter hops or walks
-  table(m,D,num('tE',1,600),num('tP',1,900),num('tS',1,3000));
+  table(m,D,num('tE',1,600),num('tP',1,900),num('tS',1,1500));
   const opts={};for(const k of KEYS){const o={};document.querySelectorAll(`[data-k="${k}"]`).forEach(el=>{if(el.type!=='number'){o[el.dataset.f]=el.value;return}const v=parseFloat(el.value),key=k+el.dataset.f;o[el.dataset.f]=isFinite(v)?(LAST[key]=v):(LAST[key]??DEF[k][el.dataset.f])});opts[k]=o;
     o.h=o.cap;for(const f of ['enArg','cap'])o[f]*=m*G;  // inputs are h = E/(mg) in metres
     const idle=(f,on)=>document.querySelector(`[data-k="${k}"][data-f="${f}"]`).classList.toggle('idle',on);

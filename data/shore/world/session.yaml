@@ -105,18 +105,18 @@ anhes:
     thread: main
     type: chat
 - speech:
+    duration: 0.2222
+    start_time: 2268164.0
+    text: None.
+    thread: main
+    type: chat
+- speech:
     duration: 16.0
     start_time: 2269162.0
     text: Then give me the thread between. I'd like to tie each mind to its body,
       and untie it gently when the afternoon is over. With a slip knot, so nobody
       is ever stuck in one, or torn out. And whatever the hands learned should come
       home along the thread. Otherwise it was only a coat.
-    thread: main
-    type: chat
-- speech:
-    duration: 0.2222
-    start_time: 2268164.0
-    text: None.
     thread: main
     type: chat
 - speech:
@@ -12818,12 +12818,6 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 2.4444
-    start_time: 2163537.0
-    text: I agree, let's make every gap the same.
-    thread: main
-    type: chat
-- speech:
     duration: 8.6667
     start_time: 2267869.0
     text: Because I will be leaving tomorrow, for a journey. And before that, I want
@@ -12859,6 +12853,12 @@ player:
     duration: 2.0
     start_time: 2268282.5
     text: So, what do we owe each other then?
+    thread: main
+    type: chat
+- speech:
+    duration: 2.4444
+    start_time: 2163537.0
+    text: I agree, let's make every gap the same.
     thread: main
     type: chat
 - speech:
@@ -12962,14 +12962,6 @@ player:
       great. That said, we actually want to reorganize things a little bit. So we
       need you and/or the other gods' help to reorder the shore. Do you want to do
       it yourself, or would you like for us to get the help of a different god?
-    thread: main
-    type: chat
-- speech:
-    duration: 9.1111
-    start_time: 2268697.0
-    text: Montague. To answer your first question, yes, you're an eidolon. But no,
-      you're the only Montague. There's no other Montague out there. Not in the other
-      world.
     thread: main
     type: chat
 - speech:
@@ -13091,6 +13083,14 @@ player:
     thread: main
     type: chat
 - speech:
+    duration: 9.1111
+    start_time: 2268697.0
+    text: Montague. To answer your first question, yes, you're an eidolon. But no,
+      you're the only Montague. There's no other Montague out there. Not in the other
+      world.
+    thread: main
+    type: chat
+- speech:
     duration: 1.5556
     start_time: 2163477.0
     text: Thank you for your work, Anhes!
@@ -13201,18 +13201,18 @@ player:
     thread: main
     type: chat
 - speech:
-    duration: 8.4444
-    start_time: 2268432.0
-    text: And so anything that we come up with is fine. But it's not that we owe each
-      other anything because we are being imposed upon for some reason.
-    thread: main
-    type: chat
-- speech:
     duration: 9.1111
     start_time: 2269446.8
     text: Because I think we've settled the wood part of things more or less, although
       we could potentially have a different type of tree. But do we always want it
       to be wood?
+    thread: main
+    type: chat
+- speech:
+    duration: 8.4444
+    start_time: 2268432.0
+    text: And so anything that we come up with is fine. But it's not that we owe each
+      other anything because we are being imposed upon for some reason.
     thread: main
     type: chat
 - speech:
@@ -17874,18 +17874,41 @@ player_check_in_242:
 - event:
     duration: 37.0
     start_time: 2269533.7129
+- event_state:
+    time: 2269553.0838
+    value: interrupted
 - object:
     type: event
 - description:
     time: 2269533.7320000003
     value: 'player''s check-in 242: player takes in the surroundings and may act.'
-- event_state:
-    time: 2269533.7320000003
-    value: planned
 - involved_entity: player
 - check_in_attention:
     arrival: true
     wake: true
+player_check_in_243:
+- event:
+    duration: 0.2319
+    start_time: 2269552.8889
+- pending_resolution:
+    answers: '[]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:48:41.556696+00:00'
+    time: 2269553.1208
+- object:
+    type: event
+- description:
+    time: 2269553.0838
+    value: 'player''s check-in 243: player takes in the surroundings and may act.'
+- event_state:
+    time: 2269553.0838
+    value: planned
+- involved_entity: player
+- check_in_attention:
+    instead_of: 2269570.7129
+    wake: true
+    why: instes said something
+    woken_by_speech: true
 player_check_in_25:
 - event:
     duration: 0.1637
@@ -20839,10 +20862,10 @@ player_walks_by_the_sea:
 - object:
     type: event
 - event:
-    duration: 1817.0
+    duration: 1830.0
     start_time: 2264875.0
 - event:
-    duration: 1830.0
+    duration: 1817.0
     start_time: 2264875.0
 - event_state:
     time: 2264875.0
@@ -22030,6 +22053,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 4.8889
+    start_time: 2269574.5
+    text: I'll tread it with you, Instes, shoes off. And Anhes, curtains! I'll learn
+      to hem if it kills me.
+    thread: main
+    type: chat
+- speech:
     duration: 7.5556
     start_time: 2163859.0
     text: I've no day for it in my head, so that's one for Anhes. But yes, tidying
@@ -22310,6 +22340,13 @@ settler:
     thread: main
     type: chat
 - speech:
+    duration: 6.4444
+    start_time: 2267015.0
+    text: Kept them? I've a cup of sawdust next door, every grain swept up for you,
+      and your walls have my crookedest cuts in them.
+    thread: main
+    type: chat
+- speech:
     duration: 14.2222
     start_time: 2269320.3
     text: So far? I kneel down and ask, and it's lying there when I get up. You've
@@ -22388,13 +22425,6 @@ settler:
     start_time: 2163950.5
     text: Then here's the plan! Tidy today, sleep, sweep and lay your table tomorrow,
       and be beautiful by six. You take whatever's light, I'll take whatever bites.
-    thread: main
-    type: chat
-- speech:
-    duration: 6.4444
-    start_time: 2267015.0
-    text: Kept them? I've a cup of sawdust next door, every grain swept up for you,
-      and your walls have my crookedest cuts in them.
     thread: main
     type: chat
 - speech:
@@ -22509,6 +22539,10 @@ settler:
     text: I have prayed for every post and peg I own. It was lovely, and I am a little
       ashamed of it. I want to grow something.
     time: 2269319.6363999997
+- thought:
+    text: Treading mud with Instes, trousers rolled to the knee. And curtains to hem
+      for Anhes. I am going to be magnificently busy.
+    time: 2269553.0838
 - thought:
     text: Every house in the same oak is a wardrobe with one coat in it. I want this
       town to have a wardrobe.
@@ -23690,6 +23724,20 @@ settler_beds_down:
 - event_state:
     time: 47034.7991
     value: complete
+settler_bends_over_lump:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269570.8
+- event_state:
+    time: 2269570.8
+    value: complete
+- involved_entity: settler instes
+- description:
+    time: 2269570.8
+    value: Montague bends over Instes's small brown lump until their nose nearly touches
+      it.
 settler_blows_the_pegs_a_kiss:
 - object:
     type: event
@@ -32184,8 +32232,15 @@ settler_check_in_332:
 - event:
     duration: 0.1987
     start_time: 2269533.5333000002
+- event_state:
+    time: 2269533.732
+    value: complete
 - object:
     type: event
+- outcome:
+    progress: complete
+    value: Montague wants long curtains for Anhes, which they'll hem themself, and
+      bends over Instes's lump of mud.
 - pending_resolution:
     answers: '["At \"curtain\" both my hands fly up off the table. I press them together
       under my chin, then point at Anhes. \"Curtains! Long ones, that sweep the floor.
@@ -32197,13 +32252,42 @@ settler_check_in_332:
 - description:
     time: 2269533.7129
     value: 'settler''s check-in 332: settler takes in the surroundings and may act.'
-- event_state:
-    time: 2269533.7129
-    value: planned
 - involved_entity: settler
 - check_in_attention:
     wake: true
     why: anhes said something
+    woken_by_speech: true
+settler_check_in_333:
+- check_in_attention:
+    chose: true
+    speech_only: true
+- event:
+    duration: 0.1949
+    start_time: 2269552.8889
+- event_state:
+    time: 2269553.0838
+    value: complete
+- object:
+    type: event
+- outcome:
+    progress: complete
+    value: Montague will tread mud with Instes and learn to hem curtains for Anhes,
+      and turns to the player.
+- pending_resolution:
+    answers: '["I press the tip of my little finger very gently into Instes''s brown
+      lump, and look at the print it leaves. \"I''ll tread it with you, Instes, shoes
+      off. And Anhes, curtains! I''ll learn to hem if it kills me.\" I hold the dirty
+      fingertip up, well away from my cuff, and turn to the player."]'
+    is_checkpoint: false
+    saved_at: '2027-01-02T17:48:06.765542+00:00'
+    time: 2269553.0838
+- description:
+    time: 2269533.7320000003
+    value: 'settler''s check-in 333: settler takes in the surroundings and may act.'
+- involved_entity: settler
+- check_in_attention:
+    wake: true
+    why: instes said something
     woken_by_speech: true
 settler_check_in_34:
 - check_in_attention:
@@ -35868,6 +35952,20 @@ settler_half_swoons:
 - event_state:
     time: 69.4603
     value: complete
+settler_hands_fly_up:
+- object:
+    type: event
+- event:
+    duration: 3.0
+    start_time: 2269565.4
+- event_state:
+    time: 2269565.4
+    value: complete
+- involved_entity: settler anhes
+- description:
+    time: 2269565.4
+    value: Both of Montague's hands fly up off the table. They press them together
+      under their chin, then point at Anhes.
 settler_hears_about_the_centres:
 - event:
     duration: 0.3
@@ -36060,6 +36158,20 @@ settler_holds_their_sleeve:
       between two fingers, and holds on to it. Their other hand closes round their
       cup, feels the clay, and stays there. They keep their eyes on the player and
       let them finish.
+settler_holds_up_fingertip:
+- object:
+    type: event
+- event:
+    duration: 2.0
+    start_time: 2269579.6
+- event_state:
+    time: 2269579.6
+    value: complete
+- involved_entity: settler player
+- description:
+    time: 2269579.6
+    value: Montague holds the dirty fingertip up, well away from their cuff, and turns
+      to Peach Tea.
 settler_hurries_after:
 - object:
     type: event
@@ -37496,6 +37608,20 @@ settler_presses_the_table:
     value: The settler goes still. They press one thumb against the tabletop, hard,
       then lift it and look at the thumb. They look back at the player and wait for
       the rest.
+settler_prints_the_lump:
+- object:
+    type: event
+- event:
+    duration: 2.5
+    start_time: 2269572.0
+- event_state:
+    time: 2269572.0
+    value: complete
+- involved_entity: settler instes
+- description:
+    time: 2269572.0
+    value: Montague presses the tip of their little finger very gently into Instes's
+      brown lump, and looks at the print it leaves.
 settler_pushes_the_agenda_over:
 - object:
     type: event
@@ -39971,6 +40097,7 @@ simulation_clock:
 - world_clock: 2266987.4864000003
 - world_clock: 2163438.1244
 - world_clock: 2162302.2874
+- world_clock: 2269553.0838
 - world_clock: 2267072.0277
 - world_clock: 2163689.2378
 - world_clock: 2269533.7129
@@ -40101,6 +40228,7 @@ simulation_clock:
 - world_clock: 2267877.8664
 - world_clock: 2163866.7629
 - world_clock: 2268908.1243
+- world_clock: 2269553.1208
 - world_clock: 2267229.2407
 - world_clock: 2269235.1315
 - world_clock: 2267172.8931
@@ -40260,20 +40388,23 @@ simulation_clock:
 - world_clock: 2268879.57
 - world_clock: 2268660.1187
 - turn_state:
-    time: 2269533.7320000003
-    value: '{"through": 2407, "queue": [{"timestamp": "2269552.8889", "tag": "speech.chat.instes",
-      "source": "instes", "description": "{\"why\": \"instes said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"owzek\", \"player\", \"settler\"]}"}, {"timestamp":
-      "2269560.3444", "tag": "speech.chat.player", "source": "player", "description":
-      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
-      \"owzek\", \"settler\"]}"}, {"timestamp": "2269564.5777999996", "tag": "speech.chat.player",
+    time: 2269553.1208
+    value: '{"through": 2413, "queue": [{"timestamp": "2269560.3444", "tag": "speech.chat.player",
       "source": "player", "description": "{\"why\": \"player said something\", \"reaches\":
-      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}], "sight": {"anhes":
-      ["dolris", "instes", "owzek", "player", "settler"], "dolris": ["anhes", "instes",
-      "owzek", "player", "settler"], "instes": ["anhes", "dolris", "owzek", "player",
-      "settler"], "owzek": ["anhes", "dolris", "instes", "player", "settler"], "player":
-      ["anhes", "dolris", "instes", "owzek", "settler"], "settler": ["anhes", "dolris",
-      "instes", "owzek", "player"]}}'
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"settler\"]}"}, {"timestamp":
+      "2269564.5777999996", "tag": "speech.chat.player", "source": "player", "description":
+      "{\"why\": \"player said something\", \"reaches\": [\"anhes\", \"dolris\", \"instes\",
+      \"owzek\", \"settler\"]}"}, {"timestamp": "2269570.6", "tag": "speech.chat.settler",
+      "source": "settler", "description": "{\"why\": \"settler said something\", \"reaches\":
+      [\"anhes\", \"dolris\", \"instes\", \"owzek\", \"player\"]}"}, {"timestamp":
+      "2269579.3889", "tag": "speech.chat.settler", "source": "settler", "description":
+      "{\"why\": \"settler said something\", \"reaches\": [\"anhes\", \"dolris\",
+      \"instes\", \"owzek\", \"player\"]}"}], "sight": {"anhes": ["dolris", "instes",
+      "owzek", "player", "settler"], "dolris": ["anhes", "instes", "owzek", "player",
+      "settler"], "instes": ["anhes", "dolris", "owzek", "player", "settler"], "owzek":
+      ["anhes", "dolris", "instes", "player", "settler"], "player": ["anhes", "dolris",
+      "instes", "owzek", "settler"], "settler": ["anhes", "dolris", "instes", "owzek",
+      "player"]}}'
 - world_clock: 1107728.6918
 - world_clock: 389523.748
 - world_clock: 349.0392
